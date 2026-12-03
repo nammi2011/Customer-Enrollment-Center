@@ -89,7 +89,7 @@ def landscape(path):
 
     ax.text(1, 75.5, "Utility Client – target application landscape for customer service", fontsize=14, fontweight="bold", color="#1C1F1D", va="top")
     box(1, 56, 28, 14, "Customer channels", ["Phone with IVR self-service", "Customer portal and app", "E-mail, chat, walk-in"], K, fs=8.2)
-    box(33, 56, 30, 14, "Contact-centre platform", ["Telephony, ACD, recording", "CTI softphone in SCv2"], K, fs=8.2)
+    box(33, 56, 30, 14, "Zoom Contact Center / IVR", ["Telephony, ACD, recording", "CTI softphone in SCv2"], K, fs=8.2)
     box(91, 56, 38, 14, "Identity and access", ["SAP Identity Authentication", "Federated to the client directory", "SAP Build Work Zone launchpad"], O)
     box(1, 22, 38, 27, "SAP Service Cloud V2", ["+ Add-On for Utilities", "Agent desktop, Customer Hub", "Interactions, cases, routing, SLA", "Knowledge, e-mail, chat", "Guided move-in / move-out", "Financials, collections, deposits", "Business roles, extensibility"], G, fill=GR)
     box(46, 22, 38, 27, "SAP Integration Suite", ["Cloud Integration", "  SAP SCv2 Utilities packages", "  (master data, premise,", "  contract account)", "API Management", "Cloud Connector to S/4HANA", "Monitoring and alerting"], O)
@@ -178,7 +178,7 @@ D.table(["Dependency", "Needed for"], [
     ("S/4HANA Utilities release with the SCv2 utilities notes and CVI complete", "Utilities add-on services and replication (CDD-06, CDD-08)"),
     ("Cloud Connector, certificates and SOA Manager endpoints", "Every SCv2 → S/4HANA call (CDD-08)"),
     ("S/4HANA Service licence and maintenance service configuration", "Service orders from cases (CDD-07)"),
-    ("Contact-centre platform selection", "CTI, screen-pop, IVR hand-off (CDD-03)"),
+    ("Zoom Contact Center / IVR (named in the SOW): CTI connector and test tenant", "CTI, screen-pop, IVR hand-off (CDD-03)"),
     ("Partner test and production endpoints (AMI, field, portal, payments)", "System integration test and go-live"),
 ], [3.6, 3.4], size=8)
 D.h("2.4 Constraints", 2)

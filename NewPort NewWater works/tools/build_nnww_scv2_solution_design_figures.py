@@ -60,8 +60,8 @@ legend(ax, 0.3, 9.62, [("scv2", "SAP Service Cloud V2 (new)"), ("s4", "S/4HANA U
 
 box(ax, 0.2, 7.85, 3.3, 1.45, "Customers (≈133,500 meters)",
     "Phone · new IVR · SEW portal & app\n(≈111,000 registered) · e-mail · chat ·\nwalk-in counter · 9,571 calls / month", "ext")
-box(ax, 3.7, 7.85, 3.3, 1.45, "Contact-centre platform + IVR",
-    "Being replaced (City voice std: Mitel)\nSoftphone embedded in SCv2 via CTI\nwidget · IVR self-service via APIs", "new")
+box(ax, 3.7, 7.85, 3.3, 1.45, "Zoom Contact Center + IVR",
+    "Named in the SOW (Zoom IVR)\nSoftphone embedded in SCv2 via CTI\nwidget · IVR self-service via APIs", "new")
 box(ax, 7.2, 7.85, 3.9, 1.45, "Users & identity",
     "CSRs, billing, collections, metering ·\nSAP Build Work Zone launchpad · SAP IAS\nfederated to City AD / Entra ID · WalkMe", "btp")
 box(ax, 11.3, 7.85, 4.5, 1.45, "Retired at go-live",

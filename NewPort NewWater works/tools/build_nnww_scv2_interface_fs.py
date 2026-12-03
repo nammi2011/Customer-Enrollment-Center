@@ -63,7 +63,7 @@ FS = {
     title="CTI / Contact-Centre Integration",
     req="When a customer calls, the SCv2 agent desktop must identify the caller, open the Customer Hub, carry the IVR context (authenticated account, intent) and log the call with its recording – for the new contact-centre platform that replaces NNWW's phone system and IVR.",
     asis="Phone system and IVR are being replaced (Attachment A §1.5); CRM 7.0 has no NNWW CTI integration in the custom inventory.",
-    overview=[("Source → target", "Contact-centre platform (vendor TBD; City voice standard Mitel) → SCv2 agent desktop"), ("Direction / pattern", "Inbound events, real time, client-side (browser)"),
+    overview=[("Source → target", "Zoom Contact Center / IVR (named in the SOW) → SCv2 agent desktop"), ("Direction / pattern", "Inbound events, real time, client-side (browser)"),
               ("Middleware / protocol", "SCv2 live-interaction widget; window.postMessage (JSON)"), ("Volume", "≈9,600 calls / month; peak [x] per hour"), ("Security", "Provider domain in Content Security Policy; vendor tokens; no card data in CAD")],
     ops=[("NOTIFY", "Call offered to agent", "Identify customer by ANI / CustomerID / Custom_1; show caller"), ("ACCEPT", "Agent answers", "Screen-pop Customer Hub; create phone-call interaction"),
          ("TRANSFER", "Call transferred", "Pass interaction context to receiving agent"), ("END", "Call ends", "Complete interaction with duration, disposition, RecordingId"),

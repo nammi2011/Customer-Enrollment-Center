@@ -225,7 +225,7 @@ D.table(["#", "Open landscape decision", "Options"], [
     ("L1", "Enterprise reporting after BW 7.4", "Retain BW, move to BW/4HANA, or adopt SAP Datasphere / Analytics Cloud – deferred in the current scope"),
     ("L2", "Application lifecycle management after Solution Manager 7.2", "SAP Cloud ALM or Solution Manager – to confirm"),
     ("L3", "Event-driven integration", "SAP Event Mesh is not licensed; asynchronous flows use Cloud Integration JMS queues and can move to Event Mesh later"),
-    ("L4", "Contact-centre platform", "Vendor to be selected; integrated through the Service Cloud V2 CTI widget"),
+    ("L4", "Zoom Contact Center / IVR", "Named in the SOW; integrated through the Service Cloud V2 CTI widget"),
 ], [0.4, 2.6, 4.0], size=7.6)
 D.h("2.2 Assumptions", 2)
 for t in ["S/4HANA Utilities is reached by conversion from the current ECC system and runs in SAP's private cloud.",
@@ -239,7 +239,7 @@ D.table(["Dependency", "Needed for"], [
     ("BTP subaccounts: Integration Suite, Identity Authentication, Work Zone", "Integration and single sign-on"),
     ("Cloud Connector and certificates to S/4HANA and partners", "All TO-BE interfaces"),
     ("Partner API contracts (AMI head-end, portal, payment plans, CMMS)", "Re-platformed and replaced interfaces"),
-    ("Contact-centre platform selection", "Service Cloud V2 telephony integration"),
+    ("Zoom Contact Center / IVR CTI connector and test tenant", "Service Cloud V2 telephony integration"),
 ], [3.6, 3.4], size=8)
 D.h("2.4 Constraints", 2)
 for t in ["Clean Core: no modifications to SAP code or SAP-delivered integration content.",

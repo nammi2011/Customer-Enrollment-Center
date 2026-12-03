@@ -531,6 +531,7 @@ table(["Step", "Integration", "Detail"], [
 ], [1.0, 3.2, 2.8], size=7.6)
 
 doc.add_heading("8.3 SCv2 ↔ S/4HANA – NNWW custom integration", 2)
+body("SOW scope: custom integrations or extensions beyond the applicable SAP-delivered standard integration content are out of scope unless explicitly identified and agreed. Each flow below is therefore a scope candidate: it is entered in the WRICEF inventory (Design phase) with its business justification and is built only after explicit agreement through change control (SOW §4.5.1). Where the SAP-delivered content or configuration covers the need, the custom flow is dropped.")
 table(["ID", "Flow", "Direction", "Pattern", "Trigger"], [
     ["SC-X03", "Extension-field mapping (Z fields on BP, CA, premise)", "Both", "Custom / request / response exits on SAP iFlows; S/4 proxy extension", "With each standard call"],
     ["SC-E03", "Get alerts with priority", "SCv2 → S/4", "Synchronous iFlow from SAP sample → S/4 FM", "Customer Hub load"],
@@ -543,7 +544,7 @@ table(["ID", "Flow", "Direction", "Pattern", "Trigger"], [
 
 doc.add_heading("8.4 SCv2 ↔ other systems", 2)
 table(["System", "Integration", "Purpose", "Dev."], [
-    ["New contact-centre platform (vendor TBD; City voice standard Mitel)", "SCv2 CTI widget in live activity center (ctiService); client-side events; up to 5 providers", "Screen-pop, auto-logged interactions, IVR context, recording link", "SC-I01"],
+    ["Zoom Contact Center / IVR (named in the SOW)", "SCv2 CTI widget in live activity center (ctiService); client-side events; up to 5 providers", "Screen-pop, auto-logged interactions, IVR context, recording link", "SC-I01"],
     ["SAP Identity Authentication + City directory (AD / Entra ID)", "SAML / OIDC federation", "Single sign-on for SCv2, Work Zone and S/4 Fiori; least privilege", "Config"],
     ["SAP Build Work Zone", "Launchpad tiles and deep links", "One entry point for SCv2 and S/4 apps", "Config"],
     ["Microsoft 365 / City e-mail", "SCv2 e-mail channel (shared mailboxes)", "E-mail cases, outbound e-mail", "Config"],
@@ -553,6 +554,7 @@ table(["System", "Integration", "Purpose", "Dev."], [
     ["SAP AI Units (Joule, generative AI)", "SCv2 embedded AI", "Case summaries, e-mail drafts, consumption summary", "Config"],
 ], [2.0, 2.1, 2.2, 0.7], size=7.6)
 body("SCv2 does not call SEW, IVR, Clevest, Cityworks or the other back-end partners directly. They integrate with S/4HANA, and SCv2 sees their effect through the S/4 data it federates and through case updates (SC-I04).")
+body("Zoom IVR, the SEW portal and payments, and Sentryx are interfaces named in the SOW. The SCv2-side parts (CTI widget SC-I01, Sentryx usage view SC-X02, SEW hosted payment page SC-F01) are extensions and follow the same rule as 8.3: listed in the WRICEF inventory and built after explicit agreement.")
 
 doc.add_heading("8.5 S/4HANA ↔ external systems – complete interface inventory", 2)
 body(f"All {len(iface)} interfaces listed in Attachment A §1.7, grouped by external system, with the target pattern from the RICEFW register. Row-level detail is in Appendix B.")
