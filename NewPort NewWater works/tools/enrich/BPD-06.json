@@ -1,0 +1,196 @@
+{
+  "id": "BPD-06",
+  "overview_additions": [
+    "A field service order is the document NNWW uses to record a customer's or employee's request for work at a service location and to hand that request to the right field crew. It carries the requested date and time window, access instructions, the task, the customer, the premise / device location and the priority. In the target design the request starts as a case or a service order in SAP Service Cloud Version 2 (SCv2), is replicated through SAP Integration Suite to an S/4HANA maintenance service order that generates the PM order, and is dispatched to Clevest (customer and meter work) or Cityworks (main, hydrant, valve and new-construction work). Status and completion notes flow back the same way so the agent and the customer always see the same lifecycle (Created - Sent to field - Dispatched - En route - On site - Completed / Not completed / Cancelled).",
+    "Each order is created by choosing an NNWW order code. The order code drives the S/4 order type, the maintenance activity type (sub-type), the default work center / crew skill, the priority and the reference object (premise-level functional location or the meter as equipment). Agents never pick these technical values themselves. Reports of water main breaks, no-water and low-pressure are handled like trouble calls: they may come from someone who is not an NNWW customer, may only give cross-streets, and several reports about the same break are linked to one main-break event. The event then takes priority over the individual reports when status is given to callers, IVR and the portal.",
+    "Metering and AMI requests (customer reads, usage inquiries, meter status, remote reconnect, leak alerts, implausible reads, meter tests) stay in S/4HANA Utilities and Sentryx. SCv2 shows the data and starts the transaction through the utilities add-on services. A field order is created only when the problem cannot be solved remotely (the AMI-first rule)."
+  ],
+  "process_steps": [
+    {"process": "5.1", "steps": [
+      {"no": "10", "step": "Identify and verify the caller; confirm contract account and premise; open the Meter Reading card for the water device", "role": "CSR", "system": "SCv2", "object": "Customer Hub / premise workspace", "notes": "Only the active water register(s) of the installation are offered"},
+      {"no": "20", "step": "Check whether the meter is AMI-active and whether a daily Sentryx read exists for the requested date; if it does, explain that no customer read is needed and stop", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_ami_ping / consumption view", "notes": "Customer reads are mostly used for non-communicating or non-AMI meters"},
+      {"no": "30", "step": "Enter the customer-provided reading and the reading date; select reading reason (02 interim with billing, 09 interim without billing, 10 control reading)", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_meter_read", "notes": "Reading type = customer read (reading category 02) [confirm]"},
+      {"no": "40", "step": "Request estimate and validate: S/4 runs the plausibility checks and returns the expected read range", "role": "System", "system": "S/4HANA", "object": "Meter reading validation (EL28 logic)", "notes": "Independent validations: zero consumption, negative consumption, upper / lower limit by rate category"},
+      {"no": "50", "step": "If the read is plausible, save; if implausible, confirm the digits with the customer and either correct it or save with override and a mandatory note", "role": "CSR", "system": "SCv2", "object": "Meter read override", "notes": "Override is limited to Customer Service Lead role [confirm]"},
+      {"no": "60", "step": "Implausible reads saved with override go to the back-office worklist for review before billing", "role": "System", "system": "S/4HANA", "object": "Implausible reading worklist (EL27 / Fiori) + BPEM", "notes": "Linked to process 5.6"},
+      {"no": "70", "step": "Log the interaction on the case / timeline with reading value, reason and outcome", "role": "System", "system": "SCv2", "object": "Interaction / timeline", "notes": "Customer contact also written in S/4 for audit"},
+      {"no": "80", "step": "If the read cannot be validated at all (meter number mismatch, dial-count mismatch), create a re-read / meter check service order (order code MR-REREAD)", "role": "CSR", "system": "SCv2", "object": "Service order", "notes": "Hands over to 8.1"}
+    ]},
+    {"process": "5.2", "steps": [
+      {"no": "10", "step": "Open the premise / contract account and select the Consumption card", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_consumption", "notes": "Last 12 billed periods in gallons / CCF [confirm billing UoM]"},
+      {"no": "20", "step": "Compare current consumption with the same period last year and the average daily use; note number of billing days", "role": "CSR", "system": "SCv2", "object": "Consumption chart", "notes": "Days-in-period differences explain many high-bill calls"},
+      {"no": "30", "step": "Open the Sentryx hourly-usage mashup for the device to check continuous flow, night-time flow and spikes", "role": "CSR", "system": "Sentryx", "object": "Read-only mashup (SSO)", "notes": "No interval data stored in SCv2"},
+      {"no": "40", "step": "Check open AMI events (leak, continuous flow, reverse flow, tamper) and open BPEM cases for the device", "role": "CSR", "system": "SCv2", "object": "Exceptions tab / alerts", "notes": ""},
+      {"no": "50", "step": "Explain usage to the customer; offer leak self-check guidance from the knowledge base", "role": "CSR", "system": "SCv2", "object": "Knowledge base article", "notes": "Toilet dye test, meter leak indicator check"},
+      {"no": "60", "step": "Download the consumption history if the customer asks for it and send it through the customer's preferred channel", "role": "CSR", "system": "SCv2", "object": "Consumption download / e-mail template", "notes": "Channel follows communication preferences (BPD-01 3.7)"},
+      {"no": "70", "step": "If usage looks wrong for the premise (possible meter fault or crossed meters), create a meter investigation service order", "role": "CSR", "system": "SCv2", "object": "Service order (MT-INVEST)", "notes": "Crossed-meter check requires two premises in the notes"},
+      {"no": "80", "step": "Close the interaction or keep the high-bill case open (BPD-04 6.2)", "role": "CSR", "system": "SCv2", "object": "Case", "notes": ""}
+    ]},
+    {"process": "5.3", "steps": [
+      {"no": "10", "step": "From the premise device quick view, check the AMI indicator, the capability group and the last communication date", "role": "CSR", "system": "SCv2", "object": "Premise workspace - device", "notes": ""},
+      {"no": "20", "step": "Start the meter ping (status query)", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_ami_ping", "notes": "Throttled: one ping per device per 15 minutes [confirm]"},
+      {"no": "30", "step": "S/4 AMI framework sends the status request to Sentryx and waits for the synchronous or asynchronous response", "role": "System", "system": "S/4HANA", "object": "AMI status query service", "notes": "Timeout returns 'no response'; not an error"},
+      {"no": "40", "step": "Sentryx returns endpoint status, valve state (where fitted) and last read", "role": "System", "system": "Sentryx", "object": "MDUS response", "notes": ""},
+      {"no": "50", "step": "Display result and history of recent pings and events to the agent", "role": "System", "system": "SCv2", "object": "AMI history view", "notes": ""},
+      {"no": "60", "step": "If the endpoint does not respond after the retry, raise an AMI communication-failure case / BPEM for Metering; do not create a field order until Metering has triaged", "role": "CSR", "system": "S/4HANA", "object": "BPEM (AMI communication)", "notes": "Mass loss of communication is handled by AMI storm mode, not per customer"},
+      {"no": "70", "step": "Record the outcome on the interaction", "role": "System", "system": "SCv2", "object": "Timeline", "notes": ""}
+    ]},
+    {"process": "5.4", "steps": [
+      {"no": "10", "step": "Customer pays the amount required for reconnection (agent, IVR, portal, pay station)", "role": "Customer", "system": "S/4HANA", "object": "FI-CA payment", "notes": "Payment posted in real time from the channel"},
+      {"no": "20", "step": "S/4 checks dunning and disconnection document; if the reconnection condition is met, the reconnection is proposed", "role": "System", "system": "S/4HANA", "object": "Disconnection document / reconnection", "notes": "Only when the document status is 'disconnection carried out'"},
+      {"no": "30", "step": "If the agent handles the call, open the Disconnection Documents tab and trigger AMI Remote Reconnect", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_ami", "notes": "Agent confirms that someone is on site and fixtures are closed (safety script)"},
+      {"no": "40", "step": "S/4 creates the reconnection order and sends the valve-open command to Sentryx through the standard AMI services", "role": "System", "system": "S/4HANA", "object": "AMI remote connect", "notes": ""},
+      {"no": "50", "step": "Sentryx confirms valve open and returns a reconnection read", "role": "System", "system": "Sentryx", "object": "Command confirmation", "notes": ""},
+      {"no": "60", "step": "S/4 completes the reconnection, stores the read and updates the disconnection document", "role": "System", "system": "S/4HANA", "object": "Disconnection document", "notes": ""},
+      {"no": "70", "step": "If the command fails or times out after retry, a reconnect field order (order code TO-RECON, priority 1) is created automatically for Clevest", "role": "System", "system": "S/4HANA", "object": "PM order", "notes": "Same-day reconnection commitment [confirm hours]"},
+      {"no": "80", "step": "Notify the customer that service is restored (SMS / e-mail / IVR outbound)", "role": "System", "system": "SCv2", "object": "Autoflow notification", "notes": ""},
+      {"no": "90", "step": "Agent closes the case; reconnection fee posted as per fee schedule", "role": "CSR", "system": "S/4HANA", "object": "FI-CA charge", "notes": "After-hours fee applies after cut-off time [confirm]"}
+    ]},
+    {"process": "5.5", "steps": [
+      {"no": "10", "step": "Sentryx detects leak / continuous flow / reverse flow / tamper and sends the event", "role": "System", "system": "Sentryx", "object": "Meter event", "notes": ""},
+      {"no": "20", "step": "S/4 AMI event handling maps the event code and filters duplicates within the suppression window", "role": "System", "system": "S/4HANA", "object": "AMI event / BPEM case", "notes": "Suppression window 72 hours per device and event type [confirm]"},
+      {"no": "30", "step": "BPEM case created for Metering with device, premise and event duration", "role": "System", "system": "S/4HANA", "object": "BPEM", "notes": ""},
+      {"no": "40", "step": "Integration Suite creates an SCv2 case (type Leak / High Usage) and links it to the account", "role": "System", "system": "Integration Suite", "object": "Case API", "notes": ""},
+      {"no": "50", "step": "Customer is notified through the preferred channel with self-check advice", "role": "System", "system": "SCv2", "object": "Autoflow + template", "notes": "Only customers who have given consent for alerts"},
+      {"no": "60", "step": "If flow continues past the threshold, or a customer calls back, the agent reviews hourly usage and decides: customer-side leak (advice / leak adjustment case), or meter-side (field order)", "role": "CSR", "system": "SCv2", "object": "Case", "notes": "Leak adjustment follows BPD-04"},
+      {"no": "70", "step": "Create a leak-check service order (LC-CUST) when a field visit is needed", "role": "CSR", "system": "SCv2", "object": "Service order", "notes": "Hands over to 8.1"},
+      {"no": "80", "step": "Close BPEM and case when flow returns to normal or the order is completed", "role": "Back office", "system": "S/4HANA", "object": "BPEM close", "notes": "Auto-close when three consecutive days show no continuous flow [confirm]"}
+    ]},
+    {"process": "5.6", "steps": [
+      {"no": "10", "step": "Meter reading results that fail validation are held as implausible", "role": "System", "system": "S/4HANA", "object": "Meter reading result", "notes": ""},
+      {"no": "20", "step": "Implausible-read count and BPEM visible on the premise card for agents", "role": "System", "system": "SCv2", "object": "Premise card", "notes": ""},
+      {"no": "30", "step": "Meter reading analyst reviews the read with AMI history and decides: accept, correct, estimate, or re-read", "role": "Back office", "system": "S/4HANA", "object": "EL27 / Fiori implausible readings", "notes": ""},
+      {"no": "40", "step": "For AMI meters, request an on-demand read from Sentryx before sending anyone to the field", "role": "Back office", "system": "S/4HANA", "object": "AMI on-demand read", "notes": "AMI-first rule"},
+      {"no": "50", "step": "If a field re-read is needed, create a re-read order (MR-REREAD) with the expected range in the notes", "role": "Back office", "system": "S/4HANA", "object": "PM order", "notes": ""},
+      {"no": "60", "step": "If the meter is suspected faulty (stopped, running slow, register mismatch), create a meter test / exchange order (MT-TEST or MX-EXCH)", "role": "Back office", "system": "S/4HANA", "object": "PM order", "notes": "Customer-requested meter test may carry a fee refunded if the meter tests outside tolerance [confirm]"},
+      {"no": "70", "step": "Field result and test result are posted; the read is released for billing or a bill correction case is opened", "role": "Back office", "system": "S/4HANA", "object": "Meter read / BPEM close", "notes": ""},
+      {"no": "80", "step": "Customer informed of meter test result by letter (letter type Meter Test Result)", "role": "System", "system": "S/4HANA", "object": "Output management", "notes": "BPD-08 9.1"}
+    ]},
+    {"process": "8.1", "steps": [
+      {"no": "10", "step": "Receive the request (phone, e-mail, portal, IVR, internal) and identify the customer and premise; if the requester is not a customer, capture name, phone and location only", "role": "CSR", "system": "SCv2", "object": "Case / Customer Hub", "notes": "Location-only orders need city + ZIP to derive the service district"},
+      {"no": "20", "step": "Check for open orders of the same code at the premise and for an active main-break / service-interruption event covering the location", "role": "CSR", "system": "SCv2", "object": "Service orders list / event alert", "notes": "Duplicate check prevents a second truck roll"},
+      {"no": "30", "step": "Where possible solve remotely first (AMI ping, on-demand read, remote reconnect, advice)", "role": "CSR", "system": "SCv2", "object": "AMI services", "notes": ""},
+      {"no": "40", "step": "Create the service order from the case: choose the order code, enter preferred date / time window, access instructions and hazard notes", "role": "CSR", "system": "SCv2", "object": "Service order", "notes": "Order code is mandatory; access and hazard notes are separate note types"},
+      {"no": "50", "step": "Add chargeable service product where the code requires it (e.g. after-hours turn-on, customer-requested meter test) and inform the customer of the fee", "role": "CSR", "system": "SCv2", "object": "Service order item (product)", "notes": "Fee schedule [confirm]"},
+      {"no": "60", "step": "Release the order; SCv2 sends it to S/4 through the service-order integration", "role": "System", "system": "Integration Suite", "object": "API_SERVICE_ORDER_SRV", "notes": "NNWW extension maps premise, installation and device"},
+      {"no": "70", "step": "S/4 creates the maintenance service order and PM order: order code sets order type, maintenance activity type, work center, priority and reference object (premise functional location or meter equipment)", "role": "System", "system": "S/4HANA", "object": "Maintenance service order / PM order (IW33)", "notes": "Premise is translated to its device location / functional location"},
+      {"no": "80", "step": "If creation fails, the error is returned to SCv2 and a monitoring alert / BPEM is raised for the back office; the case stays open", "role": "System", "system": "S/4HANA", "object": "BPEM / Integration Suite alert", "notes": ""},
+      {"no": "90", "step": "Order number is returned to SCv2 and given to the customer as reference", "role": "System", "system": "SCv2", "object": "Service order ID", "notes": ""},
+      {"no": "100", "step": "Customer contact is logged in S/4 and the interaction on the SCv2 timeline", "role": "System", "system": "S/4HANA", "object": "Customer contact / interaction", "notes": ""},
+      {"no": "110", "step": "Until the order is dispatched the agent may change date, time window and notes, or cancel with a reason; after dispatch only notes can be added and cancellation goes to the dispatcher", "role": "CSR", "system": "SCv2", "object": "Service order change / cancel", "notes": "Hands over to 8.2"}
+    ]},
+    {"process": "8.2", "steps": [
+      {"no": "10", "step": "PM order is released and sent to Clevest with location, meter, task, priority, window, access and hazard notes", "role": "System", "system": "Integration Suite", "object": "PM order to Clevest iFlow", "notes": "Main / hydrant / valve work goes to Cityworks instead"},
+      {"no": "20", "step": "Dispatcher schedules and assigns the order to a technician by skill and district; status 'Dispatched' returned", "role": "Dispatcher", "system": "Clevest", "object": "Schedule", "notes": ""},
+      {"no": "30", "step": "Technician goes en route and on site; status updates flow back to S/4", "role": "Field technician", "system": "Clevest", "object": "Mobile order", "notes": ""},
+      {"no": "40", "step": "Technician performs the work and records completion code, readings, device changes, photos and remarks", "role": "Field technician", "system": "Clevest", "object": "Completion", "notes": "Device changes post meter exchange / install / remove in S/4"},
+      {"no": "50", "step": "If work cannot be done, technician records a not-completed reason (no access, dog, curb stop inoperable, customer not home, unsafe)", "role": "Field technician", "system": "Clevest", "object": "Not-completed code", "notes": "Never complete an order without work and without a reason"},
+      {"no": "60", "step": "S/4 posts completion: confirms and technically completes the PM order, posts reads and device changes, updates the maintenance service order", "role": "System", "system": "S/4HANA", "object": "PM order completion / confirmation", "notes": ""},
+      {"no": "70", "step": "Status and completion notes replicate to the SCv2 service order", "role": "System", "system": "Integration Suite", "object": "ServiceOrderNotification_Out", "notes": ""},
+      {"no": "80", "step": "Not-completed orders create a follow-up task for the case owner to contact the customer and re-issue with the same priority (not to the back of the queue)", "role": "System", "system": "SCv2", "object": "Autoflow task", "notes": "Re-issue keeps the original request date for KPI purposes"},
+      {"no": "90", "step": "Follow-up work (e.g. customer-side leak found, service line repair, turn-on after plumber repair) is generated as a new linked order", "role": "Back office", "system": "S/4HANA", "object": "Follow-up PM order", "notes": "Automatic 'turn-on after repair' follow-up after X days [confirm]"},
+      {"no": "100", "step": "Chargeable items are billed to the contract account", "role": "System", "system": "S/4HANA", "object": "FI-CA posting", "notes": ""}
+    ]},
+    {"process": "8.5", "steps": [
+      {"no": "10", "step": "Each status change on the PM order (dispatched, en route, on site, completed, not completed, cancelled) updates the maintenance service order user status", "role": "System", "system": "S/4HANA", "object": "User status profile", "notes": ""},
+      {"no": "20", "step": "S/4 sends the service order notification to SCv2", "role": "System", "system": "Integration Suite", "object": "ServiceOrderNotification_Out", "notes": ""},
+      {"no": "30", "step": "SCv2 service order status is updated and shown in the customer's order list", "role": "System", "system": "SCv2", "object": "Service order", "notes": ""},
+      {"no": "40", "step": "Autoflow updates the linked case (status, note) and, for customer-facing statuses, sends an e-mail / SMS based on preferences", "role": "System", "system": "SCv2", "object": "Autoflow rule", "notes": "Customer messages on Dispatched (appointment), En route (optional), Completed, Not completed"},
+      {"no": "50", "step": "The same status is exposed to SEW portal and IVR so the customer can check it without calling", "role": "System", "system": "SEW", "object": "Order status API", "notes": ""},
+      {"no": "60", "step": "Agent reads field completion notes in the SCv2 order when the customer calls", "role": "CSR", "system": "SCv2", "object": "Service order notes", "notes": "Removes the need to phone the dispatcher"},
+      {"no": "70", "step": "When all orders on a case are closed, the case is set to Resolved and a satisfaction survey is sent [confirm]", "role": "System", "system": "SCv2", "object": "Case autoflow / survey", "notes": ""}
+    ]},
+    {"process": "10.2", "steps": [
+      {"no": "10", "step": "Developer, builder or owner requests new water service / meter set / service upgrade (phone, portal form, counter)", "role": "Customer", "system": "SCv2", "object": "Case (New Service intake)", "notes": ""},
+      {"no": "20", "step": "Capture applicant, parcel / address, meter size requested, fire line, irrigation, plans and permit numbers; attach documents", "role": "CSR", "system": "SCv2", "object": "Case + attachments", "notes": "Premise may not exist yet"},
+      {"no": "30", "step": "Engineering / New Services reviews and quotes connection and capacity fees", "role": "Back office", "system": "SCv2", "object": "Case approval", "notes": ""},
+      {"no": "40", "step": "On payment, create the chargeable new-connection service order (order code NS-TAP / NS-MSET)", "role": "Back office", "system": "SCv2", "object": "Service order", "notes": "Fees billed through FI-CA"},
+      {"no": "50", "step": "Create / complete technical master data (connection object, premise, device location) in S/4", "role": "Back office", "system": "S/4HANA", "object": "Connection object / premise (ES55 / ES60)", "notes": "Required before meter set"},
+      {"no": "60", "step": "S/4 PM order for the tap goes to Cityworks; meter-set order goes to Clevest", "role": "System", "system": "Integration Suite", "object": "PM order / Cityworks work order", "notes": ""},
+      {"no": "70", "step": "Completion posts meter installation and opening read; premise ready for move-in", "role": "System", "system": "S/4HANA", "object": "Device installation", "notes": "Links to BPD-02 move-in"},
+      {"no": "80", "step": "Status updates flow back to SCv2 and the applicant is notified", "role": "System", "system": "SCv2", "object": "Autoflow", "notes": ""}
+    ]},
+    {"process": "10.3", "steps": [
+      {"no": "10", "step": "Caller reports a main break, no water, low pressure, hydrant damage or water in the street (phone, IVR, portal, e-mail, 911 / city staff, NNWW crews)", "role": "Customer", "system": "SCv2", "object": "Case (Main break / service interruption)", "notes": "Hazard or flooding: IVR transfers immediately to an agent"},
+      {"no": "20", "step": "If the caller is a customer, confirm BP and premise; if not, record name, callback number and location (address, cross-streets, landmark)", "role": "CSR", "system": "SCv2", "object": "Case - location fields", "notes": "City + ZIP required for district derivation"},
+      {"no": "30", "step": "Check for an active interruption event (unplanned main break, planned shutdown, boil-water advisory) at the location", "role": "CSR", "system": "SCv2", "object": "Event alert on premise / area", "notes": "Event has priority over single reports"},
+      {"no": "40", "step": "If an event exists, link the case to it, give the caller the latest estimated restoration time and offer status notifications", "role": "CSR", "system": "SCv2", "object": "Case relationship / notification opt-in", "notes": "No new work order"},
+      {"no": "50", "step": "If no event exists, create the trouble order (order code MB-BREAK, NW-NOWATER or LP-PRESS) with priority 1 / 2", "role": "CSR", "system": "SCv2", "object": "Service order", "notes": "Low pressure at a single premise may be customer-side: offer checks first"},
+      {"no": "60", "step": "S/4 creates the PM order; main-break orders are routed to Cityworks, premise-level no-water / pressure checks to Clevest", "role": "System", "system": "S/4HANA", "object": "PM order", "notes": ""},
+      {"no": "70", "step": "Distribution confirms the break, defines the affected area (valves closed, premises affected) and sends the event with ERT", "role": "Field technician", "system": "Cityworks", "object": "Work order / event", "notes": ""},
+      {"no": "80", "step": "Integration Suite creates / updates the interruption event and the affected premise list; alerts appear on those premises in SCv2", "role": "System", "system": "Integration Suite", "object": "Event iFlow", "notes": "Premise list from GIS / valve isolation [confirm]"},
+      {"no": "90", "step": "Proactive notifications go to affected customers (start, ERT change, restored, boil-water notice / lifted) based on consent; suppression rules avoid duplicate messages", "role": "System", "system": "SCv2", "object": "Mass notification", "notes": "Quiet hours except for safety messages [confirm]"},
+      {"no": "100", "step": "IVR and portal play / show event status by premise or ZIP to deflect calls", "role": "System", "system": "IVR", "object": "Event status API", "notes": ""},
+      {"no": "110", "step": "On restoration, Cityworks completes the work order; S/4 and SCv2 orders and linked cases close automatically", "role": "System", "system": "S/4HANA", "object": "Order completion", "notes": ""},
+      {"no": "120", "step": "Supervisor reviews open trouble orders older than the SLA with the order list report and closes or escalates", "role": "Back office", "system": "S/4HANA", "object": "IW39 / Fiori order list", "notes": "Prevents orders left open after the break is fixed"}
+    ]}
+  ],
+  "business_rules": [
+    "The order code is mandatory and is the only thing the agent picks. It sets order type, maintenance activity type, work center, priority, reference-object type, notification type and whether a fee item is added.",
+    "AMI-first: remote ping, on-demand read or remote reconnect must be tried (or be clearly not possible) before a field order is created for an AMI meter.",
+    "Duplicate check: an order with the same order code cannot be created for a premise while one is open. The agent adds a note to the existing order instead.",
+    "Location-only orders (non-customer, cross-street) are allowed only for trouble codes (main break, hydrant, no water in street, leak in street). City and ZIP are mandatory to find the service district / maintenance plant.",
+    "Priority 1 (emergency: main break, no water, water in structure, reconnect after payment) must be dispatched within 1 hour, 24x7. Priority 2 the same business day. Priority 3 within 3 business days. Priority 4 by appointment [confirm].",
+    "Once an order is sent to the field, SCv2 users may only add notes. Changes to date or time and cancellations go to the dispatcher, who changes the order in Clevest / S/4.",
+    "A technician may not complete an order as 'Completed' without doing the work. Every incomplete order must carry a not-completed code and a remark, and is re-issued with its original priority and request date.",
+    "Several reports about the same break are linked to one interruption event. Customers get status from the event, not from individual orders.",
+    "Chargeable orders show the fee to the agent before release. The fee is billed only on completion and is waived automatically when the order is cancelled by NNWW or not completed through NNWW's fault.",
+    "Customer meter reads are accepted only with reading reasons 02, 09 and 10. An override of an implausible read needs a note and the lead role.",
+    "Customer-requested meter test: the fee is charged only if the meter tests within tolerance [confirm tolerance, e.g. AWWA accuracy limits].",
+    "Orders in third-party jurisdictions (sewer / solid waste) are not created in NNWW. The agent gives the partner agency's contact details (BPD-05 10.1)."
+  ],
+  "exceptions": [
+    {"exception": "Service order replication to S/4 fails", "trigger": "Integration Suite error or S/4 validation error (missing premise, no device location, invalid code)", "handling": "Error status on SCv2 order, alert to the integration support queue, BPEM for the Field Services back office. Case remains open until the order exists.", "owner": "Integration support / Field Services back office"},
+    {"exception": "Remote reconnect or disconnect command fails", "trigger": "Sentryx negative confirmation or timeout after retry", "handling": "Automatic fallback PM order to Clevest with priority 1, flagged 'AMI failed'", "owner": "Metering"},
+    {"exception": "Order not completed in field", "trigger": "Not-completed code returned from Clevest", "handling": "Autoflow task to the case owner. Customer contacted and order re-issued with the same priority.", "owner": "Customer Service"},
+    {"exception": "Premise or device mismatch found in field", "trigger": "Technician reports a different meter serial or crossed meters", "handling": "Technical master data correction BPEM. Billing hold on the affected contracts until corrected.", "owner": "Metering / Billing"},
+    {"exception": "Order left open after interruption restored", "trigger": "Trouble order open longer than the SLA while the event is closed", "handling": "Daily report and automatic close with reason 'Covered by event' after supervisor confirmation", "owner": "Distribution supervisor"},
+    {"exception": "Leak alert with no customer consent for notifications", "trigger": "AMI leak event on an account without alert consent", "handling": "Case created for outbound call or letter instead of SMS / e-mail", "owner": "Customer Service"},
+    {"exception": "Implausible customer read", "trigger": "Validation failure on save", "handling": "Agent re-confirms digits, then override with note or a re-read order", "owner": "Meter reading analyst"}
+  ],
+  "controls": [
+    {"control": "Mandatory order code and reference object", "type": "Preventive", "description": "The SCv2 order cannot be released without an order code, and S/4 rejects orders without a premise / functional location (except location-only trouble codes)."},
+    {"control": "Duplicate-order check", "type": "Preventive", "description": "Validation in SCv2 (or S/4 on create) blocks a second open order with the same code on the same premise."},
+    {"control": "Change restriction after dispatch", "type": "Preventive", "description": "Field-level authorisation: date, time and cancel are read-only in SCv2 once the status is Dispatched or later."},
+    {"control": "Not-completed reason required", "type": "Preventive", "description": "Clevest completion screen forces a not-completed code and a remark when the work was not done."},
+    {"control": "Aged open order review", "type": "Detective", "description": "Daily list of orders past their priority SLA and trouble orders open after the event closed; supervisor sign-off."},
+    {"control": "Read override review", "type": "Detective", "description": "Weekly report of meter reads saved with override, by user, checked by the meter reading lead."},
+    {"control": "Integration reconciliation", "type": "Detective", "description": "Daily count comparison of SCv2 service orders, S/4 maintenance service orders and Clevest orders created and completed."},
+    {"control": "Fee waiver approval", "type": "Corrective", "description": "Reversal of a service fee above the threshold needs approval (BPD-04 6.5)."}
+  ],
+  "reports": [
+    {"report": "Open field orders by priority, district and age", "purpose": "Backlog and SLA management", "frequency": "Real-time / daily", "audience": "Field Services dispatch, supervisors"},
+    {"report": "Orders not completed by reason", "purpose": "Find repeat access problems and training needs", "frequency": "Weekly", "audience": "Field Services, Customer Service"},
+    {"report": "Repeat truck rolls per premise (30 days)", "purpose": "First-time-fix rate", "frequency": "Monthly", "audience": "Field Services management"},
+    {"report": "Main-break events: reports, affected premises, restoration time", "purpose": "Operational and regulatory reporting of interruptions", "frequency": "Per event / monthly", "audience": "Distribution, Customer Service, management"},
+    {"report": "AMI leak alerts: created, notified, resolved, field visits", "purpose": "Leak program effectiveness", "frequency": "Weekly", "audience": "Metering, Customer Service"},
+    {"report": "Remote reconnect success rate and fallback orders", "purpose": "AMI command performance", "frequency": "Daily", "audience": "Metering"},
+    {"report": "Meter reads entered by agents and overrides", "purpose": "Read quality control", "frequency": "Weekly", "audience": "Meter reading lead"},
+    {"report": "Chargeable orders billed / waived", "purpose": "Revenue assurance of service fees", "frequency": "Monthly", "audience": "Billing, Finance"}
+  ],
+  "data_notes": [
+    "Order code catalog (about 25-35 codes) maintained once in S/4 and replicated / value-mapped to SCv2 service order types and item products.",
+    "Premise to device location / functional location mapping is needed for every active premise. The migration must create a functional location for each premise used as order reference.",
+    "District (maintenance plant / planning plant / planner group) derived from city + ZIP (+ pressure zone where available) in a mapping table [confirm source: GIS].",
+    "Separate note types: access instructions, hazard / safety (dog, confined space), customer remarks, field completion notes. Access and hazard notes also stored at premise level so they are reused.",
+    "Non-customer reporter stored as a contact on the case (name, phone, e-mail, preferred channel), not as a new BP.",
+    "Order history: open and future orders converted at go-live; completed legacy orders kept read-only for at least 24 months [confirm].",
+    "Volumes to size integration: estimated field orders per year and peak per day during main-break events [confirm from legacy]."
+  ],
+  "open_questions": [
+    "Final list of NNWW order codes and which ones are customer-facing in SCv2 versus back-office only.",
+    "Which work goes to Cityworks and which to Clevest (hydrant flushing, curb-stop repair, service-line leaks)?",
+    "Source of the affected-premise list for main breaks (GIS valve isolation trace, manual street list, pressure zone)?",
+    "Priority SLAs and after-hours coverage per order code; after-hours fee rules.",
+    "Should customers be able to pick appointment windows (portal / agent) from Clevest capacity, or only a preferred date?",
+    "Are boil-water advisories issued through SCv2 mass notification or a separate emergency notification tool?",
+    "Meter test tolerance, fee and refund rule; letter wording for meter test results.",
+    "Automatic follow-up orders (e.g. turn-on after customer repair): which codes and after how many days?"
+  ],
+  "sources_used": [
+    "BPD CIM-CS-05-Handle Request-Process Field Work Request v2.1.docx",
+    "BPD CIM-CS-04 Handle Trouble  Outage Contacts - Process Trouble Call v1.7.docx",
+    "7.1B CDD Manage Service Orders v1.5 (prov text)",
+    "Contract Management - Service Order Integration Design Spec V2.docx"
+  ]
+}

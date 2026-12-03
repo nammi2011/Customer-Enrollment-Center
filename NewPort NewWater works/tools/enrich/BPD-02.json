@@ -1,0 +1,228 @@
+{
+  "id": "BPD-02",
+  "overview_additions": [
+    "Move-in, move-out and transfer are executed by NNWW CSRs as guided procedures in the SAP Service Cloud V2 Utilities add-on (Moving In & Out card on the account / premise workspace). Every request is first run as a dry-run against S/4HANA, which returns validations, the proposed security deposit, eligible rate categories and the contract-account proposal; on submit S/4HANA creates the move-in document (EC50E), the move-out document (EC55) or both (transfer), the utility contracts and, where required, the field orders that Integration Suite hands to Clevest. The same S/4HANA move APIs are used by the SEW portal and the IVR for self-service start / stop requests, so business rules are enforced once, in S/4HANA (request exit and BRFplus), regardless of channel.",
+    "Water service is the lead division; sewer (Newport News, Hampton, HRSD) and solid-waste services are billed on the same contract account and must start and stop in step with water unless an approved exception exists. Because the add-on move wizard only lists installations of division categories 01, 02, 03 and 91, the handling of the sewer / solid-waste installations (automatic inclusion by S/4 request exit versus a separate category mapping) is a design decision tracked in process 4.5.",
+    "Meter readings for moves are taken from Mueller Sentryx AMI (daily register read delivered to the S/4 AMI framework) wherever available, so a field visit is only needed for a physical turn-on / turn-off, a non-communicating meter, a lock or a leak check. Owner / landlord allocation keeps rental units in the owner's name automatically after a tenant move-out, avoiding unnecessary shut-offs at vacant premises."
+  ],
+  "process_steps": [
+    {
+      "process": "4.1",
+      "steps": [
+        {"no": "10", "step": "Receive start-service request (phone via IVR hand-off, e-mail, SEW web form or walk-in) and authenticate the caller as the applicant or an authorised contact", "role": "CSR", "system": "SCv2", "object": "Live activity center, Customer verification guided flow", "notes": "Web and IVR requests arrive as SCv2 cases with the requested date and premise pre-filled"},
+        {"no": "20", "step": "Search the business partner; if none exists run duplicate check and create the BP (person or organisation) with ID, phone, e-mail and mailing address", "role": "CSR", "system": "SCv2", "object": "Account / BP replication to S/4HANA", "notes": "Duplicate check by name + phone / e-mail / tax ID; SSN or driver licence captured per NNWW identification policy [confirm]"},
+        {"no": "30", "step": "Search and open the premise (service address) and check current occupancy, open move-out, pending move-in, locks and whether the premise has been vacant / water off for more than the vacancy threshold", "role": "CSR", "system": "SCv2", "object": "Premise workspace, ISU object search", "notes": "Vacant > 30 days [confirm] triggers a turn-on field order with leak check instead of an AMI-read-only start"},
+        {"no": "40", "step": "Launch Move-In from the premise or account; enter the requested start date and select the installations (water, sewer, solid waste, irrigation) to be started", "role": "CSR", "system": "SCv2", "object": "Moving In & Out card – Move-In (isu_c4c_v2_move)", "notes": "Default date = today; back-dating limited by S/4 validation and add-on move settings"},
+        {"no": "50", "step": "Run the dry-run: S/4HANA validates dates, overlaps with an existing contract (automatic forced move-out of the prior occupant at move-in date minus one day), prior-debt / same-party-in rules and contract-account compatibility", "role": "System", "system": "S/4HANA", "object": "Move-in dry-run, request exit + BRFplus NNWW move rules", "notes": "Errors block submission; warnings are shown for CSR acknowledgement"},
+        {"no": "60", "step": "Confirm or change the proposed rate category per installation; only rates valid for the installation's billing class, meter size and customer class are offered", "role": "CSR", "system": "SCv2", "object": "Rate category value help (isu_c4c_v2_rate_category)", "notes": "Defaults to the rate last used at the installation; restricted rates (e.g. wholesale, fire line) require back-office case"},
+        {"no": "70", "step": "Select an existing contract account or create a new one inside the wizard (account class residential / commercial, invoice delivery, bill-to address, paperless option)", "role": "CSR", "system": "SCv2", "object": "Contract-account details (isu_c4c_v2_ca_details)", "notes": "Residential CA cannot be reused for a commercial installation and vice versa (BRFplus check)"},
+        {"no": "80", "step": "Review the security deposit proposed by S/4HANA from payment history / credit score; apply an exemption reason or adjust within the CSR tolerance", "role": "CSR", "system": "SCv2", "object": "Security deposit step (bp_security_dep); S/4 FPSEC1 request", "notes": "Exemption reasons from S/4 code list; deposit override above tolerance needs supervisor approval [confirm]"},
+        {"no": "90", "step": "Confirm account establishment fee (auto-assessed, waivable with reason) and read the start-of-service terms & conditions to the customer", "role": "CSR", "system": "SCv2", "object": "Terms & conditions step; S/4 fee posting", "notes": "Fee amount and after-hours surcharge per NNWW fee schedule [confirm]"},
+        {"no": "100", "step": "Review summary and submit; S/4HANA creates the move-in document, utility contracts, deposit request and fee posting and returns the document numbers", "role": "System", "system": "S/4HANA", "object": "EC50E move-in document, utility contract (EVER)", "notes": "Contract-account determination ID and joint-invoicing settings derived from CA category"},
+        {"no": "110", "step": "Determine field work: if the water is off, the premise was vacant beyond threshold or the meter does not communicate, create a turn-on / read order; otherwise the move-in read is taken from Sentryx for the start date", "role": "System", "system": "S/4HANA", "object": "Move-in reading (MR reason 06), PM/CS service order", "notes": "Order sent by Integration Suite to Clevest; billing block set if same-party-in or identity verification is pending"},
+        {"no": "120", "step": "Field technician completes the turn-on, confirms the read and records access notes (gate code, dog, meter pit condition); completion posts back to S/4 and updates the SCv2 timeline", "role": "Field technician", "system": "Clevest", "object": "Field order completion via Integration Suite", "notes": "Leak detected at turn-on triggers leak / high-usage case per BPD-03"},
+        {"no": "130", "step": "Send welcome / start-of-service confirmation (e-mail or letter) and SEW registration invitation; close the case and log the interaction", "role": "System", "system": "SCv2", "object": "Correspondence, interaction timeline", "notes": "Case auto-closes when S/4 confirms move-in and any turn-on order is completed"}
+      ]
+    },
+    {
+      "process": "4.5",
+      "steps": [
+        {"no": "10", "step": "During move-in / move-out dry-run S/4HANA identifies all installations at the premise, including sewer and solid-waste installations that the add-on wizard does not display", "role": "System", "system": "S/4HANA", "object": "Premise / installation structure, request exit", "notes": "Division categories outside 01/02/03/91 are hidden in the wizard"},
+        {"no": "20", "step": "Apply the jurisdiction rule: derive which of Newport News sewer, Hampton sewer, HRSD treatment and city solid-waste services apply from the premise's regional structure / jurisdiction attribute", "role": "System", "system": "S/4HANA", "object": "BRFplus jurisdiction decision table", "notes": "Jurisdiction held on premise or connection object [confirm field]"},
+        {"no": "30", "step": "Automatically add the dependent sewer / solid-waste installations to the move-in or move-out so they share the water start / stop date and contract account", "role": "System", "system": "S/4HANA", "object": "Move-in / move-out request exit", "notes": "Alternative: map those divisions to a displayed category so CSR sees them – decision pending with SAP"},
+        {"no": "40", "step": "Assign the default sewer / solid-waste rate categories linked to the water rate and customer class", "role": "System", "system": "S/4HANA", "object": "Rate category determination (BRFplus)", "notes": "Sewer billed on water consumption; solid waste as flat monthly charge [confirm]"},
+        {"no": "50", "step": "Show the CSR an information message listing the dependent services included so it can be explained to the customer", "role": "CSR", "system": "SCv2", "object": "Dry-run message list", "notes": "No manual action unless customer claims exemption"},
+        {"no": "60", "step": "Handle exemption requests (e.g. private septic, private hauler, irrigation-only meter without sewer) by creating a back-office case with evidence", "role": "CSR", "system": "SCv2", "object": "Case type Move request – service exemption", "notes": "Back office adjusts installations in S/4 after approval"},
+        {"no": "70", "step": "Back office verifies the exemption with the jurisdiction and ends / excludes the sewer or solid-waste contract", "role": "Back office", "system": "S/4HANA", "object": "Contract change / EC55 for single installation", "notes": "Evidence retained as case attachment"},
+        {"no": "80", "step": "Monthly reconciliation of active water contracts without matching sewer / solid-waste contracts by jurisdiction", "role": "Back office", "system": "S/4HANA", "object": "Move consistency report", "notes": "Feeds jurisdiction revenue remittance accuracy"}
+      ]
+    },
+    {
+      "process": "4.8",
+      "steps": [
+        {"no": "10", "step": "Receive rate change request (customer, field finding, audit, or change in use such as residential to commercial)", "role": "CSR", "system": "SCv2", "object": "Case – rate category change", "notes": "Source and justification recorded on case"},
+        {"no": "20", "step": "Open the Rate Category Change action for the contract and review the current rate and billing parameters", "role": "CSR", "system": "SCv2", "object": "ISU_C4C_V2_RATE_CATEGORY_CHG", "notes": ""},
+        {"no": "30", "step": "System proposes the effective date = start of the next unbilled period", "role": "System", "system": "S/4HANA", "object": "Next bill-period determination", "notes": "Only one rate category per bill period to keep the bill layout simple [confirm]"},
+        {"no": "40", "step": "Select the new rate; only rates open for enrolment, compatible with the installation billing class, meter size and division are listed", "role": "CSR", "system": "SCv2", "object": "Rate category value help", "notes": "Grandfathered and back-office-only rates are hidden"},
+        {"no": "50", "step": "S/4HANA validates: contract active and not moved out, date not in a billed period, rate valid for installation", "role": "System", "system": "S/4HANA", "object": "Rate change validation (BRFplus)", "notes": "Back-dated change is rejected at front office"},
+        {"no": "60", "step": "Submit; installation rate category is changed from the effective date", "role": "System", "system": "S/4HANA", "object": "Installation time slice (EG31 equivalent change)", "notes": ""},
+        {"no": "70", "step": "If change is back-dated, billing class must change, or no eligible rate is shown, route case to Billing back office", "role": "CSR", "system": "SCv2", "object": "Case routing – Billing", "notes": "Back office reverses / rebills and changes the rate"},
+        {"no": "80", "step": "Back office performs bill reversal, rate change and rebill, then closes the case with outcome", "role": "Back office", "system": "S/4HANA", "object": "EA13 / EA00, installation change", "notes": "Customer notified of adjustment"}
+      ]
+    },
+    {
+      "process": "4.2",
+      "steps": [
+        {"no": "10", "step": "Receive stop-service request (phone, SEW, IVR, e-mail) and authenticate the caller as account holder or authorised contact", "role": "CSR", "system": "SCv2", "object": "Customer verification", "notes": "Executor / power of attorney documentation required for deceased or incapacitated account holder"},
+        {"no": "20", "step": "Launch Move-Out from account or premise; only premises where the customer is currently moved in are offered", "role": "CSR", "system": "SCv2", "object": "Moving In & Out card – Move-Out", "notes": ""},
+        {"no": "30", "step": "Enter the move-out date and optional move-out reason; select installations to stop (all selected by default)", "role": "CSR", "system": "SCv2", "object": "Move-out reason code list", "notes": "Back-dating only for NNWW error or when the incoming occupant accepts responsibility from that date"},
+        {"no": "40", "step": "Choose reading method: estimate / Sentryx AMI read for the move-out date, or validate a customer-provided read", "role": "CSR", "system": "SCv2", "object": "Move-out reading estimate / validate", "notes": "AMI daily read is the default for communicating meters"},
+        {"no": "50", "step": "Capture forwarding (final bill) address and confirm contact details for the final bill and deposit refund", "role": "CSR", "system": "SCv2", "object": "BP address / CA bill-to address", "notes": "Premise address is not valid as final-bill address"},
+        {"no": "60", "step": "Run dry-run and submit; S/4HANA creates the move-out document, ends the contracts and schedules the final billing order", "role": "System", "system": "S/4HANA", "object": "EC55 move-out document, MR reason 03", "notes": "Contract end date = move-out date"},
+        {"no": "70", "step": "Determine field action: no turn-off if an owner allocation applies, a move-in exists for the next day or water is already off; otherwise create turn-off / lock order (non-pay history, vacant) or read-only order if AMI read missing", "role": "System", "system": "S/4HANA", "object": "Service order determination, Integration Suite to Clevest", "notes": "Default NNWW policy: leave water on at vacant premises unless requested [confirm]"},
+        {"no": "80", "step": "If an owner allocation (landlord agreement) exists, trigger automatic move-in of the owner from the day after move-out", "role": "System", "system": "S/4HANA", "object": "Owner allocation workflow (EC70/EC71 property)", "notes": "See process 4.6"},
+        {"no": "90", "step": "Final bill: bill and invoice from the move-out read; apply security deposit and credit balances; terminate budget billing and settle", "role": "System", "system": "S/4HANA", "object": "Final billing (EA00/EA10 mass run), FPSEC deposit application", "notes": "Instalment plans remain until end date or are accelerated per credit policy [confirm]"},
+        {"no": "100", "step": "Set final-account attributes on the contract account: remove ACH incoming payment method, switch to final-account dunning procedure and correspondence", "role": "System", "system": "S/4HANA", "object": "CA determination at move-out, FPL9 / FPVA", "notes": "Final-account dunning leads to collection agency handover per BPD collections"},
+        {"no": "110", "step": "Refund any remaining credit to the forwarding address or transfer it to another active account of the same BP", "role": "Back office", "system": "S/4HANA", "object": "FPY1 payment run / transfer posting", "notes": "Transfer preferred when an active account exists"},
+        {"no": "120", "step": "Send move-out confirmation, log interaction and close case", "role": "System", "system": "SCv2", "object": "Correspondence, interaction timeline", "notes": ""}
+      ]
+    },
+    {
+      "process": "4.3",
+      "steps": [
+        {"no": "10", "step": "Customer requests to stop at the current premise and start at a new premise within the NNWW service area; authenticate caller", "role": "CSR", "system": "SCv2", "object": "Customer verification", "notes": ""},
+        {"no": "20", "step": "Launch Transfer from the account; select the from-premise installations and the to-premise", "role": "CSR", "system": "SCv2", "object": "Transfer wizard", "notes": "Gap or overlap days allowed; overlap supported (customer responsible at both)"},
+        {"no": "30", "step": "Enter move-out date at old premise and move-in date at new premise; choose reading method for the old meter", "role": "CSR", "system": "SCv2", "object": "Transfer – dates and readings", "notes": ""},
+        {"no": "40", "step": "Confirm rate category and dependent sewer / solid-waste services for the new premise (jurisdiction may differ)", "role": "CSR", "system": "SCv2", "object": "Rate category / service list", "notes": "Jurisdiction rules of process 4.5 apply to the new premise"},
+        {"no": "50", "step": "Choose to keep the existing contract account (default when class matches) or create a new one", "role": "CSR", "system": "SCv2", "object": "CA selection", "notes": "Keeping the CA keeps payment method and paperless preference"},
+        {"no": "60", "step": "Transfer the existing cash security deposit to the new contract; system proposes additional deposit only if risk class changed", "role": "System", "system": "S/4HANA", "object": "isu_c4c_v2_transfer_sec, FPSEC", "notes": ""},
+        {"no": "70", "step": "Dry-run and submit; S/4HANA creates move-out and move-in documents in one transaction", "role": "System", "system": "S/4HANA", "object": "EC55 + EC50E via transfer API", "notes": "Account establishment fee waived on transfer [confirm]"},
+        {"no": "80", "step": "Create field orders as needed at either premise and final bill the old contracts; open balance at old premise stays on the retained CA", "role": "System", "system": "S/4HANA", "object": "Service order to Clevest, final billing", "notes": ""},
+        {"no": "90", "step": "Send transfer confirmation and close case", "role": "System", "system": "SCv2", "object": "Correspondence", "notes": ""}
+      ]
+    },
+    {
+      "process": "4.4",
+      "steps": [
+        {"no": "10", "step": "Receive request to change the move-in / move-out date or to cancel a move (customer change of plans, wrong premise, duplicate)", "role": "CSR", "system": "SCv2", "object": "Moving In & Out card – move history", "notes": ""},
+        {"no": "20", "step": "Check dependencies: later move-in or move-out at the same installation, final bill issued, invoices already posted, open field orders", "role": "CSR", "system": "SCv2", "object": "Premise / contract view", "notes": "An overlapping later move must be reversed first"},
+        {"no": "30", "step": "Select Change Date or Reverse and enter the new date / reason", "role": "CSR", "system": "SCv2", "object": "Move-in / move-out date change, reversal", "notes": "Migrated contracts cannot be changed from SCv2 – route to back office"},
+        {"no": "40", "step": "S/4HANA validates: new move-in date after prior move-out; new move-out date after move-in and before next occupant; billed periods require reversal", "role": "System", "system": "S/4HANA", "object": "Move date change validations", "notes": "Front office may reverse at most one billed period automatically [confirm]; older corrections go to back office"},
+        {"no": "50", "step": "If a billed period is affected, reverse the invoice / bill automatically within tolerance, otherwise create a billing back-office case", "role": "System", "system": "S/4HANA", "object": "Invoice / billing reversal (EA13 / EA20)", "notes": ""},
+        {"no": "60", "step": "Execute the change or reversal; deposit request, fees and budget billing linked to the move are cancelled or re-dated", "role": "System", "system": "S/4HANA", "object": "Move-in / move-out document change or reversal", "notes": "A forced-out prior occupant is NOT reinstated automatically when a move-in is reversed"},
+        {"no": "70", "step": "Align field orders: future order re-dated or cancelled automatically; same-day or past orders flagged for CSR review", "role": "System", "system": "Integration Suite", "object": "Service order update to Clevest", "notes": "See date-change matrix in business rules"},
+        {"no": "80", "step": "Re-check mailing / final-bill address and inform the customer of billing impact", "role": "CSR", "system": "SCv2", "object": "BP / CA address", "notes": "Date-change screens do not show the mailing address"},
+        {"no": "90", "step": "Log reason and outcome on interaction; close case", "role": "CSR", "system": "SCv2", "object": "Interaction / case", "notes": ""}
+      ]
+    },
+    {
+      "process": "4.6",
+      "steps": [
+        {"no": "10", "step": "Receive signed landlord (owner) agreement from property owner or manager via SEW upload, e-mail or mail", "role": "Customer", "system": "SEW", "object": "Case – landlord agreement", "notes": "Agreement lists premises / units and owner contact"},
+        {"no": "20", "step": "Validate owner identity and ownership; create or find the owner BP and a dedicated owner contract account", "role": "Back office", "system": "SCv2", "object": "BP / CA create", "notes": "One CA per property object"},
+        {"no": "30", "step": "Create the property (owner allocation) in S/4HANA with reference object (connection object, premise or installation), key date, owner, CA, validity period and create-event flag", "role": "Back office", "system": "S/4HANA", "object": "Property / owner allocation (EC70 / EC71; ES51–ES54) via deep link from SCv2", "notes": "Connection object reference used for apartment complexes"},
+        {"no": "40", "step": "Optionally store owner's preferred rate category as installation fact for owner periods", "role": "Back office", "system": "S/4HANA", "object": "Installation fact", "notes": "If blank, the last tenant rate is used"},
+        {"no": "50", "step": "Tenant move-out raises the property event; the workflow creates the owner move-in from the day after move-out unless a new tenant move-in exists for that day", "role": "System", "system": "S/4HANA", "object": "Owner allocation workflow, EC50E", "notes": "No turn-off field order is created"},
+        {"no": "60", "step": "If the tenant was moved out for non-payment, do not move owner in automatically; create a case for back-office decision", "role": "System", "system": "S/4HANA", "object": "BPEM case – owner allocation exception", "notes": ""},
+        {"no": "70", "step": "Workflow errors (locked contract, missing CA) create a BPEM case; back office completes the owner move-in manually", "role": "Back office", "system": "S/4HANA", "object": "BPEM worklist", "notes": ""},
+        {"no": "80", "step": "Notify owner of automatic move-in (letter / e-mail per preference) and show owner on premise workspace", "role": "System", "system": "SCv2", "object": "Correspondence; premise workspace owner display", "notes": ""},
+        {"no": "90", "step": "Maintain or cancel the agreement on owner request (add / remove units, change CA, end validity)", "role": "Back office", "system": "S/4HANA", "object": "Property change / reverse", "notes": "Cancellation letter sent to owner"},
+        {"no": "100", "step": "Monthly review of vacant premises without owner allocation and with consumption (unauthorised use)", "role": "Back office", "system": "S/4HANA", "object": "Vacant-consumption report (Sentryx AMI)", "notes": "Consumption on vacant premise > threshold creates investigation case"}
+      ]
+    },
+    {
+      "process": "4.7",
+      "steps": [
+        {"no": "10", "step": "Receive hydrant meter request (contractor), bankruptcy notice, or mass move file (e.g. apartment conversion, portfolio sale, annexation)", "role": "CSR", "system": "SCv2", "object": "Case – special move request", "notes": "Case tracks request end to end"},
+        {"no": "20", "step": "Hydrant meter: create / find contractor BP and CA, collect hydrant meter deposit and permit data", "role": "Back office", "system": "S/4HANA", "object": "BP, CA, security deposit", "notes": "Hydrant meter deposit amount per NNWW fee schedule [confirm]"},
+        {"no": "30", "step": "Hydrant meter: issue meter, install on hydrant location (device location for hydrant) and move contractor in with hydrant rate", "role": "Field technician", "system": "Clevest", "object": "Device installation, EC50E", "notes": "Periodic reads by contractor report or AMI"},
+        {"no": "40", "step": "Hydrant meter: on return, remove meter, final read, move-out and final bill; apply deposit", "role": "Back office", "system": "S/4HANA", "object": "Device removal, EC55, final bill", "notes": ""},
+        {"no": "50", "step": "Bankruptcy: on petition date, move the customer out of pre-petition contracts and move back in on post-petition contracts with a new CA so balances are segregated", "role": "Back office", "system": "S/4HANA", "object": "EC55 + EC50E same day-plus-one; new CA", "notes": "No field order; post-petition deposit may be requested within legal limits [confirm]"},
+        {"no": "60", "step": "Mass moves: load staging file (BP, premise, dates, CA) validated in Integration Suite", "role": "Back office", "system": "Integration Suite", "object": "Staging file / validation iFlow", "notes": ""},
+        {"no": "70", "step": "Execute mass move-in / move-out through the standard move APIs in S/4HANA, with dry-run first", "role": "System", "system": "S/4HANA", "object": "Move APIs (batch)", "notes": "Error records returned to back office"},
+        {"no": "80", "step": "Correct and re-process errors; confirm counts and close the case", "role": "Back office", "system": "SCv2", "object": "Case update", "notes": ""}
+      ]
+    }
+  ],
+  "business_rules": [
+    "A move-in and a move-out for the same installation cannot fall on the same day; the incoming customer starts the day after the outgoing customer's move-out.",
+    "If the premise is still occupied and no move-out exists, the move-in automatically forces out the current customer with move-out date = move-in date minus one day; the CSR must tell the new customer that the prior customer is billed for the whole move-out day.",
+    "Normal move days are NNWW business days; weekend / holiday starts that need a field visit are accepted only on exception after dispatch confirms capacity [confirm].",
+    "Move-in date defaults to today; future dates allowed up to 60 days [confirm]; back-dating is allowed only into unbilled periods, or one billed period with automatic reversal; older corrections go to the Billing back office.",
+    "Move-out back-dating is only permitted for an NNWW error or when the incoming occupant accepts responsibility from that date.",
+    "Rate categories offered at move-in and rate change are filtered: open for enrolment (not grandfathered), front-office eligible, compatible with meter size / division, and compatible with installation billing class.",
+    "Rate category defaults to the rate last billed at the installation; CSR must confirm it with the customer.",
+    "Only one rate category per bill period; front-office rate changes are effective from the next unbilled period; back-dated rate changes are handled by back office.",
+    "A residential contract account cannot be reused for a commercial installation and vice versa (validated in BRFplus at the contract-account step).",
+    "Security deposit is proposed by S/4HANA from payment history / credit score for water, sewer and solid-waste installations combined; no deposit is proposed for customers with good payment history at NNWW in the last 24 months [confirm].",
+    "Deposit waivers require an exemption reason from the S/4 code list; overrides are logged and reported.",
+    "Account establishment fee is assessed on every move-in except transfer and owner-allocation move-ins; it can be waived only as a whole, with a reason [confirm amounts].",
+    "Same-party-in check: if the prior occupant left with unpaid debt, was shut off for non-payment in the last 90 days, or the premise had repeated move-ins in 12 months, a billing block is set, no turn-on order is created and a Credit case is raised [confirm criteria].",
+    "Sewer and solid-waste services start and stop with water on the same contract account unless an approved exemption exists.",
+    "At move-out, ACH incoming payment method is removed and the final-account dunning procedure is set on the contract account once no active contract remains.",
+    "Security deposit is applied to the final bill; remaining credit is transferred to another active account of the same BP or refunded to the forwarding address.",
+    "Budget billing plans terminate at final billing with true-up; instalment plans remain active until their end date or are accelerated per credit policy [confirm].",
+    "A turn-off order is not created when an owner allocation exists, a move-in exists for the next day, or the water is already off.",
+    "Owner auto move-in is not triggered when the tenant was moved out for non-payment.",
+    "Reversing a move-in does not reinstate a forced-out prior customer; the CSR must decide and re-create the prior contract if needed.",
+    "A move-out can only be reversed if no subsequent contract exists at the installation; a later move-in must be reversed first.",
+    "Date-change / reversal field-order matrix: future→future re-dates the open order automatically; future→past or same-day moves the order to next working day or creates an immediate order; any change where the old date is today or in the past requires CSR review because work may already be done.",
+    "Migrated contracts cannot be changed or reversed from SCv2; a back-office case is required.",
+    "Move-in, move-out and transfer requests are processed only for the account holder, an authorised contact on the BP, or a person with documented legal authority (executor, power of attorney)."
+  ],
+  "exceptions": [
+    {"exception": "Premise / technical master data not found (new construction)", "trigger": "Customer requests service at an address with no premise or installation in S/4", "handling": "Create case to New Service / Engineering; move-in created after premise, installation and meter are set up", "owner": "New Service team"},
+    {"exception": "Same party in suspected", "trigger": "Move-in rule detects prior-occupant debt / shut-off / repeated moves", "handling": "Move-in created with billing block, no turn-on order; Credit investigates and either removes block and releases turn-on or reverses move-in", "owner": "Credit & Collections"},
+    {"exception": "Identity verification failed", "trigger": "Applicant cannot be verified (ID mismatch, invalid SSN)", "handling": "Move-in held with billing block; verification case to Credit; turn-on released after documents received", "owner": "Credit & Collections"},
+    {"exception": "Back-dated move beyond front-office tolerance", "trigger": "Move date change / reversal requires reversing more than one billed period", "handling": "Billing case; back office reverses bills and performs the change", "owner": "Billing"},
+    {"exception": "Back-dated or restricted rate change", "trigger": "Rate change into billed period, billing-class change, or no eligible rate shown", "handling": "Billing case; back office adjusts bills and changes the rate / billing class, field verification if needed", "owner": "Billing"},
+    {"exception": "Non-cash deposit requested", "trigger": "Commercial customer offers letter of credit / surety bond", "handling": "Move-in completed with cash deposit request; Credit replaces with non-cash security when document received", "owner": "Credit & Collections"},
+    {"exception": "Sewer / solid-waste exemption", "trigger": "Customer claims septic, private hauler or irrigation-only use", "handling": "Case to back office with evidence; installation excluded after jurisdiction confirmation", "owner": "Billing"},
+    {"exception": "Collective / joint billing requested at move-in", "trigger": "Customer wants move-in added to a collective account", "handling": "Complete move-in on new CA; case to Billing to set up collective relationship", "owner": "Billing"},
+    {"exception": "Move volume exceeds front-office limit", "trigger": "Customer requests more than 6 moves in one contact [confirm] or queues high", "handling": "Case to offline support team, who complete the moves and call back", "owner": "Customer Service back office"},
+    {"exception": "Owner allocation workflow error", "trigger": "Automatic owner move-in fails (locked contract, missing CA, overlapping move)", "handling": "BPEM case; back office performs manual owner move-in", "owner": "Customer Service back office"},
+    {"exception": "Owner move-in blocked after non-pay move-out", "trigger": "Tenant move-out reason = non-payment at property with owner allocation", "handling": "Case to back office to contact owner; owner move-in only on request", "owner": "Customer Service back office"},
+    {"exception": "Field order not completed", "trigger": "Turn-on / turn-off / read order returned incomplete (no access, leak, damaged meter box)", "handling": "Clevest completion code creates follow-up case; CSR reschedules or back office decides", "owner": "Field Services"},
+    {"exception": "Meter not communicating at move date", "trigger": "No Sentryx register read for move date", "handling": "Estimated read used and flagged; read order created if estimate not acceptable", "owner": "Meter data management"},
+    {"exception": "Move dry-run / API error", "trigger": "S/4 returns error on submit or mass move (replication, lock)", "handling": "CSR retries; persistent errors logged by Integration Suite monitoring and handled by support", "owner": "IT application support"}
+  ],
+  "controls": [
+    {"control": "Caller authorisation before move", "type": "Preventive", "description": "Move requests are processed only after verifying the caller is the account holder, an authorised contact or holds documented legal authority; verification outcome logged on interaction."},
+    {"control": "Call quality review", "type": "Detective", "description": "Quality team samples move-in / move-out calls monthly (e.g. 5 per agent [confirm]) to confirm caller verification and disclosure of forced-out-day responsibility."},
+    {"control": "Contract account / installation class validation", "type": "Preventive", "description": "BRFplus blocks reuse of a residential CA for commercial installation and vice versa."},
+    {"control": "Same-party-in billing block", "type": "Preventive", "description": "Automatic billing block and no turn-on when prior-debt rules are met until Credit clears the case."},
+    {"control": "Deposit waiver / override reporting", "type": "Detective", "description": "Weekly report of deposits waived or reduced by user and reason, reviewed by Credit supervisor."},
+    {"control": "Fee waiver reporting", "type": "Detective", "description": "Weekly report of waived account establishment fees by user and reason."},
+    {"control": "Move replication error monitoring", "type": "Detective", "description": "Integration Suite / S/4 error queue for BP, CA and move documents reviewed daily; errors older than 2 business days escalated."},
+    {"control": "Automatic field-order determination", "type": "Preventive", "description": "Turn-on / turn-off / read orders are created by rules, not manually, ensuring every move needing field work is dispatched."},
+    {"control": "Billed-period protection", "type": "Preventive", "description": "Back-dated moves into billed periods beyond tolerance are rejected at front office and require back-office reversal."},
+    {"control": "Vacant premise consumption", "type": "Detective", "description": "Consumption on premises without an active contract or owner allocation is reported from AMI and investigated."},
+    {"control": "Sewer / solid-waste consistency", "type": "Detective", "description": "Monthly report of water contracts without matching dependent services by jurisdiction."}
+  ],
+  "reports": [
+    {"report": "Daily move-in / move-out volume by channel", "purpose": "Workload and channel adoption (CSR, SEW, IVR)", "frequency": "Daily", "audience": "Customer Service management"},
+    {"report": "Pending moves with open field orders", "purpose": "Ensure starts / stops due today have dispatched orders", "frequency": "Daily", "audience": "Dispatch, Customer Service"},
+    {"report": "Moves with billing block (same party in / identity)", "purpose": "Ageing of held move-ins", "frequency": "Daily", "audience": "Credit & Collections"},
+    {"report": "Deposit and fee waivers by user", "purpose": "Monitor overrides", "frequency": "Weekly", "audience": "Credit supervisor, Customer Service supervisor"},
+    {"report": "Forced move-outs", "purpose": "Review prior occupants moved out by incoming customers", "frequency": "Weekly", "audience": "Customer Service back office"},
+    {"report": "Final accounts not billed within X days of move-out", "purpose": "Final bill timeliness", "frequency": "Daily", "audience": "Billing"},
+    {"report": "Vacant premises with consumption", "purpose": "Unauthorised use / leak detection", "frequency": "Weekly", "audience": "Revenue protection, Field Services"},
+    {"report": "Owner allocation activity (auto move-ins, errors)", "purpose": "Monitor landlord workflow", "frequency": "Weekly", "audience": "Customer Service back office"},
+    {"report": "Water vs sewer / solid-waste consistency by jurisdiction", "purpose": "Remittance accuracy to Newport News, Hampton, HRSD", "frequency": "Monthly", "audience": "Billing, Finance"},
+    {"report": "Move date changes and reversals", "purpose": "Error and rework analysis", "frequency": "Monthly", "audience": "Customer Service management"}
+  ],
+  "data_notes": [
+    "Contract account category (residential / commercial / owner / hydrant / final) drives payment terms, dunning procedure and CA determination ID at move-in.",
+    "Premise must carry the jurisdiction attribute (Newport News, Hampton, York County, James City County, HRSD area) used to derive dependent sewer / solid-waste services [confirm field and values].",
+    "Installation billing class (residential, commercial, industrial, municipal, fire line, irrigation, hydrant) is the key for rate filtering.",
+    "Move-out reasons and security-deposit exemption reasons are S/4 code lists replicated to SCv2 via code-list import.",
+    "Device location notes (access, dog, meter pit, gate code) maintained in S/4 and shown on field orders to Clevest.",
+    "Forwarding address stored as BP address with usage 'final bill' / on CA bill-to at move-out.",
+    "Property (owner allocation) number range and owner CA must exist before landlord agreement conversion.",
+    "Migrated contracts flagged (e.g. migration indicator on contract) so SCv2 date-change / reversal can be blocked.",
+    "Account establishment and after-hours fees defined as FI-CA charge main / sub transactions [confirm]."
+  ],
+  "open_questions": [
+    "How will sewer and solid-waste installations (division categories outside 01/02/03/91) be handled in the add-on move wizard – automatic inclusion via S/4 request exit or category mapping? Confirm with SAP.",
+    "What are NNWW's account establishment fee, after-hours fee and hydrant meter deposit amounts, and when are they waived?",
+    "What security-deposit policy applies (credit score vs internal payment history, amount = 2 × average monthly bill?), and what CSR override tolerance is allowed?",
+    "Which same-party-in / prior-debt criteria are legally allowed and desired in Virginia for tenants versus owners?",
+    "Is water left on at vacant premises after move-out, or turned off / locked? Does it differ for rental properties with owner allocation?",
+    "What vacancy threshold (days) triggers a field turn-on with leak check instead of an AMI-only start?",
+    "How far back can front office back-date moves, and how many billed periods may be reversed automatically?",
+    "Do NNWW Mueller meters with remote shut-off valves exist in any volume, and should remote disconnect / reconnect be used for moves?",
+    "Will SEW self-service start / stop call the same S/4 move APIs with identical validations, or submit a case for CSR completion?",
+    "Is owner allocation (landlord agreement) offered today, and should seasonal validity periods be supported?",
+    "Which roles may execute bankruptcy and mass moves, and what file format will be used for mass moves?",
+    "Should instalment plans be accelerated at final bill?"
+  ],
+  "sources_used": [
+    "BPD CIM-CS-02 Handle Customer Move-inOut - Contract New v17.docx",
+    "BPD - CIM-CS-03 Handle Customer Move Out - Contract End v 1.3.docx",
+    "BPD CS070 Manage Owner Allocation v0.1.docx",
+    "BPD CIM-CS-14 - Manage Owner Allocation_v4.0_Final.docx",
+    "Config CIM-CS-02 / CIM-CS-03 v2.0.docx",
+    "Exception Cases - CIM-CS-02 Final.xlsx",
+    "BPP_Create Move-In_v1.9.docx"
+  ]
+}

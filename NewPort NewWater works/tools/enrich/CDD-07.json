@@ -1,0 +1,218 @@
+{
+  "id": "CDD-07",
+  "overview_additions": [
+    "This CDD configures NNWW field service orders end to end. It covers SCv2 service order types, items and statuses; the S/4HANA maintenance service order and the PM order / notification it generates; the catalogs used for completion, not-completed and cancellation reasons; the order-code determination that sets order type, activity type, work center, priority and reference object; and the service products billed through FI-CA. Values below are NNWW water proposals. Codes marked [confirm] need business sign-off.",
+    "Design principle: agents choose one order code. Everything technical is derived from it in S/4 (order-code determination table, BRFplus or customising). The same code is value-mapped to the SCv2 service order type / item product so that both systems use the same list."
+  ],
+  "blocks": [
+    {"title": "Service order types", "area": "SCv2", "path": "SCv2: Settings › Service › Service Orders › Service Order Types", "transaction": "SCv2 admin", "purpose": "Define the customer-facing service order types agents can create from a case or customer.",
+     "values": [
+       ["ZFSR", "Customer field service request", "Default type for leak check, pressure check, turn-on / off, re-read, meter investigation"],
+       ["ZTRB", "Trouble / interruption report", "Main break, no water, low pressure, hydrant damage; allows location-only orders"],
+       ["ZMTR", "Meter service", "Meter test, meter exchange, register / ERT problem"],
+       ["ZNSV", "New service / construction", "Tap, meter set, service upgrade; chargeable"],
+       ["ZWQV", "Water-quality visit", "Used by BPD-07"],
+       ["ZAMF", "AMI fallback", "System-created when a remote command fails; not creatable by agents"]
+     ],
+     "notes": "Types map 1:1 to S/4 maintenance service order transaction types (see Transaction types). Keep the list short. Detail is carried by the item product / order code."},
+    {"title": "Priorities, user status, rejection reasons, item status, item categories", "area": "SCv2", "path": "SCv2: Settings › Service › Service Orders › Priorities / Status Schema / Reasons", "transaction": "SCv2 admin", "purpose": "Harmonise priorities, lifecycle statuses and reasons between SCv2, S/4 and Clevest.",
+     "values": [
+       ["Priority 1", "Emergency - dispatch within 1 h, 24x7", "Main break, no water, water in structure, reconnect after payment [confirm]"],
+       ["Priority 2", "Urgent - same business day", "Leak at meter, low pressure, turn-on for move-in"],
+       ["Priority 3", "Standard - within 3 business days", "Re-read, meter investigation, turn-off on request"],
+       ["Priority 4", "Scheduled - appointment date", "Meter test with customer present, new service"],
+       ["Status Z01 Open", "Created in SCv2, not yet in S/4", ""],
+       ["Status Z02 Sent to field", "PM order released", "From S/4 notification"],
+       ["Status Z03 Dispatched", "Assigned to technician / crew", "Customer message: appointment"],
+       ["Status Z04 En route", "Technician travelling", "Optional SMS"],
+       ["Status Z05 On site", "Work started", ""],
+       ["Status Z06 Completed", "Work done", "Case autoflow resolves"],
+       ["Status Z07 Not completed", "Work not done - reason code", "Follow-up task created"],
+       ["Status Z08 Cancelled", "Cancelled with reason", ""],
+       ["Rejection reason R01", "Duplicate request", ""],
+       ["Rejection reason R02", "Covered by interruption event", "Main break already known"],
+       ["Rejection reason R03", "Customer cancelled", ""],
+       ["Rejection reason R04", "Created in error", ""],
+       ["Rejection reason R05", "Third-party jurisdiction", "Sewer / solid waste partner"],
+       ["Rejection reason R06", "Resolved remotely (AMI)", ""],
+       ["Item category ZSRV", "Service item (work)", "Relevant for PM order generation"],
+       ["Item category ZFEE", "Fee item (chargeable product)", "Relevant for billing only"]
+     ],
+     "notes": "Status codes must equal the S/4 user status profile values (value-mapped in Integration Suite). Only Z08 can be set manually in SCv2, and only before Z03."},
+    {"title": "Order code determination", "area": "S/4HANA", "path": "Custom determination table / BRFplus decision table (maintained in S/4)", "transaction": "SM30 / BRFplus workbench", "purpose": "Derive order type, maintenance activity type, work center, priority, reference object type, notification type and fee product from the NNWW order code.",
+     "values": [
+       ["LC-CUST", "Leak check at customer meter", "ZW01 / MAT 101 / WC FS-METER / P2 / premise FL"],
+       ["LP-PRESS", "Low-pressure check", "ZW01 / MAT 102 / WC FS-SVC / P2 / premise FL"],
+       ["NW-NOWATER", "No water at premise", "ZW03 / MAT 301 / WC FS-SVC / P1 / premise FL"],
+       ["MB-BREAK", "Main break / water in street", "ZW03 / MAT 302 / Cityworks crew / P1 / location-only allowed"],
+       ["HY-DAMAGE", "Hydrant damaged or leaking", "ZW03 / MAT 303 / Cityworks crew / P2"],
+       ["TO-ON", "Turn on at customer request", "ZW01 / MAT 110 / WC FS-SVC / P2 / fee if after hours"],
+       ["TO-OFF", "Turn off at customer request (repairs)", "ZW01 / MAT 111 / WC FS-SVC / P3"],
+       ["TO-RECON", "Reconnect after payment (AMI fallback)", "ZW01 / MAT 112 / WC FS-SVC / P1"],
+       ["MR-REREAD", "Field re-read", "ZW02 / MAT 201 / WC FS-METER / P3 / meter equipment"],
+       ["MT-INVEST", "Meter investigation (stopped, crossed, high usage)", "ZW02 / MAT 202 / WC FS-METER / P3"],
+       ["MT-TEST", "Meter test at customer request", "ZW02 / MAT 203 / WC METER-SHOP / P4 / fee product"],
+       ["MX-EXCH", "Meter exchange", "ZW02 / MAT 204 / WC FS-METER / P3"],
+       ["NS-TAP", "New service tap", "ZW04 / MAT 401 / Cityworks / P4 / fee product"],
+       ["NS-MSET", "Meter set for new service", "ZW04 / MAT 402 / WC FS-METER / P4"]
+     ],
+     "notes": "All codes [confirm]. The table is the single source for SCv2 value lists (replicated as products / code list). BRFplus is preferred if rules depend on time of day (after-hours fee) or premise attributes."},
+    {"title": "PM integration", "area": "S/4HANA", "path": "SPRO › Plant Maintenance and Customer Service › Maintenance and Service Processing › Maintenance and Service Orders › Functions and Settings of Order Types › Configure Order Types", "transaction": "SPRO / OIOA", "purpose": "Define PM order types generated from the maintenance service order and their control data.",
+     "values": [
+       ["ZW01", "Customer service field order", "Released immediately; NNWW number range; settlement profile for service fees"],
+       ["ZW02", "Meter service order", "Reference object = equipment (meter); posts device changes on completion"],
+       ["ZW03", "Trouble / interruption order", "Allows functional location without premise; routed to Cityworks or Clevest by work center"],
+       ["ZW04", "New service / construction order", "Chargeable; linked to connection object"],
+       ["Maintenance activity types", "101-112 service, 201-204 meter, 301-303 trouble, 401-402 new service", "SPRO › … › Maintenance Activity Type › Define / Assign to order types"],
+       ["Order-type-dependent parameters", "Reference object view = functional location + equipment; notification type assigned", "OIOA / Configure order types"],
+       ["Default values per plant", "Planning plant NNWW, business area and default work centers per district", "Default Values for Order Types"]
+     ],
+     "notes": "Number ranges per order type: separate interval for system-created AMI fallback orders makes reporting simpler. Transport: client independent customising."},
+    {"title": "Notification type for customer field orders", "area": "S/4HANA", "path": "SPRO › Plant Maintenance and Customer Service › Maintenance and Service Processing › Maintenance and Service Notifications › Notification Creation › Notification Types › Define Notification Types", "transaction": "SPRO", "purpose": "Notification that accompanies each order and carries the history of work, codes and completion.",
+     "values": [
+       ["ZN", "NNWW customer field notification (copy of standard service notification type)", "Early number assignment ON so the number can be given to the caller"],
+       ["Screen templates", "Header: reporter, reference object, address; items: damage / cause; activities", "Set Screen Templates for the Notification Type"],
+       ["Field selection", "Mandatory: priority, coding (order code), required start; hidden: QM / purchasing fields", "Set Field Selection for Notifications"],
+       ["Partner functions", "Sold-to (customer), contact person, reporter (non-customer), responsible technician", "Assign Partner Functions to Notification Type"],
+       ["Catalog profile", "ZNNWW: coding, damage, cause, activity and task catalogs", "Catalog profile assignment"],
+       ["Transaction start value", "Default notification type ZN in IW51 for back-office users", "Define Transaction Start Values"]
+     ],
+     "notes": "One notification type for all customer work keeps the agent process simple. The order code (coding) identifies the sub-type."},
+    {"title": "Catalogs - completion, not-completed and cancellation codes", "area": "S/4HANA", "path": "SPRO › … › Maintenance and Service Notifications › Notification Creation › Notification Content › Maintain Catalogs", "transaction": "QS41 / SPRO", "purpose": "Coded outcomes that Clevest returns and that reports and follow-ups rely on.",
+     "values": [
+       ["COMP-01", "Completed - work done as requested", "Task / activity catalog"],
+       ["COMP-02", "Completed - customer-side leak found, customer advised", "Triggers leak advice letter"],
+       ["COMP-03", "Completed - meter exchanged", "Device change posted"],
+       ["COMP-04", "Completed - no problem found", ""],
+       ["NC-01", "Not completed - no access / locked gate", "Follow-up task to CSR"],
+       ["NC-02", "Not completed - animal on premises", ""],
+       ["NC-03", "Not completed - meter box buried / obstructed", ""],
+       ["NC-04", "Not completed - curb stop inoperable", "Follow-up order for service crew"],
+       ["NC-05", "Not completed - customer not home (appointment)", ""],
+       ["NC-06", "Not completed - unsafe condition", "Hazard note added to premise"],
+       ["NC-07", "Not completed - wrong address / meter not found", "Master data BPEM"],
+       ["CAN-01", "Cancelled - customer request", ""],
+       ["CAN-02", "Cancelled - duplicate", ""],
+       ["CAN-03", "Cancelled - covered by interruption event", ""],
+       ["CAN-04", "Cancelled - resolved remotely", ""]
+     ],
+     "notes": "Codes must match the Clevest completion code list 1:1 (value mapping). Keep 'Unknown code' as a catch-all for integration robustness."},
+    {"title": "Response monitoring and priorities (S/4)", "area": "S/4HANA", "path": "SPRO › … › Maintenance and Service Notifications › Notification Processing › Response Time Monitoring › Define Priorities / Define Response Monitoring", "transaction": "SPRO", "purpose": "Set the priority type and response / completion times that drive required start and end dates.",
+     "values": [
+       ["Priority type ZW", "NNWW field priorities", ""],
+       ["1 Emergency", "Required start + 1 h, required end + 4 h", "24x7 service window"],
+       ["2 Urgent", "Required start same day, end + 1 day", "Business hours"],
+       ["3 Standard", "Required end + 3 business days", "Factory calendar NNWW"],
+       ["4 Scheduled", "Appointment date from customer", ""],
+       ["Response profile ZWR", "Escalation task when required start is missed", "Task code for supervisor"]
+     ],
+     "notes": "Priorities must equal SCv2 priorities (value mapping). The NNWW factory calendar needs to include NNWW holidays [confirm]."},
+    {"title": "User status profile (orders and notifications)", "area": "S/4HANA", "path": "SPRO › … › Maintenance and Service Notifications › General Data › User Status for Notification › Define Status Profile; Orders: Define Status Profile for order types", "transaction": "BS02", "purpose": "Mirror the Clevest lifecycle in S/4 so it can be replicated to SCv2.",
+     "values": [
+       ["ZWSTAT01 10 SENT", "Sent to field", "Initial after release"],
+       ["20 DISP", "Dispatched", ""],
+       ["30 ENRT", "En route", ""],
+       ["40 ONST", "On site", ""],
+       ["50 COMP", "Completed", "Allows TECO"],
+       ["60 NCMP", "Not completed", "Blocks TECO until a reason is given"],
+       ["HOLD (no number)", "Do not send to field", "Back-office hold, e.g. awaiting permit"],
+       ["CANC (no number)", "Cancelled", ""],
+       ["Authorization keys", "Only interface user may set 20-60", "Create Authorization Keys for User Status Authorizations"]
+     ],
+     "notes": "Status changes trigger ServiceOrderNotification_Out through the maintenance service order."},
+    {"title": "Transaction types", "area": "S/4HANA", "path": "SPRO › Service › Transactions › Basic Settings › Define Transaction Types", "transaction": "SPRO", "purpose": "S/4 maintenance service order transaction types that receive the SCv2 orders and generate PM orders.",
+     "values": [
+       ["ZFSR", "Customer field service request", "Item category determination → ZSRV / ZFEE"],
+       ["ZTRB", "Trouble / interruption", "No sold-to required (location-only)"],
+       ["ZMTR", "Meter service", ""],
+       ["ZNSV", "New service", "Billing relevant"],
+       ["ZWQV", "Water-quality visit", ""],
+       ["ZAMF", "AMI fallback", "Created by S/4 only"]
+     ],
+     "notes": "Item category for work items is set to generate the PM order of the type returned by order-code determination."},
+    {"title": "Products", "area": "S/4HANA", "path": "Fiori: Manage Product Master Data (service products); replicated to SCv2", "transaction": "Manage Product Master / MM01", "purpose": "Service products used as SCv2 order items (work) and fee items (chargeable).",
+     "values": [
+       ["SRV-LEAKCHK", "Leak check", "Work item, not billable"],
+       ["SRV-TURNON", "Turn on service", "Work item"],
+       ["FEE-AFTERHRS", "After-hours turn-on fee", "Billable; amount from fee schedule [confirm]"],
+       ["FEE-METERTEST", "Customer-requested meter test fee", "Billable; refunded if meter outside tolerance"],
+       ["FEE-RECON", "Reconnection fee", "Billable; may be posted by dunning instead [confirm]"],
+       ["FEE-TAP", "New service tap / connection fee", "Billable, by meter size"],
+       ["FEE-TRIP", "Trip charge - missed appointment", "Billable [confirm policy]"]
+     ],
+     "notes": "Product IDs are the SCv2 item value list. Sales status controls which products agents can pick."},
+    {"title": "Billing", "area": "S/4HANA", "path": "SPRO › Service › Integration › FI-CA integration / item-based billing for service", "transaction": "SPRO", "purpose": "Bill fee items on completion to the customer's water contract account.",
+     "values": [
+       ["Billing trigger", "Fee item billed on order completion (not on creation)", ""],
+       ["Contract account", "Taken from the premise's active water contract; fallback to the BP's main CA", ""],
+       ["Main / sub-transaction", "Service fee posting, e.g. 6000 / 0100 [confirm]", "Tax: exempt / per jurisdiction [confirm]"],
+       ["Waiver", "Cancellation by NNWW or NC reason attributable to NNWW removes the fee item", ""]
+     ],
+     "notes": "Aligns with the existing 'FI-CA for service' and 'Item-based accounting' activities."},
+    {"title": "Party schema", "area": "SCv2", "path": "SCv2: Settings › Service › Party Schema", "transaction": "SCv2 admin", "purpose": "Parties on the service order and which ones replicate to S/4.",
+     "values": [
+       ["Customer (sold-to)", "Mandatory except for ZTRB", "Replicated"],
+       ["Service recipient / premise", "Premise address", "Replicated via utilities extension"],
+       ["Contact", "Person on site / reporter", "Replicated to notification partner"],
+       ["Reporter (non-customer)", "Name, phone, e-mail captured on case", "Mapped to notification reporter / text"],
+       ["Owner (employee)", "Agent / team owning the case", "Not replicated"]
+     ],
+     "notes": ""},
+    {"title": "District derivation", "area": "S/4HANA", "path": "Custom mapping table (city + ZIP [+ pressure zone] → maintenance plant / planner group / work center)", "transaction": "SM30", "purpose": "Place every order, including location-only reports, in the right service district for dispatch.",
+     "values": [
+       ["Newport News - north / south districts", "Planner group and work center per district", "[confirm district split]"],
+       ["Hampton", "District code", ""],
+       ["York County", "District code", ""],
+       ["Poquoson", "District code", "[confirm service area]"],
+       ["James City County", "District code", "[confirm service area]"],
+       ["Default", "Central dispatch queue", "Used when ZIP not found; creates a warning"]
+     ],
+     "notes": "GIS may replace the table later. Location-only orders must carry city + ZIP."},
+    {"title": "Notes", "area": "SCv2", "path": "SCv2: Settings › Notes › Note Types (service order)", "transaction": "SCv2 admin", "purpose": "Separate note types so access and hazard information reaches the technician.",
+     "values": [
+       ["Access instructions", "Gate code, where the meter is", "→ PM order long text (header)"],
+       ["Hazard / safety", "Dog, confined space, aggressive occupant", "→ PM order long text + premise hazard note"],
+       ["Customer remarks", "Problem description in customer words", "→ notification long text"],
+       ["Field completion notes", "Technician remarks", "← from S/4 on completion (read-only in SCv2)"]
+     ],
+     "notes": "Legacy note length limits no longer apply. Keep field-visible notes concise."},
+    {"title": "Value mapping", "area": "Integration Suite", "path": "Integration Suite › Design › Value Mapping artifact (service order)", "transaction": "Integration Suite", "purpose": "Translate codes between SCv2, S/4 and Clevest.",
+     "values": [
+       ["Order type", "SCv2 ZFSR ↔ S/4 ZFSR", ""],
+       ["Priority", "SCv2 1-4 ↔ S/4 priority type ZW 1-4 ↔ Clevest priority", ""],
+       ["Status", "S/4 user status ↔ SCv2 Z01-Z08 ↔ Clevest status", ""],
+       ["Completion / not-completed codes", "S/4 catalog ↔ Clevest codes", ""],
+       ["Unknown value", "Default to 'review' status and raise an alert", "Robustness rule"]
+     ],
+     "notes": ""},
+    {"title": "Webhooks", "area": "SCv2", "path": "SCv2: Settings › Autoflow / Webhooks (service order events)", "transaction": "SCv2 admin", "purpose": "React to service-order status changes.",
+     "values": [
+       ["On status Z03", "Update case, send appointment e-mail / SMS", ""],
+       ["On status Z06", "Resolve case when all orders closed; send completion message", ""],
+       ["On status Z07", "Create follow-up task for case owner", ""],
+       ["On create failure", "Notify case owner and integration support", ""]
+     ],
+     "notes": "Messages respect communication preferences and quiet hours."},
+    {"title": "Authorisation", "area": "SCv2", "path": "SCv2: Settings › Business Roles (service order access)", "transaction": "SCv2 admin", "purpose": "Restrict who can create, change and cancel orders.",
+     "values": [
+       ["CSR", "Create; change date / notes before dispatch; add notes after", ""],
+       ["CS Lead", "Cancel before dispatch; override duplicate check", ""],
+       ["Field Services back office", "All service order actions; S/4 IW31/IW32", ""],
+       ["Read-only (Billing, Collections)", "Display orders and notes", "S/4 IW33 / IW39"]
+     ],
+     "notes": ""},
+    {"title": "List variants and order reports", "area": "S/4HANA", "path": "SPRO › … › List Editing › Define List Variants; IW39 / IW58 layouts", "transaction": "IW39 / IW58", "purpose": "Give dispatch and supervisors lean selection screens and layouts.",
+     "values": [
+       ["/NNWW_OPEN", "Open orders by district, priority, age", "Columns: order, code, user status, premise address, required start, work center"],
+       ["/NNWW_NCMP", "Not-completed orders with reason", ""],
+       ["/NNWW_EVENT", "Trouble orders linked to interruption events", ""]
+     ],
+     "notes": "Hide PM fields not used by NNWW from selection variants to reduce errors."}
+  ],
+  "sources_used": [
+    "7.1B CDD Manage Service Orders v1.5 (prov text)",
+    "BPD CIM-CS-05-Handle Request-Process Field Work Request v2.1.docx",
+    "BPD CIM-CS-04 Handle Trouble  Outage Contacts - Process Trouble Call v1.7.docx",
+    "Contract Management - Service Order Integration Design Spec V2.docx"
+  ]
+}

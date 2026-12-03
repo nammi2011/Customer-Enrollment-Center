@@ -1,0 +1,81 @@
+{
+  "id": "AMI-BPD-04",
+  "overview_additions": [
+    "AMI events link directly to device management and meter-reading outcomes: a leak or continuous-flow alert explains an implausible high read, a tamper or reverse-flow event may require a meter exchange, and a dead or silent endpoint leads to estimation and a field investigation. Every event is resolved against the S/4HANA device and installation so that the case, the MR outsort and any field order refer to the same technical objects (device, device location, installation, premise).",
+    "Event handling follows the same exception principles as meter-reading outsorting: one case per installation and topic, grouping of related events, automatic escalation on age, and suppression while a case is open, so analysts are not flooded during mass events such as a collector outage."
+  ],
+  "process_steps": [
+    {"process": "A4.1", "steps": [
+      {"no": "10", "step": "Sentryx raises a leak / continuous-flow alert for an endpoint (flow never zero in 24 h, severity by volume).", "role": "System", "system": "Sentryx", "object": "Leak alert", "notes": "Severity thresholds configured in Sentryx."},
+      {"no": "20", "step": "Cloud Integration (JMS) classifies severity, deduplicates and maps endpoint to device, installation and business partner.", "role": "System", "system": "Integration Suite", "object": "Event classification flow", "notes": "Unknown device → dead-letter queue."},
+      {"no": "30", "step": "SEW notification sent to opted-in customer with usage chart link.", "role": "System", "system": "SEW", "object": "Leak notification", "notes": "Channel preference from SEW."},
+      {"no": "40", "step": "S/4 AMI event created; BRFplus rule opens BPEM case LEAK_FOLLOWUP when severity high or leak > 72 h.", "role": "System", "system": "S/4HANA", "object": "AMI event / BPEM", "notes": "Existing open case updated instead."},
+      {"no": "50", "step": "Pending MR outsort for the same installation linked to the leak case so the analyst sees both.", "role": "System", "system": "S/4HANA", "object": "BPEM case linkage", "notes": "Avoids double work."},
+      {"no": "60", "step": "Analyst contacts customer (SCv2 case), offers leak-adjustment process and, if needed, a field check order.", "role": "Metering & AMI", "system": "SCv2", "object": "Case / Clevest order", "notes": "Leak on NNWW side of meter → distribution work order."},
+      {"no": "70", "step": "Leak cleared event or 3 days of normal flow closes the case; adjustment eligibility recorded for billing.", "role": "System", "system": "S/4HANA", "object": "BPEM case close", "notes": "Adjustment per leak-adjustment policy."}
+    ]},
+    {"process": "A4.2", "steps": [
+      {"no": "10", "step": "High-usage rule evaluates daily consumption against customer-set or NNWW default threshold.", "role": "System", "system": "Sentryx", "object": "High-usage alert", "notes": "Customer threshold set in SEW."},
+      {"no": "20", "step": "Suppression check: irrigation installation type, vacant premise, seasonal pool fill request.", "role": "System", "system": "Integration Suite", "object": "Suppression rules", "notes": "Installation type from S/4."},
+      {"no": "30", "step": "SEW alert to opted-in customer.", "role": "System", "system": "SEW", "object": "Alert", "notes": "No case by default."},
+      {"no": "40", "step": "Optional case created for commercial accounts or repeat alerts (3 in 30 days).", "role": "System", "system": "S/4HANA", "object": "BPEM case", "notes": "Rule in BRFplus."},
+      {"no": "50", "step": "CSR uses SCv2 usage mashup to discuss usage when customer calls.", "role": "CSR", "system": "SCv2", "object": "Usage mashup (SC-X02)", "notes": "Hourly usage."},
+      {"no": "60", "step": "Alert statistics feed high-bill complaint analysis.", "role": "Metering & AMI", "system": "S/4HANA", "object": "CDS analytics", "notes": "Monthly."}
+    ]},
+    {"process": "A4.3", "steps": [
+      {"no": "10", "step": "Sentryx sends meter and network events (tamper, reverse flow, register fault, endpoint battery low, no-read).", "role": "System", "system": "Sentryx", "object": "Event feed", "notes": "Event code list mapped in CDD-A05."},
+      {"no": "20", "step": "Bulk event message posted to S/4.", "role": "System", "system": "Integration Suite", "object": "UtilitiesSmartMeterEventERPBulkCreateRequest_In", "notes": "ISU_SMEVENTCRTBLKRQ."},
+      {"no": "30", "step": "Event type determines BRFplus function: BPEM case, PM notification, service order or contact.", "role": "System", "system": "S/4HANA", "object": "AMI Event Management / ISU_AMI_EM_EXPR", "notes": "EAMIEVTPROC02 processing."},
+      {"no": "40", "step": "Tamper / reverse flow: command hold set, revenue-protection case, field investigate order with device location.", "role": "System", "system": "S/4HANA", "object": "BPEM / Clevest order", "notes": "Reads for the period flagged."},
+      {"no": "50", "step": "Register fault / battery low: meter or endpoint exchange order planned (A1.3).", "role": "Metering & AMI", "system": "S/4HANA", "object": "PM notification", "notes": "Batch by route for efficiency."},
+      {"no": "60", "step": "Event monitor reviewed for unprocessed or error events.", "role": "AMI operations", "system": "S/4HANA", "object": "EAMIEVTMON01", "notes": "Daily."},
+      {"no": "70", "step": "Field result updates device (exchange) or closes case with finding code.", "role": "Field technician", "system": "Clevest", "object": "Completion", "notes": "Finding codes feed analytics."}
+    ]},
+    {"process": "A4.4", "steps": [
+      {"no": "10", "step": "Integration Suite counts communication-loss events per collector within 60 minutes.", "role": "System", "system": "Integration Suite", "object": "Storm detection", "notes": "Threshold per collector [confirm]."},
+      {"no": "20", "step": "Threshold exceeded: storm mode set for the collector; individual events suppressed.", "role": "System", "system": "Integration Suite", "object": "Storm flag", "notes": "Events stored, not routed."},
+      {"no": "30", "step": "One summary case created for AMI operations with affected device count.", "role": "System", "system": "S/4HANA", "object": "BPEM summary case", "notes": "Links to collector."},
+      {"no": "40", "step": "Estimation of affected reads deferred for policy days if collector restoration expected.", "role": "Metering & AMI", "system": "S/4HANA", "object": "Estimation job variant", "notes": "Avoids mass estimates."},
+      {"no": "50", "step": "Collector restored; Sentryx backfills missed midnight reads; storm mode cleared.", "role": "AMI operations", "system": "Sentryx", "object": "Backfill", "notes": "Late reads validated normally."},
+      {"no": "60", "step": "Remaining silent endpoints after restoration handled individually.", "role": "AMI operations", "system": "S/4HANA", "object": "BPEM", "notes": "A1.4 process."}
+    ]},
+    {"process": "A4.5", "steps": [
+      {"no": "10", "step": "Sentryx reports valve state change without a matching SAP command (or reconciliation finds mismatch).", "role": "System", "system": "Sentryx", "object": "Valve state event", "notes": "Includes manual valve operation in field."},
+      {"no": "20", "step": "S/4 compares with disconnection document status and device connection state.", "role": "System", "system": "S/4HANA", "object": "Disconnection document lookup", "notes": "Open command → correlate, no case."},
+      {"no": "30", "step": "Mismatch: command hold set and reconciliation case created.", "role": "System", "system": "S/4HANA", "object": "Command hold / BPEM", "notes": "Hold blocks new disconnects."},
+      {"no": "40", "step": "Analyst checks field orders and customer status; orders field verify if unexplained.", "role": "AMI operations", "system": "Clevest", "object": "Verify order", "notes": "Possible tamper."},
+      {"no": "50", "step": "Correct state restored (command or field), document updated, Sentryx notified.", "role": "AMI operations", "system": "S/4HANA", "object": "Disconnection document / manual notification", "notes": "Read posted at correction."},
+      {"no": "60", "step": "Hold removed and case closed with root cause.", "role": "AMI operations", "system": "S/4HANA", "object": "BPEM close", "notes": "Root causes reported monthly."}
+    ]}
+  ],
+  "business_rules": [
+    "One open case per installation and event topic; further events update the existing case.",
+    "Leak and high-usage alerts never change a read's plausibility; they are annotations for the analyst.",
+    "Tamper, reverse flow and valve mismatch always set a command hold on the device.",
+    "During storm mode, individual communication-loss cases are suppressed and estimation may be deferred."
+  ],
+  "exceptions": [
+    {"exception": "Event for unknown endpoint", "trigger": "Mapping failure", "handling": "Dead-letter queue; reconciliation (A1.6)", "owner": "AMI operations"},
+    {"exception": "Event flood from one device", "trigger": "> N events per day", "handling": "Throttled; device repair case", "owner": "AMI operations"},
+    {"exception": "Leak on NNWW side of meter", "trigger": "Field finding", "handling": "Distribution work order; consumption adjusted", "owner": "Metering & AMI"}
+  ],
+  "controls": [
+    {"control": "Event-to-case rule review", "type": "Preventive", "description": "BRFplus rules changed only via transport with business approval."},
+    {"control": "Unprocessed event monitor", "type": "Detective", "description": "EAMIEVTMON01 checked daily."},
+    {"control": "Case aging escalation", "type": "Corrective", "description": "Leak and tamper cases escalated after 3 days."}
+  ],
+  "reports": [
+    {"report": "Leak alerts and outcomes", "purpose": "Alerts, customer contacts, adjustments", "frequency": "Monthly", "audience": "Customer service, Metering"},
+    {"report": "Tamper / reverse flow", "purpose": "Revenue-protection follow-up", "frequency": "Weekly", "audience": "Revenue protection"},
+    {"report": "Collector storm log", "purpose": "Storm events, duration, devices affected", "frequency": "Monthly", "audience": "AMI operations"}
+  ],
+  "data_notes": [
+    "Installation type (domestic, irrigation, fire line, hydrant) is used by suppression rules and must be complete at conversion.",
+    "Device location coordinates allow Clevest routing of event-driven orders."
+  ],
+  "open_questions": [
+    "Which Sentryx event codes must create a case at go-live?",
+    "What is the leak-adjustment policy linkage (who approves, how many per year)?"
+  ],
+  "sources_used": ["8.2E CDD Outsorting Management Metering Final v1.1", "8.2D CDD Meter Reading Validation v1.0 Final", "10.1A CDD Technical Master Data & Addresses Final v1.0"]
+}

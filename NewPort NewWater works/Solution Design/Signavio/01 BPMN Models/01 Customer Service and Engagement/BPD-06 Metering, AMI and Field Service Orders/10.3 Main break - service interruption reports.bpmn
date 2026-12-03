@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P10_3" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P10_3">
+    <participant id="pool_P10_3" name="Newport News Waterworks – 10.3 Main break / service interruption reports" processRef="proc_P10_3"/>
+  </collaboration>
+  <process id="proc_P10_3" name="10.3 Main break / service interruption reports" isExecutable="false">
+    <documentation>Case type; Cityworks work order; mass-interaction handling
+Fit to standard: Configuration. Development / extension: SC-I03.
+SAP standard object / process: Case (parent–child)
+BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-15 Handle Main Breaks and Service Interruptions · Owner: Field Services / Metering</documentation>
+    <laneSet id="ls_P10_3">
+      <lane id="lane_P10_3_0" name="Customer">
+        <flowNodeRef>P10_3_start</flowNodeRef>
+        <flowNodeRef>P10_3_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_1" name="CSR">
+        <flowNodeRef>P10_3_t2</flowNodeRef>
+        <flowNodeRef>P10_3_t3</flowNodeRef>
+        <flowNodeRef>P10_3_t4</flowNodeRef>
+        <flowNodeRef>P10_3_t5</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_2" name="Field technician">
+        <flowNodeRef>P10_3_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_3" name="Back office">
+        <flowNodeRef>P10_3_t12</flowNodeRef>
+        <flowNodeRef>P10_3_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_4" name="IVR">
+        <flowNodeRef>P10_3_t10</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_5" name="SAP Service Cloud V2">
+        <flowNodeRef>P10_3_t9</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_6" name="SAP Integration Suite">
+        <flowNodeRef>P10_3_t8</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_3_7" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P10_3_t6</flowNodeRef>
+        <flowNodeRef>P10_3_t11</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P10_3_start" name="Start"><outgoing>P10_3_f1</outgoing></startEvent>
+    <task id="P10_3_t1" name="10 Caller reports a main break, no water, low pressure, hydrant damage or water in …">
+      <documentation>Caller reports a main break, no water, low pressure, hydrant damage or water in the street (phone, IVR, portal, e-mail, 911 / city staff, NNWW crews); System: SCv2; SAP object: Case (Main break / service interruption); Hazard or flooding: IVR transfers immediately to an agent</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
+      <incoming>P10_3_f1</incoming><outgoing>P10_3_f2</outgoing>
+    </task>
+    <userTask id="P10_3_t2" name="20 If the caller is a customer, confirm BP and premise">
+      <documentation>If the caller is a customer, confirm BP and premise; if not, record name, callback number and location (address, cross-streets, landmark); System: SCv2; SAP object: Case - location fields; City + ZIP required for district derivation</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_3_f2</incoming><outgoing>P10_3_f3</outgoing>
+    </userTask>
+    <userTask id="P10_3_t3" name="30 Check for an active interruption event">
+      <documentation>Check for an active interruption event (unplanned main break, planned shutdown, boil-water advisory) at the location; System: SCv2; SAP object: Event alert on premise / area; Event has priority over single reports</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_3_f3</incoming><outgoing>P10_3_f4</outgoing>
+    </userTask>
+    <userTask id="P10_3_t4" name="40 If an event exists, link the case to it, give the caller the latest estimated …">
+      <documentation>If an event exists, link the case to it, give the caller the latest estimated restoration time and offer status notifications; System: SCv2; SAP object: Case relationship / notification opt-in; No new work order</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_3_f4</incoming><outgoing>P10_3_f5</outgoing>
+    </userTask>
+    <userTask id="P10_3_t5" name="50 If no event exists, create the trouble order">
+      <documentation>If no event exists, create the trouble order (order code MB-BREAK, NW-NOWATER or LP-PRESS) with priority 1 / 2; System: SCv2; SAP object: Service order; Low pressure at a single premise may be customer-side: offer checks first</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_3_f5</incoming><outgoing>P10_3_f6</outgoing>
+    </userTask>
+    <serviceTask id="P10_3_t6" name="60 S/4 creates the PM order">
+      <documentation>S/4 creates the PM order; main-break orders are routed to Cityworks, premise-level no-water / pressure checks to Clevest; System: S/4HANA; SAP object: PM order</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_3_f6</incoming><outgoing>P10_3_f7</outgoing>
+    </serviceTask>
+    <userTask id="P10_3_t7" name="70 Distribution confirms the break, defines the affected area">
+      <documentation>Distribution confirms the break, defines the affected area (valves closed, premises affected) and sends the event with ERT; System: Cityworks; SAP object: Work order / event</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_3_f7</incoming><outgoing>P10_3_f8</outgoing>
+    </userTask>
+    <serviceTask id="P10_3_t8" name="80 Integration Suite creates / updates the interruption event and the affected …">
+      <documentation>Integration Suite creates / updates the interruption event and the affected premise list; alerts appear on those premises in SCv2; System: Integration Suite; SAP object: Event iFlow; Premise list from GIS / valve isolation [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_3_f8</incoming><outgoing>P10_3_f9</outgoing>
+    </serviceTask>
+    <serviceTask id="P10_3_t9" name="90 Proactive notifications go to affected customers">
+      <documentation>Proactive notifications go to affected customers (start, ERT change, restored, boil-water notice / lifted) based on consent; suppression rules avoid duplicate messages; System: SCv2; SAP object: Mass notification; Quiet hours except for safety messages [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_3_f9</incoming><outgoing>P10_3_f10</outgoing>
+    </serviceTask>
+    <serviceTask id="P10_3_t10" name="100 IVR and portal play / show event status by premise or ZIP to deflect calls">
+      <documentation>IVR and portal play / show event status by premise or ZIP to deflect calls; System: IVR; SAP object: Event status API</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_3_f10</incoming><outgoing>P10_3_f11</outgoing>
+    </serviceTask>
+    <serviceTask id="P10_3_t11" name="110 On restoration, Cityworks completes the work order">
+      <documentation>On restoration, Cityworks completes the work order; S/4 and SCv2 orders and linked cases close automatically; System: S/4HANA; SAP object: Order completion</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_3_f11</incoming><outgoing>P10_3_f12</outgoing>
+    </serviceTask>
+    <userTask id="P10_3_t12" name="120 Supervisor reviews open trouble orders older than the SLA with the order list …">
+      <documentation>Supervisor reviews open trouble orders older than the SLA with the order list report and closes or escalates; System: S/4HANA; SAP object: IW39 / Fiori order list; Prevents orders left open after the break is fixed</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_3_f12</incoming><outgoing>P10_3_f13</outgoing>
+    </userTask>
+    <endEvent id="P10_3_end" name="End"><incoming>P10_3_f13</incoming></endEvent>
+    <sequenceFlow id="P10_3_f1" sourceRef="P10_3_start" targetRef="P10_3_t1"/>
+    <sequenceFlow id="P10_3_f2" sourceRef="P10_3_t1" targetRef="P10_3_t2"/>
+    <sequenceFlow id="P10_3_f3" sourceRef="P10_3_t2" targetRef="P10_3_t3"/>
+    <sequenceFlow id="P10_3_f4" sourceRef="P10_3_t3" targetRef="P10_3_t4"/>
+    <sequenceFlow id="P10_3_f5" sourceRef="P10_3_t4" targetRef="P10_3_t5"/>
+    <sequenceFlow id="P10_3_f6" sourceRef="P10_3_t5" targetRef="P10_3_t6"/>
+    <sequenceFlow id="P10_3_f7" sourceRef="P10_3_t6" targetRef="P10_3_t7"/>
+    <sequenceFlow id="P10_3_f8" sourceRef="P10_3_t7" targetRef="P10_3_t8"/>
+    <sequenceFlow id="P10_3_f9" sourceRef="P10_3_t8" targetRef="P10_3_t9"/>
+    <sequenceFlow id="P10_3_f10" sourceRef="P10_3_t9" targetRef="P10_3_t10"/>
+    <sequenceFlow id="P10_3_f11" sourceRef="P10_3_t10" targetRef="P10_3_t11"/>
+    <sequenceFlow id="P10_3_f12" sourceRef="P10_3_t11" targetRef="P10_3_t12"/>
+    <sequenceFlow id="P10_3_f13" sourceRef="P10_3_t12" targetRef="P10_3_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P10_3" name="10.3 Main break / service interruption reports">
+    <bpmndi:BPMNPlane id="plane_P10_3" bpmnElement="collab_P10_3">
+      <bpmndi:BPMNShape id="pool_P10_3_di" bpmnElement="pool_P10_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="2260" height="960"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_0_di" bpmnElement="lane_P10_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_1_di" bpmnElement="lane_P10_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_2_di" bpmnElement="lane_P10_3_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_3_di" bpmnElement="lane_P10_3_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_4_di" bpmnElement="lane_P10_3_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_5_di" bpmnElement="lane_P10_3_5" isHorizontal="true"><dc:Bounds x="30" y="600" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_6_di" bpmnElement="lane_P10_3_6" isHorizontal="true"><dc:Bounds x="30" y="720" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_3_7_di" bpmnElement="lane_P10_3_7" isHorizontal="true"><dc:Bounds x="30" y="840" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_start_di" bpmnElement="P10_3_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t1_di" bpmnElement="P10_3_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t2_di" bpmnElement="P10_3_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t3_di" bpmnElement="P10_3_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t4_di" bpmnElement="P10_3_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t5_di" bpmnElement="P10_3_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t6_di" bpmnElement="P10_3_t6"><dc:Bounds x="1015" y="865" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t7_di" bpmnElement="P10_3_t7"><dc:Bounds x="1180" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t8_di" bpmnElement="P10_3_t8"><dc:Bounds x="1345" y="745" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t9_di" bpmnElement="P10_3_t9"><dc:Bounds x="1510" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t10_di" bpmnElement="P10_3_t10"><dc:Bounds x="1675" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t11_di" bpmnElement="P10_3_t11"><dc:Bounds x="1840" y="865" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_t12_di" bpmnElement="P10_3_t12"><dc:Bounds x="2005" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_3_end_di" bpmnElement="P10_3_end"><dc:Bounds x="2180" y="402" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P10_3_f1_di" bpmnElement="P10_3_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f2_di" bpmnElement="P10_3_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f3_di" bpmnElement="P10_3_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f4_di" bpmnElement="P10_3_f4"><di:waypoint x="640" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f5_di" bpmnElement="P10_3_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f6_di" bpmnElement="P10_3_f6"><di:waypoint x="970" y="180"/><di:waypoint x="992" y="180"/><di:waypoint x="992" y="900"/><di:waypoint x="1015" y="900"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f7_di" bpmnElement="P10_3_f7"><di:waypoint x="1135" y="900"/><di:waypoint x="1158" y="900"/><di:waypoint x="1158" y="300"/><di:waypoint x="1180" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f8_di" bpmnElement="P10_3_f8"><di:waypoint x="1300" y="300"/><di:waypoint x="1322" y="300"/><di:waypoint x="1322" y="780"/><di:waypoint x="1345" y="780"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f9_di" bpmnElement="P10_3_f9"><di:waypoint x="1465" y="780"/><di:waypoint x="1488" y="780"/><di:waypoint x="1488" y="660"/><di:waypoint x="1510" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f10_di" bpmnElement="P10_3_f10"><di:waypoint x="1630" y="660"/><di:waypoint x="1652" y="660"/><di:waypoint x="1652" y="540"/><di:waypoint x="1675" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f11_di" bpmnElement="P10_3_f11"><di:waypoint x="1795" y="540"/><di:waypoint x="1818" y="540"/><di:waypoint x="1818" y="900"/><di:waypoint x="1840" y="900"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f12_di" bpmnElement="P10_3_f12"><di:waypoint x="1960" y="900"/><di:waypoint x="1982" y="900"/><di:waypoint x="1982" y="420"/><di:waypoint x="2005" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_3_f13_di" bpmnElement="P10_3_f13"><di:waypoint x="2125" y="420"/><di:waypoint x="2180" y="420"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

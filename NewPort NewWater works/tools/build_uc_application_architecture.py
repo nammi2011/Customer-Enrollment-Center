@@ -1,0 +1,434 @@
+# -*- coding: utf-8 -*-
+"""Utility Client – Application Architecture, AS-IS and TO-BE (whole landscape, all integrations).
+
+Template structure (section layout only) from the application-architecture template the user supplied.
+Sources, read at run time:
+  RFP/Current_System_Landscape_and_Projected_Future_Landscape.pdf + RFP/attA_items.json  -> AS-IS landscape, modules, 69 interfaces, RICEFW counts
+  Solution Design (SCv2) v1.1 -> TO-BE components, principles, interface dispositions and targets, integration patterns, risks
+  AMI Solution Design v1.0 + Sentryx current-state / standard-mapping document -> AMI AS-IS vs TO-BE, architecture decisions
+Client name -> "Utility Client" (name only).
+
+Usage: python build_uc_application_architecture.py
+"""
+import os, re, sys, json, datetime, collections
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import docx
+from nnww_docx_style import BrandedDoc
+import nnww_client_alias as CA
+import nnww_enrich as EN
+
+ROOT = os.path.dirname(HERE)
+SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
+AMI = os.path.join(ROOT, "Solution Design", "AMi Solution", "AMI Delivery")
+RFP = os.path.join(ROOT, "RFP")
+OUTDIR = os.path.join(ROOT, "Solution Design", "Application Architecture")
+FIG = os.path.join(OUTDIR, "figures")
+OUT = os.path.join(OUTDIR, "Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.0.docx")
+VER, DATE = "v1.0", datetime.date.today().strftime("%d %B %Y")
+os.makedirs(FIG, exist_ok=True)
+
+
+def neutral(t):
+    """Client name out of source text (the alias step catches NNWW; RFP prose also says 'Waterworks')."""
+    return re.sub(r"\bNewport News Waterworks\b|\bWaterworks\b", "Utility Client", str(t))
+
+
+# ---------------------------------------------------------------- read Word sources (tables + paragraphs by heading)
+def read_doc(path):
+    d = docx.Document(path)
+    tables, text, cur = collections.defaultdict(list), collections.defaultdict(list), ""
+    for el in d.element.body.iterchildren():
+        tag = el.tag.split("}")[1]
+        if tag == "p":
+            p = docx.text.paragraph.Paragraph(el, d)
+            if p.style.name.startswith("Heading"):
+                cur = p.text.strip()
+            elif p.text.strip():
+                text[cur].append(p.text.strip())
+        elif tag == "tbl":
+            t = docx.table.Table(el, d)
+            tables[cur].append([[neutral(c.text.strip()) for c in r.cells] for r in t.rows])
+    return tables, text
+
+
+SD_T, SD_X = read_doc(os.path.join(SC, "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.1.docx"))
+AM_T, AM_X = read_doc(os.path.join(AMI, "NNWW_AMI_Solution_Design_v1.0.docx"))
+SX_T, SX_X = read_doc(os.path.join(AMI, "NNWW_Sentryx_Integration_Flows_Current_State_and_Standard_Mapping_v1.0.docx"))
+
+
+def tab(T, key, i=0):
+    for h, ts in T.items():
+        if h.startswith(key) and len(ts) > i:
+            return ts[i][0], ts[i][1:]
+    raise KeyError(key)
+
+
+def txt(X, key):
+    for h, ps in X.items():
+        if h.startswith(key):
+            return [neutral(p) for p in ps]
+    return []
+
+
+# ---------------------------------------------------------------- RFP: interfaces and RICEFW
+ITEMS = json.loads(open(os.path.join(RFP, "attA_items.json"), encoding="cp1252", errors="replace").read())
+IFACE = [i for i in ITEMS if i["section"] == "Interface"]
+RICEFW = collections.Counter(i["section"] for i in ITEMS)
+_, APPB = tab(SD_T, "Appendix B")  # '#', Interface, Dir., Domain, Disposition, Target
+norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+TOBE = {norm(r[1]): r for r in APPB}
+
+
+def system_of(name):
+    n = name.lower()
+    for key, sysname in (("sentryx", "AMI head-end (Mueller Sentryx)"), ("hrsd", "Third-party jurisdictions"), ("james city", "Third-party jurisdictions"),
+                         ("jcsa", "Third-party jurisdictions"), ("york", "Third-party jurisdictions"), ("cityworks", "Cityworks (CMMS)"), ("cdfc", "Cityworks (CMMS)"),
+                         ("public works", "Cityworks (CMMS)"), ("clevest", "Clevest field mobility"), ("sew", "SEW portal, IVR and payments"), ("ivr", "SEW portal, IVR and payments"),
+                         ("promise", "PromisePay"), ("datamatx", "Datamatx (print)"), ("gis", "GIS (Esri)"), ("munis", "City finance (MUNIS)"), ("finance", "City finance (MUNIS)"),
+                         ("bank", "Bank of America"), ("boa", "Bank of America"), ("ame", "AME (fleet)"), ("confluence", "Confluence (KPIs)"), ("usps", "USPS address service")):
+        if key in n:
+            return sysname
+    return "Other"
+
+
+DOMAIN_SYS = {"AMI": "AMI head-end (Mueller Sentryx)", "SEW / payments": "SEW portal, IVR and payments", "SEW portal": "SEW portal, IVR and payments",
+              "Cityworks / Public Works": "Cityworks / Public Works", "Third-party jurisdictions": "Third-party jurisdictions", "Collections – PromisePay": "PromisePay",
+              "Field work": "Clevest field mobility", "Print": "Datamatx (print)", "City Finance / MUNIS": "City finance (MUNIS)", "GIS": "GIS (Esri)",
+              "Payments – bank": "Bank of America", "Analytics": "Confluence (KPI reports)", "Fleet / MM": "AME (fleet)"}
+MATCHED = sum(1 for i in IFACE if norm(i["name"]) in TOBE)
+ROWS69 = []
+for k, i in enumerate(IFACE, start=1):
+    t = TOBE.get(norm(i["name"])) or (APPB[k - 1] if k - 1 < len(APPB) else None)
+    ROWS69.append((k, neutral(i["name"]), i["direction"], DOMAIN_SYS.get(t[3], t[3]) if t else system_of(i["name"] + " " + i["desc"]), i.get("complexity") or "–", neutral(i["desc"]),
+                   t[4] if t else "–", t[5] if t else "–"))
+
+
+# ---------------------------------------------------------------- figures
+def figure_landscape(path, title, top, middle, bottom, notes, colours):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(13, 7.6), dpi=170)
+    ax.set_xlim(0, 130); ax.set_ylim(0, 78); ax.axis("off")
+
+    def box(x, y, w, h, t, lines, col, fill="white", fs=8.4):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", lw=1.6, ec=col, fc=fill))
+        ax.text(x + 1.2, y + h - 1.8, t, fontsize=fs + 1.4, fontweight="bold", color="#1C1F1D", va="top")
+        for i, l in enumerate(lines):
+            ax.text(x + 1.2, y + h - 5.2 - i * 2.7, l, fontsize=fs, color="#1C1F1D", va="top")
+
+    def link(x1, y1, x2, y2, label="", lx=0, ly=0, col="#555555", style="<|-|>"):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle=style, color=col, lw=1.3, shrinkA=0, shrinkB=0, mutation_scale=12))
+        if label:
+            ax.text(lx, ly, label, fontsize=7.8, color=col, ha="center")
+
+    ax.text(1, 77.5, title, fontsize=14, fontweight="bold", color="#1C1F1D", va="top")
+    for (x, w, t, lines, ci) in top:
+        box(x, 58, w, 14, t, lines, colours[ci])
+    for (x, w, t, lines, ci, fill) in middle:
+        box(x, 24, w, 28, t, lines, colours[ci], fill=fill)
+    box(1, 2, 128, 15, bottom[0], bottom[1], colours[0])
+    for n in notes:
+        link(*n)
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+K, G, B_, O, R, GR = "#555555", "#1F8A4C", "#2F5F8F", "#B7791F", "#B03A2E", "#F3F7F2"
+ASIS_PNG, TOBE_PNG = os.path.join(FIG, "asis_landscape.png"), os.path.join(FIG, "tobe_landscape.png")
+figure_landscape(
+    ASIS_PNG, "Utility Client – AS-IS application landscape (on-premise)",
+    [(1, 30, "Customer channels", ["Phone and IVR (being replaced)", "Customer portal and app (SEW)", "Walk-in counter"], 0),
+     (34, 30, "SAP CRM 7.0 EHP7", ["Interaction Center (agents)", "Marketing, sales, service"], 4),
+     (91, 38, "SAP NetWeaver tools", ["BW 7.4 (reporting)", "Solution Manager 7.2", "Windows Server, SQL Server 2012"], 0)],
+    [(1, 38, "SAP PI 7.5", ["Process Integration middleware", "Interfaces to partners and", "third parties", "SFTP drops"], 2, "white"),
+     (46, 38, "SAP ERP 6.0 EHP7 (ECC)", ["IS-U / CCS, FI-CA, billing", "EDM, device management", "PM / CS, MM, FI / CO, QM", "3,782 custom objects,", "491 modifications"], 1, GR),
+     (91, 38, "Point-to-point and custom", ["Direct RFC (field mobility, fleet)", "Scheduled files / SFTP", "Built-in AMI API and file links", "≈ 37 custom AMI programs"], 0, "white")],
+    ("External systems (69 interfaces)", ["AMI head-end · Field mobility · CMMS · GIS · Fleet · Portal, IVR and payments · Payment plans · Bank · City finance",
+                                          "Print provider · Address service · Weather service · Third-party jurisdictions · KPI reporting"]),
+    [(39.6, 36, 45.4, 36, "RFC", 42.5, 37.6), (84.6, 36, 90.4, 36, "RFC", 87.5, 37.6), (20, 23.4, 20, 17.6, "SFTP / API", 26, 20.2), (110, 23.4, 110, 17.6, "RFC / files", 116.5, 20.2),
+     (31.4, 65, 33.6, 65, "", 0, 0), (55, 57.4, 55, 52.6, "replication (BDocs)", 63, 54.6)],
+    [K, G, O, B_, R])
+figure_landscape(
+    TOBE_PNG, "Utility Client – TO-BE application landscape (SAP cloud, Clean Core)",
+    [(1, 30, "Customer channels", ["New IVR and contact centre", "Customer portal and app (SEW)", "E-mail, chat, walk-in"], 0),
+     (34, 30, "SAP BTP services", ["Identity Authentication, Work Zone", "Build Process Automation", "AI Units (Joule)"], 2),
+     (91, 38, "Analytics and ALM", ["S/4 embedded analytics (CDS)", "Enterprise reporting: decision open", "ALM tool: decision open"], 0)],
+    [(1, 38, "SAP Service Cloud V2", ["+ Add-On for Utilities", "Agent desktop, cases, routing", "Knowledge, e-mail, chat", "Guided moves, financials", "Collections, deposits"], 1, GR),
+     (46, 38, "SAP Integration Suite", ["Cloud Integration (3 tenants)", "SAP-delivered packages", "API Management, JMS queues", "Cloud Connector", "Monitoring and alerting"], 2, "white"),
+     (91, 38, "SAP S/4HANA Utilities", ["Private cloud, converted from ECC", "Billing, FI-CA, collections", "Device mgmt, meter reading", "AMI integration (standard)", "S/4HANA Service, PM, MM, FI"], 3, "white")],
+    ("External and retained systems – all through SAP Integration Suite", ["AMI head-end (operational tier) · Field mobility · CMMS · GIS · Fleet · Portal, IVR and payments · Payment plans · Bank",
+                                                                           "City finance · Print provider · Address service · Third-party jurisdictions · KPI reporting"]),
+    [(39.6, 36, 45.4, 36, "JSON", 42.5, 37.6), (84.6, 36, 90.4, 36, "SOAP", 87.5, 37.6), (65, 23.4, 65, 17.6, "REST / SFTP / RFC", 72, 20.2),
+     (16, 57.4, 16, 52.6, "", 0, 0), (36.5, 57.4, 36.5, 52.6, "SSO", 39, 54.6, "#B7791F", "-|>")],
+    [K, G, O, B_, R])
+
+# ---------------------------------------------------------------- document
+D = BrandedDoc("Utility Client  |  Application Architecture – AS-IS and TO-BE", f"Nammiai  |  Application Architecture {VER}")
+D.title("Application Architecture – AS-IS and TO-BE", "Utility Client application landscape and integrations: from SAP ECC 6.0 and CRM 7.0 on-premise to SAP S/4HANA Utilities, SAP Service Cloud V2 and SAP Integration Suite",
+        f"Utility Client  |  {VER}  |  {DATE}")
+D.h("Document control", 2)
+D.table(["Version", "Date", "Change", "Author"], [(VER, DATE, "First issue for Utility Client review", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+
+# 1 Introduction
+D.h("1. Introduction")
+D.h("1.1 Purpose", 2)
+D.body("This document describes the Utility Client's application architecture for the whole landscape – customer service, billing and revenue, metering and AMI, "
+       "work and asset management, finance, analytics and every external system – in two states: AS-IS (today) and TO-BE (after the SAP S/4HANA programme). "
+       "It lists every application and its role, every integration and how it changes, the frameworks that run across the landscape, and the transition from one state to the other.")
+D.h("1.2 Scope", 2)
+D.table(["In scope", "Out of scope"], [
+    ("All SAP applications: ERP / S/4HANA Utilities, CRM / Service Cloud V2, BW, PI / Integration Suite, Solution Manager, BTP services", "Infrastructure sizing and network design"),
+    ("All non-SAP applications that exchange data with SAP (69 interfaces)", "Applications with no SAP integration"),
+    ("Integration patterns, middleware, security and identity, exception handling", "Detailed interface specifications (see the functional and technical specifications)"),
+], [3.5, 3.5], size=8)
+D.h("1.3 References", 2)
+D.table(["Document", "Use in this architecture"], [
+    ("RFP – Current System Landscape and Projected Future Landscape (Attachment A)", "AS-IS landscape, SAP modules, interfaces, RICEFW inventory"),
+    ("RFP – SAP Readiness Check for S/4HANA Conversion (Attachment B)", "Custom code and simplification items"),
+    ("Solution Design – Processes, Developments and Integration v1.1", "TO-BE customer service architecture, interface dispositions and targets"),
+    ("AMI Solution Design v1.0; Sentryx Integration Flows – Current State and Standard Mapping v1.0", "AMI AS-IS vs TO-BE, architecture decisions"),
+    ("Configuration Design Documents (SCv2 and AMI); Security and Roles Designs; Data Migration Designs; Cutover Plans", "Detailed design and transition"),
+], [3.6, 3.4], size=8)
+D.h("1.4 Key architectural and design principles", 2)
+for lead, t in [
+        ("Clean Core.", "Maximise standard S/4HANA and SAP cloud functionality; retire, replace with standard or re-platform every ECC RICEFW object; extend only through released APIs and SAP BTP."),
+        ("Standard first.", "Use SAP-delivered applications, integration content and services (Service Cloud V2 Utilities packages, S/4HANA AMI enterprise services) as delivered."),
+        ("One system of record per object.", "S/4HANA Utilities owns customer, contract, device, billing and financial data; Service Cloud V2 owns interactions and cases; the AMI head-end owns interval data."),
+        ("One integration hub.", "Every integration runs through SAP Integration Suite; no new point-to-point links; SAP packages are copied and configured, never edited."),
+        ("Business logic in the core.", "Rules run in S/4HANA (BRFplus, flexible workflow) so every channel – agent, portal, IVR – gets the same result."),
+        ("Secure by design.", "Single sign-on federated to the client directory; certificates and OAuth on every interface; no card data in SAP.")]:
+    D.bullet(t, lead)
+D.h("1.5 Key architecture decisions", 2)
+h, rows = tab(AM_T, "2. Target architecture")
+D.table(["Id", "Decision (AMI)"], rows, [0.6, 6.4], size=7.6)
+h, rows = tab(SD_T, "3.1 Component roles")
+D.body("System-of-record decisions for the customer service domain:")
+D.table(h, rows, [1.8, 2.8, 2.4], size=7.4)
+D.h("1.6 Glossary", 2)
+D.table(["Term", "Meaning"], [
+    ("AS-IS / TO-BE", "Current state / target state after the S/4HANA programme"), ("ECC", "SAP ERP 6.0 (current core)"), ("IS-U / CCS", "SAP Industry Solution Utilities – customer care and service"),
+    ("FI-CA", "Contract accounts receivable and payable"), ("EDM", "Energy data management (meter reading, profiles)"), ("PI", "SAP Process Integration 7.5 (current middleware)"),
+    ("Integration Suite", "SAP BTP integration platform: Cloud Integration, API Management"), ("AMI / MDUS", "Advanced metering infrastructure / meter data unification system (head-end)"),
+    ("SCv2", "SAP Service Cloud Version 2 with the Add-On for Utilities"), ("BTP", "SAP Business Technology Platform"), ("RICEFW", "Reports, interfaces, conversions, enhancements, forms, workflows"),
+    ("BPEM / FEH", "Business process exception management / forward error handling"),
+], [1.6, 5.4], size=8)
+
+# 2 RAID
+D.h("2. Key Risks, Issues, Assumptions, Dependencies and Constraints")
+D.h("2.1 Risks and open decisions", 2)
+h, rows = tab(SD_T, "11. Risks")
+D.table(h, rows, [0.3, 1.6, 1.6, 2.5, 1.0], size=7.2)
+D.table(["#", "Open landscape decision", "Options"], [
+    ("L1", "Enterprise reporting after BW 7.4", "Retain BW, move to BW/4HANA, or adopt SAP Datasphere / Analytics Cloud – deferred in the current scope"),
+    ("L2", "Application lifecycle management after Solution Manager 7.2", "SAP Cloud ALM or Solution Manager – to confirm"),
+    ("L3", "Event-driven integration", "SAP Event Mesh is not licensed; asynchronous flows use Cloud Integration JMS queues and can move to Event Mesh later"),
+    ("L4", "Contact-centre platform", "Vendor to be selected; integrated through the Service Cloud V2 CTI widget"),
+], [0.4, 2.6, 4.0], size=7.6)
+D.h("2.2 Assumptions", 2)
+for t in ["S/4HANA Utilities is reached by conversion from the current ECC system and runs in SAP's private cloud.",
+          "SAP Integration Suite (three tenants) is the only integration platform after go-live; SAP PI 7.5 is retired.",
+          "External partners provide test and production endpoints in time for integration testing.",
+          "Interval (hourly) AMI data stays in the AMI head-end; SAP holds register reads, events and commands."]:
+    D.bullet(t)
+D.h("2.3 Dependencies", 2)
+D.table(["Dependency", "Needed for"], [
+    ("S/4HANA conversion (CVI, custom code adaptation, simplification items)", "Every TO-BE SAP application"),
+    ("BTP subaccounts: Integration Suite, Identity Authentication, Work Zone", "Integration and single sign-on"),
+    ("Cloud Connector and certificates to S/4HANA and partners", "All TO-BE interfaces"),
+    ("Partner API contracts (AMI head-end, portal, payment plans, CMMS)", "Re-platformed and replaced interfaces"),
+    ("Contact-centre platform selection", "Service Cloud V2 telephony integration"),
+], [3.6, 3.4], size=8)
+D.h("2.4 Constraints", 2)
+for t in ["Clean Core: no modifications to SAP code or SAP-delivered integration content.",
+          "Licensed volumes: Integration Suite 51 × 10,000 messages a month; Service Cloud V2 for 50 users.",
+          "Service Cloud V2 Add-On for Utilities limits stated by SAP (for example, the move wizard shows division categories 01, 02, 03 and 91 only).",
+          "No principal propagation in the Service Cloud V2 utilities integration: S/4 changes post under a technical user and are audited."]:
+    D.bullet(t)
+
+# 3 AS-IS
+D.h("3. AS-IS Application Architecture")
+D.h("3.1 Landscape overview", 2)
+D.figure(ASIS_PNG, "Figure 1 – AS-IS application landscape", width=7.0)
+D.table(["Item", "AS-IS"], [
+    ("SAP releases", "SAP ERP 6.0 EHP7 SP10; CRM 7.0 EHP7 SP10; BW (NetWeaver 7.4 SP14); PI (NetWeaver 7.5 SP18); Solution Manager 7.2 SP19"),
+    ("Hosting", "On-premise; Windows Server 2012 R2 (moving to 2016); Microsoft SQL Server 2012 Enterprise SP4 (moving to 2016)"),
+    ("SAP licences", "181 Limited Professional, 23 Professional, 13 Developer users"),
+    ("Custom code", "3,782 custom objects and 491 modifications (Readiness Check); 88 simplification items, 274 activities"),
+    ("RICEFW inventory", f"{RICEFW['Report/Enhancement']} reports and enhancements, {RICEFW['Interface']} interfaces, {RICEFW['Form']} forms, {RICEFW['Workflow']} workflows"),
+    ("Middleware", "SAP PI 7.5, SFTP file transfers, direct RFC and built-in vendor integrations"),
+], [1.6, 5.4], size=8)
+D.h("3.2 SAP applications and modules", 2)
+D.table(["Application", "Modules and functions"], [
+    ("SAP ERP 6.0 – IS-U / CCS", "Contract billing, accounts receivable (FI-CA), credit and collections, financing, non-energy billing, service / work order initiation"),
+    ("SAP ERP 6.0 – IS-U EDM", "Device management, meter reading management, energy data repository, real-time pricing, reconciliation and settlement"),
+    ("SAP ERP 6.0 – logistics and finance", "Project and order management, plant maintenance and customer service (PM / CS), materials management (MM), quality management (QM), financial and management accounting (FI / CO)"),
+    ("SAP CRM 7.0", "Interaction Center (agent desktop), marketing, sales, service; ECC ↔ CRM replication"),
+    ("SAP BW 7.4", "Reporting and analytics"),
+    ("SAP PI 7.5", "Integration middleware"),
+    ("SAP Solution Manager 7.2", "Application lifecycle management, monitoring"),
+], [2.2, 4.8], size=8)
+D.h("3.3 Non-SAP applications", 2)
+D.table(["Application", "Role", "Integration with SAP today"], [
+    ("IVR (being replaced)", "Account information and payment arrangements by phone", "Reads and updates SAP; payments routed to the SEW IVR"),
+    ("SEW portal, app and IVR payments", "Customer self-service (≈ 111,000 registered customers), card validation and payments", "Interfaces to SAP; daily payment reconciliation tool in SAP"),
+    ("Mueller Sentryx (AMI)", "≈ 133,500 meters, 24 hourly reads a day, > 120,000 remote disconnect valves", "Built-in integrations, scheduled files and API calls; custom AMI programs"),
+    ("Clevest field mobility", "Electronic work orders, scheduling, routing for meter technicians", "Direct two-way integration with SAP service orders"),
+    ("Cityworks (CMMS)", "Computerised maintenance management", "Interfaces with SAP, mainly materials and inventory"),
+    ("AME (fleet)", "Fleet work orders and parts", "Interfaces with SAP MM for requisitions and inventory"),
+    ("GIS (Esri)", "Network model", "Technical master data synchronisation"),
+    ("Datamatx", "Bill and correspondence print and mail", "Files from SAP"),
+    ("USPS address tool", "Address validation", "Updates validated addresses in SAP"),
+    ("PromisePay", "Customer payment plans", "Interfaces with SAP balances"),
+    ("City finance (MUNIS)", "Debt set-off and refunds", "Files via City IT"),
+    ("Bank of America Paymode", "ACH bill payments", "Manual file upload"),
+    ("US weather service", "Weather data for dunning rules", "Data used by automatic dunning"),
+    ("Third-party jurisdictions", "Sewer, meter-read and cut-off services for neighbouring authorities", "Files and requests"),
+], [1.7, 2.6, 2.7], size=7.4)
+D.h("3.4 AS-IS integration", 2)
+cnt = collections.Counter(r[3] for r in ROWS69)
+D.body(f"The current landscape has {len(ROWS69)} interfaces between SAP and external systems (full list in Appendix 1), carried by SAP PI 7.5, SFTP files, direct RFC and built-in vendor links.")
+D.table(["External system", "Interfaces", "Inbound", "Outbound"], [(s, n, sum(1 for r in ROWS69 if r[3] == s and r[2].lower().startswith("in")), sum(1 for r in ROWS69 if r[3] == s and r[2].lower().startswith("out")))
+                                                                   for s, n in cnt.most_common()], [3.4, 1.2, 1.2, 1.2], size=8)
+D.h("AMI integration today", 3)
+h, rows = tab(SX_T, "5. Current vs. Target")
+D.table(["Aspect", "AS-IS (custom)"], [(r[0], r[1]) for r in rows], [1.8, 5.2], size=7.6)
+D.h("3.5 AS-IS issues driving the change", 2)
+for t in ["CRM 7.0 and ECC replicate customer data in both directions, which needs reconciliation programs and causes queue errors.",
+          "Many interfaces are point-to-point or file based, with little central monitoring.",
+          "AMI command status is inferred by polling and repaired by status-fix programs; events arrive as a daily file.",
+          "High custom code volume (3,782 objects, 491 modifications) blocks a clean move to S/4HANA.",
+          "The IVR and phone system are being replaced and need a new SAP interface."]:
+    D.bullet(t)
+
+# 4 TO-BE
+D.h("4. TO-BE Application Architecture")
+D.h("4.1 Landscape overview", 2)
+D.figure(TOBE_PNG, "Figure 2 – TO-BE application landscape", width=7.0)
+D.h("4.2 SAP applications and components", 2)
+D.table(["Application", "TO-BE role", "Replaces"], [
+    ("SAP S/4HANA Utilities (private cloud)", "Utilities core: customer, contract, device, meter reading, billing, FI-CA, collections, AMI integration framework, BRFplus rules, BPEM", "SAP ERP 6.0 IS-U / CCS, EDM"),
+    ("SAP S/4HANA – logistics and finance", "S/4HANA Service (maintenance service orders), PM, MM, QM, finance", "ECC PM / CS, MM, QM, FI / CO"),
+    ("SAP Service Cloud V2 + Add-On for Utilities", "Agent desktop, interactions, cases, routing, knowledge, e-mail and chat, guided moves, financials", "SAP CRM 7.0 Interaction Center"),
+    ("SAP Integration Suite", "Single integration hub: Cloud Integration, API Management, Cloud Connector, JMS queues, monitoring", "SAP PI 7.5, point-to-point links, SFTP scripts"),
+    ("SAP Identity Authentication, Build Work Zone", "Single sign-on federated to the client directory; launchpad for SCv2 and S/4 apps", "Local SAP logons"),
+    ("SAP Build Process Automation", "Approval workflows where S/4 flexible workflow does not cover the need", "Custom workflows"),
+    ("SAP AI Units (Joule, generative AI)", "Case summaries, e-mail drafts, consumption summaries", "–"),
+    ("Analytics", "S/4 embedded analytics (CDS) and SCv2 analytics; enterprise reporting platform is an open decision (L1)", "SAP BW 7.4 (to be decided)"),
+    ("Application lifecycle management", "Open decision (L2): SAP Cloud ALM or Solution Manager", "Solution Manager 7.2 (to be decided)"),
+], [2.0, 3.4, 1.6], size=7.4)
+D.h("4.3 Retained and retired applications", 2)
+D.table(["Application", "TO-BE status"], [
+    ("Mueller Sentryx", "Retained as the AMI operational tier (head-end / MDUS); integrated through SAP standard AMI services"),
+    ("Clevest, Cityworks, GIS, AME", "Retained; re-platformed onto Integration Suite"),
+    ("SEW portal, IVR payments", "Retained; REST APIs through API Management on S/4 standard services"),
+    ("PromisePay, Datamatx, MUNIS, Bank of America, third-party jurisdictions", "Retained; re-platformed onto Integration Suite (API or managed SFTP)"),
+    ("IVR / phone system", "Replaced by a new contact-centre platform integrated with SCv2 and S/4 APIs"),
+    ("SAP CRM 7.0", "Retired; read-only for 60 days after go-live as fallback reference"),
+    ("SAP PI 7.5", "Retired; all interfaces moved to Integration Suite"),
+    ("Custom AMI programs (≈ 37)", "Retired; replaced by S/4HANA standard AMI framework and services"),
+], [2.4, 4.6], size=7.6)
+D.h("4.4 TO-BE integration", 2)
+for t in txt(SD_X, "8.1 Integration principles"):
+    D.bullet(t)
+h, rows = tab(SD_T, "8.5 S/4HANA")
+D.body("Every external system and its TO-BE integration pattern:")
+D.table(h, rows, [1.8, 0.4, 1.3, 2.5, 1.0], size=7.2)
+D.h("Customer service integration (Service Cloud V2 ↔ S/4HANA)", 3)
+h, rows = tab(SD_T, "Replication (S/4")
+D.table(h, rows, [1.5, 2.0, 1.7, 1.8], size=7.2)
+h, rows = tab(SD_T, "Synchronous services")
+D.table(h, rows, [2.0, 2.6, 2.4], size=7.2)
+h, rows = tab(SD_T, "8.4 SCv2")
+D.table(h, rows, [1.9, 1.9, 2.4, 0.8], size=7.2)
+D.h("AMI integration (S/4HANA ↔ AMI head-end)", 3)
+h, rows = tab(SX_T, "4. Mapping of Each Current Flow")
+D.table([h[0], h[2], h[3], h[5]], [(r[0], r[2], r[3], r[5]) for r in rows], [1.6, 1.8, 2.2, 1.4], size=7.0)
+h, rows = tab(AM_T, "5. Integration")
+D.table(h, rows, [0.9, 2.4, 0.9, 2.0, 0.8], size=7.0)
+D.h("End-to-end scenarios", 3)
+h, rows = tab(SD_T, "8.6 End-to-end")
+D.table(h, rows, [1.8, 5.2], size=7.4)
+
+# 5 AS-IS vs TO-BE comparison
+D.h("5. AS-IS to TO-BE Comparison")
+D.table(["Area", "AS-IS", "TO-BE"], [
+    ("Core platform", "SAP ERP 6.0 EHP7 on-premise, SQL Server", "SAP S/4HANA Utilities, private cloud, SAP HANA"),
+    ("Customer service", "SAP CRM 7.0 Interaction Center", "SAP Service Cloud V2 + Add-On for Utilities"),
+    ("Integration", "SAP PI 7.5, SFTP, direct RFC, built-in vendor links", "SAP Integration Suite only (Cloud Integration, API Management)"),
+    ("Customer data", "Mastered in ECC, replicated to CRM in both directions", "Mastered in S/4; identity replicated one way to SCv2; everything else read live"),
+    ("AMI", "Custom programs, polling, daily files", "S/4HANA standard AMI framework and enterprise services; device confirmations"),
+    ("Field work", "Direct ECC ↔ Clevest integration", "S/4HANA Service orders → Integration Suite → Clevest"),
+    ("Identity", "Local SAP users", "SAP Identity Authentication federated to the client directory; single sign-on"),
+    ("Custom code", "3,782 objects, 491 modifications", "Clean Core: retire / standard / re-platform; extensions on released APIs and BTP"),
+    ("Monitoring", "E-mails, check tools, separate logs", "Integration Suite monitoring and alerts, FEH / PPO, BPEM, AMI monitors"),
+    ("Reporting", "SAP BW 7.4", "Embedded analytics; enterprise reporting platform to be decided"),
+], [1.5, 2.7, 2.8], size=7.6)
+D.h("Interface disposition", 2)
+disp = collections.Counter(r[6] for r in ROWS69)
+D.table(["Disposition", "Interfaces", "Meaning"], [(k, v, {"S/4 standard": "Replaced by an SAP standard service or function", "Re-platform": "Moved to Integration Suite with the same business content",
+                                                            "Retire": "No longer needed", "Replace": "Replaced by a new standard flow", "CDS / Fiori": "Replaced by S/4 CDS analytics or a Fiori app"}.get(k, "")) for k, v in disp.most_common()], [1.8, 1.0, 4.2], size=8)
+
+# 6 Frameworks
+D.h("6. Solution Frameworks")
+D.h("6.1 Integration framework", 2)
+D.table(["Pattern", "Used for", "Technology"], [
+    ("Replicate identity", "Business partner, contract account, premise, point of delivery to SCv2", "S/4 outbound → Cloud Integration → SCv2 (asynchronous, initial load + delta)"),
+    ("Federate", "Financials, contracts, meter reads, moves, deposits, payment plans", "SCv2 → Cloud Integration → S/4 SOAP services (synchronous)"),
+    ("SAP standard AMI services", "Reads, commands, events, master data sync with the AMI head-end", "S/4 AMI enterprise services ↔ Cloud Integration ↔ head-end APIs; JMS queues"),
+    ("Partner APIs", "Portal, IVR, payments, payment plans", "API Management (REST, OAuth 2.0) on S/4 standard APIs"),
+    ("Managed files", "Print, bank, city finance, jurisdictions", "Cloud Integration SFTP adapter"),
+    ("Extend SAP flows", "Client-specific rules on standard flows", "Custom exits → local iFlows (ProcessDirect)"),
+], [1.4, 2.6, 3.0], size=7.6)
+D.h("6.2 Exception management framework", 2)
+D.table(["Layer", "Where exceptions are caught", "How they are handled"], [
+    ("Applications", "Validation in SCv2 guided processes; S/4 business checks", "Errors block the transaction; warnings need acknowledgement"),
+    ("Integration Suite", "Failed messages; certificate expiry", "Monitoring with alerts to the 24/7 support team; restart after the fix"),
+    ("S/4HANA interfaces", "FEH / PPO for asynchronous services; SOA Manager logs", "Correct and reprocess in the post-processing office"),
+    ("S/4HANA business", "BPEM clarification cases (payments, billing, reads, AMI)", "Worked in S/4 Fiori; visible to agents in SCv2"),
+    ("AMI", "Command and event monitors; daily reconciliation with the head-end", "Mismatch categories with defined actions; BPEM cases"),
+    ("Audit", "SCv2-initiated S/4 changes; AMI commands", "Audit tables and command history retained for compliance"),
+], [1.4, 2.8, 2.8], size=7.6)
+D.h("6.3 Security and identity framework", 2)
+for t in txt(SD_X, "9. Security"):
+    D.bullet(t)
+D.h("6.4 Extension framework", 2)
+D.body("Standard first; configuration second; extensions only for a documented gap – Service Cloud V2 extensibility, released S/4 extension points (BAdIs, BRFplus, RAP / CDS) or SAP BTP. "
+       "No modification of SAP code or SAP integration content.")
+
+# 7 Transition
+D.h("7. Interim and Transition Architecture")
+h, rows = tab(SD_T, "10. Data Migration", 1)
+D.table(h, rows, [1.4, 3.8, 1.8], size=7.6)
+for t in ["ECC is converted to S/4HANA Utilities; CRM 7.0 runs until the Service Cloud V2 cutover and then stays read-only for 60 days.",
+          "Interfaces move from PI 7.5 to Integration Suite in waves; PI is switched off after the last interface is live.",
+          "During the parallel run, AMI command authority stays in one system at a time – S/4 after go-live, with a rollback path to ECC before the go decision.",
+          "Partner switch-over to production endpoints is planned in the cutover runbook."]:
+    D.bullet(t)
+
+# Appendices
+D.h("Appendices")
+D.h("Appendix 1 – Interface inventory: AS-IS and TO-BE", 2)
+D.table(["#", "Interface", "Dir.", "System", "Cmplx", "Disposition", "TO-BE target"], [(r[0], r[1], r[2], r[3], r[4], r[6], r[7]) for r in ROWS69],
+        [0.3, 2.0, 0.6, 1.2, 0.5, 0.8, 1.6], size=6.4)
+D.h("Appendix 2 – AS-IS interface descriptions", 2)
+D.table(["#", "Interface", "Description"], [(r[0], r[1], r[5]) for r in ROWS69], [0.3, 2.4, 4.3], size=6.6)
+D.h("Appendix 3 – SAP usage overview (TO-BE)", 2)
+D.table(["SAP product", "Used for"], [
+    ("SAP S/4HANA Utilities", "Customer, contract, device and meter data; billing, FI-CA, collections, deposits, moves; AMI framework; BRFplus; BPEM"),
+    ("SAP S/4HANA Service, PM, MM, QM, FI / CO", "Service orders, maintenance, materials, quality, finance"),
+    ("SAP Service Cloud V2 + Add-On for Utilities", "Front office for customer service and the contact centre"),
+    ("SAP Integration Suite", "All integrations"),
+    ("SAP BTP: Identity Authentication, Build Work Zone, Build Process Automation, AI Units", "Identity, launchpad, approvals, AI"),
+], [2.6, 4.4], size=8)
+
+D.h("Document Control")
+D.table(["Item", "Detail"], [("Document", "Utility Client – Application Architecture, AS-IS and TO-BE"), ("Version", VER), ("Date", DATE), ("Status", "For Utility Client review"),
+                             ("Prepared by", "Nammiai Solution Team"), ("Approver", "[Utility Client enterprise architect]")], [1.5, 5.5], size=8)
+try:
+    D.save(OUT)
+except PermissionError:
+    sys.exit("SKIPPED (open in Word): " + OUT)
+print(OUT, "| client name left:", CA.alias_docx(OUT), "| interfaces matched by name:", MATCHED, "of", len(IFACE))

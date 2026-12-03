@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA3_4" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA3_4">
+    <participant id="pool_PA3_4" name="Newport News Waterworks – A3.4 Move-in and move-out with AMI" processRef="proc_PA3_4"/>
+  </collaboration>
+  <process id="proc_PA3_4" name="A3.4 Move-in and move-out with AMI" isExecutable="false">
+    <documentation>Move-out final read (on-demand), vacancy disconnect after policy days; move-in reconnect and read – orchestrated with SCv2 move determination (SC-E01)
+Fit to standard: Standard. Development / extension: AM-I04, AM-I05. Replaces legacy objects: #5, #6, #10, #11, #82.
+SAP standard object / process: Move-in / move-out; on-demand read; disconnection document
+BPD: AMI-BPD-03 Remote Disconnection and Reconnection · Process area: A3 Remote Disconnection and Reconnection · Owner: Credit &amp; Collections</documentation>
+    <laneSet id="ls_PA3_4">
+      <lane id="lane_PA3_4_0" name="CSR">
+        <flowNodeRef>PA3_4_start</flowNodeRef>
+        <flowNodeRef>PA3_4_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_PA3_4_1" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA3_4_t2</flowNodeRef>
+        <flowNodeRef>PA3_4_t3</flowNodeRef>
+        <flowNodeRef>PA3_4_t4</flowNodeRef>
+        <flowNodeRef>PA3_4_t5</flowNodeRef>
+        <flowNodeRef>PA3_4_t6</flowNodeRef>
+        <flowNodeRef>PA3_4_end</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA3_4_start" name="Start"><outgoing>PA3_4_f1</outgoing></startEvent>
+    <userTask id="PA3_4_t1" name="10 Move-out request in SCv2">
+      <documentation>Move-out request in SCv2; move determination identifies AMI device and valve capability.; System: SCv2; SAP object: Move-out (SC-E01); EC55 in S/4.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA3_4_f1</incoming><outgoing>PA3_4_f2</outgoing>
+    </userTask>
+    <serviceTask id="PA3_4_t2" name="20 Final read obtained on-demand or from the midnight read of the move-out date">
+      <documentation>Final read obtained on-demand or from the midnight read of the move-out date (MR reason final / move-out).; System: S/4HANA; SAP object: On-demand read (A2.4); Suppresses periodic order in interval.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_4_f2</incoming><outgoing>PA3_4_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_4_t3" name="30 Installation becomes vacant">
+      <documentation>Installation becomes vacant; vacancy fixed-value deviation starts to apply.; System: S/4HANA; SAP object: Installation status; Vacant consumption allowance [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_4_f3</incoming><outgoing>PA3_4_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_4_t4" name="40 If no move-in within policy days, a vacancy disconnection document">
+      <documentation>If no move-in within policy days, a vacancy disconnection document (reason vacant) is created and sent remotely.; System: S/4HANA; SAP object: Disconnection document (vacancy); Excludes supply guarantee / fire lines.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_4_f4</incoming><outgoing>PA3_4_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_4_t5" name="50 Move-in (EC50E) with move-in read">
+      <documentation>Move-in (EC50E) with move-in read; if device disconnected, reconnection order created and sent.; System: S/4HANA; SAP object: EC50E / reconnection; Move-in read = reconnection read.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_4_f5</incoming><outgoing>PA3_4_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_4_t6" name="60 Consumption between move-out and move-in above allowance creates an …">
+      <documentation>Consumption between move-out and move-in above allowance creates an unauthorized-use / owner-billing case.; System: S/4HANA; SAP object: BPEM case; Owner allocation rules apply.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_4_f6</incoming><outgoing>PA3_4_f7</outgoing>
+    </serviceTask>
+    <endEvent id="PA3_4_end" name="End"><incoming>PA3_4_f7</incoming></endEvent>
+    <sequenceFlow id="PA3_4_f1" sourceRef="PA3_4_start" targetRef="PA3_4_t1"/>
+    <sequenceFlow id="PA3_4_f2" sourceRef="PA3_4_t1" targetRef="PA3_4_t2"/>
+    <sequenceFlow id="PA3_4_f3" sourceRef="PA3_4_t2" targetRef="PA3_4_t3"/>
+    <sequenceFlow id="PA3_4_f4" sourceRef="PA3_4_t3" targetRef="PA3_4_t4"/>
+    <sequenceFlow id="PA3_4_f5" sourceRef="PA3_4_t4" targetRef="PA3_4_t5"/>
+    <sequenceFlow id="PA3_4_f6" sourceRef="PA3_4_t5" targetRef="PA3_4_t6"/>
+    <sequenceFlow id="PA3_4_f7" sourceRef="PA3_4_t6" targetRef="PA3_4_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA3_4" name="A3.4 Move-in and move-out with AMI">
+    <bpmndi:BPMNPlane id="plane_PA3_4" bpmnElement="collab_PA3_4">
+      <bpmndi:BPMNShape id="pool_PA3_4_di" bpmnElement="pool_PA3_4" isHorizontal="true"><dc:Bounds x="0" y="0" width="1270" height="240"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA3_4_0_di" bpmnElement="lane_PA3_4_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1240" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA3_4_1_di" bpmnElement="lane_PA3_4_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1240" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_start_di" bpmnElement="PA3_4_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_t1_di" bpmnElement="PA3_4_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_t2_di" bpmnElement="PA3_4_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_t3_di" bpmnElement="PA3_4_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_t4_di" bpmnElement="PA3_4_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_t5_di" bpmnElement="PA3_4_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_t6_di" bpmnElement="PA3_4_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_4_end_di" bpmnElement="PA3_4_end"><dc:Bounds x="1190" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA3_4_f1_di" bpmnElement="PA3_4_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_4_f2_di" bpmnElement="PA3_4_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_4_f3_di" bpmnElement="PA3_4_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_4_f4_di" bpmnElement="PA3_4_f4"><di:waypoint x="640" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_4_f5_di" bpmnElement="PA3_4_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_4_f6_di" bpmnElement="PA3_4_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_4_f7_di" bpmnElement="PA3_4_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1190" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

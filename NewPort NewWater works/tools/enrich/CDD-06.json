@@ -1,0 +1,387 @@
+{
+  "id": "CDD-06",
+  "overview_additions": [
+    "This section adds the S/4HANA Utilities move-in / move-out / transfer customizing that the SCv2 Utilities add-on depends on, together with richer NNWW value tables for the add-on settings (move settings, code lists, terms & conditions, contract-account creation, adaptation). The add-on calls the standard S/4HANA move APIs with dry-run, so the S/4 control parameters, reasons and number ranges below determine what the CSR sees and what documents are created.",
+    "NNWW-specific rules (forced move-out handling, sewer / solid-waste inclusion by jurisdiction, contract-account class check, same-party-in check, fee and deposit proposals, field-order determination) are implemented once in S/4HANA via the add-on request exit and a BRFplus application, so the same logic applies to SCv2, the SEW portal and the IVR. All values are proposals for a water utility and are marked [confirm] where NNWW must decide."
+  ],
+  "blocks": [
+    {
+      "title": "Define System Parameters for Move-In and Move-Out",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Define System Parameters for Move-In and Move-Out",
+      "transaction": "SPRO",
+      "purpose": "Set client-wide defaults used by every move-in, move-out and transfer.",
+      "values": [
+        ["Move-in / move-out on same day", "Not allowed (standard)", "Incoming customer starts day after move-out"],
+        ["Automatic move-out of previous customer at move-in", "Active – forced move-out at move-in date − 1", "Prior customer billed for move-out day"],
+        ["Default control variant – move-in", "NNWI (NNWW move-in)", "See document-level parameters"],
+        ["Default control variant – move-out", "NNWO (NNWW move-out)", ""],
+        ["Default control variant – transfer", "NNWT (NNWW transfer)", "Combination of NNWO + NNWI [confirm if separate variant needed]"],
+        ["Reading at move-in / move-out", "Estimation allowed; AMI read preferred", "Sentryx register reads for move date loaded via AMI framework"],
+        ["Security deposit processing at move-in", "Active", "Proposed amount via deposit request"]
+      ],
+      "notes": "Transport with move-in / move-out control parameters. Variant names are proposals."
+    },
+    {
+      "title": "Define Number Ranges for Move-In Documents",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-In › Define Number Ranges for Move-In Documents",
+      "transaction": "SPRO",
+      "purpose": "Internal number range for move-in documents created by SCv2, SEW, IVR, workflow and mass moves.",
+      "values": [
+        ["01", "Internal 1000000000–1999999999 [confirm]", "All channels"],
+        ["02", "External / migration range [confirm]", "Only if legacy move-in documents are migrated"]
+      ],
+      "notes": "Number range objects are not transported; create in each client."
+    },
+    {
+      "title": "Define Move-In Control Parameters at Document Level",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-In › Define Move-In Control Parameters at Document Level",
+      "transaction": "SPRO",
+      "purpose": "Control deposit, correspondence, contract-account defaults and validations for the move-in document.",
+      "values": [
+        ["NNWI", "NNWW standard move-in", "Used by SCv2 / SEW / IVR"],
+        ["NNWO-OWN", "Owner allocation auto move-in", "No fee, no deposit, no welcome letter"],
+        ["NNWI-BKR", "Bankruptcy post-petition move-in", "New CA mandatory, no fee [confirm]"],
+        ["Security deposit", "Request proposed amount", "Not for NNWO-OWN"],
+        ["Move-in confirmation letter", "Active (welcome letter / e-mail)", "Output via correspondence"],
+        ["Contract account category default", "01 Residential", "Changed by BRFplus per billing class"],
+        ["Automatic move-out of previous tenant", "Active", ""]
+      ],
+      "notes": "Depends on CA categories and deposit request types (FI-CA)."
+    },
+    {
+      "title": "Define Move-In Control Parameters at Contract Level",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-In › Define Move-In Control Parameters at Contract Level",
+      "transaction": "SPRO",
+      "purpose": "Per division, control reading, billing and contract defaults at move-in.",
+      "values": [
+        ["Water (division 03 / NNWW code WA)", "Move-in reading required (MR reason 06); AMI or estimate", "Lead division"],
+        ["Sewer (NNWW code SW)", "No meter reading; follows water contract dates", "Billed on water consumption"],
+        ["Solid waste (NNWW code SO)", "No meter reading; flat charge", "Jurisdiction dependent"],
+        ["Fire line / fire service", "Reading required if metered", "Back-office only rate categories"],
+        ["Hydrant meter", "Reading required", "Contractor hydrant rate"],
+        ["Contract relevant for budget billing", "Water, sewer, solid waste", "Budget billing plan optional"]
+      ],
+      "notes": "Division codes to align with CDD technical master data [confirm]."
+    },
+    {
+      "title": "Specify Reasons for Exemption from Security Deposit",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-In › Specify Reasons for Exemption from Security Deposit",
+      "transaction": "SPRO",
+      "purpose": "Exemption reasons selectable in the SCv2 security deposit step; replicated as code list.",
+      "values": [
+        ["01", "Good payment history with NNWW (24 months)", ""],
+        ["02", "Letter of credit from prior utility", "Letter on file"],
+        ["03", "Government / municipal account", ""],
+        ["04", "Transfer – existing deposit moved", "Set automatically on transfer"],
+        ["05", "Owner allocation / landlord account", "Set automatically by workflow"],
+        ["06", "Non-cash security (bond / letter of credit) pending", "Credit replaces cash request"],
+        ["07", "Supervisor-approved waiver", "Reported weekly"],
+        ["08", "Medical / hardship waiver [confirm]", "Only if NNWW policy allows"]
+      ],
+      "notes": "Import into SCv2 via code-list import after transport."
+    },
+    {
+      "title": "Define Number Ranges for Move-Out Documents",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-Out › Define Number Ranges for Move-Out Documents",
+      "transaction": "SPRO",
+      "purpose": "Internal number range for move-out documents.",
+      "values": [
+        ["01", "Internal 2000000000–2999999999 [confirm]", "All channels"]
+      ],
+      "notes": "Not transported."
+    },
+    {
+      "title": "Define Move-Out Control Parameters at Document Level",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-Out › Define Move-Out Control Parameters at Document Level",
+      "transaction": "SPRO",
+      "purpose": "Control final billing, correspondence and final-account attributes at move-out.",
+      "values": [
+        ["NNWO", "NNWW standard move-out", ""],
+        ["NNWO-NP", "Move-out after non-payment shut-off", "Owner auto move-in suppressed"],
+        ["Create final billing order", "Active", "Final bill in next billing mass run"],
+        ["Move-out confirmation / final-bill notice", "Active", ""],
+        ["Remove incoming payment method (ACH) when last contract ended", "Active [confirm]", "Final-account attribute"],
+        ["Change dunning procedure when last contract ended", "Final-account dunning procedure (e.g. F1) [confirm]", "See FI-CA CDD"],
+        ["Terminate budget billing plan", "Active – true-up at final bill", ""]
+      ],
+      "notes": "If final-account attributes cannot be set here, use CA determination at move-out (see separate block)."
+    },
+    {
+      "title": "Define Move-Out Control Parameters at Contract Level",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-Out › Define Move-Out Control Parameters at Contract Level",
+      "transaction": "SPRO",
+      "purpose": "Per division, reading and billing behaviour at move-out.",
+      "values": [
+        ["Water", "Final reading MR reason 03; AMI read for move-out date, estimate if missing", ""],
+        ["Sewer / solid waste", "End with water; no reading", ""],
+        ["Hydrant meter", "Final read on meter return", "Device removal"]
+      ],
+      "notes": ""
+    },
+    {
+      "title": "Define Reasons for Move-Out without Move-In",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-Out › Define Reasons for Move-Out without Move-In",
+      "transaction": "SPRO",
+      "purpose": "Reasons explaining why a premise is left vacant; used for vacancy reporting and turn-off decision.",
+      "values": [
+        ["V1", "Vacant – owner / landlord to follow", "Owner allocation expected"],
+        ["V2", "Vacant – property for sale", ""],
+        ["V3", "Demolition / meter removal", "Meter removal order"],
+        ["V4", "Non-payment shut-off", "No owner auto move-in"],
+        ["V5", "Seasonal / temporary vacancy", ""],
+        ["V6", "Hydrant meter returned", ""]
+      ],
+      "notes": ""
+    },
+    {
+      "title": "Define Move-Out Reasons",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Move-In/Out › Move-Out › Define Move-Out Reasons [confirm path in S/4 release]",
+      "transaction": "SPRO",
+      "purpose": "Optional customer move-out reason shown in the SCv2 move-out step for analytics.",
+      "values": [
+        ["01", "Moving within NNWW service area", "Suggest transfer"],
+        ["02", "Moving outside service area", ""],
+        ["03", "Property sold", ""],
+        ["04", "Tenant lease ended", ""],
+        ["05", "Deceased account holder", "Legal authority required"],
+        ["06", "Bankruptcy", "Back office"],
+        ["07", "Business closed", ""],
+        ["08", "Demolition / remodel", ""],
+        ["09", "Non-payment (system)", "Not selectable by CSR"],
+        ["99", "Other", ""]
+      ],
+      "notes": "Replicated to SCv2 via code-list import."
+    },
+    {
+      "title": "Define Number Ranges for Utility Contracts",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Master Data › Utility Contract › Define Number Ranges for Utility Contracts",
+      "transaction": "SPRO",
+      "purpose": "Contract number range for contracts created by moves.",
+      "values": [
+        ["01", "Internal 3000000000–3999999999 [confirm]", "New contracts"],
+        ["02", "External range for migrated contracts [confirm]", "Keeps legacy numbers if required"]
+      ],
+      "notes": "Migrated contracts identifiable for date-change / reversal block."
+    },
+    {
+      "title": "NNWW Move Validation Rules (BRFplus and request exit)",
+      "area": "S/4HANA",
+      "path": "BRFplus workbench (BRF+) › Application ZNNW_MOVE; add-on request exit / BAdI for move requests [confirm name in add-on release]",
+      "transaction": "BRF+ / SE19",
+      "purpose": "Central NNWW rules evaluated in dry-run and on submit for all channels.",
+      "values": [
+        ["R01 CA class check", "Residential CA only with residential installation and vice versa", "Error"],
+        ["R02 Same party in", "Prior occupant debt > $100 [confirm], non-pay shut-off ≤ 90 days, ≥ 4 move-ins in 12 months", "Warning + billing block + Credit case"],
+        ["R03 Dependent services", "Add sewer / solid-waste installations by jurisdiction", "Automatic"],
+        ["R04 Rate filter", "Open, front-office eligible, billing class and meter size compatible", "Feeds rate value help"],
+        ["R05 Back-dating limit", "Move-in / move-out ≤ 1 billed period back at front office", "Error beyond limit"],
+        ["R06 Future limit", "≤ 60 days ahead [confirm]", "Error"],
+        ["R07 Migrated contract", "No change / reversal from SCv2", "Error, route to back office"],
+        ["R08 Field-order need", "Water off, vacant > 30 days, non-communicating meter, meter removal", "Returns order type"],
+        ["R09 Fee determination", "Establishment fee unless transfer / owner / bankruptcy", "Returns fee amount"]
+      ],
+      "notes": "Rules versioned in BRFplus; decision tables maintainable by business in production [confirm]."
+    },
+    {
+      "title": "Move Field-Order Determination",
+      "area": "S/4HANA",
+      "path": "SPRO › Plant Maintenance and Customer Service › Maintenance and Service Processing › Maintenance and Service Orders › Functions and Settings of Order Types (order types for moves)",
+      "transaction": "SPRO / IW31",
+      "purpose": "Order types and activity codes created automatically by moves and sent to Clevest.",
+      "values": [
+        ["Turn-on (move-in)", "Order type NWON [confirm]", "Water off or vacant > threshold; leak check"],
+        ["Turn-off / lock (move-out)", "Order type NWOF [confirm]", "Only if NNWW policy requires"],
+        ["Read-only (move-in / move-out)", "Order type NWRD [confirm]", "AMI read missing"],
+        ["Meter removal", "Order type NWRM [confirm]", "Demolition, hydrant meter return"],
+        ["Date change", "Re-date open order if future; CSR review if today / past", "Integration Suite update to Clevest"],
+        ["Move reversal", "Cancel open future order; CSR review same day", ""]
+      ],
+      "notes": "Align with field-service CDD; order to Clevest via Integration Suite."
+    },
+    {
+      "title": "Move Fees (FI-CA Charges)",
+      "area": "S/4HANA",
+      "path": "SPRO › Financial Accounting › Contract Accounts Receivable and Payable › Business Transactions › Charges / Main and Sub-Transactions [confirm]",
+      "transaction": "SPRO / FKKORD",
+      "purpose": "Post account establishment and after-hours fees at move-in.",
+      "values": [
+        ["Account establishment fee – residential", "$[confirm]", "Waivable as a whole with reason"],
+        ["Account establishment fee – commercial", "$[confirm]", ""],
+        ["After-hours / same-day turn-on fee", "$[confirm]", "Only when field order outside business hours"],
+        ["Fee waiver reason codes", "Transfer, owner allocation, supervisor waiver, NNWW error", "Reported weekly"]
+      ],
+      "notes": "Alternative: billing flat rate on first bill [confirm approach]."
+    },
+    {
+      "title": "Final-Account Determination at Move-Out",
+      "area": "S/4HANA",
+      "path": "SPRO › Financial Accounting › Contract Accounts Receivable and Payable › Basic Functions › Contract Accounts (CA determination / BAdI at move-out) [confirm]",
+      "transaction": "SPRO / FPVA / FPL9",
+      "purpose": "Change contract-account attributes when the last active contract ends.",
+      "values": [
+        ["Dunning procedure", "Final-account procedure [confirm code]", "Leads to collection agency handover"],
+        ["Incoming payment method", "Removed (ACH direct debit)", ""],
+        ["Budget billing", "Terminated at final bill", ""],
+        ["Deposit", "Applied at final bill; remainder refunded or transferred", "FPSEC / payment run"],
+        ["Credit balance", "Transfer to active CA of same BP, else refund", ""]
+      ],
+      "notes": "Add-on relies on S/4 determination; no SCv2 settings."
+    },
+    {
+      "title": "Owner Allocation (Property) Settings",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Customer Service › Process Execution › Owner Allocation › Define Number Ranges for Properties and related settings [confirm path]",
+      "transaction": "SPRO / EC70 / ES51–ES54",
+      "purpose": "Enable landlord agreements so owners are moved in automatically after tenant move-out.",
+      "values": [
+        ["Property number range", "Internal 5000000000–5999999999 [confirm]", ""],
+        ["Reference object", "Connection object (complexes), premise or installation", ""],
+        ["Create event flag", "Always set at property creation", "Triggers workflow"],
+        ["Validity period", "Full year default; seasonal allowed [confirm]", ""],
+        ["Owner move-in variant", "NNWO-OWN", "No fee, no deposit"],
+        ["Exception", "Tenant moved out for non-payment → no auto move-in, BPEM case", ""]
+      ],
+      "notes": "SCv2 shows owner on premise only; maintenance by deep link to S/4."
+    },
+    {
+      "title": "BPEM Case Categories for Moves",
+      "area": "S/4HANA",
+      "path": "SPRO › Cross-Application Components › Business Process Exception Management › Define Case Categories",
+      "transaction": "SPRO / EMMAC",
+      "purpose": "Back-office work items raised by move processing.",
+      "values": [
+        ["MV01", "Same party in investigation", "Credit"],
+        ["MV02", "Identity verification", "Credit"],
+        ["MV03", "Back-dated move beyond tolerance", "Billing"],
+        ["MV04", "Owner allocation workflow error", "CS back office"],
+        ["MV05", "Owner move-in suppressed after non-pay", "CS back office"],
+        ["MV06", "Mass move record error", "CS back office"],
+        ["MV07", "Sewer / solid-waste exemption review", "Billing"]
+      ],
+      "notes": "Relevant BPEM cases surfaced as SCv2 cases via Integration Suite (see BPD-03)."
+    },
+    {
+      "title": "Move settings",
+      "area": "SCv2",
+      "path": "SCv2: Settings › Utilities › Move Settings",
+      "transaction": "SCv2 admin",
+      "purpose": "Control the add-on move-in, move-out and transfer wizards.",
+      "values": [
+        ["Dry-run before submit", "Mandatory", ""],
+        ["Allow transfer", "Yes", ""],
+        ["Show security deposit step", "Yes", ""],
+        ["Show rate category step", "Yes", "Values from S/4 filter"],
+        ["Reading options at move-out", "Estimate and validate", "AMI read preferred"],
+        ["Contract-account creation in wizard", "Yes", "See contract-account creation"],
+        ["Terms & conditions acceptance", "Required at move-in", ""],
+        ["Maximum days back / forward", "As enforced by S/4 BRFplus (1 billed period / 60 days) [confirm]", ""]
+      ],
+      "notes": "Exact setting names per add-on release [confirm]."
+    },
+    {
+      "title": "Code-list import",
+      "area": "SCv2",
+      "path": "SCv2: Settings › Utilities › Code List Import",
+      "transaction": "SCv2 admin",
+      "purpose": "Import S/4 code lists used by the move wizards.",
+      "values": [
+        ["Move-out reasons", "From S/4 move-out reasons", ""],
+        ["Security deposit exemption reasons", "From S/4", ""],
+        ["Contract account categories", "Residential, commercial, owner, hydrant", ""],
+        ["Divisions", "Water, sewer, solid waste, fire service", "Division categories shown by wizard to be confirmed"],
+        ["Invoice delivery methods", "Paper, e-mail / paperless", ""],
+        ["Rate categories", "Via dynamic code list", ""]
+      ],
+      "notes": "Re-import after each transport changing these S/4 values."
+    },
+    {
+      "title": "Dynamic code lists",
+      "area": "SCv2",
+      "path": "SCv2: Settings › Utilities › Dynamic Code Lists",
+      "transaction": "SCv2 admin",
+      "purpose": "Values fetched from S/4 at runtime per context.",
+      "values": [
+        ["Rate category", "Filtered per installation by BRFplus R04", ""],
+        ["Contract accounts of BP", "Open CAs of matching class", ""],
+        ["Payment methods", "From S/4 per company code", ""]
+      ],
+      "notes": ""
+    },
+    {
+      "title": "Terms & conditions",
+      "area": "SCv2",
+      "path": "SCv2: Settings › Utilities › Terms & Conditions",
+      "transaction": "SCv2 admin",
+      "purpose": "Disclosure text read and accepted at move-in / transfer.",
+      "values": [
+        ["Start-of-service terms", "Customer responsible for charges from start date; prior occupant billed through move-out day", "Mandatory"],
+        ["Water-on safety notice", "Close faucets / check for leaks before turn-on [confirm wording]", "Replaces electric safety message"],
+        ["Deposit and fee disclosure", "Deposit and establishment fee on first bill", ""],
+        ["Sewer / solid-waste disclosure", "Dependent services billed with water", ""]
+      ],
+      "notes": "Legal review of wording [confirm]."
+    },
+    {
+      "title": "Contract-account creation",
+      "area": "SCv2",
+      "path": "SCv2: Settings › Utilities › Contract Account Creation",
+      "transaction": "SCv2 admin",
+      "purpose": "Defaults for contract accounts created inside the move wizard.",
+      "values": [
+        ["Default CA category", "Residential; commercial by billing class", ""],
+        ["Default invoice delivery", "Paper; paperless if e-mail consent given", ""],
+        ["Bill-to address", "Premise address default; editable", ""],
+        ["Payment terms / dunning", "Derived in S/4 from CA category", ""]
+      ],
+      "notes": ""
+    },
+    {
+      "title": "Adaptation (unhide)",
+      "area": "SCv2",
+      "path": "SCv2: Settings › Company Settings › Adaptation",
+      "transaction": "SCv2 adaptation mode",
+      "purpose": "Fields to unhide / add on move screens.",
+      "values": [
+        ["Move-out reason", "Unhide", ""],
+        ["Forwarding address on move-out", "Mandatory", ""],
+        ["Security deposit exemption reason", "Unhide", ""],
+        ["Fee waiver reason", "Extension field [confirm]", ""],
+        ["Owner on premise workspace", "Unhide", "Read only"]
+      ],
+      "notes": ""
+    },
+    {
+      "title": "Sewer and Solid-Waste Services in Moves",
+      "area": "S/4HANA",
+      "path": "SPRO › SAP Utilities › Master Data › Define Divisions / Division Categories; BRFplus ZNNW_MOVE jurisdiction table",
+      "transaction": "SPRO / BRF+",
+      "purpose": "Ensure dependent services start / stop with water although hidden in the add-on wizard.",
+      "values": [
+        ["Newport News", "City sewer + HRSD + solid waste [confirm]", ""],
+        ["Hampton", "City sewer + HRSD [confirm]", ""],
+        ["York County / James City County", "Per agreement [confirm]", ""],
+        ["Wizard display", "Only division categories 01, 02, 03, 91", "Decision pending with SAP"]
+      ],
+      "notes": "Jurisdiction attribute must be populated in premise conversion."
+    }
+  ],
+  "sources_used": [
+    "Config CIM-CS-02 - Handle Customer Move-inOut - Contract New v2.0.docx",
+    "Config CIM-CS-03 - Handle Customer Move-inOut - Contract End v2.0.docx",
+    "BPD CIM-CS-02 v17.docx",
+    "BPD CIM-CS-03 v1.3.docx",
+    "BPD CIM-CS-14 v4.0.docx",
+    "BPD CS070 v0.1.docx"
+  ]
+}

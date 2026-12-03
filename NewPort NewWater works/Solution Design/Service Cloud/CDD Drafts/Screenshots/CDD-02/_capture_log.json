@@ -1,0 +1,140 @@
+[
+ [
+  "S077",
+  "Check Configuration",
+  "ok",
+  "CDD-02_S077_Check_Configuration.png"
+ ],
+ [
+  "S113",
+  "ABC Classifications",
+  "ok",
+  "CDD-02_S113_ABC_Classifications.png"
+ ],
+ [
+  "S114",
+  "Payment Terms",
+  "ok",
+  "CDD-02_S114_Payment_Terms.png"
+ ],
+ [
+  "S115",
+  "Customer Groups",
+  "ok",
+  "CDD-02_S115_Customer_Groups.png"
+ ],
+ [
+  "S117",
+  "Billing Block Reasons",
+  "ok",
+  "CDD-02_S117_Billing_Block_Reasons.png"
+ ],
+ [
+  "S118",
+  "Order Block Reasons",
+  "ok",
+  "CDD-02_S118_Order_Block_Reasons.png"
+ ],
+ [
+  "S123",
+  "Roles",
+  "ok",
+  "CDD-02_S123_Roles.png"
+ ],
+ [
+  "S125",
+  "Departments",
+  "ok",
+  "CDD-02_S125_Departments.png"
+ ],
+ [
+  "S126",
+  "Functions",
+  "ok",
+  "CDD-02_S126_Functions.png"
+ ],
+ [
+  "S127",
+  "VIP Contacts",
+  "ok",
+  "CDD-02_S127_VIP_Contacts.png"
+ ],
+ [
+  "S128",
+  "Account Routing to Territory",
+  "ok",
+  "CDD-02_S128_Account_Routing_to_Territory.png"
+ ],
+ [
+  "S129",
+  "Number Range",
+  "ok",
+  "CDD-02_S129_Number_Range.png"
+ ],
+ [
+  "S130",
+  "Industries",
+  "ok",
+  "CDD-02_S130_Industries.png"
+ ],
+ [
+  "S131",
+  "Number Range",
+  "ok",
+  "CDD-02_S131_Number_Range.png"
+ ],
+ [
+  "S132",
+  "Marital Status",
+  "ok",
+  "CDD-02_S132_Marital_Status.png"
+ ],
+ [
+  "S133",
+  "Academic Titles",
+  "ok",
+  "CDD-02_S133_Academic_Titles.png"
+ ],
+ [
+  "S134",
+  "Titles",
+  "ok",
+  "CDD-02_S134_Titles.png"
+ ],
+ [
+  "S135",
+  "Legal Forms",
+  "ok",
+  "CDD-02_S135_Legal_Forms.png"
+ ],
+ [
+  "S136",
+  "Relationships",
+  "ok",
+  "CDD-02_S136_Relationships.png"
+ ],
+ [
+  "S137",
+  "Identification Types",
+  "ok",
+  "CDD-02_S137_Identification_Types.png"
+ ],
+ [
+  "S138",
+  "Name Prefixes",
+  "ok",
+  "CDD-02_S138_Name_Prefixes.png"
+ ],
+ [
+  "S139",
+  "Account Hierarchy Types",
+  "ok",
+  "CDD-02_S139_Account_Hierarchy_Types.png"
+ ],
+ [
+  "S159",
+  "Party Roles",
+  "ok",
+  "CDD-02_S159_Party_Roles.png"
+ ]
+]

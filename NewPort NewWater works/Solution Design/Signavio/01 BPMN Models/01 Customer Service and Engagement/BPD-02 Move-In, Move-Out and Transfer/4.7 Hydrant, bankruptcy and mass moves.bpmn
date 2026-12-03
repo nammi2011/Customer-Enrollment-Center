@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P4_7" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P4_7">
+    <participant id="pool_P4_7" name="Newport News Waterworks – 4.7 Hydrant, bankruptcy and mass moves" processRef="proc_P4_7"/>
+  </collaboration>
+  <process id="proc_P4_7" name="4.7 Hydrant, bankruptcy and mass moves" isExecutable="false">
+    <documentation>S/4 back office: mass move via standard move APIs from staging file; SCv2 case tracks the request
+Fit to standard: S4. Development / extension: SC-X02. Replaces legacy objects: #217, #218, #367, #369.
+SAP standard object / process: S/4 move-in / move-out (back office)
+BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
+    <laneSet id="ls_P4_7">
+      <lane id="lane_P4_7_0" name="CSR">
+        <flowNodeRef>P4_7_start</flowNodeRef>
+        <flowNodeRef>P4_7_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_7_1" name="Back office">
+        <flowNodeRef>P4_7_t2</flowNodeRef>
+        <flowNodeRef>P4_7_t4</flowNodeRef>
+        <flowNodeRef>P4_7_t5</flowNodeRef>
+        <flowNodeRef>P4_7_t6</flowNodeRef>
+        <flowNodeRef>P4_7_t8</flowNodeRef>
+        <flowNodeRef>P4_7_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_7_2" name="Field technician">
+        <flowNodeRef>P4_7_t3</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_7_3" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P4_7_t7</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P4_7_start" name="Start"><outgoing>P4_7_f1</outgoing></startEvent>
+    <userTask id="P4_7_t1" name="10 Receive hydrant meter request">
+      <documentation>Receive hydrant meter request (contractor), bankruptcy notice, or mass move file (e.g. apartment conversion, portfolio sale, annexation); System: SCv2; SAP object: Case – special move request; Case tracks request end to end</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f1</incoming><outgoing>P4_7_f2</outgoing>
+    </userTask>
+    <userTask id="P4_7_t2" name="20 Hydrant meter: create / find contractor BP and CA, collect hydrant meter …">
+      <documentation>Hydrant meter: create / find contractor BP and CA, collect hydrant meter deposit and permit data; System: S/4HANA; SAP object: BP, CA, security deposit; Hydrant meter deposit amount per NNWW fee schedule [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f2</incoming><outgoing>P4_7_f3</outgoing>
+    </userTask>
+    <userTask id="P4_7_t3" name="30 Hydrant meter: issue meter, install on hydrant location">
+      <documentation>Hydrant meter: issue meter, install on hydrant location (device location for hydrant) and move contractor in with hydrant rate; System: Clevest; SAP object: Device installation, EC50E; Periodic reads by contractor report or AMI</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f3</incoming><outgoing>P4_7_f4</outgoing>
+    </userTask>
+    <userTask id="P4_7_t4" name="40 Hydrant meter: on return, remove meter, final read, move-out and final bill">
+      <documentation>Hydrant meter: on return, remove meter, final read, move-out and final bill; apply deposit; System: S/4HANA; SAP object: Device removal, EC55, final bill</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f4</incoming><outgoing>P4_7_f5</outgoing>
+    </userTask>
+    <userTask id="P4_7_t5" name="50 Bankruptcy: on petition date, move the customer out of pre-petition contracts …">
+      <documentation>Bankruptcy: on petition date, move the customer out of pre-petition contracts and move back in on post-petition contracts with a new CA so balances are segregated; System: S/4HANA; SAP object: EC55 + EC50E same day-plus-one; new CA; No field order; post-petition deposit may be requested within legal limits [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f5</incoming><outgoing>P4_7_f6</outgoing>
+    </userTask>
+    <userTask id="P4_7_t6" name="60 Mass moves: load staging file">
+      <documentation>Mass moves: load staging file (BP, premise, dates, CA) validated in Integration Suite; System: Integration Suite; SAP object: Staging file / validation iFlow</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f6</incoming><outgoing>P4_7_f7</outgoing>
+    </userTask>
+    <serviceTask id="P4_7_t7" name="70 Execute mass move-in / move-out through the standard move APIs in S/4HANA, with …">
+      <documentation>Execute mass move-in / move-out through the standard move APIs in S/4HANA, with dry-run first; System: S/4HANA; SAP object: Move APIs (batch); Error records returned to back office</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_7_f7</incoming><outgoing>P4_7_f8</outgoing>
+    </serviceTask>
+    <userTask id="P4_7_t8" name="80 Correct and re-process errors">
+      <documentation>Correct and re-process errors; confirm counts and close the case; System: SCv2; SAP object: Case update</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_7_f8</incoming><outgoing>P4_7_f9</outgoing>
+    </userTask>
+    <endEvent id="P4_7_end" name="End"><incoming>P4_7_f9</incoming></endEvent>
+    <sequenceFlow id="P4_7_f1" sourceRef="P4_7_start" targetRef="P4_7_t1"/>
+    <sequenceFlow id="P4_7_f2" sourceRef="P4_7_t1" targetRef="P4_7_t2"/>
+    <sequenceFlow id="P4_7_f3" sourceRef="P4_7_t2" targetRef="P4_7_t3"/>
+    <sequenceFlow id="P4_7_f4" sourceRef="P4_7_t3" targetRef="P4_7_t4"/>
+    <sequenceFlow id="P4_7_f5" sourceRef="P4_7_t4" targetRef="P4_7_t5"/>
+    <sequenceFlow id="P4_7_f6" sourceRef="P4_7_t5" targetRef="P4_7_t6"/>
+    <sequenceFlow id="P4_7_f7" sourceRef="P4_7_t6" targetRef="P4_7_t7"/>
+    <sequenceFlow id="P4_7_f8" sourceRef="P4_7_t7" targetRef="P4_7_t8"/>
+    <sequenceFlow id="P4_7_f9" sourceRef="P4_7_t8" targetRef="P4_7_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P4_7" name="4.7 Hydrant, bankruptcy and mass moves">
+    <bpmndi:BPMNPlane id="plane_P4_7" bpmnElement="collab_P4_7">
+      <bpmndi:BPMNShape id="pool_P4_7_di" bpmnElement="pool_P4_7" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="480"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_7_0_di" bpmnElement="lane_P4_7_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_7_1_di" bpmnElement="lane_P4_7_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_7_2_di" bpmnElement="lane_P4_7_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_7_3_di" bpmnElement="lane_P4_7_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_start_di" bpmnElement="P4_7_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t1_di" bpmnElement="P4_7_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t2_di" bpmnElement="P4_7_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t3_di" bpmnElement="P4_7_t3"><dc:Bounds x="520" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t4_di" bpmnElement="P4_7_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t5_di" bpmnElement="P4_7_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t6_di" bpmnElement="P4_7_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t7_di" bpmnElement="P4_7_t7"><dc:Bounds x="1180" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_t8_di" bpmnElement="P4_7_t8"><dc:Bounds x="1345" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_7_end_di" bpmnElement="P4_7_end"><dc:Bounds x="1520" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P4_7_f1_di" bpmnElement="P4_7_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f2_di" bpmnElement="P4_7_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f3_di" bpmnElement="P4_7_f3"><di:waypoint x="475" y="180"/><di:waypoint x="498" y="180"/><di:waypoint x="498" y="300"/><di:waypoint x="520" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f4_di" bpmnElement="P4_7_f4"><di:waypoint x="640" y="300"/><di:waypoint x="662" y="300"/><di:waypoint x="662" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f5_di" bpmnElement="P4_7_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f6_di" bpmnElement="P4_7_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f7_di" bpmnElement="P4_7_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1158" y="180"/><di:waypoint x="1158" y="420"/><di:waypoint x="1180" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f8_di" bpmnElement="P4_7_f8"><di:waypoint x="1300" y="420"/><di:waypoint x="1322" y="420"/><di:waypoint x="1322" y="180"/><di:waypoint x="1345" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_7_f9_di" bpmnElement="P4_7_f9"><di:waypoint x="1465" y="180"/><di:waypoint x="1520" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

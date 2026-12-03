@@ -1,0 +1,162 @@
+{
+  "id": "BPD-04",
+  "overview_additions": [
+    "Billing inquiries at NNWW cover everything a customer can ask about a water bill: what a charge means (water commodity, meter/base charge, sewer and solid-waste charges billed for Newport News, Hampton and HRSD), why a bill is higher than usual, whether an estimate was used, and how to spread payments with budget billing. In the target design the CSR resolves as much as possible in first contact from the SCv2 utilities workspace – recent invoices with PDF preview, financial documents, consumption history and the Sentryx AMI usage quick view – and only hands work to Billing when a correction, adjustment or investigation is needed. Every contact is logged automatically on the customer timeline; unresolved requests become a typed SCv2 case (billing inquiry, high bill, bill correction, adjustment request) with an SLA, so the customer and supervisors always see where the request stands.",
+    "Bill corrections follow a strict request / execute split: the front office may request, simulate and document a correction, but reversal, rebill and manual charges or credits above the CSR limit are executed or approved in S/4HANA by Billing. System-detected problems (implausible reads, billing and invoicing outsorts, crossed meters, estimated-read streaks) surface as S/4 BPEM clarification cases; SCv2 shows them read-only on the Exceptions tab with notes, and Billing works them in the S/4 Fiori / GUI BPEM tools. Water-specific drivers – leaks behind the meter, irrigation season, stuck or under-registering meters, AMI endpoint read gaps and sewer charges derived from water consumption – are designed in explicitly, including a leak-adjustment policy with approval and a once-per-period limit [confirm]."
+  ],
+  "process_steps": [
+    {
+      "process": "6.1",
+      "steps": [
+        {"no": "10", "step": "Customer contacts NNWW (phone via IVR hand-off, e-mail, chat, walk-in) with a question about a bill; the IVR-authenticated contract account is passed to the agent desktop.", "role": "Customer", "system": "IVR", "object": "CTI screen-pop / Custom_1..4 fields", "notes": "Authentication is always completed before account details are disclosed (BPD-03 process 1.2)."},
+        {"no": "20", "step": "Identify and verify the caller; open the account and contract account in the utilities workspace.", "role": "CSR", "system": "SCv2", "object": "Customer Hub / ISU object search", "notes": "Third parties (landlord, property manager) only if authorised as contact person or relationship on the BP."},
+        {"no": "30", "step": "Open Recent Invoices, select the bill in question and open the PDF preview so the agent sees exactly what the customer sees.", "role": "CSR", "system": "SCv2", "object": "Invoices card – PDF preview (bill image from S/4 print document)", "notes": "Target: 24 months of bill images available after conversion build-up [confirm migrated history]."},
+        {"no": "40", "step": "Explain the line items: base / meter-size charge, water consumption by block, sewer (HRSD treatment and city collection), solid waste, adjustments, late-payment charge and budget-billing reconciliation.", "role": "CSR", "system": "SCv2", "object": "Invoice detail, financial documents", "notes": "Knowledge article 'Reading your NNWW bill' linked from the case type (BPD-03 process 1.7)."},
+        {"no": "50", "step": "Check read type for the billing period (actual AMI read, estimated, customer read, field read) and the billing period dates and next scheduled bill date.", "role": "CSR", "system": "SCv2", "object": "Meter reading history / premise device quick view", "notes": "Repeated estimates trigger process 6.2 or a field order (BPD-06)."},
+        {"no": "60", "step": "If the customer needs a copy, send the invoice PDF by e-mail from the timeline or request a reprint to the mailing address on file.", "role": "CSR", "system": "SCv2", "object": "E-mail template with invoice attachment / reprint request", "notes": "Copies only to the e-mail or address on file; a new address requires BP change per BPD-01."},
+        {"no": "70", "step": "If the customer wants paperless or a different delivery method, update the invoice delivery method on the contract account.", "role": "CSR", "system": "SCv2", "object": "Contract account header – invoice delivery method", "notes": "See BPD-01 process 9.4; consent captured in SCv2."},
+        {"no": "80", "step": "If resolved, set the interaction outcome and close; if not, create a Billing Inquiry case with category and sub-category, attach the invoice reference and route to Billing.", "role": "CSR", "system": "SCv2", "object": "Case type 'Billing inquiry'", "notes": "Duplicate check: agent reviews open cases and BPEM cases on the account before creating a new one."},
+        {"no": "90", "step": "Billing picks up the case from its queue, researches in S/4 (account display, billing documents) and records the answer on the case.", "role": "Back office", "system": "S/4HANA", "object": "FPL9, EA40 / billing document display, Fiori 'Display Billing Documents'", "notes": "Research-only cases are closed with resolution code 'Explained – no change'."},
+        {"no": "100", "step": "Customer is informed of the outcome (call-back or e-mail from case template) and the case is completed.", "role": "Back office", "system": "SCv2", "object": "Case – e-mail template / activity", "notes": "Resolution code and root cause mandatory at completion."}
+      ]
+    },
+    {
+      "process": "6.2",
+      "steps": [
+        {"no": "10", "step": "Customer disputes a high bill, or an AMI continuous-flow / leak alert has produced a system-generated interaction or case.", "role": "Customer", "system": "SCv2", "object": "Case type 'High bill / high usage'", "notes": "System-generated route: Sentryx alert -> S/4 AMI event -> Integration Suite -> SCv2 case (BPD-03 process 2.5)."},
+        {"no": "20", "step": "Compare the disputed period with the same period last year and the prior 3 periods (consumption, days in period, average per day).", "role": "CSR", "system": "SCv2", "object": "Consumption history / Utilities Insights summary", "notes": "Joule / premise consumption summary can draft the comparison for the agent."},
+        {"no": "30", "step": "Open the Sentryx hourly usage view to look for continuous flow (no zero-hour in 24 h), irrigation patterns or a one-time spike.", "role": "CSR", "system": "Sentryx", "object": "AMI usage quick view / deep link", "notes": "Continuous flow over the leak threshold (e.g. > 0 gal every hour for 24 h) indicates a leak behind the meter [confirm threshold]."},
+        {"no": "40", "step": "Verify the read: actual versus estimated, meter multiplier, dial count, and whether a meter exchange or roll-over occurred in the period.", "role": "CSR", "system": "S/4HANA", "object": "Meter reading results (EL31 display) via deep link", "notes": "Implausible read suspected -> hand to Billing (step 70)."},
+        {"no": "50", "step": "Coach the customer on leak checks (toilet dye test, irrigation, meter leak indicator) and explain the leak-adjustment policy and documentation required (repair receipt within 30 days) [confirm].", "role": "CSR", "system": "SCv2", "object": "Knowledge article / guided flow 'High bill'", "notes": "Customer can upload the repair receipt through SEW or e-mail; attachment lands on the case."},
+        {"no": "60", "step": "If a field check is needed (re-read, meter test, leak check at meter box), create a service order from the case.", "role": "CSR", "system": "SCv2", "object": "Service order 'Re-read / meter check' -> S/4 -> Clevest", "notes": "Field result flows back to the case (BPD-06)."},
+        {"no": "70", "step": "If a read or billing error is suspected, escalate to Billing; Billing reviews reads, corrects via EL28/EL29 if needed and decides on rebill.", "role": "Back office", "system": "S/4HANA", "object": "EL28 (implausible), EL29 (plausible correction), EA00 billing simulation", "notes": "Dunning lock reason 'Billing inquiry' set on disputed items for up to 30 days while under review."},
+        {"no": "80", "step": "If a verified leak qualifies, Billing calculates the leak adjustment (e.g. excess over 3-period average billed at a reduced rate; sewer on excess removed) and requests approval.", "role": "Back office", "system": "S/4HANA", "object": "Adjustment calculation / manual posting with approval (process 6.5)", "notes": "Leak adjustment limited to once per 12 months per account [confirm]."},
+        {"no": "90", "step": "Send the outcome letter or e-mail (adjusted / not adjusted with reason) and attach it to the case.", "role": "Back office", "system": "SCv2", "object": "Case e-mail template / S/4 correspondence", "notes": "Letter text version-controlled; decision reason codes used for reporting."},
+        {"no": "100", "step": "Remove the dunning lock, complete the case with root cause (customer leak, irrigation, meter fault, read error, rate / billing error, no issue).", "role": "Back office", "system": "SCv2", "object": "Case completion – root cause code", "notes": "Root-cause codes feed the high-bill trend report."}
+      ]
+    },
+    {
+      "process": "6.3",
+      "steps": [
+        {"no": "10", "step": "Correction need is identified (case from front office, BPEM outsort, meter exchange error, rate category error, crossed meter).", "role": "Back office", "system": "S/4HANA", "object": "BPEM case / SCv2 bill-correction case", "notes": "Front office never executes reversals; SCv2 reversal actions restricted to the Billing role."},
+        {"no": "20", "step": "Place a dunning lock and, if the next bill must wait, a billing / invoicing lock on the affected contract or contract account.", "role": "Back office", "system": "S/4HANA", "object": "Contract account locks (CAA2) / contract billing block", "notes": "Lock reason 'Pending bill correction', default 30 days; visible in SCv2 Locks tab."},
+        {"no": "30", "step": "Determine the correction scope: which billing periods, which contracts (water, sewer, solid waste), and root cause.", "role": "Back office", "system": "S/4HANA", "object": "Billing document list, EA40 / FPL9", "notes": "Crossed meters: both premises investigated together; field verification order raised first."},
+        {"no": "40", "step": "Correct the underlying data: meter reading (EL29), device installation / register data, rate category or installation facts, service dates.", "role": "Back office", "system": "S/4HANA", "object": "EL29, EG31/EG32 related device data, ES31 installation facts", "notes": "Master-data changes follow change-document logging."},
+        {"no": "50", "step": "Reverse the invoice: full reversal of the print document and billing documents, or adjustment reversal of selected documents only.", "role": "Back office", "system": "S/4HANA", "object": "EA13 (reverse billing document), EA20 / invoice reversal; SCv2 feature 'Utilities – Invoice Reversal' for authorised users", "notes": "Reversal reason code mandatory."},
+        {"no": "60", "step": "Rebill and simulate: run billing for the corrected periods, review the simulation for reasonableness, then bill and invoice.", "role": "Back office", "system": "S/4HANA", "object": "EA00 / billing simulation, EA19 / invoicing; SCv2 'Create Invoice / Bill Now'", "notes": "Corrections above the threshold (e.g. net change > $1,000) need supervisor review before invoicing [confirm]."},
+        {"no": "70", "step": "Issue the corrected bill with a correction message and adjust the due date where the customer is disadvantaged.", "role": "System", "system": "S/4HANA", "object": "Print document with bill message", "notes": "Revised due date rule [confirm]."},
+        {"no": "80", "step": "Release billing / dunning locks and confirm late-payment charges on corrected items were reversed.", "role": "Back office", "system": "S/4HANA", "object": "CAA2 locks, interest document reversal", "notes": "LPC charged on erroneous amounts must be reversed."},
+        {"no": "90", "step": "Complete the BPEM / case with root cause and notify the customer.", "role": "Back office", "system": "SCv2", "object": "Case completion / BPEM note", "notes": "Customer contact logged on timeline."}
+      ]
+    },
+    {
+      "process": "6.4",
+      "steps": [
+        {"no": "10", "step": "Customer asks to join budget billing (level payment) or to change / leave an existing plan.", "role": "Customer", "system": "SCv2", "object": "Budget billing card", "notes": "Also offered in SEW self-service."},
+        {"no": "20", "step": "Check eligibility: active residential account, no arrears (or arrears on an instalment plan), at least 6 months billing history at the premise [confirm].", "role": "CSR", "system": "SCv2", "object": "Account balance, open items, billing history", "notes": "Eligibility check can be enforced by S/4 BRFplus in the request exit."},
+        {"no": "30", "step": "Simulate the plan and review the proposed monthly amount with the customer.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_budget_bill_plan – simulate", "notes": "Amount based on 12-month average consumption at current rates."},
+        {"no": "40", "step": "Create the plan; start month aligned with the next bill.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_budget_bill_plan – create (S/4 EA61)", "notes": "Customer confirmation captured on the interaction."},
+        {"no": "50", "step": "Change the amount on request or after periodic review; delete the plan if the customer leaves.", "role": "CSR", "system": "SCv2", "object": "budget_bill_plan – edit / delete (EA62)", "notes": "Changes outside +/- 20 % of the simulated amount need Billing approval [confirm]."},
+        {"no": "60", "step": "System adjusts the budget amount automatically at the scheduled review point based on actual consumption.", "role": "System", "system": "S/4HANA", "object": "Budget billing plan adjustment in billing", "notes": "Review frequency: every 6 months [confirm]."},
+        {"no": "70", "step": "Annual settlement (true-up) on the anniversary bill: credit or debit of the difference.", "role": "System", "system": "S/4HANA", "object": "Periodic billing with settlement", "notes": "Credit carry-forward vs refund rule [confirm]."},
+        {"no": "80", "step": "If budget instalments go unpaid for 2 consecutive periods, dunning cancels the plan and the full balance becomes due.", "role": "System", "system": "S/4HANA", "object": "Collection step 'Cancel budget billing'", "notes": "Cancellation creates a system-generated interaction on the timeline (BPD-03 2.5)."}
+      ]
+    },
+    {
+      "process": "6.5",
+      "steps": [
+        {"no": "10", "step": "Need for a manual charge or credit is identified (e.g. leak adjustment, goodwill credit, fee reversal, NSF fee, damaged-meter charge, hydrant-meter charge).", "role": "CSR", "system": "SCv2", "object": "Case type 'Adjustment request'", "notes": "Reason code list controls which charges a CSR may request."},
+        {"no": "20", "step": "Enter the requested posting with amount, reason code, contract and justification; attach evidence.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_manual_posting (request)", "notes": "Main / sub-transaction derived from reason code; free choice of G/L never offered."},
+        {"no": "30", "step": "System checks the amount against the user's approval limit.", "role": "System", "system": "S/4HANA", "object": "Tolerance group / BRFplus limit", "notes": "Proposed limits: CSR $50, lead $250, supervisor $1,000, manager above [confirm]."},
+        {"no": "40", "step": "If within limit, post immediately; otherwise route for approval.", "role": "System", "system": "S/4HANA", "object": "Flexible workflow / SAP Build Process Automation", "notes": "Approver may not be the requester (segregation of duties)."},
+        {"no": "50", "step": "Approver reviews evidence and approves or rejects with comment.", "role": "Supervisor", "system": "S/4HANA", "object": "My Inbox (Fiori)", "notes": "SLA for approval: 2 business days [confirm]."},
+        {"no": "60", "step": "On approval the document is posted to the contract account; on rejection the case returns to the requester.", "role": "System", "system": "S/4HANA", "object": "FI-CA posting (FPE1 equivalent)", "notes": "Posting document number written back to the case."},
+        {"no": "70", "step": "Customer informed; posting appears on next bill with a descriptive line text.", "role": "CSR", "system": "SCv2", "object": "Case / e-mail template", "notes": "Bill text per reason code."},
+        {"no": "80", "step": "Weekly review of all manual adjustments by Billing supervisor (volume, value, users, reasons).", "role": "Supervisor", "system": "S/4HANA", "object": "Manual adjustment report", "notes": "Detective control C-04-05."}
+      ]
+    },
+    {
+      "process": "2.3",
+      "steps": [
+        {"no": "10", "step": "S/4 batch processes (meter-reading validation, billing, invoicing, payment, move) raise BPEM clarification cases with category, priority and due date.", "role": "System", "system": "S/4HANA", "object": "BPEM / EMMA case categories", "notes": "Manual BPEM creation from the front office is replaced by SCv2 cases; BPEM is for system-detected exceptions."},
+        {"no": "20", "step": "Cases are distributed to Billing work queues by category, portion / cycle and value using rule-based agent determination.", "role": "System", "system": "S/4HANA", "object": "Case category agent determination / organisational model", "notes": "Pull (get-next) for high volume, push for specialists."},
+        {"no": "30", "step": "Agent sees open BPEM cases on the customer in SCv2 (Exceptions tab) and can add a note for Billing.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_bpem", "notes": "Read-only apart from notes."},
+        {"no": "40", "step": "Billing analyst opens the case via deep link, analyses the cause and uses the case solution process to correct data or re-run the step.", "role": "Back office", "system": "S/4HANA", "object": "Fiori 'Manage BPEM cases' / EMMACL, EMMAC2", "notes": "Solution process may call EL28, EA00, ES31 etc."},
+        {"no": "50", "step": "Where the customer must be contacted, create or link an SCv2 case so the contact is tracked on the timeline.", "role": "Back office", "system": "SCv2", "object": "Case linked to BPEM number", "notes": "Keeps the customer view complete."},
+        {"no": "60", "step": "Complete the BPEM case; system re-checks the object (e.g. outsort released, bill created).", "role": "Back office", "system": "S/4HANA", "object": "EMMAC2 complete / automatic completion on re-run", "notes": "Automatic completion configured where the re-run clears the condition."},
+        {"no": "70", "step": "Supervisor monitors backlog, ageing and cases past due date; reassigns as needed.", "role": "Supervisor", "system": "S/4HANA", "object": "BPEM analytics / EMMA case list", "notes": "Escalation at due date + 2 business days [confirm]."},
+        {"no": "80", "step": "Monthly review of top BPEM categories to remove root causes (configuration, data, meter faults).", "role": "Supervisor", "system": "S/4HANA", "object": "BPEM category trend report", "notes": "Feeds continuous improvement backlog."}
+      ]
+    }
+  ],
+  "business_rules": [
+    "The caller must be authenticated before any bill, payment or usage detail is disclosed; bill copies go only to the e-mail or mailing address already on file.",
+    "Front office requests, back office executes: invoice reversal, rebill and correction of meter reads are Billing-role functions; the SCv2 reversal and 'Bill Now' actions are hidden from the CSR role.",
+    "Every billing inquiry creates an interaction; any inquiry not resolved in first contact must become an SCv2 case with category, root cause and SLA – no untracked hand-offs by e-mail.",
+    "Before creating a case the agent checks for open cases and open BPEM cases on the account to avoid duplicates.",
+    "A disputed amount receives a dunning lock (reason 'Billing inquiry', default 30 days) on the disputed items only, so undisputed charges keep their collection path; a matching interest (late-payment) lock is set at the same time.",
+    "High-bill investigations always compare against the same period last year and the 3-period average, and review AMI hourly data before a field visit is ordered.",
+    "Leak adjustments require evidence of repair within 30 days and are limited to one per 12 months per account; the adjustment covers excess consumption over the historical average and removes sewer charges on water that did not enter the sewer [confirm policy values].",
+    "Manual charges and credits use predefined reason codes that determine the main / sub transaction; amounts above the user's limit go to approval and the approver cannot be the requester.",
+    "Late-payment charges assessed on amounts later corrected are reversed as part of the correction.",
+    "Budget billing requires no unsecured arrears and is cancelled automatically after two consecutive unpaid instalments.",
+    "Rate category changes that cannot be done in the front-office rate-change action are handled by Billing with a follow-up check after the next scheduled read.",
+    "Sewer charges derived from water consumption are corrected together with the water correction; third-party sewer amounts (HRSD) follow the jurisdiction's adjustment rules [confirm]."
+  ],
+  "exceptions": [
+    {"exception": "Crossed meters", "trigger": "Customer reports usage pattern not matching occupancy; field finds meters serving the wrong premises", "handling": "Dunning and billing locks on both accounts; field verification order; correct device-to-installation assignment; reverse and rebill both accounts back to the swap date", "owner": "Billing"},
+    {"exception": "Delayed / missing bill", "trigger": "Invoicing outsort, billing block not released, AMI read gap, move-in not completed", "handling": "BPEM case to Billing; identify blocking condition, release or correct, bill and invoice; customer given extended due date", "owner": "Billing"},
+    {"exception": "Implausible AMI read", "trigger": "Meter-reading validation fails (zero consumption on occupied premise, reverse flow, excessive usage)", "handling": "BPEM from validation; Billing checks Sentryx data, requests re-read or meter check, corrects via EL28 and releases for billing", "owner": "Billing / Meter services"},
+    {"exception": "Repeated estimated bills", "trigger": "3 or more consecutive estimates on an AMI meter [confirm]", "handling": "BPEM / system case; field order for endpoint check (BPD-06); true-up rebill after actual read", "owner": "Meter services"},
+    {"exception": "Complex rate change", "trigger": "Rate category change affecting past periods or multiple contracts", "handling": "Bill-correction case to Billing; change rate category with correct effective date; rebill; follow-up check after next read", "owner": "Billing"},
+    {"exception": "Leak adjustment above policy", "trigger": "Requested adjustment exceeds policy cap or second adjustment within 12 months", "handling": "Escalate to Customer Service manager for exception approval; decision documented on the case", "owner": "Customer Service manager"},
+    {"exception": "Collective-bill request", "trigger": "Property manager requests one bill for several accounts", "handling": "Case to Billing; set up collective contract account and assign child accounts; confirm bill format", "owner": "Billing"},
+    {"exception": "Budget billing true-up dispute", "trigger": "Customer disputes a large settlement debit", "handling": "Treat as high-bill inquiry; offer instalment plan for the true-up amount (BPD-05)", "owner": "Billing / Collections"}
+  ],
+  "controls": [
+    {"control": "C-04-01 Segregation of request and execution", "type": "Preventive", "description": "SCv2 business roles expose reversal, rebill and manual posting execution only to Billing roles; CSRs can create correction and adjustment requests but not execute them. Reviewed in quarterly role recertification."},
+    {"control": "C-04-02 Approval limits for manual postings", "type": "Preventive", "description": "Manual charges / credits above the user's amount limit are routed to an approver through S/4 flexible workflow or SAP Build Process Automation; self-approval is technically blocked."},
+    {"control": "C-04-03 Mandatory reason codes", "type": "Preventive", "description": "Reversals, manual postings, adjustments and lock placements require a reason code from a controlled list; free-text only as supplement."},
+    {"control": "C-04-04 Customer authentication before disclosure", "type": "Preventive", "description": "Guided flow requires verification step completion before invoice PDF, payment or usage details are displayed or sent."},
+    {"control": "C-04-05 Weekly manual adjustment review", "type": "Detective", "description": "Billing supervisor reviews all manual adjustments, reversals and leak credits by user, reason and value each week; exceptions followed up and signed off."},
+    {"control": "C-04-06 Bill-correction case ageing", "type": "Detective", "description": "Daily dashboard of open billing inquiry, high-bill and correction cases against SLA (e.g. 90 % within 10 business days, 100 % within 30 days [confirm]); overdue cases escalated automatically."},
+    {"control": "C-04-07 Lock expiry monitoring", "type": "Detective", "description": "Report of dunning, interest and billing locks with reason 'Billing inquiry' or 'Pending correction' older than 30 days, to prevent disputes silently suspending collections."},
+    {"control": "C-04-08 Rebill reasonableness check", "type": "Preventive", "description": "Rebills with a net change above threshold or negative consumption are held for supervisor review before invoicing."},
+    {"control": "C-04-09 BPEM backlog review", "type": "Corrective", "description": "Monthly review of BPEM category volumes and ageing with root-cause actions assigned to configuration, data or field teams."}
+  ],
+  "reports": [
+    {"report": "Billing inquiry and case SLA dashboard", "purpose": "Open / closed cases by type, category, age and SLA status", "frequency": "Daily", "audience": "Customer Service and Billing supervisors"},
+    {"report": "High-bill root-cause trend", "purpose": "High-bill cases by root cause (leak, irrigation, meter, read error, billing error, no issue) and outcome", "frequency": "Monthly", "audience": "Billing manager, Customer Service manager"},
+    {"report": "Manual adjustments and reversals register", "purpose": "All manual postings, credits and reversals with user, approver, reason and amount", "frequency": "Weekly", "audience": "Billing supervisor, Finance / internal audit"},
+    {"report": "Leak adjustment register", "purpose": "Leak credits granted, value of water and sewer adjusted, repeat-customer check", "frequency": "Monthly", "audience": "Billing manager, Finance"},
+    {"report": "BPEM backlog and ageing", "purpose": "Open clarification cases by category, queue and days past due", "frequency": "Daily", "audience": "Billing supervisors"},
+    {"report": "Locks on disputed items", "purpose": "Dunning / interest / billing locks by reason and age", "frequency": "Weekly", "audience": "Billing and Collections supervisors"},
+    {"report": "Budget billing portfolio", "purpose": "Accounts on plan, settlement debits / credits, cancellations for non-payment", "frequency": "Monthly", "audience": "Billing manager"}
+  ],
+  "data_notes": [
+    "SCv2 case types for this BPD: Billing inquiry, High bill / high usage, Bill correction request, Adjustment request, Budget billing request – each with category / sub-category, root-cause code list and SLA profile (CDD-04).",
+    "Proposed root-cause codes: customer leak, irrigation / seasonal use, meter fault, read / estimate error, rate or billing error, move / service-date error, no error – explained.",
+    "Lock reasons (S/4 FI-CA): dunning lock 'B – Billing inquiry' (30 days), 'H – Pending bill correction' (30 days); matching interest lock reasons; billing / invoicing lock 'Pending correction' [confirm codes].",
+    "Manual posting reason codes map 1:1 to main / sub-transactions (e.g. leak credit – water, leak credit – sewer, goodwill credit, NSF fee reversal, damaged meter charge) – maintained in S/4 and replicated as a code list to SCv2.",
+    "Leak-adjustment attributes to capture on the case: leak start / repair date, repair evidence attached, historical average used, excess volume, water and sewer credit amounts.",
+    "Invoice PDF history: define how many months of legacy bill images are migrated or linked (archive link) for the SCv2 PDF preview [confirm].",
+    "BPEM case categories for billing: implausible read, billing outsort, invoicing outsort, crossed meter review, delayed billing, rate change follow-up, estimated-read streak."
+  ],
+  "open_questions": [
+    "What is NNWW's leak-adjustment policy (eligibility, frequency, calculation basis, sewer treatment, HRSD participation)?",
+    "What amount limits apply to CSR, lead, supervisor and manager for manual credits and adjustments?",
+    "Should CSRs be able to trigger 'Bill Now' / invoice creation in SCv2 for simple cases (e.g. final bill after corrected move-out date) or is this Billing only?",
+    "How many months of bill images must be visible in SCv2 at go-live, and from which archive?",
+    "Are due dates extended when a corrected bill is issued, and by how many days?",
+    "Which billing inquiry SLAs will NNWW commit to (first-contact resolution target, days to close)?",
+    "Budget billing: eligibility rules, review frequency and true-up treatment (refund vs carry-forward)?",
+    "How are sewer charge disputes for HRSD and neighbouring jurisdictions resolved and who approves the adjustment?"
+  ],
+  "sources_used": [
+    "BPD CIM-CS-07 - Handle Bill Inquiries Final v1.3.docx",
+    "CIM-CS-07 BPEM Handle Bill Inquiries.xlsx",
+    "Controls & Compliance CIM-CS-07 - Post-Walkthrough Recommendations-Apr 6 18.docx",
+    "BPD CC-FI-04 Manage Credit and Collections v1.7.docx (lock reasons)",
+    "Configuration Guide_01_FICA 2412.doc"
+  ]
+}

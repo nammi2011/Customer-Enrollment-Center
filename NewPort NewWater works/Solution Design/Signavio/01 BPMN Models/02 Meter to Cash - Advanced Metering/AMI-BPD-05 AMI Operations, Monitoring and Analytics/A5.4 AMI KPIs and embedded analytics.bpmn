@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA5_4" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA5_4">
+    <participant id="pool_PA5_4" name="Newport News Waterworks – A5.4 AMI KPIs and embedded analytics" processRef="proc_PA5_4"/>
+  </collaboration>
+  <process id="proc_PA5_4" name="A5.4 AMI KPIs and embedded analytics" isExecutable="false">
+    <documentation>CDS analytical queries over MR documents, disconnection documents, AMI events and BPEM (Datasphere deferred)
+Fit to standard: Extension. Development / extension: AM-R01. Replaces legacy objects: #112.
+SAP standard object / process: CDS analytical queries
+BPD: AMI-BPD-05 AMI Operations, Monitoring and Analytics · Process area: A5 Operations, Monitoring and Analytics · Owner: NNWW IT (AMI operations)</documentation>
+    <laneSet id="ls_PA5_4">
+      <lane id="lane_PA5_4_0" name="NNWW IT">
+        <flowNodeRef>PA5_4_start</flowNodeRef>
+        <flowNodeRef>PA5_4_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_PA5_4_1" name="Metering &amp; AMI">
+        <flowNodeRef>PA5_4_t6</flowNodeRef>
+        <flowNodeRef>PA5_4_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA5_4_2" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA5_4_t2</flowNodeRef>
+        <flowNodeRef>PA5_4_t3</flowNodeRef>
+        <flowNodeRef>PA5_4_t4</flowNodeRef>
+        <flowNodeRef>PA5_4_t5</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA5_4_start" name="Start"><outgoing>PA5_4_f1</outgoing></startEvent>
+    <userTask id="PA5_4_t1" name="10 CDS analytical queries built over MR documents, MR orders, device …">
+      <documentation>CDS analytical queries built over MR documents, MR orders, device installations, disconnection documents, AMI events and BPEM.; System: S/4HANA; SAP object: CDS analytical queries; Datasphere deferred.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA5_4_f1</incoming><outgoing>PA5_4_f2</outgoing>
+    </userTask>
+    <serviceTask id="PA5_4_t2" name="20 KPIs published: read rate, on-time delivery, outsort rate by validation type, …">
+      <documentation>KPIs published: read rate, on-time delivery, outsort rate by validation type, estimation rate, consecutive estimates.; System: S/4HANA; SAP object: Fiori analytical apps; Daily refresh.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_4_f2</incoming><outgoing>PA5_4_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_4_t3" name="30 Device KPIs: unregistered endpoints, endpoint failure rate by model / age, …">
+      <documentation>Device KPIs: unregistered endpoints, endpoint failure rate by model / age, meters due for test / replacement.; System: S/4HANA; SAP object: Device analytics; Supports replacement planning.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_4_f3</incoming><outgoing>PA5_4_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_4_t4" name="40 Collections KPIs: remote disconnect success, reconnection time, locked-off …">
+      <documentation>Collections KPIs: remote disconnect success, reconnection time, locked-off consumption.; System: S/4HANA; SAP object: Disconnection analytics</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_4_f4</incoming><outgoing>PA5_4_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_4_t5" name="50 Master data quality KPIs: installations without device location or MRU, MRUs …">
+      <documentation>Master data quality KPIs: installations without device location or MRU, MRUs without schedule records, devices without endpoint.; System: S/4HANA; SAP object: Data quality queries; Target zero.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_4_f5</incoming><outgoing>PA5_4_f6</outgoing>
+    </serviceTask>
+    <userTask id="PA5_4_t6" name="60 Monthly AMI performance review with Metering, Collections and IT">
+      <documentation>Monthly AMI performance review with Metering, Collections and IT.; System: S/4HANA; SAP object: KPI pack; Actions tracked.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA5_4_f6</incoming><outgoing>PA5_4_f7</outgoing>
+    </userTask>
+    <endEvent id="PA5_4_end" name="End"><incoming>PA5_4_f7</incoming></endEvent>
+    <sequenceFlow id="PA5_4_f1" sourceRef="PA5_4_start" targetRef="PA5_4_t1"/>
+    <sequenceFlow id="PA5_4_f2" sourceRef="PA5_4_t1" targetRef="PA5_4_t2"/>
+    <sequenceFlow id="PA5_4_f3" sourceRef="PA5_4_t2" targetRef="PA5_4_t3"/>
+    <sequenceFlow id="PA5_4_f4" sourceRef="PA5_4_t3" targetRef="PA5_4_t4"/>
+    <sequenceFlow id="PA5_4_f5" sourceRef="PA5_4_t4" targetRef="PA5_4_t5"/>
+    <sequenceFlow id="PA5_4_f6" sourceRef="PA5_4_t5" targetRef="PA5_4_t6"/>
+    <sequenceFlow id="PA5_4_f7" sourceRef="PA5_4_t6" targetRef="PA5_4_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA5_4" name="A5.4 AMI KPIs and embedded analytics">
+    <bpmndi:BPMNPlane id="plane_PA5_4" bpmnElement="collab_PA5_4">
+      <bpmndi:BPMNShape id="pool_PA5_4_di" bpmnElement="pool_PA5_4" isHorizontal="true"><dc:Bounds x="0" y="0" width="1270" height="360"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA5_4_0_di" bpmnElement="lane_PA5_4_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1240" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA5_4_1_di" bpmnElement="lane_PA5_4_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1240" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA5_4_2_di" bpmnElement="lane_PA5_4_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1240" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_start_di" bpmnElement="PA5_4_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_t1_di" bpmnElement="PA5_4_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_t2_di" bpmnElement="PA5_4_t2"><dc:Bounds x="355" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_t3_di" bpmnElement="PA5_4_t3"><dc:Bounds x="520" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_t4_di" bpmnElement="PA5_4_t4"><dc:Bounds x="685" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_t5_di" bpmnElement="PA5_4_t5"><dc:Bounds x="850" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_t6_di" bpmnElement="PA5_4_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_4_end_di" bpmnElement="PA5_4_end"><dc:Bounds x="1190" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA5_4_f1_di" bpmnElement="PA5_4_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_4_f2_di" bpmnElement="PA5_4_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="300"/><di:waypoint x="355" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_4_f3_di" bpmnElement="PA5_4_f3"><di:waypoint x="475" y="300"/><di:waypoint x="520" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_4_f4_di" bpmnElement="PA5_4_f4"><di:waypoint x="640" y="300"/><di:waypoint x="685" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_4_f5_di" bpmnElement="PA5_4_f5"><di:waypoint x="805" y="300"/><di:waypoint x="850" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_4_f6_di" bpmnElement="PA5_4_f6"><di:waypoint x="970" y="300"/><di:waypoint x="992" y="300"/><di:waypoint x="992" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_4_f7_di" bpmnElement="PA5_4_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1190" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

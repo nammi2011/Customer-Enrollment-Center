@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P5_3" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P5_3">
+    <participant id="pool_P5_3" name="Newport News Waterworks – 5.3 AMI meter status (ping) and history" processRef="proc_P5_3"/>
+  </collaboration>
+  <process id="proc_P5_3" name="5.3 AMI meter status (ping) and history" isExecutable="false">
+    <documentation>isu_c4c_v2_ami_ping
+Fit to standard: Standard. Replaces legacy objects: AMI-BR3 status tools.
+SAP standard object / process: Premise – AMI ping
+BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>
+    <laneSet id="ls_P5_3">
+      <lane id="lane_P5_3_0" name="CSR">
+        <flowNodeRef>P5_3_start</flowNodeRef>
+        <flowNodeRef>P5_3_t1</flowNodeRef>
+        <flowNodeRef>P5_3_t2</flowNodeRef>
+        <flowNodeRef>P5_3_t6</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_3_1" name="SAP Service Cloud V2">
+        <flowNodeRef>P5_3_t5</flowNodeRef>
+        <flowNodeRef>P5_3_t7</flowNodeRef>
+        <flowNodeRef>P5_3_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_3_2" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P5_3_t3</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_3_3" name="Mueller Sentryx">
+        <flowNodeRef>P5_3_t4</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P5_3_start" name="Start"><outgoing>P5_3_f1</outgoing></startEvent>
+    <userTask id="P5_3_t1" name="10 From the premise device quick view, check the AMI indicator, the capability …">
+      <documentation>From the premise device quick view, check the AMI indicator, the capability group and the last communication date; System: SCv2; SAP object: Premise workspace - device</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P5_3_f1</incoming><outgoing>P5_3_f2</outgoing>
+    </userTask>
+    <userTask id="P5_3_t2" name="20 Start the meter ping (status query)">
+      <documentation>Start the meter ping (status query); System: SCv2; SAP object: isu_c4c_v2_ami_ping; Throttled: one ping per device per 15 minutes [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P5_3_f2</incoming><outgoing>P5_3_f3</outgoing>
+    </userTask>
+    <serviceTask id="P5_3_t3" name="30 S/4 AMI framework sends the status request to Sentryx and waits for the …">
+      <documentation>S/4 AMI framework sends the status request to Sentryx and waits for the synchronous or asynchronous response; System: S/4HANA; SAP object: AMI status query service; Timeout returns 'no response'; not an error</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_3_f3</incoming><outgoing>P5_3_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="P5_3_t4" name="40 Sentryx returns endpoint status, valve state">
+      <documentation>Sentryx returns endpoint status, valve state (where fitted) and last read; System: Sentryx; SAP object: MDUS response</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_3_f4</incoming><outgoing>P5_3_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="P5_3_t5" name="50 Display result and history of recent pings and events to the agent">
+      <documentation>Display result and history of recent pings and events to the agent; System: SCv2; SAP object: AMI history view</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_3_f5</incoming><outgoing>P5_3_f6</outgoing>
+    </serviceTask>
+    <userTask id="P5_3_t6" name="60 If the endpoint does not respond after the retry, raise an AMI …">
+      <documentation>If the endpoint does not respond after the retry, raise an AMI communication-failure case / BPEM for Metering; do not create a field order until Metering has triaged; System: S/4HANA; SAP object: BPEM (AMI communication); Mass loss of communication is handled by AMI storm mode, not per customer</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P5_3_f6</incoming><outgoing>P5_3_f7</outgoing>
+    </userTask>
+    <serviceTask id="P5_3_t7" name="70 Record the outcome on the interaction">
+      <documentation>Record the outcome on the interaction; System: SCv2; SAP object: Timeline</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_3_f7</incoming><outgoing>P5_3_f8</outgoing>
+    </serviceTask>
+    <endEvent id="P5_3_end" name="End"><incoming>P5_3_f8</incoming></endEvent>
+    <sequenceFlow id="P5_3_f1" sourceRef="P5_3_start" targetRef="P5_3_t1"/>
+    <sequenceFlow id="P5_3_f2" sourceRef="P5_3_t1" targetRef="P5_3_t2"/>
+    <sequenceFlow id="P5_3_f3" sourceRef="P5_3_t2" targetRef="P5_3_t3"/>
+    <sequenceFlow id="P5_3_f4" sourceRef="P5_3_t3" targetRef="P5_3_t4"/>
+    <sequenceFlow id="P5_3_f5" sourceRef="P5_3_t4" targetRef="P5_3_t5"/>
+    <sequenceFlow id="P5_3_f6" sourceRef="P5_3_t5" targetRef="P5_3_t6"/>
+    <sequenceFlow id="P5_3_f7" sourceRef="P5_3_t6" targetRef="P5_3_t7"/>
+    <sequenceFlow id="P5_3_f8" sourceRef="P5_3_t7" targetRef="P5_3_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P5_3" name="5.3 AMI meter status (ping) and history">
+    <bpmndi:BPMNPlane id="plane_P5_3" bpmnElement="collab_P5_3">
+      <bpmndi:BPMNShape id="pool_P5_3_di" bpmnElement="pool_P5_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="1435" height="480"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_3_0_di" bpmnElement="lane_P5_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_3_1_di" bpmnElement="lane_P5_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_3_2_di" bpmnElement="lane_P5_3_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_3_3_di" bpmnElement="lane_P5_3_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_start_di" bpmnElement="P5_3_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t1_di" bpmnElement="P5_3_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t2_di" bpmnElement="P5_3_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t3_di" bpmnElement="P5_3_t3"><dc:Bounds x="520" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t4_di" bpmnElement="P5_3_t4"><dc:Bounds x="685" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t5_di" bpmnElement="P5_3_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t6_di" bpmnElement="P5_3_t6"><dc:Bounds x="1015" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_t7_di" bpmnElement="P5_3_t7"><dc:Bounds x="1180" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_3_end_di" bpmnElement="P5_3_end"><dc:Bounds x="1355" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P5_3_f1_di" bpmnElement="P5_3_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f2_di" bpmnElement="P5_3_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f3_di" bpmnElement="P5_3_f3"><di:waypoint x="475" y="60"/><di:waypoint x="498" y="60"/><di:waypoint x="498" y="300"/><di:waypoint x="520" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f4_di" bpmnElement="P5_3_f4"><di:waypoint x="640" y="300"/><di:waypoint x="662" y="300"/><di:waypoint x="662" y="420"/><di:waypoint x="685" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f5_di" bpmnElement="P5_3_f5"><di:waypoint x="805" y="420"/><di:waypoint x="828" y="420"/><di:waypoint x="828" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f6_di" bpmnElement="P5_3_f6"><di:waypoint x="970" y="180"/><di:waypoint x="992" y="180"/><di:waypoint x="992" y="60"/><di:waypoint x="1015" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f7_di" bpmnElement="P5_3_f7"><di:waypoint x="1135" y="60"/><di:waypoint x="1158" y="60"/><di:waypoint x="1158" y="180"/><di:waypoint x="1180" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_3_f8_di" bpmnElement="P5_3_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1355" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

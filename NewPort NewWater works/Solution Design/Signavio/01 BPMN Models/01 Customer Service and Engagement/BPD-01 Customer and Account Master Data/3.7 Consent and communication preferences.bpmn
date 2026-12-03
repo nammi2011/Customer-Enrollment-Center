@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P3_7" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P3_7">
+    <participant id="pool_P3_7" name="Newport News Waterworks – 3.7 Consent and communication preferences" processRef="proc_P3_7"/>
+  </collaboration>
+  <process id="proc_P3_7" name="3.7 Consent and communication preferences" isExecutable="false">
+    <documentation>Consent and communication permissions in SCv2; paperless flag on contract account
+Fit to standard: Configuration.
+SAP standard object / process: Consent, communication preferences
+BPD: BPD-01 Customer and Account Master Data · Process area: CS-01 Manage Customer Master (Business Partner) · Owner: Customer Service</documentation>
+    <laneSet id="ls_P3_7">
+      <lane id="lane_P3_7_0" name="Customer">
+        <flowNodeRef>P3_7_start</flowNodeRef>
+        <flowNodeRef>P3_7_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_7_1" name="CSR">
+        <flowNodeRef>P3_7_t2</flowNodeRef>
+        <flowNodeRef>P3_7_t3</flowNodeRef>
+        <flowNodeRef>P3_7_t5</flowNodeRef>
+        <flowNodeRef>P3_7_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_7_2" name="SAP Service Cloud V2">
+        <flowNodeRef>P3_7_t8</flowNodeRef>
+        <flowNodeRef>P3_7_t9</flowNodeRef>
+        <flowNodeRef>P3_7_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_7_3" name="SAP Integration Suite">
+        <flowNodeRef>P3_7_t4</flowNodeRef>
+        <flowNodeRef>P3_7_t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P3_7_start" name="Start"><outgoing>P3_7_f1</outgoing></startEvent>
+    <task id="P3_7_t1" name="10 Customer states a contact preference via CSR, SEW or IVR">
+      <documentation>Customer states a contact preference via CSR, SEW or IVR (for example text alerts for water service interruptions).; System: SEW; SAP object: Preference request</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
+      <incoming>P3_7_f1</incoming><outgoing>P3_7_f2</outgoing>
+    </task>
+    <userTask id="P3_7_t2" name="20 CSR opens the consent / communication permissions area of the account">
+      <documentation>CSR opens the consent / communication permissions area of the account.; System: SCv2; SAP object: Consents and communication permissions</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_7_f2</incoming><outgoing>P3_7_f3</outgoing>
+    </userTask>
+    <userTask id="P3_7_t3" name="30 Record opt-in or opt-out per communication category and channel">
+      <documentation>Record opt-in or opt-out per communication category and channel (email, SMS, voice, mail).; System: SCv2; SAP object: Communication category / channel; Proposed categories: billing and payment; service interruption and main break; boil-water advisory; high usage / leak alert; conservation and newsletters [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_7_f3</incoming><outgoing>P3_7_f4</outgoing>
+    </userTask>
+    <serviceTask id="P3_7_t4" name="40 For SMS, confirm the number is a mobile number flagged SMS-enabled and send a …">
+      <documentation>For SMS, confirm the number is a mobile number flagged SMS-enabled and send a double opt-in text.; System: Integration Suite; SAP object: SMS gateway; Consent is effective only after the customer replies (TCPA).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P3_7_f4</incoming><outgoing>P3_7_f5</outgoing>
+    </serviceTask>
+    <userTask id="P3_7_t5" name="50 Record preferred correspondence language and accessibility needs">
+      <documentation>Record preferred correspondence language and accessibility needs (large print, TTY / relay).; System: SCv2; SAP object: BP language / accessibility attribute; English and Spanish proposed [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_7_f5</incoming><outgoing>P3_7_f6</outgoing>
+    </userTask>
+    <serviceTask id="P3_7_t6" name="60 Save; consent replicates to S/4HANA and to SEW and the notification platform">
+      <documentation>Save; consent replicates to S/4HANA and to SEW and the notification platform.; System: Integration Suite; SAP object: Consent replication</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P3_7_f6</incoming><outgoing>P3_7_f7</outgoing>
+    </serviceTask>
+    <userTask id="P3_7_t7" name="70 When a phone number or email is replaced, the system flags preferences that …">
+      <documentation>When a phone number or email is replaced, the system flags preferences that used the old value and the CSR confirms the new one.; System: SCv2; SAP object: Communication data; Prevents alerts going to numbers the customer no longer uses.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_7_f7</incoming><outgoing>P3_7_f8</outgoing>
+    </userTask>
+    <serviceTask id="P3_7_t8" name="80 Emergency and regulatory notices">
+      <documentation>Emergency and regulatory notices (boil-water, main break) ignore marketing opt-outs but respect channel availability.; System: SCv2; SAP object: Communication category rules; Transactional vs marketing classification [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P3_7_f8</incoming><outgoing>P3_7_f9</outgoing>
+    </serviceTask>
+    <serviceTask id="P3_7_t9" name="90 Consent change history">
+      <documentation>Consent change history (who, when, channel, source) is kept for audit and complaints.; System: SCv2; SAP object: Change history</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P3_7_f9</incoming><outgoing>P3_7_f10</outgoing>
+    </serviceTask>
+    <endEvent id="P3_7_end" name="End"><incoming>P3_7_f10</incoming></endEvent>
+    <sequenceFlow id="P3_7_f1" sourceRef="P3_7_start" targetRef="P3_7_t1"/>
+    <sequenceFlow id="P3_7_f2" sourceRef="P3_7_t1" targetRef="P3_7_t2"/>
+    <sequenceFlow id="P3_7_f3" sourceRef="P3_7_t2" targetRef="P3_7_t3"/>
+    <sequenceFlow id="P3_7_f4" sourceRef="P3_7_t3" targetRef="P3_7_t4"/>
+    <sequenceFlow id="P3_7_f5" sourceRef="P3_7_t4" targetRef="P3_7_t5"/>
+    <sequenceFlow id="P3_7_f6" sourceRef="P3_7_t5" targetRef="P3_7_t6"/>
+    <sequenceFlow id="P3_7_f7" sourceRef="P3_7_t6" targetRef="P3_7_t7"/>
+    <sequenceFlow id="P3_7_f8" sourceRef="P3_7_t7" targetRef="P3_7_t8"/>
+    <sequenceFlow id="P3_7_f9" sourceRef="P3_7_t8" targetRef="P3_7_t9"/>
+    <sequenceFlow id="P3_7_f10" sourceRef="P3_7_t9" targetRef="P3_7_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P3_7" name="3.7 Consent and communication preferences">
+    <bpmndi:BPMNPlane id="plane_P3_7" bpmnElement="collab_P3_7">
+      <bpmndi:BPMNShape id="pool_P3_7_di" bpmnElement="pool_P3_7" isHorizontal="true"><dc:Bounds x="0" y="0" width="1765" height="480"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_7_0_di" bpmnElement="lane_P3_7_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_7_1_di" bpmnElement="lane_P3_7_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_7_2_di" bpmnElement="lane_P3_7_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_7_3_di" bpmnElement="lane_P3_7_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_start_di" bpmnElement="P3_7_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t1_di" bpmnElement="P3_7_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t2_di" bpmnElement="P3_7_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t3_di" bpmnElement="P3_7_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t4_di" bpmnElement="P3_7_t4"><dc:Bounds x="685" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t5_di" bpmnElement="P3_7_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t6_di" bpmnElement="P3_7_t6"><dc:Bounds x="1015" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t7_di" bpmnElement="P3_7_t7"><dc:Bounds x="1180" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t8_di" bpmnElement="P3_7_t8"><dc:Bounds x="1345" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_t9_di" bpmnElement="P3_7_t9"><dc:Bounds x="1510" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_7_end_di" bpmnElement="P3_7_end"><dc:Bounds x="1685" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P3_7_f1_di" bpmnElement="P3_7_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f2_di" bpmnElement="P3_7_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f3_di" bpmnElement="P3_7_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f4_di" bpmnElement="P3_7_f4"><di:waypoint x="640" y="180"/><di:waypoint x="662" y="180"/><di:waypoint x="662" y="420"/><di:waypoint x="685" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f5_di" bpmnElement="P3_7_f5"><di:waypoint x="805" y="420"/><di:waypoint x="828" y="420"/><di:waypoint x="828" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f6_di" bpmnElement="P3_7_f6"><di:waypoint x="970" y="180"/><di:waypoint x="992" y="180"/><di:waypoint x="992" y="420"/><di:waypoint x="1015" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f7_di" bpmnElement="P3_7_f7"><di:waypoint x="1135" y="420"/><di:waypoint x="1158" y="420"/><di:waypoint x="1158" y="180"/><di:waypoint x="1180" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f8_di" bpmnElement="P3_7_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1322" y="180"/><di:waypoint x="1322" y="300"/><di:waypoint x="1345" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f9_di" bpmnElement="P3_7_f9"><di:waypoint x="1465" y="300"/><di:waypoint x="1510" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_7_f10_di" bpmnElement="P3_7_f10"><di:waypoint x="1630" y="300"/><di:waypoint x="1685" y="300"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

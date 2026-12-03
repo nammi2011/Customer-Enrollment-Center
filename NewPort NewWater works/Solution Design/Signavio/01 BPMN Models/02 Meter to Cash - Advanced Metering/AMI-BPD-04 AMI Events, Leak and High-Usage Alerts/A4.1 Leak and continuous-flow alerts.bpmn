@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA4_1" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA4_1">
+    <participant id="pool_PA4_1" name="Newport News Waterworks – A4.1 Leak and continuous-flow alerts" processRef="proc_PA4_1"/>
+  </collaboration>
+  <process id="proc_PA4_1" name="A4.1 Leak and continuous-flow alerts" isExecutable="false">
+    <documentation>Sentryx alert → Cloud Integration (JMS) classification → SEW notification and S/4 AMI event; BPEM case LEAK_FOLLOWUP for severity high or &gt; 72 h
+Fit to standard: Extension. Development / extension: AM-I06, AM-E08. Replaces legacy objects: #4, #89.
+SAP standard object / process: AMI Event Management; BPEM LEAK_FOLLOWUP
+BPD: AMI-BPD-04 AMI Events, Leak and High-Usage Alerts · Process area: A4 Events, Leak and High-Usage Alerts · Owner: Metering &amp; AMI</documentation>
+    <laneSet id="ls_PA4_1">
+      <lane id="lane_PA4_1_0" name="Metering &amp; AMI">
+        <flowNodeRef>PA4_1_t6</flowNodeRef>
+      </lane>
+      <lane id="lane_PA4_1_1" name="SEW customer portal">
+        <flowNodeRef>PA4_1_t3</flowNodeRef>
+      </lane>
+      <lane id="lane_PA4_1_2" name="SAP Integration Suite">
+        <flowNodeRef>PA4_1_t2</flowNodeRef>
+      </lane>
+      <lane id="lane_PA4_1_3" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA4_1_t4</flowNodeRef>
+        <flowNodeRef>PA4_1_t5</flowNodeRef>
+        <flowNodeRef>PA4_1_t7</flowNodeRef>
+        <flowNodeRef>PA4_1_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA4_1_4" name="Mueller Sentryx">
+        <flowNodeRef>PA4_1_start</flowNodeRef>
+        <flowNodeRef>PA4_1_t1</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA4_1_start" name="Start"><outgoing>PA4_1_f1</outgoing></startEvent>
+    <serviceTask id="PA4_1_t1" name="10 Sentryx raises a leak / continuous-flow alert for an endpoint">
+      <documentation>Sentryx raises a leak / continuous-flow alert for an endpoint (flow never zero in 24 h, severity by volume).; System: Sentryx; SAP object: Leak alert; Severity thresholds configured in Sentryx.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA4_1_f1</incoming><outgoing>PA4_1_f2</outgoing>
+    </serviceTask>
+    <serviceTask id="PA4_1_t2" name="20 Cloud Integration (JMS) classifies severity, deduplicates and maps endpoint to …">
+      <documentation>Cloud Integration (JMS) classifies severity, deduplicates and maps endpoint to device, installation and business partner.; System: Integration Suite; SAP object: Event classification flow; Unknown device → dead-letter queue.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA4_1_f2</incoming><outgoing>PA4_1_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA4_1_t3" name="30 SEW notification sent to opted-in customer with usage chart link">
+      <documentation>SEW notification sent to opted-in customer with usage chart link.; System: SEW; SAP object: Leak notification; Channel preference from SEW.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA4_1_f3</incoming><outgoing>PA4_1_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA4_1_t4" name="40 S/4 AMI event created">
+      <documentation>S/4 AMI event created; BRFplus rule opens BPEM case LEAK_FOLLOWUP when severity high or leak &gt; 72 h.; System: S/4HANA; SAP object: AMI event / BPEM; Existing open case updated instead.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA4_1_f4</incoming><outgoing>PA4_1_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA4_1_t5" name="50 Pending MR outsort for the same installation linked to the leak case so the …">
+      <documentation>Pending MR outsort for the same installation linked to the leak case so the analyst sees both.; System: S/4HANA; SAP object: BPEM case linkage; Avoids double work.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA4_1_f5</incoming><outgoing>PA4_1_f6</outgoing>
+    </serviceTask>
+    <userTask id="PA4_1_t6" name="60 Analyst contacts customer">
+      <documentation>Analyst contacts customer (SCv2 case), offers leak-adjustment process and, if needed, a field check order.; System: SCv2; SAP object: Case / Clevest order; Leak on NNWW side of meter → distribution work order.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA4_1_f6</incoming><outgoing>PA4_1_f7</outgoing>
+    </userTask>
+    <serviceTask id="PA4_1_t7" name="70 Leak cleared event or 3 days of normal flow closes the case">
+      <documentation>Leak cleared event or 3 days of normal flow closes the case; adjustment eligibility recorded for billing.; System: S/4HANA; SAP object: BPEM case close; Adjustment per leak-adjustment policy.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA4_1_f7</incoming><outgoing>PA4_1_f8</outgoing>
+    </serviceTask>
+    <endEvent id="PA4_1_end" name="End"><incoming>PA4_1_f8</incoming></endEvent>
+    <sequenceFlow id="PA4_1_f1" sourceRef="PA4_1_start" targetRef="PA4_1_t1"/>
+    <sequenceFlow id="PA4_1_f2" sourceRef="PA4_1_t1" targetRef="PA4_1_t2"/>
+    <sequenceFlow id="PA4_1_f3" sourceRef="PA4_1_t2" targetRef="PA4_1_t3"/>
+    <sequenceFlow id="PA4_1_f4" sourceRef="PA4_1_t3" targetRef="PA4_1_t4"/>
+    <sequenceFlow id="PA4_1_f5" sourceRef="PA4_1_t4" targetRef="PA4_1_t5"/>
+    <sequenceFlow id="PA4_1_f6" sourceRef="PA4_1_t5" targetRef="PA4_1_t6"/>
+    <sequenceFlow id="PA4_1_f7" sourceRef="PA4_1_t6" targetRef="PA4_1_t7"/>
+    <sequenceFlow id="PA4_1_f8" sourceRef="PA4_1_t7" targetRef="PA4_1_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA4_1" name="A4.1 Leak and continuous-flow alerts">
+    <bpmndi:BPMNPlane id="plane_PA4_1" bpmnElement="collab_PA4_1">
+      <bpmndi:BPMNShape id="pool_PA4_1_di" bpmnElement="pool_PA4_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="1435" height="600"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA4_1_0_di" bpmnElement="lane_PA4_1_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA4_1_1_di" bpmnElement="lane_PA4_1_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA4_1_2_di" bpmnElement="lane_PA4_1_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA4_1_3_di" bpmnElement="lane_PA4_1_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA4_1_4_di" bpmnElement="lane_PA4_1_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_start_di" bpmnElement="PA4_1_start"><dc:Bounds x="105" y="522" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t1_di" bpmnElement="PA4_1_t1"><dc:Bounds x="190" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t2_di" bpmnElement="PA4_1_t2"><dc:Bounds x="355" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t3_di" bpmnElement="PA4_1_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t4_di" bpmnElement="PA4_1_t4"><dc:Bounds x="685" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t5_di" bpmnElement="PA4_1_t5"><dc:Bounds x="850" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t6_di" bpmnElement="PA4_1_t6"><dc:Bounds x="1015" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_t7_di" bpmnElement="PA4_1_t7"><dc:Bounds x="1180" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA4_1_end_di" bpmnElement="PA4_1_end"><dc:Bounds x="1355" y="402" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA4_1_f1_di" bpmnElement="PA4_1_f1"><di:waypoint x="141" y="540"/><di:waypoint x="190" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f2_di" bpmnElement="PA4_1_f2"><di:waypoint x="310" y="540"/><di:waypoint x="332" y="540"/><di:waypoint x="332" y="300"/><di:waypoint x="355" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f3_di" bpmnElement="PA4_1_f3"><di:waypoint x="475" y="300"/><di:waypoint x="498" y="300"/><di:waypoint x="498" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f4_di" bpmnElement="PA4_1_f4"><di:waypoint x="640" y="180"/><di:waypoint x="662" y="180"/><di:waypoint x="662" y="420"/><di:waypoint x="685" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f5_di" bpmnElement="PA4_1_f5"><di:waypoint x="805" y="420"/><di:waypoint x="850" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f6_di" bpmnElement="PA4_1_f6"><di:waypoint x="970" y="420"/><di:waypoint x="992" y="420"/><di:waypoint x="992" y="60"/><di:waypoint x="1015" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f7_di" bpmnElement="PA4_1_f7"><di:waypoint x="1135" y="60"/><di:waypoint x="1158" y="60"/><di:waypoint x="1158" y="420"/><di:waypoint x="1180" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA4_1_f8_di" bpmnElement="PA4_1_f8"><di:waypoint x="1300" y="420"/><di:waypoint x="1355" y="420"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

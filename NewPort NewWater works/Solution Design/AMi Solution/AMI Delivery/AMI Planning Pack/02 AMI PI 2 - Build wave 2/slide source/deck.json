@@ -1,0 +1,71 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:55:43Z"
+ },
+ "title": "NNWW AMI PI 2 Planning",
+ "order": [
+  "cover",
+  "agenda",
+  "roadmap",
+  "glance",
+  "arch",
+  "objectives",
+  "uncommitted",
+  "goals",
+  "backlog1",
+  "backlog2",
+  "backlog3",
+  "backlog4",
+  "backlog5",
+  "backlog6",
+  "backlog7",
+  "devs1",
+  "devs2",
+  "decide03",
+  "decide04",
+  "decide05",
+  "dmn",
+  "journeys",
+  "value",
+  "proc031",
+  "proc032",
+  "proc04",
+  "proc051",
+  "proc052",
+  "capacity",
+  "deps1",
+  "deps2",
+  "workshops1",
+  "workshops2",
+  "risks",
+  "vote"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context: where the AMI PI 2 sits and what it covers",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Objectives and sprint goals",
+   "start": "objectives"
+  },
+  "s3": {
+   "description": "Backlog, tests or cutover detail for this increment",
+   "start": "backlog1"
+  },
+  "s4": {
+   "description": "Workshops, risks and commitment",
+   "start": "workshops1"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,236 @@
+{
+  "id": "BPD-03",
+  "overview_additions": [
+    "Customer Interaction and Case Management covers every contact between NNWW and its water customers, whatever the channel: telephone through the new IVR and CTI into the SCv2 Live Activity Center, e-mail to the customer service mailbox, web chat, SEW portal contact forms, walk-in visits to the customer service lobby, letters, and events raised by NNWW systems (S/4HANA Utilities, Sentryx AMI, Cityworks). Each contact is logged as one SCv2 interaction on the customer timeline. Any request that cannot be completed at first contact, or that needs another team or field work, becomes an SCv2 case. S/4HANA BP contacts (customer contacts, BCONT) stay the back-office record for contacts executed by the system, such as dunning and disconnection notices, instalment plans, move letters and AMI leak letters. These BP contacts are replicated to the SCv2 timeline read-only, so agents see one history without switching systems.",
+    "All NNWW groups use a single consolidated catalogue of interaction reasons and case categories: contact centre, billing, collections, field service dispatch, meter services, water quality and cross-connection/backflow. Categorisation has two levels (category and sub-category) enforced by dependent code lists, so reporting on contact reasons, repeat contacts and first-contact resolution is consistent. SCv2 cases handle cross-team front-office work. S/4 BPEM clarification cases (EMMA) stay the tool for S/4 back-office exceptions such as billing and invoicing outsorts, implausible meter readings and payment clarification. When a case depends on a BPEM, the SCv2 case holds the BPEM case number and status.",
+    "Interaction notes are append-only once saved: a correction is made by adding a new note, never by overwriting. Interactions default to status Completed. Follow-up is tracked on a case or task and never by leaving an interaction open. Legacy CRM 7.0 interaction records and notes are migrated as a read-only legacy note type for a defined look-back period [confirm]."
+  ],
+  "process_steps": [
+    {"process": "1.1", "steps": [
+      {"no": "10", "step": "Customer calls the NNWW customer service number; IVR offers self-service (balance, last payment, pay by phone, payment arrangement eligibility, report a leak or water main break).", "role": "Customer", "system": "IVR", "object": "IVR call flow", "notes": "Emergency options are offered before authentication."},
+      {"no": "20", "step": "IVR authenticates the caller by account number plus a second factor (service ZIP code or last 4 digits of phone on file) [confirm] via a real-time lookup to S/4.", "role": "System", "system": "IVR", "object": "Integration Suite account lookup API (contract account, BP)", "notes": "Authentication result is passed on; the agent does not re-verify an IVR-verified caller beyond a name check."},
+      {"no": "30", "step": "Emergency intents (main break, no water, water in street, sewer backup [confirm]) bypass normal queues and route to the priority / after-hours dispatch skill.", "role": "System", "system": "IVR", "object": "ACD priority skill", "notes": "After hours the call goes to the on-call dispatch line and an interaction is created retroactively by the dispatcher."},
+      {"no": "40", "step": "IVR routes the call to an agent skill group by intent and language (billing, start/stop service, collections, field service, Spanish) [confirm skill list].", "role": "System", "system": "IVR", "object": "ACD skill routing", "notes": ""},
+      {"no": "50", "step": "The CTI widget in the Live Activity Center receives the call event with call-attached data: ANI, DNIS, Custom_1 = contract account, Custom_2 = authentication level, Custom_3 = IVR intent code, Custom_4 = IVR transaction reference.", "role": "System", "system": "SCv2", "object": "Live Activity Center, ctiService", "notes": "Field mapping maintained in CDD-03 CAD mapping."},
+      {"no": "60", "step": "Screen-pop: one match opens the account in Customer Hub with the contract account in context and creates a phone interaction in status In Process; several matches show a result list; no match opens search with ANI prefilled.", "role": "System", "system": "SCv2", "object": "Customer Hub, Interaction (phone)", "notes": "ISU object search used for CA-based lookup."},
+      {"no": "70", "step": "Agent accepts the call, reviews the alert banner (process 1.6), open cases and the last contacts on the timeline before greeting.", "role": "CSR", "system": "SCv2", "object": "Timeline, Alerts", "notes": ""},
+      {"no": "80", "step": "Agent handles the request by launching the required guided flow (move, payment arrangement, bank data, case creation, service order request).", "role": "CSR", "system": "SCv2", "object": "Guided flows / Utilities workspaces", "notes": "Processes in BPD-01, BPD-02 and the billing / collections BPDs."},
+      {"no": "90", "step": "If a transfer is needed, agent performs a warm or blind transfer via CTI. The interaction ID travels with the call so the receiving agent continues the same interaction.", "role": "CSR", "system": "SCv2", "object": "CTI transfer", "notes": "Transfer to a non-SCv2 party (e.g. city sewer / solid waste) is logged with call result Transferred External."},
+      {"no": "100", "step": "Call ends; agent completes wrap-up: call result, interaction category / sub-category and notes, within the after-call work window [confirm 60 seconds].", "role": "CSR", "system": "SCv2", "object": "Interaction wrap-up, Call results", "notes": "Save is blocked if the category is missing."},
+      {"no": "110", "step": "When the caller completed an IVR transaction before transfer (e.g. payment), the IVR leg is posted as an IVR interaction via Integration Suite so the timeline shows both legs.", "role": "System", "system": "Integration Suite", "object": "SCv2 interaction API", "notes": ""},
+      {"no": "120", "step": "Callers who choose a virtual callback in the IVR, or abandoned priority calls, generate a callback task in the callback queue (process 1.5).", "role": "System", "system": "IVR", "object": "SCv2 task API", "notes": ""}
+    ]},
+    {"process": "1.2", "steps": [
+      {"no": "10", "step": "Agent searches by contract account, BP number, name, phone, e-mail, service address, premise or meter serial number.", "role": "CSR", "system": "SCv2", "object": "Global search; isu_c4c_v2_object_search", "notes": "Meter serial search to be confirmed against the add-on object search."},
+      {"no": "20", "step": "System returns matches from SCv2 and, for utilities objects, real-time from S/4, showing BP, CA, premise address and account status (active, final, inactive).", "role": "System", "system": "SCv2", "object": "Utilities object search", "notes": ""},
+      {"no": "30", "step": "Agent selects the account; Customer Hub opens with CA, premise, balance, open cases and alerts in the header.", "role": "CSR", "system": "SCv2", "object": "Customer Hub", "notes": ""},
+      {"no": "40", "step": "Guided verification: agent confirms account holder name plus two of: service address, phone on file, last payment amount, account PIN [confirm policy].", "role": "CSR", "system": "SCv2", "object": "Guided flow - verification", "notes": "Skipped for IVR-verified callers apart from the name check."},
+      {"no": "50", "step": "Caller is not the account holder: agent checks the BP relationship for an authorized contact, property manager or landlord and records the contact person on the interaction.", "role": "CSR", "system": "SCv2", "object": "Account relationships / contact person", "notes": "No account-specific disclosure to unauthorized third parties."},
+      {"no": "60", "step": "Verification outcome is stored on the interaction (Verified, IVR-verified, Authorized contact, Not verified).", "role": "System", "system": "SCv2", "object": "Interaction extension field", "notes": "CDD-05."},
+      {"no": "70", "step": "Not verified: agent may give only general information (rates, policies, service interruption / main-break status) and must not change the account.", "role": "CSR", "system": "SCv2", "object": "", "notes": "Enforced by page layout rule that hides financial facets until verified [confirm feasibility]."},
+      {"no": "80", "step": "No customer found: agent handles a general inquiry with an anonymous interaction, or starts BP creation for a new service request (BPD-01, BPD-02).", "role": "CSR", "system": "SCv2", "object": "Interaction (no account)", "notes": ""},
+      {"no": "90", "step": "Agent confirms which premise / contract account applies when the customer has several, so subsequent processes run in the right context.", "role": "CSR", "system": "SCv2", "object": "Customer Hub context", "notes": ""}
+    ]},
+    {"process": "1.3", "steps": [
+      {"no": "10", "step": "Interaction is created automatically for phone (CTI), e-mail and chat, and manually for walk-in, letter and fax contacts.", "role": "System", "system": "SCv2", "object": "Interaction", "notes": "Walk-in uses the in-person interaction type."},
+      {"no": "20", "step": "Agent sets channel, direction (inbound, outbound, internal) and reason category and sub-category from the dependent list.", "role": "CSR", "system": "SCv2", "object": "Interaction categorisation", "notes": "Consolidated catalogue in CDD-03."},
+      {"no": "30", "step": "Agent writes notes using the note template for the reason: what the customer asked, what was done, what was promised and by when.", "role": "CSR", "system": "SCv2", "object": "Note types, note templates", "notes": ""},
+      {"no": "40", "step": "Agent links related objects: contract account, premise, case, service order number, BPEM case number, instalment plan number.", "role": "CSR", "system": "SCv2", "object": "Related objects", "notes": ""},
+      {"no": "50", "step": "Agent saves; status defaults to Completed. If follow-up is needed, a case or task is created from the interaction.", "role": "CSR", "system": "SCv2", "object": "Interaction, Case, Task", "notes": ""},
+      {"no": "60", "step": "Saved notes are read-only; corrections are made by adding a new note.", "role": "System", "system": "SCv2", "object": "Note settings", "notes": ""},
+      {"no": "70", "step": "BP contacts created in S/4 by batch and dialog processes (dunning, disconnection notice, instalment plan, move confirmation, leak letter, returned payment) are sent through Integration Suite and appear on the SCv2 timeline as read-only system interactions.", "role": "System", "system": "Integration Suite", "object": "BCONT replication iFlow; SCv2 interaction API", "notes": "Contact class / action mapped to interaction category (CDD-03)."},
+      {"no": "80", "step": "Back-office users without SCv2 access record contacts manually in S/4 with BCT0 (change BCT1, display BCT2).", "role": "Back office", "system": "S/4HANA", "object": "BCT0 / BCT1 / BCT2", "notes": "Class and action mandatory."},
+      {"no": "90", "step": "Agent reviews the unified timeline, filtered by channel, type, category or date range.", "role": "CSR", "system": "SCv2", "object": "Timeline", "notes": ""},
+      {"no": "100", "step": "Legacy CRM 7.0 interaction records are shown on the timeline as the read-only Legacy Note type.", "role": "System", "system": "SCv2", "object": "Interaction (migrated)", "notes": "Migration scope [confirm number of years]."}
+    ]},
+    {"process": "1.4", "steps": [
+      {"no": "10", "step": "Customer sends an e-mail to the customer service mailbox or submits a contact form on the SEW portal.", "role": "Customer", "system": "SEW", "object": "Shared mailbox / SEW contact form", "notes": "SEW forms reach SCv2 through the case / interaction API in Integration Suite."},
+      {"no": "20", "step": "SCv2 e-mail channel ingests the message, creates an inbound e-mail interaction and matches the sender address to a contact or account.", "role": "System", "system": "SCv2", "object": "E-mail channel", "notes": "Unmatched e-mails stay unassigned for agent identification."},
+      {"no": "30", "step": "E-mail-to-case rule creates a case with a case type determined by the receiving mailbox or form topic and routes it to the team queue.", "role": "System", "system": "SCv2", "object": "E-mail to case, routing rules", "notes": "CDD-04."},
+      {"no": "40", "step": "Auto-acknowledgement e-mail is sent with the case number and target response time.", "role": "System", "system": "SCv2", "object": "E-mail template", "notes": ""},
+      {"no": "50", "step": "Chat: customer opens the chat widget on the NNWW website or SEW portal; the pre-chat form captures name, account number and topic; chat is routed to the chat queue.", "role": "Customer", "system": "SCv2", "object": "Chat channel", "notes": "Business hours only [confirm]; outside hours the widget offers the contact form."},
+      {"no": "60", "step": "Agent accepts the chat or e-mail in the Live Activity Center, identifies the customer and responds using templates and knowledge articles.", "role": "CSR", "system": "SCv2", "object": "Live Activity Center", "notes": "Concurrent chat limit per agent [confirm 2]."},
+      {"no": "70", "step": "Chat transcript is saved to the interaction; unresolved chats are converted to a case.", "role": "System", "system": "SCv2", "object": "Interaction, Case", "notes": ""},
+      {"no": "80", "step": "Replies are sent from the case with the case number in the subject; customer replies thread back onto the same case.", "role": "CSR", "system": "SCv2", "object": "Case e-mail", "notes": ""},
+      {"no": "90", "step": "Spam and misdirected e-mails are closed with reason Irrelevant.", "role": "CSR", "system": "SCv2", "object": "Case status / resolution", "notes": ""},
+      {"no": "100", "step": "Customer attachments (photos of a leak, lease, identification, death certificate) are stored on the case; identity documents use the confidential attachment type.", "role": "CSR", "system": "SCv2", "object": "Attachment types", "notes": ""}
+    ]},
+    {"process": "1.5", "steps": [
+      {"no": "10", "step": "Outbound contact is triggered: case follow-up due, IVR callback request, promised call-back, leak or high-usage notification, supervisor quality call.", "role": "System", "system": "SCv2", "object": "Task / phone call activity", "notes": ""},
+      {"no": "20", "step": "Task or phone-call activity is created with due date, owner or queue, reason and linked account / case.", "role": "System", "system": "SCv2", "object": "Activities", "notes": ""},
+      {"no": "30", "step": "Agent works the My Callbacks worklist sorted by due date.", "role": "CSR", "system": "SCv2", "object": "Worklist / queue", "notes": ""},
+      {"no": "40", "step": "Agent places the call by click-to-dial; outbound interaction logged automatically with direction Outbound.", "role": "CSR", "system": "SCv2", "object": "CTI click-to-dial", "notes": ""},
+      {"no": "50", "step": "Agent records the call result: reached, left voicemail, no answer, wrong number.", "role": "CSR", "system": "SCv2", "object": "Call results", "notes": "Wrong number triggers a phone-number review task for BPD-01."},
+      {"no": "60", "step": "No contact: reschedule up to 3 attempts within 2 business days, then send the no-contact e-mail or letter template [confirm].", "role": "CSR", "system": "SCv2", "object": "Task, e-mail template", "notes": ""},
+      {"no": "70", "step": "Outbound e-mail from template (e.g. payment arrangement confirmation, leak follow-up, case resolution).", "role": "CSR", "system": "SCv2", "object": "E-mail templates", "notes": ""},
+      {"no": "80", "step": "Where a formal letter is needed, agent requests S/4 correspondence from the case via the letter request custom service.", "role": "CSR", "system": "S/4HANA", "object": "Correspondence request (CDD-05)", "notes": "S/4 creates the BP contact for the letter."},
+      {"no": "90", "step": "Agent completes the task; timeline and case are updated.", "role": "CSR", "system": "SCv2", "object": "Task", "notes": ""}
+    ]},
+    {"process": "1.7", "steps": [
+      {"no": "10", "step": "Knowledge authors create articles: policies (deposits, leak adjustments, payment arrangements, disconnection rules), procedures, call scripts and water quality FAQs.", "role": "Knowledge author", "system": "SCv2", "object": "Knowledge base", "notes": ""},
+      {"no": "20", "step": "Articles go through review and approval, then are published with a review date and tagged by service category.", "role": "Supervisor", "system": "SCv2", "object": "Knowledge workflow", "notes": ""},
+      {"no": "30", "step": "During an interaction or case, the knowledge panel suggests articles based on case category and keywords.", "role": "System", "system": "SCv2", "object": "Knowledge panel", "notes": ""},
+      {"no": "40", "step": "Agent searches, opens and links the used article to the case; article content can be inserted in a customer e-mail.", "role": "CSR", "system": "SCv2", "object": "Knowledge link", "notes": "Only articles flagged external may be sent to customers."},
+      {"no": "50", "step": "Scripted guidance for sensitive topics: water quality complaint intake, boil-water advisory, lead service line (LCRR) inventory inquiry, backflow test notices.", "role": "CSR", "system": "SCv2", "object": "Guided flows / scripts", "notes": ""},
+      {"no": "60", "step": "Generative AI assist (Joule): case summary, draft reply, interaction summary at wrap-up; agent reviews and edits before saving.", "role": "CSR", "system": "SCv2", "object": "Joule / generative AI", "notes": "Consumes SAP AI Units - BoM [confirm]."},
+      {"no": "70", "step": "For high-bill and leak calls, the premise consumption summary shows recent AMI consumption and leak / continuous-flow flags.", "role": "CSR", "system": "SCv2", "object": "Utilities Insights", "notes": "Data from S/4 AMI tier fed by Sentryx."},
+      {"no": "80", "step": "Agent rates the article or flags it as outdated; feedback is sent to the author.", "role": "CSR", "system": "SCv2", "object": "Article feedback", "notes": ""},
+      {"no": "90", "step": "Articles past their review date are reviewed quarterly and re-published or retired.", "role": "Knowledge author", "system": "SCv2", "object": "Knowledge base", "notes": ""}
+    ]},
+    {"process": "2.1", "steps": [
+      {"no": "10", "step": "Agent determines the request cannot be completed at first contact, or needs another team, field work or approval.", "role": "CSR", "system": "SCv2", "object": "", "notes": ""},
+      {"no": "20", "step": "Agent creates a case from the interaction; account, contact, CA, premise and channel are prefilled.", "role": "CSR", "system": "SCv2", "object": "Case", "notes": ""},
+      {"no": "30", "step": "Agent selects the case type: Billing Inquiry, High Bill, Payment Arrangement, Move Request, Field Service Request, Water Quality, Leak / High Usage, Meter Issue, Backflow / LCRR, Complaint / Compliment, Third-Party Jurisdiction.", "role": "CSR", "system": "SCv2", "object": "Case types (CDD-04)", "notes": ""},
+      {"no": "40", "step": "Agent selects the service category level 1 and level 2. Priority, SLA and target team are then determined automatically.", "role": "CSR", "system": "SCv2", "object": "Service catalog", "notes": ""},
+      {"no": "50", "step": "Case-type-specific fields are completed, e.g. water quality: issue (taste, odor, color, pressure, particles), sample requested; leak: customer side / utility side, AMI leak flag; backflow: device ID, test due date.", "role": "CSR", "system": "SCv2", "object": "Forms / extension fields", "notes": "CDD-05."},
+      {"no": "60", "step": "Duplicate check: an open case with the same premise and category raises a warning; agent links the new contact to the existing case instead.", "role": "System", "system": "SCv2", "object": "Custom logic validation", "notes": ""},
+      {"no": "70", "step": "Where S/4 action is required, the agent (or autoflow) triggers it and stores the reference: service order (IW31 / field order to Clevest), BPEM case, FI-CA action.", "role": "CSR", "system": "S/4HANA", "object": "Service order, EMMA case", "notes": ""},
+      {"no": "80", "step": "Case is saved; the case number is given to the customer and an acknowledgement is sent when an e-mail address is on file.", "role": "System", "system": "SCv2", "object": "E-mail template", "notes": ""},
+      {"no": "90", "step": "Requests resolved during the call may be recorded as a case closed immediately with a resolution code, for first-contact-resolution reporting.", "role": "CSR", "system": "SCv2", "object": "Case status", "notes": "Only for case types flagged FCR-trackable [confirm]."},
+      {"no": "100", "step": "Interaction is linked to the case and shown on both timelines.", "role": "System", "system": "SCv2", "object": "Related objects", "notes": ""}
+    ]},
+    {"process": "2.2", "steps": [
+      {"no": "10", "step": "On save, routing rules assign the case to a team queue by case type, category and, where relevant, customer class or service area.", "role": "System", "system": "SCv2", "object": "Routing to team", "notes": ""},
+      {"no": "20", "step": "SLA is determined by case type and priority (first response and resolution targets, business-hours calendar).", "role": "System", "system": "SCv2", "object": "Service levels, SLA determination", "notes": "Values in CDD-04 [confirm]."},
+      {"no": "30", "step": "Team members pull cases from the queue; rule-based push to a named employee applies for key commercial / wholesale accounts.", "role": "Back office", "system": "SCv2", "object": "Routing to employee", "notes": ""},
+      {"no": "40", "step": "Owner works the case through statuses: Open, In Process, Pending Customer, Pending Field, Pending Back Office, Resolved, Closed.", "role": "Back office", "system": "SCv2", "object": "Status schema", "notes": ""},
+      {"no": "50", "step": "Pending Customer pauses the resolution SLA clock [confirm]; other pending statuses do not.", "role": "System", "system": "SCv2", "object": "SLA settings", "notes": ""},
+      {"no": "60", "step": "Autoflow warns the owner at 75% of the SLA; on breach it notifies the team lead and raises the priority.", "role": "System", "system": "SCv2", "object": "Autoflow, internal alerts", "notes": ""},
+      {"no": "70", "step": "Adjustments or waivers above the agent limit (e.g. leak adjustment above $500 [confirm]) are submitted for supervisor approval on the case before posting in S/4.", "role": "Supervisor", "system": "SCv2", "object": "Approvals", "notes": ""},
+      {"no": "80", "step": "Team lead reassigns or escalates manually with an escalation reason.", "role": "Team lead", "system": "SCv2", "object": "Case", "notes": ""},
+      {"no": "90", "step": "Owner sets resolution and root-cause codes and notifies the customer by e-mail template; case moves to Resolved.", "role": "Back office", "system": "SCv2", "object": "Case resolution", "notes": ""},
+      {"no": "100", "step": "Scheduled autoflow closes Resolved cases after 5 calendar days without customer reply [confirm]; a customer reply before that reopens the case.", "role": "System", "system": "SCv2", "object": "Scheduled autoflow", "notes": ""},
+      {"no": "110", "step": "A satisfaction survey is sent on closure for selected case types.", "role": "System", "system": "SCv2", "object": "Feedback", "notes": ""}
+    ]},
+    {"process": "2.5", "steps": [
+      {"no": "10", "step": "Source event occurs: instalment plan deactivated, AMI leak / continuous-flow or tamper alert from Sentryx processed in the S/4 AMI tier, bankruptcy flag set, Cityworks repair work order completed.", "role": "System", "system": "S/4HANA", "object": "FI-CA instalment plan, AMI event, Cityworks WO", "notes": ""},
+      {"no": "20", "step": "The event is published to Integration Suite (S/4 business event, BPEM-triggered outbound or scheduled extract).", "role": "System", "system": "S/4HANA", "object": "Event / outbound interface", "notes": ""},
+      {"no": "30", "step": "iFlow maps the event to SCv2 case type, category, account, CA and premise, and builds an idempotency key (event type + premise + date).", "role": "System", "system": "Integration Suite", "object": "Value mapping", "notes": ""},
+      {"no": "40", "step": "If an open case with the same key exists, the event is added as a note on that case; otherwise a new case (or an informational interaction only) is created with origin System.", "role": "System", "system": "SCv2", "object": "Case / interaction API", "notes": ""},
+      {"no": "50", "step": "Failed creations appear in the auto-creation monitor and the Integration Suite message monitor and are reprocessed.", "role": "IT support", "system": "SCv2", "object": "Auto-creation monitor", "notes": ""},
+      {"no": "60", "step": "Routing and SLA apply as in 2.2; for leak alerts autoflow creates an outbound customer-contact task and triggers the leak notification via SEW / e-mail [confirm channel].", "role": "System", "system": "SCv2", "object": "Autoflow", "notes": ""},
+      {"no": "70", "step": "Owner handles the case; where required, closure is sent back to the source (e.g. BPEM status set to completed, AMI event acknowledged).", "role": "Back office", "system": "Integration Suite", "object": "Status write-back", "notes": ""},
+      {"no": "80", "step": "Daily reconciliation compares events sent and cases created.", "role": "IT support", "system": "Integration Suite", "object": "Reconciliation report", "notes": ""}
+    ]},
+    {"process": "2.4", "steps": [
+      {"no": "10", "step": "Customer expresses dissatisfaction, files a damage claim or gives a compliment through any channel, including referrals from City Council or the Director's office.", "role": "Customer", "system": "SCv2", "object": "Interaction", "notes": ""},
+      {"no": "20", "step": "Agent tries to resolve the complaint immediately and always records it as a Complaint case even if it is resolved.", "role": "CSR", "system": "SCv2", "object": "Case type Complaint", "notes": "Needed for complete complaint reporting."},
+      {"no": "30", "step": "Agent selects the complaint category (billing, collections / disconnection, field crew conduct, property restoration, water quality, meter / AMI, employee conduct, policy, portal / IVR) and the channel of receipt.", "role": "CSR", "system": "SCv2", "object": "Service catalog", "notes": ""},
+      {"no": "40", "step": "Damage claims (e.g. property damage from main break or crew work) use category Claim, are routed to Risk Management, and the claim form is sent to the customer.", "role": "CSR", "system": "SCv2", "object": "Case, e-mail template", "notes": ""},
+      {"no": "50", "step": "Compliments are recorded with the employee or crew named; the case is routed to that person's supervisor and closed.", "role": "CSR", "system": "SCv2", "object": "Case type Compliment", "notes": ""},
+      {"no": "60", "step": "Severity level is set: Level 1 front line, Level 2 supervisor, Level 3 management / Director's office.", "role": "CSR", "system": "SCv2", "object": "Extension field, routing", "notes": ""},
+      {"no": "70", "step": "Closure of Level 2 and Level 3 complaints requires approval from the supervisor or manager.", "role": "Supervisor", "system": "SCv2", "object": "Approvals", "notes": ""},
+      {"no": "80", "step": "Formal response letter is requested from the case via S/4 correspondence.", "role": "Back office", "system": "S/4HANA", "object": "Letter request", "notes": ""},
+      {"no": "90", "step": "Resolution, root cause and 'NNWW at fault' flag are captured; case is closed.", "role": "Back office", "system": "SCv2", "object": "Resolution codes", "notes": ""},
+      {"no": "100", "step": "Monthly complaint analysis by category, root cause and team.", "role": "Manager", "system": "SCv2", "object": "Analytics", "notes": ""}
+    ]},
+    {"process": "1.6", "steps": [
+      {"no": "10", "step": "Agent confirms the account in SCv2.", "role": "CSR", "system": "SCv2", "object": "Customer Hub", "notes": ""},
+      {"no": "20", "step": "SCv2 requests alerts through the Integration Suite iFlow based on the SAP sample Get Alerts.", "role": "System", "system": "Integration Suite", "object": "Get Alerts iFlow", "notes": ""},
+      {"no": "30", "step": "S/4 function module (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) evaluates: disconnection pending or disconnected, active instalment plan, returned payment / cash-only, bankruptcy, deceased, safety hazard at premise, medical / critical need, backflow non-compliance, open AMI leak flag, high-priority open case.", "role": "System", "system": "S/4HANA", "object": "Custom alert FM", "notes": ""},
+      {"no": "40", "step": "Alerts are returned with priority (1 critical, 2 high, 3 information) and text, and displayed in the banner sorted by priority.", "role": "System", "system": "SCv2", "object": "Alerts", "notes": ""},
+      {"no": "50", "step": "Agent follows the handling rule for each alert, e.g. bankruptcy: no collection discussion, refer to collections; safety: pass the hazard to field order notes.", "role": "CSR", "system": "SCv2", "object": "Knowledge article per alert", "notes": ""},
+      {"no": "60", "step": "Alert sources are maintained in S/4 by the owning team (BP / CA attributes, locks, premise notes, BPEM).", "role": "Back office", "system": "S/4HANA", "object": "BP, CA, premise", "notes": ""},
+      {"no": "70", "step": "Alerts are read at runtime and not stored in SCv2.", "role": "System", "system": "SCv2", "object": "", "notes": ""}
+    ]},
+    {"process": "11.1", "steps": [
+      {"no": "10", "step": "Customer Service management agrees the KPI catalogue and targets.", "role": "Manager", "system": "SCv2", "object": "KPI catalogue", "notes": ""},
+      {"no": "20", "step": "Telephony KPIs (ASA, AHT, abandon rate, service level) are taken from the IVR / ACD platform.", "role": "System", "system": "IVR", "object": "ACD reports", "notes": ""},
+      {"no": "30", "step": "Interaction and case KPIs are calculated in SCv2 embedded analytics: backlog by queue, SLA compliance, first-contact resolution, repeat contacts within 7 days on the same reason, reason mix by channel.", "role": "System", "system": "SCv2", "object": "Embedded analytics", "notes": ""},
+      {"no": "40", "step": "Role-based dashboards are published for agents, team leads and managers.", "role": "Team lead", "system": "SCv2", "object": "Dashboards", "notes": ""},
+      {"no": "50", "step": "Team leads run daily data-quality checks: interactions without category, cases without resolution code, cases with no activity for 5 days.", "role": "Team lead", "system": "SCv2", "object": "Reports", "notes": ""},
+      {"no": "60", "step": "Monthly trend pack is produced; data is extracted to the enterprise BI tool if a combined view with ACD data is needed [confirm].", "role": "Analyst", "system": "SCv2", "object": "Report export", "notes": ""},
+      {"no": "70", "step": "Findings drive knowledge updates, training and IVR menu changes.", "role": "Manager", "system": "SCv2", "object": "", "notes": ""}
+    ]},
+    {"process": "11.2", "steps": [
+      {"no": "10", "step": "S/4 embedded analytics / CDS views count move-in, move-out and transfer documents by channel (SCv2, SEW, back office), reversals and date changes.", "role": "System", "system": "S/4HANA", "object": "CDS views on move documents", "notes": ""},
+      {"no": "20", "step": "SEW provides portal statistics: registrations, paperless enrolments, self-service payments, portal service requests.", "role": "System", "system": "SEW", "object": "Portal reporting", "notes": ""},
+      {"no": "30", "step": "SCv2 move request cases are reconciled with S/4 move documents to find requests not completed.", "role": "Back office", "system": "SCv2", "object": "Case report", "notes": ""},
+      {"no": "40", "step": "Analyst combines the figures into the monthly channel report.", "role": "Analyst", "system": "S/4HANA", "object": "Analytics", "notes": ""},
+      {"no": "50", "step": "Report is distributed to Customer Service management.", "role": "Manager", "system": "S/4HANA", "object": "", "notes": ""},
+      {"no": "60", "step": "Channel-shift actions (portal promotion, IVR self-service) are agreed from the trends.", "role": "Manager", "system": "SEW", "object": "", "notes": ""}
+    ]}
+  ],
+  "business_rules": [
+    "Every customer contact creates exactly one interaction; repeat calls on the same day for the same reason still create a new interaction linked to the open case.",
+    "An interaction cannot be saved without channel, direction, category and sub-category.",
+    "Interaction and case notes are append-only after save; no user role may edit or delete a saved note.",
+    "Interactions default to status Completed; open follow-up is tracked only through cases or tasks.",
+    "A case is mandatory when the request needs another team, field work, an approval, or cannot be completed within the contact.",
+    "Account-specific information is disclosed only after verification; unverified callers receive general information only.",
+    "Only one open case per premise and case category is allowed; new contacts on the same issue are added to the existing case.",
+    "All complaints are recorded as Complaint cases, including those resolved at first contact.",
+    "Level 2 and Level 3 complaints cannot be closed without approval.",
+    "Financial adjustments above the agent's authority limit require case approval before posting in S/4 [confirm limits by role].",
+    "System-generated cases carry origin System and must not be created twice for the same event key.",
+    "Emergency water events (main break, no water) are always handled by dispatch and never queued behind billing work.",
+    "BP contacts created in S/4 are shown read-only in SCv2; they are changed only in S/4 (BCT1).",
+    "Knowledge articles may be sent to customers only if flagged for external use."
+  ],
+  "exceptions": [
+    {"exception": "Screen-pop finds no account", "trigger": "IVR did not authenticate or CA not found", "handling": "Agent searches manually; interaction is linked once identified", "owner": "CSR"},
+    {"exception": "CTI widget disconnected", "trigger": "Telephony or widget outage", "handling": "Agent answers on the softphone, creates the interaction manually, raises an IT incident", "owner": "CSR / IT"},
+    {"exception": "S/4 unavailable during a call", "trigger": "Real-time utilities calls fail", "handling": "Agent records a case with category System Unavailable and a call-back task; back office completes after recovery", "owner": "Team lead"},
+    {"exception": "System-generated case not created", "trigger": "iFlow error or mapping missing", "handling": "Error in Integration Suite monitor and auto-creation monitor; IT corrects mapping and reprocesses", "owner": "IT support"},
+    {"exception": "E-mail sender not matched", "trigger": "Unknown sender address", "handling": "Case stays in unassigned queue; agent identifies the customer and links the account", "owner": "CSR"},
+    {"exception": "Duplicate case created", "trigger": "Warning overridden or parallel channels", "handling": "Team lead merges by closing the duplicate with reason Duplicate and linking to the master case", "owner": "Team lead"},
+    {"exception": "SLA breached", "trigger": "Resolution target exceeded", "handling": "Autoflow escalation to team lead; breach reason captured", "owner": "Team lead"},
+    {"exception": "BP contact replication failure", "trigger": "Class / action not mapped", "handling": "Message stays in Integration Suite; mapping added and message resent", "owner": "IT support"},
+    {"exception": "Request belongs to another jurisdiction", "trigger": "Sewer or solid waste issue owned by a city or regional sewer authority", "handling": "Third-Party Jurisdiction case with referral details; customer given the contact; case closed", "owner": "CSR"}
+  ],
+  "controls": [
+    {"control": "Mandatory categorisation", "type": "Preventive", "description": "Save validation blocks interactions and cases without category / sub-category."},
+    {"control": "Note immutability", "type": "Preventive", "description": "Saved notes cannot be edited or deleted; changes are traceable in the change history."},
+    {"control": "Verification before disclosure", "type": "Preventive", "description": "Verification status recorded on every interaction; financial facets restricted until verified."},
+    {"control": "Approval of adjustments and complaint closure", "type": "Preventive", "description": "Case approval step with approver, date and comment stored on the case."},
+    {"control": "Duplicate case check", "type": "Preventive", "description": "Custom logic warns on an existing open case for the same premise and category."},
+    {"control": "SLA monitoring", "type": "Detective", "description": "Autoflow alerts at 75% and at breach; daily SLA dashboard for team leads."},
+    {"control": "Integration reconciliation", "type": "Detective", "description": "Daily comparison of S/4 events and BP contacts sent against SCv2 cases / interactions created."},
+    {"control": "Data-quality worklist", "type": "Detective", "description": "Report of interactions without category, cases without resolution code or inactive for more than 5 days."},
+    {"control": "Role-based access", "type": "Preventive", "description": "Business roles restrict case types, approvals, confidential attachments and knowledge authoring."},
+    {"control": "Reopen on customer reply", "type": "Corrective", "description": "Resolved cases reopen automatically when the customer replies within the auto-close window."}
+  ],
+  "reports": [
+    {"report": "Contact reason analysis", "purpose": "Volume of interactions by category, sub-category and channel", "frequency": "Weekly", "audience": "Customer Service management"},
+    {"report": "Case backlog and ageing by queue", "purpose": "Open cases by team, status and age band", "frequency": "Daily", "audience": "Team leads"},
+    {"report": "SLA compliance", "purpose": "First response and resolution SLA met / breached by case type", "frequency": "Daily / monthly", "audience": "Team leads, management"},
+    {"report": "First-contact resolution and repeat contacts", "purpose": "Share of contacts resolved at first contact; customers contacting again within 7 days for the same reason", "frequency": "Monthly", "audience": "Management"},
+    {"report": "Complaint register", "purpose": "Complaints by category, severity, root cause, NNWW-at-fault flag and closure time", "frequency": "Monthly", "audience": "Director's office, Customer Service management"},
+    {"report": "System-generated case monitor", "purpose": "Cases from AMI leak, instalment plan, bankruptcy and Cityworks events; failed creations", "frequency": "Daily", "audience": "Back office, IT support"},
+    {"report": "Agent activity", "purpose": "Interactions, cases created / closed and after-call work per agent", "frequency": "Weekly", "audience": "Team leads"},
+    {"report": "Knowledge usage", "purpose": "Most used, unused and flagged articles", "frequency": "Monthly", "audience": "Knowledge authors"},
+    {"report": "Move and portal channel statistics", "purpose": "Moves by channel, portal registrations and self-service transactions", "frequency": "Monthly", "audience": "Customer Service management"}
+  ],
+  "data_notes": [
+    "Interaction category / sub-category is one consolidated catalogue for all NNWW groups; S/4 contact class / action is mapped 1:n to it for replicated BP contacts.",
+    "S/4 BP contact number range (object BCONTACT) internal; contact types: phone, e-mail, chat, letter, fax, walk-in, IVR, portal, AMI / system, internal.",
+    "Contact directions: Inbound, Outbound, Internal / No entry (system and back-office actions).",
+    "Verification status, IVR intent code and IVR transaction reference are extension fields on the interaction.",
+    "Case holds references to S/4 objects as extension fields: contract account, premise, service order, BPEM case, instalment plan.",
+    "Legacy CRM 7.0 activities and notes migrated as read-only interactions of type Legacy Note with original date and creator text.",
+    "Confidential attachments (identity documents, death certificates, legal notices) use a restricted attachment type."
+  ],
+  "open_questions": [
+    "Which second factor does the new IVR use for authentication, and which verification questions must agents ask?",
+    "What is the final list of agent skill groups and languages for ACD routing?",
+    "Should walk-in customers at the customer service lobby be queued in SCv2 or only logged as in-person interactions?",
+    "How many years of CRM 7.0 interaction history must be migrated?",
+    "What are the SLA targets and business-hours calendar per case type, and which pending statuses pause the clock?",
+    "What are the approval limits by role for adjustments, waivers and leak credits?",
+    "Which complaint escalation levels and approvers apply, and are Council / Director referrals tracked separately?",
+    "Which channel (SEW notification, e-mail, SMS) is used for AMI leak alerts, and does every leak alert create a case or only above a threshold?",
+    "Is web chat in scope for go-live, and which hours?",
+    "How are sewer and solid-waste inquiries for partner jurisdictions referred, and what contact details are given?",
+    "Is Joule / generative AI licensed for go-live (AI Units in BoM)?"
+  ],
+  "sources_used": [
+    "BPD CIM-CS-12 Manage Customer Interactions v2.3.docx",
+    "BPD CIM-CS-09-Manage Inbound Request Final v1.4.docx",
+    "CIM-CS-06 - Handle Customer Inquires Final v1.6.docx",
+    "BPD CIM-CS-17 - Front Office 2.7.docx",
+    "BPD CS050 Manage Activities and Disputes v0.1.docx",
+    "6.5A CRM CIC v1.0.doc",
+    "6.5D CDD Customer Contacts v1.1",
+    "6.5E CDD Complaints v1.1"
+  ]
+}

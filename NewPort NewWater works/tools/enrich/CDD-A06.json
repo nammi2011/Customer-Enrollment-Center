@@ -1,0 +1,273 @@
+{
+ "id": "CDD-A06",
+ "overview_additions": [
+  "Besides the AMI services, three integrations carry device-management and meter-reading data: the Mueller shipment file (device creation at goods receipt), Clevest completions (installation, removal, replacement and field reads) and Clevest MR routes for non-communicating meters. Mapping of Sentryx quality flags and units to S/4 meter-reading types, notes and registers is also defined here."
+ ],
+ "blocks": [
+  {
+   "title": "Integration Suite package",
+   "area": "Integration Suite",
+   "path": "Cloud Integration › Design › NNWW_AMI_DM package",
+   "transaction": "Cloud Integration",
+   "purpose": "iFlows for device and MR data.",
+   "values": [
+    [
+     "IF_DM_SHIPMENT",
+     "Mueller shipment file → device creation / GR",
+     ""
+    ],
+    [
+     "IF_DM_FIELD_MOVE",
+     "Clevest completion → installation / removal / replacement",
+     ""
+    ],
+    [
+     "IF_MR_FIELD_ROUTE",
+     "S/4 MR orders → Clevest route",
+     "Non-AMI meters"
+    ],
+    [
+     "IF_MR_FIELD_RESULT",
+     "Clevest field read → MR result",
+     ""
+    ],
+    [
+     "IF_AMI_RECON",
+     "Sentryx inventory → reconciliation staging",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Mueller shipment file mapping",
+   "area": "Integration Suite",
+   "path": "IF_DM_SHIPMENT message mapping",
+   "transaction": "Cloud Integration",
+   "purpose": "Create devices from supplier data.",
+   "values": [
+    [
+     "Serial number",
+     "Device serial",
+     ""
+    ],
+    [
+     "Model / size",
+     "Material = device category (value mapping)",
+     ""
+    ],
+    [
+     "MIU / endpoint id",
+     "AMI endpoint attribute",
+     ""
+    ],
+    [
+     "Initial register value",
+     "Stored for install plausibility",
+     ""
+    ],
+    [
+     "Test / lot id",
+     "Inspection lot",
+     ""
+    ]
+   ],
+   "notes": "Rejects unknown models."
+  },
+  {
+   "title": "Clevest device movement mapping",
+   "area": "Integration Suite",
+   "path": "IF_DM_FIELD_MOVE",
+   "transaction": "Cloud Integration",
+   "purpose": "Post movements with reads.",
+   "values": [
+    [
+     "Order type INSTALL",
+     "Full installation, MR reason 21",
+     ""
+    ],
+    [
+     "Order type EXCHANGE",
+     "Full replacement, MR reasons 24 / 25",
+     ""
+    ],
+    [
+     "Order type REMOVE",
+     "Full removal, MR reason 22",
+     ""
+    ],
+    [
+     "Reads",
+     "Register 1 / 2 values, read date/time",
+     ""
+    ],
+    [
+     "Location data",
+     "Device location update (position, coordinates)",
+     ""
+    ],
+    [
+     "Reason code",
+     "Replacement / removal reason (CDD-A02)",
+     ""
+    ]
+   ],
+   "notes": "Standard device installation services / BAPIs [confirm object]."
+  },
+  {
+   "title": "Sentryx quality flag and unit mapping",
+   "area": "Integration Suite",
+   "path": "Value mapping",
+   "transaction": "Cloud Integration",
+   "purpose": "Consistent reads in S/4.",
+   "values": [
+    [
+     "Unit cu ft",
+     "FT3",
+     ""
+    ],
+    [
+     "Unit gallons",
+     "GAL",
+     "Legacy"
+    ],
+    [
+     "Read error flag",
+     "Note S01",
+     ""
+    ],
+    [
+     "Reverse flow flag",
+     "Note S02",
+     ""
+    ],
+    [
+     "Leak flag",
+     "Note S03",
+     ""
+    ],
+    [
+     "Midnight read",
+     "MR type A1",
+     ""
+    ],
+    [
+     "On-demand",
+     "MR type A2",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Clevest MR route and field read mapping",
+   "area": "Integration Suite",
+   "path": "IF_MR_FIELD_ROUTE / IF_MR_FIELD_RESULT",
+   "transaction": "Cloud Integration",
+   "purpose": "Field reads for non-communicating or non-AMI meters.",
+   "values": [
+    [
+     "Route key",
+     "MRU + reading sequence from device location",
+     ""
+    ],
+    [
+     "Order content",
+     "Device, register, dials, previous 3 reads, access notes",
+     ""
+    ],
+    [
+     "Result",
+     "Read value, date/time, meter-reader note (W01–W10), photo reference",
+     "MR type F1"
+    ],
+    [
+     "Unread order",
+     "Note code mandatory; no value",
+     ""
+    ]
+   ],
+   "notes": "Only devices without AMI read capability or with open field-read requests."
+  },
+  {
+   "title": "Service configuration",
+   "area": "S/4HANA",
+   "path": "SOAMANAGER",
+   "transaction": "SOAMANAGER",
+   "purpose": "Device and MR services.",
+   "values": [
+    [
+     "MeterReadingDocumentERPResultBulkCreateRequest_In",
+     "Midnight reads",
+     ""
+    ],
+    [
+     "SmartMeterMeterReadingDocumentERPBulkCreateRequest_Out",
+     "MR orders",
+     ""
+    ],
+    [
+     "UtilitiesDeviceERPSmartMeterReplicationBulkRequest_Out",
+     "SMDS",
+     ""
+    ],
+    [
+     "UtilitiesDeviceERPSmartMeterRegisteredNotification_In",
+     "Registration",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Mapping BAdIs",
+   "area": "S/4HANA",
+   "path": "SE19",
+   "transaction": "SE19",
+   "purpose": "Mapping register ↔ channel.",
+   "values": [
+    [
+     "Register code",
+     "Sentryx channel id",
+     ""
+    ],
+    [
+     "Endpoint id",
+     "Device key in messages",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Error handling for device movement postings",
+   "area": "Integration Suite",
+   "path": "Exception subprocess + BPEM case",
+   "transaction": "Cloud Integration",
+   "purpose": "No lost field completions.",
+   "values": [
+    [
+     "Technical error",
+     "Retry 3× then alert mail",
+     ""
+    ],
+    [
+     "Business error",
+     "BPEM WDM1 with payload reference",
+     ""
+    ],
+    [
+     "Duplicate completion",
+     "Idempotency by Clevest order id",
+     ""
+    ]
+   ],
+   "notes": ""
+  }
+ ],
+ "sources_used": [
+  "7.2A CDD Device Movements Final 1.2",
+  "8.2B CDD Basic Meter Reading Upload v1 0 Final",
+  "10.2.A CDD Device Master Data Final 1.1"
+ ]
+}

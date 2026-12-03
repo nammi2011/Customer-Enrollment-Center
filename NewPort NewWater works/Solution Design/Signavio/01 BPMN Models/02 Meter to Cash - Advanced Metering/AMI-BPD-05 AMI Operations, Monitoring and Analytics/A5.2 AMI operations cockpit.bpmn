@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA5_2" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA5_2">
+    <participant id="pool_PA5_2" name="Newport News Waterworks – A5.2 AMI operations cockpit" processRef="proc_PA5_2"/>
+  </collaboration>
+  <process id="proc_PA5_2" name="A5.2 AMI operations cockpit" isExecutable="false">
+    <documentation>Fiori tile set per device: reads, commands, events, holds, crosswalk status (S/4 RAP / CDS)
+Fit to standard: Extension. Development / extension: AM-X02. Replaces legacy objects: #97.
+SAP standard object / process: Fiori AMI cockpit (RAP / CDS)
+BPD: AMI-BPD-05 AMI Operations, Monitoring and Analytics · Process area: A5 Operations, Monitoring and Analytics · Owner: NNWW IT (AMI operations)</documentation>
+    <laneSet id="ls_PA5_2">
+      <lane id="lane_PA5_2_0" name="AMI operations">
+        <flowNodeRef>PA5_2_start</flowNodeRef>
+        <flowNodeRef>PA5_2_t1</flowNodeRef>
+        <flowNodeRef>PA5_2_t7</flowNodeRef>
+        <flowNodeRef>PA5_2_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA5_2_1" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA5_2_t2</flowNodeRef>
+        <flowNodeRef>PA5_2_t3</flowNodeRef>
+        <flowNodeRef>PA5_2_t4</flowNodeRef>
+        <flowNodeRef>PA5_2_t5</flowNodeRef>
+        <flowNodeRef>PA5_2_t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA5_2_start" name="Start"><outgoing>PA5_2_f1</outgoing></startEvent>
+    <userTask id="PA5_2_t1" name="10 User opens AMI cockpit and searches by device, installation, premise or address">
+      <documentation>User opens AMI cockpit and searches by device, installation, premise or address.; System: S/4HANA; SAP object: Fiori cockpit (RAP / CDS); Also accessible from SCv2 link.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA5_2_f1</incoming><outgoing>PA5_2_f2</outgoing>
+    </userTask>
+    <serviceTask id="PA5_2_t2" name="20 Device tile shows device category, register group, device location, …">
+      <documentation>Device tile shows device category, register group, device location, installation history and AMI status / activation group.; System: S/4HANA; SAP object: Device CDS view; From EGERH / EASTL.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_2_f2</incoming><outgoing>PA5_2_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_2_t3" name="30 Reads tile shows last MR documents with type, status">
+      <documentation>Reads tile shows last MR documents with type, status (plausible / implausible / estimated) and outsort reason.; System: S/4HANA; SAP object: MR document CDS; Last 13 months.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_2_f3</incoming><outgoing>PA5_2_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_2_t4" name="40 Commands and holds tile shows disconnection documents, command holds and …">
+      <documentation>Commands and holds tile shows disconnection documents, command holds and emergency-stop state.; System: S/4HANA; SAP object: Disconnection CDS</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_2_f4</incoming><outgoing>PA5_2_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_2_t5" name="50 Events and cases tile shows open BPEM cases and recent Sentryx events">
+      <documentation>Events and cases tile shows open BPEM cases and recent Sentryx events.; System: S/4HANA; SAP object: BPEM / event CDS</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_2_f5</incoming><outgoing>PA5_2_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="PA5_2_t6" name="60 Crosswalk tile shows SMDS status and last reconciliation result">
+      <documentation>Crosswalk tile shows SMDS status and last reconciliation result.; System: S/4HANA; SAP object: SMDS trigger / reconciliation</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA5_2_f6</incoming><outgoing>PA5_2_f7</outgoing>
+    </serviceTask>
+    <userTask id="PA5_2_t7" name="70 User triggers actions">
+      <documentation>User triggers actions (on-demand read, status query, re-sync) from the cockpit subject to authorization.; System: S/4HANA; SAP object: Cockpit actions; Logged.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA5_2_f7</incoming><outgoing>PA5_2_f8</outgoing>
+    </userTask>
+    <endEvent id="PA5_2_end" name="End"><incoming>PA5_2_f8</incoming></endEvent>
+    <sequenceFlow id="PA5_2_f1" sourceRef="PA5_2_start" targetRef="PA5_2_t1"/>
+    <sequenceFlow id="PA5_2_f2" sourceRef="PA5_2_t1" targetRef="PA5_2_t2"/>
+    <sequenceFlow id="PA5_2_f3" sourceRef="PA5_2_t2" targetRef="PA5_2_t3"/>
+    <sequenceFlow id="PA5_2_f4" sourceRef="PA5_2_t3" targetRef="PA5_2_t4"/>
+    <sequenceFlow id="PA5_2_f5" sourceRef="PA5_2_t4" targetRef="PA5_2_t5"/>
+    <sequenceFlow id="PA5_2_f6" sourceRef="PA5_2_t5" targetRef="PA5_2_t6"/>
+    <sequenceFlow id="PA5_2_f7" sourceRef="PA5_2_t6" targetRef="PA5_2_t7"/>
+    <sequenceFlow id="PA5_2_f8" sourceRef="PA5_2_t7" targetRef="PA5_2_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA5_2" name="A5.2 AMI operations cockpit">
+    <bpmndi:BPMNPlane id="plane_PA5_2" bpmnElement="collab_PA5_2">
+      <bpmndi:BPMNShape id="pool_PA5_2_di" bpmnElement="pool_PA5_2" isHorizontal="true"><dc:Bounds x="0" y="0" width="1435" height="240"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA5_2_0_di" bpmnElement="lane_PA5_2_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA5_2_1_di" bpmnElement="lane_PA5_2_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_start_di" bpmnElement="PA5_2_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t1_di" bpmnElement="PA5_2_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t2_di" bpmnElement="PA5_2_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t3_di" bpmnElement="PA5_2_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t4_di" bpmnElement="PA5_2_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t5_di" bpmnElement="PA5_2_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t6_di" bpmnElement="PA5_2_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_t7_di" bpmnElement="PA5_2_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA5_2_end_di" bpmnElement="PA5_2_end"><dc:Bounds x="1355" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA5_2_f1_di" bpmnElement="PA5_2_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f2_di" bpmnElement="PA5_2_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f3_di" bpmnElement="PA5_2_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f4_di" bpmnElement="PA5_2_f4"><di:waypoint x="640" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f5_di" bpmnElement="PA5_2_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f6_di" bpmnElement="PA5_2_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f7_di" bpmnElement="PA5_2_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1158" y="180"/><di:waypoint x="1158" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA5_2_f8_di" bpmnElement="PA5_2_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1355" y="60"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,105 @@
+{
+  "id": "AMI-BPD-03",
+  "overview_additions": [
+    "Remote disconnection at NNWW means closing the integrated shut-off valve of a Sentryx-capable meter; services without a valve meter are disconnected in the field (curb-stop lock-off) by Clevest. In both cases the S/4HANA disconnection document is the single record: it references the installation and device, stores the disconnection and reconnection reads (MR reasons for disconnection / reconnection), and sets the device and installation to disconnected so that the fixed-value-deviation validation detects any later consumption on the locked-off service.",
+    "Technical master data drives eligibility: installations with a supply guarantee reason (medical necessity, healthcare, fire protection), fire-line and hydrant installation types, master-metered multi-family premises and devices under command hold are excluded from remote disconnection automatically. The device location notes and hazards travel with any fallback field order."
+  ],
+  "process_steps": [
+    {"process": "A3.1", "steps": [
+      {"no": "10", "step": "Dunning run reaches the disconnection level for the contract account.", "role": "System", "system": "S/4HANA", "object": "FPVA / FPVB dunning", "notes": "Dunning procedure for water [confirm levels]."},
+      {"no": "20", "step": "Eligibility gate: installation not under supply guarantee, installation type not fire line / hydrant, device AMI active with valve capability, no command hold, no open field order, not a master-metered premise.", "role": "System", "system": "S/4HANA", "object": "Dunning activity for advanced meters / eligibility BAdI", "notes": "Ineligible → field disconnection order."},
+      {"no": "30", "step": "Disconnection document created (processing variant DUNN) with one order per advanced meter, remote flag and notification work item.", "role": "System", "system": "S/4HANA", "object": "Disconnection document", "notes": "Status 26 requested after send."},
+      {"no": "40", "step": "Planned date adjusted for daily limit, cut-off time, weather / holiday rules and assigned to a 30-minute send slot.", "role": "System", "system": "S/4HANA", "object": "Re-dating logic (AM-E07)", "notes": "Factory calendar for water operations."},
+      {"no": "50", "step": "Notification work item released after customer notice period (A3.2) and dual approval (A3.7).", "role": "Credit & Collections", "system": "S/4HANA", "object": "Worklist", "notes": "Release is the gate for sending."},
+      {"no": "60", "step": "EAMIDISCSEND01 sends released orders in the slot to Sentryx.", "role": "System", "system": "Integration Suite", "object": "SmartMeterUtilitiesConnectionStatusChangeRequestERPBulkCreateRequest_Out", "notes": "Emergency-stop flag checked first."},
+      {"no": "70", "step": "Sentryx closes the valve and confirms with valve state and register read at execution.", "role": "System", "system": "Sentryx", "object": "Valve command", "notes": "Confirmation includes timestamp."},
+      {"no": "80", "step": "S/4 sets status 27 executed, posts the disconnection read (MR reason disconnection), marks device and installation disconnected.", "role": "System", "system": "S/4HANA", "object": "Disconnection document / MR document", "notes": "Fixed-value deviation now applies."},
+      {"no": "90", "step": "Disconnection fee posted and customer notified of how to restore service.", "role": "System", "system": "S/4HANA", "object": "Fee charge / correspondence", "notes": "SEW / SMS optional."}
+    ]},
+    {"process": "A3.2", "steps": [
+      {"no": "10", "step": "Dunning notice with disconnection date generated and delivered (print / e-bill / SEW).", "role": "System", "system": "S/4HANA", "object": "Dunning notice correspondence", "notes": "Notice period per NNWW policy [confirm]."},
+      {"no": "20", "step": "Notification work item created on the disconnection document and shown in the worklist.", "role": "System", "system": "S/4HANA", "object": "Notification work item", "notes": "Release gate."},
+      {"no": "30", "step": "Pre-disconnection reminder (IVR outbound call or SMS) 48 h before the planned date for opted-in customers.", "role": "System", "system": "IVR", "object": "Outbound notification", "notes": "Optional channel."},
+      {"no": "40", "step": "Customer contacts NNWW; CSR records payment arrangement or medical certificate in SCv2.", "role": "CSR", "system": "SCv2", "object": "Interaction / case", "notes": "Medical certificate sets supply guarantee."},
+      {"no": "50", "step": "Arrangement or supply guarantee cancels or postpones the disconnection document.", "role": "System", "system": "S/4HANA", "object": "Disconnection document cancel", "notes": "Cancellation request sent if already queued."},
+      {"no": "60", "step": "Collections releases the work items for remaining accounts after notice expiry.", "role": "Credit & Collections", "system": "S/4HANA", "object": "Worklist release", "notes": "Agreement recorded."}
+    ]},
+    {"process": "A3.3", "steps": [
+      {"no": "10", "step": "Payment clearing the disconnection amount posted (cashier, lockbox, SEW, IVR).", "role": "System", "system": "S/4HANA", "object": "Payment posting", "notes": "Real-time for SEW / IVR."},
+      {"no": "20", "step": "If disconnection not yet executed: pending order cancelled; else reconnection order created for today.", "role": "System", "system": "S/4HANA", "object": "Disconnection document", "notes": "Reconnection only remote if disconnect was remote."},
+      {"no": "30", "step": "Reconnection send job every 15 minutes, 24 × 7.", "role": "System", "system": "S/4HANA", "object": "EAMIDISCSEND01 (reconnect variant)", "notes": "No cut-off for reconnection."},
+      {"no": "40", "step": "Sentryx opens the valve and confirms with register read.", "role": "System", "system": "Sentryx", "object": "Valve open command", "notes": "Customer advised to close fixtures."},
+      {"no": "50", "step": "Reconnection read posted (MR reason reconnection); device and installation set to connected; consumption since disconnection checked.", "role": "System", "system": "S/4HANA", "object": "MR document / disconnection document", "notes": "Consumption while locked → unauthorized-use case."},
+      {"no": "60", "step": "Remote reconnection fee posted; document completed.", "role": "System", "system": "S/4HANA", "object": "Fee / document status", "notes": "Fee amount [confirm]."},
+      {"no": "70", "step": "Customer notified of restoration via SEW / SMS.", "role": "System", "system": "SEW", "object": "Notification", "notes": "Optional channel."}
+    ]},
+    {"process": "A3.4", "steps": [
+      {"no": "10", "step": "Move-out request in SCv2; move determination identifies AMI device and valve capability.", "role": "CSR", "system": "SCv2", "object": "Move-out (SC-E01)", "notes": "EC55 in S/4."},
+      {"no": "20", "step": "Final read obtained on-demand or from the midnight read of the move-out date (MR reason final / move-out).", "role": "System", "system": "S/4HANA", "object": "On-demand read (A2.4)", "notes": "Suppresses periodic order in interval."},
+      {"no": "30", "step": "Installation becomes vacant; vacancy fixed-value deviation starts to apply.", "role": "System", "system": "S/4HANA", "object": "Installation status", "notes": "Vacant consumption allowance [confirm]."},
+      {"no": "40", "step": "If no move-in within policy days, a vacancy disconnection document (reason vacant) is created and sent remotely.", "role": "System", "system": "S/4HANA", "object": "Disconnection document (vacancy)", "notes": "Excludes supply guarantee / fire lines."},
+      {"no": "50", "step": "Move-in (EC50E) with move-in read; if device disconnected, reconnection order created and sent.", "role": "System", "system": "S/4HANA", "object": "EC50E / reconnection", "notes": "Move-in read = reconnection read."},
+      {"no": "60", "step": "Consumption between move-out and move-in above allowance creates an unauthorized-use / owner-billing case.", "role": "System", "system": "S/4HANA", "object": "BPEM case", "notes": "Owner allocation rules apply."}
+    ]},
+    {"process": "A3.5", "steps": [
+      {"no": "10", "step": "Weather or holiday rule triggers re-dating of planned disconnections (freeze warning, heat advisory, holiday eve).", "role": "System", "system": "S/4HANA", "object": "EAMIDISCRESCH01", "notes": "Thresholds per service area."},
+      {"no": "20", "step": "Orders past cut-off time moved to next eligible workday and slot.", "role": "System", "system": "S/4HANA", "object": "Re-dating", "notes": "Factory calendar."},
+      {"no": "30", "step": "Payment, move-date change or reversal triggers cancellation request to Sentryx for queued commands.", "role": "System", "system": "Integration Suite", "object": "Cancellation request", "notes": "Confirmation expected."},
+      {"no": "40", "step": "Cancellation confirmed: document cancelled; not confirmed because command executed: immediate reconnection order.", "role": "System", "system": "S/4HANA", "object": "Race handling", "notes": "Customer never left off after payment."},
+      {"no": "50", "step": "Rescheduled and cancelled commands listed for Collections review.", "role": "Credit & Collections", "system": "S/4HANA", "object": "EAMIDISCMON01", "notes": "Daily."},
+      {"no": "60", "step": "Audit trail updated with reason for each re-date or cancel.", "role": "System", "system": "S/4HANA", "object": "Disconnection document history", "notes": "Feeds A5.5."}
+    ]},
+    {"process": "A3.6", "steps": [
+      {"no": "10", "step": "Monitor 15 minutes after each slot reads confirmations and failures.", "role": "System", "system": "S/4HANA", "object": "EAMIDISCMON01", "notes": "Failure reasons from Sentryx."},
+      {"no": "20", "step": "Failures below threshold reset for retry slot; above threshold alert AMI operations (possible network issue).", "role": "System", "system": "S/4HANA", "object": "Monitor thresholds", "notes": "Threshold % [confirm]."},
+      {"no": "30", "step": "After final retry, automatic Clevest service order created with failure reason, device location, access notes and hazards.", "role": "System", "system": "Clevest", "object": "Field disconnection / reconnection order", "notes": "Reconnections high priority same day."},
+      {"no": "40", "step": "Technician operates curb stop or meter valve, reads the register, completes order.", "role": "Field technician", "system": "Clevest", "object": "Completion", "notes": "Valve fault → meter exchange (A1.3)."},
+      {"no": "50", "step": "Completion updates the disconnection document (field executed) and posts the read.", "role": "System", "system": "S/4HANA", "object": "Disconnection document / MR", "notes": "Remote flag cleared for this order."},
+      {"no": "60", "step": "Sentryx notified of actual valve / service state via manual notification service.", "role": "System", "system": "Integration Suite", "object": "Manual notification service", "notes": "Keeps reconciliation clean."},
+      {"no": "70", "step": "Recurring remote failures on a device create an AMI repair case.", "role": "AMI operations", "system": "S/4HANA", "object": "BPEM case", "notes": "Command hold until repaired."}
+    ]},
+    {"process": "A3.7", "steps": [
+      {"no": "10", "step": "Collections specialist proposes release of disconnection batch.", "role": "Credit & Collections", "system": "S/4HANA", "object": "Worklist", "notes": "Batch per day."},
+      {"no": "20", "step": "Supervisor approves; approval record stored (no SAP Business Workflow on remote activities).", "role": "Credit & Collections", "system": "S/4HANA", "object": "Approval record", "notes": "Checked by send program."},
+      {"no": "30", "step": "Device-level command hold set for tamper, valve mismatch, open field order or reconciliation discrepancy.", "role": "System", "system": "S/4HANA", "object": "Command hold", "notes": "Hold blocks disconnect only; reconnect allowed."},
+      {"no": "40", "step": "Send program skips held or unapproved orders and logs the reason.", "role": "System", "system": "S/4HANA", "object": "EAMIDISCSEND01", "notes": "Skipped orders re-dated."},
+      {"no": "50", "step": "Emergency stop set in Integration Suite (main break, system incident) blocks all disconnect commands.", "role": "AMI operations", "system": "Integration Suite", "object": "Emergency-stop flag", "notes": "Reconnects still allowed [confirm]."},
+      {"no": "60", "step": "Hold and stop removals are logged with user and reason.", "role": "System", "system": "S/4HANA", "object": "Audit log", "notes": "Reviewed monthly."}
+    ]}
+  ],
+  "business_rules": [
+    "Installations with supply guarantee, fire-line / hydrant installation types and master-metered multi-family premises are never remotely disconnected.",
+    "Every disconnection and reconnection posts a register read with the corresponding MR reason on the command execution date.",
+    "Consumption registered while disconnected beyond the fixed-value deviation is outsorted and investigated as unauthorized use.",
+    "Remote reconnection is only allowed when the disconnection was remote; field disconnections are reconnected in the field.",
+    "No disconnect command is sent without released notification work item and approval record."
+  ],
+  "exceptions": [
+    {"exception": "Valve confirmation missing", "trigger": "No confirmation within monitor window", "handling": "Retry slot, then Clevest order", "owner": "AMI operations"},
+    {"exception": "Consumption on disconnected service", "trigger": "Fixed-value deviation validation", "handling": "Case for tamper / valve failure check; field visit", "owner": "Metering & AMI"},
+    {"exception": "Payment after command executed", "trigger": "Cancellation race", "handling": "Immediate reconnection order", "owner": "System"},
+    {"exception": "Valve state mismatch", "trigger": "Daily reconciliation / unsolicited event", "handling": "Command hold; reconciliation case (A4.5)", "owner": "AMI operations"}
+  ],
+  "controls": [
+    {"control": "Eligibility gate from technical master data", "type": "Preventive", "description": "Supply guarantee, installation type and device capability checked before document creation."},
+    {"control": "Dual approval", "type": "Preventive", "description": "Approval record required before send."},
+    {"control": "Post-slot monitoring", "type": "Detective", "description": "Failures reviewed 15 minutes after each slot."},
+    {"control": "Locked-off consumption check", "type": "Detective", "description": "Fixed-value deviation validation on disconnected devices."}
+  ],
+  "reports": [
+    {"report": "Disconnection / reconnection daily status", "purpose": "Requested, executed, failed, cancelled by slot", "frequency": "Daily", "audience": "Credit & Collections"},
+    {"report": "Locked-off consumption", "purpose": "Disconnected services with registered consumption", "frequency": "Weekly", "audience": "Metering & AMI, Revenue protection"},
+    {"report": "Reconnection time", "purpose": "Payment-to-restoration elapsed time", "frequency": "Monthly", "audience": "Customer service management"}
+  ],
+  "data_notes": [
+    "Supply guarantee reasons for water: 01 medical necessity (home dialysis / medical equipment), 02 hospital / healthcare, 03 nursing / assisted living, 04 school / childcare, 05 fire protection service, 06 individual agreement [confirm].",
+    "Installation type drives exclusion: fire line, hydrant / construction meter, irrigation (may be eligible) [confirm].",
+    "Valve capability comes from capability group of the device category (W10 / W20 / W30)."
+  ],
+  "open_questions": [
+    "Are irrigation-only services eligible for remote disconnection for non-payment?",
+    "Which weather thresholds (freeze / heat) block disconnections, and per which service areas?",
+    "Should vacancy disconnection be remote by default, and after how many days?"
+  ],
+  "sources_used": ["10.1A CDD Technical Master Data & Addresses Final v1.0", "8.2B CDD Basic Meter Reading Upload v1 0 Final", "8.2D CDD Meter Reading Validation v1.0 Final", "CDD DM010 Manage Technical Master Data v0.1"]
+}

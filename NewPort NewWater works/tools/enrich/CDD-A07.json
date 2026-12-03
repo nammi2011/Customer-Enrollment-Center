@@ -1,0 +1,268 @@
+{
+ "id": "CDD-A07",
+ "overview_additions": [
+  "Monitoring and security extend to the IS-U device-management and meter-reading layer: roles separate meter-shop logistics, device movement posting, read correction and validation-configuration duties; MR and device monitors join the AMI monitors in the daily checklist; analytics cover read performance, estimation, outsorts, device failures and master data quality."
+ ],
+ "blocks": [
+  {
+   "title": "Business roles and authorization objects",
+   "area": "S/4HANA",
+   "path": "PFCG / Maintain Business Roles",
+   "transaction": "PFCG",
+   "purpose": "Segregation of duties for devices and reads.",
+   "values": [
+    [
+     "Meter shop",
+     "Goods receipt, transfer, scrapping; device create / change",
+     "M_MSEG_BWA / M_MSEG_LGO restricted to meter storage locations"
+    ],
+    [
+     "Metering master data",
+     "Technical master data, device category, register group display",
+     ""
+    ],
+    [
+     "MR analyst",
+     "EL27 implausible correction, estimation",
+     "No billing reversal"
+    ],
+    [
+     "MR supervisor",
+     "EL29 plausible correction, correction approval",
+     ""
+    ],
+    [
+     "Integration user",
+     "Device movement and MR services only",
+     "No dialog"
+    ],
+    [
+     "AMI operations",
+     "Monitors, PPO, SMDS restart",
+     ""
+    ]
+   ],
+   "notes": "IS-U device / MR authorization objects to be listed in security design [verify names]."
+  },
+  {
+   "title": "AMI monitors",
+   "area": "S/4HANA",
+   "path": "Daily checklist",
+   "transaction": "EL31 / EL27 / EAMIMON01 / PPO",
+   "purpose": "Include IS-U MR and DM monitors.",
+   "values": [
+    [
+     "EL31",
+     "MR monitoring – open / overdue orders",
+     ""
+    ],
+    [
+     "EL27",
+     "Implausible reads backlog",
+     ""
+    ],
+    [
+     "Job logs",
+     "MR order creation, estimation, schedule records",
+     ""
+    ],
+    [
+     "BPEM",
+     "WMR* / WDM* aging",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Job scheduling for DM and MR",
+   "area": "S/4HANA",
+   "path": "Job scheduling",
+   "transaction": "SM36 / Application Jobs",
+   "purpose": "Batch chain.",
+   "values": [
+    [
+     "22:00",
+     "MR order creation (lead time)",
+     ""
+    ],
+    [
+     "06:00–07:30",
+     "Read import, validation, BPEM case creation",
+     ""
+    ],
+    [
+     "07:45",
+     "Automatic estimation for overdue orders",
+     ""
+    ],
+    [
+     "08:00",
+     "Billing per portion",
+     ""
+    ],
+    [
+     "04:00",
+     "Sentryx reconciliation",
+     ""
+    ],
+    [
+     "Yearly",
+     "Schedule record generation",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "CDS analytics",
+   "area": "S/4HANA",
+   "path": "Custom analytical queries",
+   "transaction": "Fiori Query Browser",
+   "purpose": "Metering KPIs.",
+   "values": [
+    [
+     "Read rate / on-time",
+     "Per portion / day",
+     ""
+    ],
+    [
+     "Outsort rate",
+     "By validation class and type",
+     ""
+    ],
+    [
+     "Estimation rate and streaks",
+     "Per cycle",
+     ""
+    ],
+    [
+     "Device failures",
+     "By model, age, reason",
+     ""
+    ],
+    [
+     "Master data quality",
+     "Missing device location, MRU, endpoint",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Fiori apps",
+   "area": "S/4HANA",
+   "path": "Launchpad catalogs",
+   "transaction": "Fiori launchpad",
+   "purpose": "User access.",
+   "values": [
+    [
+     "AMI cockpit",
+     "Custom",
+     ""
+    ],
+    [
+     "Manage devices / technical objects",
+     "Standard where available [confirm]",
+     ""
+    ],
+    [
+     "BPEM case worklist",
+     "Standard",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Archiving and retention",
+   "area": "S/4HANA",
+   "path": "SARA",
+   "transaction": "SARA",
+   "purpose": "Volume and retention for MR documents.",
+   "values": [
+    [
+     "MR documents",
+     "Archive after 3 years online, retain 7 years [confirm]",
+     "ISU_EABL [verify object]"
+    ],
+    [
+     "Device installation history",
+     "Keep online for device life",
+     ""
+    ],
+    [
+     "BPEM cases",
+     "Archive closed > 2 years",
+     ""
+    ]
+   ],
+   "notes": "Daily read posting decision drives volume."
+  },
+  {
+   "title": "Change documents and audit",
+   "area": "S/4HANA",
+   "path": "Change document settings",
+   "transaction": "SCDO / reports",
+   "purpose": "Audit of corrections and movements.",
+   "values": [
+    [
+     "MR corrections",
+     "Old / new value, user, reason",
+     ""
+    ],
+    [
+     "Device movements",
+     "User / interface, order id",
+     ""
+    ],
+    [
+     "Validation configuration",
+     "Transport-only changes",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Master data quality monitoring",
+   "area": "S/4HANA",
+   "path": "Custom CDS checks",
+   "transaction": "Fiori / ALV",
+   "purpose": "Prevent read and billing exceptions caused by incomplete master data.",
+   "values": [
+    [
+     "Installation without device location or MRU",
+     "Daily, target 0",
+     ""
+    ],
+    [
+     "Active AMI device without endpoint id",
+     "Daily, target 0",
+     ""
+    ],
+    [
+     "MRU without schedule records in next 90 days",
+     "Weekly",
+     ""
+    ],
+    [
+     "Device category without AMI data but encoder function class",
+     "Weekly",
+     ""
+    ],
+    [
+     "Installation with active contract and no device",
+     "Daily",
+     "BPEM WDM4"
+    ]
+   ],
+   "notes": "Results in AMI cockpit."
+  }
+ ],
+ "sources_used": [
+  "8.2B CDD Basic Meter Reading Upload v1 0 Final",
+  "8.2E CDD Outsorting Management Metering Final v1.1",
+  "8.2A CDD Meter Reading Schedule & Calendars v1.0"
+ ]
+}

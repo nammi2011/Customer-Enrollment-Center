@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P4_1" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P4_1">
+    <participant id="pool_P4_1" name="Newport News Waterworks – 4.1 Move-in (security deposit, rate category, new contract account)" processRef="proc_P4_1"/>
+  </collaboration>
+  <process id="proc_P4_1" name="4.1 Move-in (security deposit, rate category, new contract account)" isExecutable="false">
+    <documentation>Guided move-in with dry-run (isu_c4c_v2_move, bp_security_dep, rate_category, ca_details); NNWW rules via request exit and S/4 BRFplus
+Fit to standard: Standard. Development / extension: SC-E01, SC-E02, SC-X03. Replaces legacy objects: #219, #213, #72.
+SAP standard object / process: Move-in (Move Integration Service)
+BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Customer Move-In · Owner: Customer Service</documentation>
+    <laneSet id="ls_P4_1">
+      <lane id="lane_P4_1_0" name="CSR">
+        <flowNodeRef>P4_1_start</flowNodeRef>
+        <flowNodeRef>P4_1_t1</flowNodeRef>
+        <flowNodeRef>P4_1_t2</flowNodeRef>
+        <flowNodeRef>P4_1_t3</flowNodeRef>
+        <flowNodeRef>P4_1_t4</flowNodeRef>
+        <flowNodeRef>P4_1_t6</flowNodeRef>
+        <flowNodeRef>P4_1_t7</flowNodeRef>
+        <flowNodeRef>P4_1_t8</flowNodeRef>
+        <flowNodeRef>P4_1_t9</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_1_1" name="Field technician">
+        <flowNodeRef>P4_1_t12</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_1_2" name="SAP Service Cloud V2">
+        <flowNodeRef>P4_1_t13</flowNodeRef>
+        <flowNodeRef>P4_1_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_1_3" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P4_1_t5</flowNodeRef>
+        <flowNodeRef>P4_1_t10</flowNodeRef>
+        <flowNodeRef>P4_1_t11</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P4_1_start" name="Start"><outgoing>P4_1_f1</outgoing></startEvent>
+    <userTask id="P4_1_t1" name="10 Receive start-service request">
+      <documentation>Receive start-service request (phone via IVR hand-off, e-mail, SEW web form or walk-in) and authenticate the caller as the applicant or an authorised contact; System: SCv2; SAP object: Live activity center, Customer verification guided flow; Web and IVR requests arrive as SCv2 cases with the requested date and premise pre-filled</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f1</incoming><outgoing>P4_1_f2</outgoing>
+    </userTask>
+    <userTask id="P4_1_t2" name="20 Search the business partner">
+      <documentation>Search the business partner; if none exists run duplicate check and create the BP (person or organisation) with ID, phone, e-mail and mailing address; System: SCv2; SAP object: Account / BP replication to S/4HANA; Duplicate check by name + phone / e-mail / tax ID; SSN or driver licence captured per NNWW identification policy [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f2</incoming><outgoing>P4_1_f3</outgoing>
+    </userTask>
+    <userTask id="P4_1_t3" name="30 Search and open the premise">
+      <documentation>Search and open the premise (service address) and check current occupancy, open move-out, pending move-in, locks and whether the premise has been vacant / water off for more than the vacancy threshold; System: SCv2; SAP object: Premise workspace, ISU object search; Vacant &gt; 30 days [confirm] triggers a turn-on field order with leak check instead of an AMI-read-only start</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f3</incoming><outgoing>P4_1_f4</outgoing>
+    </userTask>
+    <userTask id="P4_1_t4" name="40 Launch Move-In from the premise or account">
+      <documentation>Launch Move-In from the premise or account; enter the requested start date and select the installations (water, sewer, solid waste, irrigation) to be started; System: SCv2; SAP object: Moving In &amp; Out card – Move-In (isu_c4c_v2_move); Default date = today; back-dating limited by S/4 validation and add-on move settings</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f4</incoming><outgoing>P4_1_f5</outgoing>
+    </userTask>
+    <serviceTask id="P4_1_t5" name="50 Run the dry-run: S/4HANA validates dates, overlaps with an existing contract">
+      <documentation>Run the dry-run: S/4HANA validates dates, overlaps with an existing contract (automatic forced move-out of the prior occupant at move-in date minus one day), prior-debt / same-party-in rules and contract-account compatibility; System: S/4HANA; SAP object: Move-in dry-run, request exit + BRFplus NNWW move rules; Errors block submission; warnings are shown for CSR acknowledgement</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_1_f5</incoming><outgoing>P4_1_f6</outgoing>
+    </serviceTask>
+    <userTask id="P4_1_t6" name="60 Confirm or change the proposed rate category per installation">
+      <documentation>Confirm or change the proposed rate category per installation; only rates valid for the installation's billing class, meter size and customer class are offered; System: SCv2; SAP object: Rate category value help (isu_c4c_v2_rate_category); Defaults to the rate last used at the installation; restricted rates (e.g. wholesale, fire line) require back-office case</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f6</incoming><outgoing>P4_1_f7</outgoing>
+    </userTask>
+    <userTask id="P4_1_t7" name="70 Select an existing contract account or create a new one inside the wizard">
+      <documentation>Select an existing contract account or create a new one inside the wizard (account class residential / commercial, invoice delivery, bill-to address, paperless option); System: SCv2; SAP object: Contract-account details (isu_c4c_v2_ca_details); Residential CA cannot be reused for a commercial installation and vice versa (BRFplus check)</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f7</incoming><outgoing>P4_1_f8</outgoing>
+    </userTask>
+    <userTask id="P4_1_t8" name="80 Review the security deposit proposed by S/4HANA from payment history / credit …">
+      <documentation>Review the security deposit proposed by S/4HANA from payment history / credit score; apply an exemption reason or adjust within the CSR tolerance; System: SCv2; SAP object: Security deposit step (bp_security_dep); S/4 FPSEC1 request; Exemption reasons from S/4 code list; deposit override above tolerance needs supervisor approval [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f8</incoming><outgoing>P4_1_f9</outgoing>
+    </userTask>
+    <userTask id="P4_1_t9" name="90 Confirm account establishment fee">
+      <documentation>Confirm account establishment fee (auto-assessed, waivable with reason) and read the start-of-service terms &amp; conditions to the customer; System: SCv2; SAP object: Terms &amp; conditions step; S/4 fee posting; Fee amount and after-hours surcharge per NNWW fee schedule [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f9</incoming><outgoing>P4_1_f10</outgoing>
+    </userTask>
+    <serviceTask id="P4_1_t10" name="100 Review summary and submit">
+      <documentation>Review summary and submit; S/4HANA creates the move-in document, utility contracts, deposit request and fee posting and returns the document numbers; System: S/4HANA; SAP object: EC50E move-in document, utility contract (EVER); Contract-account determination ID and joint-invoicing settings derived from CA category</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_1_f10</incoming><outgoing>P4_1_f11</outgoing>
+    </serviceTask>
+    <serviceTask id="P4_1_t11" name="110 Determine field work: if the water is off, the premise was vacant beyond …">
+      <documentation>Determine field work: if the water is off, the premise was vacant beyond threshold or the meter does not communicate, create a turn-on / read order; otherwise the move-in read is taken from Sentryx for the start date; System: S/4HANA; SAP object: Move-in reading (MR reason 06), PM/CS service order; Order sent by Integration Suite to Clevest; billing block set if same-party-in or identity verification is pending</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_1_f11</incoming><outgoing>P4_1_f12</outgoing>
+    </serviceTask>
+    <userTask id="P4_1_t12" name="120 Field technician completes the turn-on, confirms the read and records access …">
+      <documentation>Field technician completes the turn-on, confirms the read and records access notes (gate code, dog, meter pit condition); completion posts back to S/4 and updates the SCv2 timeline; System: Clevest; SAP object: Field order completion via Integration Suite; Leak detected at turn-on triggers leak / high-usage case per BPD-03</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_1_f12</incoming><outgoing>P4_1_f13</outgoing>
+    </userTask>
+    <serviceTask id="P4_1_t13" name="130 Send welcome / start-of-service confirmation">
+      <documentation>Send welcome / start-of-service confirmation (e-mail or letter) and SEW registration invitation; close the case and log the interaction; System: SCv2; SAP object: Correspondence, interaction timeline; Case auto-closes when S/4 confirms move-in and any turn-on order is completed</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_1_f13</incoming><outgoing>P4_1_f14</outgoing>
+    </serviceTask>
+    <endEvent id="P4_1_end" name="End"><incoming>P4_1_f14</incoming></endEvent>
+    <sequenceFlow id="P4_1_f1" sourceRef="P4_1_start" targetRef="P4_1_t1"/>
+    <sequenceFlow id="P4_1_f2" sourceRef="P4_1_t1" targetRef="P4_1_t2"/>
+    <sequenceFlow id="P4_1_f3" sourceRef="P4_1_t2" targetRef="P4_1_t3"/>
+    <sequenceFlow id="P4_1_f4" sourceRef="P4_1_t3" targetRef="P4_1_t4"/>
+    <sequenceFlow id="P4_1_f5" sourceRef="P4_1_t4" targetRef="P4_1_t5"/>
+    <sequenceFlow id="P4_1_f6" sourceRef="P4_1_t5" targetRef="P4_1_t6"/>
+    <sequenceFlow id="P4_1_f7" sourceRef="P4_1_t6" targetRef="P4_1_t7"/>
+    <sequenceFlow id="P4_1_f8" sourceRef="P4_1_t7" targetRef="P4_1_t8"/>
+    <sequenceFlow id="P4_1_f9" sourceRef="P4_1_t8" targetRef="P4_1_t9"/>
+    <sequenceFlow id="P4_1_f10" sourceRef="P4_1_t9" targetRef="P4_1_t10"/>
+    <sequenceFlow id="P4_1_f11" sourceRef="P4_1_t10" targetRef="P4_1_t11"/>
+    <sequenceFlow id="P4_1_f12" sourceRef="P4_1_t11" targetRef="P4_1_t12"/>
+    <sequenceFlow id="P4_1_f13" sourceRef="P4_1_t12" targetRef="P4_1_t13"/>
+    <sequenceFlow id="P4_1_f14" sourceRef="P4_1_t13" targetRef="P4_1_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P4_1" name="4.1 Move-in (security deposit, rate category, new contract account)">
+    <bpmndi:BPMNPlane id="plane_P4_1" bpmnElement="collab_P4_1">
+      <bpmndi:BPMNShape id="pool_P4_1_di" bpmnElement="pool_P4_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="2425" height="480"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_1_0_di" bpmnElement="lane_P4_1_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2395" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_1_1_di" bpmnElement="lane_P4_1_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="2395" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_1_2_di" bpmnElement="lane_P4_1_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="2395" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_1_3_di" bpmnElement="lane_P4_1_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="2395" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_start_di" bpmnElement="P4_1_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t1_di" bpmnElement="P4_1_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t2_di" bpmnElement="P4_1_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t3_di" bpmnElement="P4_1_t3"><dc:Bounds x="520" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t4_di" bpmnElement="P4_1_t4"><dc:Bounds x="685" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t5_di" bpmnElement="P4_1_t5"><dc:Bounds x="850" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t6_di" bpmnElement="P4_1_t6"><dc:Bounds x="1015" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t7_di" bpmnElement="P4_1_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t8_di" bpmnElement="P4_1_t8"><dc:Bounds x="1345" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t9_di" bpmnElement="P4_1_t9"><dc:Bounds x="1510" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t10_di" bpmnElement="P4_1_t10"><dc:Bounds x="1675" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t11_di" bpmnElement="P4_1_t11"><dc:Bounds x="1840" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t12_di" bpmnElement="P4_1_t12"><dc:Bounds x="2005" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_t13_di" bpmnElement="P4_1_t13"><dc:Bounds x="2170" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_1_end_di" bpmnElement="P4_1_end"><dc:Bounds x="2345" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P4_1_f1_di" bpmnElement="P4_1_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f2_di" bpmnElement="P4_1_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f3_di" bpmnElement="P4_1_f3"><di:waypoint x="475" y="60"/><di:waypoint x="520" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f4_di" bpmnElement="P4_1_f4"><di:waypoint x="640" y="60"/><di:waypoint x="685" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f5_di" bpmnElement="P4_1_f5"><di:waypoint x="805" y="60"/><di:waypoint x="828" y="60"/><di:waypoint x="828" y="420"/><di:waypoint x="850" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f6_di" bpmnElement="P4_1_f6"><di:waypoint x="970" y="420"/><di:waypoint x="992" y="420"/><di:waypoint x="992" y="60"/><di:waypoint x="1015" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f7_di" bpmnElement="P4_1_f7"><di:waypoint x="1135" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f8_di" bpmnElement="P4_1_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1345" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f9_di" bpmnElement="P4_1_f9"><di:waypoint x="1465" y="60"/><di:waypoint x="1510" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f10_di" bpmnElement="P4_1_f10"><di:waypoint x="1630" y="60"/><di:waypoint x="1652" y="60"/><di:waypoint x="1652" y="420"/><di:waypoint x="1675" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f11_di" bpmnElement="P4_1_f11"><di:waypoint x="1795" y="420"/><di:waypoint x="1840" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f12_di" bpmnElement="P4_1_f12"><di:waypoint x="1960" y="420"/><di:waypoint x="1982" y="420"/><di:waypoint x="1982" y="180"/><di:waypoint x="2005" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f13_di" bpmnElement="P4_1_f13"><di:waypoint x="2125" y="180"/><di:waypoint x="2148" y="180"/><di:waypoint x="2148" y="300"/><di:waypoint x="2170" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_1_f14_di" bpmnElement="P4_1_f14"><di:waypoint x="2290" y="300"/><di:waypoint x="2345" y="300"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

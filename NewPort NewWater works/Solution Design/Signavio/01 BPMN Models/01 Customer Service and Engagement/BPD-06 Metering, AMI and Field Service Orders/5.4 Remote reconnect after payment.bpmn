@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P5_4" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P5_4">
+    <participant id="pool_P5_4" name="Newport News Waterworks – 5.4 Remote reconnect after payment" processRef="proc_P5_4"/>
+  </collaboration>
+  <process id="proc_P5_4" name="5.4 Remote reconnect after payment" isExecutable="false">
+    <documentation>AMI Remote Reconnect (isu_c4c_v2_ami) when disconnection document is 'carried out'; S/4 reconnection order → Sentryx valve open via standard AMI services
+Fit to standard: Standard. Replaces legacy objects: #7, #12 (Sentryx reconnect).
+SAP standard object / process: Premise – AMI remote reconnect
+BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>
+    <laneSet id="ls_P5_4">
+      <lane id="lane_P5_4_0" name="Customer">
+        <flowNodeRef>P5_4_start</flowNodeRef>
+        <flowNodeRef>P5_4_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_4_1" name="CSR">
+        <flowNodeRef>P5_4_t3</flowNodeRef>
+        <flowNodeRef>P5_4_t9</flowNodeRef>
+        <flowNodeRef>P5_4_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_4_2" name="SAP Service Cloud V2">
+        <flowNodeRef>P5_4_t8</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_4_3" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P5_4_t2</flowNodeRef>
+        <flowNodeRef>P5_4_t4</flowNodeRef>
+        <flowNodeRef>P5_4_t6</flowNodeRef>
+        <flowNodeRef>P5_4_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P5_4_4" name="Mueller Sentryx">
+        <flowNodeRef>P5_4_t5</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P5_4_start" name="Start"><outgoing>P5_4_f1</outgoing></startEvent>
+    <task id="P5_4_t1" name="10 Customer pays the amount required for reconnection">
+      <documentation>Customer pays the amount required for reconnection (agent, IVR, portal, pay station); System: S/4HANA; SAP object: FI-CA payment; Payment posted in real time from the channel</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
+      <incoming>P5_4_f1</incoming><outgoing>P5_4_f2</outgoing>
+    </task>
+    <serviceTask id="P5_4_t2" name="20 S/4 checks dunning and disconnection document">
+      <documentation>S/4 checks dunning and disconnection document; if the reconnection condition is met, the reconnection is proposed; System: S/4HANA; SAP object: Disconnection document / reconnection; Only when the document status is 'disconnection carried out'</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_4_f2</incoming><outgoing>P5_4_f3</outgoing>
+    </serviceTask>
+    <userTask id="P5_4_t3" name="30 If the agent handles the call, open the Disconnection Documents tab and trigger …">
+      <documentation>If the agent handles the call, open the Disconnection Documents tab and trigger AMI Remote Reconnect; System: SCv2; SAP object: isu_c4c_v2_ami; Agent confirms that someone is on site and fixtures are closed (safety script)</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P5_4_f3</incoming><outgoing>P5_4_f4</outgoing>
+    </userTask>
+    <serviceTask id="P5_4_t4" name="40 S/4 creates the reconnection order and sends the valve-open command to Sentryx …">
+      <documentation>S/4 creates the reconnection order and sends the valve-open command to Sentryx through the standard AMI services; System: S/4HANA; SAP object: AMI remote connect</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_4_f4</incoming><outgoing>P5_4_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="P5_4_t5" name="50 Sentryx confirms valve open and returns a reconnection read">
+      <documentation>Sentryx confirms valve open and returns a reconnection read; System: Sentryx; SAP object: Command confirmation</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_4_f5</incoming><outgoing>P5_4_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="P5_4_t6" name="60 S/4 completes the reconnection, stores the read and updates the disconnection …">
+      <documentation>S/4 completes the reconnection, stores the read and updates the disconnection document; System: S/4HANA; SAP object: Disconnection document</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_4_f6</incoming><outgoing>P5_4_f7</outgoing>
+    </serviceTask>
+    <serviceTask id="P5_4_t7" name="70 If the command fails or times out after retry, a reconnect field order">
+      <documentation>If the command fails or times out after retry, a reconnect field order (order code TO-RECON, priority 1) is created automatically for Clevest; System: S/4HANA; SAP object: PM order; Same-day reconnection commitment [confirm hours]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_4_f7</incoming><outgoing>P5_4_f8</outgoing>
+    </serviceTask>
+    <serviceTask id="P5_4_t8" name="80 Notify the customer that service is restored">
+      <documentation>Notify the customer that service is restored (SMS / e-mail / IVR outbound); System: SCv2; SAP object: Autoflow notification</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P5_4_f8</incoming><outgoing>P5_4_f9</outgoing>
+    </serviceTask>
+    <userTask id="P5_4_t9" name="90 Agent closes the case">
+      <documentation>Agent closes the case; reconnection fee posted as per fee schedule; System: S/4HANA; SAP object: FI-CA charge; After-hours fee applies after cut-off time [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P5_4_f9</incoming><outgoing>P5_4_f10</outgoing>
+    </userTask>
+    <endEvent id="P5_4_end" name="End"><incoming>P5_4_f10</incoming></endEvent>
+    <sequenceFlow id="P5_4_f1" sourceRef="P5_4_start" targetRef="P5_4_t1"/>
+    <sequenceFlow id="P5_4_f2" sourceRef="P5_4_t1" targetRef="P5_4_t2"/>
+    <sequenceFlow id="P5_4_f3" sourceRef="P5_4_t2" targetRef="P5_4_t3"/>
+    <sequenceFlow id="P5_4_f4" sourceRef="P5_4_t3" targetRef="P5_4_t4"/>
+    <sequenceFlow id="P5_4_f5" sourceRef="P5_4_t4" targetRef="P5_4_t5"/>
+    <sequenceFlow id="P5_4_f6" sourceRef="P5_4_t5" targetRef="P5_4_t6"/>
+    <sequenceFlow id="P5_4_f7" sourceRef="P5_4_t6" targetRef="P5_4_t7"/>
+    <sequenceFlow id="P5_4_f8" sourceRef="P5_4_t7" targetRef="P5_4_t8"/>
+    <sequenceFlow id="P5_4_f9" sourceRef="P5_4_t8" targetRef="P5_4_t9"/>
+    <sequenceFlow id="P5_4_f10" sourceRef="P5_4_t9" targetRef="P5_4_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P5_4" name="5.4 Remote reconnect after payment">
+    <bpmndi:BPMNPlane id="plane_P5_4" bpmnElement="collab_P5_4">
+      <bpmndi:BPMNShape id="pool_P5_4_di" bpmnElement="pool_P5_4" isHorizontal="true"><dc:Bounds x="0" y="0" width="1765" height="600"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_4_0_di" bpmnElement="lane_P5_4_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_4_1_di" bpmnElement="lane_P5_4_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_4_2_di" bpmnElement="lane_P5_4_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_4_3_di" bpmnElement="lane_P5_4_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P5_4_4_di" bpmnElement="lane_P5_4_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_start_di" bpmnElement="P5_4_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t1_di" bpmnElement="P5_4_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t2_di" bpmnElement="P5_4_t2"><dc:Bounds x="355" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t3_di" bpmnElement="P5_4_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t4_di" bpmnElement="P5_4_t4"><dc:Bounds x="685" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t5_di" bpmnElement="P5_4_t5"><dc:Bounds x="850" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t6_di" bpmnElement="P5_4_t6"><dc:Bounds x="1015" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t7_di" bpmnElement="P5_4_t7"><dc:Bounds x="1180" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t8_di" bpmnElement="P5_4_t8"><dc:Bounds x="1345" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_t9_di" bpmnElement="P5_4_t9"><dc:Bounds x="1510" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_4_end_di" bpmnElement="P5_4_end"><dc:Bounds x="1685" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P5_4_f1_di" bpmnElement="P5_4_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f2_di" bpmnElement="P5_4_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="420"/><di:waypoint x="355" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f3_di" bpmnElement="P5_4_f3"><di:waypoint x="475" y="420"/><di:waypoint x="498" y="420"/><di:waypoint x="498" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f4_di" bpmnElement="P5_4_f4"><di:waypoint x="640" y="180"/><di:waypoint x="662" y="180"/><di:waypoint x="662" y="420"/><di:waypoint x="685" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f5_di" bpmnElement="P5_4_f5"><di:waypoint x="805" y="420"/><di:waypoint x="828" y="420"/><di:waypoint x="828" y="540"/><di:waypoint x="850" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f6_di" bpmnElement="P5_4_f6"><di:waypoint x="970" y="540"/><di:waypoint x="992" y="540"/><di:waypoint x="992" y="420"/><di:waypoint x="1015" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f7_di" bpmnElement="P5_4_f7"><di:waypoint x="1135" y="420"/><di:waypoint x="1180" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f8_di" bpmnElement="P5_4_f8"><di:waypoint x="1300" y="420"/><di:waypoint x="1322" y="420"/><di:waypoint x="1322" y="300"/><di:waypoint x="1345" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f9_di" bpmnElement="P5_4_f9"><di:waypoint x="1465" y="300"/><di:waypoint x="1488" y="300"/><di:waypoint x="1488" y="180"/><di:waypoint x="1510" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P5_4_f10_di" bpmnElement="P5_4_f10"><di:waypoint x="1630" y="180"/><di:waypoint x="1685" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

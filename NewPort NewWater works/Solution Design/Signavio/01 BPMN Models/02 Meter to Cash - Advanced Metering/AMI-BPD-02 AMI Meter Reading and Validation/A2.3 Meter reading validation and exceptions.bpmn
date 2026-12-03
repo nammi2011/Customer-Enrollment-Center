@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA2_3" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA2_3">
+    <participant id="pool_PA2_3" name="Newport News Waterworks – A2.3 Meter reading validation and exceptions" processRef="proc_PA2_3"/>
+  </collaboration>
+  <process id="proc_PA2_3" name="A2.3 Meter reading validation and exceptions" isExecutable="false">
+    <documentation>Standard plausibility and validation; NNWW annotations in ISU_AMI_MR_2 result hook; implausible reads to MR monitoring and BPEM
+Fit to standard: Configuration. Development / extension: AM-E05. Replaces legacy objects: #107, #110.
+SAP standard object / process: MR validation; ISU_AMI_MR_2; BPEM
+BPD: AMI-BPD-02 AMI Meter Reading and Validation · Process area: A2 Meter Reading and Validation · Owner: Metering &amp; AMI</documentation>
+    <laneSet id="ls_PA2_3">
+      <lane id="lane_PA2_3_0" name="Metering &amp; AMI">
+        <flowNodeRef>PA2_3_t5</flowNodeRef>
+        <flowNodeRef>PA2_3_t6</flowNodeRef>
+        <flowNodeRef>PA2_3_t7</flowNodeRef>
+        <flowNodeRef>PA2_3_t8</flowNodeRef>
+        <flowNodeRef>PA2_3_t9</flowNodeRef>
+        <flowNodeRef>PA2_3_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA2_3_1" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA2_3_start</flowNodeRef>
+        <flowNodeRef>PA2_3_t1</flowNodeRef>
+        <flowNodeRef>PA2_3_t2</flowNodeRef>
+        <flowNodeRef>PA2_3_t3</flowNodeRef>
+        <flowNodeRef>PA2_3_t4</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA2_3_start" name="Start"><outgoing>PA2_3_f1</outgoing></startEvent>
+    <serviceTask id="PA2_3_t1" name="10 On posting, fixed validations run automatically">
+      <documentation>On posting, fixed validations run automatically (e.g. fixed-value deviation for vacant, disconnected or uninstalled meters).; System: S/4HANA; SAP object: Fixed validations; Detects consumption on locked-off services.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_3_f1</incoming><outgoing>PA2_3_f2</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_3_t2" name="20 Independent validations of the validation class run: zero consumption, …">
+      <documentation>Independent validations of the validation class run: zero consumption, tolerance vs previous and prior-year period, meter overflow / rollover, negative consumption.; System: S/4HANA; SAP object: Validation class / tolerance limits; Class by rate: residential, irrigation, C&amp;I, fire line.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_3_f2</incoming><outgoing>PA2_3_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_3_t3" name="30 NNWW annotations added in the AMI result hook">
+      <documentation>NNWW annotations added in the AMI result hook (leak flag, reverse flow, tamper from Sentryx) to support the analyst decision.; System: S/4HANA; SAP object: ISU_AMI_MR_2 hook; Annotations do not change plausibility.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_3_f3</incoming><outgoing>PA2_3_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_3_t4" name="40 Implausible reads outsorted">
+      <documentation>Implausible reads outsorted; one BPEM case per installation groups all implausible registers.; System: S/4HANA; SAP object: BPEM MR outsort case; Priority high for C&amp;I and large meters.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_3_f4</incoming><outgoing>PA2_3_f5</outgoing>
+    </serviceTask>
+    <userTask id="PA2_3_t5" name="50 Analyst reviews history, Sentryx hourly profile and alerts">
+      <documentation>Analyst reviews history, Sentryx hourly profile and alerts; decides accept, correct, request on-demand read or field check.; System: S/4HANA; SAP object: EL27 correction of implausible results / MR monitoring; SCv2 mashup shows hourly usage.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA2_3_f5</incoming><outgoing>PA2_3_f6</outgoing>
+    </userTask>
+    <userTask id="PA2_3_t6" name="60 Accept implausible read">
+      <documentation>Accept implausible read (release as plausible) with reason, or correct the read value (new read with MR type 'corrected').; System: S/4HANA; SAP object: EL27 / EL29; Corrections sent back to Sentryx per A2.5.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA2_3_f6</incoming><outgoing>PA2_3_f7</outgoing>
+    </userTask>
+    <userTask id="PA2_3_t7" name="70 High usage confirmed as leak: case linked to leak follow-up and customer …">
+      <documentation>High usage confirmed as leak: case linked to leak follow-up and customer notified; bill released with leak-adjustment eligibility flag.; System: SCv2; SAP object: BPEM / SCv2 case; See AMI-BPD-04.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA2_3_f7</incoming><outgoing>PA2_3_f8</outgoing>
+    </userTask>
+    <userTask id="PA2_3_t8" name="80 Field check order raised for suspected stopped meter, register failure or tamper">
+      <documentation>Field check order raised for suspected stopped meter, register failure or tamper.; System: Clevest; SAP object: Field investigate order; Read held; estimate if billing date passes.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA2_3_f8</incoming><outgoing>PA2_3_f9</outgoing>
+    </userTask>
+    <userTask id="PA2_3_t9" name="90 Outsort aging and analyst productivity reviewed daily">
+      <documentation>Outsort aging and analyst productivity reviewed daily; cases older than 3 days escalated.; System: S/4HANA; SAP object: BPEM aging; Auto-escalation by case priority.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA2_3_f9</incoming><outgoing>PA2_3_f10</outgoing>
+    </userTask>
+    <endEvent id="PA2_3_end" name="End"><incoming>PA2_3_f10</incoming></endEvent>
+    <sequenceFlow id="PA2_3_f1" sourceRef="PA2_3_start" targetRef="PA2_3_t1"/>
+    <sequenceFlow id="PA2_3_f2" sourceRef="PA2_3_t1" targetRef="PA2_3_t2"/>
+    <sequenceFlow id="PA2_3_f3" sourceRef="PA2_3_t2" targetRef="PA2_3_t3"/>
+    <sequenceFlow id="PA2_3_f4" sourceRef="PA2_3_t3" targetRef="PA2_3_t4"/>
+    <sequenceFlow id="PA2_3_f5" sourceRef="PA2_3_t4" targetRef="PA2_3_t5"/>
+    <sequenceFlow id="PA2_3_f6" sourceRef="PA2_3_t5" targetRef="PA2_3_t6"/>
+    <sequenceFlow id="PA2_3_f7" sourceRef="PA2_3_t6" targetRef="PA2_3_t7"/>
+    <sequenceFlow id="PA2_3_f8" sourceRef="PA2_3_t7" targetRef="PA2_3_t8"/>
+    <sequenceFlow id="PA2_3_f9" sourceRef="PA2_3_t8" targetRef="PA2_3_t9"/>
+    <sequenceFlow id="PA2_3_f10" sourceRef="PA2_3_t9" targetRef="PA2_3_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA2_3" name="A2.3 Meter reading validation and exceptions">
+    <bpmndi:BPMNPlane id="plane_PA2_3" bpmnElement="collab_PA2_3">
+      <bpmndi:BPMNShape id="pool_PA2_3_di" bpmnElement="pool_PA2_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="1765" height="240"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA2_3_0_di" bpmnElement="lane_PA2_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA2_3_1_di" bpmnElement="lane_PA2_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_start_di" bpmnElement="PA2_3_start"><dc:Bounds x="105" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t1_di" bpmnElement="PA2_3_t1"><dc:Bounds x="190" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t2_di" bpmnElement="PA2_3_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t3_di" bpmnElement="PA2_3_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t4_di" bpmnElement="PA2_3_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t5_di" bpmnElement="PA2_3_t5"><dc:Bounds x="850" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t6_di" bpmnElement="PA2_3_t6"><dc:Bounds x="1015" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t7_di" bpmnElement="PA2_3_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t8_di" bpmnElement="PA2_3_t8"><dc:Bounds x="1345" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_t9_di" bpmnElement="PA2_3_t9"><dc:Bounds x="1510" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_3_end_di" bpmnElement="PA2_3_end"><dc:Bounds x="1685" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA2_3_f1_di" bpmnElement="PA2_3_f1"><di:waypoint x="141" y="180"/><di:waypoint x="190" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f2_di" bpmnElement="PA2_3_f2"><di:waypoint x="310" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f3_di" bpmnElement="PA2_3_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f4_di" bpmnElement="PA2_3_f4"><di:waypoint x="640" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f5_di" bpmnElement="PA2_3_f5"><di:waypoint x="805" y="180"/><di:waypoint x="828" y="180"/><di:waypoint x="828" y="60"/><di:waypoint x="850" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f6_di" bpmnElement="PA2_3_f6"><di:waypoint x="970" y="60"/><di:waypoint x="1015" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f7_di" bpmnElement="PA2_3_f7"><di:waypoint x="1135" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f8_di" bpmnElement="PA2_3_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1345" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f9_di" bpmnElement="PA2_3_f9"><di:waypoint x="1465" y="60"/><di:waypoint x="1510" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_3_f10_di" bpmnElement="PA2_3_f10"><di:waypoint x="1630" y="60"/><di:waypoint x="1685" y="60"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

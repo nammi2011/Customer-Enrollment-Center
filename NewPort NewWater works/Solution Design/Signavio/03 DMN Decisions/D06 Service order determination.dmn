@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D06" name="D06 Service order determination" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D06" name="Service order determination">
+    <description>NNWW – Service order determination. Implemented in: SAP Service Cloud V2 order codes and S/4HANA service order determination. Source: CDD-07. Used by processes 8.1, 8.2, 5.4, 5.5, 5.6, 10.2, 10.3, A3.6. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D06_dt" hitPolicy="UNIQUE">
+      <input id="D06_in0" label="Order code"><inputExpression id="D06_ie0" typeRef="string"><text>orderCode</text></inputExpression></input>
+      <output id="D06_out0" label="Order type" name="orderType" typeRef="string"/>
+      <output id="D06_out1" label="Material" name="material" typeRef="string"/>
+      <output id="D06_out2" label="Work center" name="workCenter" typeRef="string"/>
+      <output id="D06_out3" label="Priority" name="priority" typeRef="number"/>
+      <rule id="D06_r1">
+        <inputEntry id="D06_r1_i0"><text>"LC-CUST"</text></inputEntry>
+        <outputEntry id="D06_r1_o0"><text>"ZW01"</text></outputEntry>
+        <outputEntry id="D06_r1_o1"><text>"101"</text></outputEntry>
+        <outputEntry id="D06_r1_o2"><text>"FS-METER"</text></outputEntry>
+        <outputEntry id="D06_r1_o3"><text>2</text></outputEntry>
+      </rule>
+      <rule id="D06_r2">
+        <inputEntry id="D06_r2_i0"><text>"LP-PRESS"</text></inputEntry>
+        <outputEntry id="D06_r2_o0"><text>"ZW01"</text></outputEntry>
+        <outputEntry id="D06_r2_o1"><text>"102"</text></outputEntry>
+        <outputEntry id="D06_r2_o2"><text>"FS-SVC"</text></outputEntry>
+        <outputEntry id="D06_r2_o3"><text>2</text></outputEntry>
+      </rule>
+      <rule id="D06_r3">
+        <inputEntry id="D06_r3_i0"><text>"NW-NOWATER"</text></inputEntry>
+        <outputEntry id="D06_r3_o0"><text>"ZW03"</text></outputEntry>
+        <outputEntry id="D06_r3_o1"><text>"301"</text></outputEntry>
+        <outputEntry id="D06_r3_o2"><text>"FS-SVC"</text></outputEntry>
+        <outputEntry id="D06_r3_o3"><text>1</text></outputEntry>
+      </rule>
+      <rule id="D06_r4">
+        <inputEntry id="D06_r4_i0"><text>"MB-BREAK"</text></inputEntry>
+        <outputEntry id="D06_r4_o0"><text>"ZW03"</text></outputEntry>
+        <outputEntry id="D06_r4_o1"><text>"302"</text></outputEntry>
+        <outputEntry id="D06_r4_o2"><text>"Cityworks crew"</text></outputEntry>
+        <outputEntry id="D06_r4_o3"><text>1</text></outputEntry>
+      </rule>
+      <rule id="D06_r5">
+        <inputEntry id="D06_r5_i0"><text>"HY-DAMAGE"</text></inputEntry>
+        <outputEntry id="D06_r5_o0"><text>"ZW03"</text></outputEntry>
+        <outputEntry id="D06_r5_o1"><text>"303"</text></outputEntry>
+        <outputEntry id="D06_r5_o2"><text>"Cityworks crew"</text></outputEntry>
+        <outputEntry id="D06_r5_o3"><text>2</text></outputEntry>
+      </rule>
+      <rule id="D06_r6">
+        <inputEntry id="D06_r6_i0"><text>"TO-ON"</text></inputEntry>
+        <outputEntry id="D06_r6_o0"><text>"ZW01"</text></outputEntry>
+        <outputEntry id="D06_r6_o1"><text>"110"</text></outputEntry>
+        <outputEntry id="D06_r6_o2"><text>"FS-SVC"</text></outputEntry>
+        <outputEntry id="D06_r6_o3"><text>2</text></outputEntry>
+      </rule>
+      <rule id="D06_r7">
+        <inputEntry id="D06_r7_i0"><text>"TO-OFF"</text></inputEntry>
+        <outputEntry id="D06_r7_o0"><text>"ZW01"</text></outputEntry>
+        <outputEntry id="D06_r7_o1"><text>"111"</text></outputEntry>
+        <outputEntry id="D06_r7_o2"><text>"FS-SVC"</text></outputEntry>
+        <outputEntry id="D06_r7_o3"><text>3</text></outputEntry>
+      </rule>
+      <rule id="D06_r8">
+        <inputEntry id="D06_r8_i0"><text>"TO-RECON"</text></inputEntry>
+        <outputEntry id="D06_r8_o0"><text>"ZW01"</text></outputEntry>
+        <outputEntry id="D06_r8_o1"><text>"112"</text></outputEntry>
+        <outputEntry id="D06_r8_o2"><text>"FS-SVC"</text></outputEntry>
+        <outputEntry id="D06_r8_o3"><text>1</text></outputEntry>
+      </rule>
+      <rule id="D06_r9">
+        <inputEntry id="D06_r9_i0"><text>"MR-REREAD"</text></inputEntry>
+        <outputEntry id="D06_r9_o0"><text>"ZW02"</text></outputEntry>
+        <outputEntry id="D06_r9_o1"><text>"201"</text></outputEntry>
+        <outputEntry id="D06_r9_o2"><text>"FS-METER"</text></outputEntry>
+        <outputEntry id="D06_r9_o3"><text>3</text></outputEntry>
+      </rule>
+      <rule id="D06_r10">
+        <inputEntry id="D06_r10_i0"><text>"MT-INVEST"</text></inputEntry>
+        <outputEntry id="D06_r10_o0"><text>"ZW02"</text></outputEntry>
+        <outputEntry id="D06_r10_o1"><text>"202"</text></outputEntry>
+        <outputEntry id="D06_r10_o2"><text>"FS-METER"</text></outputEntry>
+        <outputEntry id="D06_r10_o3"><text>3</text></outputEntry>
+      </rule>
+      <rule id="D06_r11">
+        <inputEntry id="D06_r11_i0"><text>"MT-TEST"</text></inputEntry>
+        <outputEntry id="D06_r11_o0"><text>"ZW02"</text></outputEntry>
+        <outputEntry id="D06_r11_o1"><text>"203"</text></outputEntry>
+        <outputEntry id="D06_r11_o2"><text>"METER-SHOP"</text></outputEntry>
+        <outputEntry id="D06_r11_o3"><text>4</text></outputEntry>
+      </rule>
+      <rule id="D06_r12">
+        <inputEntry id="D06_r12_i0"><text>"MX-EXCH"</text></inputEntry>
+        <outputEntry id="D06_r12_o0"><text>"ZW02"</text></outputEntry>
+        <outputEntry id="D06_r12_o1"><text>"204"</text></outputEntry>
+        <outputEntry id="D06_r12_o2"><text>"FS-METER"</text></outputEntry>
+        <outputEntry id="D06_r12_o3"><text>3</text></outputEntry>
+      </rule>
+      <rule id="D06_r13">
+        <inputEntry id="D06_r13_i0"><text>"NS-TAP"</text></inputEntry>
+        <outputEntry id="D06_r13_o0"><text>"ZW04"</text></outputEntry>
+        <outputEntry id="D06_r13_o1"><text>"401"</text></outputEntry>
+        <outputEntry id="D06_r13_o2"><text>"Cityworks"</text></outputEntry>
+        <outputEntry id="D06_r13_o3"><text>4</text></outputEntry>
+      </rule>
+      <rule id="D06_r14">
+        <inputEntry id="D06_r14_i0"><text>"NS-MSET"</text></inputEntry>
+        <outputEntry id="D06_r14_o0"><text>"ZW04"</text></outputEntry>
+        <outputEntry id="D06_r14_o1"><text>"402"</text></outputEntry>
+        <outputEntry id="D06_r14_o2"><text>"FS-METER"</text></outputEntry>
+        <outputEntry id="D06_r14_o3"><text>4</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

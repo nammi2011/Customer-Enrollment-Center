@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D01" name="D01 Move field-order determination" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D01" name="Move field-order determination">
+    <description>NNWW – Move field-order determination. Implemented in: S/4HANA BRFplus move rules (rule R08) and move field-order determination. Source: CDD-06. Used by processes 4.1, 4.2, 4.3, 4.4, A3.4. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D01_dt" hitPolicy="FIRST">
+      <input id="D01_in0" label="Move event"><inputExpression id="D01_ie0" typeRef="string"><text>moveEvent</text></inputExpression></input>
+      <input id="D01_in1" label="Water on at premise"><inputExpression id="D01_ie1" typeRef="boolean"><text>waterOn</text></inputExpression></input>
+      <input id="D01_in2" label="Days vacant"><inputExpression id="D01_ie2" typeRef="number"><text>daysVacant</text></inputExpression></input>
+      <input id="D01_in3" label="AMI read available"><inputExpression id="D01_ie3" typeRef="boolean"><text>amiReadAvailable</text></inputExpression></input>
+      <input id="D01_in4" label="Meter removal requested"><inputExpression id="D01_ie4" typeRef="boolean"><text>meterRemoval</text></inputExpression></input>
+      <input id="D01_in5" label="Lock required by policy"><inputExpression id="D01_ie5" typeRef="boolean"><text>lockRequired</text></inputExpression></input>
+      <output id="D01_out0" label="Field order type" name="fieldOrderType" typeRef="string"/>
+      <output id="D01_out1" label="Reason" name="reason" typeRef="string"/>
+      <rule id="D01_r1">
+        <inputEntry id="D01_r1_i0"><text>"Move-in"</text></inputEntry>
+        <inputEntry id="D01_r1_i1"><text>false</text></inputEntry>
+        <inputEntry id="D01_r1_i2"><text>-</text></inputEntry>
+        <inputEntry id="D01_r1_i3"><text>-</text></inputEntry>
+        <inputEntry id="D01_r1_i4"><text>-</text></inputEntry>
+        <inputEntry id="D01_r1_i5"><text>-</text></inputEntry>
+        <outputEntry id="D01_r1_o0"><text>"NWON"</text></outputEntry>
+        <outputEntry id="D01_r1_o1"><text>"Turn on with leak check"</text></outputEntry>
+      </rule>
+      <rule id="D01_r2">
+        <inputEntry id="D01_r2_i0"><text>"Move-in"</text></inputEntry>
+        <inputEntry id="D01_r2_i1"><text>-</text></inputEntry>
+        <inputEntry id="D01_r2_i2"><text>&gt; 30</text></inputEntry>
+        <inputEntry id="D01_r2_i3"><text>-</text></inputEntry>
+        <inputEntry id="D01_r2_i4"><text>-</text></inputEntry>
+        <inputEntry id="D01_r2_i5"><text>-</text></inputEntry>
+        <outputEntry id="D01_r2_o0"><text>"NWON"</text></outputEntry>
+        <outputEntry id="D01_r2_o1"><text>"Vacant beyond threshold (30 days, to confirm)"</text></outputEntry>
+      </rule>
+      <rule id="D01_r3">
+        <inputEntry id="D01_r3_i0"><text>"Move-out"</text></inputEntry>
+        <inputEntry id="D01_r3_i1"><text>-</text></inputEntry>
+        <inputEntry id="D01_r3_i2"><text>-</text></inputEntry>
+        <inputEntry id="D01_r3_i3"><text>-</text></inputEntry>
+        <inputEntry id="D01_r3_i4"><text>true</text></inputEntry>
+        <inputEntry id="D01_r3_i5"><text>-</text></inputEntry>
+        <outputEntry id="D01_r3_o0"><text>"NWRM"</text></outputEntry>
+        <outputEntry id="D01_r3_o1"><text>"Meter removal: demolition or hydrant meter return"</text></outputEntry>
+      </rule>
+      <rule id="D01_r4">
+        <inputEntry id="D01_r4_i0"><text>"Move-out"</text></inputEntry>
+        <inputEntry id="D01_r4_i1"><text>-</text></inputEntry>
+        <inputEntry id="D01_r4_i2"><text>-</text></inputEntry>
+        <inputEntry id="D01_r4_i3"><text>-</text></inputEntry>
+        <inputEntry id="D01_r4_i4"><text>-</text></inputEntry>
+        <inputEntry id="D01_r4_i5"><text>true</text></inputEntry>
+        <outputEntry id="D01_r4_o0"><text>"NWOF"</text></outputEntry>
+        <outputEntry id="D01_r4_o1"><text>"Turn off or lock where NNWW policy requires"</text></outputEntry>
+      </rule>
+      <rule id="D01_r5">
+        <inputEntry id="D01_r5_i0"><text>-</text></inputEntry>
+        <inputEntry id="D01_r5_i1"><text>-</text></inputEntry>
+        <inputEntry id="D01_r5_i2"><text>-</text></inputEntry>
+        <inputEntry id="D01_r5_i3"><text>false</text></inputEntry>
+        <inputEntry id="D01_r5_i4"><text>-</text></inputEntry>
+        <inputEntry id="D01_r5_i5"><text>-</text></inputEntry>
+        <outputEntry id="D01_r5_o0"><text>"NWRD"</text></outputEntry>
+        <outputEntry id="D01_r5_o1"><text>"AMI read missing: field read"</text></outputEntry>
+      </rule>
+      <rule id="D01_r6">
+        <inputEntry id="D01_r6_i0"><text>-</text></inputEntry>
+        <inputEntry id="D01_r6_i1"><text>-</text></inputEntry>
+        <inputEntry id="D01_r6_i2"><text>-</text></inputEntry>
+        <inputEntry id="D01_r6_i3"><text>-</text></inputEntry>
+        <inputEntry id="D01_r6_i4"><text>-</text></inputEntry>
+        <inputEntry id="D01_r6_i5"><text>-</text></inputEntry>
+        <outputEntry id="D01_r6_o0"><text>"None"</text></outputEntry>
+        <outputEntry id="D01_r6_o1"><text>"AMI read and remote valve; no field visit"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

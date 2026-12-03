@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P7_7" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P7_7">
+    <participant id="pool_P7_7" name="Newport News Waterworks – 7.7 Returns, write-offs and refunds" processRef="proc_P7_7"/>
+  </collaboration>
+  <process id="proc_P7_7" name="7.7 Returns, write-offs and refunds" isExecutable="false">
+    <documentation>Returns and write-off views; refunds from S/4 payment run to City Finance (MUNIS)
+Fit to standard: Standard. Replaces legacy objects: #15, #248.
+SAP standard object / process: Collections – returns, write-offs; S/4 refunds
+BPD: BPD-05 Payments, Collections and Third-Party Jurisdictions · Process area: CS-09 Handle Payments, Payment Arrangements and Collections · Owner: Credit &amp; Collections</documentation>
+    <laneSet id="ls_P7_7">
+      <lane id="lane_P7_7_0" name="Back office">
+        <flowNodeRef>P7_7_t5</flowNodeRef>
+      </lane>
+      <lane id="lane_P7_7_1" name="CSR">
+        <flowNodeRef>P7_7_t8</flowNodeRef>
+        <flowNodeRef>P7_7_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P7_7_2" name="SAP Integration Suite">
+        <flowNodeRef>P7_7_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P7_7_3" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P7_7_start</flowNodeRef>
+        <flowNodeRef>P7_7_t1</flowNodeRef>
+        <flowNodeRef>P7_7_t2</flowNodeRef>
+        <flowNodeRef>P7_7_t3</flowNodeRef>
+        <flowNodeRef>P7_7_t4</flowNodeRef>
+        <flowNodeRef>P7_7_t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P7_7_start" name="Start"><outgoing>P7_7_f1</outgoing></startEvent>
+    <serviceTask id="P7_7_t1" name="10 Returned payment (NSF check, rejected ACH, card chargeback) is received from …">
+      <documentation>Returned payment (NSF check, rejected ACH, card chargeback) is received from the bank or gateway.; System: S/4HANA; SAP object: Returns lot (FP09) with return reason</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P7_7_f1</incoming><outgoing>P7_7_f2</outgoing>
+    </serviceTask>
+    <serviceTask id="P7_7_t2" name="20 Return is posted: original payment reversed, items reopened, returned-payment …">
+      <documentation>Return is posted: original payment reversed, items reopened, returned-payment fee charged, and the customer's return count incremented.; System: S/4HANA; SAP object: Returns reasons / charges configuration; After 2 returns in 12 months the account is set to cash-only (payment lock on checks / ACH) [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P7_7_f2</incoming><outgoing>P7_7_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="P7_7_t3" name="30 If the returned payment was used to reconnect, collections return to the …">
+      <documentation>If the returned payment was used to reconnect, collections return to the disconnection step.; System: S/4HANA; SAP object: Collection strategy rule</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P7_7_f3</incoming><outgoing>P7_7_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="P7_7_t4" name="40 Inactive accounts with a final balance go through the inactive strategy: final …">
+      <documentation>Inactive accounts with a final balance go through the inactive strategy: final notice, transfer to active account of the same customer, collection agency placement.; System: S/4HANA; SAP object: Inactive collection steps; transfer of final balances; Auto-transfer of an unpaid final balance to a new account of the same BP [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P7_7_f4</incoming><outgoing>P7_7_f5</outgoing>
+    </serviceTask>
+    <userTask id="P7_7_t5" name="50 Balances uncollectible after the agency period, bankruptcy discharge or …">
+      <documentation>Balances uncollectible after the agency period, bankruptcy discharge or deceased-no-estate are proposed for write-off with reason code.; System: S/4HANA; SAP object: Write-off (FP04 / mass write-off); Write-off above threshold needs Finance approval.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P7_7_f5</incoming><outgoing>P7_7_f6</outgoing>
+    </userTask>
+    <serviceTask id="P7_7_t6" name="60 Customer credit balances on inactive accounts">
+      <documentation>Customer credit balances on inactive accounts (after deposit release) become refund candidates; unclaimed amounts follow the Virginia unclaimed-property rule [confirm].; System: S/4HANA; SAP object: Payment run (FPY1) with outgoing payment method</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P7_7_f6</incoming><outgoing>P7_7_f7</outgoing>
+    </serviceTask>
+    <serviceTask id="P7_7_t7" name="70 Refund file is sent to City Finance">
+      <documentation>Refund file is sent to City Finance (MUNIS) for check issue; check numbers returned and posted.; System: Integration Suite; SAP object: Refund interface to MUNIS; Refunds above a threshold need dual approval [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P7_7_f7</incoming><outgoing>P7_7_f8</outgoing>
+    </serviceTask>
+    <userTask id="P7_7_t8" name="80 Agent sees returns, write-offs and refund status on the account and can answer …">
+      <documentation>Agent sees returns, write-offs and refund status on the account and can answer the customer.; System: SCv2; SAP object: Returns and write-off views</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P7_7_f8</incoming><outgoing>P7_7_f9</outgoing>
+    </userTask>
+    <endEvent id="P7_7_end" name="End"><incoming>P7_7_f9</incoming></endEvent>
+    <sequenceFlow id="P7_7_f1" sourceRef="P7_7_start" targetRef="P7_7_t1"/>
+    <sequenceFlow id="P7_7_f2" sourceRef="P7_7_t1" targetRef="P7_7_t2"/>
+    <sequenceFlow id="P7_7_f3" sourceRef="P7_7_t2" targetRef="P7_7_t3"/>
+    <sequenceFlow id="P7_7_f4" sourceRef="P7_7_t3" targetRef="P7_7_t4"/>
+    <sequenceFlow id="P7_7_f5" sourceRef="P7_7_t4" targetRef="P7_7_t5"/>
+    <sequenceFlow id="P7_7_f6" sourceRef="P7_7_t5" targetRef="P7_7_t6"/>
+    <sequenceFlow id="P7_7_f7" sourceRef="P7_7_t6" targetRef="P7_7_t7"/>
+    <sequenceFlow id="P7_7_f8" sourceRef="P7_7_t7" targetRef="P7_7_t8"/>
+    <sequenceFlow id="P7_7_f9" sourceRef="P7_7_t8" targetRef="P7_7_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P7_7" name="7.7 Returns, write-offs and refunds">
+    <bpmndi:BPMNPlane id="plane_P7_7" bpmnElement="collab_P7_7">
+      <bpmndi:BPMNShape id="pool_P7_7_di" bpmnElement="pool_P7_7" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="480"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P7_7_0_di" bpmnElement="lane_P7_7_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P7_7_1_di" bpmnElement="lane_P7_7_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P7_7_2_di" bpmnElement="lane_P7_7_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P7_7_3_di" bpmnElement="lane_P7_7_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_start_di" bpmnElement="P7_7_start"><dc:Bounds x="105" y="402" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t1_di" bpmnElement="P7_7_t1"><dc:Bounds x="190" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t2_di" bpmnElement="P7_7_t2"><dc:Bounds x="355" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t3_di" bpmnElement="P7_7_t3"><dc:Bounds x="520" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t4_di" bpmnElement="P7_7_t4"><dc:Bounds x="685" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t5_di" bpmnElement="P7_7_t5"><dc:Bounds x="850" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t6_di" bpmnElement="P7_7_t6"><dc:Bounds x="1015" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t7_di" bpmnElement="P7_7_t7"><dc:Bounds x="1180" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_t8_di" bpmnElement="P7_7_t8"><dc:Bounds x="1345" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_7_end_di" bpmnElement="P7_7_end"><dc:Bounds x="1520" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P7_7_f1_di" bpmnElement="P7_7_f1"><di:waypoint x="141" y="420"/><di:waypoint x="190" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f2_di" bpmnElement="P7_7_f2"><di:waypoint x="310" y="420"/><di:waypoint x="355" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f3_di" bpmnElement="P7_7_f3"><di:waypoint x="475" y="420"/><di:waypoint x="520" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f4_di" bpmnElement="P7_7_f4"><di:waypoint x="640" y="420"/><di:waypoint x="685" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f5_di" bpmnElement="P7_7_f5"><di:waypoint x="805" y="420"/><di:waypoint x="828" y="420"/><di:waypoint x="828" y="60"/><di:waypoint x="850" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f6_di" bpmnElement="P7_7_f6"><di:waypoint x="970" y="60"/><di:waypoint x="992" y="60"/><di:waypoint x="992" y="420"/><di:waypoint x="1015" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f7_di" bpmnElement="P7_7_f7"><di:waypoint x="1135" y="420"/><di:waypoint x="1158" y="420"/><di:waypoint x="1158" y="300"/><di:waypoint x="1180" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f8_di" bpmnElement="P7_7_f8"><di:waypoint x="1300" y="300"/><di:waypoint x="1322" y="300"/><di:waypoint x="1322" y="180"/><di:waypoint x="1345" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P7_7_f9_di" bpmnElement="P7_7_f9"><di:waypoint x="1465" y="180"/><di:waypoint x="1520" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,85 @@
+{
+  "id": "AMI-BPD-05",
+  "overview_additions": [
+    "AMI operations covers the health of the whole meter-to-bill chain, not only the AMI messages: master data synchronization, device movement postings from Clevest, MR order creation, read upload, validation outsorts, estimation and disconnection commands. Standard IS-U monitoring (MR monitoring, outsort worklists, BPEM) is combined with the AMI monitors and Integration Suite monitoring in one daily operating rhythm.",
+    "Analytics use embedded CDS views over MR documents, device installation history, disconnection documents, AMI events and BPEM cases. Master data quality KPIs (devices without endpoint, installations without device location, MRUs without schedule records) are part of the daily cockpit because they are the leading cause of read and billing exceptions."
+  ],
+  "process_steps": [
+    {"process": "A5.1", "steps": [
+      {"no": "10", "step": "06:30 check: Integration Suite message monitor for the daily read import and overnight SMDS runs; alert mails reviewed.", "role": "AMI operations", "system": "Integration Suite", "object": "Cloud Integration monitoring", "notes": "Failed iFlows restarted."},
+      {"no": "20", "step": "Check S/4 AMI communication monitor for failed or pending messages by service.", "role": "AMI operations", "system": "S/4HANA", "object": "EAMIMON01 / SRT_MONI", "notes": "TEAMI_LOG_DATA / _MSG."},
+      {"no": "30", "step": "Work FEH / PPO queues: UDEV001–008 (device), MRDOC002 (MR results).", "role": "AMI operations", "system": "S/4HANA", "object": "PPO", "notes": "Target zero items > 24 h."},
+      {"no": "40", "step": "Check MR order creation and estimation job logs; restart failed MRUs.", "role": "AMI operations", "system": "S/4HANA", "object": "Job logs / MR monitoring", "notes": "Locked installations reprocessed."},
+      {"no": "50", "step": "Check disconnection slot monitor and event monitor.", "role": "AMI operations", "system": "S/4HANA", "object": "EAMIDISCMON01 / EAMIEVTMON01", "notes": "Slot failures above threshold escalated."},
+      {"no": "60", "step": "Check Clevest device-movement postings with errors (posting rejected, device not in stock).", "role": "AMI operations", "system": "Integration Suite", "object": "Clevest completion interface monitor", "notes": "Errors become BPEM cases."},
+      {"no": "70", "step": "Daily operations summary sent to Metering and Collections leads.", "role": "AMI operations", "system": "S/4HANA", "object": "Cockpit summary", "notes": "Red / amber / green."}
+    ]},
+    {"process": "A5.2", "steps": [
+      {"no": "10", "step": "User opens AMI cockpit and searches by device, installation, premise or address.", "role": "AMI operations", "system": "S/4HANA", "object": "Fiori cockpit (RAP / CDS)", "notes": "Also accessible from SCv2 link."},
+      {"no": "20", "step": "Device tile shows device category, register group, device location, installation history and AMI status / activation group.", "role": "System", "system": "S/4HANA", "object": "Device CDS view", "notes": "From EGERH / EASTL."},
+      {"no": "30", "step": "Reads tile shows last MR documents with type, status (plausible / implausible / estimated) and outsort reason.", "role": "System", "system": "S/4HANA", "object": "MR document CDS", "notes": "Last 13 months."},
+      {"no": "40", "step": "Commands and holds tile shows disconnection documents, command holds and emergency-stop state.", "role": "System", "system": "S/4HANA", "object": "Disconnection CDS", "notes": ""},
+      {"no": "50", "step": "Events and cases tile shows open BPEM cases and recent Sentryx events.", "role": "System", "system": "S/4HANA", "object": "BPEM / event CDS", "notes": ""},
+      {"no": "60", "step": "Crosswalk tile shows SMDS status and last reconciliation result.", "role": "System", "system": "S/4HANA", "object": "SMDS trigger / reconciliation", "notes": ""},
+      {"no": "70", "step": "User triggers actions (on-demand read, status query, re-sync) from the cockpit subject to authorization.", "role": "AMI operations", "system": "S/4HANA", "object": "Cockpit actions", "notes": "Logged."}
+    ]},
+    {"process": "A5.3", "steps": [
+      {"no": "10", "step": "SEW customer logs in; account crosswalk maps contract account / premise to Sentryx endpoints.", "role": "Customer", "system": "SEW", "object": "Account crosswalk", "notes": "Crosswalk refreshed from S/4 installation data."},
+      {"no": "20", "step": "SEW requests hourly / daily usage from Sentryx Consumption API.", "role": "System", "system": "Sentryx", "object": "Consumption API", "notes": "Only for periods the customer lived at the premise (move-in / move-out dates)."},
+      {"no": "30", "step": "Meter exchange handled: usage from old and new endpoints stitched by installation date.", "role": "System", "system": "SEW", "object": "Crosswalk history", "notes": "From device installation history."},
+      {"no": "40", "step": "CSR views same usage in SCv2 mashup during interactions.", "role": "CSR", "system": "SCv2", "object": "Usage mashup (SC-X02)", "notes": ""},
+      {"no": "50", "step": "Billed consumption (from S/4) shown next to AMI usage to explain bills.", "role": "System", "system": "SEW", "object": "Bill history", "notes": "Differences explained by estimates / corrections."},
+      {"no": "60", "step": "Crosswalk errors (no endpoint for premise) logged for AMI operations.", "role": "AMI operations", "system": "Integration Suite", "object": "Error log", "notes": "Resolved via A1.6."}
+    ]},
+    {"process": "A5.4", "steps": [
+      {"no": "10", "step": "CDS analytical queries built over MR documents, MR orders, device installations, disconnection documents, AMI events and BPEM.", "role": "NNWW IT", "system": "S/4HANA", "object": "CDS analytical queries", "notes": "Datasphere deferred."},
+      {"no": "20", "step": "KPIs published: read rate, on-time delivery, outsort rate by validation type, estimation rate, consecutive estimates.", "role": "System", "system": "S/4HANA", "object": "Fiori analytical apps", "notes": "Daily refresh."},
+      {"no": "30", "step": "Device KPIs: unregistered endpoints, endpoint failure rate by model / age, meters due for test / replacement.", "role": "System", "system": "S/4HANA", "object": "Device analytics", "notes": "Supports replacement planning."},
+      {"no": "40", "step": "Collections KPIs: remote disconnect success, reconnection time, locked-off consumption.", "role": "System", "system": "S/4HANA", "object": "Disconnection analytics", "notes": ""},
+      {"no": "50", "step": "Master data quality KPIs: installations without device location or MRU, MRUs without schedule records, devices without endpoint.", "role": "System", "system": "S/4HANA", "object": "Data quality queries", "notes": "Target zero."},
+      {"no": "60", "step": "Monthly AMI performance review with Metering, Collections and IT.", "role": "Metering & AMI", "system": "S/4HANA", "object": "KPI pack", "notes": "Actions tracked."}
+    ]},
+    {"process": "A5.5", "steps": [
+      {"no": "10", "step": "Each command request stores correlation id, command id, requester, approver and timestamps on the disconnection document.", "role": "System", "system": "S/4HANA", "object": "Disconnection document history", "notes": ""},
+      {"no": "20", "step": "Cloud Integration logs message states with the same correlation id.", "role": "System", "system": "Integration Suite", "object": "Audit log", "notes": "Payload logging restricted."},
+      {"no": "30", "step": "Sentryx command history retained and retrievable by command id.", "role": "System", "system": "Sentryx", "object": "Command history", "notes": ""},
+      {"no": "40", "step": "Audit report joins the three sources for a given period / device.", "role": "AMI operations", "system": "S/4HANA", "object": "Command audit report", "notes": ""},
+      {"no": "50", "step": "Read corrections and device movement changes included in audit extract.", "role": "System", "system": "S/4HANA", "object": "Change documents", "notes": ""},
+      {"no": "60", "step": "Records retained 7 years; archiving runs only after retention check.", "role": "NNWW IT", "system": "S/4HANA", "object": "Archiving objects", "notes": "See CDD-A07."}
+    ]},
+    {"process": "A5.6", "steps": [
+      {"no": "10", "step": "User triggers operational-state query for a device (cockpit or transaction).", "role": "AMI operations", "system": "S/4HANA", "object": "UtilitiesDeviceERPSmartMeterOperationalStateByIDQuery_Out", "notes": "Authorization E_AMI_OPST."},
+      {"no": "20", "step": "Integration Suite calls Sentryx for endpoint state.", "role": "System", "system": "Integration Suite", "object": "Status API", "notes": "Synchronous."},
+      {"no": "30", "step": "Response (Unknown / Inactive / Active) returned and displayed.", "role": "System", "system": "S/4HANA", "object": "Response_In", "notes": ""},
+      {"no": "40", "step": "Inactive or unknown result compared with S/4 AMI status; discrepancy triggers re-sync or case.", "role": "AMI operations", "system": "S/4HANA", "object": "SMDS / BPEM", "notes": ""},
+      {"no": "50", "step": "Query result logged for diagnostics.", "role": "System", "system": "S/4HANA", "object": "AMI log", "notes": ""},
+      {"no": "60", "step": "Repeated inactive result leads to field investigate or endpoint exchange.", "role": "AMI operations", "system": "Clevest", "object": "Field order", "notes": ""}
+    ]}
+  ],
+  "business_rules": [
+    "No PPO / FEH item older than 24 h without an owner.",
+    "Every manual restart or correction is logged with user and reason.",
+    "Master data quality KPIs are part of the daily cockpit, not only monthly analytics."
+  ],
+  "exceptions": [
+    {"exception": "Daily read import failed", "trigger": "iFlow error", "handling": "Restart; hold portion billing; notify Billing", "owner": "AMI operations"},
+    {"exception": "SMDS backlog", "trigger": "Triggers older than 1 h", "handling": "Check job, restart, investigate confirmations", "owner": "AMI operations"}
+  ],
+  "controls": [
+    {"control": "Daily operations checklist", "type": "Detective", "description": "Documented morning checks with sign-off."},
+    {"control": "Audit trail completeness", "type": "Detective", "description": "Monthly sample of commands traced across S/4, Integration Suite and Sentryx."}
+  ],
+  "reports": [
+    {"report": "AMI daily operations summary", "purpose": "Status of all AMI and MR jobs and queues", "frequency": "Daily", "audience": "Metering, Collections, IT"},
+    {"report": "Master data quality", "purpose": "Missing device location, MRU, endpoint, schedule records", "frequency": "Daily", "audience": "Metering master data"},
+    {"report": "Endpoint failure analysis", "purpose": "Failures by model, age, route", "frequency": "Monthly", "audience": "Metering management"}
+  ],
+  "data_notes": [
+    "Cockpit reads device installation history (installation–device–register time slices) to show which meter was installed on which date."
+  ],
+  "open_questions": [
+    "Who owns the daily AMI operations checklist outside business hours?",
+    "Which KPIs require regulatory or board reporting?"
+  ],
+  "sources_used": ["8.2B CDD Basic Meter Reading Upload v1 0 Final", "8.2E CDD Outsorting Management Metering Final v1.1", "10.2.A CDD Device Master Data Final 1.1"]
+}

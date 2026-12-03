@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P3_1" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P3_1">
+    <participant id="pool_P3_1" name="Newport News Waterworks – 3.1 Create / change business partner and contacts" processRef="proc_P3_1"/>
+  </collaboration>
+  <process id="proc_P3_1" name="3.1 Create / change business partner and contacts" isExecutable="false">
+    <documentation>Bidirectional BP replication (DRF 986_3); utilities data on accounts (ISU_C4C_V2_BP_UTIL_DATA, Note 3683175); NNWW extension fields
+Fit to standard: Standard. Development / extension: SC-X03. Replaces legacy objects: #238, #182, #199.
+SAP standard object / process: Account, Individual Customer, Contact (BP replication)
+BPD: BPD-01 Customer and Account Master Data · Process area: CS-01 Manage Customer Master (Business Partner) · Owner: Customer Service</documentation>
+    <laneSet id="ls_P3_1">
+      <lane id="lane_P3_1_0" name="Customer">
+        <flowNodeRef>P3_1_start</flowNodeRef>
+        <flowNodeRef>P3_1_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_1_1" name="CSR">
+        <flowNodeRef>P3_1_t3</flowNodeRef>
+        <flowNodeRef>P3_1_t4</flowNodeRef>
+        <flowNodeRef>P3_1_t5</flowNodeRef>
+        <flowNodeRef>P3_1_t6</flowNodeRef>
+        <flowNodeRef>P3_1_t7</flowNodeRef>
+        <flowNodeRef>P3_1_t9</flowNodeRef>
+        <flowNodeRef>P3_1_t10</flowNodeRef>
+        <flowNodeRef>P3_1_t11</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_1_2" name="Back office">
+        <flowNodeRef>P3_1_t12</flowNodeRef>
+        <flowNodeRef>P3_1_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_1_3" name="IVR">
+        <flowNodeRef>P3_1_t2</flowNodeRef>
+      </lane>
+      <lane id="lane_P3_1_4" name="SAP Integration Suite">
+        <flowNodeRef>P3_1_t8</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P3_1_start" name="Start"><outgoing>P3_1_f1</outgoing></startEvent>
+    <task id="P3_1_t1" name="10 Customer contacts NNWW to open, change or review an account">
+      <documentation>Customer contacts NNWW to open, change or review an account (phone, SEW, walk-in, email or mail).; System: IVR; SAP object: Inbound call / SEW request; Channels in scope: phone, SEW portal, lobby, email, US mail, TTY/relay.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
+      <incoming>P3_1_f1</incoming><outgoing>P3_1_f2</outgoing>
+    </task>
+    <serviceTask id="P3_1_t2" name="20 IVR attempts automatic identification by ANI and account number and passes the …">
+      <documentation>IVR attempts automatic identification by ANI and account number and passes the identified account and intent to the agent desktop.; System: IVR; SAP object: CTI call context; If identified, the customer 360 opens automatically in SCv2.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P3_1_f2</incoming><outgoing>P3_1_f3</outgoing>
+    </serviceTask>
+    <userTask id="P3_1_t3" name="30 CSR searches for the customer">
+      <documentation>CSR searches for the customer (name, phone, email, service address, contract account, legacy account number) and opens the customer 360.; System: SCv2; SAP object: Customer search / Account 360; Legacy account number stored as an identification number so it is searchable.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f3</incoming><outgoing>P3_1_f4</outgoing>
+    </userTask>
+    <userTask id="P3_1_t4" name="40 CSR verifies identity using NNWW authentication rules before disclosing or …">
+      <documentation>CSR verifies identity using NNWW authentication rules before disclosing or changing data.; System: SCv2; SAP object: Identification numbers (masked); Proposed: two of account number, last four SSN/ITIN, date of birth, service address, PIN [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f4</incoming><outgoing>P3_1_f5</outgoing>
+    </userTask>
+    <userTask id="P3_1_t5" name="50 Decision - existing customer? If yes go to step 90">
+      <documentation>Decision - existing customer? If yes go to step 90; if no, create a new BP and select category Person or Organization.; System: SCv2; SAP object: Individual customer / Account (corporate); Category cannot be changed after save; sole proprietors trading under a business name are created as Organization.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f5</incoming><outgoing>P3_1_f6</outgoing>
+    </userTask>
+    <userTask id="P3_1_t6" name="60 Enter name data, mailing address, phone(s), email and preferred language">
+      <documentation>Enter name data, mailing address, phone(s), email and preferred language; capture identification (SSN/ITIN, driver licence, federal EIN for organisations).; System: SCv2; SAP object: BP general data, ID numbers; Mailing address is validated by the USPS service (process 3.2). SSN is masked to last four digits for all but privileged roles.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f6</incoming><outgoing>P3_1_f7</outgoing>
+    </userTask>
+    <userTask id="P3_1_t7" name="70 System runs the duplicate check">
+      <documentation>System runs the duplicate check; CSR reviews candidates and either uses the existing BP or confirms a new BP with a reason.; System: SCv2; SAP object: Duplicate check; Match on name + phone, name + email, SSN/EIN, and mailing address. Override requires a reason code (logged).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f7</incoming><outgoing>P3_1_f8</outgoing>
+    </userTask>
+    <serviceTask id="P3_1_t8" name="80 Save. SCv2 replicates the new BP to S/4HANA, where it is created with roles …">
+      <documentation>Save. SCv2 replicates the new BP to S/4HANA, where it is created with roles Contract Partner (MKK) and Credit Management (UKM000).; System: Integration Suite; SAP object: DRF 986_3, BP / CVI; The S/4 BP number is returned and stored as the external ID of the SCv2 account.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P3_1_f8</incoming><outgoing>P3_1_f9</outgoing>
+    </serviceTask>
+    <userTask id="P3_1_t9" name="90 Change existing data (name correction, phone, email, ID numbers, language) on …">
+      <documentation>Change existing data (name correction, phone, email, ID numbers, language) on the relevant tab; utilities data and NNWW extension fields are updated on the account.; System: SCv2; SAP object: ISU_C4C_V2_BP_UTIL_DATA; Legal name changes (marriage, business rename) require documentation; see business rules.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f9</incoming><outgoing>P3_1_f10</outgoing>
+    </userTask>
+    <userTask id="P3_1_t10" name="100 Add or end-date relationships and contacts">
+      <documentation>Add or end-date relationships and contacts (authorised person, landlord / property manager, third-party notification contact, contact person for organisations).; System: SCv2; SAP object: BP relationships; Related person is first created (or found) as a BP with role Contact Person (BUP001).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f10</incoming><outgoing>P3_1_f11</outgoing>
+    </userTask>
+    <userTask id="P3_1_t11" name="110 CSR records the interaction">
+      <documentation>CSR records the interaction (phone call activity or case) with the reason and outcome.; System: SCv2; SAP object: Activity / case; Activity stays linked to the account for the contact history.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f11</incoming><outgoing>P3_1_f12</outgoing>
+    </userTask>
+    <userTask id="P3_1_t12" name="120 Replication monitoring - failed messages are reviewed and reprocessed">
+      <documentation>Replication monitoring - failed messages are reviewed and reprocessed; data errors are corrected at source.; System: Integration Suite; SAP object: Integration Suite message monitor, S/4 SLG1 / DRFLOG; Target: all replication errors resolved the same business day.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P3_1_f12</incoming><outgoing>P3_1_f13</outgoing>
+    </userTask>
+    <endEvent id="P3_1_end" name="End"><incoming>P3_1_f13</incoming></endEvent>
+    <sequenceFlow id="P3_1_f1" sourceRef="P3_1_start" targetRef="P3_1_t1"/>
+    <sequenceFlow id="P3_1_f2" sourceRef="P3_1_t1" targetRef="P3_1_t2"/>
+    <sequenceFlow id="P3_1_f3" sourceRef="P3_1_t2" targetRef="P3_1_t3"/>
+    <sequenceFlow id="P3_1_f4" sourceRef="P3_1_t3" targetRef="P3_1_t4"/>
+    <sequenceFlow id="P3_1_f5" sourceRef="P3_1_t4" targetRef="P3_1_t5"/>
+    <sequenceFlow id="P3_1_f6" sourceRef="P3_1_t5" targetRef="P3_1_t6"/>
+    <sequenceFlow id="P3_1_f7" sourceRef="P3_1_t6" targetRef="P3_1_t7"/>
+    <sequenceFlow id="P3_1_f8" sourceRef="P3_1_t7" targetRef="P3_1_t8"/>
+    <sequenceFlow id="P3_1_f9" sourceRef="P3_1_t8" targetRef="P3_1_t9"/>
+    <sequenceFlow id="P3_1_f10" sourceRef="P3_1_t9" targetRef="P3_1_t10"/>
+    <sequenceFlow id="P3_1_f11" sourceRef="P3_1_t10" targetRef="P3_1_t11"/>
+    <sequenceFlow id="P3_1_f12" sourceRef="P3_1_t11" targetRef="P3_1_t12"/>
+    <sequenceFlow id="P3_1_f13" sourceRef="P3_1_t12" targetRef="P3_1_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P3_1" name="3.1 Create / change business partner and contacts">
+    <bpmndi:BPMNPlane id="plane_P3_1" bpmnElement="collab_P3_1">
+      <bpmndi:BPMNShape id="pool_P3_1_di" bpmnElement="pool_P3_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="2260" height="600"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_1_0_di" bpmnElement="lane_P3_1_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_1_1_di" bpmnElement="lane_P3_1_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_1_2_di" bpmnElement="lane_P3_1_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_1_3_di" bpmnElement="lane_P3_1_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P3_1_4_di" bpmnElement="lane_P3_1_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_start_di" bpmnElement="P3_1_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t1_di" bpmnElement="P3_1_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t2_di" bpmnElement="P3_1_t2"><dc:Bounds x="355" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t3_di" bpmnElement="P3_1_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t4_di" bpmnElement="P3_1_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t5_di" bpmnElement="P3_1_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t6_di" bpmnElement="P3_1_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t7_di" bpmnElement="P3_1_t7"><dc:Bounds x="1180" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t8_di" bpmnElement="P3_1_t8"><dc:Bounds x="1345" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t9_di" bpmnElement="P3_1_t9"><dc:Bounds x="1510" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t10_di" bpmnElement="P3_1_t10"><dc:Bounds x="1675" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t11_di" bpmnElement="P3_1_t11"><dc:Bounds x="1840" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_t12_di" bpmnElement="P3_1_t12"><dc:Bounds x="2005" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_1_end_di" bpmnElement="P3_1_end"><dc:Bounds x="2180" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P3_1_f1_di" bpmnElement="P3_1_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f2_di" bpmnElement="P3_1_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="420"/><di:waypoint x="355" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f3_di" bpmnElement="P3_1_f3"><di:waypoint x="475" y="420"/><di:waypoint x="498" y="420"/><di:waypoint x="498" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f4_di" bpmnElement="P3_1_f4"><di:waypoint x="640" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f5_di" bpmnElement="P3_1_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f6_di" bpmnElement="P3_1_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f7_di" bpmnElement="P3_1_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1180" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f8_di" bpmnElement="P3_1_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1322" y="180"/><di:waypoint x="1322" y="540"/><di:waypoint x="1345" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f9_di" bpmnElement="P3_1_f9"><di:waypoint x="1465" y="540"/><di:waypoint x="1488" y="540"/><di:waypoint x="1488" y="180"/><di:waypoint x="1510" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f10_di" bpmnElement="P3_1_f10"><di:waypoint x="1630" y="180"/><di:waypoint x="1675" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f11_di" bpmnElement="P3_1_f11"><di:waypoint x="1795" y="180"/><di:waypoint x="1840" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f12_di" bpmnElement="P3_1_f12"><di:waypoint x="1960" y="180"/><di:waypoint x="1982" y="180"/><di:waypoint x="1982" y="300"/><di:waypoint x="2005" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P3_1_f13_di" bpmnElement="P3_1_f13"><di:waypoint x="2125" y="300"/><di:waypoint x="2180" y="300"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

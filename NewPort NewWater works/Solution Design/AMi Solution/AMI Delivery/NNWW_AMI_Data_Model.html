@@ -1,0 +1,267 @@
+<title>Sentryx–SAP AMI Data Model</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#1B2530;--ink-2:#4A5561;--ink-3:#7A8590;--paper:#F6F7F4;--panel:#FFFFFF;--line:#D5DAD6;
+  --s4:#1F6F8B;--s4-bg:#E7F1F5;--mu:#B23A2E;--mu-bg:#F8E9E7;--btp:#B8781A;--btp-bg:#FBF3E4;--key:#3E7C4F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#E6EAEC;--ink-2:#B4BCC3;--ink-3:#8A949D;--paper:#141A20;--panel:#1C242C;--line:#2E3842;
+  --s4:#6FB8D3;--s4-bg:#16303A;--mu:#E0766A;--mu-bg:#3A201D;--btp:#E0A94A;--btp-bg:#33270F;--key:#7CBF8E}}
+:root[data-theme="dark"]{--ink:#E6EAEC;--ink-2:#B4BCC3;--ink-3:#8A949D;--paper:#141A20;--panel:#1C242C;--line:#2E3842;
+  --s4:#6FB8D3;--s4-bg:#16303A;--mu:#E0766A;--mu-bg:#3A201D;--btp:#E0A94A;--btp-bg:#33270F;--key:#7CBF8E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.55}
+main{max-width:1120px;margin:0 auto;padding:40px 28px 80px}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:40px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:600;margin-top:56px;padding-top:18px;border-top:2px solid var(--ink)}
+h3{font-size:17px;font-weight:600;margin-top:26px}
+p{max-width:70ch;margin:12px 0}
+.eyebrow{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:17px;color:var(--ink-2);max-width:72ch}
+figure{margin:24px 0 0;background:var(--panel);border:1px solid var(--line);padding:18px 18px 12px;overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;min-width:760px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink)}
+figcaption{font-size:13px;color:var(--ink-2);margin-top:10px;max-width:95ch}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border:1.5px solid;display:inline-block}
+.sw.s4{background:var(--s4-bg);border-color:var(--s4)} .sw.mu{background:var(--mu-bg);border-color:var(--mu)} .sw.btp{background:var(--btp-bg);border-color:var(--btp)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:12.5px;background:var(--paper)}
+td code,.mono{font-family:"IBM Plex Mono",Consolas,monospace;font-size:12px}
+.tbl{overflow-x:auto}
+.k{color:var(--key);font-weight:600}
+.note{border-left:3px solid var(--btp);padding:10px 14px;background:var(--panel);font-size:14px;margin-top:18px;max-width:85ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:14px}
+.box{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.box h3{margin-top:0}
+footer{margin-top:60px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:14px}
+</style>
+<main>
+<div class="eyebrow">Newport News Waterworks · AMI integration · reference data model</div>
+<h1>Sentryx–SAP AMI Data Model</h1>
+<p class="lede">The entities each side owns, the identifiers that tie them together, and the field-level mapping the BTP integration layer enforces. SAP tables are the classic IS-U names carried into S/4HANA Utilities; Sentryx entities follow Mueller's published API domains, with vendor field names to be confirmed from the developer documentation.</p>
+
+<h2>1. SAP Utilities entity model (AMI-relevant subset)</h2>
+<p>Two hierarchies meet at the installation: the commercial hierarchy from business partner to contract, and the technical hierarchy from connection object to register. AMI attributes hang on the device; AMI transactions produce meter reading documents, disconnection documents and AMI events. The point of delivery is the object SAP shares with the outside world.</p>
+<figure>
+<svg viewBox="0 0 1080 640" role="img" aria-label="SAP entity diagram: business partner owns contract accounts which own contracts; a contract points to an installation; connection object contains premises which contain installations; installation has device locations with installed devices; a device has registers; a point of delivery links installation and register to external systems; devices carry AMI attributes; meter reading documents, disconnection documents with orders, AMI events and service orders reference these master objects.">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-size="11.5">
+<text x="150" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="var(--s4)">COMMERCIAL</text>
+<text x="560" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="var(--s4)">TECHNICAL / DEVICE</text>
+<text x="920" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="var(--s4)">TRANSACTIONS</text>
+<!-- commercial -->
+<g fill="var(--s4-bg)" stroke="var(--s4)" stroke-width="1.2">
+<rect x="50" y="40" width="200" height="54"/><rect x="50" y="130" width="200" height="54"/><rect x="50" y="220" width="200" height="54"/>
+</g>
+<g font-weight="600" text-anchor="middle"><text x="150" y="60">Business Partner</text><text x="150" y="150">Contract Account</text><text x="150" y="240">Contract</text></g>
+<g fill="var(--ink-2)" font-size="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">
+<text x="150" y="78">BUT000 · PARTNER</text><text x="150" y="168">FKKVKP · VKONT</text><text x="150" y="258">EVER · VERTRAG → ANLAGE</text></g>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a1)"><line x1="150" y1="94" x2="150" y2="128"/><line x1="150" y1="184" x2="150" y2="218"/></g>
+<text x="160" y="114" font-size="10.5" fill="var(--ink-2)">1..n</text><text x="160" y="204" font-size="10.5" fill="var(--ink-2)">1..n</text>
+<!-- technical -->
+<g fill="var(--s4-bg)" stroke="var(--s4)" stroke-width="1.2">
+<rect x="320" y="40" width="200" height="54"/><rect x="320" y="130" width="200" height="54"/><rect x="320" y="220" width="200" height="54"/>
+<rect x="320" y="310" width="200" height="54"/><rect x="320" y="400" width="200" height="54"/><rect x="320" y="490" width="200" height="54"/>
+<rect x="580" y="220" width="200" height="54"/><rect x="580" y="400" width="200" height="70"/>
+</g>
+<g font-weight="600" text-anchor="middle">
+<text x="420" y="60">Connection Object</text><text x="420" y="150">Premise</text><text x="420" y="240">Installation</text>
+<text x="420" y="330">Device Location</text><text x="420" y="420">Device (meter)</text><text x="420" y="510">Register</text>
+<text x="680" y="240">Point of Delivery</text><text x="680" y="422">AMI attributes of device</text></g>
+<g fill="var(--ink-2)" font-size="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">
+<text x="420" y="78">EHAUISU · HAUS</text><text x="420" y="168">EVBS · VSTELLE</text><text x="420" y="258">EANL · ANLAGE (division)</text>
+<text x="420" y="348">EGPL · DEVLOC</text><text x="420" y="438">EQUI/EGERH · EQUNR · serial</text><text x="420" y="528">ETDZ · ZWNUMMER · unit · dials</text>
+<text x="680" y="258">EUITRANS · INT_UI · EXT_UI</text><text x="680" y="440">AMS = SENTRYX · AMICAG</text><text x="680" y="456">endpoint id · valve capable (VERIFY tbl)</text></g>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a1)">
+<line x1="420" y1="94" x2="420" y2="128"/><line x1="420" y1="184" x2="420" y2="218"/><line x1="420" y1="274" x2="420" y2="308"/>
+<line x1="420" y1="364" x2="420" y2="398"/><line x1="420" y1="454" x2="420" y2="488"/>
+<line x1="250" y1="247" x2="318" y2="247"/>
+<line x1="520" y1="247" x2="578" y2="247"/><line x1="520" y1="517" x2="640" y2="517"/><line x1="640" y1="517" x2="640" y2="276"/>
+<line x1="520" y1="427" x2="578" y2="427"/></g>
+<text x="284" y="241" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">bills</text>
+<text x="548" y="241" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">1..n</text>
+<text x="530" y="560" font-size="10.5" fill="var(--ink-2)">register ↔ POD (EUIINSTLN)</text>
+<text x="548" y="421" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">1:1</text>
+<!-- transactions -->
+<g fill="var(--panel)" stroke="currentColor" stroke-width="1.2">
+<rect x="800" y="40" width="250" height="60"/><rect x="800" y="130" width="250" height="74"/><rect x="800" y="234" width="250" height="60"/>
+<rect x="800" y="324" width="250" height="60"/><rect x="800" y="414" width="250" height="60"/></g>
+<g font-weight="600" text-anchor="middle">
+<text x="925" y="60">Meter Reading Document</text><text x="925" y="150">Disconnection Document</text><text x="925" y="254">AMI Event</text>
+<text x="925" y="344">Service Order</text><text x="925" y="434">AMI message log</text></g>
+<g fill="var(--ink-2)" font-size="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">
+<text x="925" y="78">EABLG order · EABL result</text><text x="925" y="94">ABLBELNR · ZWNUMMER · ZZ_VEE_*</text>
+<text x="925" y="168">EDISCDOC · DISCNO</text><text x="925" y="184">status 1/20/21/22/99</text><text x="925" y="198">EDISCACT order 26/27 · EDISCOBJ</text>
+<text x="925" y="272">EAMI* (VERIFY) · ISU_AMIEVT</text><text x="925" y="288">category · severity · device · ts</text>
+<text x="925" y="362">AUFK / QMEL → Clevest</text><text x="925" y="452">service comm. monitor · msg id</text></g>
+<g stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#a1)">
+<line x1="798" y1="70" x2="782" y2="70"/><line x1="782" y1="70" x2="782" y2="517"/><line x1="782" y1="517" x2="522" y2="517"/><line x1="798" y1="167" x2="790" y2="167"/><line x1="790" y1="167" x2="790" y2="427"/><line x1="790" y1="427" x2="782" y2="427"/><line x1="798" y1="264" x2="790" y2="264"/><line x1="798" y1="354" x2="790" y2="354"/><line x1="790" y1="354" x2="790" y2="340"/><line x1="790" y1="340" x2="522" y2="340"/></g>
+<text x="790" y="120" font-size="10.5" fill="var(--ink-2)" text-anchor="end">result per register</text>
+<text x="790" y="318" font-size="10.5" fill="var(--ink-2)" text-anchor="end">order / event → device</text>
+<!-- boundary marker -->
+<rect x="580" y="500" width="200" height="54" fill="var(--btp-bg)" stroke="var(--btp)" stroke-width="1.4"/>
+<text x="680" y="521" text-anchor="middle" font-weight="600" fill="var(--btp)">Shared with Sentryx</text>
+<text x="680" y="539" text-anchor="middle" font-size="10" fill="var(--ink-2)">POD ext id · serial · endpoint id</text>
+<g stroke="var(--btp)" stroke-width="1.3" marker-end="url(#a1)"><line x1="680" y1="498" x2="680" y2="472"/><line x1="720" y1="498" x2="720" y2="276"/></g>
+<text x="60" y="600" font-size="11" fill="var(--ink-2)">Solid arrows: composition / ownership (parent → child, cardinality where it matters). Dashed: transaction references master data.</text>
+<text x="60" y="618" font-size="11" fill="var(--ink-2)">Table names are classic IS-U; S/4HANA keeps them. AMI attribute storage and AMI event tables must be confirmed per release (VERIFY).</text>
+</g></svg>
+<figcaption>Figure 1 · SAP side. The contract bills an installation; the installation holds the installed device through the device location; registers carry the readings. The point of delivery with its external id, the device serial and the AMI endpoint id are the three identifiers that leave SAP.</figcaption>
+</figure>
+
+<h2>2. Mueller Sentryx entity model</h2>
+<p>Sentryx is organised around the endpoint that talks to the network and the meter it is attached to. Service location is a reference, not a customer record. Interval and register reads, commands, events, groups and district metered areas hang off the meter or endpoint. Field names below are the canonical names used in the integration design; Mueller's API names are to be confirmed.</p>
+<figure>
+<svg viewBox="0 0 1080 560" role="img" aria-label="Sentryx entity diagram: a service location has meters; a meter has one endpoint or node and one or more channels; channels produce interval reads and register reads; the endpoint has communication status, network path to collectors and repeaters, commands with a status lifecycle, and events or alarms; meters belong to groups and district metered areas; pressure sensors are separate devices with time series.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-size="11.5">
+<g fill="var(--mu-bg)" stroke="var(--mu)" stroke-width="1.2">
+<rect x="50" y="40" width="210" height="60"/><rect x="50" y="150" width="210" height="70"/><rect x="50" y="270" width="210" height="60"/>
+<rect x="330" y="150" width="210" height="80"/><rect x="330" y="270" width="210" height="60"/><rect x="330" y="370" width="210" height="60"/>
+<rect x="610" y="150" width="210" height="80"/><rect x="610" y="270" width="210" height="70"/><rect x="610" y="380" width="210" height="60"/>
+<rect x="880" y="150" width="170" height="60"/><rect x="880" y="270" width="170" height="60"/><rect x="880" y="380" width="170" height="60"/>
+<rect x="50" y="380" width="210" height="60"/></g>
+<g font-weight="600" text-anchor="middle">
+<text x="155" y="60">Service Location</text><text x="155" y="170">Meter</text><text x="155" y="290">Channel / Register</text>
+<text x="435" y="170">Endpoint (Mi.Net node)</text><text x="435" y="290">Interval Read</text><text x="435" y="390">Register Read</text>
+<text x="715" y="170">Command</text><text x="715" y="290">Event / Alarm</text><text x="715" y="400">Communication Status</text>
+<text x="965" y="170">Group</text><text x="965" y="290">DMA</text><text x="965" y="400">Collector / Repeater</text>
+<text x="155" y="400">Pressure Sensor</text></g>
+<g fill="var(--ink-2)" font-size="10.5" text-anchor="middle" font-family="IBM Plex Mono,monospace">
+<text x="155" y="78">servicePointRef · address</text><text x="155" y="94">accountRef (SAP VKONT)</text>
+<text x="155" y="188">meterId=serial · model · size</text><text x="155" y="204">valveCapable · valveState</text>
+<text x="155" y="308">channelId · unit · dials · type</text>
+<text x="435" y="188">endpointId · firmware · battery</text><text x="435" y="204">lastCommTs · networkPath</text><text x="435" y="220">storedDays (≤511)</text>
+<text x="435" y="308">ts · value · quality</text>
+<text x="435" y="408">ts 00:00 · reading · quality</text>
+<text x="715" y="188">commandId · type · state</text><text x="715" y="204">requested · actual state</text><text x="715" y="220">correlationRef (SAP doc)</text>
+<text x="715" y="308">eventId · code · severity · ts</text><text x="715" y="324">clearedTs · attributes</text>
+<text x="715" y="418">status · lastHeard · rssi</text>
+<text x="965" y="188">groupId · members</text><text x="965" y="308">dmaId · inflow meters</text><text x="965" y="418">id · status · backhaul</text>
+<text x="155" y="418">sensorId · ts · pressure</text></g>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a2)">
+<line x1="155" y1="100" x2="155" y2="148"/><line x1="155" y1="220" x2="155" y2="268"/>
+<line x1="260" y1="185" x2="328" y2="185"/><line x1="260" y1="300" x2="328" y2="300"/><line x1="260" y1="310" x2="300" y2="310"/><line x1="300" y1="310" x2="300" y2="400"/><line x1="300" y1="400" x2="328" y2="400"/>
+<line x1="540" y1="185" x2="608" y2="185"/><line x1="540" y1="200" x2="580" y2="200"/><line x1="580" y1="200" x2="580" y2="305"/><line x1="580" y1="305" x2="608" y2="305"/>
+<line x1="580" y1="305" x2="580" y2="410"/><line x1="580" y1="410" x2="608" y2="410"/>
+<line x1="820" y1="185" x2="878" y2="185"/><line x1="820" y1="200" x2="850" y2="200"/><line x1="850" y1="200" x2="850" y2="300"/><line x1="850" y1="300" x2="878" y2="300"/>
+<line x1="820" y1="410" x2="878" y2="410"/></g>
+<text x="165" y="128" font-size="10.5" fill="var(--ink-2)">1..n</text><text x="165" y="248" font-size="10.5" fill="var(--ink-2)">1..n</text>
+<text x="294" y="179" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">1:1</text>
+<text x="294" y="294" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">24/day</text>
+<text x="574" y="179" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">n</text>
+<text x="849" y="179" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">n:m</text>
+<text x="849" y="404" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">path</text>
+<rect x="330" y="470" width="490" height="54" fill="var(--btp-bg)" stroke="var(--btp)" stroke-width="1.4"/>
+<text x="575" y="491" text-anchor="middle" font-weight="600" fill="var(--btp)">Exposed to SAP through BTP</text>
+<text x="575" y="509" text-anchor="middle" font-size="10" fill="var(--ink-2)">meterId · endpointId · servicePointRef · register reads · command results · events · comm status</text>
+<text x="60" y="548" font-size="11" fill="var(--ink-2)">Interval reads, groups, DMA, pressure and network path stay in Sentryx and the analytics platform; SAP never stores them.</text>
+</g></svg>
+<figcaption>Figure 2 · Sentryx side. The endpoint is the network identity; the meter is the measurement identity; the service location is only a reference back to SAP. Everything in the amber box crosses to SAP; everything else stays operational.</figcaption>
+</figure>
+
+<h2>3. Identifier crosswalk</h2>
+<p>Three identifiers bind the two models. SAP owns two of them and Mueller owns one. Every message crossing BTP carries at least two, and the integration layer rejects any message whose identifiers do not agree with the crosswalk cached from the last reconciliation.</p>
+<figure>
+<svg viewBox="0 0 1080 300" role="img" aria-label="Crosswalk diagram: SAP device with serial and endpoint id maps one to one to Sentryx meter and endpoint; SAP register maps to Sentryx channel; SAP point of delivery external id maps to Sentryx service point reference; SAP contract account maps to Sentryx account reference used by the portal; BTP validates the mapping on every message.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-size="11.5">
+<text x="180" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="var(--s4)">SAP (owner of business ids)</text>
+<text x="900" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="var(--mu)">SENTRYX (owner of network ids)</text>
+<text x="540" y="26" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="var(--btp)">BTP CROSSWALK CACHE</text>
+<g fill="var(--s4-bg)" stroke="var(--s4)" stroke-width="1.2"><rect x="60" y="44" width="240" height="46"/><rect x="60" y="104" width="240" height="46"/><rect x="60" y="164" width="240" height="46"/><rect x="60" y="224" width="240" height="46"/></g>
+<g fill="var(--mu-bg)" stroke="var(--mu)" stroke-width="1.2"><rect x="780" y="44" width="240" height="46"/><rect x="780" y="104" width="240" height="46"/><rect x="780" y="164" width="240" height="46"/><rect x="780" y="224" width="240" height="46"/></g>
+<rect x="400" y="44" width="280" height="226" fill="var(--btp-bg)" stroke="var(--btp)" stroke-width="1.4"/>
+<g font-weight="600"><text x="72" y="63">Device</text><text x="72" y="123">Register</text><text x="72" y="183">Point of Delivery</text><text x="72" y="243">Contract Account</text>
+<text x="792" y="63">Meter + Endpoint</text><text x="792" y="123">Channel</text><text x="792" y="183">Service Location</text><text x="792" y="243">Account reference</text></g>
+<g fill="var(--ink-2)" font-size="10.5" font-family="IBM Plex Mono,monospace">
+<text x="72" y="80">serial · EQUNR · AMI endpoint id</text><text x="72" y="140">ZWNUMMER · unit · dials</text><text x="72" y="200">EXT_UI (external POD id)</text><text x="72" y="260">VKONT (portal only)</text>
+<text x="792" y="80">meterId = serial · endpointId</text><text x="792" y="140">channelId (per meter)</text><text x="792" y="200">servicePointRef = EXT_UI</text><text x="792" y="260">accountRef = VKONT</text></g>
+<g font-size="10.5" fill="var(--ink)"><text x="412" y="70">serial ↔ meterId ↔ endpointId ↔ EQUNR</text><text x="412" y="130">EQUNR + ZWNUMMER ↔ meterId + channelId</text><text x="412" y="190">EXT_UI ↔ servicePointRef</text><text x="412" y="250">VKONT ↔ accountRef (from SAP, read-only)</text></g>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a3)" marker-start="url(#a3)">
+<line x1="302" y1="67" x2="398" y2="67"/><line x1="682" y1="67" x2="778" y2="67"/><line x1="302" y1="127" x2="398" y2="127"/><line x1="682" y1="127" x2="778" y2="127"/>
+<line x1="302" y1="187" x2="398" y2="187"/><line x1="682" y1="187" x2="778" y2="187"/></g>
+<g stroke="currentColor" stroke-width="1.3" marker-end="url(#a3)"><line x1="302" y1="247" x2="398" y2="247"/><line x1="682" y1="247" x2="778" y2="247"/></g>
+<text x="540" y="292" text-anchor="middle" font-size="11" fill="var(--ink-2)">Rebuilt nightly by the reconciliation job; validated on every inbound and outbound message; mismatches quarantined and raised as master-data cases.</text>
+</g></svg>
+<figcaption>Figure 3 · The crosswalk. Endpoint id is the only Mueller-owned key SAP stores; POD external id is the only SAP-owned key Sentryx stores. Serial number is shared by construction.</figcaption>
+</figure>
+<div class="legend"><span><i class="sw s4"></i>SAP-owned</span><span><i class="sw mu"></i>Sentryx-owned</span><span><i class="sw btp"></i>integration layer</span></div>
+
+<h2>4. SAP entity catalogue</h2>
+<div class="tbl"><table>
+<thead><tr><th>Entity</th><th>Table · key</th><th>AMI-relevant attributes</th><th>Created / changed by</th><th>Shared with Sentryx</th></tr></thead>
+<tbody>
+<tr><td>Business partner</td><td><code>BUT000 · PARTNER</code></td><td>Name, contact preferences (portal, alerts)</td><td>Customer service, move-in</td><td>No (PII never on the AMI path)</td></tr>
+<tr><td>Contract account</td><td><code>FKKVKP · VKONT</code></td><td>Dunning procedure, disconnection eligibility flags, protected-customer flag, opt-out flag</td><td>Customer service, dunning</td><td>Account reference to portal only</td></tr>
+<tr><td>Contract</td><td><code>EVER · VERTRAG</code></td><td>Move-in/out dates, installation</td><td>Move-in/out</td><td>No</td></tr>
+<tr><td>Connection object / premise</td><td><code>EHAUISU · HAUS</code> / <code>EVBS · VSTELLE</code></td><td>Address, premise type (special handling), GPS</td><td>Master data</td><td>Address via service location reference</td></tr>
+<tr><td>Installation</td><td><code>EANL · ANLAGE</code></td><td>Division (water), rate category, facts: vacancy, irrigation, medical/critical, disconnect lock</td><td>Master data, move-in/out</td><td>No (facts drive eligibility in SAP)</td></tr>
+<tr><td>Point of delivery</td><td><code>EUITRANS · INT_UI / EXT_UI</code>; <code>EUIINSTLN</code> link</td><td>External id, installation and register links (measurement task)</td><td>Installation; POD external id notification</td><td><span class="k">Yes – EXT_UI</span></td></tr>
+<tr><td>Device location</td><td><code>EGPL · DEVLOC</code></td><td>Location in premise, access notes</td><td>Device management</td><td>Location notification</td></tr>
+<tr><td>Device (meter)</td><td><code>EQUI · EQUNR</code>; <code>EGERH</code> / <code>EGERS</code> history</td><td>Serial, device category, size, install date, device status, disconnection status</td><td>EG01 create, EG31 install, EG32 remove, EG34 replace</td><td><span class="k">Yes – serial, status</span></td></tr>
+<tr><td>Device AMI attributes</td><td>AMI device attribute table (VERIFY per release)</td><td>AMS = SENTRYX, capability group (WATER_RDM / WATER_RD / WATER_CELL), endpoint id, AMI status (registered, active, disconnected), valve capable</td><td>BAdI ISU_AMI_DM defaults; registered notification</td><td><span class="k">Yes – endpoint id</span></td></tr>
+<tr><td>Register</td><td><code>ETDZ · ZWNUMMER</code> (+ <code>EZWG</code> group)</td><td>Register type, unit GAL/CCF, dials, decimals, billing relevance, CT factor</td><td>Device category / register group</td><td><span class="k">Yes – as channel</span></td></tr>
+<tr><td>Meter reading order</td><td><code>EABLG · ABLBELNR</code></td><td>Scheduled read date, reason (periodic, on-demand, final, install), AMI order flag</td><td>Portion scheduling, on-demand, move-out</td><td>Yes – order sent</td></tr>
+<tr><td>Meter reading result</td><td><code>EABL · ABLBELNR + ZWNUMMER</code> + append <code>ZAEABL_VEE</code></td><td>Reading, timestamp, type (actual/estimated), plausibility, MDUS status and flags, VEE status Z0–Z7, case</td><td>Result upload; validation; correction EL27</td><td>Corrected reads sent back</td></tr>
+<tr><td>Disconnection document</td><td><code>EDISCDOC · DISCNO</code></td><td>Reference object, reason (DUNN, MOVEOUT, CUSTREQ, EMERG, MAINT), status 1/20/21/22/99, notification required</td><td>Dunning run, workflow, move-out</td><td>Document number as correlation id</td></tr>
+<tr><td>Disconnection / reconnection order and entry</td><td><code>EDISCACT</code>, <code>EDISCOBJ</code></td><td>Order type, planned date, status 26 requested / 27 executed, confirmation code 10/20, entry date, reading, charge</td><td>Order creation, EAMIDISCSEND01, confirmation</td><td>Order id in command; result from command</td></tr>
+<tr><td>AMI event</td><td>AMI event tables (VERIFY), number range <code>ISU_AMIEVT</code></td><td>Category, severity, device, timestamp, action taken; normalised copy in <code>ZEDM_VEE_EVENT</code></td><td>Event bulk create</td><td>Event source</td></tr>
+<tr><td>BPEM case</td><td><code>EMMA_CASE</code> + <code>ZAEMMA_CASE_VEE</code></td><td>Category, device, rule, AI status</td><td>Case creation from logs</td><td>No</td></tr>
+<tr><td>Service order / notification</td><td><code>AUFK</code> / <code>QMEL</code></td><td>Order type (remote failed, meter silent, tamper, replacement), device, AMI context in long text</td><td>Fallback rules; Clevest completion</td><td>Valve state after manual work</td></tr>
+</tbody></table></div>
+
+<h2>5. Sentryx entity catalogue</h2>
+<div class="tbl"><table>
+<thead><tr><th>Entity</th><th>Key</th><th>Attributes (canonical names)</th><th>API domain</th><th>Retention / volume</th></tr></thead>
+<tbody>
+<tr><td>Service location</td><td>servicePointRef (= SAP EXT_UI)</td><td>Address, GPS, accountRef, status</td><td>Installation</td><td>Master</td></tr>
+<tr><td>Meter</td><td>meterId (= serial)</td><td>Model, size, type, installDate, operationalStatus, valveCapable, valveState (OPEN/CLOSED/UNKNOWN/TRANSITION), currentRegister, lastReadTs, sapDeviceRef</td><td>Installation, Device Control</td><td>Master; 133,500</td></tr>
+<tr><td>Endpoint / node</td><td>endpointId</td><td>Node type (Mi.Net, cellular), firmware, batteryStatus, lastCommTs, commStatus, networkPath (collector, repeater), storedDays</td><td>Networking</td><td>Master; 1:1 with meter</td></tr>
+<tr><td>Channel</td><td>meterId + channelId</td><td>Unit, dials, channel type (consumption, reverse, demand), intervalMinutes 60</td><td>Consumption</td><td>Master</td></tr>
+<tr><td>Interval read</td><td>channel + ts</td><td>Value, quality (VALID/ESTIMATED/BACKFILLED/MISSING), flags</td><td>Consumption</td><td>3.2 M/day; ≥ 13 months online (VERIFY)</td></tr>
+<tr><td>Register read</td><td>channel + ts</td><td>Reading at 00:00 local (MNRR) or on demand, quality, readType, sourceCommand</td><td>Billing, Consumption</td><td>133,500/day</td></tr>
+<tr><td>Command</td><td>commandId</td><td>Type (DISCONNECT/RECONNECT/READ/PING), state (QUEUED/SENT/ACK/COMPLETED/FAILED/TIMEOUT), requestedState, actualState, correlationRef, requestedBy, timestamps, failureCode</td><td>Device Control</td><td>History ≥ 7 years for valve commands (contractual, VERIFY)</td></tr>
+<tr><td>Event / alarm</td><td>eventId</td><td>Vendor code, category, severity, ts, clearedTs, attributes (flow rate, duration, phase)</td><td>Networking, Consumption analytics</td><td>~2,000/day; storm 100 k</td></tr>
+<tr><td>Communication status</td><td>endpointId</td><td>Status, lastHeard, successRate, rssi</td><td>Networking</td><td>Current + history</td></tr>
+<tr><td>Group</td><td>groupId</td><td>Name, purpose, member meters</td><td>Groups</td><td>Master</td></tr>
+<tr><td>District metered area</td><td>dmaId</td><td>Inflow meters, member meters, aggregated consumption, water balance</td><td>DMA</td><td>Analytics</td></tr>
+<tr><td>Collector / repeater</td><td>deviceId</td><td>Status, location, backhaul, served endpoints</td><td>Networking</td><td>34 + ~100</td></tr>
+<tr><td>Pressure sensor</td><td>sensorId</td><td>ts, pressure, thresholds, DMA association</td><td>Water Pressure</td><td>Analytics</td></tr>
+</tbody></table></div>
+
+<h2>6. Field-level mapping across the integration</h2>
+<div class="tbl"><table>
+<thead><tr><th>Canonical message</th><th>SAP source / target</th><th>Sentryx source / target</th><th>Direction</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>MeterMasterData.meterSerial</td><td>Device serial (EQUI / EGERH)</td><td>Meter.meterId</td><td>SAP → Sentryx</td><td>Immutable; equality is the join</td></tr>
+<tr><td>MeterMasterData.sapDeviceNo</td><td>EQUNR</td><td>Meter.sapDeviceRef</td><td>SAP → Sentryx</td><td>Stored for reconciliation only</td></tr>
+<tr><td>MeterMasterData.endpointId</td><td>Device AMI attribute endpoint id</td><td>Endpoint.endpointId</td><td>Sentryx → SAP on registration; SAP → Sentryx on create if pre-paired</td><td>1:1 with meter at any point in time; replacement retires the old pair</td></tr>
+<tr><td>MeterMasterData.podExternalId</td><td>EUITRANS.EXT_UI</td><td>ServiceLocation.servicePointRef</td><td>SAP → Sentryx</td><td>Set at installation; changes on device move only</td></tr>
+<tr><td>MeterMasterData.capabilities[]</td><td>AMI capability group</td><td>Meter.valveCapable, node type</td><td>Both (SAP default, Sentryx confirms)</td><td>Mismatch → master data case</td></tr>
+<tr><td>MeterMasterData.status</td><td>Device status, AMI status, disconnection status</td><td>Meter.operationalStatus, valveState</td><td>Both</td><td>Reconciled nightly; valve state disagreement is priority 1</td></tr>
+<tr><td>MeterReadResult.channel</td><td>ZWNUMMER</td><td>Channel.channelId</td><td>Sentryx → SAP</td><td>Mapped through register ↔ channel table built at installation</td></tr>
+<tr><td>MeterReadResult.readTs / readingValue / unit</td><td>EABL ADAT, ATIM, V_ZWSTAND, unit from ETDZ</td><td>RegisterRead.ts, reading, unit</td><td>Sentryx → SAP</td><td>UTC → plant local; unit must equal register unit (GAL vs CCF conversion rejected, not converted)</td></tr>
+<tr><td>MeterReadResult.readType / quality</td><td>Reading type (actual, estimated), MDUS status and flags (append)</td><td>RegisterRead.readType, quality</td><td>Sentryx → SAP</td><td>ESTIMATED/BACKFILLED posted as estimated; CORRUPT rejected</td></tr>
+<tr><td>ServiceCommand.correlationId</td><td>EDISCDOC.DISCNO + order id; or MR order id</td><td>Command.correlationRef</td><td>SAP → Sentryx</td><td>Idempotency key in BTP</td></tr>
+<tr><td>ServiceCommand.commandType / reasonCode</td><td>Category code 1 disconnect, 2 reconnect; disconnection reason</td><td>Command.type, requestedState</td><td>SAP → Sentryx</td><td>Reason carried for audit only</td></tr>
+<tr><td>ServiceCommandResult.state / actualValveState</td><td>Order status 26 → 27; confirmation result code; device disconnection status</td><td>Command.state, actualState</td><td>Sentryx → SAP</td><td>COMPLETED only maps to 27; TIMEOUT stays 26 with UNKNOWN</td></tr>
+<tr><td>MeterEvent.category / severity</td><td>AMI event type and category; ZEDM_VEE_EVENT normalised</td><td>Event.code, severity</td><td>Sentryx → SAP</td><td>Vendor code → category via mapping table; unmapped → case</td></tr>
+<tr><td>MeterEvent.attributes.flowRate / duration</td><td>BPEM case text, portal notification</td><td>Leak event attributes</td><td>Sentryx → SAP, SEW</td><td>Not stored as fields in SAP</td></tr>
+<tr><td>Communication status</td><td>Device state table (hold, last comm) in the VEE design</td><td>Endpoint.commStatus, lastCommTs</td><td>Sentryx → SAP (daily)</td><td>Drives no-communication events and command holds</td></tr>
+</tbody></table></div>
+
+<h2>7. Lifecycle and consistency rules</h2>
+<div class="grid2">
+<div class="box"><h3>Meter and endpoint</h3><p style="max-width:none">A meter has exactly one active endpoint. Replacement creates a new SAP device and a new Sentryx meter; the old endpoint is retired in Sentryx when SAP sends the change request with status retired. A node swap without meter change is a Sentryx-side change that must produce a master data changed event so SAP updates the endpoint id.</p></div>
+<div class="box"><h3>Register and channel</h3><p style="max-width:none">Register unit, dials and decimals in SAP must equal the channel definition in Sentryx; BTP compares them at installation and rejects reads whose unit does not match rather than converting. Reverse-flow and demand channels exist in Sentryx only unless SAP bills them.</p></div>
+<div class="box"><h3>Reads</h3><p style="max-width:none">Sentryx keeps the source reading; SAP keeps the validated business reading with its VEE status on the result row. A correction in SAP is sent back to Sentryx as a corrected read so that portal history and SAP agree. Hourly intervals never leave Sentryx except to the analytics platform.</p></div>
+<div class="box"><h3>Commands and valve state</h3><p style="max-width:none">Sentryx owns valve state. SAP stores the last confirmed state on the device and the order. A state change reported by Sentryx without a matching SAP order (manual field operation, customer valve) creates a reconciliation case; a state change made in the field through Clevest is notified to Sentryx by SAP.</p></div>
+<div class="box"><h3>Events</h3><p style="max-width:none">Sentryx owns the raw event; SAP stores the normalised subset that drives a business action. Clear events close SAP cases where configured. Storm suppression keeps events in Sentryx and produces one summary per collector in SAP.</p></div>
+<div class="box"><h3>Service location and customer</h3><p style="max-width:none">Sentryx holds only the POD external id and an account reference; no names or addresses beyond what the portal needs. Move-in and move-out change the SAP contract and, if needed, the valve state; they never change the Sentryx meter record.</p></div>
+</div>
+<div class="note"><strong>Invariant.</strong> Each attribute has one owner. The owner's value wins in reconciliation; the other side's copy is corrected, never the owner's. Where the design cannot tell which side is right (valve state versus order status), it raises a case rather than choosing.</div>
+
+<footer>Companion to the Sentryx–SAP End-to-End Integration Design v1.1. SAP table names are classic IS-U as carried into S/4HANA Utilities; AMI attribute and event tables, and all Mueller field names, are marked VERIFY until confirmed from release documentation and Mueller's developer guide.</footer>
+</main>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P9_1" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P9_1">
+    <participant id="pool_P9_1" name="Newport News Waterworks – 9.1 CSR letter request (13 letter types)" processRef="proc_P9_1"/>
+  </collaboration>
+  <process id="proc_P9_1" name="9.1 CSR letter request (13 letter types)" isExecutable="false">
+    <documentation>Correspondence history is standard (isu_c4c_v2_corresp_hist_get); requesting a letter is not – custom service to S/4 output management
+Fit to standard: Extension. Development / extension: SC-X01. Replaces legacy objects: #215, #304, #306–#315, #318, #319.
+SAP standard object / process: Correspondence history + letter request service
+BPD: BPD-08 Customer Communications and Self-Service · Process area: CS-17 Manage Customer Correspondence and Notifications · Owner: Customer Service</documentation>
+    <laneSet id="ls_P9_1">
+      <lane id="lane_P9_1_0" name="CSR">
+        <flowNodeRef>P9_1_start</flowNodeRef>
+        <flowNodeRef>P9_1_t1</flowNodeRef>
+        <flowNodeRef>P9_1_t2</flowNodeRef>
+        <flowNodeRef>P9_1_t3</flowNodeRef>
+        <flowNodeRef>P9_1_t4</flowNodeRef>
+        <flowNodeRef>P9_1_t5</flowNodeRef>
+        <flowNodeRef>P9_1_t6</flowNodeRef>
+        <flowNodeRef>P9_1_t7</flowNodeRef>
+        <flowNodeRef>P9_1_t12</flowNodeRef>
+        <flowNodeRef>P9_1_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_1_1" name="Back office">
+        <flowNodeRef>P9_1_t11</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_1_2" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P9_1_t8</flowNodeRef>
+        <flowNodeRef>P9_1_t9</flowNodeRef>
+        <flowNodeRef>P9_1_t10</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P9_1_start" name="Start"><outgoing>P9_1_f1</outgoing></startEvent>
+    <userTask id="P9_1_t1" name="10 Identify and verify the customer">
+      <documentation>Identify and verify the customer; confirm business partner, contract account and premise; System: SCv2; SAP object: Customer Hub</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f1</incoming><outgoing>P9_1_f2</outgoing>
+    </userTask>
+    <userTask id="P9_1_t2" name="20 Open Correspondence history to check whether the letter was already sent …">
+      <documentation>Open Correspondence history to check whether the letter was already sent recently; if so, offer a resend of the stored copy; System: SCv2; SAP object: isu_c4c_v2_corresp_hist_get; Resend uses the archived PDF, not a newly generated one</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f2</incoming><outgoing>P9_1_f3</outgoing>
+    </userTask>
+    <userTask id="P9_1_t3" name="30 Select 'Request letter' and choose one of the 13 letter types">
+      <documentation>Select 'Request letter' and choose one of the 13 letter types; the list is filtered by the account's situation (e.g. final bill letter only for moved-out accounts); System: SCv2; SAP object: Letter request action (custom service); Letter type list in CDD-05 / S/4 table [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f3</incoming><outgoing>P9_1_f4</outgoing>
+    </userTask>
+    <userTask id="P9_1_t4" name="40 Channel is defaulted from communication preferences">
+      <documentation>Channel is defaulted from communication preferences (e-mail if paperless / consent, otherwise US mail to the correspondence address); agent may override with a reason; System: SCv2; SAP object: Channel field; E-mail needs a stored, validated e-mail address</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f4</incoming><outgoing>P9_1_f5</outgoing>
+    </userTask>
+    <userTask id="P9_1_t5" name="50 Enter variable text where the letter type allows it">
+      <documentation>Enter variable text where the letter type allows it (free-text paragraph, amounts, dates); System: SCv2; SAP object: Letter request parameters; Only designated fields are editable; legal text is locked</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f5</incoming><outgoing>P9_1_f6</outgoing>
+    </userTask>
+    <userTask id="P9_1_t6" name="60 Preview the letter exactly as the customer will receive it">
+      <documentation>Preview the letter exactly as the customer will receive it; System: S/4HANA; SAP object: Output preview (PDF); Synchronous call via Integration Suite</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f6</incoming><outgoing>P9_1_f7</outgoing>
+    </userTask>
+    <userTask id="P9_1_t7" name="70 Submit; if the letter type requires approval">
+      <documentation>Submit; if the letter type requires approval (e.g. account history over 3 years, balance confirmation for third parties, waiver letters), it goes to the lead's approval queue; System: SCv2; SAP object: Case approval; Rejected letters return to the requester with a comment</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f7</incoming><outgoing>P9_1_f8</outgoing>
+    </userTask>
+    <serviceTask id="P9_1_t8" name="80 S/4 generates the document with output management, archives it and links it to …">
+      <documentation>S/4 generates the document with output management, archives it and links it to BP / CA / premise; System: S/4HANA; SAP object: Output management / archive</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_1_f8</incoming><outgoing>P9_1_f9</outgoing>
+    </serviceTask>
+    <serviceTask id="P9_1_t9" name="90 Document is routed by channel: print file to the print / mail vendor, e-mail …">
+      <documentation>Document is routed by channel: print file to the print / mail vendor, e-mail through the mail service, local print for counter customers; System: S/4HANA; SAP object: Output channel; Print vendor returns a daily control count</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_1_f9</incoming><outgoing>P9_1_f10</outgoing>
+    </serviceTask>
+    <serviceTask id="P9_1_t10" name="100 Customer contact is created in S/4 and the interaction appears on the SCv2 …">
+      <documentation>Customer contact is created in S/4 and the interaction appears on the SCv2 timeline with letter type, channel, user and date; System: S/4HANA; SAP object: Customer contact (BCONT) / interaction</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_1_f10</incoming><outgoing>P9_1_f11</outgoing>
+    </serviceTask>
+    <userTask id="P9_1_t11" name="110 Returned mail or e-mail bounce is recorded against the contact and raises a …">
+      <documentation>Returned mail or e-mail bounce is recorded against the contact and raises a task to update the address / e-mail; System: SCv2; SAP object: Task / BPEM; Bounce disables e-mail as default channel until corrected</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f11</incoming><outgoing>P9_1_f12</outgoing>
+    </userTask>
+    <userTask id="P9_1_t12" name="120 Close the interaction or case">
+      <documentation>Close the interaction or case; System: SCv2; SAP object: Case</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_1_f12</incoming><outgoing>P9_1_f13</outgoing>
+    </userTask>
+    <endEvent id="P9_1_end" name="End"><incoming>P9_1_f13</incoming></endEvent>
+    <sequenceFlow id="P9_1_f1" sourceRef="P9_1_start" targetRef="P9_1_t1"/>
+    <sequenceFlow id="P9_1_f2" sourceRef="P9_1_t1" targetRef="P9_1_t2"/>
+    <sequenceFlow id="P9_1_f3" sourceRef="P9_1_t2" targetRef="P9_1_t3"/>
+    <sequenceFlow id="P9_1_f4" sourceRef="P9_1_t3" targetRef="P9_1_t4"/>
+    <sequenceFlow id="P9_1_f5" sourceRef="P9_1_t4" targetRef="P9_1_t5"/>
+    <sequenceFlow id="P9_1_f6" sourceRef="P9_1_t5" targetRef="P9_1_t6"/>
+    <sequenceFlow id="P9_1_f7" sourceRef="P9_1_t6" targetRef="P9_1_t7"/>
+    <sequenceFlow id="P9_1_f8" sourceRef="P9_1_t7" targetRef="P9_1_t8"/>
+    <sequenceFlow id="P9_1_f9" sourceRef="P9_1_t8" targetRef="P9_1_t9"/>
+    <sequenceFlow id="P9_1_f10" sourceRef="P9_1_t9" targetRef="P9_1_t10"/>
+    <sequenceFlow id="P9_1_f11" sourceRef="P9_1_t10" targetRef="P9_1_t11"/>
+    <sequenceFlow id="P9_1_f12" sourceRef="P9_1_t11" targetRef="P9_1_t12"/>
+    <sequenceFlow id="P9_1_f13" sourceRef="P9_1_t12" targetRef="P9_1_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P9_1" name="9.1 CSR letter request (13 letter types)">
+    <bpmndi:BPMNPlane id="plane_P9_1" bpmnElement="collab_P9_1">
+      <bpmndi:BPMNShape id="pool_P9_1_di" bpmnElement="pool_P9_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="2260" height="360"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_1_0_di" bpmnElement="lane_P9_1_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_1_1_di" bpmnElement="lane_P9_1_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_1_2_di" bpmnElement="lane_P9_1_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="2230" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_start_di" bpmnElement="P9_1_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t1_di" bpmnElement="P9_1_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t2_di" bpmnElement="P9_1_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t3_di" bpmnElement="P9_1_t3"><dc:Bounds x="520" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t4_di" bpmnElement="P9_1_t4"><dc:Bounds x="685" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t5_di" bpmnElement="P9_1_t5"><dc:Bounds x="850" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t6_di" bpmnElement="P9_1_t6"><dc:Bounds x="1015" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t7_di" bpmnElement="P9_1_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t8_di" bpmnElement="P9_1_t8"><dc:Bounds x="1345" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t9_di" bpmnElement="P9_1_t9"><dc:Bounds x="1510" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t10_di" bpmnElement="P9_1_t10"><dc:Bounds x="1675" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t11_di" bpmnElement="P9_1_t11"><dc:Bounds x="1840" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_t12_di" bpmnElement="P9_1_t12"><dc:Bounds x="2005" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_1_end_di" bpmnElement="P9_1_end"><dc:Bounds x="2180" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P9_1_f1_di" bpmnElement="P9_1_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f2_di" bpmnElement="P9_1_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f3_di" bpmnElement="P9_1_f3"><di:waypoint x="475" y="60"/><di:waypoint x="520" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f4_di" bpmnElement="P9_1_f4"><di:waypoint x="640" y="60"/><di:waypoint x="685" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f5_di" bpmnElement="P9_1_f5"><di:waypoint x="805" y="60"/><di:waypoint x="850" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f6_di" bpmnElement="P9_1_f6"><di:waypoint x="970" y="60"/><di:waypoint x="1015" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f7_di" bpmnElement="P9_1_f7"><di:waypoint x="1135" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f8_di" bpmnElement="P9_1_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1322" y="60"/><di:waypoint x="1322" y="300"/><di:waypoint x="1345" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f9_di" bpmnElement="P9_1_f9"><di:waypoint x="1465" y="300"/><di:waypoint x="1510" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f10_di" bpmnElement="P9_1_f10"><di:waypoint x="1630" y="300"/><di:waypoint x="1675" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f11_di" bpmnElement="P9_1_f11"><di:waypoint x="1795" y="300"/><di:waypoint x="1818" y="300"/><di:waypoint x="1818" y="180"/><di:waypoint x="1840" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f12_di" bpmnElement="P9_1_f12"><di:waypoint x="1960" y="180"/><di:waypoint x="1982" y="180"/><di:waypoint x="1982" y="60"/><di:waypoint x="2005" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_1_f13_di" bpmnElement="P9_1_f13"><di:waypoint x="2125" y="60"/><di:waypoint x="2180" y="60"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

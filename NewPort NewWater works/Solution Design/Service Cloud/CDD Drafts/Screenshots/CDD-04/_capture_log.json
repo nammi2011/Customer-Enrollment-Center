@@ -1,0 +1,152 @@
+[
+ [
+  "S161",
+  "Case Types",
+  "ok",
+  "CDD-04_S161_Case_Types.png"
+ ],
+ [
+  "S162",
+  "Status Dictionary Entries",
+  "ok",
+  "CDD-04_S162_Status_Dictionary_Entries.png"
+ ],
+ [
+  "S163",
+  "Status Schemas",
+  "ok",
+  "CDD-04_S163_Status_Schemas.png"
+ ],
+ [
+  "S164",
+  "Party Schema",
+  "ok",
+  "CDD-04_S164_Party_Schema.png"
+ ],
+ [
+  "S165",
+  "Priorities",
+  "ok",
+  "CDD-04_S165_Priorities.png"
+ ],
+ [
+  "S166",
+  "Service Levels",
+  "ok",
+  "CDD-04_S166_Service_Levels.png"
+ ],
+ [
+  "S167",
+  "Service Level Determination",
+  "ok",
+  "CDD-04_S167_Service_Level_Determination.png"
+ ],
+ [
+  "S168",
+  "Case Routing to Employee",
+  "ok",
+  "CDD-04_S168_Case_Routing_to_Employee.png"
+ ],
+ [
+  "S169",
+  "Case Routing to Team",
+  "ok",
+  "CDD-04_S169_Case_Routing_to_Team.png"
+ ],
+ [
+  "S170",
+  "Form Determinations",
+  "ok",
+  "CDD-04_S170_Form_Determinations.png"
+ ],
+ [
+  "S171",
+  "Source",
+  "ok",
+  "CDD-04_S171_Source.png"
+ ],
+ [
+  "S172",
+  "Action Catalog",
+  "ok",
+  "CDD-04_S172_Action_Catalog.png"
+ ],
+ [
+  "S173",
+  "Number Range",
+  "ok",
+  "CDD-04_S173_Number_Range.png"
+ ],
+ [
+  "S174",
+  "Item Categories",
+  "ok",
+  "CDD-04_S174_Item_Categories.png"
+ ],
+ [
+  "S175",
+  "Case Auto Creation Monitoring",
+  "ok",
+  "CDD-04_S175_Case_Auto_Creation_Monitoring.png"
+ ],
+ [
+  "S176",
+  "Survey Categories",
+  "ok",
+  "CDD-04_S176_Survey_Categories.png"
+ ],
+ [
+  "S177",
+  "Question Categories",
+  "ok",
+  "CDD-04_S177_Question_Categories.png"
+ ],
+ [
+  "S178",
+  "Answer Categories",
+  "ok",
+  "CDD-04_S178_Answer_Categories.png"
+ ],
+ [
+  "S189",
+  "Catalog Definition",
+  "ok",
+  "CDD-04_S189_Catalog_Definition.png"
+ ],
+ [
+  "S191",
+  "Business Documents",
+  "ok",
+  "CDD-04_S191_Business_Documents.png"
+ ],
+ [
+  "S192",
+  "Business Document Integration",
+  "ok",
+  "CDD-04_S192_Business_Document_Integration.png"
+ ],
+ [
+  "S193",
+  "Document Extraction",
+  "ok",
+  "CDD-04_S193_Document_Extraction.png"
+ ],
+ [
+  "S194",
+  "Forms",
+  "ok",
+  "CDD-04_S194_Forms.png"
+ ],
+ [
+  "S195",
+  "Form Categories",
+  "ok",
+  "CDD-04_S195_Form_Categories.png"
+ ],
+ [
+  "S196",
+  "Form Integration",
+  "ok",
+  "CDD-04_S196_Form_Integration.png"
+ ]
+]

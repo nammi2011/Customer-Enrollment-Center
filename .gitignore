@@ -20,3 +20,19 @@ desktop.ini
 /Enrollment Center/enrollment-center-demo/
 # real customer extracts - never push
 /DER Programs/
+
+# NewPort NewWater works: only the generators (tools/) and the deliverables (Solution Design/) are tracked;
+# sample-reference material from other engagements, RFP inputs and delivery zips stay in OneDrive only
+/NewPort NewWater works/*
+!/NewPort NewWater works/tools/
+!/NewPort NewWater works/Solution Design/
+/NewPort NewWater works/**/*.zip
+/NewPort NewWater works/Solution Design/NNWW SCv2 Complete Delivery/
+/NewPort NewWater works/tools/_ai_media/
+/NewPort NewWater works/tools/_copy_media/
+__pycache__/
+# third-party material (vendor brochures, SAP guides, other organisations' documents) – reference only, not ours to publish
+/NewPort NewWater works/Solution Design/AMi Solution/AMI Delivery/3-vendor-material/
+/NewPort NewWater works/**/Solution Guide for SAP*
+/NewPort NewWater works/Solution Design/CX_NG_CSS_AgentConsole_SHIP_1.pdf
+/NewPort NewWater works/Solution Design/AMi Solution/AMI Delivery/2-mueller-reference/

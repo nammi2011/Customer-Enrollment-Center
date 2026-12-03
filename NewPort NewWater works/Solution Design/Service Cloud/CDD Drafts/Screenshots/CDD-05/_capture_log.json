@@ -1,0 +1,80 @@
+[
+ [
+  "S100",
+  "Autoflow",
+  "ok",
+  "CDD-05_S100_Autoflow.png"
+ ],
+ [
+  "S101",
+  "Approval",
+  "ok",
+  "CDD-05_S101_Approval.png"
+ ],
+ [
+  "S102",
+  "Feedback",
+  "ok",
+  "CDD-05_S102_Feedback.png"
+ ],
+ [
+  "S103",
+  "Extensibility Administration",
+  "ok",
+  "CDD-05_S103_Extensibility_Administration.png"
+ ],
+ [
+  "S104",
+  "Assignment Rules",
+  "ok",
+  "CDD-05_S104_Assignment_Rules.png"
+ ],
+ [
+  "S105",
+  "Page Layouts",
+  "ok",
+  "CDD-05_S105_Page_Layouts.png"
+ ],
+ [
+  "S106",
+  "Custom Logic Administration",
+  "ok",
+  "CDD-05_S106_Custom_Logic_Administration.png"
+ ],
+ [
+  "S107",
+  "Custom Code Lists",
+  "ok",
+  "CDD-05_S107_Custom_Code_Lists.png"
+ ],
+ [
+  "S108",
+  "Code List Restrictions",
+  "ok",
+  "CDD-05_S108_Code_List_Restrictions.png"
+ ],
+ [
+  "S109",
+  "Mashup Authoring",
+  "ok",
+  "CDD-05_S109_Mashup_Authoring.png"
+ ],
+ [
+  "S110",
+  "Custom Services",
+  "ok",
+  "CDD-05_S110_Custom_Services.png"
+ ],
+ [
+  "S111",
+  "Work Center Sequence",
+  "ok",
+  "CDD-05_S111_Work_Center_Sequence.png"
+ ],
+ [
+  "S112",
+  "Language Adaptation",
+  "ok",
+  "CDD-05_S112_Language_Adaptation.png"
+ ]
+]

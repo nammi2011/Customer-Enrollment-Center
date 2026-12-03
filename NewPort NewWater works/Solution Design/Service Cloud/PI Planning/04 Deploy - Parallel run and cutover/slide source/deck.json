@@ -1,0 +1,59 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:59:02Z"
+ },
+ "title": "NNWW SCv2 Deploy Increment Planning",
+ "order": [
+  "cover",
+  "agenda",
+  "roadmap",
+  "glance",
+  "objectives",
+  "uncommitted",
+  "sprints",
+  "parallel",
+  "training",
+  "cutover",
+  "runsheet",
+  "gonogo",
+  "config",
+  "dmn",
+  "journeys",
+  "value",
+  "rollback",
+  "hypercare",
+  "teams",
+  "deps",
+  "risks",
+  "calendar",
+  "vote"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context: from accepted solution to live operation",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Objectives, sprints, parallel run and training",
+   "start": "objectives"
+  },
+  "s3": {
+   "description": "Cutover, go / no-go, rollback and hypercare",
+   "start": "cutover"
+  },
+  "s4": {
+   "description": "Teams, dependencies, risks and commitment",
+   "start": "teams"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

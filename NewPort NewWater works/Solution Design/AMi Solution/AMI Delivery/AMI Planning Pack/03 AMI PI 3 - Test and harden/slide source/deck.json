@@ -1,0 +1,58 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:55:45Z"
+ },
+ "title": "NNWW AMI PI 3 Planning",
+ "order": [
+  "cover",
+  "agenda",
+  "roadmap",
+  "glance",
+  "arch",
+  "objectives",
+  "uncommitted",
+  "goals",
+  "levels1",
+  "levels2",
+  "e2e1",
+  "e2e2",
+  "e2e3",
+  "e2e4",
+  "uat",
+  "decisions",
+  "dmn",
+  "journeys",
+  "value",
+  "workshops",
+  "risks",
+  "vote"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context: where the AMI PI 3 sits and what it covers",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Objectives and sprint goals",
+   "start": "objectives"
+  },
+  "s3": {
+   "description": "Backlog, tests or cutover detail for this increment",
+   "start": "levels1"
+  },
+  "s4": {
+   "description": "Workshops, risks and commitment",
+   "start": "workshops"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

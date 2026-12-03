@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D03" name="D03 Remote disconnection routing" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D03" name="Remote disconnection routing">
+    <description>NNWW – Remote disconnection routing. Implemented in: S/4HANA AMI disconnection eligibility checks and remote-eligible reasons. Source: CDD-A04. Used by processes A3.1, A3.2, A3.5, A3.6, A3.7, 7.6. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D03_dt" hitPolicy="FIRST">
+      <input id="D03_in0" label="Disconnection reason"><inputExpression id="D03_ie0" typeRef="string"><text>reason</text></inputExpression></input>
+      <input id="D03_in1" label="Supply guarantee set"><inputExpression id="D03_ie1" typeRef="boolean"><text>supplyGuarantee</text></inputExpression></input>
+      <input id="D03_in2" label="Installation type"><inputExpression id="D03_ie2" typeRef="string"><text>installationType</text></inputExpression></input>
+      <input id="D03_in3" label="Premise type"><inputExpression id="D03_ie3" typeRef="string"><text>premiseType</text></inputExpression></input>
+      <input id="D03_in4" label="Valve capability"><inputExpression id="D03_ie4" typeRef="boolean"><text>valveCapability</text></inputExpression></input>
+      <input id="D03_in5" label="Command hold on device"><inputExpression id="D03_ie5" typeRef="boolean"><text>commandHold</text></inputExpression></input>
+      <input id="D03_in6" label="Open Clevest order"><inputExpression id="D03_ie6" typeRef="boolean"><text>openFieldOrder</text></inputExpression></input>
+      <input id="D03_in7" label="Weather block active"><inputExpression id="D03_ie7" typeRef="boolean"><text>weatherBlock</text></inputExpression></input>
+      <output id="D03_out0" label="Route" name="route" typeRef="string"/>
+      <output id="D03_out1" label="Note" name="note" typeRef="string"/>
+      <rule id="D03_r1">
+        <inputEntry id="D03_r1_i0"><text>"04","05","06"</text></inputEntry>
+        <inputEntry id="D03_r1_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r1_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r1_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r1_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r1_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r1_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r1_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r1_o0"><text>"Field"</text></outputEntry>
+        <outputEntry id="D03_r1_o1"><text>"Tamper, safety or backflow: field only"</text></outputEntry>
+      </rule>
+      <rule id="D03_r2">
+        <inputEntry id="D03_r2_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r2_i1"><text>true</text></inputEntry>
+        <inputEntry id="D03_r2_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r2_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r2_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r2_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r2_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r2_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r2_o0"><text>"Field review"</text></outputEntry>
+        <outputEntry id="D03_r2_o1"><text>"Supply guarantee reason set"</text></outputEntry>
+      </rule>
+      <rule id="D03_r3">
+        <inputEntry id="D03_r3_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r3_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r3_i2"><text>"FIR","HYD"</text></inputEntry>
+        <inputEntry id="D03_r3_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r3_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r3_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r3_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r3_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r3_o0"><text>"Excluded"</text></outputEntry>
+        <outputEntry id="D03_r3_o1"><text>"Fire line or hydrant"</text></outputEntry>
+      </rule>
+      <rule id="D03_r4">
+        <inputEntry id="D03_r4_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r4_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r4_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r4_i3"><text>"MFM"</text></inputEntry>
+        <inputEntry id="D03_r4_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r4_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r4_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r4_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r4_o0"><text>"Excluded"</text></outputEntry>
+        <outputEntry id="D03_r4_o1"><text>"Master-metered premise: tenant protection"</text></outputEntry>
+      </rule>
+      <rule id="D03_r5">
+        <inputEntry id="D03_r5_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r5_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r5_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r5_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r5_i4"><text>false</text></inputEntry>
+        <inputEntry id="D03_r5_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r5_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r5_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r5_o0"><text>"Field"</text></outputEntry>
+        <outputEntry id="D03_r5_o1"><text>"Device has no valve capability"</text></outputEntry>
+      </rule>
+      <rule id="D03_r6">
+        <inputEntry id="D03_r6_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r6_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r6_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r6_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r6_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r6_i5"><text>true</text></inputEntry>
+        <inputEntry id="D03_r6_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r6_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r6_o0"><text>"Skip and re-date"</text></outputEntry>
+        <outputEntry id="D03_r6_o1"><text>"Command hold on device"</text></outputEntry>
+      </rule>
+      <rule id="D03_r7">
+        <inputEntry id="D03_r7_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r7_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r7_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r7_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r7_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r7_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r7_i6"><text>true</text></inputEntry>
+        <inputEntry id="D03_r7_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r7_o0"><text>"Skip"</text></outputEntry>
+        <outputEntry id="D03_r7_o1"><text>"Open field order on installation"</text></outputEntry>
+      </rule>
+      <rule id="D03_r8">
+        <inputEntry id="D03_r8_i0"><text>"01"</text></inputEntry>
+        <inputEntry id="D03_r8_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r8_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r8_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r8_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r8_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r8_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r8_i7"><text>true</text></inputEntry>
+        <outputEntry id="D03_r8_o0"><text>"Re-date"</text></outputEntry>
+        <outputEntry id="D03_r8_o1"><text>"Freeze (32 °F or below) or heat advisory, to confirm"</text></outputEntry>
+      </rule>
+      <rule id="D03_r9">
+        <inputEntry id="D03_r9_i0"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i1"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i2"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i3"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i4"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i5"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i6"><text>-</text></inputEntry>
+        <inputEntry id="D03_r9_i7"><text>-</text></inputEntry>
+        <outputEntry id="D03_r9_o0"><text>"Remote"</text></outputEntry>
+        <outputEntry id="D03_r9_o1"><text>"Send remote disconnect command"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

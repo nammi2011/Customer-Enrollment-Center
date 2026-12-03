@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA2_1" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA2_1">
+    <participant id="pool_PA2_1" name="Newport News Waterworks – A2.1 Daily midnight register reads (MNRR)" processRef="proc_PA2_1"/>
+  </collaboration>
+  <process id="proc_PA2_1" name="A2.1 Daily midnight register reads (MNRR)" isExecutable="false">
+    <documentation>Sentryx daily export for 133,500 meters by 06:00 → MeterReadingDocumentERPResultBulkCreateRequest_In; standard validation; FEH MRDOC002
+Fit to standard: Extension. Development / extension: AM-I02, AM-E05, AM-E02. Replaces legacy objects: #1, #2.
+SAP standard object / process: MR result bulk create _In; MR monitoring
+BPD: AMI-BPD-02 AMI Meter Reading and Validation · Process area: A2 Meter Reading and Validation · Owner: Metering &amp; AMI</documentation>
+    <laneSet id="ls_PA2_1">
+      <lane id="lane_PA2_1_0" name="AMI operations">
+        <flowNodeRef>PA2_1_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_PA2_1_1" name="SAP Integration Suite">
+        <flowNodeRef>PA2_1_t2</flowNodeRef>
+      </lane>
+      <lane id="lane_PA2_1_2" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA2_1_t3</flowNodeRef>
+        <flowNodeRef>PA2_1_t4</flowNodeRef>
+        <flowNodeRef>PA2_1_t5</flowNodeRef>
+        <flowNodeRef>PA2_1_t6</flowNodeRef>
+        <flowNodeRef>PA2_1_t8</flowNodeRef>
+        <flowNodeRef>PA2_1_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA2_1_3" name="Mueller Sentryx">
+        <flowNodeRef>PA2_1_start</flowNodeRef>
+        <flowNodeRef>PA2_1_t1</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA2_1_start" name="Start"><outgoing>PA2_1_f1</outgoing></startEvent>
+    <serviceTask id="PA2_1_t1" name="10 Sentryx closes the daily midnight register read for every registered endpoint">
+      <documentation>Sentryx closes the daily midnight register read for every registered endpoint (encoder value in cubic feet with timestamp and quality flags).; System: Sentryx; SAP object: Daily register read export; 133,500 meters; delivery target 06:00.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f1</incoming><outgoing>PA2_1_f2</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_1_t2" name="20 Integration Suite splits the export into bulk messages, maps endpoint to S/4 …">
+      <documentation>Integration Suite splits the export into bulk messages, maps endpoint to S/4 device / register and unit, and filters to devices with an open or due MR order when configured to do so.; System: Integration Suite; SAP object: MeterReadingDocumentERPResultBulkCreateRequest_In; Filtering avoids posting 133,500 results daily [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f2</incoming><outgoing>PA2_1_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_1_t3" name="30 S/4 matches each result to the open periodic MR order within the upload interval">
+      <documentation>S/4 matches each result to the open periodic MR order within the upload interval; reads without order are handled per control-parameter rules (reject or create order).; System: S/4HANA; SAP object: MR result upload / EABL; Upload interval days in MR control parameters.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f3</incoming><outgoing>PA2_1_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_1_t4" name="40 Meter-reading type set to 'AMI midnight read' and meter-reader code to the AMS">
+      <documentation>Meter-reading type set to 'AMI midnight read' and meter-reader code to the AMS; Sentryx quality flags mapped to meter-reader notes.; System: S/4HANA; SAP object: MR type / notes from meter reader; See CDD-A03 values.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f4</incoming><outgoing>PA2_1_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_1_t5" name="50 Fixed and independent validations run">
+      <documentation>Fixed and independent validations run; plausible reads released, implausible reads outsorted.; System: S/4HANA; SAP object: Validation class of rate; See A2.3.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f5</incoming><outgoing>PA2_1_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="PA2_1_t6" name="60 Technical errors (unknown device, register mismatch, date before installation) …">
+      <documentation>Technical errors (unknown device, register mismatch, date before installation) routed to FEH / PPO MRDOC002.; System: S/4HANA; SAP object: FEH / PPO; Retry after SMDS or movement correction.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f6</incoming><outgoing>PA2_1_f7</outgoing>
+    </serviceTask>
+    <userTask id="PA2_1_t7" name="70 Upload completeness checked: expected vs received results per portion before …">
+      <documentation>Upload completeness checked: expected vs received results per portion before billing run at 08:00 [confirm].; System: S/4HANA; SAP object: MR monitoring / EL31; Late file → billing run for affected portion held.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA2_1_f7</incoming><outgoing>PA2_1_f8</outgoing>
+    </userTask>
+    <serviceTask id="PA2_1_t8" name="80 Daily read KPIs (read rate, outsort rate, late delivery) recorded">
+      <documentation>Daily read KPIs (read rate, outsort rate, late delivery) recorded.; System: S/4HANA; SAP object: CDS analytical query; Target read rate ≥ 99.5% [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA2_1_f8</incoming><outgoing>PA2_1_f9</outgoing>
+    </serviceTask>
+    <endEvent id="PA2_1_end" name="End"><incoming>PA2_1_f9</incoming></endEvent>
+    <sequenceFlow id="PA2_1_f1" sourceRef="PA2_1_start" targetRef="PA2_1_t1"/>
+    <sequenceFlow id="PA2_1_f2" sourceRef="PA2_1_t1" targetRef="PA2_1_t2"/>
+    <sequenceFlow id="PA2_1_f3" sourceRef="PA2_1_t2" targetRef="PA2_1_t3"/>
+    <sequenceFlow id="PA2_1_f4" sourceRef="PA2_1_t3" targetRef="PA2_1_t4"/>
+    <sequenceFlow id="PA2_1_f5" sourceRef="PA2_1_t4" targetRef="PA2_1_t5"/>
+    <sequenceFlow id="PA2_1_f6" sourceRef="PA2_1_t5" targetRef="PA2_1_t6"/>
+    <sequenceFlow id="PA2_1_f7" sourceRef="PA2_1_t6" targetRef="PA2_1_t7"/>
+    <sequenceFlow id="PA2_1_f8" sourceRef="PA2_1_t7" targetRef="PA2_1_t8"/>
+    <sequenceFlow id="PA2_1_f9" sourceRef="PA2_1_t8" targetRef="PA2_1_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA2_1" name="A2.1 Daily midnight register reads (MNRR)">
+    <bpmndi:BPMNPlane id="plane_PA2_1" bpmnElement="collab_PA2_1">
+      <bpmndi:BPMNShape id="pool_PA2_1_di" bpmnElement="pool_PA2_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="480"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA2_1_0_di" bpmnElement="lane_PA2_1_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA2_1_1_di" bpmnElement="lane_PA2_1_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA2_1_2_di" bpmnElement="lane_PA2_1_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA2_1_3_di" bpmnElement="lane_PA2_1_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_start_di" bpmnElement="PA2_1_start"><dc:Bounds x="105" y="402" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t1_di" bpmnElement="PA2_1_t1"><dc:Bounds x="190" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t2_di" bpmnElement="PA2_1_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t3_di" bpmnElement="PA2_1_t3"><dc:Bounds x="520" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t4_di" bpmnElement="PA2_1_t4"><dc:Bounds x="685" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t5_di" bpmnElement="PA2_1_t5"><dc:Bounds x="850" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t6_di" bpmnElement="PA2_1_t6"><dc:Bounds x="1015" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t7_di" bpmnElement="PA2_1_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_t8_di" bpmnElement="PA2_1_t8"><dc:Bounds x="1345" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA2_1_end_di" bpmnElement="PA2_1_end"><dc:Bounds x="1520" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA2_1_f1_di" bpmnElement="PA2_1_f1"><di:waypoint x="141" y="420"/><di:waypoint x="190" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f2_di" bpmnElement="PA2_1_f2"><di:waypoint x="310" y="420"/><di:waypoint x="332" y="420"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f3_di" bpmnElement="PA2_1_f3"><di:waypoint x="475" y="180"/><di:waypoint x="498" y="180"/><di:waypoint x="498" y="300"/><di:waypoint x="520" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f4_di" bpmnElement="PA2_1_f4"><di:waypoint x="640" y="300"/><di:waypoint x="685" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f5_di" bpmnElement="PA2_1_f5"><di:waypoint x="805" y="300"/><di:waypoint x="850" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f6_di" bpmnElement="PA2_1_f6"><di:waypoint x="970" y="300"/><di:waypoint x="1015" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f7_di" bpmnElement="PA2_1_f7"><di:waypoint x="1135" y="300"/><di:waypoint x="1158" y="300"/><di:waypoint x="1158" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f8_di" bpmnElement="PA2_1_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1322" y="60"/><di:waypoint x="1322" y="300"/><di:waypoint x="1345" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA2_1_f9_di" bpmnElement="PA2_1_f9"><di:waypoint x="1465" y="300"/><di:waypoint x="1520" y="300"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,82 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:58:04Z"
+ },
+ "title": "NNWW SCv2 PI 1 Planning",
+ "order": [
+  "cover",
+  "agenda",
+  "roadmap",
+  "glance",
+  "flow",
+  "objectives",
+  "uncommitted",
+  "features",
+  "devs",
+  "decide01",
+  "decide02",
+  "decide03",
+  "decide04",
+  "decide05",
+  "dmn",
+  "journeys",
+  "value",
+  "proc011",
+  "proc012",
+  "proc021",
+  "proc022",
+  "proc031",
+  "proc032",
+  "proc033",
+  "proc041",
+  "proc042",
+  "proc051",
+  "proc052",
+  "capacity",
+  "s6_1",
+  "s6_2",
+  "s7_1",
+  "s7_2",
+  "s8_1",
+  "s8_2",
+  "s9_1",
+  "s9_2",
+  "ip",
+  "deps",
+  "moved",
+  "blocking",
+  "blocking2",
+  "risks",
+  "calendar",
+  "dor",
+  "vote"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context: where PI 1 sits and what it delivers",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "PI 1 objectives, features and developments",
+   "start": "objectives"
+  },
+  "s3": {
+   "description": "Capacity and sprint-by-sprint backlog",
+   "start": "capacity"
+  },
+  "s4": {
+   "description": "Dependencies, readiness, risks and commitment",
+   "start": "deps"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

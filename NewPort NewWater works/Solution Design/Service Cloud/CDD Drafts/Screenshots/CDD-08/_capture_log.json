@@ -1,0 +1,92 @@
+[
+ [
+  "S048",
+  "Message Monitoring",
+  "ok",
+  "CDD-08_S048_Message_Monitoring.png"
+ ],
+ [
+  "S049",
+  "Event Monitoring",
+  "ok",
+  "CDD-08_S049_Event_Monitoring.png"
+ ],
+ [
+  "S050",
+  "Communication Systems",
+  "ok",
+  "CDD-08_S050_Communication_Systems.png"
+ ],
+ [
+  "S051",
+  "Communication Configurations",
+  "ok",
+  "CDD-08_S051_Communication_Configurations.png"
+ ],
+ [
+  "S052",
+  "Inbound Configurations",
+  "ok",
+  "CDD-08_S052_Inbound_Configurations.png"
+ ],
+ [
+  "S053",
+  "Outbound Configurations",
+  "ok",
+  "CDD-08_S053_Outbound_Configurations.png"
+ ],
+ [
+  "S054",
+  "Value Mapping",
+  "ok",
+  "CDD-08_S054_Value_Mapping.png"
+ ],
+ [
+  "S055",
+  "External ID Mapping",
+  "ok",
+  "CDD-08_S055_External_ID_Mapping.png"
+ ],
+ [
+  "S056",
+  "Groupware",
+  "ok",
+  "CDD-08_S056_Groupware.png"
+ ],
+ [
+  "S057",
+  "External Link",
+  "ok",
+  "CDD-08_S057_External_Link.png"
+ ],
+ [
+  "S058",
+  "Standard Events",
+  "ok",
+  "CDD-08_S058_Standard_Events.png"
+ ],
+ [
+  "S059",
+  "Standard Events Monitoring",
+  "ok",
+  "CDD-08_S059_Standard_Events_Monitoring.png"
+ ],
+ [
+  "S060",
+  "Extension Mapping",
+  "ok",
+  "CDD-08_S060_Extension_Mapping.png"
+ ],
+ [
+  "S061",
+  "Inbound Custom Events",
+  "ok",
+  "CDD-08_S061_Inbound_Custom_Events.png"
+ ],
+ [
+  "S062",
+  "Communication System Determination",
+  "ok",
+  "CDD-08_S062_Communication_System_Determination.png"
+ ]
+]

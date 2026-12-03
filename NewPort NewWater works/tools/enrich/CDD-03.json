@@ -1,0 +1,1029 @@
+{
+ "id": "CDD-03",
+ "overview_additions": [
+  "This CDD configures the NNWW agent workspace in SCv2 and the S/4HANA customer-contact settings behind it. It covers the Live Activity Center with the third-party CTI widget, the channels (phone, e-mail, chat, in-person), interaction categorisation, call results, notes, attachments, knowledge and the replication of S/4 BP contacts to the SCv2 timeline. The design follows the lessons of the legacy interaction centre: one consolidated reason catalogue for all groups; short dependent drop-downs that agents can scan without scrolling; separate system-only types for IVR, system and migrated contacts that agents cannot choose manually; one note area per object so agents never have to switch text types to read the history.",
+  "Configuration is done in the SCv2 development tenant and moved via the tenant transport / change-project process. S/4 settings (customer contacts, alert function) are transported through the normal S/4 landscape. Values marked [confirm] are NNWW proposals still to be approved."
+ ],
+ "blocks": [
+  {
+   "title": "General settings",
+   "area": "SCv2",
+   "path": "SCv2: Settings › General Settings › Company / Time Zone / Business Hours",
+   "transaction": "SCv2 Settings",
+   "purpose": "Set the tenant defaults that interactions, SLAs and templates depend on.",
+   "values": [
+    [
+     "Time zone",
+     "America/New_York (Eastern)",
+     "Used for SLA clock and timeline"
+    ],
+    [
+     "Default language",
+     "English; Spanish templates maintained in parallel [confirm]",
+     ""
+    ],
+    [
+     "Business hours calendar",
+     "Mon-Fri 08:00-17:00, closed on City of Newport News holidays [confirm]",
+     "Assigned in SLA settings (CDD-04)"
+    ],
+    [
+     "Currency",
+     "USD",
+     ""
+    ],
+    [
+     "Country",
+     "US",
+     "Address format and phone validation"
+    ]
+   ],
+   "notes": "Maintain before service levels and routing."
+  },
+  {
+   "title": "Timeline",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Customer Management › Timeline",
+   "transaction": "SCv2 Settings",
+   "purpose": "Define which object types appear on the customer timeline and their default filters.",
+   "values": [
+    [
+     "Interactions (phone, e-mail, chat, in-person)",
+     "Shown, default filter on",
+     ""
+    ],
+    [
+     "Cases",
+     "Shown",
+     "With status and case type"
+    ],
+    [
+     "Tasks / phone-call activities",
+     "Shown",
+     ""
+    ],
+    [
+     "BP contacts from S/4 (system interactions)",
+     "Shown, labelled System",
+     "Read-only"
+    ],
+    [
+     "Legacy notes (CRM 7.0 migration)",
+     "Shown, default filter off",
+     "Agent can switch on"
+    ],
+    [
+     "Default period",
+     "Last 12 months [confirm]",
+     "Older items via filter"
+    ]
+   ],
+   "notes": "Depends on the interaction types and replication iFlow below."
+  },
+  {
+   "title": "In-person interactions",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Service › Interactions › In-Person",
+   "transaction": "SCv2 Settings",
+   "purpose": "Allow lobby staff to log walk-in contacts with the same categorisation as calls.",
+   "values": [
+    [
+     "Channel",
+     "IN_PERSON - Walk-in, customer service lobby",
+     ""
+    ],
+    [
+     "Default direction",
+     "Inbound",
+     ""
+    ],
+    [
+     "Location",
+     "Main lobby [confirm additional locations]",
+     "Extension field on interaction"
+    ],
+    [
+     "Payment taken",
+     "Yes / No flag",
+     "For cashier reconciliation reporting"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Utilities agent desktop",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Utilities › Agent Desktop / Customer Hub layout",
+   "transaction": "SCv2 Settings / adaptation",
+   "purpose": "Arrange Customer Hub facets for NNWW roles so the most used water information is first.",
+   "values": [
+    [
+     "Header",
+     "BP, CA, premise address, balance due, due date, alerts",
+     ""
+    ],
+    [
+     "Facet order - CSR",
+     "Overview, Timeline, Cases, Financials, Moving In & Out, Premise / Devices, Service Orders, Locks",
+     "[confirm]"
+    ],
+    [
+     "Facet order - Collections",
+     "Financials, Dunning, Instalment plans, Locks, Timeline, Cases",
+     ""
+    ],
+    [
+     "Facet order - Field dispatch",
+     "Premise / Devices, Service Orders, Cases, Timeline",
+     ""
+    ],
+    [
+     "Hidden for all",
+     "Electric / gas specific fields (e.g. POD energy direction), sales facets",
+     "Water-only tenant"
+    ],
+    [
+     "Premise quick view",
+     "Service status per division (water, sewer, solid waste), meter serial, AMI endpoint, last read",
+     ""
+    ]
+   ],
+   "notes": "Layout assigned per business role (see Business roles block)."
+  },
+  {
+   "title": "Provider",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Live Activity › Providers",
+   "transaction": "SCv2 Settings",
+   "purpose": "Register the CTI / contact-centre provider used by the new IVR / ACD.",
+   "values": [
+    [
+     "Provider ID",
+     "NNWW_CTI [confirm vendor]",
+     ""
+    ],
+    [
+     "Widget URL",
+     "Vendor-hosted agent widget URL (HTTPS) [confirm]",
+     "Must be allow-listed in tenant content security settings"
+    ],
+    [
+     "Channels",
+     "Voice; chat if delivered by the same vendor [confirm]",
+     ""
+    ],
+    [
+     "Environment",
+     "Separate provider entries for test and production",
+     ""
+    ]
+   ],
+   "notes": "Prerequisite for CTI configuration."
+  },
+  {
+   "title": "CTI configuration",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Live Activity › Configuration",
+   "transaction": "SCv2 Settings",
+   "purpose": "Activate the Live Activity Center and define screen-pop behaviour.",
+   "values": [
+    [
+     "Screen-pop search order",
+     "1 Custom_1 contract account, 2 ANI phone, 3 manual search",
+     ""
+    ],
+    [
+     "Single match",
+     "Open account in Customer Hub with CA context",
+     ""
+    ],
+    [
+     "Multiple matches",
+     "Show result list",
+     ""
+    ],
+    [
+     "Auto-create interaction",
+     "On call accept, status In Process",
+     ""
+    ],
+    [
+     "Wrap-up",
+     "Mandatory category and call result before close",
+     ""
+    ],
+    [
+     "After-call work",
+     "60 seconds [confirm]",
+     "Controlled in ACD"
+    ],
+    [
+     "Click-to-dial",
+     "Enabled for phone fields",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Call results",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Live Activity › Call Results",
+   "transaction": "SCv2 Settings",
+   "purpose": "Outcome codes captured on phone interactions for reporting and callback logic.",
+   "values": [
+    [
+     "RES",
+     "Resolved on call",
+     ""
+    ],
+    [
+     "CAS",
+     "Case created",
+     ""
+    ],
+    [
+     "TRI",
+     "Transferred internal",
+     ""
+    ],
+    [
+     "TRX",
+     "Transferred external (other jurisdiction)",
+     ""
+    ],
+    [
+     "CBK",
+     "Callback scheduled",
+     ""
+    ],
+    [
+     "VMS",
+     "Left voicemail (outbound)",
+     ""
+    ],
+    [
+     "NOA",
+     "No answer (outbound)",
+     ""
+    ],
+    [
+     "WRN",
+     "Wrong number",
+     "Triggers phone review"
+    ],
+    [
+     "DRP",
+     "Call dropped",
+     ""
+    ]
+   ],
+   "notes": "Reported with interaction category."
+  },
+  {
+   "title": "CAD mapping",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Live Activity › Call-Attached Data Mapping",
+   "transaction": "SCv2 Settings",
+   "purpose": "Map IVR call-attached data to interaction fields.",
+   "values": [
+    [
+     "ANI",
+     "Caller phone",
+     "Standard"
+    ],
+    [
+     "DNIS",
+     "Dialled number (main, collections, after-hours)",
+     "Standard"
+    ],
+    [
+     "Custom_1",
+     "Contract account (12 digits) [confirm length]",
+     "Used for screen-pop"
+    ],
+    [
+     "Custom_2",
+     "Authentication level: 0 none, 1 account, 2 account + second factor",
+     "Mapped to verification status extension field"
+    ],
+    [
+     "Custom_3",
+     "IVR intent code (e.g. BAL, PAY, ARR, MOV, LEAK, MAIN, WQ)",
+     "Mapped to suggested category"
+    ],
+    [
+     "Custom_4",
+     "IVR transaction reference (payment confirmation)",
+     "Stored on interaction"
+    ]
+   ],
+   "notes": "Extension fields defined in CDD-05."
+  },
+  {
+   "title": "Interaction categories and sub-categories",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Service › Interactions › Categories (code list) + dependent code list restriction",
+   "transaction": "SCv2 Settings",
+   "purpose": "One consolidated two-level reason catalogue for every NNWW group.",
+   "values": [
+    [
+     "BIL",
+     "Billing: bill explanation, estimated read, rate / charges, sewer & solid-waste charges, duplicate bill, bill delivery",
+     ""
+    ],
+    [
+     "HBL",
+     "High bill / usage: high bill, leak suspected, AMI consumption review, leak adjustment request",
+     ""
+    ],
+    [
+     "PAY",
+     "Payments: payment made, missing payment, returned payment, payment methods, refund",
+     ""
+    ],
+    [
+     "COL",
+     "Collections: past due, disconnection notice, reconnection, payment arrangement, deposit",
+     ""
+    ],
+    [
+     "MOV",
+     "Start / stop / transfer: move-in, move-out, transfer, date change, owner / landlord",
+     ""
+    ],
+    [
+     "ACC",
+     "Account maintenance: name / contact change, mailing address, paperless, authorized contact, bank data",
+     ""
+    ],
+    [
+     "FLD",
+     "Field service: meter check, turn on / off, leak at meter, pressure, service line, main break report",
+     ""
+    ],
+    [
+     "WQ",
+     "Water quality: taste / odor, color, particles, lead / LCRR inquiry, boil-water advisory",
+     ""
+    ],
+    [
+     "BFL",
+     "Backflow / cross-connection: test notice, test submitted, non-compliance",
+     ""
+    ],
+    [
+     "MTR",
+     "Meter / AMI: AMI endpoint, meter access, meter damage, read dispute",
+     ""
+    ],
+    [
+     "CMP",
+     "Complaint / compliment",
+     "Always leads to a case"
+    ],
+    [
+     "JUR",
+     "Other jurisdiction: city sewer, solid waste, stormwater",
+     ""
+    ],
+    [
+     "GEN",
+     "General information / other",
+     "Maximum 8 sub-categories per category for usability"
+    ]
+   ],
+   "notes": "Keep each list short; codes cannot be deleted once used, only deactivated. Case categories in CDD-04 reuse the same level-1 codes."
+  },
+  {
+   "title": "System-only interaction types",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Service › Interactions › Interaction Types",
+   "transaction": "SCv2 Settings",
+   "purpose": "Separate types that agents cannot select manually.",
+   "values": [
+    [
+     "IVR",
+     "IVR self-service leg",
+     "Created by Integration Suite"
+    ],
+    [
+     "SYS",
+     "System contact replicated from S/4 BP contact",
+     "Read-only"
+    ],
+    [
+     "PORTAL",
+     "SEW portal transaction or form",
+     ""
+    ],
+    [
+     "AMI",
+     "AMI-triggered customer notification",
+     ""
+    ],
+    [
+     "LEGACY",
+     "Migrated CRM 7.0 note",
+     "Deactivate for creation after cut-over"
+    ]
+   ],
+   "notes": "Hide from manual create via page layout rule (CDD-05)."
+  },
+  {
+   "title": "Mail transfer agent",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Channels › E-Mail › Mail Transfer Agent",
+   "transaction": "SCv2 Settings",
+   "purpose": "Connect NNWW mail infrastructure to SCv2 for inbound and outbound e-mail.",
+   "values": [
+    [
+     "Inbound",
+     "Forwarding from Exchange Online shared mailbox to SCv2 tenant address",
+     ""
+    ],
+    [
+     "Outbound sender domain",
+     "NNWW customer service domain with SPF / DKIM records [confirm]",
+     "Needed for deliverability"
+    ],
+    [
+     "Max attachment size",
+     "10 MB [confirm]",
+     ""
+    ]
+   ],
+   "notes": "Coordinate with NNWW IT e-mail team."
+  },
+  {
+   "title": "Mailbox forwarding",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Channels › E-Mail › Inbound Addresses",
+   "transaction": "SCv2 Settings",
+   "purpose": "Map each NNWW mailbox to a default case type and queue.",
+   "values": [
+    [
+     "customerservice mailbox",
+     "Case type Billing Inquiry, queue CS General",
+     "[confirm address]"
+    ],
+    [
+     "collections mailbox",
+     "Case type Payment Arrangement, queue Collections",
+     ""
+    ],
+    [
+     "waterquality mailbox",
+     "Case type Water Quality, queue Water Quality",
+     ""
+    ],
+    [
+     "backflow mailbox",
+     "Case type Backflow / LCRR, queue Cross-Connection",
+     ""
+    ],
+    [
+     "SEW contact form (API)",
+     "Case type by form topic",
+     "Not mailbox based"
+    ]
+   ],
+   "notes": "Rules in E-mail to case (CDD-04)."
+  },
+  {
+   "title": "Channels",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Channels",
+   "transaction": "SCv2 Settings",
+   "purpose": "Activate the customer contact channels.",
+   "values": [
+    [
+     "Phone",
+     "Active via CTI provider",
+     ""
+    ],
+    [
+     "E-mail",
+     "Active",
+     ""
+    ],
+    [
+     "Chat",
+     "Active if licensed; widget on website and SEW; pre-chat form: name, account number (optional), topic",
+     "[confirm go-live scope]"
+    ],
+    [
+     "In-person",
+     "Active",
+     ""
+    ],
+    [
+     "Social / SMS",
+     "Not in scope",
+     "SMS notifications handled by SEW / IVR vendor"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Templates",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Channels › E-Mail Templates",
+   "transaction": "SCv2 Settings",
+   "purpose": "Standard customer e-mails with placeholders.",
+   "values": [
+    [
+     "ACK_CASE",
+     "Case received - number and target date",
+     "EN / ES"
+    ],
+    [
+     "RES_CASE",
+     "Case resolved - summary and reopen instructions",
+     ""
+    ],
+    [
+     "NOCONTACT",
+     "Tried to reach you",
+     ""
+    ],
+    [
+     "PAYARR_CONF",
+     "Payment arrangement confirmation",
+     ""
+    ],
+    [
+     "LEAK_FU",
+     "Possible leak detected - next steps and leak adjustment policy",
+     ""
+    ],
+    [
+     "WQ_ACK",
+     "Water quality report received - flushing guidance",
+     "Reviewed by Water Quality"
+    ],
+    [
+     "CLAIM_FORM",
+     "Damage claim form and instructions",
+     ""
+    ],
+    [
+     "JUR_REF",
+     "Referral to other jurisdiction with contact details",
+     ""
+    ],
+    [
+     "Signature",
+     "NNWW Customer Service standard signature, no personal data",
+     ""
+    ]
+   ],
+   "notes": "Templates owned by Customer Service; legal review for claim and water quality templates."
+  },
+  {
+   "title": "Monitoring",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Channels › Monitoring",
+   "transaction": "SCv2 Settings",
+   "purpose": "Monitor channel ingestion failures.",
+   "values": [
+    [
+     "E-mail failures",
+     "Daily check by IT support",
+     ""
+    ],
+    [
+     "Bounced outbound e-mail",
+     "Creates task to review e-mail address (BPD-01)",
+     ""
+    ],
+    [
+     "CTI connection",
+     "Checked at start of each shift",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Knowledge provider",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Knowledge › Knowledge Provider",
+   "transaction": "SCv2 Settings",
+   "purpose": "Activate the knowledge base used in the agent workspace.",
+   "values": [
+    [
+     "Provider",
+     "SCv2 standard knowledge base [confirm vs. external provider]",
+     ""
+    ],
+    [
+     "Article types",
+     "Policy, Procedure, Script, FAQ (external), Alert handling",
+     ""
+    ],
+    [
+     "Tags",
+     "Level-1 interaction categories",
+     "Drives suggestions"
+    ],
+    [
+     "Visibility",
+     "Internal / External flag",
+     "Only External may be e-mailed"
+    ],
+    [
+     "Review cycle",
+     "Review date mandatory, 12 months max [confirm]",
+     ""
+    ],
+    [
+     "Roles",
+     "Knowledge author (CS training), approver (CS supervisor)",
+     ""
+    ]
+   ],
+   "notes": "Initial article load from the current CS procedure manual."
+  },
+  {
+   "title": "Note types",
+   "area": "SCv2",
+   "path": "SCv2: Settings › General › Note Types",
+   "transaction": "SCv2 Settings",
+   "purpose": "Define note types per object; keep one main type per object.",
+   "values": [
+    [
+     "Interaction note",
+     "Main note on interaction",
+     "Append-only after save"
+    ],
+    [
+     "Case description",
+     "Customer's request at intake",
+     ""
+    ],
+    [
+     "Case internal note",
+     "Work notes between teams",
+     "Not visible to customer"
+    ],
+    [
+     "Case resolution note",
+     "Summary sent to customer",
+     ""
+    ],
+    [
+     "Legacy note",
+     "Migrated text",
+     "Read-only"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Note templates",
+   "area": "SCv2",
+   "path": "SCv2: Settings › General › Note Templates",
+   "transaction": "SCv2 Settings",
+   "purpose": "Structured note prompts per reason for consistent documentation.",
+   "values": [
+    [
+     "High bill",
+     "Period / amount disputed; AMI usage reviewed; leak indicator; action; follow-up date",
+     ""
+    ],
+    [
+     "Payment arrangement",
+     "Amount, instalments, first due date, down payment",
+     ""
+    ],
+    [
+     "Water quality",
+     "Issue, location in home, duration, others affected, flushing advised",
+     ""
+    ],
+    [
+     "Field request",
+     "Access notes, hazard, contact phone on site",
+     ""
+    ],
+    [
+     "Complaint",
+     "Issue, desired outcome, severity, promised action",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Attachment / link types",
+   "area": "SCv2",
+   "path": "SCv2: Settings › General › Attachment Types",
+   "transaction": "SCv2 Settings",
+   "purpose": "Classify documents stored on interactions and cases.",
+   "values": [
+    [
+     "PHOTO",
+     "Customer photo (leak, damage, meter)",
+     ""
+    ],
+    [
+     "LEASE",
+     "Lease / proof of occupancy",
+     "Confidential"
+    ],
+    [
+     "ID",
+     "Identification document",
+     "Confidential, restricted roles"
+    ],
+    [
+     "LEGAL",
+     "Death certificate, bankruptcy notice, court order",
+     "Confidential"
+    ],
+    [
+     "CLAIM",
+     "Damage claim form and invoices",
+     ""
+    ],
+    [
+     "WQ_RESULT",
+     "Water quality sample result",
+     ""
+    ],
+    [
+     "BF_TEST",
+     "Backflow test report",
+     ""
+    ],
+    [
+     "LINK",
+     "Link to external document (e.g. Cityworks WO)",
+     ""
+    ]
+   ],
+   "notes": "Retention per NNWW records schedule [confirm]."
+  },
+  {
+   "title": "Attachment configuration",
+   "area": "SCv2",
+   "path": "SCv2: Settings › General › Attachments",
+   "transaction": "SCv2 Settings",
+   "purpose": "Size, file-type and security rules for attachments.",
+   "values": [
+    [
+     "Max file size",
+     "10 MB [confirm]",
+     ""
+    ],
+    [
+     "Allowed types",
+     "pdf, jpg, png, heic, docx, xlsx, msg",
+     ""
+    ],
+    [
+     "Blocked types",
+     "exe, js, bat, zip",
+     ""
+    ],
+    [
+     "Malware scan",
+     "Active",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Library",
+   "area": "SCv2",
+   "path": "SCv2: Settings › General › Library",
+   "transaction": "SCv2 Settings",
+   "purpose": "Central documents agents may attach or send.",
+   "values": [
+    [
+     "Rate schedule",
+     "Current water, sewer and solid-waste rates",
+     "Updated each fiscal year"
+    ],
+    [
+     "Leak adjustment policy",
+     "Customer-facing version",
+     ""
+    ],
+    [
+     "Payment arrangement terms",
+     "",
+     ""
+    ],
+    [
+     "Backflow program guide",
+     "",
+     ""
+    ],
+    [
+     "Claim form",
+     "",
+     ""
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Business roles and workspace assignment",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Users › Business Roles",
+   "transaction": "SCv2 Settings",
+   "purpose": "One role per user group, controlling layouts, case types and actions.",
+   "values": [
+    [
+     "NNWW_CSR",
+     "Contact centre agent",
+     "Interactions, cases, moves, payments"
+    ],
+    [
+     "NNWW_CSR_LEAD",
+     "Team lead / supervisor",
+     "Plus approvals, reassignment, dashboards"
+    ],
+    [
+     "NNWW_COLL",
+     "Collections",
+     ""
+    ],
+    [
+     "NNWW_BILL",
+     "Billing back office",
+     ""
+    ],
+    [
+     "NNWW_FIELD_DISP",
+     "Field service dispatch",
+     "Case and service orders"
+    ],
+    [
+     "NNWW_WQ",
+     "Water quality / cross-connection",
+     "WQ and backflow cases only"
+    ],
+    [
+     "NNWW_KNOW",
+     "Knowledge author",
+     ""
+    ],
+    [
+     "NNWW_READ",
+     "Read-only (other departments)",
+     ""
+    ]
+   ],
+   "notes": "Mirrors the legacy per-group profiles but with one shared catalogue; roles owned by NNWW security."
+  },
+  {
+   "title": "Define Customer Contact Classes and Actions",
+   "area": "S/4HANA",
+   "path": "SPRO › Financial Accounting › Contract Accounts Receivable and Payable › Basic Functions › Customer Contacts › Define Customer-Contact Classes / Actions",
+   "transaction": "SPRO",
+   "purpose": "Classify BP contacts created in S/4 and map them to SCv2 interaction categories.",
+   "values": [
+    [
+     "Class 0100 Billing",
+     "Actions: bill printed, bill reversal, estimated bill, manual bill",
+     "Maps to BIL"
+    ],
+    [
+     "Class 0200 Payments",
+     "Actions: payment received, returned payment, refund issued",
+     "PAY"
+    ],
+    [
+     "Class 0300 Collections",
+     "Actions: reminder, disconnection notice, disconnection, reconnection, instalment plan created / deactivated",
+     "COL"
+    ],
+    [
+     "Class 0400 Move",
+     "Actions: move-in, move-out, transfer, reversal",
+     "MOV"
+    ],
+    [
+     "Class 0500 Account",
+     "Actions: name change, address change, bank data, paperless",
+     "ACC"
+    ],
+    [
+     "Class 0600 Field / Meter",
+     "Actions: service order created / completed, meter exchange, AMI leak letter",
+     "FLD / MTR"
+    ],
+    [
+     "Class 0700 Correspondence",
+     "Actions: letter sent, letter returned",
+     "GEN"
+    ],
+    [
+     "Class 0800 Self-service",
+     "Actions: IVR payment, portal payment, portal request",
+     "IVR / PORTAL"
+    ],
+    [
+     "Contact types",
+     "01 Phone, 02 E-mail, 03 Letter, 04 Fax, 05 Walk-in, 06 IVR, 07 Portal, 08 Chat, 09 System, 10 Internal",
+     ""
+    ],
+    [
+     "Directions",
+     "Inbound, Outbound, No entry",
+     "Only inbound / outbound replicate as customer-facing"
+    ],
+    [
+     "Priorities",
+     "Not used (default)",
+     ""
+    ],
+    [
+     "Number range 01",
+     "Internal, 1000000000-9999999999",
+     ""
+    ]
+   ],
+   "notes": "Class = SCv2 category, action = sub-category in the replication mapping. Contact types, directions and priorities maintained under Additional Information in the same node. Also: SPRO › FI-CA › Basic Functions › Customer Contacts › Additional Information; Define Number Ranges for Customer Contacts (SPRO / SNRO (BCONTACT))."
+  },
+  {
+   "title": "BP contact replication to SCv2",
+   "area": "Integration Suite",
+   "path": "Integration Suite › iFlow BP contact to SCv2 interaction; value mapping",
+   "transaction": "Integration Suite",
+   "purpose": "Show S/4 BP contacts on the SCv2 timeline.",
+   "values": [
+    [
+     "Trigger",
+     "BCONT create event or delta extract every 15 minutes [confirm]",
+     ""
+    ],
+    [
+     "Mapping",
+     "Class / action → interaction category / sub-category; contact type → channel",
+     "Value mapping table"
+    ],
+    [
+     "Interaction type",
+     "SYS, read-only",
+     ""
+    ],
+    [
+     "Error handling",
+     "Unmapped class / action held in error queue",
+     ""
+    ]
+   ],
+   "notes": "SCv2 interactions are not written back as BP contacts (not needed)."
+  },
+  {
+   "title": "Business alerts function",
+   "area": "S/4HANA",
+   "path": "SE37 custom FM (copy of ISU_C4C_V2_ALERTS_GET, Note 3618340); Integration Suite Get Alerts iFlow",
+   "transaction": "SE37 / Integration Suite",
+   "purpose": "Return NNWW alerts to the agent banner at account confirmation.",
+   "values": [
+    [
+     "P1",
+     "Safety hazard at premise; bankruptcy; deceased",
+     "Critical"
+    ],
+    [
+     "P1",
+     "Disconnected for non-payment",
+     ""
+    ],
+    [
+     "P2",
+     "Disconnection pending; returned payment / cash-only; medical critical need",
+     "High"
+    ],
+    [
+     "P2",
+     "Open AMI leak flag; backflow non-compliance",
+     ""
+    ],
+    [
+     "P3",
+     "Active instalment plan; paperless; authorized contact on file",
+     "Information"
+    ]
+   ],
+   "notes": "Alert texts maintained in a customer table [confirm]; reference-only, not stored in SCv2."
+  }
+ ],
+ "sources_used": [
+  "6.5A CRM CIC v1.0.doc",
+  "6.5B CDD Interactive Scripting",
+  "6.5C CDD Customer Account Overview",
+  "6.5D CDD Customer Contacts v1.1",
+  "Config/SCE CSRP - Baseline Config Manage Customer Contacts v1.4.docx",
+  "Config/CIM-CS-17 Front Office - Final Config.docx",
+  "BPD CIM-CS-12 Manage Customer Interactions v2.3.docx",
+  "BPD CIM-CS-09-Manage Inbound Request Final v1.4.docx"
+ ]
+}

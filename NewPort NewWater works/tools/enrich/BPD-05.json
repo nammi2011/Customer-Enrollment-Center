@@ -1,0 +1,188 @@
+{
+  "id": "BPD-05",
+  "overview_additions": [
+    "Payments, credit and collections at NNWW run in S/4HANA FI-CA (contract accounts receivable) and are made visible and actionable to agents in SCv2: balance and open-item ageing, payment history, payment arrangements, security deposits, dunning history and disconnection documents. Agents take one-time payments without ever seeing card data (card entry happens on the SEW / payment-gateway hosted page), grant promises to pay and instalment plans within policy, and enrol customers in the PromisePay payment-plan service. Everything else – the nightly collection run, late-payment charges, deposit interest, returns, write-offs and refunds to City Finance (MUNIS) – is S/4 back-office processing with the results surfaced in SCv2.",
+    "Collections are designed as rule-based collection strategies (dunning by collection strategy with BRFplus rules) instead of a purely age-based dunning procedure, so the step chosen for an account can depend on account class (residential, commercial, government, hydrant / construction), credit-worthiness, existing arrangements, locks, medical-certificate protection and weather or emergency moratoria. Water service shut-off for non-payment is executed as a disconnection document and a Clevest field order (or a remote valve command where the meter supports it [confirm]). NNWW also bills and collects sewer charges for HRSD and performs cut-off / reconnect on request of neighbouring jurisdictions (JCSA, York County); these third-party requests use their own disconnection processing variant and are visible to agents in the same Disconnection Documents tab."
+  ],
+  "process_steps": [
+    {
+      "process": "7.1",
+      "steps": [
+        {"no": "10", "step": "Customer asks about balance, due date, a payment not shown, or why a notice was received.", "role": "Customer", "system": "IVR", "object": "IVR balance self-service / hand-off to agent", "notes": "IVR answers balance and last payment without an agent; transfer passes the account."},
+        {"no": "20", "step": "Verify the caller and open the contract account financial overview with KPI cards (balance, overdue, last payment, next due).", "role": "CSR", "system": "SCv2", "object": "Financials – KPI cards", "notes": ""},
+        {"no": "30", "step": "Review open items with ageing (current, 30, 60, 90+) and any items in an instalment plan or promise to pay.", "role": "CSR", "system": "SCv2", "object": "Open items (aging) view", "notes": "Items locked for dispute show lock reason and expiry."},
+        {"no": "40", "step": "Review payment history; for a missing payment check payment date, channel (lockbox, SEW, IVR, walk-in, ACH, pay agent) and posting status.", "role": "CSR", "system": "SCv2", "object": "Payments view / financial documents", "notes": "Payments posted to clarification in S/4 are not yet on the account."},
+        {"no": "50", "step": "If a payment is missing, collect evidence (date, amount, confirmation / check number) and create a Payment research case.", "role": "CSR", "system": "SCv2", "object": "Case type 'Payment research'", "notes": "Temporary dunning lock (reason 'Payment research', 5 business days) on overdue items [confirm]."},
+        {"no": "60", "step": "Payments team searches the clarification worklist and payment lots, then posts or transfers the payment to the correct account.", "role": "Back office", "system": "S/4HANA", "object": "FPCJ / payment lot (FP05), clarification processing (FPCPL), transfer posting (FPU17)", "notes": "Misapplied payment between customers requires supervisor approval."},
+        {"no": "70", "step": "Explain dunning history and next collection step if the customer received a notice.", "role": "CSR", "system": "SCv2", "object": "Dunning history / simulation", "notes": "S/4 FPM3 equivalent shown read-only."},
+        {"no": "80", "step": "Close the interaction or case with outcome; customer informed of the correction.", "role": "CSR", "system": "SCv2", "object": "Interaction outcome / case completion", "notes": ""}
+      ]
+    },
+    {
+      "process": "7.2",
+      "steps": [
+        {"no": "10", "step": "Customer wants to pay now while on the phone.", "role": "Customer", "system": "SCv2", "object": "Make payment action", "notes": "Agent-assisted payment convenience fee policy [confirm]."},
+        {"no": "20", "step": "For ACH: select stored bank details or capture new bank details on the BP (routing / account validated); for card: launch the SEW / gateway hosted payment page or transfer the caller to the IVR secure payment line.", "role": "CSR", "system": "SEW", "object": "Hosted payment page / IVR pay-by-phone", "notes": "No card numbers are typed, stored or recorded in SCv2 or S/4 (PCI scope reduction); call recording paused during card capture."},
+        {"no": "30", "step": "Enter amount and payment date (same day or future-dated up to the due date) and submit.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_otp_create", "notes": "Maximum amount and future-date window [confirm]."},
+        {"no": "40", "step": "Gateway authorises the card or S/4 registers the one-time ACH debit; confirmation number returned.", "role": "System", "system": "Integration Suite", "object": "Payment gateway / S/4 payment order", "notes": ""},
+        {"no": "50", "step": "Payment posts to the contract account and clears the oldest open items according to the clearing rules.", "role": "System", "system": "S/4HANA", "object": "FI-CA payment lot / clearing control", "notes": "Payments made after a final notice may trigger reconnect evaluation (7.6)."},
+        {"no": "60", "step": "Give the confirmation number; confirmation e-mail sent from the template.", "role": "CSR", "system": "SCv2", "object": "E-mail template 'Payment confirmation'", "notes": ""},
+        {"no": "70", "step": "If the payment is later declined or returned, the return is processed in 7.7 and a system interaction is logged.", "role": "System", "system": "S/4HANA", "object": "Returns processing", "notes": ""}
+      ]
+    },
+    {
+      "process": "7.3",
+      "steps": [
+        {"no": "10", "step": "Customer cannot pay the overdue amount in full and asks for more time.", "role": "Customer", "system": "SCv2", "object": "Payment arrangement guided flow", "notes": "Also offered in SEW and IVR within the same rules."},
+        {"no": "20", "step": "Check eligibility: number of broken arrangements in last 12 months, account class, amount, current collection step, existing plan.", "role": "CSR", "system": "SCv2", "object": "Promise-to-pay / instalment eligibility (S/4 BRFplus check)", "notes": "Proposed: max 2 broken arrangements in 12 months [confirm]."},
+        {"no": "30", "step": "Short extension: create a promise to pay for the overdue amount with a date no later than 10 days after the final-notice date [confirm].", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_promise_to_pay", "notes": "Promise to pay suspends collection steps for the promised items until the date."},
+        {"no": "40", "step": "Longer arrangement: simulate an instalment plan (down payment, number of instalments, dates) and agree it with the customer.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_installment_plan – simulate / create (S/4 FPR1)", "notes": "Proposed: up to 6 instalments for CSR, 12 with supervisor approval [confirm]."},
+        {"no": "50", "step": "Arrangements outside policy are routed for approval.", "role": "Supervisor", "system": "S/4HANA", "object": "Approval workflow", "notes": "Approver comment stored on the case."},
+        {"no": "60", "step": "Send confirmation letter / e-mail with the schedule.", "role": "System", "system": "S/4HANA", "object": "Instalment plan correspondence", "notes": ""},
+        {"no": "70", "step": "System monitors instalments; if one is missed beyond tolerance, the plan is deactivated and the original items resume collections.", "role": "System", "system": "S/4HANA", "object": "Collection step 'Deactivate instalment plan'", "notes": "Deactivation raises a system-generated interaction and optional customer notification (BPD-03 2.5)."},
+        {"no": "80", "step": "Broken promise to pay is recorded; the account continues on the collection strategy.", "role": "System", "system": "S/4HANA", "object": "Promise-to-pay status", "notes": "Counts toward the broken-arrangement limit."}
+      ]
+    },
+    {
+      "process": "7.4",
+      "steps": [
+        {"no": "10", "step": "Customer is offered or asks for PromisePay (third-party payment-plan service).", "role": "CSR", "system": "SCv2", "object": "Knowledge article / link to PromisePay enrolment", "notes": "Customer enrols on the PromisePay site; CSR does not enter payment data."},
+        {"no": "20", "step": "PromisePay requests eligibility and balance for the account.", "role": "System", "system": "Integration Suite", "object": "Balance / open-item API from S/4", "notes": ""},
+        {"no": "30", "step": "On enrolment, PromisePay notifies NNWW; S/4 sets a dunning lock (reason 'Third-party payment plan') on the enrolled items and records the plan reference.", "role": "System", "system": "Integration Suite", "object": "Lock create API; CA note / alert", "notes": "Lock end date = plan end date."},
+        {"no": "40", "step": "Enrolment appears to agents as a lock and an account alert in SCv2.", "role": "System", "system": "SCv2", "object": "Locks tab / external alert", "notes": ""},
+        {"no": "50", "step": "Payments collected by PromisePay are remitted to NNWW and posted as payment lots.", "role": "System", "system": "S/4HANA", "object": "Payment lot from remittance file", "notes": "Daily reconciliation of remittance vs plan schedule."},
+        {"no": "60", "step": "If PromisePay reports plan default or cancellation, the lock is removed and collections resume.", "role": "System", "system": "Integration Suite", "object": "Lock delete API", "notes": "System interaction logged."},
+        {"no": "70", "step": "Monthly reconciliation of enrolled accounts, locks and remittances.", "role": "Back office", "system": "S/4HANA", "object": "Lock report / reconciliation", "notes": "Detective control C-05-08."}
+      ]
+    },
+    {
+      "process": "7.5",
+      "steps": [
+        {"no": "10", "step": "Deposit need is determined at move-in, after a disconnection for non-payment, on auto re-establishment of credit, or manually by Credit.", "role": "System", "system": "S/4HANA", "object": "Deposit eligibility and amount rules (BRFplus)", "notes": "Move-in deposit is proposed in the SCv2 move wizard (BPD-02 4.1)."},
+        {"no": "20", "step": "Calculate the amount: e.g. 2 x average monthly bill for the premise over 12 months, or a fixed amount by meter size / account class where no history [confirm].", "role": "System", "system": "S/4HANA", "object": "Deposit calculation", "notes": "Deposits below a minimum (e.g. $25) are not requested [confirm]."},
+        {"no": "30", "step": "Create the cash security deposit request with request reason; it appears as a statistical charge on the bill.", "role": "System", "system": "S/4HANA", "object": "FPSEC1 cash security deposit", "notes": "Request reasons: move-in, disconnect / reconnect, re-establishment, manual credit review, migration."},
+        {"no": "40", "step": "Agent views deposit status, paid amount, interest and return date; can reverse an unpaid request with a reason where policy allows (e.g. letter of credit from previous utility, ACH enrolment in lieu of deposit).", "role": "CSR", "system": "SCv2", "object": "Security deposit card – reverse", "notes": "Reversal reasons controlled; waiver needs supervisor role."},
+        {"no": "50", "step": "Accept non-cash security (surety bond, letter of credit, guarantor) for commercial customers.", "role": "Back office", "system": "S/4HANA", "object": "Non-cash security deposit (FPSEC1)", "notes": "Expiry date monitored."},
+        {"no": "60", "step": "Paid deposit is held as a clearing-restricted credit; interest calculated if NNWW pays interest on deposits [confirm].", "role": "System", "system": "S/4HANA", "object": "Deposit interest run", "notes": ""},
+        {"no": "70", "step": "Automatic release after 12 months of good payment history (no late payments / returns), or at final bill; release applies the deposit against open items and refunds any remainder.", "role": "System", "system": "S/4HANA", "object": "Deposit release (automatic) / FPSEC2", "notes": "Partial release supported."},
+        {"no": "80", "step": "Transfer the deposit to the new account on a transfer of service.", "role": "System", "system": "SCv2", "object": "Transfer wizard – isu_c4c_v2_transfer_sec", "notes": "BPD-02 4.3."}
+      ]
+    },
+    {
+      "process": "7.6",
+      "steps": [
+        {"no": "10", "step": "Nightly collection run evaluates overdue items per contract account against the collection strategy rules and schedules the next step.", "role": "System", "system": "S/4HANA", "object": "FPVA / FPVB (dunning proposal / activity run), collection strategies in BRFplus", "notes": "Run after invoicing and payment posting."},
+        {"no": "20", "step": "Steps: overdue reminder on bill -> past-due notice -> final shut-off notice (with shut-off date and reconnect amount) -> door hanger / call -> disconnection document -> inactive-account steps.", "role": "System", "system": "S/4HANA", "object": "Collection steps and activities (notices, worklists, disconnect)", "notes": "Proposed timing: past-due at due + 5 days, final notice at due + 20, shut-off eligible at final + 10 [confirm against ordinance]."},
+        {"no": "30", "step": "Protected accounts are routed to a worklist instead of automatic disconnection: medical certificate on file, government / critical facilities, multi-unit master-metered buildings serving tenants, landlord-tenant cases.", "role": "System", "system": "S/4HANA", "object": "Collection worklist step", "notes": "Master-metered buildings require tenant notification before shut-off [confirm]."},
+        {"no": "40", "step": "Moratoria (extreme weather, declared emergency) block the disconnection step for affected accounts or areas while notices continue.", "role": "System", "system": "S/4HANA", "object": "Dunning lock (mass, FKLOCK2) or moratorium rule", "notes": "Mass lock removed with FPLKDEL when moratorium ends."},
+        {"no": "50", "step": "Disconnection document is created by dunning; a turn-off field order is dispatched to Clevest (or remote valve close where available).", "role": "System", "system": "S/4HANA", "object": "Disconnection document (EC85/EC87 display), PM order -> Clevest", "notes": "Field tech may collect payment or verify arrangement on site per policy [confirm]."},
+        {"no": "60", "step": "Agent answers shut-off inquiries: sees dunning history, simulation and disconnection documents (view only), and can offer a promise to pay or instalment plan before the order is worked.", "role": "CSR", "system": "SCv2", "object": "Dunning history / Disconnection Documents tab", "notes": "Stopping an issued field order requires the Collections role."},
+        {"no": "70", "step": "When the customer pays the reconnect amount (overdue + reconnect fee + any deposit), the system triggers reconnection automatically; same-day reconnect if paid before cut-off time [confirm].", "role": "System", "system": "S/4HANA", "object": "Reconnection from disconnection document -> Clevest turn-on order", "notes": "Reconnect fee and after-hours fee per fee schedule [confirm]."},
+        {"no": "80", "step": "Field completion updates the disconnection document status; the customer is notified of restoration.", "role": "Field technician", "system": "Clevest", "object": "Order completion -> S/4 status", "notes": "Illegal reconnection / tampering found on site raises a revenue-protection case."},
+        {"no": "90", "step": "If service remains off beyond 30 days [confirm], a move-out / final bill is triggered and the account enters the inactive strategy.", "role": "System", "system": "S/4HANA", "object": "Forced move-out / final bill", "notes": "Final account attributes set per BPD-02 4.2."}
+      ]
+    },
+    {
+      "process": "7.7",
+      "steps": [
+        {"no": "10", "step": "Returned payment (NSF check, rejected ACH, card chargeback) is received from the bank or gateway.", "role": "System", "system": "S/4HANA", "object": "Returns lot (FP09) with return reason", "notes": ""},
+        {"no": "20", "step": "Return is posted: original payment reversed, items reopened, returned-payment fee charged, and the customer's return count incremented.", "role": "System", "system": "S/4HANA", "object": "Returns reasons / charges configuration", "notes": "After 2 returns in 12 months the account is set to cash-only (payment lock on checks / ACH) [confirm]."},
+        {"no": "30", "step": "If the returned payment was used to reconnect, collections return to the disconnection step.", "role": "System", "system": "S/4HANA", "object": "Collection strategy rule", "notes": ""},
+        {"no": "40", "step": "Inactive accounts with a final balance go through the inactive strategy: final notice, transfer to active account of the same customer, collection agency placement.", "role": "System", "system": "S/4HANA", "object": "Inactive collection steps; transfer of final balances", "notes": "Auto-transfer of an unpaid final balance to a new account of the same BP [confirm]."},
+        {"no": "50", "step": "Balances uncollectible after the agency period, bankruptcy discharge or deceased-no-estate are proposed for write-off with reason code.", "role": "Back office", "system": "S/4HANA", "object": "Write-off (FP04 / mass write-off)", "notes": "Write-off above threshold needs Finance approval."},
+        {"no": "60", "step": "Customer credit balances on inactive accounts (after deposit release) become refund candidates; unclaimed amounts follow the Virginia unclaimed-property rule [confirm].", "role": "System", "system": "S/4HANA", "object": "Payment run (FPY1) with outgoing payment method", "notes": ""},
+        {"no": "70", "step": "Refund file is sent to City Finance (MUNIS) for check issue; check numbers returned and posted.", "role": "System", "system": "Integration Suite", "object": "Refund interface to MUNIS", "notes": "Refunds above a threshold need dual approval [confirm]."},
+        {"no": "80", "step": "Agent sees returns, write-offs and refund status on the account and can answer the customer.", "role": "CSR", "system": "SCv2", "object": "Returns and write-off views", "notes": ""}
+      ]
+    },
+    {
+      "process": "10.1",
+      "steps": [
+        {"no": "10", "step": "Partner jurisdiction (HRSD, JCSA, York County) sends a list of accounts to be cut off for their unpaid charges, or a reconnect request after payment.", "role": "Back office", "system": "Integration Suite", "object": "Third-party request file / portal upload", "notes": "Format and frequency per inter-jurisdiction agreement [confirm]."},
+        {"no": "20", "step": "Validate each request: account and premise match, service active, no protection or moratorium, request not duplicated.", "role": "System", "system": "S/4HANA", "object": "Validation program; errors to BPEM", "notes": "Rejected lines returned to the jurisdiction with reason."},
+        {"no": "30", "step": "Create a disconnection document with processing variant 'Third-party request' and the requesting jurisdiction as reason.", "role": "System", "system": "S/4HANA", "object": "Disconnection document (third-party processing variant)", "notes": "Keeps third-party shut-offs separate from NNWW dunning disconnections."},
+        {"no": "40", "step": "Customer notice with the requesting authority's contact details and shut-off date.", "role": "System", "system": "S/4HANA", "object": "Correspondence", "notes": "Notice lead time per agreement [confirm]."},
+        {"no": "50", "step": "Turn-off field order dispatched and completed.", "role": "Field technician", "system": "Clevest", "object": "PM order -> Clevest", "notes": "Charge for the turn-off billed to the jurisdiction or customer [confirm]."},
+        {"no": "60", "step": "Agent sees the third-party disconnection document and directs the customer to the requesting authority; disputes are captured as a Third-party jurisdiction case.", "role": "CSR", "system": "SCv2", "object": "Disconnection Documents tab; case type 'Third-party jurisdiction'", "notes": "NNWW cannot waive the other authority's debt."},
+        {"no": "70", "step": "Jurisdiction confirms payment and sends reconnect request; reconnection order is created and completed.", "role": "System", "system": "Integration Suite", "object": "Reconnect request -> disconnection document reconnection", "notes": "Same-day reconnect SLA [confirm]."},
+        {"no": "80", "step": "Status file returned to the jurisdiction (disconnected, reconnected, rejected, unable to complete).", "role": "System", "system": "Integration Suite", "object": "Status outbound file", "notes": "Monthly reconciliation with each jurisdiction."}
+      ]
+    }
+  ],
+  "business_rules": [
+    "No card data is entered, displayed, stored or recorded in SCv2 or S/4; card payments use the SEW / gateway hosted page or the IVR secure payment line.",
+    "Payments clear the oldest overdue items first, security deposit requests last, unless the customer designates otherwise [confirm clearing sequence].",
+    "A late-payment charge is assessed on overdue amounts after the due date plus a grace period (e.g. 1.5 % per month or flat fee, minimum overdue balance $5) [confirm]; items under dispute, in a promise to pay or third-party plan carry an interest lock.",
+    "Collection step selection uses collection strategies with BRFplus rules that consider account class, overdue amount and age, broken arrangements, deposit status, locks, protections and moratoria – not only the age of debt.",
+    "Minimum amount for any collection activity (e.g. $25 overdue) and minimum for shut-off eligibility (e.g. $100 overdue) [confirm].",
+    "Accounts with a valid medical certificate, government / critical facilities and master-metered multi-unit buildings are never disconnected automatically; they go to a Collections worklist.",
+    "A promise to pay may not extend beyond 10 days after the final-notice date; instalment plans up to 6 months are CSR-authorised, longer plans require supervisor approval [confirm].",
+    "Two broken arrangements in 12 months make the customer ineligible for a new arrangement without supervisor approval [confirm].",
+    "Reconnection is triggered automatically once the reconnect amount (overdue + reconnect fee + any required deposit) is paid; a supervisor may quote a lesser amount with a documented reason.",
+    "A deposit is released automatically after 12 consecutive months of on-time payment or at final bill; deposits are transferred with the customer on transfer of service.",
+    "Two returned payments in 12 months set a cash-only payment lock for 12 months [confirm].",
+    "Third-party cut-off / reconnect requests are executed only for jurisdictions with a signed agreement and carry their own processing variant; NNWW agents cannot adjust the third party's charges.",
+    "Unpaid final balances of an inactive account are transferred automatically to an active account of the same business partner after a waiting period (e.g. 30 days after final due date) [confirm]."
+  ],
+  "exceptions": [
+    {"exception": "Payment not found / misapplied", "trigger": "Customer has proof of payment not on account", "handling": "Payment research case; search clarification and payment lots; post or transfer; temporary dunning lock", "owner": "Payments"},
+    {"exception": "Payment in clarification", "trigger": "Lockbox or remittance line cannot be matched to an account", "handling": "Clarification worklist in S/4; search by amount, name, reference; post or refund to sender", "owner": "Payments"},
+    {"exception": "Shut-off order in progress while customer pays", "trigger": "Payment posted after order dispatched", "handling": "Reconnect evaluation cancels or reverses the order; field tech notified via Clevest", "owner": "Collections"},
+    {"exception": "Protected customer reaches disconnect step", "trigger": "Medical certificate, critical facility, master meter", "handling": "Worklist review by Collections; contact customer / tenants; arrangement or approved field disconnection", "owner": "Collections"},
+    {"exception": "Bankruptcy notice", "trigger": "Court notice or customer call", "handling": "Bankruptcy case; pre-petition items locked and separated; post-petition deposit per law; collections stopped on pre-petition debt", "owner": "Collections"},
+    {"exception": "Deceased customer", "trigger": "Notice of death", "handling": "Dunning lock; estate contact; move-out or name change; write-off if no estate", "owner": "Collections"},
+    {"exception": "Illegal reconnection / tampering", "trigger": "Field finds service restored without authorisation", "handling": "Revenue-protection case; lock meter, tampering fee, back-billing estimate", "owner": "Revenue protection"},
+    {"exception": "Third-party request cannot be executed", "trigger": "Account closed, premise mismatch, protected customer, no access", "handling": "Line rejected with reason code on status file; jurisdiction informed", "owner": "Collections"},
+    {"exception": "PromisePay interface failure", "trigger": "Enrolment or default message not received", "handling": "Integration Suite alert; manual lock / unlock by Collections after reconciliation", "owner": "IT / Collections"}
+  ],
+  "controls": [
+    {"control": "C-05-01 PCI scope isolation", "type": "Preventive", "description": "Card data only on hosted payment page / IVR secure line; SCv2 and S/4 fields do not accept PANs; call recording paused during card capture; quarterly check that no card data appears in notes or attachments."},
+    {"control": "C-05-02 Collection rule change management", "type": "Preventive", "description": "Changes to collection strategies, BRFplus rules, fees and thresholds require documented business approval and transport through QA; production access to maintain rules restricted."},
+    {"control": "C-05-03 Pre-run collection simulation", "type": "Detective", "description": "Dunning proposal (FPVA) reviewed for volumes by step before the activity run; unusual spikes (e.g. disconnect count above threshold) hold the run for Collections sign-off."},
+    {"control": "C-05-04 Disconnect notice compliance", "type": "Preventive", "description": "Disconnection step only reachable after the final notice step with the required lead time; protected customers and moratoria enforced by rules."},
+    {"control": "C-05-05 Arrangement authority limits", "type": "Preventive", "description": "Instalment plans and promises to pay outside policy require supervisor approval in workflow; quoted reconnect amounts below required amount require supervisor role and reason."},
+    {"control": "C-05-06 Write-off and refund approvals", "type": "Preventive", "description": "Write-offs and refunds above thresholds require dual approval; the preparer cannot approve; refund payee must match BP or documented third party."},
+    {"control": "C-05-07 Subledger to G/L reconciliation", "type": "Detective", "description": "Daily FI-CA to G/L transfer and monthly reconciliation of receivables, deposit liability and clarification accounts; differences investigated and signed off by Finance."},
+    {"control": "C-05-08 Lock and plan reconciliation", "type": "Detective", "description": "Monthly review of long-running dunning locks, PromisePay locks and third-party plan status against remittances."},
+    {"control": "C-05-09 Third-party jurisdiction reconciliation", "type": "Detective", "description": "Monthly reconciliation of requests received, executed, rejected and reconnected per jurisdiction, and of charges billed / collected on their behalf."}
+  ],
+  "reports": [
+    {"report": "Aged receivables (active / inactive, by account class)", "purpose": "Ageing buckets 0-30/31-60/61-90/90+, deposits held, provision", "frequency": "Weekly / month-end", "audience": "Collections manager, Finance"},
+    {"report": "Collection activity volumes", "purpose": "Notices, final notices, disconnection documents, reconnections by day and step", "frequency": "Daily", "audience": "Collections supervisors, Field operations"},
+    {"report": "Disconnection and reconnection status", "purpose": "Open disconnection documents, orders pending, reconnect SLA", "frequency": "Daily", "audience": "Collections, Field dispatch"},
+    {"report": "Payment arrangement performance", "purpose": "Plans created, kept, broken; PromisePay enrolments and defaults", "frequency": "Monthly", "audience": "Collections manager"},
+    {"report": "Security deposit register", "purpose": "Requested, paid, interest, released, refunded, non-cash expiring", "frequency": "Monthly", "audience": "Credit, Finance"},
+    {"report": "Returns and write-offs", "purpose": "Returned payments by reason, write-offs by reason and approver", "frequency": "Monthly", "audience": "Finance, internal audit"},
+    {"report": "Refunds sent to MUNIS", "purpose": "Refund file contents, approvals, check status", "frequency": "Per run", "audience": "Finance"},
+    {"report": "Third-party jurisdiction activity", "purpose": "Requests by jurisdiction and outcome, amounts collected on their behalf", "frequency": "Monthly", "audience": "Collections, partner jurisdictions"}
+  ],
+  "data_notes": [
+    "Collection strategy assigned on the contract account (proposed: RES – residential, COM – commercial, GOV – government / critical, HYD – hydrant / construction, INA – inactive final-billed); nightly job updates active / inactive status [confirm].",
+    "Proposed collection step naming: W-prefixed steps for water active accounts, I-prefixed for inactive, with collection levels 01 overdue, 05 reminder, 10 final notice, 49 pre-disconnect worklist, 50 disconnect, 80 inactive overdue, 87 agency, 92 write-off.",
+    "Dunning lock reasons (proposed): B billing inquiry (30 d), H pending correction (30 d), P payment research (5 d), T third-party payment plan (plan end), M medical certificate (30 d, renewable), W weather / emergency moratorium, K bankruptcy, D deceased, C customer-affairs / regulatory complaint [confirm].",
+    "Interest (late-payment) lock reasons mirror dunning lock reasons; interest key on contract account determines LPC rule (standard, government-exempt) [confirm].",
+    "Security deposit request reasons: 0001 move-in, 0002 auto re-establishment, 0003 manual credit review, 0004 disconnect / reconnect, 0005 bankruptcy post-petition, 9999 migration; reversal reasons: requested in error, ACH enrolment in lieu, letter of credit, non-cash security, below threshold.",
+    "Disconnection processing variants: dunning, customer request, vacant premise, third-party jurisdiction, backflow / regulatory non-compliance (BPD-07).",
+    "Medical-certificate protection stored as BP / CA attribute with valid-to date so rules can evaluate it; replicated read-only to SCv2 as an alert.",
+    "Partner jurisdiction stored as a BP (organisation, role 'Third-party authority') for requests, correspondence and reconciliation."
+  ],
+  "open_questions": [
+    "Which late-payment charge applies (percentage or flat fee, grace period, government exemption)?",
+    "What are the notice timings and minimum balances for past-due, final notice and shut-off under the city ordinance?",
+    "Which customers are protected from shut-off (medical certificate duration, critical facilities, master-metered buildings) and what is the weather moratorium rule?",
+    "What reconnect fees (normal / after-hours) and deposit requirement apply after a shut-off for non-payment?",
+    "Deposit policy: amount basis, interest paid or not, release period, commercial non-cash options?",
+    "Arrangement policy: limits for CSR vs supervisor, broken-arrangement rules, SEW / IVR self-service limits?",
+    "Exact file formats, frequencies and agreements for HRSD, JCSA and York County cut-off / reconnect requests; who pays the field charge?",
+    "Are Sentryx-connected meters equipped with remote shut-off valves anywhere, or are all shut-offs field orders?",
+    "Refund threshold, approval and unclaimed-property handling with City Finance (MUNIS)?"
+  ],
+  "sources_used": [
+    "BPD CC-FI-04 Manage Credit and Collections v1.7.docx",
+    "CC-FI-03 - Manage Credit - Manage Security Deposit v3.5.docx",
+    "CC-FI-04 Final Config Credit & Collections.docx",
+    "CC-FI-04 Baseline Credit & Collections.docx",
+    "Configuration Guide_01_FICA 2412.doc",
+    "ISU-FICO Configuration_v1.0.doc"
+  ]
+}

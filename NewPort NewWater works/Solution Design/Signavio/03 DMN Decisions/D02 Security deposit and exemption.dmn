@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D02" name="D02 Security deposit and exemption" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D02" name="Security deposit and exemption">
+    <description>NNWW – Security deposit and exemption. Implemented in: S/4HANA move-in security deposit and exemption reasons. Source: CDD-06. Used by processes 4.1, 4.3, 7.5. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D02_dt" hitPolicy="FIRST">
+      <input id="D02_in0" label="Customer class"><inputExpression id="D02_ie0" typeRef="string"><text>customerClass</text></inputExpression></input>
+      <input id="D02_in1" label="Transfer of service"><inputExpression id="D02_ie1" typeRef="boolean"><text>transfer</text></inputExpression></input>
+      <input id="D02_in2" label="Owner or landlord account"><inputExpression id="D02_ie2" typeRef="boolean"><text>ownerAccount</text></inputExpression></input>
+      <input id="D02_in3" label="Good payment history (24 months)"><inputExpression id="D02_ie3" typeRef="boolean"><text>goodHistory</text></inputExpression></input>
+      <input id="D02_in4" label="Letter of credit on file"><inputExpression id="D02_ie4" typeRef="boolean"><text>letterOfCredit</text></inputExpression></input>
+      <input id="D02_in5" label="Non-cash security pending"><inputExpression id="D02_ie5" typeRef="boolean"><text>nonCashPending</text></inputExpression></input>
+      <input id="D02_in6" label="Supervisor waiver"><inputExpression id="D02_ie6" typeRef="boolean"><text>supervisorWaiver</text></inputExpression></input>
+      <input id="D02_in7" label="Hardship waiver"><inputExpression id="D02_ie7" typeRef="boolean"><text>hardshipWaiver</text></inputExpression></input>
+      <output id="D02_out0" label="Deposit required" name="depositRequired" typeRef="boolean"/>
+      <output id="D02_out1" label="Exemption reason" name="exemptionReason" typeRef="string"/>
+      <rule id="D02_r1">
+        <inputEntry id="D02_r1_i0"><text>"Government"</text></inputEntry>
+        <inputEntry id="D02_r1_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r1_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r1_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r1_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r1_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r1_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r1_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r1_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r1_o1"><text>"03 Government / municipal account"</text></outputEntry>
+      </rule>
+      <rule id="D02_r2">
+        <inputEntry id="D02_r2_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r2_i1"><text>true</text></inputEntry>
+        <inputEntry id="D02_r2_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r2_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r2_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r2_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r2_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r2_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r2_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r2_o1"><text>"04 Transfer: existing deposit moved"</text></outputEntry>
+      </rule>
+      <rule id="D02_r3">
+        <inputEntry id="D02_r3_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r3_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r3_i2"><text>true</text></inputEntry>
+        <inputEntry id="D02_r3_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r3_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r3_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r3_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r3_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r3_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r3_o1"><text>"05 Owner allocation / landlord account"</text></outputEntry>
+      </rule>
+      <rule id="D02_r4">
+        <inputEntry id="D02_r4_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r4_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r4_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r4_i3"><text>true</text></inputEntry>
+        <inputEntry id="D02_r4_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r4_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r4_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r4_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r4_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r4_o1"><text>"01 Good payment history (24 months)"</text></outputEntry>
+      </rule>
+      <rule id="D02_r5">
+        <inputEntry id="D02_r5_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r5_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r5_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r5_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r5_i4"><text>true</text></inputEntry>
+        <inputEntry id="D02_r5_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r5_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r5_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r5_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r5_o1"><text>"02 Letter of credit from prior utility"</text></outputEntry>
+      </rule>
+      <rule id="D02_r6">
+        <inputEntry id="D02_r6_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r6_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r6_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r6_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r6_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r6_i5"><text>true</text></inputEntry>
+        <inputEntry id="D02_r6_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r6_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r6_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r6_o1"><text>"06 Non-cash security pending"</text></outputEntry>
+      </rule>
+      <rule id="D02_r7">
+        <inputEntry id="D02_r7_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r7_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r7_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r7_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r7_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r7_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r7_i6"><text>true</text></inputEntry>
+        <inputEntry id="D02_r7_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r7_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r7_o1"><text>"07 Supervisor-approved waiver"</text></outputEntry>
+      </rule>
+      <rule id="D02_r8">
+        <inputEntry id="D02_r8_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r8_i7"><text>true</text></inputEntry>
+        <outputEntry id="D02_r8_o0"><text>false</text></outputEntry>
+        <outputEntry id="D02_r8_o1"><text>"08 Medical / hardship waiver (policy to confirm)"</text></outputEntry>
+      </rule>
+      <rule id="D02_r9">
+        <inputEntry id="D02_r9_i0"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i1"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i2"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i3"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i4"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i5"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i6"><text>-</text></inputEntry>
+        <inputEntry id="D02_r9_i7"><text>-</text></inputEntry>
+        <outputEntry id="D02_r9_o0"><text>true</text></outputEntry>
+        <outputEntry id="D02_r9_o1"><text>"No exemption"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

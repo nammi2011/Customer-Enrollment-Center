@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P9_4" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P9_4">
+    <participant id="pool_P9_4" name="Newport News Waterworks – 9.4 Paperless / e-bill enrolment" processRef="proc_P9_4"/>
+  </collaboration>
+  <process id="proc_P9_4" name="9.4 Paperless / e-bill enrolment" isExecutable="false">
+    <documentation>Contract account invoice delivery method
+Fit to standard: Standard. Replaces legacy objects: #300.
+SAP standard object / process: Contract account – invoice delivery
+BPD: BPD-01 Customer and Account Master Data · Process area: CS-02 Manage Contract Account and Payment Methods · Owner: Customer Service</documentation>
+    <laneSet id="ls_P9_4">
+      <lane id="lane_P9_4_0" name="Customer">
+        <flowNodeRef>P9_4_start</flowNodeRef>
+        <flowNodeRef>P9_4_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_4_1" name="Back office">
+        <flowNodeRef>P9_4_t6</flowNodeRef>
+        <flowNodeRef>P9_4_t8</flowNodeRef>
+        <flowNodeRef>P9_4_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_4_2" name="CSR">
+        <flowNodeRef>P9_4_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_4_3" name="SEW customer portal">
+        <flowNodeRef>P9_4_t2</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_4_4" name="SAP Service Cloud V2">
+        <flowNodeRef>P9_4_t4</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_4_5" name="SAP Integration Suite">
+        <flowNodeRef>P9_4_t3</flowNodeRef>
+      </lane>
+      <lane id="lane_P9_4_6" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P9_4_t5</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P9_4_start" name="Start"><outgoing>P9_4_f1</outgoing></startEvent>
+    <task id="P9_4_t1" name="10 Customer enrols in paperless billing, normally in SEW">
+      <documentation>Customer enrols in paperless billing, normally in SEW (or through a CSR).; System: SEW; SAP object: Paperless enrolment</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
+      <incoming>P9_4_f1</incoming><outgoing>P9_4_f2</outgoing>
+    </task>
+    <serviceTask id="P9_4_t2" name="20 Email address is verified">
+      <documentation>Email address is verified (confirmation link) before enrolment takes effect.; System: SEW; SAP object: Email verification</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_4_f2</incoming><outgoing>P9_4_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="P9_4_t3" name="30 SEW calls the Integration Suite API that sets the CA invoice delivery method to …">
+      <documentation>SEW calls the Integration Suite API that sets the CA invoice delivery method to e-bill only.; System: Integration Suite; SAP object: CA update API</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_4_f3</incoming><outgoing>P9_4_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="P9_4_t4" name="40 SCv2 shows the new delivery method on the CA header and records the consent">
+      <documentation>SCv2 shows the new delivery method on the CA header and records the consent.; System: SCv2; SAP object: CA header / consent</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_4_f4</incoming><outgoing>P9_4_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="P9_4_t5" name="50 At the next bill, print is suppressed and a bill-ready email with a link / PDF …">
+      <documentation>At the next bill, print is suppressed and a bill-ready email with a link / PDF is sent.; System: S/4HANA; SAP object: Invoice output</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P9_4_f5</incoming><outgoing>P9_4_f6</outgoing>
+    </serviceTask>
+    <userTask id="P9_4_t6" name="60 Hard-bounced email: the customer is contacted and, after the defined number of …">
+      <documentation>Hard-bounced email: the customer is contacted and, after the defined number of bounces, the CA reverts to paper.; System: SCv2; SAP object: Case - email bounce; Proposed: revert after 2 consecutive bounces [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_4_f6</incoming><outgoing>P9_4_f7</outgoing>
+    </userTask>
+    <userTask id="P9_4_t7" name="70 Un-enrolment returns the CA to paper from the next bill cycle">
+      <documentation>Un-enrolment returns the CA to paper from the next bill cycle.; System: SCv2; SAP object: CA header</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_4_f7</incoming><outgoing>P9_4_f8</outgoing>
+    </userTask>
+    <userTask id="P9_4_t8" name="80 Monthly report of paperless enrolments, un-enrolments and bounces">
+      <documentation>Monthly report of paperless enrolments, un-enrolments and bounces.; System: S/4HANA; SAP object: Paperless report</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P9_4_f8</incoming><outgoing>P9_4_f9</outgoing>
+    </userTask>
+    <endEvent id="P9_4_end" name="End"><incoming>P9_4_f9</incoming></endEvent>
+    <sequenceFlow id="P9_4_f1" sourceRef="P9_4_start" targetRef="P9_4_t1"/>
+    <sequenceFlow id="P9_4_f2" sourceRef="P9_4_t1" targetRef="P9_4_t2"/>
+    <sequenceFlow id="P9_4_f3" sourceRef="P9_4_t2" targetRef="P9_4_t3"/>
+    <sequenceFlow id="P9_4_f4" sourceRef="P9_4_t3" targetRef="P9_4_t4"/>
+    <sequenceFlow id="P9_4_f5" sourceRef="P9_4_t4" targetRef="P9_4_t5"/>
+    <sequenceFlow id="P9_4_f6" sourceRef="P9_4_t5" targetRef="P9_4_t6"/>
+    <sequenceFlow id="P9_4_f7" sourceRef="P9_4_t6" targetRef="P9_4_t7"/>
+    <sequenceFlow id="P9_4_f8" sourceRef="P9_4_t7" targetRef="P9_4_t8"/>
+    <sequenceFlow id="P9_4_f9" sourceRef="P9_4_t8" targetRef="P9_4_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P9_4" name="9.4 Paperless / e-bill enrolment">
+    <bpmndi:BPMNPlane id="plane_P9_4" bpmnElement="collab_P9_4">
+      <bpmndi:BPMNShape id="pool_P9_4_di" bpmnElement="pool_P9_4" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="840"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_0_di" bpmnElement="lane_P9_4_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_1_di" bpmnElement="lane_P9_4_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_2_di" bpmnElement="lane_P9_4_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_3_di" bpmnElement="lane_P9_4_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_4_di" bpmnElement="lane_P9_4_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_5_di" bpmnElement="lane_P9_4_5" isHorizontal="true"><dc:Bounds x="30" y="600" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P9_4_6_di" bpmnElement="lane_P9_4_6" isHorizontal="true"><dc:Bounds x="30" y="720" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_start_di" bpmnElement="P9_4_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t1_di" bpmnElement="P9_4_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t2_di" bpmnElement="P9_4_t2"><dc:Bounds x="355" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t3_di" bpmnElement="P9_4_t3"><dc:Bounds x="520" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t4_di" bpmnElement="P9_4_t4"><dc:Bounds x="685" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t5_di" bpmnElement="P9_4_t5"><dc:Bounds x="850" y="745" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t6_di" bpmnElement="P9_4_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t7_di" bpmnElement="P9_4_t7"><dc:Bounds x="1180" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_t8_di" bpmnElement="P9_4_t8"><dc:Bounds x="1345" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_4_end_di" bpmnElement="P9_4_end"><dc:Bounds x="1520" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P9_4_f1_di" bpmnElement="P9_4_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f2_di" bpmnElement="P9_4_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="420"/><di:waypoint x="355" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f3_di" bpmnElement="P9_4_f3"><di:waypoint x="475" y="420"/><di:waypoint x="498" y="420"/><di:waypoint x="498" y="660"/><di:waypoint x="520" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f4_di" bpmnElement="P9_4_f4"><di:waypoint x="640" y="660"/><di:waypoint x="662" y="660"/><di:waypoint x="662" y="540"/><di:waypoint x="685" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f5_di" bpmnElement="P9_4_f5"><di:waypoint x="805" y="540"/><di:waypoint x="828" y="540"/><di:waypoint x="828" y="780"/><di:waypoint x="850" y="780"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f6_di" bpmnElement="P9_4_f6"><di:waypoint x="970" y="780"/><di:waypoint x="992" y="780"/><di:waypoint x="992" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f7_di" bpmnElement="P9_4_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1158" y="180"/><di:waypoint x="1158" y="300"/><di:waypoint x="1180" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f8_di" bpmnElement="P9_4_f8"><di:waypoint x="1300" y="300"/><di:waypoint x="1322" y="300"/><di:waypoint x="1322" y="180"/><di:waypoint x="1345" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P9_4_f9_di" bpmnElement="P9_4_f9"><di:waypoint x="1465" y="180"/><di:waypoint x="1520" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

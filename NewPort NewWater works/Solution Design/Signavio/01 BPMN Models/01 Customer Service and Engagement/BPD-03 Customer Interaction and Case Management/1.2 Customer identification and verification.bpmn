@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P1_2" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P1_2">
+    <participant id="pool_P1_2" name="Newport News Waterworks – 1.2 Customer identification and verification" processRef="proc_P1_2"/>
+  </collaboration>
+  <process id="proc_P1_2" name="1.2 Customer identification and verification" isExecutable="false">
+    <documentation>Global search (accounts, contract accounts, premises); ISU object search (isu_c4c_v2_object_search); Customer Hub; verification questions in guided flow
+Fit to standard: Standard. Development / extension: SC-X03. Replaces legacy objects: #229.
+SAP standard object / process: Customer search, Customer Hub, ISU object search
+BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
+    <laneSet id="ls_P1_2">
+      <lane id="lane_P1_2_0" name="CSR">
+        <flowNodeRef>P1_2_start</flowNodeRef>
+        <flowNodeRef>P1_2_t1</flowNodeRef>
+        <flowNodeRef>P1_2_t3</flowNodeRef>
+        <flowNodeRef>P1_2_t4</flowNodeRef>
+        <flowNodeRef>P1_2_t5</flowNodeRef>
+        <flowNodeRef>P1_2_t7</flowNodeRef>
+        <flowNodeRef>P1_2_t8</flowNodeRef>
+        <flowNodeRef>P1_2_t9</flowNodeRef>
+        <flowNodeRef>P1_2_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P1_2_1" name="SAP Service Cloud V2">
+        <flowNodeRef>P1_2_t2</flowNodeRef>
+        <flowNodeRef>P1_2_t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P1_2_start" name="Start"><outgoing>P1_2_f1</outgoing></startEvent>
+    <userTask id="P1_2_t1" name="10 Agent searches by contract account, BP number, name, phone, e-mail, service …">
+      <documentation>Agent searches by contract account, BP number, name, phone, e-mail, service address, premise or meter serial number.; System: SCv2; SAP object: Global search; isu_c4c_v2_object_search; Meter serial search to be confirmed against the add-on object search.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f1</incoming><outgoing>P1_2_f2</outgoing>
+    </userTask>
+    <serviceTask id="P1_2_t2" name="20 System returns matches from SCv2 and, for utilities objects, real-time from …">
+      <documentation>System returns matches from SCv2 and, for utilities objects, real-time from S/4, showing BP, CA, premise address and account status (active, final, inactive).; System: SCv2; SAP object: Utilities object search</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P1_2_f2</incoming><outgoing>P1_2_f3</outgoing>
+    </serviceTask>
+    <userTask id="P1_2_t3" name="30 Agent selects the account">
+      <documentation>Agent selects the account; Customer Hub opens with CA, premise, balance, open cases and alerts in the header.; System: SCv2; SAP object: Customer Hub</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f3</incoming><outgoing>P1_2_f4</outgoing>
+    </userTask>
+    <userTask id="P1_2_t4" name="40 Guided verification: agent confirms account holder name plus two of: service …">
+      <documentation>Guided verification: agent confirms account holder name plus two of: service address, phone on file, last payment amount, account PIN [confirm policy].; System: SCv2; SAP object: Guided flow - verification; Skipped for IVR-verified callers apart from the name check.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f4</incoming><outgoing>P1_2_f5</outgoing>
+    </userTask>
+    <userTask id="P1_2_t5" name="50 Caller is not the account holder: agent checks the BP relationship for an …">
+      <documentation>Caller is not the account holder: agent checks the BP relationship for an authorized contact, property manager or landlord and records the contact person on the interaction.; System: SCv2; SAP object: Account relationships / contact person; No account-specific disclosure to unauthorized third parties.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f5</incoming><outgoing>P1_2_f6</outgoing>
+    </userTask>
+    <serviceTask id="P1_2_t6" name="60 Verification outcome is stored on the interaction">
+      <documentation>Verification outcome is stored on the interaction (Verified, IVR-verified, Authorized contact, Not verified).; System: SCv2; SAP object: Interaction extension field; CDD-05.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P1_2_f6</incoming><outgoing>P1_2_f7</outgoing>
+    </serviceTask>
+    <userTask id="P1_2_t7" name="70 Not verified: agent may give only general information">
+      <documentation>Not verified: agent may give only general information (rates, policies, service interruption / main-break status) and must not change the account.; System: SCv2; Enforced by page layout rule that hides financial facets until verified [confirm feasibility].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f7</incoming><outgoing>P1_2_f8</outgoing>
+    </userTask>
+    <userTask id="P1_2_t8" name="80 No customer found: agent handles a general inquiry with an anonymous …">
+      <documentation>No customer found: agent handles a general inquiry with an anonymous interaction, or starts BP creation for a new service request (BPD-01, BPD-02).; System: SCv2; SAP object: Interaction (no account)</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f8</incoming><outgoing>P1_2_f9</outgoing>
+    </userTask>
+    <userTask id="P1_2_t9" name="90 Agent confirms which premise / contract account applies when the customer has …">
+      <documentation>Agent confirms which premise / contract account applies when the customer has several, so subsequent processes run in the right context.; System: SCv2; SAP object: Customer Hub context</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P1_2_f9</incoming><outgoing>P1_2_f10</outgoing>
+    </userTask>
+    <endEvent id="P1_2_end" name="End"><incoming>P1_2_f10</incoming></endEvent>
+    <sequenceFlow id="P1_2_f1" sourceRef="P1_2_start" targetRef="P1_2_t1"/>
+    <sequenceFlow id="P1_2_f2" sourceRef="P1_2_t1" targetRef="P1_2_t2"/>
+    <sequenceFlow id="P1_2_f3" sourceRef="P1_2_t2" targetRef="P1_2_t3"/>
+    <sequenceFlow id="P1_2_f4" sourceRef="P1_2_t3" targetRef="P1_2_t4"/>
+    <sequenceFlow id="P1_2_f5" sourceRef="P1_2_t4" targetRef="P1_2_t5"/>
+    <sequenceFlow id="P1_2_f6" sourceRef="P1_2_t5" targetRef="P1_2_t6"/>
+    <sequenceFlow id="P1_2_f7" sourceRef="P1_2_t6" targetRef="P1_2_t7"/>
+    <sequenceFlow id="P1_2_f8" sourceRef="P1_2_t7" targetRef="P1_2_t8"/>
+    <sequenceFlow id="P1_2_f9" sourceRef="P1_2_t8" targetRef="P1_2_t9"/>
+    <sequenceFlow id="P1_2_f10" sourceRef="P1_2_t9" targetRef="P1_2_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P1_2" name="1.2 Customer identification and verification">
+    <bpmndi:BPMNPlane id="plane_P1_2" bpmnElement="collab_P1_2">
+      <bpmndi:BPMNShape id="pool_P1_2_di" bpmnElement="pool_P1_2" isHorizontal="true"><dc:Bounds x="0" y="0" width="1765" height="240"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P1_2_0_di" bpmnElement="lane_P1_2_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P1_2_1_di" bpmnElement="lane_P1_2_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_start_di" bpmnElement="P1_2_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t1_di" bpmnElement="P1_2_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t2_di" bpmnElement="P1_2_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t3_di" bpmnElement="P1_2_t3"><dc:Bounds x="520" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t4_di" bpmnElement="P1_2_t4"><dc:Bounds x="685" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t5_di" bpmnElement="P1_2_t5"><dc:Bounds x="850" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t6_di" bpmnElement="P1_2_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t7_di" bpmnElement="P1_2_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t8_di" bpmnElement="P1_2_t8"><dc:Bounds x="1345" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_t9_di" bpmnElement="P1_2_t9"><dc:Bounds x="1510" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_2_end_di" bpmnElement="P1_2_end"><dc:Bounds x="1685" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P1_2_f1_di" bpmnElement="P1_2_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f2_di" bpmnElement="P1_2_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f3_di" bpmnElement="P1_2_f3"><di:waypoint x="475" y="180"/><di:waypoint x="498" y="180"/><di:waypoint x="498" y="60"/><di:waypoint x="520" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f4_di" bpmnElement="P1_2_f4"><di:waypoint x="640" y="60"/><di:waypoint x="685" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f5_di" bpmnElement="P1_2_f5"><di:waypoint x="805" y="60"/><di:waypoint x="850" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f6_di" bpmnElement="P1_2_f6"><di:waypoint x="970" y="60"/><di:waypoint x="992" y="60"/><di:waypoint x="992" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f7_di" bpmnElement="P1_2_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1158" y="180"/><di:waypoint x="1158" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f8_di" bpmnElement="P1_2_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1345" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f9_di" bpmnElement="P1_2_f9"><di:waypoint x="1465" y="60"/><di:waypoint x="1510" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P1_2_f10_di" bpmnElement="P1_2_f10"><di:waypoint x="1630" y="60"/><di:waypoint x="1685" y="60"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,112 @@
+{
+  "id": "AMI-BPD-02",
+  "overview_additions": [
+    "Meter reading at NNWW is scheduled through standard IS-U portioning: each water installation belongs to a meter reading unit (MRU), each MRU to a billing portion, and schedule records generated for the portions and MRUs define the scheduled read date and billing date of every cycle. Sentryx delivers a midnight register read for every AMI meter every day, but only the read on (or nearest to) the scheduled read date is posted against the periodic MR order and released to billing; the other daily reads remain in Sentryx for usage presentation and leak analytics.",
+    "Validation follows the standard IS-U model: validation classes (assigned per rate) group independent validations and tolerance limits by customer segment – residential, multi-family, commercial / industrial, irrigation, fire line and municipal – and fixed validations run automatically (for example fixed-value deviation on vacant, disconnected or uninstalled meters). Implausible readings are outsorted, grouped into one BPEM case per installation and worked in the MR correction transactions before billing. Missing reads are covered by standard estimation based on the prior-year period to respect seasonal irrigation usage.",
+    "Manual and field reads (non-communicating endpoints, check reads, move-in/out reads by technicians) enter through Clevest or single entry and pass the same validation. The meter-reading type records how each read was obtained (AMI midnight, AMI on-demand, field read, customer read, estimate) so that estimation and consecutive-estimate rules can distinguish actual from estimated history."
+  ],
+  "process_steps": [
+    {"process": "A2.1", "steps": [
+      {"no": "10", "step": "Sentryx closes the daily midnight register read for every registered endpoint (encoder value in cubic feet with timestamp and quality flags).", "role": "System", "system": "Sentryx", "object": "Daily register read export", "notes": "133,500 meters; delivery target 06:00."},
+      {"no": "20", "step": "Integration Suite splits the export into bulk messages, maps endpoint to S/4 device / register and unit, and filters to devices with an open or due MR order when configured to do so.", "role": "System", "system": "Integration Suite", "object": "MeterReadingDocumentERPResultBulkCreateRequest_In", "notes": "Filtering avoids posting 133,500 results daily [confirm]."},
+      {"no": "30", "step": "S/4 matches each result to the open periodic MR order within the upload interval; reads without order are handled per control-parameter rules (reject or create order).", "role": "System", "system": "S/4HANA", "object": "MR result upload / EABL", "notes": "Upload interval days in MR control parameters."},
+      {"no": "40", "step": "Meter-reading type set to 'AMI midnight read' and meter-reader code to the AMS; Sentryx quality flags mapped to meter-reader notes.", "role": "System", "system": "S/4HANA", "object": "MR type / notes from meter reader", "notes": "See CDD-A03 values."},
+      {"no": "50", "step": "Fixed and independent validations run; plausible reads released, implausible reads outsorted.", "role": "System", "system": "S/4HANA", "object": "Validation class of rate", "notes": "See A2.3."},
+      {"no": "60", "step": "Technical errors (unknown device, register mismatch, date before installation) routed to FEH / PPO MRDOC002.", "role": "System", "system": "S/4HANA", "object": "FEH / PPO", "notes": "Retry after SMDS or movement correction."},
+      {"no": "70", "step": "Upload completeness checked: expected vs received results per portion before billing run at 08:00 [confirm].", "role": "AMI operations", "system": "S/4HANA", "object": "MR monitoring / EL31", "notes": "Late file → billing run for affected portion held."},
+      {"no": "80", "step": "Daily read KPIs (read rate, outsort rate, late delivery) recorded.", "role": "System", "system": "S/4HANA", "object": "CDS analytical query", "notes": "Target read rate ≥ 99.5% [confirm]."}
+    ]},
+    {"process": "A2.2", "steps": [
+      {"no": "10", "step": "Schedule records for portions and MRUs generated for the coming years (scheduled MR date, billing date).", "role": "Metering & AMI", "system": "S/4HANA", "object": "Portioning and scheduling – schedule record generation", "notes": "Annual job; horizon 2 years [confirm]."},
+      {"no": "20", "step": "Nightly MR order creation for MRUs whose scheduled read date is within the order-creation lead time (MR reason 01 periodic).", "role": "System", "system": "S/4HANA", "object": "EL01 / mass order creation (EL06 / EL09)", "notes": "Lead time set on MRU (proposed 3 days)."},
+      {"no": "30", "step": "Suppression interval check prevents duplicate orders when a higher-priority read (move-out, final) already exists in the interval.", "role": "System", "system": "S/4HANA", "object": "Priority of MR reasons", "notes": "Suppression interval 7 days [confirm]."},
+      {"no": "40", "step": "AMI MR orders sent to Sentryx (bulk create) so Sentryx knows the requested read date per register.", "role": "System", "system": "Integration Suite", "object": "SmartMeterMeterReadingDocumentERPBulkCreateRequest_Out", "notes": "Non-AMI devices get orders downloaded to Clevest instead."},
+      {"no": "50", "step": "Non-communicating or non-AMI meters: orders dispatched to Clevest as field-read routes by MRU sequence.", "role": "System", "system": "Clevest", "object": "Field MR route", "notes": "Route sequence from device location."},
+      {"no": "60", "step": "Result posted from the midnight read of the scheduled date (or field read), validated and released.", "role": "System", "system": "S/4HANA", "object": "MR result upload", "notes": "Same validation as A2.1."},
+      {"no": "70", "step": "Billing orders become billable once all MR orders of the installation are in status 'billable'; billing run per portion.", "role": "System", "system": "S/4HANA", "object": "Billing orders / portion billing", "notes": "Missing reads estimated per A2.6."},
+      {"no": "80", "step": "Open-order report reviewed after billing date; orders still open escalate to estimation or field read.", "role": "Metering & AMI", "system": "S/4HANA", "object": "MR monitoring", "notes": "No order stays open beyond 5 days after scheduled date."}
+    ]},
+    {"process": "A2.3", "steps": [
+      {"no": "10", "step": "On posting, fixed validations run automatically (e.g. fixed-value deviation for vacant, disconnected or uninstalled meters).", "role": "System", "system": "S/4HANA", "object": "Fixed validations", "notes": "Detects consumption on locked-off services."},
+      {"no": "20", "step": "Independent validations of the validation class run: zero consumption, tolerance vs previous and prior-year period, meter overflow / rollover, negative consumption.", "role": "System", "system": "S/4HANA", "object": "Validation class / tolerance limits", "notes": "Class by rate: residential, irrigation, C&I, fire line."},
+      {"no": "30", "step": "NNWW annotations added in the AMI result hook (leak flag, reverse flow, tamper from Sentryx) to support the analyst decision.", "role": "System", "system": "S/4HANA", "object": "ISU_AMI_MR_2 hook", "notes": "Annotations do not change plausibility."},
+      {"no": "40", "step": "Implausible reads outsorted; one BPEM case per installation groups all implausible registers.", "role": "System", "system": "S/4HANA", "object": "BPEM MR outsort case", "notes": "Priority high for C&I and large meters."},
+      {"no": "50", "step": "Analyst reviews history, Sentryx hourly profile and alerts; decides accept, correct, request on-demand read or field check.", "role": "Metering & AMI", "system": "S/4HANA", "object": "EL27 correction of implausible results / MR monitoring", "notes": "SCv2 mashup shows hourly usage."},
+      {"no": "60", "step": "Accept implausible read (release as plausible) with reason, or correct the read value (new read with MR type 'corrected').", "role": "Metering & AMI", "system": "S/4HANA", "object": "EL27 / EL29", "notes": "Corrections sent back to Sentryx per A2.5."},
+      {"no": "70", "step": "High usage confirmed as leak: case linked to leak follow-up and customer notified; bill released with leak-adjustment eligibility flag.", "role": "Metering & AMI", "system": "SCv2", "object": "BPEM / SCv2 case", "notes": "See AMI-BPD-04."},
+      {"no": "80", "step": "Field check order raised for suspected stopped meter, register failure or tamper.", "role": "Metering & AMI", "system": "Clevest", "object": "Field investigate order", "notes": "Read held; estimate if billing date passes."},
+      {"no": "90", "step": "Outsort aging and analyst productivity reviewed daily; cases older than 3 days escalated.", "role": "Metering & AMI", "system": "S/4HANA", "object": "BPEM aging", "notes": "Auto-escalation by case priority."}
+    ]},
+    {"process": "A2.4", "steps": [
+      {"no": "10", "step": "CSR or back office requests an on-demand read (move-in/out, billing dispute, leak verification) from SCv2 or EL43.", "role": "CSR", "system": "SCv2", "object": "On-demand read action / EL43", "notes": "Authorization checked in ISU_AMI_ATTR_MR."},
+      {"no": "20", "step": "S/4 creates MR order with reason on-demand (or move-in / move-out reason) and checks device is AMI active with read capability.", "role": "System", "system": "S/4HANA", "object": "MR order create", "notes": "Throttle: max requests per user per hour [confirm]."},
+      {"no": "30", "step": "Request sent asynchronously to Integration Suite.", "role": "System", "system": "Integration Suite", "object": "SmartMeterMeterReadingDocumentERPCreateRequest_Out", "notes": "Correlation id kept."},
+      {"no": "40", "step": "Integration Suite calls Sentryx for the current register value (near real time; cellular or collector path).", "role": "System", "system": "Sentryx", "object": "On-demand read API", "notes": "Target ≤ 60 s."},
+      {"no": "50", "step": "Result posted and validated; response shown to the CSR.", "role": "System", "system": "S/4HANA", "object": "MeterReadingDocumentERPResultCreateRequest_In", "notes": "If no response in 60 s, last midnight read offered."},
+      {"no": "60", "step": "Failure (endpoint offline) creates fallback: latest midnight read with MR type 'AMI midnight read' or a Clevest read order.", "role": "System", "system": "S/4HANA", "object": "Fallback rule", "notes": "Customer informed of read method."},
+      {"no": "70", "step": "On-demand read volume and success rate monitored.", "role": "AMI operations", "system": "S/4HANA", "object": "EAMIMON01", "notes": "Throttling adjusted as needed."}
+    ]},
+    {"process": "A2.5", "steps": [
+      {"no": "10", "step": "Analyst corrects a billing-relevant read (EL27 / EL29) or a field read replaces an AMI read.", "role": "Metering & AMI", "system": "S/4HANA", "object": "MR correction", "notes": "Reason code mandatory."},
+      {"no": "20", "step": "BAdI ISU_AMI_SEND_MR decides whether the correction is sent (billing-relevant, AMI device, not already from Sentryx).", "role": "System", "system": "S/4HANA", "object": "ISU_AMI_SEND_MR", "notes": "Estimates not sent [confirm]."},
+      {"no": "30", "step": "Corrected result sent to Sentryx.", "role": "System", "system": "Integration Suite", "object": "SmartMeterMeterReadingDocumentERPResultCreateRequest_Out", "notes": "Keeps portal usage consistent with bill."},
+      {"no": "40", "step": "Sentryx acknowledges; errors to Integration Suite monitoring and alert mail.", "role": "System", "system": "Sentryx", "object": "Acknowledgement", "notes": "Retry 3 times."},
+      {"no": "50", "step": "If the corrected read belongs to a billed period, billing reversal and rebill are initiated.", "role": "Billing", "system": "S/4HANA", "object": "Billing reversal / rebill", "notes": "Approval above threshold amount."},
+      {"no": "60", "step": "Correction audit (old value, new value, user, reason) retained on MR document history.", "role": "System", "system": "S/4HANA", "object": "MR document change history", "notes": "Report for audit monthly."}
+    ]},
+    {"process": "A2.6", "steps": [
+      {"no": "10", "step": "After the scheduled read date plus policy days, open periodic MR orders are selected for automatic estimation.", "role": "System", "system": "S/4HANA", "object": "Mass estimation job", "notes": "Policy days 2 [confirm]."},
+      {"no": "20", "step": "Estimation uses the installation base period category (prior-year period) and period consumption of the register; for new services, the default period consumption by rate / meter size.", "role": "System", "system": "S/4HANA", "object": "Extrapolation / period consumption", "notes": "Seasonal irrigation handled by prior-year basis."},
+      {"no": "30", "step": "Estimated read posted with MR category automatic estimation; estimation streak counter updated.", "role": "System", "system": "S/4HANA", "object": "MR type estimation", "notes": "Streak from consecutive estimated MR documents."},
+      {"no": "40", "step": "Third consecutive estimate triggers an on-demand read and, if that fails, a Clevest field-read / investigate order.", "role": "System", "system": "S/4HANA", "object": "Rule / BPEM", "notes": "Regulatory limit on consecutive estimates [confirm]."},
+      {"no": "50", "step": "Actual read received later replaces the estimate; true-up of estimated consumption on next bill.", "role": "System", "system": "S/4HANA", "object": "MR result / billing", "notes": "Estimated reads ignored in later estimation."},
+      {"no": "60", "step": "Customers with estimated bills flagged for bill message and SEW notification.", "role": "System", "system": "SEW", "object": "Bill message / portal notice", "notes": "Wording approved by customer service."},
+      {"no": "70", "step": "Estimation report reviewed (count by cycle, streak ≥ 2, reason).", "role": "Metering & AMI", "system": "S/4HANA", "object": "CDS report", "notes": "Feeds AMI endpoint repair priority."}
+    ]}
+  ],
+  "business_rules": [
+    "Periodic MR orders are created in advance from schedule records; a periodic read without an order is rejected unless it falls inside the configured upload interval [confirm].",
+    "Only one billing-relevant read per suppression interval; the higher-priority MR reason wins (final / move-out over periodic).",
+    "Reads are validated with the validation class assigned to the rate; all validation failures are errors (outsort), not warnings, for automated upload.",
+    "Consumption on vacant, locked-off (disconnected) or uninstalled meters above the fixed-value deviation is always outsorted for review (possible unauthorized use).",
+    "Estimates are based on the prior-year period; estimated reads are ignored as basis for later estimates.",
+    "No more than three consecutive estimates without a field or on-demand read attempt [confirm].",
+    "Corrections to billed reads require a reason code and trigger rebill; corrections are pushed back to Sentryx."
+  ],
+  "exceptions": [
+    {"exception": "Daily file late or incomplete", "trigger": "Received count < expected by 06:00", "handling": "Alert AMI operations; hold billing for affected portions; request resend", "owner": "AMI operations"},
+    {"exception": "Register rollover misread as negative consumption", "trigger": "Validation negative consumption", "handling": "Analyst checks dials and confirms rollover; corrects read", "owner": "Metering & AMI"},
+    {"exception": "Read for device not installed on date", "trigger": "MRDOC002 FEH", "handling": "Check late device movement; repost after correction", "owner": "AMI operations"},
+    {"exception": "Zero consumption on occupied premise", "trigger": "Zero-consumption validation", "handling": "On-demand read; field check for stopped meter", "owner": "Metering & AMI"},
+    {"exception": "High consumption / continuous flow", "trigger": "Tolerance limit + Sentryx leak flag", "handling": "Leak follow-up, customer contact, bill release with leak-adjustment flag", "owner": "Metering & AMI"},
+    {"exception": "Estimation not possible (no history, no period consumption)", "trigger": "Estimation error", "handling": "Default period consumption by meter size applied manually; case to analyst", "owner": "Metering & AMI"}
+  ],
+  "controls": [
+    {"control": "Read completeness check before billing", "type": "Preventive", "description": "Billing run per portion starts only after received vs expected reads is confirmed."},
+    {"control": "Outsort aging escalation", "type": "Detective", "description": "BPEM cases for implausible reads older than 3 days escalated to supervisor."},
+    {"control": "Correction approval", "type": "Preventive", "description": "Read corrections above volume threshold require second approval [confirm]."},
+    {"control": "Estimation streak monitoring", "type": "Detective", "description": "Monthly list of installations with 2+ consecutive estimates."},
+    {"control": "Fixed-value deviation on locked-off services", "type": "Detective", "description": "Consumption on disconnected services always outsorted and investigated."}
+  ],
+  "reports": [
+    {"report": "Daily read performance", "purpose": "Received, posted, outsorted and rejected reads per portion", "frequency": "Daily", "audience": "AMI operations, Metering & AMI"},
+    {"report": "Outsort worklist aging", "purpose": "Implausible reads by validation type, age and analyst", "frequency": "Daily", "audience": "Metering supervisor"},
+    {"report": "Estimated reads", "purpose": "Estimates by cycle, reason and streak", "frequency": "Per billing cycle", "audience": "Metering & AMI, Customer service"},
+    {"report": "Read corrections audit", "purpose": "Corrections with old/new value, user, reason, rebill", "frequency": "Monthly", "audience": "Internal audit, Billing"}
+  ],
+  "data_notes": [
+    "Unit of measure: register records cubic feet; billing in CCF via register factor or rate conversion [confirm CCF vs kgal].",
+    "Encoder registers typically 8–9 dials with 0 decimals in cubic feet; register group defines pre/post decimals and rollover.",
+    "Validation class assigned to the rate (billing configuration), so rate design must include the validation class decision.",
+    "Base period category on installation = prior-year period for all water installations.",
+    "Period consumption on each register loaded at conversion from 12-month actual history."
+  ],
+  "open_questions": [
+    "Does NNWW bill monthly for all customers, and how many billing portions (cycles) are needed?",
+    "Should every daily midnight read be posted as an MR document, or only the scheduled-date read (volume and archiving impact)?",
+    "What tolerance percentages per validation class does NNWW want for go-live (to be tuned in testing)?",
+    "Is there a regulatory or policy limit on consecutive estimated bills?",
+    "Which Sentryx quality / alarm flags must be visible on the MR document?"
+  ],
+  "sources_used": ["8.2A CDD Meter Reading Schedule & Calendars v1.0", "8.2B CDD Basic Meter Reading Upload v1 0 Final", "8.2D CDD Meter Reading Validation v1.0 Final", "8.2E CDD Outsorting Management Metering Final v1.1", "B90 System Build_DM_Config_V1.0.xlsx"]
+}

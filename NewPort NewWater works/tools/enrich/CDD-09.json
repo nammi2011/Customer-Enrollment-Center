@@ -1,0 +1,114 @@
+{
+  "id": "CDD-09",
+  "overview_additions": [
+    "Analytics for the customer-service, field-order and self-service processes is layered. SCv2 embedded analytics covers contact-centre and case KPIs. S/4HANA embedded analytics (CDS views, Fiori list reports and analytical apps) covers service orders, correspondence, AMI events and FI-CA. SAP Analytics Cloud (SAC) combines both, together with IVR and API Management statistics, in management stories. Every KPI below has one definition, one source and one owner, so all channels report the same number.",
+    "AI features are switched on only where the case is clear and the data is controlled. Generative AI in SCv2 (case and interaction summary, e-mail reply drafts, knowledge suggestions) runs on SAP AI Units within the SAP trust boundary. Intelligent services (case classification, routing and similar-case suggestions) are trained on NNWW case history after go-live, once enough labelled data exists. Customer PII is never sent to external models, and agents review every AI-generated text before sending it."
+  ],
+  "blocks": [
+    {"title": "Generative AI", "area": "SCv2", "path": "SCv2: Settings › Generative AI / Feature Activation Hub", "transaction": "SCv2 admin", "purpose": "Enable and scope generative AI features for agents.",
+     "values": [
+       ["Case summary", "On - summary of case history, notes and interactions for handover and escalation", "Agent reviews before saving to notes"],
+       ["Interaction / call summary", "On for phone and chat after transcript is available [confirm transcript source]", ""],
+       ["E-mail reply draft", "On - drafts replies using the case context and knowledge articles", "Mandatory human review; never auto-send"],
+       ["Knowledge article generation from resolved cases", "Pilot - knowledge team only", "Articles published after review"],
+       ["Language / tone", "US English; Spanish drafts on request [confirm]", ""],
+       ["Excluded case types", "Legal claims, bankruptcy, complaints under review", "No AI drafting"]
+     ],
+     "notes": "Consumes SAP AI Units (BoM). Monitor usage monthly. Record the enablement decision and the review rule in the AI usage policy."},
+    {"title": "Intelligent services", "area": "SCv2", "path": "SCv2: Settings › Intelligent Services (case classification, routing)", "transaction": "SCv2 admin", "purpose": "ML-based case categorisation and routing suggestions.",
+     "values": [
+       ["Case classification", "Predict NNWW case category (billing, high bill, leak, move, field service, water quality, payment arrangement)", "Train after 3-6 months of clean labelled data"],
+       ["Minimum confidence", "Auto-apply at >= 0.85; suggest at 0.60-0.85; ignore below [confirm]", ""],
+       ["Similar cases", "Show resolved similar cases to the agent", ""],
+       ["Retraining", "Quarterly or after category changes", ""]
+     ],
+     "notes": "At go-live use deterministic rules (e-mail keywords, portal form type) and switch to ML later."},
+    {"title": "AI use cases - water operations", "area": "SCv2", "path": "SCv2 generative AI / Joule plus SAP BTP AI services (design backlog)", "transaction": "n/a", "purpose": "Candidate NNWW AI scenarios for later releases.",
+     "values": [
+       ["Leak alert explanation", "Plain-language explanation of hourly usage pattern for agent and customer", "Uses Sentryx usage data read in context; no storage"],
+       ["High-bill assistant", "Summarise consumption, days in period, events and prior adjustments", "Supports BPD-04 6.2"],
+       ["Letter drafting assistant", "Draft variable paragraph of CSR letters", "Locked legal text unchanged"],
+       ["Main-break call deflection", "Suggested IVR / portal messages from event data", "Human approval before publishing"],
+       ["Field note summary", "Summarise technician completion notes for the agent", ""]
+     ],
+     "notes": "Each use case needs a business owner, data-privacy review and success measure before build."},
+    {"title": "KPI catalogue", "area": "SCv2", "path": "Design artefact (maintained with the analytics team)", "transaction": "n/a", "purpose": "Single definition for every customer-service KPI.",
+     "values": [
+       ["Average handle time (AHT)", "Talk + hold + wrap time per handled call", "Source: telephony / SCv2 interactions"],
+       ["First-contact resolution", "% of cases resolved with no reopen / new case in 7 days", "SCv2 cases"],
+       ["Case SLA attainment", "% of cases resolved within SLA by case type", "SCv2 SLA"],
+       ["IVR containment", "% of IVR calls completed without agent transfer, by intent", "IVR statistics"],
+       ["Portal adoption", "Registered users / active accounts; paperless %; AutoPay %", "SEW + S/4"],
+       ["Field order on-time start", "% of orders started before required start, by priority", "S/4 PM"],
+       ["First-time fix", "% of orders completed without a repeat order at the premise in 30 days", "S/4 PM"],
+       ["Not-completed rate", "% of orders returned not completed, by reason", "S/4 PM"],
+       ["Interruption restoration time", "Event start to restore, per main-break event", "Event data"],
+       ["Leak alert resolution", "Days from alert to normal flow; % notified", "S/4 AMI / BPEM"],
+       ["Remote reconnect success", "% of reconnects done remotely without fallback order", "S/4 AMI"],
+       ["Correspondence volume by channel", "Letters by type and channel, print vs digital", "S/4 output / contacts"]
+     ],
+     "notes": "Targets are set by NNWW management [confirm]."},
+    {"title": "SCv2 embedded analytics", "area": "SCv2", "path": "SCv2: Analytics › Reports / Dashboards", "transaction": "SCv2", "purpose": "Operational dashboards for contact-centre supervisors.",
+     "values": [
+       ["Case backlog by queue, type and age", "Real time", "Supervisors"],
+       ["SLA at risk / breached", "Real time", "Supervisors"],
+       ["Cases created by channel (phone, e-mail, portal, system)", "Daily", ""],
+       ["Service orders by status from cases", "Daily", ""],
+       ["Agent productivity (cases closed, interactions)", "Daily", "Team leads"]
+     ],
+     "notes": "Use standard data sources first; add extension fields (NNWW case category, jurisdiction) to reports where needed."},
+    {"title": "S/4 embedded analytics - field orders", "area": "S/4HANA", "path": "Fiori: maintenance order / notification list reports and analytical apps; custom CDS views where needed", "transaction": "Fiori / IW39", "purpose": "Backlog, SLA and completion analytics for field orders.",
+     "values": [
+       ["Open orders by district, priority, age", "Standard maintenance order list + NNWW variant", ""],
+       ["Not-completed by reason / technician / district", "CDS on notification tasks / codes", ""],
+       ["Repeat orders per premise (30 days)", "Custom CDS view [confirm]", ""],
+       ["Chargeable orders billed / waived", "CDS joining order items with FI-CA postings", ""]
+     ],
+     "notes": "Custom CDS views follow the virtual data model naming (Z-prefix, released interfaces) so SAC can consume them."},
+    {"title": "S/4 embedded analytics - correspondence and self-service", "area": "S/4HANA", "path": "CDS views on customer contacts and output requests", "transaction": "Fiori", "purpose": "Volumes and channel shift for correspondence and self-service.",
+     "values": [
+       ["Correspondence by letter type, channel, trigger", "Customer contacts + output log", ""],
+       ["Self-service transactions by channel and type", "Customer contacts created by portal / IVR users", "Contact class / activity per channel"],
+       ["Returned mail and bounces", "Contact records flagged returned", ""]
+     ],
+     "notes": "Customer contact class / action values must identify the channel (portal, IVR, agent, system) for this to work."},
+    {"title": "SAC single sign-on", "area": "SCv2", "path": "SAC: System › Administration › Security (SAML IdP = SAP Cloud Identity Services)", "transaction": "SAC admin", "purpose": "Same identity for SCv2, S/4 Fiori and SAC.",
+     "values": [
+       ["Identity provider", "SAP Cloud Identity Services (IAS) - same tenant as SCv2", ""],
+       ["User attribute", "E-mail / user ID mapped to SAC user", ""],
+       ["Team assignment", "SAC teams by role: CS management, Field Services, Metering, Finance", ""]
+     ],
+     "notes": ""},
+    {"title": "SAC connections", "area": "SCv2", "path": "SAC: Connections", "transaction": "SAC admin", "purpose": "Data connections for stories.",
+     "values": [
+       ["S/4HANA live connection", "Live data via Cloud Connector / tunnel to released CDS queries", "PII stays in S/4"],
+       ["SCv2 import connection", "Scheduled import of case / interaction data (daily)", ""],
+       ["API Management analytics", "Import (daily) - API calls, errors, latency", ""],
+       ["IVR statistics", "File / API import (daily) - calls, intents, transfers", "[confirm IVR vendor export]"]
+     ],
+     "notes": "Live connection preferred for field orders and FI-CA. Imports only for systems without a live option."},
+    {"title": "Stories", "area": "SCv2", "path": "SAC: Stories", "transaction": "SAC", "purpose": "Management stories for customer service and field operations.",
+     "values": [
+       ["Customer Service Overview", "AHT, FCR, SLA, case backlog, channel mix", "Weekly management review"],
+       ["Field Operations", "Open / completed orders, on-time start, not-completed reasons, first-time fix", ""],
+       ["Main Break and Interruptions", "Events, affected premises, calls received, restoration time, notifications sent", "Per event and monthly"],
+       ["Digital Adoption", "Portal users, paperless, AutoPay, IVR containment", "Monthly"],
+       ["AMI Customer Impact", "Leak alerts, notifications, remote reconnects, fallback orders", "Monthly"]
+     ],
+     "notes": "Stories use the KPI catalogue definitions and nothing else. Do not create local calculated KPIs in individual stories."},
+    {"title": "Data privacy and retention for analytics", "area": "S/4HANA", "path": "Design artefact + SAC role restrictions", "transaction": "n/a", "purpose": "Keep PII exposure in analytics to a minimum.",
+     "values": [
+       ["Aggregation", "Management stories show aggregated data only", ""],
+       ["Drill-down to account", "Only for operational roles with CS access", ""],
+       ["Imported data retention", "Rolling 25 months in SAC [confirm]", ""],
+       ["AI prompt / response logging", "Per SAP generative AI settings; no customer data used for model training", ""]
+     ],
+     "notes": ""}
+  ],
+  "sources_used": [
+    "BPD CIM-CS-04 Handle Trouble  Outage Contacts - Process Trouble Call v1.7.docx (KPIs)",
+    "BPD - CIM-CS-13 - Manage Inbound Telephone Call - IVR v 2.1 FINAL 1-23-2020.docx (risks, KPIs)",
+    "BPD CIM-CS-05-Handle Request-Process Field Work Request v2.1.docx (reporting)",
+    "BPD CS060 Manage Customer Correspondence v0.1.docx"
+  ]
+}

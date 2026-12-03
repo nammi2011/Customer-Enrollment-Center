@@ -1,0 +1,266 @@
+[
+ [
+  "S063",
+  "CTI Configuration",
+  "ok",
+  "CDD-03_S063_CTI_Configuration.png"
+ ],
+ [
+  "S064",
+  "Microsoft Teams Integration",
+  "ok",
+  "CDD-03_S064_Microsoft_Teams_Integration.png"
+ ],
+ [
+  "S066",
+  "Filter Configuration",
+  "ok",
+  "CDD-03_S066_Filter_Configuration.png"
+ ],
+ [
+  "S067",
+  "Search Admin",
+  "ok",
+  "CDD-03_S067_Search_Admin.png"
+ ],
+ [
+  "S068",
+  "Maintain Form Template",
+  "ok",
+  "CDD-03_S068_Maintain_Form_Template.png"
+ ],
+ [
+  "S069",
+  "Maintain Main Template",
+  "ok",
+  "CDD-03_S069_Maintain_Main_Template.png"
+ ],
+ [
+  "S070",
+  "Select Form Template",
+  "ok",
+  "CDD-03_S070_Select_Form_Template.png"
+ ],
+ [
+  "S078",
+  "Alert Types",
+  "ok",
+  "CDD-03_S078_Alert_Types.png"
+ ],
+ [
+  "S079",
+  "Alert Groups",
+  "ok",
+  "CDD-03_S079_Alert_Groups.png"
+ ],
+ [
+  "S080",
+  "File Type Filter Configuration",
+  "ok",
+  "CDD-03_S080_File_Type_Filter_Configuration.png"
+ ],
+ [
+  "S179",
+  "MTA Configuration",
+  "ok",
+  "CDD-03_S179_MTA_Configuration.png"
+ ],
+ [
+  "S180",
+  "MTA Provider Configuration",
+  "ok",
+  "CDD-03_S180_MTA_Provider_Configuration.png"
+ ],
+ [
+  "S181",
+  "Channels",
+  "ok",
+  "CDD-03_S181_Channels.png"
+ ],
+ [
+  "S182",
+  "Templates",
+  "ok",
+  "CDD-03_S182_Templates.png"
+ ],
+ [
+  "S183",
+  "+2 More (not visible in screenshot)",
+  "failed",
+  "no '+2 More (not visible in screenshot)' screen on card 'Emails' (0 matches; title 'System Settings - SAP Sales and Service Cloud')"
+ ],
+ [
+  "S184",
+  "General",
+  "ok",
+  "CDD-03_S184_General.png"
+ ],
+ [
+  "S185",
+  "Live Interaction Widgets",
+  "ok",
+  "CDD-03_S185_Live_Interaction_Widgets.png"
+ ],
+ [
+  "S186",
+  "Timeline",
+  "ok",
+  "CDD-03_S186_Timeline.png"
+ ],
+ [
+  "S187",
+  "Caller Identification Configuration",
+  "ok",
+  "CDD-03_S187_Caller_Identification_Configuration.png"
+ ],
+ [
+  "S188",
+  "Timeline Configuration",
+  "ok",
+  "CDD-03_S188_Timeline_Configuration.png"
+ ],
+ [
+  "S190",
+  "Providers",
+  "ok",
+  "CDD-03_S190_Providers.png"
+ ],
+ [
+  "S220",
+  "General",
+  "ok",
+  "CDD-03_S220_General.png"
+ ],
+ [
+  "S221",
+  "Categories",
+  "ok",
+  "CDD-03_S221_Categories.png"
+ ],
+ [
+  "S222",
+  "Party Schema",
+  "ok",
+  "CDD-03_S222_Party_Schema.png"
+ ],
+ [
+  "S223",
+  "Number Range",
+  "ok",
+  "CDD-03_S223_Number_Range.png"
+ ],
+ [
+  "S224",
+  "General",
+  "ok",
+  "CDD-03_S224_General.png"
+ ],
+ [
+  "S225",
+  "Categories",
+  "ok",
+  "CDD-03_S225_Categories.png"
+ ],
+ [
+  "S226",
+  "Number Range",
+  "ok",
+  "CDD-03_S226_Number_Range.png"
+ ],
+ [
+  "S227",
+  "Party Schema",
+  "ok",
+  "CDD-03_S227_Party_Schema.png"
+ ],
+ [
+  "S228",
+  "General",
+  "ok",
+  "CDD-03_S228_General.png"
+ ],
+ [
+  "S229",
+  "Card Colors",
+  "ok",
+  "CDD-03_S229_Card_Colors.png"
+ ],
+ [
+  "S230",
+  "Working Day Calendars",
+  "ok",
+  "CDD-03_S230_Working_Day_Calendars.png"
+ ],
+ [
+  "S231",
+  "Holiday Calendars",
+  "ok",
+  "CDD-03_S231_Holiday_Calendars.png"
+ ],
+ [
+  "S232",
+  "Holidays",
+  "ok",
+  "CDD-03_S232_Holidays.png"
+ ],
+ [
+  "S233",
+  "Call Results",
+  "ok",
+  "CDD-03_S233_Call_Results.png"
+ ],
+ [
+  "S234",
+  "Number Range",
+  "ok",
+  "CDD-03_S234_Number_Range.png"
+ ],
+ [
+  "S235",
+  "Number Range",
+  "ok",
+  "CDD-03_S235_Number_Range.png"
+ ],
+ [
+  "S236",
+  "In-Person Interaction Types",
+  "ok",
+  "CDD-03_S236_In_Person_Interaction_Types.png"
+ ],
+ [
+  "S237",
+  "Visit Types",
+  "ok",
+  "CDD-03_S237_Visit_Types.png"
+ ],
+ [
+  "S238",
+  "Visit Rules",
+  "ok",
+  "CDD-03_S238_Visit_Rules.png"
+ ],
+ [
+  "S239",
+  "General",
+  "ok",
+  "CDD-03_S239_General.png"
+ ],
+ [
+  "S240",
+  "Party Schema",
+  "ok",
+  "CDD-03_S240_Party_Schema.png"
+ ],
+ [
+  "S241",
+  "Number Range",
+  "ok",
+  "CDD-03_S241_Number_Range.png"
+ ],
+ [
+  "S242",
+  "Call Lists Category Definition",
+  "ok",
+  "CDD-03_S242_Call_Lists_Category_Definition.png"
+ ]
+]

@@ -1,0 +1,344 @@
+[
+ [
+  "S001",
+  "Organizational Structure",
+  "ok",
+  "CDD-01_S001_Organizational_Structure.png"
+ ],
+ [
+  "S002",
+  "Plant",
+  "ok",
+  "CDD-01_S002_Plant.png"
+ ],
+ [
+  "S003",
+  "Employees",
+  "ok",
+  "CDD-01_S003_Employees.png"
+ ],
+ [
+  "S004",
+  "Distribution Channels",
+  "ok",
+  "CDD-01_S004_Distribution_Channels.png"
+ ],
+ [
+  "S005",
+  "Divisions",
+  "ok",
+  "CDD-01_S005_Divisions.png"
+ ],
+ [
+  "S006",
+  "Users",
+  "ok",
+  "CDD-01_S006_Users.png"
+ ],
+ [
+  "S007",
+  "Roles",
+  "ok",
+  "CDD-01_S007_Roles.png"
+ ],
+ [
+  "S008",
+  "Identity Provider Configuration",
+  "ok",
+  "CDD-01_S008_Identity_Provider_Configuration.png"
+ ],
+ [
+  "S009",
+  "Security Policies",
+  "ok",
+  "CDD-01_S009_Security_Policies.png"
+ ],
+ [
+  "S010",
+  "Settings",
+  "ok",
+  "CDD-01_S010_Settings.png"
+ ],
+ [
+  "S011",
+  "Appearance and Behavior",
+  "ok",
+  "CDD-01_S011_Appearance_and_Behavior.png"
+ ],
+ [
+  "S012",
+  "Language, Region, and Currency",
+  "ok",
+  "CDD-01_S012_Language_Region_and_Currency.png"
+ ],
+ [
+  "S013",
+  "Content Security Policy",
+  "ok",
+  "CDD-01_S013_Content_Security_Policy.png"
+ ],
+ [
+  "S014",
+  "Home Page",
+  "ok",
+  "CDD-01_S014_Home_Page.png"
+ ],
+ [
+  "S015",
+  "Feature Activation Hub",
+  "ok",
+  "CDD-01_S015_Feature_Activation_Hub.png"
+ ],
+ [
+  "S016",
+  "WalkMe",
+  "ok",
+  "CDD-01_S016_WalkMe.png"
+ ],
+ [
+  "S017",
+  "Administration",
+  "failed",
+  "Page.screenshot: Timeout 60000ms exceeded."
+ ],
+ [
+  "S018",
+  "Registered Services",
+  "ok",
+  "CDD-01_S018_Registered_Services.png"
+ ],
+ [
+  "S019",
+  "Change Project",
+  "ok",
+  "CDD-01_S019_Change_Project.png"
+ ],
+ [
+  "S020",
+  "Tenant Go-Live",
+  "ok",
+  "CDD-01_S020_Tenant_Go_Live.png"
+ ],
+ [
+  "S021",
+  "Attachment and Link Types",
+  "ok",
+  "CDD-01_S021_Attachment_and_Link_Types.png"
+ ],
+ [
+  "S022",
+  "Attachment and Link Types Assignment",
+  "ok",
+  "CDD-01_S022_Attachment_and_Link_Types_Assignment.png"
+ ],
+ [
+  "S023",
+  "MIME Types for Attachments",
+  "ok",
+  "CDD-01_S023_MIME_Types_for_Attachments.png"
+ ],
+ [
+  "S024",
+  "Attachment Configuration",
+  "ok",
+  "CDD-01_S024_Attachment_Configuration.png"
+ ],
+ [
+  "S025",
+  "Document Analytics",
+  "ok",
+  "CDD-01_S025_Document_Analytics.png"
+ ],
+ [
+  "S026",
+  "Note Types",
+  "ok",
+  "CDD-01_S026_Note_Types.png"
+ ],
+ [
+  "S027",
+  "Note Types Assignment",
+  "ok",
+  "CDD-01_S027_Note_Types_Assignment.png"
+ ],
+ [
+  "S028",
+  "Note Templates",
+  "ok",
+  "CDD-01_S028_Note_Templates.png"
+ ],
+ [
+  "S029",
+  "Import and Export Data",
+  "ok",
+  "CDD-01_S029_Import_and_Export_Data.png"
+ ],
+ [
+  "S030",
+  "ID Mapping",
+  "ok",
+  "CDD-01_S030_ID_Mapping.png"
+ ],
+ [
+  "S031",
+  "Data Disclosure",
+  "ok",
+  "CDD-01_S031_Data_Disclosure.png"
+ ],
+ [
+  "S032",
+  "Data Depersonalization",
+  "ok",
+  "CDD-01_S032_Data_Depersonalization.png"
+ ],
+ [
+  "S033",
+  "Depersonalization Logs",
+  "ok",
+  "CDD-01_S033_Depersonalization_Logs.png"
+ ],
+ [
+  "S034",
+  "Read Access Logs",
+  "ok",
+  "CDD-01_S034_Read_Access_Logs.png"
+ ],
+ [
+  "S035",
+  "Retention Rule for Employees",
+  "ok",
+  "CDD-01_S035_Retention_Rule_for_Employees.png"
+ ],
+ [
+  "S036",
+  "Automated Transaction Removal",
+  "ok",
+  "CDD-01_S036_Automated_Transaction_Removal.png"
+ ],
+ [
+  "S037",
+  "Retention Rule for Logs",
+  "ok",
+  "CDD-01_S037_Retention_Rule_for_Logs.png"
+ ],
+ [
+  "S038",
+  "Automated Business Partner Removal",
+  "ok",
+  "CDD-01_S038_Automated_Business_Partner_Removal.png"
+ ],
+ [
+  "S039",
+  "Business Partner: End of Purpose Runs",
+  "ok",
+  "CDD-01_S039_Business_Partner_End_of_Purpose_Runs.png"
+ ],
+ [
+  "S040",
+  "Usage Metrics",
+  "ok",
+  "CDD-01_S040_Usage_Metrics.png"
+ ],
+ [
+  "S041",
+  "API Metrics",
+  "ok",
+  "CDD-01_S041_API_Metrics.png"
+ ],
+ [
+  "S042",
+  "Audit Logs",
+  "ok",
+  "CDD-01_S042_Audit_Logs.png"
+ ],
+ [
+  "S043",
+  "Changes",
+  "ok",
+  "CDD-01_S043_Changes.png"
+ ],
+ [
+  "S044",
+  "Deletions",
+  "ok",
+  "CDD-01_S044_Deletions.png"
+ ],
+ [
+  "S081",
+  "Tenant",
+  "ok",
+  "CDD-01_S081_Tenant.png"
+ ],
+ [
+  "S082",
+  "General",
+  "ok",
+  "CDD-01_S082_General.png"
+ ],
+ [
+  "S083",
+  "Home Page",
+  "ok",
+  "CDD-01_S083_Home_Page.png"
+ ],
+ [
+  "S085",
+  "Appointment",
+  "ok",
+  "CDD-01_S085_Appointment.png"
+ ],
+ [
+  "S087",
+  "Account",
+  "ok",
+  "CDD-01_S087_Account.png"
+ ],
+ [
+  "S088",
+  "Contact",
+  "ok",
+  "CDD-01_S088_Contact.png"
+ ],
+ [
+  "S090",
+  "Visit",
+  "ok",
+  "CDD-01_S090_Visit.png"
+ ],
+ [
+  "S092",
+  "Case",
+  "ok",
+  "CDD-01_S092_Case.png"
+ ],
+ [
+  "S093",
+  "Task",
+  "ok",
+  "CDD-01_S093_Task.png"
+ ],
+ [
+  "S094",
+  "Registered Product",
+  "ok",
+  "CDD-01_S094_Registered_Product.png"
+ ],
+ [
+  "S095",
+  "Individual Customer",
+  "ok",
+  "CDD-01_S095_Individual_Customer.png"
+ ],
+ [
+  "S098",
+  "Product",
+  "ok",
+  "CDD-01_S098_Product.png"
+ ],
+ [
+  "S099",
+  "Phone Call",
+  "ok",
+  "CDD-01_S099_Phone_Call.png"
+ ]
+]

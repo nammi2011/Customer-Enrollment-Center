@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D04" name="D04 Case service level determination" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D04" name="Case service level determination">
+    <description>NNWW – Case service level determination. Implemented in: SAP Service Cloud V2 service level determination. Source: CDD-04. Used by processes 2.1, 2.2, 2.4, 8.3, 8.4. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D04_dt" hitPolicy="FIRST">
+      <input id="D04_in0" label="Case type"><inputExpression id="D04_ie0" typeRef="string"><text>caseType</text></inputExpression></input>
+      <input id="D04_in1" label="Priority"><inputExpression id="D04_ie1" typeRef="number"><text>priority</text></inputExpression></input>
+      <output id="D04_out0" label="Service level" name="serviceLevel" typeRef="string"/>
+      <output id="D04_out1" label="Targets" name="targets" typeRef="string"/>
+      <rule id="D04_r1">
+        <inputEntry id="D04_r1_i0"><text>"ZCMP"</text></inputEntry>
+        <inputEntry id="D04_r1_i1"><text>-</text></inputEntry>
+        <outputEntry id="D04_r1_o0"><text>"SL_CMP"</text></outputEntry>
+        <outputEntry id="D04_r1_o1"><text>"Acknowledge 1 business day, resolve 10 business days"</text></outputEntry>
+      </rule>
+      <rule id="D04_r2">
+        <inputEntry id="D04_r2_i0"><text>"ZBFL"</text></inputEntry>
+        <inputEntry id="D04_r2_i1"><text>-</text></inputEntry>
+        <outputEntry id="D04_r2_o0"><text>"SL_BFL"</text></outputEntry>
+        <outputEntry id="D04_r2_o1"><text>"Resolve 15 business days"</text></outputEntry>
+      </rule>
+      <rule id="D04_r3">
+        <inputEntry id="D04_r3_i0"><text>-</text></inputEntry>
+        <inputEntry id="D04_r3_i1"><text>1</text></inputEntry>
+        <outputEntry id="D04_r3_o0"><text>"SL_P1"</text></outputEntry>
+        <outputEntry id="D04_r3_o1"><text>"First response 1 h, resolution 1 business day"</text></outputEntry>
+      </rule>
+      <rule id="D04_r4">
+        <inputEntry id="D04_r4_i0"><text>-</text></inputEntry>
+        <inputEntry id="D04_r4_i1"><text>2</text></inputEntry>
+        <outputEntry id="D04_r4_o0"><text>"SL_P2"</text></outputEntry>
+        <outputEntry id="D04_r4_o1"><text>"First response 4 business hours, resolution 2 business days"</text></outputEntry>
+      </rule>
+      <rule id="D04_r5">
+        <inputEntry id="D04_r5_i0"><text>-</text></inputEntry>
+        <inputEntry id="D04_r5_i1"><text>3</text></inputEntry>
+        <outputEntry id="D04_r5_o0"><text>"SL_P3"</text></outputEntry>
+        <outputEntry id="D04_r5_o1"><text>"First response 1 business day, resolution 5 business days"</text></outputEntry>
+      </rule>
+      <rule id="D04_r6">
+        <inputEntry id="D04_r6_i0"><text>-</text></inputEntry>
+        <inputEntry id="D04_r6_i1"><text>4</text></inputEntry>
+        <outputEntry id="D04_r6_o0"><text>"SL_P4"</text></outputEntry>
+        <outputEntry id="D04_r6_o1"><text>"First response 2 business days, resolution 10 business days"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

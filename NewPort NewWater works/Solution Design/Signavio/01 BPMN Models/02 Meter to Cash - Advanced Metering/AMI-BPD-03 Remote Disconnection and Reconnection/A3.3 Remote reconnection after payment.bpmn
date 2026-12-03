@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA3_3" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA3_3">
+    <participant id="pool_PA3_3" name="Newport News Waterworks – A3.3 Remote reconnection after payment" processRef="proc_PA3_3"/>
+  </collaboration>
+  <process id="proc_PA3_3" name="A3.3 Remote reconnection after payment" isExecutable="false">
+    <documentation>Payment clearing the amount cancels a pending disconnection or creates a reconnection order for today; remote reconnection only when the disconnect was remote; reconnection send every 15 minutes 24 × 7; remote reconnection fee; document completed
+Fit to standard: Standard. Development / extension: AM-I05, AM-E07. Replaces legacy objects: #8, #13, #100.
+SAP standard object / process: Reconnection order; Trigger Remote Reconnection
+BPD: AMI-BPD-03 Remote Disconnection and Reconnection · Process area: A3 Remote Disconnection and Reconnection · Owner: Credit &amp; Collections</documentation>
+    <laneSet id="ls_PA3_3">
+      <lane id="lane_PA3_3_0" name="SEW customer portal">
+        <flowNodeRef>PA3_3_t7</flowNodeRef>
+        <flowNodeRef>PA3_3_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA3_3_1" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA3_3_start</flowNodeRef>
+        <flowNodeRef>PA3_3_t1</flowNodeRef>
+        <flowNodeRef>PA3_3_t2</flowNodeRef>
+        <flowNodeRef>PA3_3_t3</flowNodeRef>
+        <flowNodeRef>PA3_3_t5</flowNodeRef>
+        <flowNodeRef>PA3_3_t6</flowNodeRef>
+      </lane>
+      <lane id="lane_PA3_3_2" name="Mueller Sentryx">
+        <flowNodeRef>PA3_3_t4</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA3_3_start" name="Start"><outgoing>PA3_3_f1</outgoing></startEvent>
+    <serviceTask id="PA3_3_t1" name="10 Payment clearing the disconnection amount posted">
+      <documentation>Payment clearing the disconnection amount posted (cashier, lockbox, SEW, IVR).; System: S/4HANA; SAP object: Payment posting; Real-time for SEW / IVR.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f1</incoming><outgoing>PA3_3_f2</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_3_t2" name="20 If disconnection not yet executed: pending order cancelled">
+      <documentation>If disconnection not yet executed: pending order cancelled; else reconnection order created for today.; System: S/4HANA; SAP object: Disconnection document; Reconnection only remote if disconnect was remote.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f2</incoming><outgoing>PA3_3_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_3_t3" name="30 Reconnection send job every 15 minutes, 24 × 7">
+      <documentation>Reconnection send job every 15 minutes, 24 × 7.; System: S/4HANA; SAP object: EAMIDISCSEND01 (reconnect variant); No cut-off for reconnection.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f3</incoming><outgoing>PA3_3_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_3_t4" name="40 Sentryx opens the valve and confirms with register read">
+      <documentation>Sentryx opens the valve and confirms with register read.; System: Sentryx; SAP object: Valve open command; Customer advised to close fixtures.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f4</incoming><outgoing>PA3_3_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_3_t5" name="50 Reconnection read posted">
+      <documentation>Reconnection read posted (MR reason reconnection); device and installation set to connected; consumption since disconnection checked.; System: S/4HANA; SAP object: MR document / disconnection document; Consumption while locked → unauthorized-use case.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f5</incoming><outgoing>PA3_3_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_3_t6" name="60 Remote reconnection fee posted">
+      <documentation>Remote reconnection fee posted; document completed.; System: S/4HANA; SAP object: Fee / document status; Fee amount [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f6</incoming><outgoing>PA3_3_f7</outgoing>
+    </serviceTask>
+    <serviceTask id="PA3_3_t7" name="70 Customer notified of restoration via SEW / SMS">
+      <documentation>Customer notified of restoration via SEW / SMS.; System: SEW; SAP object: Notification; Optional channel.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA3_3_f7</incoming><outgoing>PA3_3_f8</outgoing>
+    </serviceTask>
+    <endEvent id="PA3_3_end" name="End"><incoming>PA3_3_f8</incoming></endEvent>
+    <sequenceFlow id="PA3_3_f1" sourceRef="PA3_3_start" targetRef="PA3_3_t1"/>
+    <sequenceFlow id="PA3_3_f2" sourceRef="PA3_3_t1" targetRef="PA3_3_t2"/>
+    <sequenceFlow id="PA3_3_f3" sourceRef="PA3_3_t2" targetRef="PA3_3_t3"/>
+    <sequenceFlow id="PA3_3_f4" sourceRef="PA3_3_t3" targetRef="PA3_3_t4"/>
+    <sequenceFlow id="PA3_3_f5" sourceRef="PA3_3_t4" targetRef="PA3_3_t5"/>
+    <sequenceFlow id="PA3_3_f6" sourceRef="PA3_3_t5" targetRef="PA3_3_t6"/>
+    <sequenceFlow id="PA3_3_f7" sourceRef="PA3_3_t6" targetRef="PA3_3_t7"/>
+    <sequenceFlow id="PA3_3_f8" sourceRef="PA3_3_t7" targetRef="PA3_3_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA3_3" name="A3.3 Remote reconnection after payment">
+    <bpmndi:BPMNPlane id="plane_PA3_3" bpmnElement="collab_PA3_3">
+      <bpmndi:BPMNShape id="pool_PA3_3_di" bpmnElement="pool_PA3_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="1435" height="360"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA3_3_0_di" bpmnElement="lane_PA3_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA3_3_1_di" bpmnElement="lane_PA3_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA3_3_2_di" bpmnElement="lane_PA3_3_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1405" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_start_di" bpmnElement="PA3_3_start"><dc:Bounds x="105" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t1_di" bpmnElement="PA3_3_t1"><dc:Bounds x="190" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t2_di" bpmnElement="PA3_3_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t3_di" bpmnElement="PA3_3_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t4_di" bpmnElement="PA3_3_t4"><dc:Bounds x="685" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t5_di" bpmnElement="PA3_3_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t6_di" bpmnElement="PA3_3_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_t7_di" bpmnElement="PA3_3_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA3_3_end_di" bpmnElement="PA3_3_end"><dc:Bounds x="1355" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA3_3_f1_di" bpmnElement="PA3_3_f1"><di:waypoint x="141" y="180"/><di:waypoint x="190" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f2_di" bpmnElement="PA3_3_f2"><di:waypoint x="310" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f3_di" bpmnElement="PA3_3_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f4_di" bpmnElement="PA3_3_f4"><di:waypoint x="640" y="180"/><di:waypoint x="662" y="180"/><di:waypoint x="662" y="300"/><di:waypoint x="685" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f5_di" bpmnElement="PA3_3_f5"><di:waypoint x="805" y="300"/><di:waypoint x="828" y="300"/><di:waypoint x="828" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f6_di" bpmnElement="PA3_3_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f7_di" bpmnElement="PA3_3_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1158" y="180"/><di:waypoint x="1158" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA3_3_f8_di" bpmnElement="PA3_3_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1355" y="60"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

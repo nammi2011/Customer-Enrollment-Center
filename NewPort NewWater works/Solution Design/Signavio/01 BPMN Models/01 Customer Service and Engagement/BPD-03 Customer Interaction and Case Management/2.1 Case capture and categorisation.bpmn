@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P2_1" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P2_1">
+    <participant id="pool_P2_1" name="Newport News Waterworks – 2.1 Case capture and categorisation (NNWW case types)" processRef="proc_P2_1"/>
+  </collaboration>
+  <process id="proc_P2_1" name="2.1 Case capture and categorisation (NNWW case types)" isExecutable="false">
+    <documentation>Case types, categories, guided flows and autoflow for: billing inquiry, high bill, payment arrangement, move request, field service request, water quality, leak / high usage, meter issue, backflow / LCRR, complaint / compliment, third-party jurisdiction
+Fit to standard: Configuration.
+SAP standard object / process: Case – case types, service catalog
+BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
+    <laneSet id="ls_P2_1">
+      <lane id="lane_P2_1_0" name="CSR">
+        <flowNodeRef>P2_1_start</flowNodeRef>
+        <flowNodeRef>P2_1_t1</flowNodeRef>
+        <flowNodeRef>P2_1_t2</flowNodeRef>
+        <flowNodeRef>P2_1_t3</flowNodeRef>
+        <flowNodeRef>P2_1_t4</flowNodeRef>
+        <flowNodeRef>P2_1_t5</flowNodeRef>
+        <flowNodeRef>P2_1_t7</flowNodeRef>
+        <flowNodeRef>P2_1_t9</flowNodeRef>
+      </lane>
+      <lane id="lane_P2_1_1" name="SAP Service Cloud V2">
+        <flowNodeRef>P2_1_t6</flowNodeRef>
+        <flowNodeRef>P2_1_t8</flowNodeRef>
+        <flowNodeRef>P2_1_t10</flowNodeRef>
+        <flowNodeRef>P2_1_end</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P2_1_start" name="Start"><outgoing>P2_1_f1</outgoing></startEvent>
+    <userTask id="P2_1_t1" name="10 Agent determines the request cannot be completed at first contact, or needs …">
+      <documentation>Agent determines the request cannot be completed at first contact, or needs another team, field work or approval.; System: SCv2</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f1</incoming><outgoing>P2_1_f2</outgoing>
+    </userTask>
+    <userTask id="P2_1_t2" name="20 Agent creates a case from the interaction">
+      <documentation>Agent creates a case from the interaction; account, contact, CA, premise and channel are prefilled.; System: SCv2; SAP object: Case</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f2</incoming><outgoing>P2_1_f3</outgoing>
+    </userTask>
+    <userTask id="P2_1_t3" name="30 Agent selects the case type: Billing Inquiry, High Bill, Payment Arrangement, …">
+      <documentation>Agent selects the case type: Billing Inquiry, High Bill, Payment Arrangement, Move Request, Field Service Request, Water Quality, Leak / High Usage, Meter Issue, Backflow / LCRR, Complaint / Compliment, Third-Party Jurisdiction.; System: SCv2; SAP object: Case types (CDD-04)</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f3</incoming><outgoing>P2_1_f4</outgoing>
+    </userTask>
+    <userTask id="P2_1_t4" name="40 Agent selects the service category level 1 and level 2. Priority, SLA and …">
+      <documentation>Agent selects the service category level 1 and level 2. Priority, SLA and target team are then determined automatically.; System: SCv2; SAP object: Service catalog</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f4</incoming><outgoing>P2_1_f5</outgoing>
+    </userTask>
+    <userTask id="P2_1_t5" name="50 Case-type-specific fields are completed, e.g. water quality: issue">
+      <documentation>Case-type-specific fields are completed, e.g. water quality: issue (taste, odor, color, pressure, particles), sample requested; leak: customer side / utility side, AMI leak flag; backflow: device ID, test due date.; System: SCv2; SAP object: Forms / extension fields; CDD-05.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f5</incoming><outgoing>P2_1_f6</outgoing>
+    </userTask>
+    <serviceTask id="P2_1_t6" name="60 Duplicate check: an open case with the same premise and category raises a …">
+      <documentation>Duplicate check: an open case with the same premise and category raises a warning; agent links the new contact to the existing case instead.; System: SCv2; SAP object: Custom logic validation</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P2_1_f6</incoming><outgoing>P2_1_f7</outgoing>
+    </serviceTask>
+    <userTask id="P2_1_t7" name="70 Where S/4 action is required, the agent">
+      <documentation>Where S/4 action is required, the agent (or autoflow) triggers it and stores the reference: service order (IW31 / field order to Clevest), BPEM case, FI-CA action.; System: S/4HANA; SAP object: Service order, EMMA case</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f7</incoming><outgoing>P2_1_f8</outgoing>
+    </userTask>
+    <serviceTask id="P2_1_t8" name="80 Case is saved; the case number is given to the customer and an acknowledgement …">
+      <documentation>Case is saved; the case number is given to the customer and an acknowledgement is sent when an e-mail address is on file.; System: SCv2; SAP object: E-mail template</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P2_1_f8</incoming><outgoing>P2_1_f9</outgoing>
+    </serviceTask>
+    <userTask id="P2_1_t9" name="90 Requests resolved during the call may be recorded as a case closed immediately …">
+      <documentation>Requests resolved during the call may be recorded as a case closed immediately with a resolution code, for first-contact-resolution reporting.; System: SCv2; SAP object: Case status; Only for case types flagged FCR-trackable [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P2_1_f9</incoming><outgoing>P2_1_f10</outgoing>
+    </userTask>
+    <serviceTask id="P2_1_t10" name="100 Interaction is linked to the case and shown on both timelines">
+      <documentation>Interaction is linked to the case and shown on both timelines.; System: SCv2; SAP object: Related objects</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P2_1_f10</incoming><outgoing>P2_1_f11</outgoing>
+    </serviceTask>
+    <endEvent id="P2_1_end" name="End"><incoming>P2_1_f11</incoming></endEvent>
+    <sequenceFlow id="P2_1_f1" sourceRef="P2_1_start" targetRef="P2_1_t1"/>
+    <sequenceFlow id="P2_1_f2" sourceRef="P2_1_t1" targetRef="P2_1_t2"/>
+    <sequenceFlow id="P2_1_f3" sourceRef="P2_1_t2" targetRef="P2_1_t3"/>
+    <sequenceFlow id="P2_1_f4" sourceRef="P2_1_t3" targetRef="P2_1_t4"/>
+    <sequenceFlow id="P2_1_f5" sourceRef="P2_1_t4" targetRef="P2_1_t5"/>
+    <sequenceFlow id="P2_1_f6" sourceRef="P2_1_t5" targetRef="P2_1_t6"/>
+    <sequenceFlow id="P2_1_f7" sourceRef="P2_1_t6" targetRef="P2_1_t7"/>
+    <sequenceFlow id="P2_1_f8" sourceRef="P2_1_t7" targetRef="P2_1_t8"/>
+    <sequenceFlow id="P2_1_f9" sourceRef="P2_1_t8" targetRef="P2_1_t9"/>
+    <sequenceFlow id="P2_1_f10" sourceRef="P2_1_t9" targetRef="P2_1_t10"/>
+    <sequenceFlow id="P2_1_f11" sourceRef="P2_1_t10" targetRef="P2_1_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P2_1" name="2.1 Case capture and categorisation (NNWW case types)">
+    <bpmndi:BPMNPlane id="plane_P2_1" bpmnElement="collab_P2_1">
+      <bpmndi:BPMNShape id="pool_P2_1_di" bpmnElement="pool_P2_1" isHorizontal="true"><dc:Bounds x="0" y="0" width="1930" height="240"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P2_1_0_di" bpmnElement="lane_P2_1_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P2_1_1_di" bpmnElement="lane_P2_1_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_start_di" bpmnElement="P2_1_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t1_di" bpmnElement="P2_1_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t2_di" bpmnElement="P2_1_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t3_di" bpmnElement="P2_1_t3"><dc:Bounds x="520" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t4_di" bpmnElement="P2_1_t4"><dc:Bounds x="685" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t5_di" bpmnElement="P2_1_t5"><dc:Bounds x="850" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t6_di" bpmnElement="P2_1_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t7_di" bpmnElement="P2_1_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t8_di" bpmnElement="P2_1_t8"><dc:Bounds x="1345" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t9_di" bpmnElement="P2_1_t9"><dc:Bounds x="1510" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_t10_di" bpmnElement="P2_1_t10"><dc:Bounds x="1675" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_1_end_di" bpmnElement="P2_1_end"><dc:Bounds x="1850" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P2_1_f1_di" bpmnElement="P2_1_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f2_di" bpmnElement="P2_1_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f3_di" bpmnElement="P2_1_f3"><di:waypoint x="475" y="60"/><di:waypoint x="520" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f4_di" bpmnElement="P2_1_f4"><di:waypoint x="640" y="60"/><di:waypoint x="685" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f5_di" bpmnElement="P2_1_f5"><di:waypoint x="805" y="60"/><di:waypoint x="850" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f6_di" bpmnElement="P2_1_f6"><di:waypoint x="970" y="60"/><di:waypoint x="992" y="60"/><di:waypoint x="992" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f7_di" bpmnElement="P2_1_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1158" y="180"/><di:waypoint x="1158" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f8_di" bpmnElement="P2_1_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1322" y="60"/><di:waypoint x="1322" y="180"/><di:waypoint x="1345" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f9_di" bpmnElement="P2_1_f9"><di:waypoint x="1465" y="180"/><di:waypoint x="1488" y="180"/><di:waypoint x="1488" y="60"/><di:waypoint x="1510" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f10_di" bpmnElement="P2_1_f10"><di:waypoint x="1630" y="60"/><di:waypoint x="1652" y="60"/><di:waypoint x="1652" y="180"/><di:waypoint x="1675" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P2_1_f11_di" bpmnElement="P2_1_f11"><di:waypoint x="1795" y="180"/><di:waypoint x="1850" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

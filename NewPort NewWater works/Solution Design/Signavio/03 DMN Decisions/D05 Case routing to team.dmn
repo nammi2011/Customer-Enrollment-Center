@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D05" name="D05 Case routing to team" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D05" name="Case routing to team">
+    <description>NNWW – Case routing to team. Implemented in: SAP Service Cloud V2 routing rules. Source: CDD-04. Used by processes 2.1, 2.2, 2.4, 2.5, 8.3, 8.4. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D05_dt" hitPolicy="FIRST">
+      <input id="D05_in0" label="Case type"><inputExpression id="D05_ie0" typeRef="string"><text>caseType</text></inputExpression></input>
+      <input id="D05_in1" label="Category"><inputExpression id="D05_ie1" typeRef="string"><text>category</text></inputExpression></input>
+      <input id="D05_in2" label="Severity"><inputExpression id="D05_ie2" typeRef="string"><text>severity</text></inputExpression></input>
+      <input id="D05_in3" label="System event"><inputExpression id="D05_ie3" typeRef="string"><text>systemEvent</text></inputExpression></input>
+      <output id="D05_out0" label="Team" name="team" typeRef="string"/>
+      <rule id="D05_r1">
+        <inputEntry id="D05_r1_i0"><text>"ZBIL","ZHBL"</text></inputEntry>
+        <inputEntry id="D05_r1_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r1_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r1_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r1_o0"><text>"CS_BILLING"</text></outputEntry>
+      </rule>
+      <rule id="D05_r2">
+        <inputEntry id="D05_r2_i0"><text>"ZPAY"</text></inputEntry>
+        <inputEntry id="D05_r2_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r2_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r2_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r2_o0"><text>"CS_COLL"</text></outputEntry>
+      </rule>
+      <rule id="D05_r3">
+        <inputEntry id="D05_r3_i0"><text>"ZMOV"</text></inputEntry>
+        <inputEntry id="D05_r3_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r3_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r3_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r3_o0"><text>"CS_MOVES"</text></outputEntry>
+      </rule>
+      <rule id="D05_r4">
+        <inputEntry id="D05_r4_i0"><text>"ZFSR"</text></inputEntry>
+        <inputEntry id="D05_r4_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r4_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r4_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r4_o0"><text>"FIELD_DISP"</text></outputEntry>
+      </rule>
+      <rule id="D05_r5">
+        <inputEntry id="D05_r5_i0"><text>"ZWQC"</text></inputEntry>
+        <inputEntry id="D05_r5_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r5_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r5_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r5_o0"><text>"WQ_LAB"</text></outputEntry>
+      </rule>
+      <rule id="D05_r6">
+        <inputEntry id="D05_r6_i0"><text>"ZBFL"</text></inputEntry>
+        <inputEntry id="D05_r6_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r6_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r6_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r6_o0"><text>"XCONN"</text></outputEntry>
+      </rule>
+      <rule id="D05_r7">
+        <inputEntry id="D05_r7_i0"><text>"ZMTR"</text></inputEntry>
+        <inputEntry id="D05_r7_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r7_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r7_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r7_o0"><text>"METER_SVC"</text></outputEntry>
+      </rule>
+      <rule id="D05_r8">
+        <inputEntry id="D05_r8_i0"><text>"ZCMP"</text></inputEntry>
+        <inputEntry id="D05_r8_i1"><text>"Claim"</text></inputEntry>
+        <inputEntry id="D05_r8_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r8_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r8_o0"><text>"RISK_MGMT"</text></outputEntry>
+      </rule>
+      <rule id="D05_r9">
+        <inputEntry id="D05_r9_i0"><text>"ZCMP"</text></inputEntry>
+        <inputEntry id="D05_r9_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r9_i2"><text>"L2","L3"</text></inputEntry>
+        <inputEntry id="D05_r9_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r9_o0"><text>"CS_MGMT"</text></outputEntry>
+      </rule>
+      <rule id="D05_r10">
+        <inputEntry id="D05_r10_i0"><text>"ZCMP"</text></inputEntry>
+        <inputEntry id="D05_r10_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r10_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r10_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r10_o0"><text>"CS_GENERAL"</text></outputEntry>
+      </rule>
+      <rule id="D05_r11">
+        <inputEntry id="D05_r11_i0"><text>"ZSYS"</text></inputEntry>
+        <inputEntry id="D05_r11_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r11_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r11_i3"><text>"AMI leak"</text></inputEntry>
+        <outputEntry id="D05_r11_o0"><text>"METER_SVC"</text></outputEntry>
+      </rule>
+      <rule id="D05_r12">
+        <inputEntry id="D05_r12_i0"><text>"ZSYS"</text></inputEntry>
+        <inputEntry id="D05_r12_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r12_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r12_i3"><text>"Instalment plan","Bankruptcy"</text></inputEntry>
+        <outputEntry id="D05_r12_o0"><text>"CS_COLL"</text></outputEntry>
+      </rule>
+      <rule id="D05_r13">
+        <inputEntry id="D05_r13_i0"><text>"ZSYS"</text></inputEntry>
+        <inputEntry id="D05_r13_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r13_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r13_i3"><text>"Cityworks repair"</text></inputEntry>
+        <outputEntry id="D05_r13_o0"><text>"FIELD_DISP"</text></outputEntry>
+      </rule>
+      <rule id="D05_r14">
+        <inputEntry id="D05_r14_i0"><text>-</text></inputEntry>
+        <inputEntry id="D05_r14_i1"><text>-</text></inputEntry>
+        <inputEntry id="D05_r14_i2"><text>-</text></inputEntry>
+        <inputEntry id="D05_r14_i3"><text>-</text></inputEntry>
+        <outputEntry id="D05_r14_o0"><text>"CS_GENERAL"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

@@ -1,0 +1,546 @@
+{
+ "id": "AMI-BPD-01",
+ "overview_additions": [
+  "NNWW owns and maintains its 133,500 Mueller water meters and Sentryx endpoints, so every meter is held in S/4HANA as a full serialized IS-U device (material + serial number + PM equipment of IS-U equipment category) and never as a device info record. Device info records are reserved for non-owned or customer-owned sub-meters, if any are kept for deduct billing [confirm]. The device lifecycle therefore runs through logistics (goods receipt into meter-shop stock, issue to technician truck stock), technical installation at a device location inside the connection object, billing-related installation into the water installation, and finally removal, testing and scrapping.",
+  "The technical master data hierarchy for a water service is: connection object (the served parcel / building, validated against the regional structure) > device location (the meter box, pit or vault position – mandatory at NNWW because Clevest crews navigate to it) > premise (the unit served) > installation (division Water, one per metered service: domestic, irrigation, fire line or hydrant/construction). Sewer and solid-waste are billed through service-type installations or rate-based charges without devices. Register groups carry the encoder register definition (dials, decimals, unit), so the meter-reading and validation logic in AMI-BPD-02 depends on the device category and register group chosen here.",
+  "Clevest is the source of physical device movements (install, exchange, remove) and posts them to S/4HANA through Integration Suite; SMDS then propagates the change to Sentryx. Master data errors at any point in this chain surface as BPEM cases so that no meter can be billed from an unpaired or wrongly configured endpoint."
+ ],
+ "process_steps": [
+  {
+   "process": "A1.1",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Maintain material master per water meter model / size (material type for IS-U devices, serial number profile with IS-U equipment category, base unit EA, division Water).",
+     "role": "Metering & AMI (master data)",
+     "system": "S/4HANA",
+     "object": "MM01 / Manage Product Master",
+     "notes": "One material per device category; material number = device category key [confirm naming]."
+    },
+    {
+     "no": "20",
+     "step": "Create or extend the device category (EG01) referencing the material: basic category Meter, division category Water, register group, certification requirement and inspection interval, construction class (PD / compound / turbine / fire-line).",
+     "role": "Metering & AMI (master data)",
+     "system": "S/4HANA",
+     "object": "EG01 / EG02",
+     "notes": "Device category drives register proposal at installation and AMI defaults."
+    },
+    {
+     "no": "30",
+     "step": "Set the AMI Data tab on the device category: Advanced Meter indicator, AMS determination group (SENTRYX) and capability-group determination group (W10 / W20 / W30).",
+     "role": "Metering & AMI (master data)",
+     "system": "S/4HANA",
+     "object": "EG02 – AMI Data tab",
+     "notes": "Only encoder-register categories with a Sentryx endpoint get the AMI flag; mechanical legacy meters stay non-AMI until exchanged."
+    },
+    {
+     "no": "40",
+     "step": "Receive the Mueller shipment file (serial numbers, meter size, endpoint / MIU id, initial dial read, test certificate) through Integration Suite.",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "Manufacturer shipment file interface",
+     "notes": "File validated for duplicates and unknown models before any posting."
+    },
+    {
+     "no": "50",
+     "step": "Post goods receipt with serial numbers into the meter-shop storage location; devices are created (IQ01 logic) with manufacturer, model, year of construction and lot / certification data.",
+     "role": "Meter shop",
+     "system": "S/4HANA",
+     "object": "MIGO (mvt 101) / IQ01 / mass device creation",
+     "notes": "Serial number = Mueller serial; equipment number internal."
+    },
+    {
+     "no": "60",
+     "step": "Store the endpoint (MIU) id and manufacturer serial on the device so SMDS can build the Sentryx device key; activation group W1N (not yet commissioned) is assigned.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "Device AMI attributes / BAdI ISU_AMI_DM",
+     "notes": "Endpoint id field location per CDD-A02 [confirm]."
+    },
+    {
+     "no": "70",
+     "step": "Record sample-lot / accuracy test results for new-meter acceptance (sampling procedure per lot) and release the lot, or block it for return to vendor.",
+     "role": "Meter shop",
+     "system": "S/4HANA",
+     "object": "Device inspection – sample lots / certification data",
+     "notes": "Large meters (3 in and up) bench-tested individually [confirm]."
+    },
+    {
+     "no": "80",
+     "step": "Issue released devices from meter-shop stock to the technician truck-stock storage location (transfer posting) so Clevest can see them as available.",
+     "role": "Meter shop",
+     "system": "S/4HANA",
+     "object": "MIGO transfer posting / stock per storage location",
+     "notes": "Truck stock replicated to Clevest daily [confirm]."
+    },
+    {
+     "no": "90",
+     "step": "Run the device master data quality report: devices without endpoint id, AMI flag inconsistent with device category, duplicate endpoint ids.",
+     "role": "Metering & AMI (master data)",
+     "system": "S/4HANA",
+     "object": "CDS / ALV report on EQUI, EGERH, AMI attributes",
+     "notes": "Exceptions become BPEM cases of category DM master data."
+    }
+   ]
+  },
+  {
+   "process": "A1.2",
+   "steps": [
+    {
+     "no": "10",
+     "step": "New-service or exchange need is identified (new construction tap, move-in with missing meter, AMI conversion) and a field order is created with the installation and device location.",
+     "role": "Back office",
+     "system": "SCv2",
+     "object": "Service order / field order (SCv2 → S/4 PM order)",
+     "notes": "Technical master data must exist first (see data notes)."
+    },
+    {
+     "no": "20",
+     "step": "Validate prerequisites: connection object, device location, premise and water installation exist; MR unit assigned; rate category and billing class set.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "ES57 / ES62 / ES65 checks",
+     "notes": "Missing objects created via master data template for new connections."
+    },
+    {
+     "no": "30",
+     "step": "Order dispatched to Clevest with device location notes (static field notes, hazards, pit / vault location, GIS coordinates).",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "Work order outbound to Clevest",
+     "notes": "Static notes for field service included in payload."
+    },
+    {
+     "no": "40",
+     "step": "Technician scans the meter serial and endpoint id, records the install read from the encoder register, seal number and meter position, and completes the order.",
+     "role": "Field technician",
+     "system": "Clevest",
+     "object": "Install completion form",
+     "notes": "Scan must match truck stock; mismatch blocks completion."
+    },
+    {
+     "no": "50",
+     "step": "Integration Suite posts the full installation (technical + billing-related) at the device location and installation with the install read (MR reason 21 or 06).",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "EG31 logic via device installation service / BAPI",
+     "notes": "Register relationships not used for water domestic meters."
+    },
+    {
+     "no": "60",
+     "step": "Installation validation: register group matches the device category, installation read is plausible vs dials, rate type / price class set on the register.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "Installation checks / EG70 rate data",
+     "notes": "Failed posting → BPEM case DM_INSTALL."
+    },
+    {
+     "no": "70",
+     "step": "SMDS trigger written; Sentryx receives the device, POD external id and location, linking endpoint to service point.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "TEAMI_SMDSTRIGG / REAMI_SIMPLEMDSYNC",
+     "notes": "See A1.5."
+    },
+    {
+     "no": "80",
+     "step": "Registration notification received; device flagged AMI active and activation group moved W1N → W1S.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "UtilitiesDeviceERPSmartMeterRegisteredNotification_In",
+     "notes": "See A1.4."
+    },
+    {
+     "no": "90",
+     "step": "Field order closed in SCv2 and S/4 PM; customer interaction record updated; first AMI read expected next midnight.",
+     "role": "System",
+     "system": "SCv2",
+     "object": "Service order status / interaction",
+     "notes": "SEW shows new meter number next day."
+    }
+   ]
+  },
+  {
+   "process": "A1.3",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Replacement or removal is triggered: AMI failure (endpoint dead > policy days), stopped / under-registering meter, accuracy test due (large meters), size change, service abandonment or demolition.",
+     "role": "Back office",
+     "system": "S/4HANA",
+     "object": "BPEM case / PM notification",
+     "notes": "Periodic replacement planned from certification-due list."
+    },
+    {
+     "no": "20",
+     "step": "Create the exchange or removal field order referencing old device, device location and required new size / category.",
+     "role": "Back office",
+     "system": "SCv2",
+     "object": "Service order / PM order",
+     "notes": "Size change needs rate / meter-size-based charge review."
+    },
+    {
+     "no": "30",
+     "step": "Technician reads the old register (final read), removes the meter, installs new meter and endpoint, records both reads and reason code.",
+     "role": "Field technician",
+     "system": "Clevest",
+     "object": "Exchange completion form",
+     "notes": "Photo of old dial required for billing disputes [confirm]."
+    },
+    {
+     "no": "40",
+     "step": "Integration Suite posts full replacement: removal read (MR reason 25) on old device, installation read (MR reason 24) on new device, same activity date.",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "EG30 full replacement logic",
+     "notes": "SAP standard EG30 = full replacement; EG32 = full removal."
+    },
+    {
+     "no": "50",
+     "step": "For removal only (no replacement): full removal with final read; installation remains without device and is flagged for vacancy / abandonment follow-up.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "EG32",
+     "notes": "Active contract without device → BPEM case."
+    },
+    {
+     "no": "60",
+     "step": "Removed meter returned to meter-shop stock with status 'removed – to test' or 'scrap'; test result recorded for disputed-accuracy removals.",
+     "role": "Meter shop",
+     "system": "S/4HANA",
+     "object": "Goods movement / device inspection result",
+     "notes": "Accuracy result can trigger consumption adjustment (billing)."
+    },
+    {
+     "no": "70",
+     "step": "SMDS sends change for the new pairing and retires the old endpoint (cancellation / replacement per Note 2470694).",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "REAMI_SIMPLEMDSYNC",
+     "notes": "Old endpoint must stop sending reads to this POD."
+    },
+    {
+     "no": "80",
+     "step": "Validate first read on new meter and final consumption on old meter; outsorted reads worked in MR correction.",
+     "role": "Metering & AMI",
+     "system": "S/4HANA",
+     "object": "EL27 / MR monitoring",
+     "notes": "Old meter final bill segment billed with actual read."
+    },
+    {
+     "no": "90",
+     "step": "Scrap retired meters (goods issue to scrap), set equipment status inactive; archive eligible device history per retention.",
+     "role": "Meter shop",
+     "system": "S/4HANA",
+     "object": "MIGO scrapping / equipment status",
+     "notes": "Meter history retained per NNWW records schedule [confirm]."
+    }
+   ]
+  },
+  {
+   "process": "A1.4",
+   "steps": [
+    {
+     "no": "10",
+     "step": "After installation, Sentryx detects the endpoint on the network (collector or cellular) and marks it registered.",
+     "role": "System",
+     "system": "Sentryx",
+     "object": "Endpoint registration",
+     "notes": "Cellular endpoints (W30) register without collector."
+    },
+    {
+     "no": "20",
+     "step": "Registration notification (single or bulk) sent to S/4 through Integration Suite with device key and registration timestamp.",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "UtilitiesDeviceERPSmartMeterRegisteredNotification_In",
+     "notes": "Bulk variant used for initial load / conversion waves."
+    },
+    {
+     "no": "30",
+     "step": "S/4 sets device AMI active from the registration date and changes activation group W1N → W1S.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "Device AMI status / EAMICAG",
+     "notes": "Capabilities now usable (reads, valve, events)."
+    },
+    {
+     "no": "40",
+     "step": "Errors (unknown device, device not installed, date before installation) go to FEH / PPO with processes UDEV004 / UDEV008.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "FEH / PPO",
+     "notes": "Auto-retry once SMDS confirmation arrives."
+    },
+    {
+     "no": "50",
+     "step": "AMI operations resolves PPO items: correct device or POD mapping, re-trigger SMDS, restart message.",
+     "role": "AMI operations",
+     "system": "S/4HANA",
+     "object": "PPO worklist",
+     "notes": "Target: registration within 48 h of install [confirm]."
+    },
+    {
+     "no": "60",
+     "step": "First daily read compared with the install read; difference beyond tolerance flags a possible wrong-meter pairing.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "MR validation (opening read)",
+     "notes": "Crossed-meter check for multi-unit sites."
+    },
+    {
+     "no": "70",
+     "step": "Endpoints not registered after policy days listed on the unregistered-endpoint report and a Clevest investigate order raised.",
+     "role": "AMI operations",
+     "system": "S/4HANA",
+     "object": "CDS report / BPEM",
+     "notes": "Manual reads continue meanwhile (MR type field read)."
+    }
+   ]
+  },
+  {
+   "process": "A1.5",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Master data change in S/4 (installation, removal, replacement, POD change, MR unit change, disconnection status) writes a trigger record.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "TEAMI_SMDSTRIGG",
+     "notes": "Switch ISU_AMI_5_SMDS active."
+    },
+    {
+     "no": "20",
+     "step": "SMDS job runs every 15 minutes and builds the device / location / measurement task snapshot per trigger.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "REAMI_SIMPLEMDSYNC / EAMISMDS",
+     "notes": "Job chain with MR order dispatch avoided in the same minute."
+    },
+    {
+     "no": "30",
+     "step": "Replication bulk request sent to Sentryx via Integration Suite.",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "UtilitiesDeviceERPSmartMeterReplicationBulkRequest_Out",
+     "notes": "Mapping of register to Sentryx channel (cubic feet / gallons)."
+    },
+    {
+     "no": "40",
+     "step": "Sentryx confirms; confirmation errors routed to FEH / PPO process UDEV002.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "FEH / PPO UDEV002",
+     "notes": "Activity stamp AM-E01 written for audit."
+    },
+    {
+     "no": "50",
+     "step": "AMI operations works failed confirmations and re-sends the trigger.",
+     "role": "AMI operations",
+     "system": "S/4HANA",
+     "object": "PPO / EAMISMDS restart",
+     "notes": "Root cause categories logged."
+    },
+    {
+     "no": "60",
+     "step": "For initial load or conversion waves, EAMISYNC runs a full synchronization by MR unit / portion.",
+     "role": "AMI operations",
+     "system": "S/4HANA",
+     "object": "EAMISYNC",
+     "notes": "Run outside the 00:00–06:00 read-import window."
+    },
+    {
+     "no": "70",
+     "step": "Sync backlog KPI (triggers older than 1 h) reviewed in the AMI cockpit.",
+     "role": "AMI operations",
+     "system": "S/4HANA",
+     "object": "AMI cockpit (A5.2)",
+     "notes": "Alert if backlog > 500 [confirm]."
+    }
+   ]
+  },
+  {
+   "process": "A1.6",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Sentryx inventory extract (endpoint, meter serial, service point, valve state, last communication) delivered at 04:00.",
+     "role": "System",
+     "system": "Sentryx",
+     "object": "Inventory export",
+     "notes": "Full file, not delta."
+    },
+    {
+     "no": "20",
+     "step": "Integration Suite loads the extract to a staging table in S/4.",
+     "role": "System",
+     "system": "Integration Suite",
+     "object": "Reconciliation staging table",
+     "notes": "Retention 30 days."
+    },
+    {
+     "no": "30",
+     "step": "Compare with S/4 installed devices, POD external ids, device location and disconnection document status.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "Reconciliation program",
+     "notes": "Keys: serial + endpoint id."
+    },
+    {
+     "no": "40",
+     "step": "Classify discrepancies: meter in Sentryx not installed in S/4, installed in S/4 but unknown in Sentryx, serial / endpoint mismatch, valve state mismatch, different service point.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "Discrepancy categories",
+     "notes": "Valve mismatch also places command hold (A4.5)."
+    },
+    {
+     "no": "50",
+     "step": "Create one BPEM case per device and discrepancy type with the Sentryx and S/4 values attached.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "BPEM case category AMI reconciliation",
+     "notes": "Duplicate cases suppressed while one is open."
+    },
+    {
+     "no": "60",
+     "step": "Metering & AMI analysts resolve: correct device movement (late Clevest posting), re-trigger SMDS, or raise a field verify order.",
+     "role": "Metering & AMI",
+     "system": "S/4HANA",
+     "object": "BPEM worklist / EG30-EG32",
+     "notes": "Back-dated movements need billing review."
+    },
+    {
+     "no": "70",
+     "step": "Daily reconciliation KPI (match rate, open cases by age) published.",
+     "role": "AMI operations",
+     "system": "S/4HANA",
+     "object": "CDS analytical query",
+     "notes": "Target match ≥ 99.8% [confirm]."
+    }
+   ]
+  }
+ ],
+ "business_rules": [
+  "Every NNWW-owned meter is a serialized device (material + serial + equipment); device info records are not used for NNWW-owned meters.",
+  "A meter can only be installed from a storage location assigned to the technician or meter shop; the serial scanned in Clevest must exist in S/4 stock.",
+  "Installation requires connection object, device location, premise and a water installation with MR unit, rate category and billing class.",
+  "Install, removal and replacement reads are mandatory; the reading date equals the activity date of the movement.",
+  "Device category determines register group, AMI flag and capability group; changing meter size or type always means a device replacement, never a register-group change on an installed device.",
+  "A device is AMI active only after the Sentryx registration notification; before that, reads are field or estimated reads.",
+  "Devices returned from the field go to 'removed – to test' stock; they may only be re-issued after passing an accuracy test [confirm].",
+  "Fire-line detector-check meters and hydrant / construction meters use separate device categories and installation types so they can be excluded from standard validation and disconnection."
+ ],
+ "exceptions": [
+  {
+   "exception": "Scanned serial not in S/4 or not in technician stock",
+   "trigger": "Clevest completion posting",
+   "handling": "Posting rejected; BPEM case to meter shop; technician keeps order open with photo evidence",
+   "owner": "Meter shop"
+  },
+  {
+   "exception": "Endpoint id already paired with another device",
+   "trigger": "Install posting or SMDS",
+   "handling": "Hold SMDS trigger; case to AMI operations to identify crossed pairing",
+   "owner": "AMI operations"
+  },
+  {
+   "exception": "Install read implausible for register dials",
+   "trigger": "Installation validation",
+   "handling": "Posting outsorted; analyst confirms read from photo or orders re-read",
+   "owner": "Metering & AMI"
+  },
+  {
+   "exception": "Removal with active contract and no replacement",
+   "trigger": "EG32 posting",
+   "handling": "Case to customer accounts to confirm move-out / abandonment; unbilled consumption estimated",
+   "owner": "Back office"
+  },
+  {
+   "exception": "Registration notification for device not installed",
+   "trigger": "UDEV004 / UDEV008",
+   "handling": "FEH retry after SMDS; manual correction after 24 h",
+   "owner": "AMI operations"
+  },
+  {
+   "exception": "Late Clevest posting (movement date in a billed period)",
+   "trigger": "Back-dated movement",
+   "handling": "Billing reversal check; case to billing to rebill affected period",
+   "owner": "Billing"
+  }
+ ],
+ "controls": [
+  {
+   "control": "Serial / endpoint uniqueness check",
+   "type": "Preventive",
+   "description": "Duplicate endpoint or serial rejected at goods receipt and install posting."
+  },
+  {
+   "control": "Stock-to-field reconciliation",
+   "type": "Detective",
+   "description": "Weekly comparison of truck stock in S/4 with Clevest inventory; unexplained differences investigated."
+  },
+  {
+   "control": "Daily Sentryx inventory reconciliation",
+   "type": "Detective",
+   "description": "A1.6 comparison with BPEM cases and match-rate KPI."
+  },
+  {
+   "control": "Movement authorization",
+   "type": "Preventive",
+   "description": "Only integration user and meter-shop roles may post device movements; manual EG30/EG31/EG32 restricted to Metering & AMI supervisors."
+  },
+  {
+   "control": "Back-dated movement review",
+   "type": "Corrective",
+   "description": "Movements dated before the last billed period require billing sign-off before release."
+  }
+ ],
+ "reports": [
+  {
+   "report": "Unregistered endpoints",
+   "purpose": "Installed AMI devices without registration after policy days",
+   "frequency": "Daily",
+   "audience": "AMI operations"
+  },
+  {
+   "report": "Device stock by storage location and status",
+   "purpose": "Meter-shop and truck inventory, removed-to-test backlog",
+   "frequency": "Weekly",
+   "audience": "Meter shop"
+  },
+  {
+   "report": "Certification / test due list",
+   "purpose": "Large meters and sample lots due for accuracy testing or periodic replacement",
+   "frequency": "Monthly",
+   "audience": "Metering & AMI"
+  },
+  {
+   "report": "Sentryx reconciliation dashboard",
+   "purpose": "Match rate and discrepancy cases by type and age",
+   "frequency": "Daily",
+   "audience": "AMI operations, Metering manager"
+  }
+ ],
+ "data_notes": [
+  "Device category key proposal: W-<type>-<size>-<register> e.g. WPD058E (5/8 in positive displacement, encoder), WCM030E2 (3 in compound, two registers), WFL060 (6 in fire-line detector) [confirm].",
+  "Endpoint (MIU) id stored in a device-level field used by SMDS; field choice (e.g. manufacturer serial / AMI attribute) fixed in CDD-A02 [confirm].",
+  "Device location carries meter position (front yard, sidewalk, vault, inside), GIS coordinates and access notes; one device location per meter box / vault.",
+  "SAP standard transactions: EG30 full replacement, EG31 full installation, EG32 full removal, EG34/EG35 billing-related installation/removal, EG70 change rate data; NNWW replacement uses EG30 (full replacement).",
+  "Converted devices: activation group and AMI active flag set by conversion program from Sentryx registration status at cutover."
+ ],
+ "open_questions": [
+  "Will NNWW keep any device info records (e.g. customer-owned deduct meters), or are all deduct meters NNWW-owned devices?",
+  "Which acceptance-testing policy applies to new meter lots (sample size, pass criteria) and to large meters in service?",
+  "Is truck stock tracked per technician storage location, or only meter-shop stock with Clevest as the field inventory?",
+  "Which field holds the Sentryx endpoint id and is it also needed on the device location for endpoint-only swaps?",
+  "Should an endpoint-only replacement (same meter, new MIU) be a device modification or an SMDS attribute change?"
+ ],
+ "sources_used": [
+  "10.2.A CDD Device Master Data Final 1.1",
+  "7.2A CDD Device Movements Final 1.2",
+  "10.1A CDD Technical Master Data & Addresses Final v1.0",
+  "CDD DM020 Manage Device Configuration_V0.1",
+  "B90 System Build_DM_Config_V1.0.xlsx"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:58:33Z"
+ },
+ "title": "NNWW SCv2 PI 2 Planning",
+ "order": [
+  "cover",
+  "agenda",
+  "roadmap",
+  "glance",
+  "flow",
+  "objectives",
+  "uncommitted",
+  "features",
+  "devs",
+  "decide06",
+  "decide07",
+  "decide08",
+  "dmn",
+  "journeys",
+  "value",
+  "proc061",
+  "proc062",
+  "proc063",
+  "proc07",
+  "proc08",
+  "capacity",
+  "s11_1",
+  "s11_2",
+  "s12_1",
+  "s12_2",
+  "s13_1",
+  "s13_2",
+  "s14_1",
+  "s14_2",
+  "ip",
+  "deps",
+  "moved",
+  "blocking",
+  "blocking2",
+  "risks",
+  "calendar",
+  "dor",
+  "vote"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context: where PI 2 sits and what it delivers",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "PI 2 objectives, features and developments",
+   "start": "objectives"
+  },
+  "s3": {
+   "description": "Capacity and sprint-by-sprint backlog",
+   "start": "capacity"
+  },
+  "s4": {
+   "description": "Dependencies, readiness, risks and commitment",
+   "start": "deps"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

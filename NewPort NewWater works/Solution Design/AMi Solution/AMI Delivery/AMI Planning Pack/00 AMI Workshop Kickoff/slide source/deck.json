@@ -1,0 +1,80 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:56:04Z"
+ },
+ "title": "NNWW AMI Workshop Kickoff – All Sprints",
+ "order": [
+  "cover",
+  "why",
+  "arch",
+  "bpds",
+  "method",
+  "rules01",
+  "decide01",
+  "rules02",
+  "decide02",
+  "rules03",
+  "decide03",
+  "rules04",
+  "decide04",
+  "rules05",
+  "decide05",
+  "config1",
+  "config2",
+  "config3",
+  "config4",
+  "calendar1",
+  "calendar2",
+  "s01_",
+  "s02_",
+  "s03_",
+  "s04_1",
+  "s04_2",
+  "s05_1",
+  "s05_2",
+  "s06_",
+  "s07_",
+  "s08_",
+  "s09_",
+  "s10_",
+  "s11_",
+  "s12_",
+  "s13_",
+  "s14_",
+  "s15_",
+  "s19_1",
+  "s19_2",
+  "s24_",
+  "s25_",
+  "questions",
+  "next"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why, architecture, scope and method",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "What each BPD workshop confirms",
+   "start": "rules01"
+  },
+  "s3": {
+   "description": "Workshop calendar per sprint",
+   "start": "calendar1"
+  },
+  "s4": {
+   "description": "Questionnaires and next steps",
+   "start": "questions"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

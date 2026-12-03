@@ -1,0 +1,111 @@
+{
+  "id": "BPD-07",
+  "overview_additions": [
+    "This BPD covers the customer-facing side of NNWW's drinking-water regulatory obligations: water-quality complaints (taste, odour, discoloured, cloudy water, particles, suspected illness), the cross-connection control / backflow prevention programme, and inquiries under the Lead and Copper Rule (service-line material, sampling, replacement programme). All three are handled as regulatory cases in SCv2 with their own case types, restricted-visibility categories, SLAs and a complete, reportable log, because each contact may later have to be evidenced to the Virginia Department of Health Office of Drinking Water (VDH ODW) or EPA [confirm reporting obligations].",
+    "SCv2 is the intake, tracking and customer-communication layer; the technical follow-up happens in S/4HANA and the field: water-quality investigations and flushing are S/4 EAM (PM) orders dispatched to Clevest, backflow assemblies and their annual test due dates are S/4 EAM equipment with maintenance plans, and the lead service-line inventory is held against the S/4 connection object / premise (or a linked GIS / inventory tool) [confirm]. Laboratory results stay in NNWW's lab system (LIMS) and are referenced on the case. Non-compliance with backflow testing can escalate to service termination through the same disconnection-document mechanism used in collections (BPD-05), with its own regulatory processing variant."
+  ],
+  "process_steps": [
+    {
+      "process": "8.3",
+      "steps": [
+        {"no": "10", "step": "Customer reports a water-quality problem by phone, e-mail, chat, SEW web form or social media; IVR offers a priority option for water-quality / illness calls.", "role": "Customer", "system": "IVR", "object": "IVR menu -> priority queue", "notes": "After-hours calls go to the emergency / operations desk, which logs the case the same way."},
+        {"no": "20", "step": "Identify the caller and premise (customer or non-customer, e.g. tenant, visitor, business); for non-customers create the case against the premise only.", "role": "CSR", "system": "SCv2", "object": "Premise search / Customer Hub", "notes": "Premise is the key object – complaints are mapped by location for cluster detection."},
+        {"no": "30", "step": "Run the water-quality guided flow: symptom (colour, taste, odour, cloudy / milky, particles, low chlorine smell, suspected illness), hot / cold / both taps, one tap or whole house, start time, neighbours affected, recent plumbing work.", "role": "CSR", "system": "SCv2", "object": "Case type 'Water quality' – guided flow / form", "notes": "Answers stored as structured case fields, not free text."},
+        {"no": "40", "step": "Triage: suspected illness, sewage odour, petroleum / chemical odour or cross-connection suspicion is priority 1 and routed immediately to Water Quality on-call; cloudy / milky water that clears from the bottom up is air and can be resolved with guidance.", "role": "CSR", "system": "SCv2", "object": "Priority rules / autoflow", "notes": "Priority 1 response target: contact within 1 hour, site within 4 hours [confirm]."},
+        {"no": "50", "step": "Check for known causes: active main break, flushing programme, hydrant use or construction nearby, open cases on neighbouring premises.", "role": "CSR", "system": "SCv2", "object": "Knowledge / internal alerts; case list by street or pressure zone", "notes": "Cluster rule: 3 or more water-quality cases in the same pressure zone within 24 h raises an internal alert to Water Quality [confirm]."},
+        {"no": "60", "step": "Give first-line advice (run cold tap, avoid hot water with discoloration, clean aerator) using the knowledge article; if resolved, close with outcome 'Advice given – resolved'.", "role": "CSR", "system": "SCv2", "object": "Knowledge article 'Discoloured water'", "notes": "Follow-up call-back option scheduled for next day."},
+        {"no": "70", "step": "If not resolved, create a water-quality visit service order from the case.", "role": "CSR", "system": "SCv2", "object": "Service order 'Water-quality visit' -> S/4 PM order", "notes": "Order carries case number, symptoms and access instructions."},
+        {"no": "80", "step": "S/4 creates the PM order / notification and dispatches it to Clevest for Water Quality or Distribution crew.", "role": "System", "system": "S/4HANA", "object": "PM notification (IW21) / order (IW31) -> Clevest", "notes": "Order type and priority derived from case priority."},
+        {"no": "90", "step": "Technician investigates on site: chlorine residual, turbidity, temperature, pH; takes lab samples if needed; flushes service line or nearby hydrant.", "role": "Field technician", "system": "Clevest", "object": "Mobile form 'Water-quality investigation'", "notes": "Sample IDs recorded to link lab results in LIMS."},
+        {"no": "100", "step": "Order completion returns findings, readings, cause code and flushing volume to S/4 and the case.", "role": "System", "system": "Integration Suite", "object": "Order confirmation -> S/4 -> SCv2 case", "notes": "Flushing volume booked as authorised unbilled water for water-loss accounting [confirm]."},
+        {"no": "110", "step": "Water Quality reviews lab results (outside SAP) and records result summary and whether a regulatory threshold was exceeded.", "role": "Water quality specialist", "system": "SCv2", "object": "Case fields 'Lab result', 'Threshold exceeded'", "notes": "Exceedance triggers notification procedures under the drinking-water regulations (outside this BPD)."},
+        {"no": "120", "step": "If a billing credit is warranted (e.g. extensive flushing on customer side at NNWW request), create an adjustment request.", "role": "Water quality specialist", "system": "SCv2", "object": "Adjustment request (BPD-04 process 6.5)", "notes": ""},
+        {"no": "130", "step": "Inform the customer of findings and close the case with root cause (main break / hydrant disturbance, dead end, customer plumbing, water heater, air, treatment, unknown).", "role": "Water quality specialist", "system": "SCv2", "object": "Case completion / e-mail template", "notes": "Satisfaction survey sent on closure."},
+        {"no": "140", "step": "Monthly complaint log produced by category, location and root cause for the water-quality programme and regulatory records.", "role": "Water quality specialist", "system": "SCv2", "object": "Report 'Water-quality complaint log'", "notes": "Retained per records schedule [confirm]."}
+      ]
+    },
+    {
+      "process": "8.4",
+      "steps": [
+        {"no": "10", "step": "Inquiry arrives: backflow test notice received, tester submission question, new irrigation / fire line needs a device, lead service-line status request, LCR sampling kit, replacement programme enrolment.", "role": "Customer", "system": "SCv2", "object": "Case type 'Backflow / cross-connection' or 'Lead service line'", "notes": "Certified testers and plumbers are contacts on the premise or separate accounts with role 'Backflow tester'."},
+        {"no": "20", "step": "Identify premise and open the premise workspace; view backflow assemblies (type RP / DCVA / PVB / fire line, location, last test date, result, next due date) via deep link to S/4 EAM.", "role": "CSR", "system": "SCv2", "object": "Premise workspace -> S/4 EAM equipment (IE03)", "notes": "Read-only in SCv2; EAM is the system of record."},
+        {"no": "30", "step": "System issues annual test notices: maintenance plan scheduling creates due test orders and customer letters 30 days before due date [confirm].", "role": "System", "system": "S/4HANA", "object": "Maintenance plan scheduling (IP10) -> order + correspondence", "notes": "Notice lists approved certified testers (link on SEW)."},
+        {"no": "40", "step": "Certified tester submits the test report (via SEW / tester portal or e-mail); results recorded against the equipment with tester certification number and gauge calibration date.", "role": "Back office", "system": "S/4HANA", "object": "Order completion / measurement documents (IK11) on equipment", "notes": "Invalid tester certification rejects the report."},
+        {"no": "50", "step": "Failed test: repair and retest deadline set (e.g. 30 days); passed test completes the order and schedules next due date.", "role": "System", "system": "S/4HANA", "object": "Maintenance plan / follow-up order", "notes": ""},
+        {"no": "60", "step": "Overdue test: second notice, then final notice of service termination per the cross-connection ordinance [confirm timings].", "role": "System", "system": "S/4HANA", "object": "Correspondence from order status / scheduled job", "notes": "Each notice logged on the SCv2 timeline as system interaction."},
+        {"no": "70", "step": "Cross-Connection Inspector reviews non-compliant premises; for hazardous cross-connections, service can be terminated immediately.", "role": "Cross-connection inspector", "system": "S/4HANA", "object": "Worklist of overdue / failed assemblies", "notes": "Health-hazard premises (hospitals, labs, car washes) flagged for priority [confirm]."},
+        {"no": "80", "step": "Termination for non-compliance: disconnection document with processing variant 'Regulatory – backflow' creates a turn-off field order; reconnection only after passing test and any fee.", "role": "Cross-connection inspector", "system": "S/4HANA", "object": "Disconnection document (regulatory variant) -> Clevest", "notes": "Protected / critical premises require manager approval before termination."},
+        {"no": "90", "step": "Lead service-line inquiry: agent shows the material classification of the utility-side and customer-side service line (lead, galvanised requiring replacement, non-lead, lead status unknown) and verification method.", "role": "CSR", "system": "SCv2", "object": "Premise extension fields / inventory mashup", "notes": "Inventory source and public map link [confirm]."},
+        {"no": "100", "step": "If the customer wants verification or sampling, create a service order (service-line verification or LCR sampling kit) and follow the same order flow as 8.3.", "role": "CSR", "system": "SCv2", "object": "Service order 'Service-line verification' / 'Lead sample kit'", "notes": "Customer-reported material (photo) attached to the case for inventory update."},
+        {"no": "110", "step": "Replacement programme enrolment: capture owner consent, right-of-entry and scheduling preferences; owner (not tenant) must consent for private-side work.", "role": "CSR", "system": "SCv2", "object": "Case 'Lead service-line replacement' – consent form", "notes": "Owner identified from S/4 owner allocation (BPD-02 4.6)."},
+        {"no": "120", "step": "Replacement work order planned and executed in S/4 EAM / Clevest; inventory updated with new material and date.", "role": "Field technician", "system": "S/4HANA", "object": "PM order; connection-object / premise characteristics", "notes": "Post-replacement flushing guidance and filter provision recorded."},
+        {"no": "130", "step": "Customer notices: tap-sample results and required lead notifications within regulatory time frames; annual notice to customers with lead / GRR / unknown lines [confirm current rule].", "role": "System", "system": "S/4HANA", "object": "Correspondence / mass notification (BPD-08)", "notes": "Delivery evidence stored for compliance."},
+        {"no": "140", "step": "Close cases with outcome and maintain the regulatory log (backflow compliance rate, LSL inquiries, replacements) for VDH / EPA reporting.", "role": "Water quality specialist", "system": "SCv2", "object": "Case completion; compliance reports", "notes": ""}
+      ]
+    }
+  ],
+  "business_rules": [
+    "Every water-quality, backflow or lead-service-line contact is logged as a case against the premise, even when resolved on first contact, so the regulatory log is complete.",
+    "Suspected illness, sewage / chemical odour and suspected cross-connection are always priority 1 and routed to Water Quality on-call immediately, 24x7.",
+    "Three or more water-quality cases in the same pressure zone within 24 hours raise an internal alert for possible system issue [confirm].",
+    "Case categories for regulatory complaints (illness, executive / elected-official, regulator-referred) have restricted visibility to Water Quality and Customer Service management.",
+    "Backflow assemblies are maintained as S/4 EAM equipment at the premise; test results are accepted only from certified testers with valid certification and calibrated gauges.",
+    "Annual testing is required for all testable assemblies; notices at due date minus 30 days, second notice at due date, final notice at due date plus 30 days, termination eligible at due date plus 45 days [confirm against ordinance].",
+    "Termination for backflow non-compliance uses a separate disconnection processing variant, not dunning, and requires Cross-Connection Inspector approval; health-hazard cross-connections may be terminated immediately.",
+    "Service-line material is recorded separately for the utility-owned and customer-owned portions, with verification method and date.",
+    "Private-side lead service-line work requires written consent from the property owner, not the tenant.",
+    "Lab results remain in LIMS; the case stores sample IDs, result summary and threshold-exceeded flag only.",
+    "Customer credits resulting from NNWW-requested flushing follow the adjustment approval process of BPD-04."
+  ],
+  "exceptions": [
+    {"exception": "Illness reported", "trigger": "Customer attributes illness to tap water", "handling": "Priority 1 case; immediate Water Quality contact; sampling; coordinate with health department per protocol", "owner": "Water Quality manager"},
+    {"exception": "Complaint cluster", "trigger": "Cluster alert in a pressure zone", "handling": "Operations investigates for main break, reversal of flow or treatment issue; proactive outbound message to affected area (BPD-08)", "owner": "Water Quality / Distribution"},
+    {"exception": "Cross-connection found during unrelated visit", "trigger": "Field tech observes unprotected irrigation, fire line or hose connection", "handling": "Clevest follow-up flag creates backflow case and inspection order", "owner": "Cross-connection inspector"},
+    {"exception": "Fraudulent or invalid test report", "trigger": "Tester certification expired or result inconsistent", "handling": "Report rejected; customer and tester notified; retest required; tester status reviewed", "owner": "Cross-connection inspector"},
+    {"exception": "No access for water-quality or service-line visit", "trigger": "Customer not home / refuses entry", "handling": "Door hanger; case remains open with call-back; close after 3 attempts with outcome 'No access'", "owner": "Field operations"},
+    {"exception": "Tenant requests lead-line replacement", "trigger": "Tenant not owner", "handling": "Capture interest; send consent request to owner of record; case waits for consent", "owner": "Water Quality"},
+    {"exception": "Regulator or elected-official referral", "trigger": "Complaint referred by VDH, city council or executive office", "handling": "Restricted regulatory case with regulator reference number; response due date set by referral; manager sign-off before response", "owner": "Customer Service manager"}
+  ],
+  "controls": [
+    {"control": "C-07-01 Complete regulatory complaint log", "type": "Detective", "description": "Monthly reconciliation that every water-quality contact (phone, e-mail, SEW, social, field-observed) has a case with category, location, root cause and closure; log retained per records schedule and available for VDH review [confirm]."},
+    {"control": "C-07-02 Priority-1 response monitoring", "type": "Detective", "description": "SLA monitor on priority-1 water-quality cases (contact within 1 hour, site within 4 hours [confirm]); breaches escalated automatically to Water Quality manager."},
+    {"control": "C-07-03 Restricted visibility", "type": "Preventive", "description": "Regulatory, illness and executive-referral case categories visible only to authorised roles; access reviewed quarterly."},
+    {"control": "C-07-04 Tester certification check", "type": "Preventive", "description": "Backflow test results can only be recorded for testers with a valid certification and gauge calibration date on file."},
+    {"control": "C-07-05 Backflow compliance tracking", "type": "Detective", "description": "Monthly report of assemblies overdue, failed without retest, and terminations pending; reviewed by Cross-Connection programme lead."},
+    {"control": "C-07-06 Termination approval", "type": "Preventive", "description": "Regulatory disconnection documents require inspector approval; critical premises require manager approval."},
+    {"control": "C-07-07 Lead notification evidence", "type": "Detective", "description": "Evidence of required lead notices (recipient, date, channel) stored and reconciled against the service-line inventory each notice cycle."}
+  ],
+  "reports": [
+    {"report": "Water-quality complaint log", "purpose": "All complaints by category, pressure zone, root cause, response time and outcome", "frequency": "Monthly / on request", "audience": "Water Quality manager, VDH records"},
+    {"report": "Complaint cluster map", "purpose": "Geographic view of open and recent water-quality cases", "frequency": "Daily", "audience": "Water Quality, Distribution operations"},
+    {"report": "Backflow compliance status", "purpose": "Assemblies by status: current, due, overdue, failed, terminated; compliance rate", "frequency": "Monthly", "audience": "Cross-Connection programme lead"},
+    {"report": "Backflow notices and terminations", "purpose": "Notices sent by stage, terminations and reconnections", "frequency": "Monthly", "audience": "Cross-Connection programme lead, Customer Service"},
+    {"report": "Lead service-line inquiries and replacements", "purpose": "Inquiries, verifications, consents, replacements completed; inventory changes", "frequency": "Monthly / annual", "audience": "Water Quality, regulatory reporting"},
+    {"report": "Regulatory case SLA", "purpose": "Regulator- and official-referred cases with due dates and status", "frequency": "Weekly", "audience": "Customer Service manager"}
+  ],
+  "data_notes": [
+    "SCv2 case types: Water quality (categories: discoloured, taste / odour, cloudy / air, particles, low pressure-related quality, suspected illness, other); Backflow / cross-connection (test notice question, test submission, new device, violation report, termination dispute); Lead service line (status inquiry, verification request, sampling kit, replacement enrolment, notice question); Regulatory referral.",
+    "Structured case fields: symptom, taps affected, start time, neighbours affected, sample IDs, lab result summary, threshold exceeded (Y/N), root cause, flushing volume.",
+    "Backflow assembly as S/4 EAM equipment installed at a functional location linked to the premise / connection object: device type, size, make / model, serial, hazard class, test frequency, last test date / result, tester ID.",
+    "Certified tester master data: BP with role 'Backflow tester', certification number and expiry, gauge serial and calibration date.",
+    "Service-line inventory attributes on connection object / premise (classification or extension fields): utility-side material, customer-side material, verification method, verification date, replacement date, public-inventory flag [confirm system of record vs GIS].",
+    "Disconnection processing variant 'Regulatory – backflow' with its own reasons and approval, separate from dunning variants (BPD-05).",
+    "Service order types from SCv2: water-quality visit, service-line verification, lead sample kit delivery, backflow inspection; mapped to S/4 PM order types for Clevest."
+  ],
+  "open_questions": [
+    "Which system is the record for the lead service-line inventory (S/4 connection object, GIS, separate inventory tool), and must agents edit or only view it?",
+    "Is the backflow test report submitted through SEW, a third-party tester portal or paper, and should results flow automatically into S/4 EAM?",
+    "What are the notice and termination timelines in NNWW's cross-connection control ordinance?",
+    "What priority-1 response times and after-hours routing apply to water-quality complaints?",
+    "Which regulatory reports (VDH, EPA) must be produced from the complaint and backflow data, and in what format?",
+    "Are backflow and inspection fees billed through S/4 (e.g. non-compliance or retest fee), and on which contract?",
+    "Should customers see backflow due dates and service-line material in SEW self-service?",
+    "Is flushing water at NNWW request credited to the customer, and how is it recorded for water-loss accounting?"
+  ],
+  "sources_used": [
+    "BPD CIM-CS-08 Complaints Claims and Survey v0.8.pdf",
+    "Controls & Compliance CIM-CS-08 - Post-Walkthrough Recommendations-Apr 11 18.docx",
+    "Controls & Compliance CIM-CS-07 - Post-Walkthrough Recommendations-Apr 6 18.docx",
+    "BPD CC-FI-04 Manage Credit and Collections v1.7.docx (disconnection document pattern)"
+  ]
+}

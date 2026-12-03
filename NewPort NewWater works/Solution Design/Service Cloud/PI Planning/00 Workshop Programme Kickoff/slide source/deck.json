@@ -1,0 +1,85 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:57:18Z"
+ },
+ "title": "NNWW SCv2 Workshop Programme Kickoff",
+ "order": [
+  "cover",
+  "why",
+  "glance",
+  "persprint",
+  "types",
+  "agendas",
+  "rules01",
+  "decide01",
+  "rules02",
+  "decide02",
+  "rules03",
+  "decide03",
+  "rules04",
+  "decide04",
+  "rules05",
+  "decide05",
+  "rules06",
+  "decide06",
+  "rules07",
+  "decide07",
+  "rules08",
+  "decide08",
+  "cddtopics",
+  "sched_1",
+  "sched_2",
+  "sched_3",
+  "sched_4",
+  "sched_5",
+  "sched_6",
+  "sched_7",
+  "sched_8",
+  "sched_9",
+  "sched_10",
+  "sched_11",
+  "sched_12",
+  "sched_13",
+  "sched_14",
+  "sched_15",
+  "sched_16",
+  "questionnaires",
+  "qflow",
+  "roles",
+  "rules",
+  "asks",
+  "close"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Why and what: purpose, scale and timeline of the workshops",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Workshop types and how they run",
+   "start": "types"
+  },
+  "s3": {
+   "description": "What each BPD workshop confirms",
+   "start": "rules01"
+  },
+  "s4": {
+   "description": "Sprint-by-sprint workshop schedule",
+   "start": "sched_1"
+  },
+  "s5": {
+   "description": "Questionnaires, roles, ground rules and next steps",
+   "start": "questionnaires"
+  }
+ },
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

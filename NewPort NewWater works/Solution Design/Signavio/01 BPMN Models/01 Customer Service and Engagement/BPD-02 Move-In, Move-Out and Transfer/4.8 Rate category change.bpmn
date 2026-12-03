@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P4_8" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P4_8">
+    <participant id="pool_P4_8" name="Newport News Waterworks – 4.8 Rate category change" processRef="proc_P4_8"/>
+  </collaboration>
+  <process id="proc_P4_8" name="4.8 Rate category change" isExecutable="false">
+    <documentation>ISU_C4C_V2_RATE_CATEGORY_CHG
+Fit to standard: Standard.
+SAP standard object / process: Rate category change
+BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Customer Move-In · Owner: Customer Service</documentation>
+    <laneSet id="ls_P4_8">
+      <lane id="lane_P4_8_0" name="CSR">
+        <flowNodeRef>P4_8_start</flowNodeRef>
+        <flowNodeRef>P4_8_t1</flowNodeRef>
+        <flowNodeRef>P4_8_t2</flowNodeRef>
+        <flowNodeRef>P4_8_t4</flowNodeRef>
+        <flowNodeRef>P4_8_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_8_1" name="Back office">
+        <flowNodeRef>P4_8_t8</flowNodeRef>
+        <flowNodeRef>P4_8_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P4_8_2" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P4_8_t3</flowNodeRef>
+        <flowNodeRef>P4_8_t5</flowNodeRef>
+        <flowNodeRef>P4_8_t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P4_8_start" name="Start"><outgoing>P4_8_f1</outgoing></startEvent>
+    <userTask id="P4_8_t1" name="10 Receive rate change request">
+      <documentation>Receive rate change request (customer, field finding, audit, or change in use such as residential to commercial); System: SCv2; SAP object: Case – rate category change; Source and justification recorded on case</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_8_f1</incoming><outgoing>P4_8_f2</outgoing>
+    </userTask>
+    <userTask id="P4_8_t2" name="20 Open the Rate Category Change action for the contract and review the current …">
+      <documentation>Open the Rate Category Change action for the contract and review the current rate and billing parameters; System: SCv2; SAP object: ISU_C4C_V2_RATE_CATEGORY_CHG</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_8_f2</incoming><outgoing>P4_8_f3</outgoing>
+    </userTask>
+    <serviceTask id="P4_8_t3" name="30 System proposes the effective date = start of the next unbilled period">
+      <documentation>System proposes the effective date = start of the next unbilled period; System: S/4HANA; SAP object: Next bill-period determination; Only one rate category per bill period to keep the bill layout simple [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_8_f3</incoming><outgoing>P4_8_f4</outgoing>
+    </serviceTask>
+    <userTask id="P4_8_t4" name="40 Select the new rate; only rates open for enrolment, compatible with the …">
+      <documentation>Select the new rate; only rates open for enrolment, compatible with the installation billing class, meter size and division are listed; System: SCv2; SAP object: Rate category value help; Grandfathered and back-office-only rates are hidden</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_8_f4</incoming><outgoing>P4_8_f5</outgoing>
+    </userTask>
+    <serviceTask id="P4_8_t5" name="50 S/4HANA validates: contract active and not moved out, date not in a billed …">
+      <documentation>S/4HANA validates: contract active and not moved out, date not in a billed period, rate valid for installation; System: S/4HANA; SAP object: Rate change validation (BRFplus); Back-dated change is rejected at front office</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_8_f5</incoming><outgoing>P4_8_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="P4_8_t6" name="60 Submit; installation rate category is changed from the effective date">
+      <documentation>Submit; installation rate category is changed from the effective date; System: S/4HANA; SAP object: Installation time slice (EG31 equivalent change)</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P4_8_f6</incoming><outgoing>P4_8_f7</outgoing>
+    </serviceTask>
+    <userTask id="P4_8_t7" name="70 If change is back-dated, billing class must change, or no eligible rate is …">
+      <documentation>If change is back-dated, billing class must change, or no eligible rate is shown, route case to Billing back office; System: SCv2; SAP object: Case routing – Billing; Back office reverses / rebills and changes the rate</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_8_f7</incoming><outgoing>P4_8_f8</outgoing>
+    </userTask>
+    <userTask id="P4_8_t8" name="80 Back office performs bill reversal, rate change and rebill, then closes the …">
+      <documentation>Back office performs bill reversal, rate change and rebill, then closes the case with outcome; System: S/4HANA; SAP object: EA13 / EA00, installation change; Customer notified of adjustment</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P4_8_f8</incoming><outgoing>P4_8_f9</outgoing>
+    </userTask>
+    <endEvent id="P4_8_end" name="End"><incoming>P4_8_f9</incoming></endEvent>
+    <sequenceFlow id="P4_8_f1" sourceRef="P4_8_start" targetRef="P4_8_t1"/>
+    <sequenceFlow id="P4_8_f2" sourceRef="P4_8_t1" targetRef="P4_8_t2"/>
+    <sequenceFlow id="P4_8_f3" sourceRef="P4_8_t2" targetRef="P4_8_t3"/>
+    <sequenceFlow id="P4_8_f4" sourceRef="P4_8_t3" targetRef="P4_8_t4"/>
+    <sequenceFlow id="P4_8_f5" sourceRef="P4_8_t4" targetRef="P4_8_t5"/>
+    <sequenceFlow id="P4_8_f6" sourceRef="P4_8_t5" targetRef="P4_8_t6"/>
+    <sequenceFlow id="P4_8_f7" sourceRef="P4_8_t6" targetRef="P4_8_t7"/>
+    <sequenceFlow id="P4_8_f8" sourceRef="P4_8_t7" targetRef="P4_8_t8"/>
+    <sequenceFlow id="P4_8_f9" sourceRef="P4_8_t8" targetRef="P4_8_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P4_8" name="4.8 Rate category change">
+    <bpmndi:BPMNPlane id="plane_P4_8" bpmnElement="collab_P4_8">
+      <bpmndi:BPMNShape id="pool_P4_8_di" bpmnElement="pool_P4_8" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="360"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_8_0_di" bpmnElement="lane_P4_8_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_8_1_di" bpmnElement="lane_P4_8_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P4_8_2_di" bpmnElement="lane_P4_8_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_start_di" bpmnElement="P4_8_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t1_di" bpmnElement="P4_8_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t2_di" bpmnElement="P4_8_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t3_di" bpmnElement="P4_8_t3"><dc:Bounds x="520" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t4_di" bpmnElement="P4_8_t4"><dc:Bounds x="685" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t5_di" bpmnElement="P4_8_t5"><dc:Bounds x="850" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t6_di" bpmnElement="P4_8_t6"><dc:Bounds x="1015" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t7_di" bpmnElement="P4_8_t7"><dc:Bounds x="1180" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_t8_di" bpmnElement="P4_8_t8"><dc:Bounds x="1345" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_8_end_di" bpmnElement="P4_8_end"><dc:Bounds x="1520" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P4_8_f1_di" bpmnElement="P4_8_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f2_di" bpmnElement="P4_8_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f3_di" bpmnElement="P4_8_f3"><di:waypoint x="475" y="60"/><di:waypoint x="498" y="60"/><di:waypoint x="498" y="300"/><di:waypoint x="520" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f4_di" bpmnElement="P4_8_f4"><di:waypoint x="640" y="300"/><di:waypoint x="662" y="300"/><di:waypoint x="662" y="60"/><di:waypoint x="685" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f5_di" bpmnElement="P4_8_f5"><di:waypoint x="805" y="60"/><di:waypoint x="828" y="60"/><di:waypoint x="828" y="300"/><di:waypoint x="850" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f6_di" bpmnElement="P4_8_f6"><di:waypoint x="970" y="300"/><di:waypoint x="1015" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f7_di" bpmnElement="P4_8_f7"><di:waypoint x="1135" y="300"/><di:waypoint x="1158" y="300"/><di:waypoint x="1158" y="60"/><di:waypoint x="1180" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f8_di" bpmnElement="P4_8_f8"><di:waypoint x="1300" y="60"/><di:waypoint x="1322" y="60"/><di:waypoint x="1322" y="180"/><di:waypoint x="1345" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P4_8_f9_di" bpmnElement="P4_8_f9"><di:waypoint x="1465" y="180"/><di:waypoint x="1520" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

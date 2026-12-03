@@ -1,0 +1,180 @@
+{
+  "id": "BPD-01",
+  "overview_additions": [
+    "The Business Partner (BP) is the single record for every person or organisation NNWW has a relationship with: account holders, co-applicants, landlords and property managers, authorised contacts, third-party notification contacts, contractors and employees who use SCv2. A BP is created once and then assumes roles (Contract Partner, Credit Management, Contact Person, Employee) instead of being duplicated. Cross-component data (name, mailing addresses, phone, email, identification numbers, bank data) is held on the BP; role-specific data (for example creditworthiness) is held under the relevant role. Service addresses are never kept on the BP - they belong to the connection object / premise in S/4HANA technical master data.",
+    "SCv2 is the primary front-office channel for creating and changing customers; changes replicate in near real time to S/4HANA Utilities through SAP Integration Suite (DRF replication model 986_3) and S/4-originated changes replicate back. Creation and change of BPs directly in S/4HANA (transaction BP / Fiori Maintain Business Partner) is limited to a small back-office master-data group; display remains open to all S/4 users. SEW (self-service) and the IVR change a defined subset of BP data (email, phone, mailing address, ACH bank data, paperless and notification preferences) through Integration Suite APIs, never through direct table updates.",
+    "The contract account (CA) is the accounts-receivable anchor for each BP in FI-CA: it carries the invoice delivery method, correspondence address (standard or fixed), payment methods (ACH direct debit), payment terms, dunning procedure and locks. This BPD covers creation and maintenance of BP, relationships, addresses, consent and preferences, CA header data, bank data, locks and paperless enrolment; move-in / move-out / transfer is covered in BPD-02 and credit / collections in the collections BPD."
+  ],
+  "process_steps": [
+    {"process": "3.1", "steps": [
+      {"no": "10", "step": "Customer contacts NNWW to open, change or review an account (phone, SEW, walk-in, email or mail).", "role": "Customer", "system": "IVR", "object": "Inbound call / SEW request", "notes": "Channels in scope: phone, SEW portal, lobby, email, US mail, TTY/relay."},
+      {"no": "20", "step": "IVR attempts automatic identification by ANI and account number and passes the identified account and intent to the agent desktop.", "role": "System", "system": "IVR", "object": "CTI call context", "notes": "If identified, the customer 360 opens automatically in SCv2."},
+      {"no": "30", "step": "CSR searches for the customer (name, phone, email, service address, contract account, legacy account number) and opens the customer 360.", "role": "CSR", "system": "SCv2", "object": "Customer search / Account 360", "notes": "Legacy account number stored as an identification number so it is searchable."},
+      {"no": "40", "step": "CSR verifies identity using NNWW authentication rules before disclosing or changing data.", "role": "CSR", "system": "SCv2", "object": "Identification numbers (masked)", "notes": "Proposed: two of account number, last four SSN/ITIN, date of birth, service address, PIN [confirm]."},
+      {"no": "50", "step": "Decision - existing customer? If yes go to step 90; if no, create a new BP and select category Person or Organization.", "role": "CSR", "system": "SCv2", "object": "Individual customer / Account (corporate)", "notes": "Category cannot be changed after save; sole proprietors trading under a business name are created as Organization."},
+      {"no": "60", "step": "Enter name data, mailing address, phone(s), email and preferred language; capture identification (SSN/ITIN, driver licence, federal EIN for organisations).", "role": "CSR", "system": "SCv2", "object": "BP general data, ID numbers", "notes": "Mailing address is validated by the USPS service (process 3.2). SSN is masked to last four digits for all but privileged roles."},
+      {"no": "70", "step": "System runs the duplicate check; CSR reviews candidates and either uses the existing BP or confirms a new BP with a reason.", "role": "CSR", "system": "SCv2", "object": "Duplicate check", "notes": "Match on name + phone, name + email, SSN/EIN, and mailing address. Override requires a reason code (logged)."},
+      {"no": "80", "step": "Save. SCv2 replicates the new BP to S/4HANA, where it is created with roles Contract Partner (MKK) and Credit Management (UKM000).", "role": "System", "system": "Integration Suite", "object": "DRF 986_3, BP / CVI", "notes": "The S/4 BP number is returned and stored as the external ID of the SCv2 account."},
+      {"no": "90", "step": "Change existing data (name correction, phone, email, ID numbers, language) on the relevant tab; utilities data and NNWW extension fields are updated on the account.", "role": "CSR", "system": "SCv2", "object": "ISU_C4C_V2_BP_UTIL_DATA", "notes": "Legal name changes (marriage, business rename) require documentation; see business rules."},
+      {"no": "100", "step": "Add or end-date relationships and contacts (authorised person, landlord / property manager, third-party notification contact, contact person for organisations).", "role": "CSR", "system": "SCv2", "object": "BP relationships", "notes": "Related person is first created (or found) as a BP with role Contact Person (BUP001)."},
+      {"no": "110", "step": "CSR records the interaction (phone call activity or case) with the reason and outcome.", "role": "CSR", "system": "SCv2", "object": "Activity / case", "notes": "Activity stays linked to the account for the contact history."},
+      {"no": "120", "step": "Replication monitoring - failed messages are reviewed and reprocessed; data errors are corrected at source.", "role": "Back office", "system": "Integration Suite", "object": "Integration Suite message monitor, S/4 SLG1 / DRFLOG", "notes": "Target: all replication errors resolved the same business day."}
+    ]},
+    {"process": "3.2", "steps": [
+      {"no": "10", "step": "Customer requests a mailing address change (CSR, SEW or returned mail received).", "role": "Customer", "system": "SEW", "object": "Address change request", "notes": "Service address changes are not made here - they are technical master data changes (step 80)."},
+      {"no": "20", "step": "CSR opens the account addresses and adds a new address with a valid-from date instead of overwriting the old one.", "role": "CSR", "system": "SCv2", "object": "BP address", "notes": "Address history is kept for audit and returned-mail research."},
+      {"no": "30", "step": "Integration Suite calls the USPS address validation service and returns a standardised address (ZIP+4, delivery point validation, standard abbreviations).", "role": "System", "system": "Integration Suite", "object": "USPS validation iFlow", "notes": "Real-time for SCv2 and SEW; batch re-validation for migrated addresses."},
+      {"no": "40", "step": "CSR accepts the suggestion or overrides with a reason (for example new construction not yet in USPS, military, foreign address).", "role": "CSR", "system": "SCv2", "object": "Address validation dialog", "notes": "Overrides are reported weekly for back-office review."},
+      {"no": "50", "step": "Set the new address as standard address or assign a specific address usage (bill-to / correspondence).", "role": "CSR", "system": "SCv2", "object": "Standard address / address usage", "notes": "The standard address cannot be deleted until another address becomes standard."},
+      {"no": "60", "step": "Check which contract accounts are affected: CAs without a fixed address follow the new standard address; CAs with a fixed address must be changed separately.", "role": "CSR", "system": "SCv2", "object": "CA header - fixed address", "notes": "Premise-address formatting provided by CL_ISU_C4C_V2_OBJECT_ADDRESS for display."},
+      {"no": "70", "step": "Save; address replicates to S/4HANA and is used for the next bill and correspondence.", "role": "System", "system": "Integration Suite", "object": "BP address (ADRC / BUT020)", "notes": ""},
+      {"no": "80", "step": "If the service address itself is wrong, CSR creates a case for the technical master data team to correct the connection object address against the regional structure.", "role": "Back office", "system": "S/4HANA", "object": "Connection object (ES56), regional structure", "notes": "BP mailing address and premise address are managed separately."},
+      {"no": "90", "step": "Confirmation of the change is sent to the email on file and, for security, to the previous mailing address.", "role": "System", "system": "S/4HANA", "object": "Correspondence / notification", "notes": "Fraud control - customer can dispute an unexpected change [confirm]."},
+      {"no": "100", "step": "Returned mail: back office flags the address as undeliverable, and a case prompts outreach by phone or email.", "role": "Back office", "system": "SCv2", "object": "Case - returned mail", "notes": "Repeat returns stop printed correspondence until corrected [confirm]."}
+    ]},
+    {"process": "3.6", "steps": [
+      {"no": "10", "step": "From the customer 360 or a search by service address, CSR opens the premise workspace.", "role": "CSR", "system": "SCv2", "object": "Premise workspace", "notes": "Premise search by street, house number, unit and ZIP."},
+      {"no": "20", "step": "System shows the connection object (service address), premise type and service status per division: water, sewer and solid waste.", "role": "System", "system": "SCv2", "object": "Premise / installations per division", "notes": "Sewer and solid-waste display depends on the division categories resolved in BPD-02."},
+      {"no": "30", "step": "Review current and previous occupants, the owner / landlord and move-in / move-out dates.", "role": "CSR", "system": "SCv2", "object": "Premise customers, owner relationship", "notes": "Owner allocation (landlord agreement) displayed if maintained."},
+      {"no": "40", "step": "Review the meter: serial number, size, register, AMI endpoint id, last read and read date, and active alarms (leak, reverse flow, tamper, no-read).", "role": "CSR", "system": "SCv2", "object": "Device and AMI quick view", "notes": "Interval / hourly consumption comes from Sentryx through the S/4 AMI framework."},
+      {"no": "50", "step": "Review open and recent service orders and field orders (turn-on, turn-off, re-read, leak investigation).", "role": "CSR", "system": "SCv2", "object": "Service orders / notifications", "notes": "Status updates from Clevest shown on the order."},
+      {"no": "60", "step": "Review premise notes and hazards (meter access, dog, locked gate, backflow device) before booking field work.", "role": "CSR", "system": "SCv2", "object": "Premise / connection object notes", "notes": "Hazard notes are maintained by field services, display-only for CSRs."},
+      {"no": "70", "step": "If premise or device data looks wrong, CSR creates a case to the technical master data or meter services team.", "role": "CSR", "system": "SCv2", "object": "Case", "notes": ""},
+      {"no": "80", "step": "Back office corrects the data in S/4HANA (premise, connection object, device, device location) and the change is reflected in SCv2.", "role": "Back office", "system": "S/4HANA", "object": "ES56 / ES61 / IQ02 / ES66", "notes": ""}
+    ]},
+    {"process": "3.7", "steps": [
+      {"no": "10", "step": "Customer states a contact preference via CSR, SEW or IVR (for example text alerts for water service interruptions).", "role": "Customer", "system": "SEW", "object": "Preference request", "notes": ""},
+      {"no": "20", "step": "CSR opens the consent / communication permissions area of the account.", "role": "CSR", "system": "SCv2", "object": "Consents and communication permissions", "notes": ""},
+      {"no": "30", "step": "Record opt-in or opt-out per communication category and channel (email, SMS, voice, mail).", "role": "CSR", "system": "SCv2", "object": "Communication category / channel", "notes": "Proposed categories: billing and payment; service interruption and main break; boil-water advisory; high usage / leak alert; conservation and newsletters [confirm]."},
+      {"no": "40", "step": "For SMS, confirm the number is a mobile number flagged SMS-enabled and send a double opt-in text.", "role": "System", "system": "Integration Suite", "object": "SMS gateway", "notes": "Consent is effective only after the customer replies (TCPA)."},
+      {"no": "50", "step": "Record preferred correspondence language and accessibility needs (large print, TTY / relay).", "role": "CSR", "system": "SCv2", "object": "BP language / accessibility attribute", "notes": "English and Spanish proposed [confirm]."},
+      {"no": "60", "step": "Save; consent replicates to S/4HANA and to SEW and the notification platform.", "role": "System", "system": "Integration Suite", "object": "Consent replication", "notes": ""},
+      {"no": "70", "step": "When a phone number or email is replaced, the system flags preferences that used the old value and the CSR confirms the new one.", "role": "CSR", "system": "SCv2", "object": "Communication data", "notes": "Prevents alerts going to numbers the customer no longer uses."},
+      {"no": "80", "step": "Emergency and regulatory notices (boil-water, main break) ignore marketing opt-outs but respect channel availability.", "role": "System", "system": "SCv2", "object": "Communication category rules", "notes": "Transactional vs marketing classification [confirm]."},
+      {"no": "90", "step": "Consent change history (who, when, channel, source) is kept for audit and complaints.", "role": "System", "system": "SCv2", "object": "Change history", "notes": ""}
+    ]},
+    {"process": "3.3", "steps": [
+      {"no": "10", "step": "Trigger: a new CA is needed, normally inside the move-in / transfer wizard; stand-alone for second billing accounts, landlord or miscellaneous billing.", "role": "CSR", "system": "SCv2", "object": "Move wizard / CA create", "notes": "Stand-alone CA create uses the CAA1 GUI mashup."},
+      {"no": "20", "step": "Select the CA category that sets defaults (residential, commercial, municipal / government, landlord / owner, miscellaneous).", "role": "CSR", "system": "S/4HANA", "object": "CA category", "notes": "Defaults payment terms, dunning procedure, account determination ID and tolerance group."},
+      {"no": "30", "step": "Confirm the account holder and, where needed, an alternate bill recipient or correspondence recipient (for example property manager).", "role": "CSR", "system": "SCv2", "object": "CA partner data", "notes": "Alternate recipient must already exist as a BP."},
+      {"no": "40", "step": "Choose the mailing address: follow the BP standard address or set a fixed address for this CA.", "role": "CSR", "system": "SCv2", "object": "CA header - fixed address", "notes": ""},
+      {"no": "50", "step": "Set invoice delivery method (paper, e-bill only, both) and correspondence variant.", "role": "CSR", "system": "SCv2", "object": "CA header - invoice delivery", "notes": "E-bill needs a verified email (process 9.4)."},
+      {"no": "60", "step": "Link to a collective (parent) CA if the customer wants one bill for several premises (commercial, municipal, landlords).", "role": "Back office", "system": "S/4HANA", "object": "Collective bill CA", "notes": ""},
+      {"no": "70", "step": "Save; CA is created in S/4HANA FI-CA and shown on the SCv2 account.", "role": "System", "system": "S/4HANA", "object": "Contract account (CAA1)", "notes": ""},
+      {"no": "80", "step": "Later changes: delivery method and fixed address on the SCv2 CA header; all other fields through the CAA2 mashup by authorised roles.", "role": "CSR", "system": "SCv2", "object": "CA header / CAA2 mashup", "notes": ""},
+      {"no": "90", "step": "Changes are logged in change documents and a confirmation is sent where the customer requested it.", "role": "System", "system": "S/4HANA", "object": "Change documents", "notes": ""}
+    ]},
+    {"process": "3.4", "steps": [
+      {"no": "10", "step": "Customer requests ACH auto-pay by CSR, SEW or IVR.", "role": "Customer", "system": "SEW", "object": "Auto-pay request", "notes": "Card payments are handled by the payment vendor; card numbers are not stored in SAP [confirm]."},
+      {"no": "20", "step": "CSR verifies identity and that the caller is authorised on the bank account.", "role": "CSR", "system": "SCv2", "object": "Identity verification", "notes": "Recorded authorisation (call recording or signed form) required by NACHA."},
+      {"no": "30", "step": "Enter bank data on the Bank Data tab: routing number, account number, account type (checking / savings), account holder name.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_bank_data", "notes": "Routing number is validated against the bank directory."},
+      {"no": "40", "step": "System masks the account number to the last four digits; full display is limited to a privileged role.", "role": "System", "system": "SCv2", "object": "Field masking", "notes": ""},
+      {"no": "50", "step": "Assign the bank account as the incoming payment method (ACH direct debit) on the CA with a valid-from date.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_ca_payment_data", "notes": ""},
+      {"no": "60", "step": "Next payment run creates the prenote / first debit in the NACHA file; auto-pay applies from the next bill due date.", "role": "System", "system": "S/4HANA", "object": "Payment run FPY1", "notes": "Prenote use and lead days to be decided [confirm]."},
+      {"no": "70", "step": "Customer receives confirmation with the first draft date and the last four digits of the account.", "role": "System", "system": "S/4HANA", "object": "Correspondence", "notes": ""},
+      {"no": "80", "step": "ACH returns are posted through returns processing; after the defined number of returns the payment method is removed and the customer is told.", "role": "Back office", "system": "S/4HANA", "object": "Returns lot FP09, creditworthiness", "notes": "Proposed: remove auto-pay after 2 returns in 12 months or 1 R02/R03/R04 [confirm]."},
+      {"no": "90", "step": "Cancelling auto-pay: set valid-to on the payment method; bank data is kept or deleted per retention rules.", "role": "CSR", "system": "SCv2", "object": "CA payment data", "notes": "Cancellation cut-off before the draft date [confirm]."}
+    ]},
+    {"process": "3.5", "steps": [
+      {"no": "10", "step": "A reason to stop processing is identified: bill dispute, high-bill or leak investigation, deceased customer, bankruptcy, fraud review.", "role": "CSR", "system": "SCv2", "object": "Case / activity", "notes": ""},
+      {"no": "20", "step": "CSR opens the Locks tab for the account.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_locks", "notes": ""},
+      {"no": "30", "step": "Select the lock object and type: CA locks (dunning, incoming payment, outgoing payment, clearing, interest) or contract billing / invoicing blocks.", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_contracts_get", "notes": ""},
+      {"no": "40", "step": "Select the lock reason and validity dates; the system limits validity per reason.", "role": "CSR", "system": "S/4HANA", "object": "Lock reason", "notes": "Proposed maximum: dispute 30 days, investigation 45 days [confirm]."},
+      {"no": "50", "step": "Authorisation check: some reasons (bankruptcy, fraud, deceased) are available only to back-office credit roles.", "role": "System", "system": "S/4HANA", "object": "Authorisation by lock reason", "notes": ""},
+      {"no": "60", "step": "Save; lock is active in S/4HANA and visible on the SCv2 account.", "role": "System", "system": "S/4HANA", "object": "FI-CA locks / billing block", "notes": ""},
+      {"no": "70", "step": "Supervisors review expiring and long-running locks and billing blocks every week.", "role": "Back office", "system": "S/4HANA", "object": "Lock report / BPEM", "notes": "Billing blocks over one cycle raise a BPEM case."},
+      {"no": "80", "step": "Remove the lock when resolved and record the outcome on the case.", "role": "CSR", "system": "SCv2", "object": "Locks tab", "notes": ""}
+    ]},
+    {"process": "9.4", "steps": [
+      {"no": "10", "step": "Customer enrols in paperless billing, normally in SEW (or through a CSR).", "role": "Customer", "system": "SEW", "object": "Paperless enrolment", "notes": ""},
+      {"no": "20", "step": "Email address is verified (confirmation link) before enrolment takes effect.", "role": "System", "system": "SEW", "object": "Email verification", "notes": ""},
+      {"no": "30", "step": "SEW calls the Integration Suite API that sets the CA invoice delivery method to e-bill only.", "role": "System", "system": "Integration Suite", "object": "CA update API", "notes": ""},
+      {"no": "40", "step": "SCv2 shows the new delivery method on the CA header and records the consent.", "role": "System", "system": "SCv2", "object": "CA header / consent", "notes": ""},
+      {"no": "50", "step": "At the next bill, print is suppressed and a bill-ready email with a link / PDF is sent.", "role": "System", "system": "S/4HANA", "object": "Invoice output", "notes": ""},
+      {"no": "60", "step": "Hard-bounced email: the customer is contacted and, after the defined number of bounces, the CA reverts to paper.", "role": "Back office", "system": "SCv2", "object": "Case - email bounce", "notes": "Proposed: revert after 2 consecutive bounces [confirm]."},
+      {"no": "70", "step": "Un-enrolment returns the CA to paper from the next bill cycle.", "role": "CSR", "system": "SCv2", "object": "CA header", "notes": ""},
+      {"no": "80", "step": "Monthly report of paperless enrolments, un-enrolments and bounces.", "role": "Back office", "system": "S/4HANA", "object": "Paperless report", "notes": ""}
+    ]}
+  ],
+  "business_rules": [
+    "One BP per real person or organisation; roles are added to an existing BP rather than creating a second BP (for example an employee who is also a customer).",
+    "BP category (Person / Organization) is mandatory and cannot be changed after save; a wrong category is fixed by creating a new BP, transferring services (move-out / move-in) and marking the old BP for archiving.",
+    "Person BPs need first name, last name and a validated mailing address; Organization BPs need name 1 and a validated mailing address. Legal form is optional and informational.",
+    "Names are stored in mixed case consistently for display and bill print [confirm]; 'Estate of' is used as a form of address for deceased-customer accounts.",
+    "Every BP with the Contract Partner role also gets the Credit Management role so creditworthiness and collections strategy can be determined.",
+    "Only a BP with the Contract Partner role can be used in move-in; contacts, landlords' agents and third-party notification contacts are Contact Person BPs linked by relationships.",
+    "SSN / ITIN, driver licence and bank account numbers are masked to the last four digits in SCv2 and S/4; full values only for a privileged role, and every full display is logged.",
+    "The BP standard address is the default mailing address for all CAs of that BP unless the CA has a fixed address; the standard address cannot be deleted.",
+    "Mailing addresses entered in SCv2 or SEW are validated by the USPS service; overrides need a reason code.",
+    "Service address is maintained only on the connection object / premise in S/4HANA, never on the BP.",
+    "Address, phone, email, identification and bank data are time-dependent; changes are made with valid-from dates to keep history.",
+    "Relationships have validity dates and are end-dated, not deleted, when they end (for example an authorised person is removed).",
+    "Duplicate BPs found after go-live are linked with the duplicate relationship and services moved to the surviving BP; the duplicate is blocked for new use.",
+    "BP creation and change in S/4HANA GUI / Fiori is restricted to the master-data team; all other users create and change customers in SCv2.",
+    "A BP cannot be deleted by users; removal only through the archiving / data-privacy (ILM) process after retention periods end.",
+    "Consent for SMS requires a double opt-in; emergency and regulatory water notices are sent regardless of marketing opt-outs.",
+    "Paperless billing requires a verified email address.",
+    "Locks require a reason and an end date; bankruptcy, fraud and deceased locks are back-office only."
+  ],
+  "exceptions": [
+    {"exception": "BP replication failure SCv2 to S/4HANA", "trigger": "Integration Suite message in error (mapping, mandatory field, lock)", "handling": "Master data team reviews message monitor, corrects the data and reprocesses; the CSR is informed if a move-in is waiting.", "owner": "Master data / integration support"},
+    {"exception": "Possible duplicate customer", "trigger": "Duplicate check returns a match above threshold", "handling": "CSR uses existing BP; if not sure, creates a case for master data to investigate and merge.", "owner": "CSR / master data"},
+    {"exception": "Address not found in USPS", "trigger": "Validation returns no match (new construction, rural route)", "handling": "CSR overrides with reason; weekly back-office review and correction.", "owner": "Back office"},
+    {"exception": "Returned mail", "trigger": "USPS returns a bill or letter as undeliverable", "handling": "Flag address, create outreach case, stop printed correspondence after repeat returns.", "owner": "Back office"},
+    {"exception": "Wrong BP category after migration", "trigger": "Person migrated as Organization or vice versa", "handling": "Create correct BP, move services, link old BP with duplicate relationship and block it.", "owner": "Master data"},
+    {"exception": "ACH return", "trigger": "Bank returns the debit (R01, R02, R03 etc.)", "handling": "Returns processing reverses payment, applies fee per tariff, removes auto-pay per rule and notifies the customer.", "owner": "Payments / collections"},
+    {"exception": "Deceased customer", "trigger": "Notification from family or estate", "handling": "Record date of death, set 'Estate of' form of address, lock dunning, route to back office for estate handling and service transfer.", "owner": "Back office"},
+    {"exception": "Request to hide a customer's identity (protective order)", "trigger": "Legal / management request", "handling": "Authorised user restricts the BP through an authorisation group and uses a neutral name on the CA for bill print.", "owner": "Customer Service manager"},
+    {"exception": "Email bounce on paperless account", "trigger": "Hard bounce from the email service", "handling": "Outreach case; revert to paper after the defined number of bounces.", "owner": "Back office"}
+  ],
+  "controls": [
+    {"control": "Duplicate check at BP creation", "type": "Preventive", "description": "SCv2 duplicate check on name, phone, email, SSN/EIN and address; overrides logged with reason."},
+    {"control": "USPS address validation", "type": "Preventive", "description": "All mailing addresses validated in real time so bills reach the right customer; overrides reported weekly."},
+    {"control": "Sensitive data masking and access logging", "type": "Preventive", "description": "SSN, driver licence and bank numbers masked; full view restricted to a privileged role; read access logged."},
+    {"control": "Replication error monitoring", "type": "Detective", "description": "Integration Suite and S/4 replication logs reviewed at least twice daily; errors cleared the same business day."},
+    {"control": "Change log review of sensitive fields", "type": "Detective", "description": "Weekly report of changes to mailing address, bank data and name on accounts with recent refunds or high balances (fraud indicator)."},
+    {"control": "Restricted BP maintenance in S/4HANA", "type": "Preventive", "description": "BP create / change in S/4 only for the master-data role; segregation from payment and refund roles."},
+    {"control": "Lock ageing review", "type": "Detective", "description": "Weekly review of locks and billing blocks past their planned end date."},
+    {"control": "Address change confirmation", "type": "Detective", "description": "Confirmation to the old address / email so the customer can report unauthorised changes."},
+    {"control": "ACH authorisation evidence", "type": "Preventive", "description": "Recorded or written authorisation kept for every ACH enrolment (NACHA rules)."}
+  ],
+  "reports": [
+    {"report": "BP replication error list", "purpose": "Open replication errors between SCv2 and S/4HANA", "frequency": "Daily (twice)", "audience": "Master data / integration support"},
+    {"report": "Possible duplicate BPs", "purpose": "Pairs of BPs with same name + phone / email / SSN for clean-up", "frequency": "Weekly", "audience": "Master data"},
+    {"report": "Address validation overrides", "purpose": "Addresses saved without USPS match", "frequency": "Weekly", "audience": "Back office"},
+    {"report": "Sensitive field change log", "purpose": "Changes to name, mailing address, bank data (fraud monitoring)", "frequency": "Weekly", "audience": "Customer Service manager / internal audit"},
+    {"report": "Active locks and billing blocks ageing", "purpose": "Locks past planned end date or open longer than one bill cycle", "frequency": "Weekly", "audience": "Billing and collections supervisors"},
+    {"report": "Paperless and auto-pay enrolment", "purpose": "Enrolments, cancellations, bounces and ACH returns", "frequency": "Monthly", "audience": "Customer Service management"},
+    {"report": "Consent and preference summary", "purpose": "Opt-in counts by category and channel for alert campaigns", "frequency": "Monthly", "audience": "Communications / Customer Service"}
+  ],
+  "data_notes": [
+    "BP categories used: Person and Organization; Group not used [confirm].",
+    "BP roles: Contract Partner (MKK), Credit Management (UKM000), Contact Person (BUP001), Employee (BUP003) for SCv2 users; SD customer roles only if miscellaneous SD billing is used [confirm].",
+    "Identification types: SSN / ITIN, driver licence (with issuing state), state ID, federal EIN, passport, legacy account number, SEW user ID [confirm list].",
+    "Relationships: has contact person, authorised person, landlord / property manager, third-party notification contact, guarantor, power of attorney, executor / estate, duplicate.",
+    "Communication: multiple phones (home, mobile, work) with SMS-enabled flag and 'do not use' flag; one standard email.",
+    "Migration: active and recently final-billed customers with open balances are migrated as Contract Partners; legacy CRM contacts become Contact Person BPs; legacy account numbers are loaded as identification numbers for search.",
+    "Migration must classify Person vs Organization using legacy attributes (customer class / rate); misclassification is corrected post go-live.",
+    "BP number: S/4 BP number is the key shared with SCv2 (external ID) and SEW; the customer-facing identifier is the contract account number.",
+    "Industry code (NAICS) captured for commercial and municipal organisations [confirm].",
+    "Credit card data is not stored in SAP; only tokenised references if the payment vendor supports recurring card payments [confirm]."
+  ],
+  "open_questions": [
+    "Which identification data does NNWW require at account opening (SSN, driver licence, both, or either), and what is accepted when the customer refuses?",
+    "What are the identity verification questions for phone and lobby contacts?",
+    "Will co-applicants / joint account holders be supported, or only one financially responsible party per account?",
+    "Is Spanish (or another language) needed for correspondence and IVR?",
+    "Which communication categories and channels will NNWW offer at go-live (main break, boil-water, leak alert, billing)?",
+    "Will recurring card payments be offered, and will card tokens be stored in S/4 or only at the payment vendor?",
+    "Retention and deletion periods for inactive BPs, bank data and ID numbers (Virginia records retention schedule).",
+    "Is the Group BP category needed (for example homeowners' associations), or are these Organizations?",
+    "Rules for removing auto-pay after ACH returns and for reverting paperless after email bounces.",
+    "Will SEW create new BPs directly (start-service online) or only request them through a case?"
+  ],
+  "sources_used": [
+    "BPD CIM-CS-01 - Business Master Data _Manage Business Partner_v2.7_Final.docx",
+    "BPD CS010 Manage Business Partner v0.1.docx",
+    "6.4A CDD Business Partner v1.1.txt",
+    "10.1A CDD Technical Master Data & Addresses Final v1.0.txt"
+  ]
+}

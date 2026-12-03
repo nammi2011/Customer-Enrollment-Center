@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P8_2" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P8_2">
+    <participant id="pool_P8_2" name="Newport News Waterworks – 8.2 Field dispatch and completion (Clevest)" processRef="proc_P8_2"/>
+  </collaboration>
+  <process id="proc_P8_2" name="8.2 Field dispatch and completion (Clevest)" isExecutable="false">
+    <documentation>PM order → Clevest via Integration Suite; completion on the PM order flows to the maintenance service order and back to the SCv2 service order
+Fit to standard: 3P. Replaces legacy objects: #35–#38.
+SAP standard object / process: PM order ↔ Clevest
+BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-11 Manage Field Service Requests and Service Orders · Owner: Field Services / Metering</documentation>
+    <laneSet id="ls_P8_2">
+      <lane id="lane_P8_2_0" name="Dispatcher">
+        <flowNodeRef>P8_2_t2</flowNodeRef>
+      </lane>
+      <lane id="lane_P8_2_1" name="Field technician">
+        <flowNodeRef>P8_2_t3</flowNodeRef>
+        <flowNodeRef>P8_2_t4</flowNodeRef>
+        <flowNodeRef>P8_2_t5</flowNodeRef>
+      </lane>
+      <lane id="lane_P8_2_2" name="Back office">
+        <flowNodeRef>P8_2_t9</flowNodeRef>
+      </lane>
+      <lane id="lane_P8_2_3" name="SAP Service Cloud V2">
+        <flowNodeRef>P8_2_t8</flowNodeRef>
+      </lane>
+      <lane id="lane_P8_2_4" name="SAP Integration Suite">
+        <flowNodeRef>P8_2_start</flowNodeRef>
+        <flowNodeRef>P8_2_t1</flowNodeRef>
+        <flowNodeRef>P8_2_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P8_2_5" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P8_2_t6</flowNodeRef>
+        <flowNodeRef>P8_2_t10</flowNodeRef>
+        <flowNodeRef>P8_2_end</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P8_2_start" name="Start"><outgoing>P8_2_f1</outgoing></startEvent>
+    <serviceTask id="P8_2_t1" name="10 PM order is released and sent to Clevest with location, meter, task, priority, …">
+      <documentation>PM order is released and sent to Clevest with location, meter, task, priority, window, access and hazard notes; System: Integration Suite; SAP object: PM order to Clevest iFlow; Main / hydrant / valve work goes to Cityworks instead</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P8_2_f1</incoming><outgoing>P8_2_f2</outgoing>
+    </serviceTask>
+    <userTask id="P8_2_t2" name="20 Dispatcher schedules and assigns the order to a technician by skill and district">
+      <documentation>Dispatcher schedules and assigns the order to a technician by skill and district; status 'Dispatched' returned; System: Clevest; SAP object: Schedule</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P8_2_f2</incoming><outgoing>P8_2_f3</outgoing>
+    </userTask>
+    <userTask id="P8_2_t3" name="30 Technician goes en route and on site">
+      <documentation>Technician goes en route and on site; status updates flow back to S/4; System: Clevest; SAP object: Mobile order</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P8_2_f3</incoming><outgoing>P8_2_f4</outgoing>
+    </userTask>
+    <userTask id="P8_2_t4" name="40 Technician performs the work and records completion code, readings, device …">
+      <documentation>Technician performs the work and records completion code, readings, device changes, photos and remarks; System: Clevest; SAP object: Completion; Device changes post meter exchange / install / remove in S/4</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P8_2_f4</incoming><outgoing>P8_2_f5</outgoing>
+    </userTask>
+    <userTask id="P8_2_t5" name="50 If work cannot be done, technician records a not-completed reason">
+      <documentation>If work cannot be done, technician records a not-completed reason (no access, dog, curb stop inoperable, customer not home, unsafe); System: Clevest; SAP object: Not-completed code; Never complete an order without work and without a reason</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P8_2_f5</incoming><outgoing>P8_2_f6</outgoing>
+    </userTask>
+    <serviceTask id="P8_2_t6" name="60 S/4 posts completion: confirms and technically completes the PM order, posts …">
+      <documentation>S/4 posts completion: confirms and technically completes the PM order, posts reads and device changes, updates the maintenance service order; System: S/4HANA; SAP object: PM order completion / confirmation</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P8_2_f6</incoming><outgoing>P8_2_f7</outgoing>
+    </serviceTask>
+    <serviceTask id="P8_2_t7" name="70 Status and completion notes replicate to the SCv2 service order">
+      <documentation>Status and completion notes replicate to the SCv2 service order; System: Integration Suite; SAP object: ServiceOrderNotification_Out</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P8_2_f7</incoming><outgoing>P8_2_f8</outgoing>
+    </serviceTask>
+    <serviceTask id="P8_2_t8" name="80 Not-completed orders create a follow-up task for the case owner to contact the …">
+      <documentation>Not-completed orders create a follow-up task for the case owner to contact the customer and re-issue with the same priority (not to the back of the queue); System: SCv2; SAP object: Autoflow task; Re-issue keeps the original request date for KPI purposes</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P8_2_f8</incoming><outgoing>P8_2_f9</outgoing>
+    </serviceTask>
+    <userTask id="P8_2_t9" name="90 Follow-up work (e.g. customer-side leak found, service line repair, turn-on …">
+      <documentation>Follow-up work (e.g. customer-side leak found, service line repair, turn-on after plumber repair) is generated as a new linked order; System: S/4HANA; SAP object: Follow-up PM order; Automatic 'turn-on after repair' follow-up after X days [confirm]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P8_2_f9</incoming><outgoing>P8_2_f10</outgoing>
+    </userTask>
+    <serviceTask id="P8_2_t10" name="100 Chargeable items are billed to the contract account">
+      <documentation>Chargeable items are billed to the contract account; System: S/4HANA; SAP object: FI-CA posting</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P8_2_f10</incoming><outgoing>P8_2_f11</outgoing>
+    </serviceTask>
+    <endEvent id="P8_2_end" name="End"><incoming>P8_2_f11</incoming></endEvent>
+    <sequenceFlow id="P8_2_f1" sourceRef="P8_2_start" targetRef="P8_2_t1"/>
+    <sequenceFlow id="P8_2_f2" sourceRef="P8_2_t1" targetRef="P8_2_t2"/>
+    <sequenceFlow id="P8_2_f3" sourceRef="P8_2_t2" targetRef="P8_2_t3"/>
+    <sequenceFlow id="P8_2_f4" sourceRef="P8_2_t3" targetRef="P8_2_t4"/>
+    <sequenceFlow id="P8_2_f5" sourceRef="P8_2_t4" targetRef="P8_2_t5"/>
+    <sequenceFlow id="P8_2_f6" sourceRef="P8_2_t5" targetRef="P8_2_t6"/>
+    <sequenceFlow id="P8_2_f7" sourceRef="P8_2_t6" targetRef="P8_2_t7"/>
+    <sequenceFlow id="P8_2_f8" sourceRef="P8_2_t7" targetRef="P8_2_t8"/>
+    <sequenceFlow id="P8_2_f9" sourceRef="P8_2_t8" targetRef="P8_2_t9"/>
+    <sequenceFlow id="P8_2_f10" sourceRef="P8_2_t9" targetRef="P8_2_t10"/>
+    <sequenceFlow id="P8_2_f11" sourceRef="P8_2_t10" targetRef="P8_2_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P8_2" name="8.2 Field dispatch and completion (Clevest)">
+    <bpmndi:BPMNPlane id="plane_P8_2" bpmnElement="collab_P8_2">
+      <bpmndi:BPMNShape id="pool_P8_2_di" bpmnElement="pool_P8_2" isHorizontal="true"><dc:Bounds x="0" y="0" width="1930" height="720"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_2_0_di" bpmnElement="lane_P8_2_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_2_1_di" bpmnElement="lane_P8_2_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_2_2_di" bpmnElement="lane_P8_2_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_2_3_di" bpmnElement="lane_P8_2_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_2_4_di" bpmnElement="lane_P8_2_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_2_5_di" bpmnElement="lane_P8_2_5" isHorizontal="true"><dc:Bounds x="30" y="600" width="1900" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_start_di" bpmnElement="P8_2_start"><dc:Bounds x="105" y="522" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t1_di" bpmnElement="P8_2_t1"><dc:Bounds x="190" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t2_di" bpmnElement="P8_2_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t3_di" bpmnElement="P8_2_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t4_di" bpmnElement="P8_2_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t5_di" bpmnElement="P8_2_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t6_di" bpmnElement="P8_2_t6"><dc:Bounds x="1015" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t7_di" bpmnElement="P8_2_t7"><dc:Bounds x="1180" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t8_di" bpmnElement="P8_2_t8"><dc:Bounds x="1345" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t9_di" bpmnElement="P8_2_t9"><dc:Bounds x="1510" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_t10_di" bpmnElement="P8_2_t10"><dc:Bounds x="1675" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_2_end_di" bpmnElement="P8_2_end"><dc:Bounds x="1850" y="642" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P8_2_f1_di" bpmnElement="P8_2_f1"><di:waypoint x="141" y="540"/><di:waypoint x="190" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f2_di" bpmnElement="P8_2_f2"><di:waypoint x="310" y="540"/><di:waypoint x="332" y="540"/><di:waypoint x="332" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f3_di" bpmnElement="P8_2_f3"><di:waypoint x="475" y="60"/><di:waypoint x="498" y="60"/><di:waypoint x="498" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f4_di" bpmnElement="P8_2_f4"><di:waypoint x="640" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f5_di" bpmnElement="P8_2_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f6_di" bpmnElement="P8_2_f6"><di:waypoint x="970" y="180"/><di:waypoint x="992" y="180"/><di:waypoint x="992" y="660"/><di:waypoint x="1015" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f7_di" bpmnElement="P8_2_f7"><di:waypoint x="1135" y="660"/><di:waypoint x="1158" y="660"/><di:waypoint x="1158" y="540"/><di:waypoint x="1180" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f8_di" bpmnElement="P8_2_f8"><di:waypoint x="1300" y="540"/><di:waypoint x="1322" y="540"/><di:waypoint x="1322" y="420"/><di:waypoint x="1345" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f9_di" bpmnElement="P8_2_f9"><di:waypoint x="1465" y="420"/><di:waypoint x="1488" y="420"/><di:waypoint x="1488" y="300"/><di:waypoint x="1510" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f10_di" bpmnElement="P8_2_f10"><di:waypoint x="1630" y="300"/><di:waypoint x="1652" y="300"/><di:waypoint x="1652" y="660"/><di:waypoint x="1675" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_2_f11_di" bpmnElement="P8_2_f11"><di:waypoint x="1795" y="660"/><di:waypoint x="1850" y="660"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

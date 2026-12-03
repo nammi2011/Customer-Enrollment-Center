@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA1_2" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA1_2">
+    <participant id="pool_PA1_2" name="Newport News Waterworks – A1.2 Meter installation with endpoint pairing" processRef="proc_PA1_2"/>
+  </collaboration>
+  <process id="proc_PA1_2" name="A1.2 Meter installation with endpoint pairing" isExecutable="false">
+    <documentation>Clevest completion posts installation (EG31) with endpoint id and install read; SMDS sends location, measurement task and POD external id to Sentryx
+Fit to standard: Standard. Development / extension: AM-I01, AM-E01. Replaces legacy objects: #3, #79, #92.
+SAP standard object / process: Installation EG31; SMDS replication (UtilitiesDeviceERPSmartMeterReplicationBulkRequest_Out)
+BPD: AMI-BPD-01 AMI Device and Endpoint Lifecycle · Process area: A1 Device and Endpoint Lifecycle · Owner: Metering &amp; AMI</documentation>
+    <laneSet id="ls_PA1_2">
+      <lane id="lane_PA1_2_0" name="Back office">
+        <flowNodeRef>PA1_2_start</flowNodeRef>
+        <flowNodeRef>PA1_2_t1</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_2_1" name="Field technician">
+        <flowNodeRef>PA1_2_t4</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_2_2" name="SAP Service Cloud V2">
+        <flowNodeRef>PA1_2_t9</flowNodeRef>
+        <flowNodeRef>PA1_2_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_2_3" name="SAP Integration Suite">
+        <flowNodeRef>PA1_2_t3</flowNodeRef>
+        <flowNodeRef>PA1_2_t5</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_2_4" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA1_2_t2</flowNodeRef>
+        <flowNodeRef>PA1_2_t6</flowNodeRef>
+        <flowNodeRef>PA1_2_t7</flowNodeRef>
+        <flowNodeRef>PA1_2_t8</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA1_2_start" name="Start"><outgoing>PA1_2_f1</outgoing></startEvent>
+    <userTask id="PA1_2_t1" name="10 New-service or exchange need is identified">
+      <documentation>New-service or exchange need is identified (new construction tap, move-in with missing meter, AMI conversion) and a field order is created with the installation and device location.; System: SCv2; SAP object: Service order / field order (SCv2 → S/4 PM order); Technical master data must exist first (see data notes).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_2_f1</incoming><outgoing>PA1_2_f2</outgoing>
+    </userTask>
+    <serviceTask id="PA1_2_t2" name="20 Validate prerequisites: connection object, device location, premise and water …">
+      <documentation>Validate prerequisites: connection object, device location, premise and water installation exist; MR unit assigned; rate category and billing class set.; System: S/4HANA; SAP object: ES57 / ES62 / ES65 checks; Missing objects created via master data template for new connections.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f2</incoming><outgoing>PA1_2_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="PA1_2_t3" name="30 Order dispatched to Clevest with device location notes">
+      <documentation>Order dispatched to Clevest with device location notes (static field notes, hazards, pit / vault location, GIS coordinates).; System: Integration Suite; SAP object: Work order outbound to Clevest; Static notes for field service included in payload.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f3</incoming><outgoing>PA1_2_f4</outgoing>
+    </serviceTask>
+    <userTask id="PA1_2_t4" name="40 Technician scans the meter serial and endpoint id, records the install read …">
+      <documentation>Technician scans the meter serial and endpoint id, records the install read from the encoder register, seal number and meter position, and completes the order.; System: Clevest; SAP object: Install completion form; Scan must match truck stock; mismatch blocks completion.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_2_f4</incoming><outgoing>PA1_2_f5</outgoing>
+    </userTask>
+    <serviceTask id="PA1_2_t5" name="50 Integration Suite posts the full installation">
+      <documentation>Integration Suite posts the full installation (technical + billing-related) at the device location and installation with the install read (MR reason 21 or 06).; System: Integration Suite; SAP object: EG31 logic via device installation service / BAPI; Register relationships not used for water domestic meters.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f5</incoming><outgoing>PA1_2_f6</outgoing>
+    </serviceTask>
+    <serviceTask id="PA1_2_t6" name="60 Installation validation: register group matches the device category, …">
+      <documentation>Installation validation: register group matches the device category, installation read is plausible vs dials, rate type / price class set on the register.; System: S/4HANA; SAP object: Installation checks / EG70 rate data; Failed posting → BPEM case DM_INSTALL.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f6</incoming><outgoing>PA1_2_f7</outgoing>
+    </serviceTask>
+    <serviceTask id="PA1_2_t7" name="70 SMDS trigger written; Sentryx receives the device, POD external id and …">
+      <documentation>SMDS trigger written; Sentryx receives the device, POD external id and location, linking endpoint to service point.; System: S/4HANA; SAP object: TEAMI_SMDSTRIGG / REAMI_SIMPLEMDSYNC; See A1.5.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f7</incoming><outgoing>PA1_2_f8</outgoing>
+    </serviceTask>
+    <serviceTask id="PA1_2_t8" name="80 Registration notification received">
+      <documentation>Registration notification received; device flagged AMI active and activation group moved W1N → W1S.; System: S/4HANA; SAP object: UtilitiesDeviceERPSmartMeterRegisteredNotification_In; See A1.4.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f8</incoming><outgoing>PA1_2_f9</outgoing>
+    </serviceTask>
+    <serviceTask id="PA1_2_t9" name="90 Field order closed in SCv2 and S/4 PM">
+      <documentation>Field order closed in SCv2 and S/4 PM; customer interaction record updated; first AMI read expected next midnight.; System: SCv2; SAP object: Service order status / interaction; SEW shows new meter number next day.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_2_f9</incoming><outgoing>PA1_2_f10</outgoing>
+    </serviceTask>
+    <endEvent id="PA1_2_end" name="End"><incoming>PA1_2_f10</incoming></endEvent>
+    <sequenceFlow id="PA1_2_f1" sourceRef="PA1_2_start" targetRef="PA1_2_t1"/>
+    <sequenceFlow id="PA1_2_f2" sourceRef="PA1_2_t1" targetRef="PA1_2_t2"/>
+    <sequenceFlow id="PA1_2_f3" sourceRef="PA1_2_t2" targetRef="PA1_2_t3"/>
+    <sequenceFlow id="PA1_2_f4" sourceRef="PA1_2_t3" targetRef="PA1_2_t4"/>
+    <sequenceFlow id="PA1_2_f5" sourceRef="PA1_2_t4" targetRef="PA1_2_t5"/>
+    <sequenceFlow id="PA1_2_f6" sourceRef="PA1_2_t5" targetRef="PA1_2_t6"/>
+    <sequenceFlow id="PA1_2_f7" sourceRef="PA1_2_t6" targetRef="PA1_2_t7"/>
+    <sequenceFlow id="PA1_2_f8" sourceRef="PA1_2_t7" targetRef="PA1_2_t8"/>
+    <sequenceFlow id="PA1_2_f9" sourceRef="PA1_2_t8" targetRef="PA1_2_t9"/>
+    <sequenceFlow id="PA1_2_f10" sourceRef="PA1_2_t9" targetRef="PA1_2_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA1_2" name="A1.2 Meter installation with endpoint pairing">
+    <bpmndi:BPMNPlane id="plane_PA1_2" bpmnElement="collab_PA1_2">
+      <bpmndi:BPMNShape id="pool_PA1_2_di" bpmnElement="pool_PA1_2" isHorizontal="true"><dc:Bounds x="0" y="0" width="1765" height="600"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_2_0_di" bpmnElement="lane_PA1_2_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_2_1_di" bpmnElement="lane_PA1_2_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_2_2_di" bpmnElement="lane_PA1_2_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_2_3_di" bpmnElement="lane_PA1_2_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_2_4_di" bpmnElement="lane_PA1_2_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_start_di" bpmnElement="PA1_2_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t1_di" bpmnElement="PA1_2_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t2_di" bpmnElement="PA1_2_t2"><dc:Bounds x="355" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t3_di" bpmnElement="PA1_2_t3"><dc:Bounds x="520" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t4_di" bpmnElement="PA1_2_t4"><dc:Bounds x="685" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t5_di" bpmnElement="PA1_2_t5"><dc:Bounds x="850" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t6_di" bpmnElement="PA1_2_t6"><dc:Bounds x="1015" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t7_di" bpmnElement="PA1_2_t7"><dc:Bounds x="1180" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t8_di" bpmnElement="PA1_2_t8"><dc:Bounds x="1345" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_t9_di" bpmnElement="PA1_2_t9"><dc:Bounds x="1510" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_2_end_di" bpmnElement="PA1_2_end"><dc:Bounds x="1685" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA1_2_f1_di" bpmnElement="PA1_2_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f2_di" bpmnElement="PA1_2_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="540"/><di:waypoint x="355" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f3_di" bpmnElement="PA1_2_f3"><di:waypoint x="475" y="540"/><di:waypoint x="498" y="540"/><di:waypoint x="498" y="420"/><di:waypoint x="520" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f4_di" bpmnElement="PA1_2_f4"><di:waypoint x="640" y="420"/><di:waypoint x="662" y="420"/><di:waypoint x="662" y="180"/><di:waypoint x="685" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f5_di" bpmnElement="PA1_2_f5"><di:waypoint x="805" y="180"/><di:waypoint x="828" y="180"/><di:waypoint x="828" y="420"/><di:waypoint x="850" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f6_di" bpmnElement="PA1_2_f6"><di:waypoint x="970" y="420"/><di:waypoint x="992" y="420"/><di:waypoint x="992" y="540"/><di:waypoint x="1015" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f7_di" bpmnElement="PA1_2_f7"><di:waypoint x="1135" y="540"/><di:waypoint x="1180" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f8_di" bpmnElement="PA1_2_f8"><di:waypoint x="1300" y="540"/><di:waypoint x="1345" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f9_di" bpmnElement="PA1_2_f9"><di:waypoint x="1465" y="540"/><di:waypoint x="1488" y="540"/><di:waypoint x="1488" y="300"/><di:waypoint x="1510" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_2_f10_di" bpmnElement="PA1_2_f10"><di:waypoint x="1630" y="300"/><di:waypoint x="1685" y="300"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="defs_D07" name="D07 Meter-read validation tolerance" namespace="urn:nnww:dmn" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <decision id="D07" name="Meter-read validation tolerance">
+    <description>NNWW – Meter-read validation tolerance. Implemented in: S/4HANA meter reading validation classes and tolerance limits. Source: CDD-A03. Used by processes A2.1, A2.2, A2.3, A2.6, 5.6. Values marked to confirm are NNWW proposals.</description>
+    <decisionTable id="D07_dt" hitPolicy="FIRST">
+      <input id="D07_in0" label="Validation class"><inputExpression id="D07_ie0" typeRef="string"><text>validationClass</text></inputExpression></input>
+      <input id="D07_in1" label="Period consumption (CCF)"><inputExpression id="D07_ie1" typeRef="number"><text>consumption</text></inputExpression></input>
+      <output id="D07_out0" label="Upper limit" name="upperLimit" typeRef="string"/>
+      <output id="D07_out1" label="Lower limit" name="lowerLimit" typeRef="string"/>
+      <rule id="D07_r1">
+        <inputEntry id="D07_r1_i0"><text>"WRES"</text></inputEntry>
+        <inputEntry id="D07_r1_i1"><text>&lt; 10</text></inputEntry>
+        <outputEntry id="D07_r1_o0"><text>"+400 %"</text></outputEntry>
+        <outputEntry id="D07_r1_o1"><text>"-100 %"</text></outputEntry>
+      </rule>
+      <rule id="D07_r2">
+        <inputEntry id="D07_r2_i0"><text>"WRES"</text></inputEntry>
+        <inputEntry id="D07_r2_i1"><text>[10..30]</text></inputEntry>
+        <outputEntry id="D07_r2_o0"><text>"+200 %"</text></outputEntry>
+        <outputEntry id="D07_r2_o1"><text>"-80 %"</text></outputEntry>
+      </rule>
+      <rule id="D07_r3">
+        <inputEntry id="D07_r3_i0"><text>"WRES"</text></inputEntry>
+        <inputEntry id="D07_r3_i1"><text>&gt; 30</text></inputEntry>
+        <outputEntry id="D07_r3_o0"><text>"+100 %"</text></outputEntry>
+        <outputEntry id="D07_r3_o1"><text>"-70 %"</text></outputEntry>
+      </rule>
+      <rule id="D07_r4">
+        <inputEntry id="D07_r4_i0"><text>"WCOM"</text></inputEntry>
+        <inputEntry id="D07_r4_i1"><text>-</text></inputEntry>
+        <outputEntry id="D07_r4_o0"><text>"+100 %"</text></outputEntry>
+        <outputEntry id="D07_r4_o1"><text>"-60 %"</text></outputEntry>
+      </rule>
+      <rule id="D07_r5">
+        <inputEntry id="D07_r5_i0"><text>"WIRR"</text></inputEntry>
+        <inputEntry id="D07_r5_i1"><text>-</text></inputEntry>
+        <outputEntry id="D07_r5_o0"><text>"+500 %"</text></outputEntry>
+        <outputEntry id="D07_r5_o1"><text>"none"</text></outputEntry>
+      </rule>
+      <rule id="D07_r6">
+        <inputEntry id="D07_r6_i0"><text>"WFIR"</text></inputEntry>
+        <inputEntry id="D07_r6_i1"><text>-</text></inputEntry>
+        <outputEntry id="D07_r6_o0"><text>"fixed value 1 CCF"</text></outputEntry>
+        <outputEntry id="D07_r6_o1"><text>"none"</text></outputEntry>
+      </rule>
+      <rule id="D07_r7">
+        <inputEntry id="D07_r7_i0"><text>"WMFU","WMUN"</text></inputEntry>
+        <inputEntry id="D07_r7_i1"><text>-</text></inputEntry>
+        <outputEntry id="D07_r7_o0"><text>"to confirm"</text></outputEntry>
+        <outputEntry id="D07_r7_o1"><text>"to confirm"</text></outputEntry>
+      </rule>
+      <rule id="D07_r8">
+        <inputEntry id="D07_r8_i0"><text>"WHYD"</text></inputEntry>
+        <inputEntry id="D07_r8_i1"><text>-</text></inputEntry>
+        <outputEntry id="D07_r8_o0"><text>"minimal checks"</text></outputEntry>
+        <outputEntry id="D07_r8_o1"><text>"none"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

@@ -1,0 +1,112 @@
+{
+  "id": "BPD-08",
+  "overview_additions": [
+    "Correspondence covers every written message between NNWW and its customers. Outbound correspondence is either automatic, triggered by a system event or batch run under predefined rules (dunning notices, final bills, deposit letters, move confirmations, leak alerts, meter test results), or manual, requested by an agent for a specific customer (the 13 CSR letter types). A third kind is mass correspondence, sent by specialist teams to a selected list of accounts or premises (rate change notices, planned shutdown notices, lead service line / LCRR notices). Inbound correspondence (letters, forms, e-mails, portal uploads) is scanned or uploaded, stored against the business partner / contract account / premise, and logged as an interaction.",
+    "In the target design S/4HANA output management generates and archives the documents (FI-CA correspondence and form-based output). SCv2 shows the correspondence history (standard) and lets the agent request a letter through a custom service. The channel (US mail, e-mail, SMS, voice) follows the customer's communication preferences and the invoice delivery method on the contract account. Every document sent or received creates a customer contact in S/4 and an entry on the SCv2 timeline, so the agent can see what was sent, when, through which channel and by whom.",
+    "Self-service moves the most common, low-risk requests to the SEW portal and the new IVR: balance, last payment, bill copy, payment, payment arrangement, budget billing, start / stop / transfer, reporting a no-water or main-break problem and checking order or interruption status. Both channels call S/4 standard APIs through SAP API Management. When a request cannot be completed automatically, the channel either raises an SCv2 case (portal) or transfers the caller to an agent with the account context already identified (IVR)."
+  ],
+  "process_steps": [
+    {"process": "9.1", "steps": [
+      {"no": "10", "step": "Identify and verify the customer; confirm business partner, contract account and premise", "role": "CSR", "system": "SCv2", "object": "Customer Hub", "notes": ""},
+      {"no": "20", "step": "Open Correspondence history to check whether the letter was already sent recently; if so, offer a resend of the stored copy", "role": "CSR", "system": "SCv2", "object": "isu_c4c_v2_corresp_hist_get", "notes": "Resend uses the archived PDF, not a newly generated one"},
+      {"no": "30", "step": "Select 'Request letter' and choose one of the 13 letter types; the list is filtered by the account's situation (e.g. final bill letter only for moved-out accounts)", "role": "CSR", "system": "SCv2", "object": "Letter request action (custom service)", "notes": "Letter type list in CDD-05 / S/4 table [confirm]"},
+      {"no": "40", "step": "Channel is defaulted from communication preferences (e-mail if paperless / consent, otherwise US mail to the correspondence address); agent may override with a reason", "role": "CSR", "system": "SCv2", "object": "Channel field", "notes": "E-mail needs a stored, validated e-mail address"},
+      {"no": "50", "step": "Enter variable text where the letter type allows it (free-text paragraph, amounts, dates)", "role": "CSR", "system": "SCv2", "object": "Letter request parameters", "notes": "Only designated fields are editable; legal text is locked"},
+      {"no": "60", "step": "Preview the letter exactly as the customer will receive it", "role": "CSR", "system": "S/4HANA", "object": "Output preview (PDF)", "notes": "Synchronous call via Integration Suite"},
+      {"no": "70", "step": "Submit; if the letter type requires approval (e.g. account history over 3 years, balance confirmation for third parties, waiver letters), it goes to the lead's approval queue", "role": "CSR", "system": "SCv2", "object": "Case approval", "notes": "Rejected letters return to the requester with a comment"},
+      {"no": "80", "step": "S/4 generates the document with output management, archives it and links it to BP / CA / premise", "role": "System", "system": "S/4HANA", "object": "Output management / archive", "notes": ""},
+      {"no": "90", "step": "Document is routed by channel: print file to the print / mail vendor, e-mail through the mail service, local print for counter customers", "role": "System", "system": "S/4HANA", "object": "Output channel", "notes": "Print vendor returns a daily control count"},
+      {"no": "100", "step": "Customer contact is created in S/4 and the interaction appears on the SCv2 timeline with letter type, channel, user and date", "role": "System", "system": "S/4HANA", "object": "Customer contact (BCONT) / interaction", "notes": ""},
+      {"no": "110", "step": "Returned mail or e-mail bounce is recorded against the contact and raises a task to update the address / e-mail", "role": "Back office", "system": "SCv2", "object": "Task / BPEM", "notes": "Bounce disables e-mail as default channel until corrected"},
+      {"no": "120", "step": "Close the interaction or case", "role": "CSR", "system": "SCv2", "object": "Case", "notes": ""}
+    ]},
+    {"process": "9.2", "steps": [
+      {"no": "10", "step": "Customer registers or signs in to the SEW portal; registration links the web user to the business partner and contract account (account number + service ZIP + last payment amount / PIN)", "role": "Customer", "system": "SEW", "object": "Portal account linking", "notes": "Verification factors [confirm]"},
+      {"no": "20", "step": "Portal reads account summary: balance, due date, last payment, bills (PDF), consumption and AMI usage", "role": "System", "system": "SEW", "object": "S/4 standard OData APIs via API Management", "notes": "Hourly usage from Sentryx"},
+      {"no": "30", "step": "Customer makes a payment (card / ACH) through the payment gateway; the payment is posted to S/4 in real time and a confirmation number returned", "role": "Customer", "system": "SEW", "object": "Payment posting API", "notes": "No card data stored in S/4 or SCv2"},
+      {"no": "40", "step": "Customer enrols in paperless, AutoPay or budget billing; S/4 validates eligibility and updates the contract account", "role": "Customer", "system": "SEW", "object": "CA update / budget billing APIs", "notes": "E-mail confirmation sent"},
+      {"no": "50", "step": "Customer requests a payment arrangement; S/4 checks eligibility and offers the allowed plan types", "role": "Customer", "system": "SEW", "object": "Instalment plan API", "notes": "Not offered when disconnection is pending [confirm]"},
+      {"no": "60", "step": "Customer starts, stops or transfers service; the request is simulated and, if all checks pass, posted as move-in / move-out", "role": "Customer", "system": "SEW", "object": "Move APIs (EC50E / EC55 logic)", "notes": "Deposit, ID verification and owner checks per BPD-02"},
+      {"no": "70", "step": "Customer reports a problem (leak, no water, low pressure, meter issue) or checks order / interruption status at their premise", "role": "Customer", "system": "SEW", "object": "Order and event status API", "notes": "Emergency: portal shows the 24x7 phone number"},
+      {"no": "80", "step": "Customer updates contact details and notification preferences (e-mail, SMS, alert types)", "role": "Customer", "system": "SEW", "object": "BP / consent APIs", "notes": "Consent changes replicate to SCv2"},
+      {"no": "90", "step": "Every successful transaction creates a customer contact in S/4 visible on the SCv2 timeline", "role": "System", "system": "S/4HANA", "object": "Customer contact", "notes": ""},
+      {"no": "100", "step": "If a request fails validation or needs review (move with issues, arrangement not eligible, document upload), an SCv2 case is created with the portal data and routed to the right queue", "role": "System", "system": "Integration Suite", "object": "SCv2 case API", "notes": "Customer gets the case number on screen and by e-mail"},
+      {"no": "110", "step": "Back office works the case and the customer is notified of the outcome", "role": "Back office", "system": "SCv2", "object": "Case", "notes": ""}
+    ]},
+    {"process": "9.3", "steps": [
+      {"no": "10", "step": "Caller enters the IVR; the IVR checks for active interruption events in the caller's area and plays an announcement where relevant", "role": "Customer", "system": "IVR", "object": "Event status API", "notes": "Deflects calls during main breaks"},
+      {"no": "20", "step": "IVR identifies the account from the calling number (ANI); if one or more BPs match, the caller confirms the service street number; if no match, the caller enters the account number or phone number on the account", "role": "System", "system": "IVR", "object": "BP / account search API", "notes": "Commercial accounts re-authenticate with account number [confirm]"},
+      {"no": "30", "step": "If the account cannot be identified after the allowed attempts, transfer to an agent", "role": "System", "system": "IVR", "object": "Transfer", "notes": ""},
+      {"no": "40", "step": "Authenticated caller hears balance, due date, past-due amount, last payment, next bill date, collection status, arrangement and budget billing details", "role": "Customer", "system": "IVR", "object": "Account balance API", "notes": ""},
+      {"no": "50", "step": "Caller makes a payment: IVR offers stored bank accounts (last 4 digits) or new bank / card details through the payment gateway; payment posts in real time", "role": "Customer", "system": "IVR", "object": "Payment posting API", "notes": "No future-dated payments, cancellations or overpayments in IVR [confirm]"},
+      {"no": "60", "step": "Caller requests a payment arrangement: S/4 checks eligibility and returns the allowed option (extension, 2 or 3 instalments); caller accepts and the plan is created", "role": "Customer", "system": "IVR", "object": "Instalment plan API", "notes": "Not offered when disconnected or disconnection pending"},
+      {"no": "70", "step": "Caller reports no water / low pressure / leak; hazard or flooding transfers immediately; otherwise IVR checks for an event or an open order and plays its status, or transfers to create one", "role": "Customer", "system": "IVR", "object": "Order / event status API", "notes": "Callback number and notification opt-in captured"},
+      {"no": "80", "step": "Each completed self-service transaction creates a customer contact in S/4; the contact number is read back as confirmation", "role": "System", "system": "S/4HANA", "object": "Customer contact", "notes": "IVR actions are not logged as SCv2 activities, but they appear on the timeline"},
+      {"no": "90", "step": "On any API error, ineligibility, or at caller request (zero-out), transfer to an agent queue by intent", "role": "System", "system": "IVR", "object": "Transfer with attached data", "notes": ""},
+      {"no": "100", "step": "CTI passes ANI, entered number, contract account and IVR intent to SCv2; the agent gets a screen pop with the account already found", "role": "System", "system": "SCv2", "object": "Live activity center (Custom_1-4 fields)", "notes": "Several BP matches shown as a list"},
+      {"no": "110", "step": "If IVR cannot reach S/4 (planned outage or failure), a fallback message is played and callers are routed to agents or asked to call back", "role": "System", "system": "IVR", "object": "Fallback call flow", "notes": "Planned-downtime message scheduled in advance"}
+    ]}
+  ],
+  "business_rules": [
+    "Channel determination for outbound correspondence: legal / regulatory notices (disconnection notice, deposit, lead service line notices) always go by US mail. E-mail or SMS is added when consent exists. Other letters use the preferred channel from communication preferences, with US mail as the default.",
+    "Only designated variable fields of a letter can be edited by agents. Legal and regulatory text is locked in the form.",
+    "Letter types flagged 'approval required' cannot be released without lead approval. Approval and rejection are recorded on the case.",
+    "Every outbound and inbound document creates a customer contact (who, when, channel, letter type) and is stored against BP, contract account and premise. The retention period follows the NNWW records retention schedule [confirm].",
+    "A resend uses the archived copy of the original document. It does not regenerate with current data unless the agent asks for a new letter.",
+    "Letters can be issued in English and Spanish where a template exists. The language comes from the BP correspondence language [confirm languages].",
+    "Mass correspondence runs are created only by the Communications / specialist team from an approved selection. Each run produces a control count that is reconciled with the print vendor.",
+    "Portal and IVR use the same S/4 business rules as agents (eligibility for arrangements, moves, budget billing). No channel-specific rules are coded in SEW or the IVR.",
+    "IVR authentication: ANI plus service street number, or account number plus an additional factor. Failed authentication after 3 attempts transfers to an agent [confirm].",
+    "IVR and portal never store card data. Card payments go through the payment gateway's hosted page or tokenisation.",
+    "Self-service transactions that fail create a case (portal) or transfer (IVR). They are never lost silently."
+  ],
+  "exceptions": [
+    {"exception": "Letter generation fails", "trigger": "Output management error or missing master data (address, amount)", "handling": "Error returned to SCv2. BPEM / worklist for Customer Service back office. Agent informed on screen.", "owner": "Customer Service back office"},
+    {"exception": "Returned mail / e-mail bounce", "trigger": "Print vendor returned-mail file or mail-server bounce", "handling": "Contact updated. Task created to correct the address or e-mail. E-mail channel suspended until corrected.", "owner": "Customer Service"},
+    {"exception": "Print vendor count mismatch", "trigger": "Daily control count differs from documents sent", "handling": "Reconciliation and reprint of missing documents", "owner": "Billing operations"},
+    {"exception": "Portal request needs review", "trigger": "Validation failure on move, arrangement, enrolment or document upload", "handling": "SCv2 case created and routed. Customer notified of the case number.", "owner": "Customer Service"},
+    {"exception": "IVR back-end unavailable", "trigger": "API Management / S/4 unavailable or timeout", "handling": "Fallback message. Calls routed to agents. Integration alert to support.", "owner": "IT integration support"},
+    {"exception": "Payment posted in channel but not in S/4", "trigger": "Real-time posting failure", "handling": "Payment held in the gateway file and posted by the daily payment lot. Clarification case if unmatched.", "owner": "Payments"}
+  ],
+  "controls": [
+    {"control": "Locked legal text in forms", "type": "Preventive", "description": "Form templates define editable fields. Regulatory text cannot be changed by users."},
+    {"control": "Approval for sensitive letters", "type": "Preventive", "description": "Letter types flagged for approval go through an SCv2 approval step before generation."},
+    {"control": "Print control count reconciliation", "type": "Detective", "description": "Daily comparison of documents generated in S/4 with documents printed and mailed by the vendor."},
+    {"control": "Correspondence audit trail", "type": "Detective", "description": "Customer contact records every document with user, time, channel and type. Reportable by letter type."},
+    {"control": "Self-service authentication", "type": "Preventive", "description": "Portal account linking and IVR authentication rules. Commercial accounts need stronger verification."},
+    {"control": "API rate limiting and threat protection", "type": "Preventive", "description": "API Management policies (quota, spike arrest, OAuth) protect S/4 from portal / IVR overload and abuse."},
+    {"control": "Self-service failure monitoring", "type": "Detective", "description": "Daily report of portal cases created and IVR transfers caused by API errors."}
+  ],
+  "reports": [
+    {"report": "Correspondence volume by letter type, channel and trigger (auto / manual / mass)", "purpose": "Print cost and channel-shift tracking", "frequency": "Monthly", "audience": "Customer Service, Communications"},
+    {"report": "Letters pending approval and rejected", "purpose": "Approval backlog", "frequency": "Daily", "audience": "Customer Service leads"},
+    {"report": "Returned mail and e-mail bounces", "purpose": "Address data quality", "frequency": "Weekly", "audience": "Customer Service back office"},
+    {"report": "IVR containment rate by intent, and transfer reasons", "purpose": "Self-service effectiveness", "frequency": "Daily / monthly", "audience": "Contact centre management"},
+    {"report": "Portal adoption: registered users, paperless, AutoPay, transactions by type", "purpose": "Digital adoption KPIs", "frequency": "Monthly", "audience": "Customer Service management"},
+    {"report": "Self-service failures (API errors, cases raised)", "purpose": "Channel reliability", "frequency": "Daily", "audience": "IT integration support"}
+  ],
+  "data_notes": [
+    "Letter type master (13 CSR letter types) with attributes: channel allowed, approval required, editable fields, language versions, account-status filter, retention [confirm list]. Proposed examples: account history / payment history statement, letter of credit (good payment history), balance / no-balance confirmation, move-in confirmation, final bill explanation, deposit refund letter, meter test result, leak adjustment decision, high-bill investigation result, payment arrangement confirmation, service order / appointment confirmation, landlord / third-party authorisation, general customer letter.",
+    "Automatic correspondence inventory to classify each existing letter: trigger (event / batch), channel, languages, approval, editability and owner. The legacy inventory must be rationalised before build (expect many near-duplicates).",
+    "Communication preferences per BP and per message type (bill ready, payment reminder, leak alert, interruption alert, order status) with consent date and source.",
+    "Correspondence address vs service address: the fixed correspondence address on the contract account is used when maintained.",
+    "IVR needs phone numbers on BP clean and in E.164 format for ANI matching. Duplicates across BPs must be reviewed during migration."
+  ],
+  "open_questions": [
+    "Confirm the final 13 CSR letter types, their owners and which need approval.",
+    "Which print / mail vendor and e-mail / SMS service will S/4 output use, and is SCv2 e-mail used for any customer letters?",
+    "Document archive: S/4 archive link to which content repository?",
+    "Languages to support for letters, portal and IVR.",
+    "IVR authentication factors and attempt limits; which intents can be completed without an agent at go-live?",
+    "Should the portal allow document upload (lease, ID) and how are uploads stored and routed?",
+    "Mass notification tool for boil-water / main-break messages: SCv2, IVR outbound, or a separate emergency notification service?"
+  ],
+  "sources_used": [
+    "BPD CS060 Manage Customer Correspondence v0.1.docx",
+    "BPD CS040 Manage Notifications and Alerts v0.1.docx",
+    "BPM_CIM-CS-11 - Manage Outbound Request V1.2.docx",
+    "BPD - CIM-CS-13 - Manage Inbound Telephone Call - IVR v 2.1 FINAL 1-23-2020.docx",
+    "CIM-CS-10 - BPD Walkthrough Process Manage Customer Self-Service v1.0.pptx",
+    "Outbound Correspondence Inventory Master List v2.xlsx (patterns only)"
+  ]
+}

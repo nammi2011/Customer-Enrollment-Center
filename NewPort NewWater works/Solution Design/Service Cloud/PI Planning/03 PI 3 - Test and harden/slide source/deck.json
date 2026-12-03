@@ -1,0 +1,64 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-07T21:58:50Z"
+ },
+ "title": "NNWW SCv2 PI 3 Planning",
+ "order": [
+  "cover",
+  "agenda",
+  "roadmap",
+  "glance",
+  "flow",
+  "objectives",
+  "uncommitted",
+  "phases_1",
+  "phases_2",
+  "sprints",
+  "e2e_1",
+  "e2e_2",
+  "e2e_3",
+  "uat",
+  "decisions",
+  "dmn",
+  "journeys",
+  "value",
+  "teams",
+  "defects",
+  "nfr_1",
+  "nfr_2",
+  "entry",
+  "deps",
+  "risks",
+  "calendar",
+  "exit",
+  "vote"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Context: where PI 3 sits and what it must prove",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "PI 3 objectives, test phases and sprint plan",
+   "start": "objectives"
+  },
+  "s3": {
+   "description": "End-to-end scenarios, UAT and team allocation",
+   "start": "e2e_1"
+  },
+  "s4": {
+   "description": "Quality gates, dependencies, risks and commitment",
+   "start": "defects"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

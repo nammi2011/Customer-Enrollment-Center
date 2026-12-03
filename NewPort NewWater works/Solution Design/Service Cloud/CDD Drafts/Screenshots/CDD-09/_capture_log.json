@@ -1,0 +1,86 @@
+[
+ [
+  "S045",
+  "Design Stories",
+  "ok",
+  "CDD-09_S045_Design_Stories.png"
+ ],
+ [
+  "S046",
+  "SSO Configuration for SAP Analytics Cloud",
+  "ok",
+  "CDD-09_S046_SSO_Configuration_for_SAP_Analytics_Cloud.png"
+ ],
+ [
+  "S047",
+  "SAC User Replication Failures",
+  "ok",
+  "CDD-09_S047_SAC_User_Replication_Failures.png"
+ ],
+ [
+  "S071",
+  "Narrow AI",
+  "ok",
+  "CDD-09_S071_Narrow_AI.png"
+ ],
+ [
+  "S072",
+  "Generative AI Settings",
+  "ok",
+  "CDD-09_S072_Generative_AI_Settings.png"
+ ],
+ [
+  "S074",
+  "Business Interaction Intelligence",
+  "ok",
+  "CDD-09_S074_Business_Interaction_Intelligence.png"
+ ],
+ [
+  "S075",
+  "CX AI Toolkit",
+  "failed",
+  "no 'CX AI Toolkit' screen on card 'AI Configuration' (0 matches; title 'System Settings - SAP Sales and Service Cloud')"
+ ],
+ [
+  "S076",
+  "Joule",
+  "ok",
+  "CDD-09_S076_Joule.png"
+ ],
+ [
+  "S197",
+  "Custom Key Metrics",
+  "ok",
+  "CDD-09_S197_Custom_Key_Metrics.png"
+ ],
+ [
+  "S198",
+  "Highlights",
+  "ok",
+  "CDD-09_S198_Highlights.png"
+ ],
+ [
+  "S199",
+  "Timeline Filters",
+  "ok",
+  "CDD-09_S199_Timeline_Filters.png"
+ ],
+ [
+  "S200",
+  "Integration",
+  "ok",
+  "CDD-09_S200_Integration.png"
+ ],
+ [
+  "S201",
+  "Custom Highlights",
+  "ok",
+  "CDD-09_S201_Custom_Highlights.png"
+ ],
+ [
+  "S202",
+  "Account Insights",
+  "ok",
+  "CDD-09_S202_Account_Insights.png"
+ ]
+]
