@@ -7,6 +7,7 @@ design, Development Specifications and the shared SAFe backlog.
 
 Usage: python build_nnww_scv2_bpd_drafts.py
 """
+import nnww_sop_register as SOPR
 import os, sys, copy, re
 from docx import Document
 from docx.shared import Inches
@@ -385,6 +386,18 @@ for x in CONS:
     dr.h("Exception Management Impacts", 2)
     dr.p("As part of normal processing for this BPD at NNWW, there will be occasions when processing cannot be completed as expected. When this occurs, a BPEM case or integration alert directs the activity to the appropriate team.")
     dr.table("exc", EXC[bid] + [(x["exception"], x.get("trigger", ""), x.get("handling", "") + (f" (owner: {x['owner']})" if x.get("owner") else "")) for x in ENR.get("exceptions", [])])
+    # existing NNWW SOPs that this BPD replaces or changes (NNWW SOP register, see NNWW_SOP_to_SCv2_BPD_Alignment)
+    sops = SOPR.for_bpd(bid)
+    dr.h("Existing NNWW SOPs Impacted", 2)
+    if sops:
+        cnt = {k: sum(1 for x in sops if x[5] == k) for k in SOPR.DISP}
+        dr.p(f"{len(sops)} current NNWW Standard Operating Procedures map to this BPD: " + "; ".join(f"{v} {k}" for k, v in cnt.items() if v) +
+             ". SCv2 and SCv2+S4 SOPs are rewritten as work instructions for the future-state steps of this BPD; S4 SOPs stay with the S/4HANA back office "
+             "(rewritten for S/4HANA 2025); CC SOPs stay with the Zoom contact-centre platform; CONFIRM items are resolved in the workshop.")
+        dr.table("exc", [(f"SOP {x[0]} – {x[2]}", f"{x[4]}; {x[5]} – {SOPR.DISP[x[5]]}", x[6]) for x in sops],
+                 header=["Current SOP", "SCv2 process / disposition", "Future-state fit"])
+    else:
+        dr.p("No current NNWW SOP maps to this BPD. The procedures for this process area are written new from the signed BPD.")
     dr.h("Design Decisions / Assumptions", 2)
     dr.p("For the implementation of this BPD at NNWW, certain decisions or assumptions have been made. These take into consideration industry best practices, Nammiai's experience in implementing CRB, and regulatory requirements that NNWW is compelled to adhere to.")
     decs = [("Decision", "SAP standard first: SCv2 Utilities add-on, S/4 standard and configuration; NNWW logic only in released extension points (clean core)"),
@@ -402,6 +415,7 @@ for x in CONS:
     dr.h("Appendix B – Open Questions for NNWW", 1)
     dr.p("Answers are captured in the pre-workshop questionnaire and reflected in version 0.2 of this BPD.", italic=True)
     oq = [q[1] for q in Q[bid]] + ENR.get("open_questions", [])
+    oq += [f"SOP {x[0]} '{x[2]}': {x[6]}" for x in SOPR.for_bpd(bid) if x[5] == "CONFIRM"]
     dr.table("code", [(f"{bid[-2:]}.{i + 1}", q) for i, q in enumerate(oq)], header=["Q", "Question"])
 
     # refresh TOC on open

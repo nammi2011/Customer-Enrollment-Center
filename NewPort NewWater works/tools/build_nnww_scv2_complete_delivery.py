@@ -32,7 +32,7 @@ LAYOUT = [  # folder, description, [stems (latest version) or literal file / fol
     ("01 Solution Design", "Solution design, application architecture, functional scope, case management and extensibility, AI configuration, CRM developments assessment, development specifications, security, data migration",
      ["Solution_Design_Processes_Developments_Integration", "Functional_Scope_by_Model", "Case_Management_and_Extensibility_Design", "AI_Configuration_Design",
       "=NNWW_CRM_Developments_SCv2_Criticality_Assessment_v1.0.docx", "Development_Specifications", "Security_Roles_Design", "Data_Migration_Design", "=Utility_Client_SCv2_Application_Architecture_v1.0.docx", "=Utility_Client_SCv2_Solution_Document_v1.0.docx", "=figures_scv2"]),
-    ("02 Business Process Design", "BPD catalogue and the 8 BPD drafts (Nammiai BPD template)", ["BPD_Catalogue", "=BPD Drafts"]),
+    ("02 Business Process Design", "BPD catalogue, the 8 BPD drafts (Nammiai BPD template) and the SOP-to-BPD alignment", ["BPD_Catalogue", "=BPD Drafts", "=NNWW_SOP_to_SCv2_BPD_Alignment_v1.0.docx", "=NNWW_SOP_to_SCv2_BPD_Alignment_v1.0.xlsx"]),
     ("03 Configuration Design", "Configuration guide and the 9 CDD drafts (Nammiai CDD template)", ["=Utility_Client_SCv2_Configuration_Guide_v1.3.docx", "=CDD Drafts"]),
     ("04 Functional Specifications", "22 functional specifications and the FS test-script workbooks", ["=Functional Specifications"]),
     ("05 Technical Designs", "Technical designs (20 developments + conversion design), technical design index and development design register",
