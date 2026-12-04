@@ -5,17 +5,17 @@ business department; plus a Business Questionnaire Pack (to send) and an Excel w
 
 Sources: BPD Workshop Pack (37 fit-to-standard workshops, 81 questions), Sprint Plan (stories per sprint),
 Development Build Plan (development start sprints), Technical Design Index (open points), Test Strategy,
-Data Migration Design, Project Plan. Weeks count from project start (W1 = Sprint 0).
+Data Migration Design, Project Plan. Weeks count from project start (W1–W3 = Sprint 0, Preparation).
 
 Usage: python build_nnww_scv2_workshop_plan.py
 """
-import os, sys, math, collections
+import os, sys, math, collections, datetime
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-DATE = "26 September 2026"
+DATE = datetime.date.today().strftime("%d %B %Y")
 
 
 def load(fname, stop):
@@ -34,16 +34,16 @@ PROC, PLAN, ITEMS, sweeks = SP["PROC"], SP["PLAN"], SP["ITEMS"], SP["sweeks"]
 CONS = {c[0]: c for c in WP["CONS"]}
 ROWS = BP["ROWS"]
 E2E, AT = TS["E2E"], TS["AT"]
-OUT = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_by_Sprint_v1.0.docx")
-OUT_Q = os.path.join(SC, "NNWW_SCv2_Business_Questionnaire_Pack_v1.0.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_v1.0.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_by_Sprint_v1.1.docx")
+OUT_Q = os.path.join(SC, "NNWW_SCv2_Business_Questionnaire_Pack_v1.1.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_v1.1.xlsx")
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 SLOTS = [("AM", "09:00"), ("PM", "13:30")]
 
 
 def sprint_weeks(k):
-    return [1] if k == 0 else [2 * k, 2 * k + 1]
+    return [1, 2, 3] if k == 0 else [2 * k + 2, 2 * k + 3]     # SOW: Sprint 0 = Preparation (M1); Discover from W4
 
 
 def day_index(week, day):          # working-day index from W1 Mon = 0
@@ -182,12 +182,12 @@ INTEG = {"fts": "Solution architect (facilitator), SCv2 functional lead, S/4 Uti
          "playback": "Solution architect, BPD team lead, PMO", "build": "BPD team lead, developer, functional owner, test analyst",
          "test": "Test lead, BPD team lead, functional consultants", "train": "Change lead, trainer", "deploy": "Cutover manager, RTE, PMO, test lead"}
 
-# ------------------------------------------------------------------ PI 0: fit-to-standard workshops (same sprint allocation as the Sprint Plan)
+# ------------------------------------------------------------------ Discover: fit-to-standard workshops (same sprint allocation as the Sprint Plan)
 WS_SPRINT = {"BPD-01": [2], "BPD-02": [2, 3], "BPD-03": [2, 3], "BPD-04": [3], "BPD-05": [3], "BPD-06": [3, 4], "BPD-07": [4], "BPD-08": [4]}
 QID = {b: [(f"{b[-2:]}.{i}", q[0], q[1]) for i, q in enumerate(Q[b], start=1)] for b in Q}
 
 di, sl = place(1, days=[1], slots=("AM",))
-add(1, di, sl, cat="PI event", title="Fit-to-standard kickoff and questionnaire briefing", bpds=list(CONS), dur="2 h",
+add(1, di, sl, cat="Gate / planning", title="Fit-to-standard kickoff and questionnaire briefing", bpds=list(CONS), dur="2 h",
     nnww="BPD approvers and co-approvers, key users of all 8 BPDs", integ=INTEG["playback"],
     objectives=["Explain the fit-to-standard approach, the 8 BPDs and the sign-off path", "Hand out the consolidated questionnaires per department and agree due dates",
                 "Confirm key users and availability for Sprints 2–5"],
@@ -244,18 +244,20 @@ for b, wl in WS.items():
             agenda=agenda(hours(w[3]), [(1, "Scope and processes recap"), (3, "Walk through BPD draft: process flows, fit decisions, configuration"),
                                         (1, "FRICE-W and open points"), (1, "Sign-off decision and conditions")]),
             inputs=[f"{b} BPD draft v0.x", "Workshop minutes", "Open-point log"], decisions=[f"{b} sign-off"], outputs=[f"Signed {b} (or conditional sign-off)", "Final open-point owners"])
-di, sl = place(5, days=[0, 1], slots=("AM",))
-add(5, di, sl, cat="Playback", title="Design package walkthrough (SDD-01) and sign-off", bpds=list(CONS), dur="3 h", nnww="Business Owners, NNWW IT lead, BPD approvers",
-    integ=INTEG["playback"], objectives=["Walk through the Solution Design, developments and integration", "Sign the design package (M2)"],
-    agenda=agenda(3, [(1, "Solution overview and BPD sign-off status"), (2, "Developments (22), integration and data migration"), (1, "Security, test and project plan"), (1, "Sign-off (M2)")]),
-    inputs=["Solution Design v1.1", "Technical Design Index", "Project Plan"], decisions=["Design package sign-off (M2)"], outputs=["Signed SDD-01"])
-di, sl = place(5, full=True, ndays=2, weeks=[11])
-add(5, di, sl, cat="PI event", title="PI 1 planning (2 days)", bpds=[], dur="2 days", nnww="Business Owners, Product Management, key users (day 1 morning)",
-    integ="Whole release train", objectives=["Commit PI 1 objectives and sprint plans"], agenda=[(390, "Day 1: context, vision, breakouts, draft review"), (390, "Day 2: adjustments, breakouts, program board, ROAM, confidence vote")],
-    inputs=["PI 1 planning deck"], decisions=["PI 1 objectives and business value"], outputs=["Committed PI 1 plan"])
+di, sl = place(9, days=[0, 1], slots=("AM",))
+add(9, di, sl, cat="Playback", title="Design gate (G4): design package, integration architecture and WRICEF inventory sign-off", bpds=list(CONS), dur="3 h", nnww="Business Owners, NNWW IT lead, BPD approvers",
+    integ=INTEG["playback"], objectives=["Walk through the Solution Design, developments and integration", "Sign the design package and agree the WRICEF inventory (Design gate G4)"],
+    agenda=agenda(3, [(1, "Solution overview and BPD sign-off status"), (2, "Developments (22), integration and data migration"), (1, "Security, test and project plan"), (1, "Sign-off (G4)")]),
+    inputs=["Solution Design v1.1", "Technical Design Index", "Project Plan"], decisions=["Design package sign-off and WRICEF inventory agreed (G4)"], outputs=["Signed SDD-01"])
+di, sl = place(5, full=True, ndays=2, weeks=[13])
+add(5, di, sl, cat="Gate / planning", title="Discover gate (G3) and foundation-build planning (2 days)", bpds=[], dur="2 days", nnww="Steering committee (day 1 morning), City project manager, key users",
+    integ="All build teams", objectives=["Accept the Discover deliverables (requirements matrix, interface register, assessment)", "Plan the foundation build and draft the WRICEF inventory"],
+    agenda=[(390, "Day 1: Discover deliverables review, gate decision, foundation-build scope"), (390, "Day 2: team plans, dependencies, WRICEF inventory draft, risks")],
+    inputs=["Discover deliverables", "BPD playback results"], decisions=["Discover gate (G3)", "Foundation-build scope"], outputs=["Foundation-build plan; WRICEF inventory draft"])
 
 # ------------------------------------------------------------------ build sprints
-BUILD = [6, 7, 8, 9, 11, 12, 13, 14]
+BUILD = list(range(6, 16))                         # every 2-week build sprint: F1–F4 (S6–S9), 1a–3b (S10–S15)
+BNAME = {**{5 + k: f"F{k}" for k in range(1, 5)}, **{10 + k: f"{1 + k // 2}{'ab'[k % 2]}" for k in range(6)}}
 us = [r for r in ITEMS if r["kind"] == "User story"]
 for k in BUILD:
     nxt = k + 1 if k + 1 in BUILD else (k + 2 if k + 2 in BUILD else None)
@@ -288,11 +290,11 @@ for k in BUILD:
     en = sorted({r["ref"] for r in ITEMS if r["sprint"] == k and r["kind"] == "Enabler story" and r["slice"].split("/")[0] == r["slice"].split("/")[1]})
     bp = sorted({r["bpd"] for r in done} | {ROWS[d]["bpd"] for d in en})
     di, sl = place(k, bpds=[], days=[4], slots=("PM",), weeks=[sprint_weeks(k)[1]])
-    add(k, di, sl, cat="Sprint review", title=f"Sprint {k} review with business", bpds=bp, dur="2 h", nnww="Product Management, key users of " + (", ".join(bp) or "active BPDs"),
-        integ="Release train teams", objectives=[f"Demonstrate {len(done)} user stories and {len(en)} completed developments", "Collect acceptance and feedback"],
+    add(k, di, sl, cat="Sprint review", title=f"Sprint {k} (build sprint {BNAME[k]}) review with business", bpds=bp, dur="2 h", nnww="BPD product owners, key users of " + (", ".join(bp) or "active BPDs"),
+        integ="Build teams", objectives=[f"Demonstrate {len(done)} user stories and {len(en)} completed developments", "Collect acceptance and feedback"],
         agenda=agenda(2, [(1, "Sprint goal and results")] + [(2, "Demo: " + ", ".join(f"{r['ref']} {PROC[r['ref']][1][:30]}" for r in done[:4]))] * (1 if done else 0) +
                       [(1, "Demo developments: " + ", ".join(en))] * (1 if en else 0) + [(1, "Feedback, acceptance, next sprint")]),
-        inputs=["Sprint backlog"], decisions=["Story acceptance by Product Management"], outputs=["Accepted stories; feedback items in backlog"])
+        inputs=["Sprint backlog"], decisions=["Story acceptance by the BPD product owners"], outputs=["Accepted stories; feedback items in backlog"])
 
 # data migration workshops
 for k, title, dev, agenda_items, dec in [
@@ -302,16 +304,21 @@ for k, title, dev, agenda_items, dec in [
     add(k, di, sl, cat="Data migration", title=title, bpds=["BPD-01" if dev == "SC-C02" else "BPD-03"], dur="2 h", nnww="NNWW data owner, Customer Service leads, IT", integ="Data migration lead, BPD team lead",
         objectives=[f"Confirm {dev} rules with the data owner"], agenda=agenda(2, agenda_items), inputs=[f"FS {dev}", "Data Migration Design v1.0", "Conversion Technical Design"],
         decisions=dec, outputs=["Signed mapping / rules for mock 1"], questions=[f"{dev}.Q{i}" for i in range(1, 3)])
-for k, t, pi in [(10, "System demo (M3) and inspect & adapt", 1), (15, "System demo (M4) – mock 1 results and build complete", 2)]:
-    di, sl = place(k, days=[1], slots=("AM",))
-    add(k, di, sl, cat="PI event", title=t, bpds=list(CONS), dur="3 h", nnww="Business Owners, BPD approvers, key users", integ="Whole release train",
-        objectives=[f"Demonstrate the integrated PI {pi} increment", "Score PI objectives (actual business value)"], agenda=agenda(3, [(3, "Integrated demo"), (1, "PI objectives scoring"), (2, "Inspect & adapt problem-solving")]),
-        inputs=[f"PI {pi} objectives"], decisions=["Actual business value per objective"], outputs=["Improvement backlog items"])
-for k, t in [(10, "PI 2 planning (2 days)"), (15, "PI 3 planning (2 days)")]:
-    di, sl = place(k, full=True, ndays=2, weeks=[sprint_weeks(k)[1]])
-    add(k, di, sl, cat="PI event", title=t, bpds=[], dur="2 days", nnww="Business Owners, Product Management, key users (day 1 morning)", integ="Whole release train",
-        objectives=[f"Commit {t.split(' planning')[0]} objectives and plans"], agenda=[(390, "Day 1: context, breakouts, draft review"), (390, "Day 2: adjustments, program board, ROAM, confidence vote")],
-        inputs=[f"{t.split(' planning')[0]} planning deck"], decisions=["Objectives and business value"], outputs=["Committed plan"])
+# business playbacks: end of the foundation (F4 = S9) and of each SOW build sprint (1b = S11, 2b = S13, 3b = S15)
+for k, n_, t, what, dec in [
+        (9, 1, "Business playback 1 – foundation increment (input to the Design gate G4)", "foundation sprints F1–F4: customer and account model, move wizard, contact-centre and case framework, core payments, SAP integration packages", "Foundation increment accepted; changes to backlog or change control"),
+        (11, 2, "Business playback 2 – SOW build sprint 1 increment", "SOW sprint 1 (sprints 1a–1b): wave-1 features end to end with S/4HANA; billing inquiries and corrections", "Sprint-1 increment accepted; backlog re-prioritised for sprint 2"),
+        (13, 3, "Business playback 3 – SOW build sprint 2 increment", "SOW sprint 2 (sprints 2a–2b): metering, AMI and service orders; regulatory cases; communications; partner integrations", "Sprint-2 increment accepted; SIT scope confirmed"),
+        (15, 4, "Business playback 4 – complete solution, mock 1, build complete (G5)", "complete solution on mock-1 data – every BPD as an end-to-end scenario", "Build complete (G5); SIT1 go")]:
+    di, sl = place(k, days=[4, 3, 2], slots=("AM", "PM"), weeks=[sprint_weeks(k)[1]])
+    add(k, di, sl, cat="Playback", title=t, bpds=list(CONS), dur="3 h", nnww="BPD owners (product owners), steering-committee delegate, key users", integ="All build teams, scrum master",
+        objectives=[f"Walk the {what} through end-to-end business scenarios", "BPD owners accept the increment; capture changes"],
+        agenda=agenda(3, [(1, "Sprint goals and what was built"), (4, "End-to-end business scenarios per BPD (live in the SvC test tenant)"), (1, "Acceptance per BPD, feedback, change requests")]),
+        inputs=["Sprint review results", "Scenario scripts per BPD", "Acceptance checklist"], decisions=[dec], outputs=[f"Playback {n_} acceptance record", "Feedback items in the backlog"])
+di, sl = place(9, full=True, ndays=2, weeks=[sprint_weeks(9)[1]])
+add(9, di, sl, cat="Gate / planning", title="Build-sprint planning for sprints 1–3 (2 days)", bpds=[], dur="2 days", nnww="City project manager, key users (day 1 morning)", integ="All build teams",
+    objectives=["Plan build sprints 1–3 from the agreed WRICEF inventory"], agenda=[(390, "Day 1: WRICEF inventory, sprint goals, team breakouts"), (390, "Day 2: dependencies, capacity, risks, commitment")],
+    inputs=["Agreed WRICEF inventory", "Sprint Plan"], decisions=["Sprint 1–3 scope"], outputs=["Committed sprint plans"])
 di, sl = place(15, bpds=["BPD-03"], days=[3])
 add(15, di, sl, cat="Data migration", title="Mock 1 reconciliation review", bpds=["BPD-01", "BPD-03"], dur="1.5 h", nnww="NNWW data owner, Customer Service leads", integ="Data migration lead",
     objectives=["Review mock 1 counts, samples and rejects"], agenda=agenda(1.5, [(2, "Reconciliation results"), (2, "Rejected records and decisions"), (1, "Actions for mock 2")]),
@@ -328,63 +335,63 @@ simple(16, "Test", "SIT scenario walkthrough with business", list(CONS), "3 h", 
        [f"Walk through the {len(E2E)} end-to-end scenarios and their test data", "Agree business verification points"],
        [(1, "SIT approach and calendar"), (4, f"Scenarios E2E-01 … E2E-{len(E2E):02d}"), (1, "Test data and verification")], ["Test Strategy v1.0", "E2E scenario list"], ["Business verification points"], ["Scenario list confirmed"], days=[0, 1])
 simple(17, "Test", "SIT 1 results review", list(CONS), "1.5 h", "BPD approvers, key users", INTEG["test"], ["Review SIT 1 results and defects"],
-       [(2, "Results by scenario"), (2, "Open defects and priorities"), (1, "SIT 2 readiness")], ["SIT 1 report"], ["Defect priorities"], ["SIT 2 go"], days=[4], weeks=[35])
-for k, grp in ((18, ["BPD-01", "BPD-02", "BPD-03", "BPD-04"]), (19, ["BPD-05", "BPD-06", "BPD-07", "BPD-08"])):
+       [(2, "Results by scenario"), (2, "Open defects and priorities"), (1, "SIT 2 readiness")], ["SIT1 report"], ["Defect priorities"], ["SIT2 go"], days=[4], weeks=[37])
+for k, grp in ((20, ["BPD-01", "BPD-02", "BPD-03", "BPD-04"]), (21, ["BPD-05", "BPD-06", "BPD-07", "BPD-08"])):
     for b in grp:
         n_at = sum(1 for a in AT if a[1] == b)
         simple(k, "UAT preparation", f"UAT script walkthrough – {b} {CONS[b][1]}", [b], "1.5 h", f"{CONS[b][3]} UAT testers and approver", INTEG["test"],
                [f"Walk through {n_at} acceptance tests and UAT scripts for {b}", "Confirm testers, data and schedule"],
                [(1, "UAT scope and schedule"), (3, "Script walkthrough"), (1, "Testers and data")], [f"UAT scripts {b}", "Test Cases workbook"], ["UAT scripts approved"], ["Approved scripts; tester roster"],
                qs=[f"UAT-{b}.Q{i}" for i in range(1, 4)])
-simple(18, "Test", "SIT 2 partner results review", list(CONS), "1.5 h", "BPD approvers, IT", INTEG["test"], ["Review partner scenario results"],
-       [(2, "Partner scenarios"), (2, "Defects"), (1, "Exit readiness")], ["SIT 2 status"], ["Defect priorities"], ["SIT 2 exit plan"], days=[4], weeks=[37])
-simple(19, "Data migration", "Mock 2 reconciliation review", ["BPD-01", "BPD-03"], "1.5 h", "NNWW data owner", "Data migration lead", ["Confirm mock 2 as UAT data"],
-       [(2, "Reconciliation"), (1, "Rejects"), (1, "UAT data sign-off")], ["Mock 2 reports"], ["UAT data accepted"], ["Signed reconciliation"], days=[3], weeks=[39])
-simple(19, "Test", "NFR and security results review", list(CONS), "1.5 h", "NNWW IT lead, Customer Service management", INTEG["test"], ["Review performance and security results (M5)"],
-       [(2, "NFR results"), (2, "Security and PCI findings"), (1, "M5 decision")], ["Performance and security reports"], ["M5 reached"], ["SIT exit report"], days=[4], weeks=[39])
-simple(20, "UAT", "UAT kickoff", list(CONS), "1 h", "All UAT testers and approvers", INTEG["test"], ["Start UAT: process, tools, defect handling"],
+simple(20, "Test", "SIT2 partner results review", list(CONS), "1.5 h", "BPD approvers, IT", INTEG["test"], ["Review partner scenario results"],
+       [(2, "Partner scenarios"), (2, "Defects"), (1, "Exit readiness")], ["SIT2 status"], ["Defect priorities"], ["SIT2 exit plan"], days=[4], weeks=[43])
+simple(21, "Data migration", "Mock 2 reconciliation review", ["BPD-01", "BPD-03"], "1.5 h", "NNWW data owner", "Data migration lead", ["Confirm mock 2 as UAT data"],
+       [(2, "Reconciliation"), (1, "Rejects"), (1, "UAT data sign-off")], ["Mock 2 reports"], ["UAT data accepted"], ["Signed reconciliation"], days=[3], weeks=[45])
+simple(21, "Test", "NFR, security and SIT completion review (G6)", list(CONS), "1.5 h", "NNWW IT lead, Customer Service management", INTEG["test"], ["Review performance and security results and the SIT completion report (G6)"],
+       [(2, "NFR results"), (2, "Security and PCI findings"), (1, "G6 decision")], ["Performance and security reports", "SIT completion report"], ["G6 reached"], ["SIT completion report accepted"], days=[4], weeks=[45])
+simple(22, "UAT", "UAT kickoff (City-led)", list(CONS), "1 h", "City UAT lead, all UAT testers and approvers", INTEG["test"], ["Start UAT: process, tools, defect handling"],
        [(1, "UAT calendar"), (1, "Defect process"), (1, "Tools and access")], ["UAT plan"], [], ["UAT started"], days=[0], slots=("AM",))
-di, sl = place(21, full=True, ndays=2, weeks=[43], days=[3])
-add(21, di, sl, cat="PI event", title="Deploy increment planning (2 days)", bpds=[], dur="2 days", nnww="Business Owners, Product Management, cutover and training leads", integ="Whole release train",
-    objectives=["Commit the Deploy plan"], agenda=[(390, "Day 1: context, cutover strategy, breakouts"), (390, "Day 2: go / no-go criteria, program board, ROAM, vote")],
-    inputs=["Deploy planning deck"], decisions=["Deploy objectives"], outputs=["Committed Deploy plan"])
-for k, grp in ((20, ["BPD-01", "BPD-02", "BPD-03", "BPD-04"]), (21, ["BPD-05", "BPD-06", "BPD-07", "BPD-08"])):
+di, sl = place(22, full=True, ndays=2, weeks=[47], days=[1])
+add(22, di, sl, cat="Gate / planning", title="Deploy planning (2 days)", bpds=[], dur="2 days", nnww="City project manager, cutover and training leads", integ="All teams",
+    objectives=["Commit the cutover plan and go / no-go criteria"], agenda=[(390, "Day 1: cutover strategy, run sheet, roles"), (390, "Day 2: go / no-go criteria, risks, rollback")],
+    inputs=["Cutover plan draft"], decisions=["Cutover plan and criteria"], outputs=["Approved cutover plan"])
+for k, grp in ((23, ["BPD-01", "BPD-02", "BPD-03", "BPD-04"]), (24, ["BPD-05", "BPD-06", "BPD-07", "BPD-08"])):
     for b in grp:
         simple(k, "UAT sign-off", f"UAT acceptance and sign-off – {b}", [b], "1 h", f"Approver ({CONS[b][3]})" + (f", co-approver ({CONS[b][4]})" if CONS[b][4] != "—" else ""), INTEG["test"],
                [f"Accept {b} based on UAT results"], [(2, "UAT results and open defects"), (1, "Sign-off decision")], [f"UAT report {b}"], [f"{b} acceptance"], [f"Signed acceptance {b}"], weeks=[sprint_weeks(k)[1]])
 ROLES = [("CSR", "Customer Service"), ("Supervisor", "Customer Service"), ("Billing", "Billing"), ("Collections", "Credit & Collections"), ("Metering", "Metering & AMI"), ("Field / dispatch", "Field Services")]
-for k, rl in ((20, ROLES[:3]), (21, ROLES[3:])):
+for k, rl in ((22, ROLES[:3]), (23, ROLES[3:])):
     for r, dp in rl:
         simple(k, "Training", f"Train-the-trainer – {r}", [], "3 h", f"{dp} super-users / trainers", INTEG["train"], [f"Prepare trainers for {r} end-user training"],
                [(3, "Role scenarios in SCv2"), (1, "Training material and WalkMe"), (1, "Session plan")], ["Training material", "WalkMe content"], [], ["Certified trainers"])
-simple(21, "Deploy", "Go / no-go for parallel run (M6)", list(CONS), "1.5 h", "Steering committee, BPD approvers", INTEG["deploy"], ["Decide go for the parallel run"],
-       [(2, "UAT sign-offs and open defects"), (1, "Readiness"), (1, "Decision")], ["UAT summary", "Defect report"], ["Go / no-go"], ["Decision minutes"], days=[2], weeks=[43])
+simple(24, "Deploy", "UAT completion review (G7)", list(CONS), "1.5 h", "Steering committee, BPD approvers", INTEG["deploy"], ["Confirm UAT completion and the 8 BPD acceptances"],
+       [(2, "UAT sign-offs and open defects"), (1, "Readiness"), (1, "Decision")], ["UAT summary", "Defect report"], ["G7 reached"], ["Decision minutes"], days=[3], weeks=[51])
 
 
 # ------------------------------------------------------------------ deploy sprints
-simple(22, "Deploy", "Parallel-run kickoff with validators", list(CONS), "2 h", "Validator group, Customer Service supervisors", INTEG["deploy"], ["Start the parallel run"],
-       [(1, "Rules and scope"), (1, "Issue reporting"), (1, "Daily triage")], ["Parallel-run plan"], [], ["Validators live"], days=[0], slots=("AM",),
+simple(24, "Deploy", "Floor-support and key-user readiness briefing", list(CONS), "2 h", "Key users, Customer Service supervisors", INTEG["deploy"], ["Prepare key users as floor support"],
+       [(1, "Go-live support model"), (1, "Issue reporting"), (1, "Daily triage in hypercare")], ["Support plan"], [], ["Floor support roster drafted"], days=[0], slots=("AM",),
        qs=["DEP.Q1", "DEP.Q2"])
-for k, rl in ((22, ROLES[:3]), (23, ROLES[3:])):
+for k, rl in ((24, ROLES[:3]), (25, ROLES[3:])):
     for r, dp in rl:
         simple(k, "Training", f"End-user training – {r} (session 1 of [n])", [], "3 h", f"{dp} users", INTEG["train"], [f"Train {r} users on SCv2"],
                [(3, "Hands-on role scenarios"), (1, "WalkMe and help"), (1, "Assessment")], ["Training material"], [], ["Users trained; attendance recorded"], qs=[f"TRN-{r}.Q1"])
-for n, k in enumerate((22, 23, 24, 25), start=1):
-    simple(k, "Deploy", f"Parallel-run review {n}", list(CONS), "1 h", "Validator leads, Customer Service management", INTEG["deploy"], ["Review parallel-run issues and trend"],
-           [(2, "Issues and fixes"), (1, "Trend against exit criteria")], ["Issue log"], ["Fix priorities"], ["Review minutes"], days=[4], weeks=[sprint_weeks(k)[1]])
-simple(24, "Deploy", "Cutover rehearsal walkthrough (before mock 3)", list(CONS), "2 h", "NNWW IT, data owner, Customer Service management", INTEG["deploy"], ["Walk through run sheet and roles"],
-       [(2, "Run sheet"), (1, "Roles and communications"), (1, "Rollback")], ["Run sheet", "Cutover plan"], ["Cutover roles confirmed"], ["Rehearsal ready"], days=[0], weeks=[48])
-simple(24, "Deploy", "Mock 3 results and cutover go / no-go (M7)", list(CONS), "1.5 h", "Steering committee", INTEG["deploy"], ["Decide cutover go / no-go"],
-       [(2, "Mock 3 timings and reconciliation"), (1, "Parallel-run status"), (1, "Decision")], ["Mock 3 report"], ["Cutover go / no-go"], ["Decision minutes"], days=[3], weeks=[49])
+for n, k in enumerate((22, 23), start=1):
+    simple(k, "UAT", f"UAT progress review {n}", list(CONS), "1 h", "City UAT lead, Customer Service management", INTEG["test"], ["Review UAT progress, defects and trend"],
+           [(2, "Results and defects"), (1, "Trend against exit criteria")], ["UAT defect log"], ["Fix priorities"], ["Review minutes"], days=[4], weeks=[sprint_weeks(k)[1]])
+simple(25, "Deploy", "Mock cutover walkthrough", list(CONS), "2 h", "NNWW IT, data owner, Customer Service management", INTEG["deploy"], ["Walk through run sheet and roles"],
+       [(2, "Run sheet"), (1, "Roles and communications"), (1, "Rollback")], ["Run sheet", "Cutover plan"], ["Cutover roles confirmed"], ["Rehearsal ready"], days=[0, 1, 2], weeks=[52])
+simple(25, "Deploy", "Mock cutover results and cutover go / no-go", list(CONS), "1.5 h", "Steering committee", INTEG["deploy"], ["Decide cutover go / no-go"],
+       [(2, "Mock cutover timings and reconciliation"), (1, "Business readiness"), (1, "Decision")], ["Mock cutover report"], ["Cutover go / no-go"], ["Decision minutes"], days=[3, 1], weeks=[53])
 simple(25, "Deploy", "Business readiness review", list(CONS), "1.5 h", "BPD approvers, Customer Service management, Communications", INTEG["deploy"], ["Confirm business readiness for go-live"],
-       [(1, "Training completion"), (1, "Floor support roster"), (1, "Customer communications"), (1, "Open items")], ["Readiness checklist"], ["Readiness confirmed"], ["Readiness sign-off"], days=[1], weeks=[50],
+       [(1, "Training completion"), (1, "Floor support roster"), (1, "Customer communications"), (1, "Open items")], ["Readiness checklist"], ["Readiness confirmed"], ["Readiness sign-off"], days=[1, 2, 3, 4], weeks=[52],
        qs=["DEP.Q3", "DEP.Q4"])
 simple(25, "Deploy", "Final go / no-go", list(CONS), "1 h", "Steering committee", INTEG["deploy"], ["Final decision before freeze"], [(2, "Criteria status"), (1, "Decision")],
-       ["Go / no-go criteria"], ["Go-live go / no-go"], ["Decision minutes"], days=[3], weeks=[51])
+       ["Go / no-go criteria"], ["Go-live go / no-go"], ["Decision minutes"], days=[4, 2], weeks=[53])
 simple(26, "Deploy", "Go-live command-centre briefing", list(CONS), "1 h", "Floor support, supervisors, NNWW IT", INTEG["deploy"], ["Brief the go-live command centre"],
-       [(1, "Cutover timeline"), (1, "Issue routing"), (1, "Communications")], ["Run sheet"], [], ["Command centre ready"], days=[0], weeks=[52])
+       [(1, "Cutover timeline"), (1, "Issue routing"), (1, "Communications")], ["Run sheet"], [], ["Command centre ready"], days=[0], weeks=[54])
 simple(26, "Deploy", "Hypercare kickoff", list(CONS), "1 h", "NNWW support, Customer Service management", INTEG["deploy"], ["Start hypercare"],
-       [(1, "Monitoring and alerts"), (1, "Daily stand-up"), (1, "Exit criteria")], ["Hypercare plan"], [], ["Hypercare running"], days=[1], weeks=[53])
+       [(1, "Monitoring and alerts"), (1, "Daily stand-up"), (1, "Exit criteria")], ["Hypercare plan"], [], ["Hypercare running"], days=[1], weeks=[55])
 
 WSH.sort(key=lambda r: (r["di"], r["start"]))
 cnt = collections.Counter()
@@ -396,7 +403,7 @@ for r in WSH:
         r["due"] = from_index(r["di"] - 5)
         r["send"] = from_index(r["di"] - 10)
 
-# ------------------------------------------------------------------ questionnaire bank (PI 0 + later workshops), clubbed per department
+# ------------------------------------------------------------------ questionnaire bank (Discover + later workshops), clubbed per department
 QTEXT = {}
 for b in QID:
     for qid, wsn, txt in QID[b]:
@@ -409,8 +416,8 @@ QTEXT.update({"SC-C02.Q1": "Which customers are in scope for the initial load (a
               "SC-C02.Q2": "Who owns each cleansing rule (duplicates, addresses, locks, Z-fields) and by when can corrections be made in S/4?",
               "SC-C01.Q1": "Which CRM interaction classes / actions are still used, and which SCv2 category should each map to?",
               "SC-C01.Q2": "How should history older than 24 months be kept (archive, Laserfiche, not kept)?",
-              "DEP.Q1": "Name the validators for the parallel run (per BPD) and their availability in Sprints 22–25.",
-              "DEP.Q2": "Which customers or transaction types should validators avoid during the parallel run?",
+              "DEP.Q1": "Name the key users who act as floor support at go-live (per BPD) and their availability in Sprints 25–26 and hypercare.",
+              "DEP.Q2": "Which customer segments or transaction types need extra monitoring in the first weeks after go-live?",
               "DEP.Q3": "Confirm the customer communications for go-live (channels, dates, owner).",
               "DEP.Q4": "Confirm the floor-support roster for go-live week and the first four weeks."})
 for b in CONS:
@@ -429,18 +436,18 @@ for r in WSH:
                 BYDEPT[d].append((r, q, "Lead" if d == lead else "Contribute"))
 
 # ------------------------------------------------------------------ Word: workshop plan
-CATS = ["Fit-to-standard", "Design", "Playback", "Design walkthrough", "Backlog refinement", "Sprint review", "Data migration", "Test", "UAT preparation", "UAT", "UAT sign-off", "Training", "Deploy", "PI event"]
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Workshop Plan by Sprint", f"v1.0  |  {DATE}")
+CATS = ["Fit-to-standard", "Design", "Playback", "Design walkthrough", "Backlog refinement", "Sprint review", "Data migration", "Test", "UAT preparation", "UAT", "UAT sign-off", "Training", "Deploy", "Gate / planning"]
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Workshop Plan by Sprint", f"v1.1  |  {DATE}")
 D.title("Workshop Plan by Sprint – SAP Service Cloud V2", "Every business workshop from Sprint 1 to Sprint 26: schedule, content and clubbed questionnaires",
-        "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Workshop plan aligned with Sprint Plan v1.0, Build Plan v1.0 and Workshop Pack v1.1", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+        "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Workshop plan aligned with Sprint Plan v1.0, Build Plan v1.0 and Workshop Pack v1.1", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases and gates (Project Plan, Sprint Plan and Build Plan v1.1): Discover from W4, Design gate in Sprint 9, SIT1 / SIT2 / City-led UAT, mock cutover, go-live in Sprint 26", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 D.h("1. Purpose and Planning Rules", 1)
 D.body(f"This plan lists all {len(WSH)} business workshops across the programme, with the exact week, day and slot, the NNWW and integrator participants, and the full content of each workshop. The pre-workshop questionnaires are clubbed into one questionnaire per business department (Business Questionnaire Pack v1.0) so each department answers once, section by section.")
 for t in ["Slots: AM 09:00 and PM 13:30 (durations ≤ 3 h); at most two workshops per day; a BPD has at most one workshop per day and one free day between its workshops.",
-          "PI 0 allocation of the 37 fit-to-standard workshops follows the Sprint Plan (wave-1 BPDs in Sprints 2–3, wave-2 in Sprints 3–4; playbacks in Sprints 4–5).",
+          "Discover allocation of the 37 fit-to-standard workshops follows the Sprint Plan (wave-1 BPDs in Sprints 2–3, wave-2 in Sprints 3–4; playbacks in Sprints 4–5).",
           "Questionnaires: one consolidated send per department; each section is due 5 working days before its workshop and is sent at least 10 working days before.",
           "Build sprints: design walkthrough for each development in the first week of its first build sprint; backlog refinement on Wednesday of week 2; business sprint review on Friday afternoon of week 2.",
-          "Dates: weeks count from project start (W1 = Sprint 0). The Excel workbook converts week / day to calendar dates from the project start date."]:
+          "Dates: weeks count from project start (W1–W3 = Sprint 0, Preparation; Discover from W4). The Excel workbook converts week / day to calendar dates from the project start date."]:
     D.bullet(t)
 
 D.h("2. Workshops per Sprint", 1)
@@ -504,9 +511,9 @@ D.save(OUT)
 print(OUT)
 
 # ------------------------------------------------------------------ Word: business questionnaire pack (to send)
-Q2 = BrandedDoc("Newport News Waterworks  |  SCv2 Business Questionnaire Pack", f"v1.0  |  {DATE}")
+Q2 = BrandedDoc("Newport News Waterworks  |  SCv2 Business Questionnaire Pack", f"v1.1  |  {DATE}")
 Q2.title("Business Questionnaire Pack – SAP Service Cloud V2", "One consolidated questionnaire per department, ordered by workshop",
-         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
+         "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
 Q2.h("How to complete", 1)
 for t in ["Answer the questions of your department in the 'NNWW answer' column. 'Lead' questions are answered by your department; 'Contribute' questions add your view to another department's answer.",
           "Each section is due 5 working days before its workshop (date in the section heading). Attach procedures, sample letters / forms and volume reports where useful.",

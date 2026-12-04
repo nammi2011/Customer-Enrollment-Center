@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""NNWW - Sprint Plan (2-week sprints) with the logical business-process flow, epics, features and user stories.
+"""NNWW - Sprint Plan v1.1 (2-week iterations within the SOW phases) with the logical business-process flow, epics, features and user stories.
 
 Sources (no new scope): SAFe backlog (8 epics, 28 features, 81 stories incl. 22 enabler stories), BPD catalogue
 (waves, processes), Workshop Pack (workshops), Project Plan (PIs, milestones) and Development Build Plan (enabler
@@ -36,43 +36,51 @@ PLAN = BP["PLAN"]
 PROC = {p[0]: p for _, _, pl in SD["PROCESSES"] for p in pl}
 BACKLOG = BL.build_backlog(CAT["CONSOLIDATED"], CAT["BYID"], PP["DEV"], PROC)
 CONS = {c[0]: c for c in CAT["CONSOLIDATED"]}
-OUT = os.path.join(SC, "NNWW_SCv2_Sprint_Plan_v1.0.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Sprint_Backlog_v1.0.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Sprint_Plan_v1.1.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Sprint_Backlog_v1.1.xlsx")
 FIGDIR = os.path.join(SC, "figures_scv2")
 
 # ------------------------------------------------------------------ sprint calendar
 def sweeks(k):
-    return "W1" if k == 0 else f"W{2 * k}–W{2 * k + 1}"
+    return "W1–W3" if k == 0 else f"W{2 * k + 2}–W{2 * k + 3}"      # SOW: Sprint 0 = Preparation (M1)
 
 
-SPRINTS = {0: ("PI 0", "Mobilise", "Mobilisation, tenant requests, team onboarding, backlog loaded in tool")}
-PHASE = [(1, 5, "PI 0", "Discover & design"), (6, 10, "PI 1", "Build wave 1"), (11, 15, "PI 2", "Build wave 2"),
-         (16, 21, "PI 3", "Test & harden"), (22, 26, "Deploy", "Parallel run & cutover")]
+SPRINTS = {0: ("Preparation", "Mobilise", "Project charter, plan and kick-off; tenant requests; team onboarding; backlog loaded in tool; workshop schedule")}
+PHASE = [(1, 5, "Discover", "Fit-to-standard workshops"), (6, 9, "Design", "Design sign-off and foundation build"), (10, 15, "Deliver", "Build sprints 1–3"),
+         (16, 25, "Deliver", "SIT, UAT and readiness"), (26, 26, "Deploy", "Cutover and go-live")]
 GOALS = {
-    1: "Mobilise; tenants and SSO requested; backlog refinement of all epics; pre-workshop questionnaires out",
+    1: "Discover starts: solution workshops; backlog refinement of all epics; pre-workshop questionnaires out",
     2: "Wave-1 fit-to-standard workshops (BPD-01, BPD-02, BPD-03)",
     3: "Wave-1 workshops completed (BPD-02 … BPD-05); wave-2 workshops start (BPD-06)",
     4: "Wave-2 workshops (BPD-06, BPD-07, BPD-08); wave-1 playbacks",
-    5: "Wave-2 playbacks; 8 BPD sign-offs and design package (M2); PI 1 planning",
-    10: "Innovation & planning: hardening, system demo (M3), PI 2 planning",
-    15: "Innovation & planning: mock 1, system demo, build complete (M4)",
-    16: "SIT readiness and SIT 1 start: test data from mock 1, E2E-01 … E2E-05",
-    17: "SIT 1 execution and defect fixing",
-    18: "SIT 2 with partner systems (Sentryx, Clevest, SEW, IVR, PromisePay)",
-    19: "SIT 2 exit (M5); performance and security testing; mock 2",
-    20: "UAT BPD-01 … BPD-04; training material",
-    21: "UAT BPD-05 … BPD-08; BPD acceptance sign-offs (M6); go / no-go for parallel run",
-    22: "Parallel run 1 (validators); end-user training",
-    23: "Parallel run 2; defect fixes; cutover rehearsal preparation",
-    24: "Mock 3 dress rehearsal (M7); cutover go / no-go",
-    25: "Final parallel run; production readiness; CRM freeze plan",
-    26: "Cutover and go-live with S/4HANA (M8); hypercare starts",
+    5: "Wave-2 playbacks; BPD playback sign-offs; Discover gate (G3); foundation-build planning",
+    9: "Foundation sprint F4: Playback 1; Design gate (G4) – BPDs, CDDs, integration architecture and WRICEF inventory signed; sprint planning for SOW sprint 1",
+    10: "SOW build sprint 1a: SIT setup and SSO; wave-2 configuration starts",
+    15: "SOW build sprint 3b: mock 1; Playback 4; build complete (G5)",
+    16: "SIT1 start on the converted QAS: test data from mock 1, E2E-01 … E2E-05",
+    17: "SIT1 execution and defect fixing",
+    18: "SIT1 fixes; DR1 refresh; SIT2 preparation",
+    19: "SIT2 with partner systems (Sentryx, Clevest, SEW, Zoom IVR, PromisePay)",
+    20: "SIT2 execution; UAT script walkthroughs BPD-01 … BPD-04",
+    21: "SIT2 exit and SIT completion report (G6); performance and security testing; mock 2; UAT walkthroughs BPD-05 … BPD-08",
+    22: "City-led UAT BPD-01 … BPD-04 after DR2; train the trainer",
+    23: "UAT BPD-05 … BPD-08; train the trainer",
+    24: "UAT completion and 8 BPD acceptances (G7); end-user training",
+    25: "Business readiness and mock cutover; end-user training; cutover go / no-go",
+    26: "Production conversion, freeze, cutover and go-live with S/4HANA (G8); hypercare M14–M16",
 }
 for a, b, pi, ph in PHASE:
     for k in range(a, b + 1):
         SPRINTS[k] = (pi, ph, GOALS.get(k, ""))
 IT2S = lambda i: 5 + i                                    # build iteration (1..10) → sprint (6..15)
-IP = {10, 15}
+IP = set()                                                # no innovation & planning sprints in the SOW plan
+# agile build: sprints 6-9 = foundation sprints F1-F4, 10-15 = SOW build sprints 1-3 as 1a/1b ... 3b
+BNAME = {**{5 + k: f"F{k}" for k in range(1, 5)}, **{10 + k: f"{1 + k // 2}{'ab'[k % 2]}" for k in range(6)}}
+PLAYBACK = {9: "Playback 1 – foundation increment shown in end-to-end scenarios of BPD-01, 02, 03 and 05; accepted by the BPD owners (input to the Design gate G4)",
+            11: "Playback 2 – SOW sprint 1 increment walked through by the BPD owners; stories accepted, backlog re-prioritised",
+            13: "Playback 3 – SOW sprint 2 increment walked through by the BPD owners; SIT scope confirmed",
+            15: "Playback 4 – complete solution on mock-1 data, every BPD as an end-to-end scenario; build complete (G5), SIT1 go"}
+slab = lambda k: f"S{k} ({BNAME[k]})" if k in BNAME else f"S{k}"
 
 # ------------------------------------------------------------------ teams and velocity
 BPD_TEAM = {"BPD-01": "Team A", "BPD-02": "Team A", "BPD-03": "Team B", "BPD-08": "Team B", "BPD-04": "Team C", "BPD-05": "Team C", "BPD-06": "Team D", "BPD-07": "Team D"}
@@ -272,10 +280,10 @@ for t in TEAMS:
     bottom = [a + c for a, c in zip(bottom, vals)]
 for s_i, s in enumerate(sp_list):
     ax.text(s_i, bottom[s_i] + 2, str(bottom[s_i]), ha="center", fontsize=7.5)
-ax.axvspan(-0.5, 4.5, color="#F1F2F1", zorder=0); ax.axvspan(8.5, 9.5, color="#F1F2F1", zorder=0); ax.axvspan(13.5, 14.5, color="#F1F2F1", zorder=0)
-ax.text(2, max(bottom) * 1.02, "PI 0 design (workshops not in points)", ha="center", fontsize=8, color="#3D4A42")
+ax.axvspan(-0.5, 4.5, color="#F1F2F1", zorder=0); ax.axvline(8.5, color="#0F5132", lw=1.2, ls="--")
+ax.text(2, max(bottom) * 1.02, "Discover (workshops not in points)", ha="center", fontsize=8, color="#3D4A42")
 ax.set_ylabel("Story points (1 pt ≈ 1 ideal day)")
-ax.set_title("Planned story points per sprint and team (PI 0 – PI 2; IP sprints shaded)", fontsize=11, fontweight="bold", loc="left")
+ax.set_title("Planned story points per sprint and team (Discover shaded; dashed line = Design gate, build sprints 1–3 after)", fontsize=11, fontweight="bold", loc="left")
 ax.legend(ncol=7, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.08), frameon=False)
 for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
@@ -283,29 +291,32 @@ FIG_LOAD = os.path.join(FIGDIR, "fig_sprint_load.png")
 fig.savefig(FIG_LOAD, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Sprint Plan", f"v1.0  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Sprint Plan", f"v1.1  |  {DATE}")
 D.title("Sprint Plan – SAP Service Cloud V2", "2-week sprints with the logical business-process flow, epics, features and user stories",
-        "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Sprint plan from SAFe backlog, BPD catalogue, Project Plan and Build Plan", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+        "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Sprint plan from SAFe backlog, BPD catalogue, Project Plan and Build Plan", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases: Sprint 0 = Preparation, 1–5 Discover, 6–9 = foundation sprints F1–F4, 10–15 = SOW build sprints 1–3 as 1a–3b with sprint reviews and business playbacks PB1–PB4, 16–25 SIT / UAT / readiness, 26 go-live", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 
 D.h("1. Purpose and Approach", 1)
 D.body("This plan breaks the NNWW Service Cloud V2 programme into 2-week sprints. It shows the logical business flow the 8 BPDs follow, how each flow step maps to an epic, feature and user story, and in which sprint each story is delivered. Enabler stories (developments) are sliced across the sprints of the Development Build Plan; user stories follow the BPD wave and the logical process order and are scheduled once the enablers they need are done.")
 n_us = sum(1 for b in BACKLOG.values() for s in b["stories"] if s["type"] == "User story")
 n_en = sum(1 for b in BACKLOG.values() for s in b["stories"] if s["type"] == "Enabler story")
 D.table(["Item", "Value"], [
-    ["Sprint length / count", f"2 weeks; Sprint 0 (W1) + Sprints 1–26 (W2–W53), go-live in Sprint 26 (M8)"],
+    ["Sprint length / count", f"2-week sprints inside the SOW phases: Sprint 0 (W1–W3, Preparation); Sprints 1–5 Discover; 6–9 = foundation sprints F1–F4 (Design); 10–15 = SOW build sprints 1–3 as 1a/1b, 2a/2b, 3a/3b (Deliver); 16–25 SIT1, SIT2, UAT and readiness; 26 go-live (G8, month 13)"],
+    ["Agile build", "Every build sprint ends with a sprint review (demo, story acceptance by the BPD product owner) and a retrospective; the foundation (S9) and each SOW sprint (S11, S13, S15) end with a business playback PB1–PB4 where the BPD owners accept the increment"],
     ["Backlog", f"8 epics, {sum(len(b['features']) for b in BACKLOG.values())} features, {n_us} user stories, {n_en} enabler stories, {len(RUNWAY)} runway enablers (proposed)"],
-    ["Story points", f"SAFe-normalised (1 point ≈ 1 ideal day); user stories 2 / 3 / 5 by fit (S4 deep link / standard / configured); enabler points = build-plan effort. Total {TOTAL_PTS} points"],
-    ["Teams (ART)", "Team A (BPD-01, 02), Team B (BPD-03, 08), Team C (BPD-04, 05), Team D (BPD-06, 07), Integration, Data migration, Platform"],
+    ["Story points", f"1 point ≈ 1 ideal day; user stories 2 / 3 / 5 by fit (S4 deep link / standard / configured); enabler points = build-plan effort. Total {TOTAL_PTS} points"],
+    ["Teams", "Team A (BPD-01, 02), Team B (BPD-03, 08), Team C (BPD-04, 05), Team D (BPD-06, 07), Integration, Data migration, Platform"],
     ["Velocity assumption", ", ".join(f"{t} {VELOCITY[t]}" for t in TEAMS) + " points per sprint (≈ 8 points per FTE)"],
-    ["Sources", "SAFe Backlog v1.0, BPD Catalogue v1.4, Workshop Pack v1.1, Project Plan v1.0, Development Build Plan v1.0"],
+    ["Sources", "Backlog v1.0, BPD Catalogue v1.4, Workshop Pack v1.1, Project Plan v1.1, Development Build Plan v1.1"],
 ], [1.6, 5.4], size=7.8)
 D.h("1.1 Sprint events", 2)
 D.table(["Event", "When", "Purpose"], [
     ["Sprint planning", "Day 1 (Mon W-even)", "Commit sprint backlog from this plan; confirm DoR"],
     ["Daily stand-up", "Daily, 15 min", "Progress, impediments"], ["Backlog refinement", "Mid-sprint", "Refine next sprint's stories and acceptance criteria with key users"],
-    ["Sprint review", "Last day", "Demo working stories to Product Management and BPD key users"], ["Retrospective", "Last day", "Improve"],
-    ["System demo / PI planning", "IP sprints 10 and 15; Sprint 5", "Integrated demo across teams; plan next PI"],
+    ["Sprint review", "Last day", "Demo working stories to the BPD product owners and key users; accept or reject each story"], ["Retrospective", "Last day", "Improve"],
+    ["Business playback", "End of S9 (F4), S11 (1b), S13 (2b), S15 (3b) – 3 h", "BPD owners walk the increment through end-to-end business scenarios and accept it; scope changes go to change control"],
+    ["Scrum of scrums", "Twice a week", "Cross-team and partner dependencies"],
+    ["Phase-gate review", "Sprints 0, 5, 9, 15, 24 and 26", "Accept the SOW phase deliverables (G2–G8)"],
 ], [1.6, 1.6, 3.8], size=7.6)
 
 D.h("2. Logical Business Flow", 1)
@@ -333,11 +344,11 @@ for b, order in FLOW.items():
             [0.3, 1.7, 3.3, 0.7, 0.5, 0.4], size=6.9)
 
 D.h("4. Sprint Calendar", 1)
-D.table(["Sprint", "Weeks", "PI / phase", "Sprint goal", "Points"],
-        [[f"S{k}", sweeks(k), f"{SPRINTS[k][0]} – {SPRINTS[k][1]}", SPRINTS[k][2] or "Build – see §5", sum(LOAD[k].values()) or "—"] for k in sorted(SPRINTS)],
-        [0.5, 0.9, 1.4, 3.7, 0.5], size=7.0)
+D.table(["Sprint", "Weeks", "Phase", "Sprint goal", "Points"],
+        [[slab(k), sweeks(k), f"{SPRINTS[k][0]} – {SPRINTS[k][1]}", (SPRINTS[k][2] or "Build – see §6") + (" ▸ " + PLAYBACK[k].split(" – ")[0] if k in PLAYBACK and "Playback" not in SPRINTS[k][2] else ""), sum(LOAD[k].values()) or "—"] for k in sorted(SPRINTS)],
+        [0.7, 0.9, 1.4, 3.5, 0.5], size=7.0)
 
-D.h("5. PI 0 – Discover and Design Sprints", 1)
+D.h("5. Discover Sprints – Workshops", 1)
 WS_SPRINT = {"BPD-01": [2], "BPD-02": [2, 3], "BPD-03": [2, 3], "BPD-04": [3], "BPD-05": [3], "BPD-06": [3, 4], "BPD-07": [4], "BPD-08": [4]}
 wrows = []
 for b, wl in (WS.items() if isinstance(WS, dict) else WS):
@@ -350,7 +361,7 @@ for b, wl in (WS.items() if isinstance(WS, dict) else WS):
             wrows.append([f"S{4 if CONS[b][5] == 1 else 5}", b, w_[0], w_[1], w_[2], w_[3]])
 wrows.sort(key=lambda r: (int(r[0][1:]), r[1]))
 D.table(["Sprint", "BPD", "Workshop", "Type", "Processes", "Duration"], wrows, [0.5, 0.7, 2.6, 1.3, 1.2, 0.7], size=7.0)
-D.body("Runway enablers RW-01 … RW-04 and RW-06 run in parallel in PI 0 (see §6). Backlog refinement after each workshop updates story acceptance criteria with NNWW decisions.")
+D.body("Runway enablers RW-01 … RW-04 and RW-06 run in parallel in Discover (see §6). Backlog refinement after each workshop updates story acceptance criteria with NNWW decisions.")
 
 D.h("6. Build Sprints – Sprint Backlog", 1)
 D.figure(FIG_LOAD, "Figure – Planned story points per sprint and team", width=7.0)
@@ -358,7 +369,7 @@ for k in range(1, 16):
     its = [r for r in ITEMS if r["sprint"] == k]
     if not its:
         continue
-    D.h(f"Sprint {k} ({sweeks(k)}) – {SPRINTS[k][0]} {SPRINTS[k][1]}", 2)
+    D.h(f"Sprint {k}{' / build sprint ' + BNAME[k] if k in BNAME else ''} ({sweeks(k)}) – {SPRINTS[k][0]} {SPRINTS[k][1]}", 2)
     if SPRINTS[k][2]:
         D.body(SPRINTS[k][2], bold_lead="Goal:")
     else:
@@ -370,19 +381,20 @@ for k in range(1, 16):
               (f"{r['ref']} – " if r["kind"] == "Enabler story" else "") + r["text"], r["team"], r["pts"]] for r in its],
             [1.0, 0.7, 0.6, 3.5, 0.8, 0.4], size=6.8)
     D.body(" · ".join(f"{t} {LOAD[k][t]}/{VELOCITY[t]}" for t in TEAMS if LOAD[k][t]), bold_lead="Load / velocity:")
+    D.body(PLAYBACK.get(k, "Sprint review with the product owners of the BPDs above; stories accepted or returned to the backlog; retrospective."), bold_lead="Ends with:")
 
 D.h("7. Test and Deploy Sprints", 1)
 D.table(["Sprint", "Weeks", "Goal", "Exit criteria"], [
-    ["S16", sweeks(16), GOALS[16], "Test environment and data ready; SIT 1 scripts loaded"],
-    ["S17", sweeks(17), GOALS[17], "SIT 1 scenarios executed; no open critical defects"],
-    ["S18", sweeks(18), GOALS[18], "Partner interfaces tested end to end"],
-    ["S19", sweeks(19), GOALS[19], "SIT 2 exit (M5); NFR and security tests passed; mock 2 reconciled"],
-    ["S20", sweeks(20), GOALS[20], "UAT scripts BPD-01 … 04 passed"],
-    ["S21", sweeks(21), GOALS[21], "8 BPD acceptance sign-offs (M6)"],
-    ["S22–S23", f"{sweeks(22)} … {sweeks(23)}", "Parallel run and training", "Validator results within tolerance"],
-    ["S24", sweeks(24), GOALS[24], "Mock 3 within cutover window (M7)"],
-    ["S25", sweeks(25), GOALS[25], "Production ready; go / no-go"],
-    ["S26", sweeks(26), GOALS[26], "Go-live (M8); hypercare (up to 6 months)"],
+    ["S16", sweeks(16), GOALS[16], "Test environment and data ready; SIT1 scripts loaded"],
+    ["S17", sweeks(17), GOALS[17], "SIT1 scenarios executed; no open critical defects"],
+    ["S18", sweeks(18), GOALS[18], "SIT1 defects fixed; SIT2 environment refreshed"],
+    ["S19", sweeks(19), GOALS[19], "Partner interfaces tested end to end"],
+    ["S20", sweeks(20), GOALS[20], "UAT scripts BPD-01 … 04 approved"],
+    ["S21", sweeks(21), GOALS[21], "SIT completion report (G6); NFR and security tests passed; mock 2 reconciled"],
+    ["S22–S23", f"{sweeks(22)} … {sweeks(23)}", "City-led UAT and train the trainer", "UAT scripts executed; no open P1 / P2"],
+    ["S24", sweeks(24), GOALS[24], "8 BPD acceptances (G7)"],
+    ["S25", sweeks(25), GOALS[25], "Mock cutover within window; production ready; go / no-go"],
+    ["S26", sweeks(26), GOALS[26], "Go-live (G8); hypercare M14–M16"],
 ], [0.7, 1.0, 3.0, 2.3], size=7.2)
 D.body("Defect fixing in test sprints uses a reserved [30] % of team capacity; each fix is a bug item linked to the failing story and test case.")
 
@@ -396,7 +408,7 @@ D.h("8.2 Capacity check", 2)
 D.table(["Sprint"] + TEAMS + ["Total"], [[f"S{k}"] + [LOAD[k][t] or "" for t in TEAMS] + [sum(LOAD[k].values())] for k in range(1, 16) if LOAD[k]],
         [0.6, 0.8, 0.8, 0.8, 0.8, 0.9, 0.9, 0.8, 0.6], size=7.2)
 if OVER:
-    D.body("; ".join(f"S{s} {t} {v} > {VELOCITY[t]}" for s, t, v in OVER) + ". Resolve at PI planning by moving stories to the next sprint of the same PI, adding capacity, or splitting stories.", bold_lead="Over velocity:")
+    D.body("; ".join(f"S{s} {t} {v} > {VELOCITY[t]}" for s, t, v in OVER) + ". Resolve at sprint planning by moving stories to the next sprint of the same stage, adding capacity, or splitting stories.", bold_lead="Over velocity:")
 else:
     D.body("No team exceeds its assumed velocity in any sprint.", bold_lead="Result:")
 
@@ -408,11 +420,11 @@ for x in BL.DOD_STORY:
 D.h("10. Risks", 1)
 D.table(["Risk", "Mitigation"], [
     ["Workshop decisions late → stories not ready for sprint 6", "Refinement after each workshop; blocking open points tracked in the Build Tracker"],
-    ["Enabler slips push dependent user stories (§8.1)", "Enablers planned first in each PI; stubs for partner APIs"],
-    ["PI 2 carries more points than PI 1", "Pull wave-2 configuration forward into IP sprint 10 where possible; second ABAP developer in PI 2"],
+    ["Enabler slips push dependent user stories (§8.1)", "Enablers planned first in each stage; stubs for partner APIs"],
+    ["Build sprints 1–3 carry more points than the foundation build", "Pull wave-2 configuration forward into the foundation build where BPDs are signed; second ABAP developer in sprints 1–3"],
     ["Key-user availability for reviews and UAT", "Review slots booked per sprint; BPD approver named per epic"],
 ], [3.2, 3.8], size=7.6)
-D.table(["Role", "Name", "Date"], [["NNWW Product Management", "[Name]", "[Date]"], ["Release Train Engineer", "[Name]", "[Date]"], ["Nammiai solution architect", "[Name]", "[Date]"]], [2.5, 2.5, 2.0], size=8)
+D.table(["Role", "Name", "Date"], [["NNWW Product Management", "[Name]", "[Date]"], ["City project manager", "[Name]", "[Date]"], ["Nammiai solution architect", "[Name]", "[Date]"]], [2.5, 2.5, 2.0], size=8)
 D.save(OUT)
 print(OUT)
 
@@ -442,8 +454,8 @@ sheet(ws, ["Sprint", "Weeks", "PI", "Item ID", "Slice", "Type", "BPD", "Epic", "
 dv = openpyxl.worksheet.datavalidation.DataValidation(type="list", formula1='"Not started,In progress,Blocked,Done,Accepted"', allow_blank=True)
 ws.add_data_validation(dv); dv.add(f"Q2:Q{len(ITEMS) + 1}")
 ws2 = wb.create_sheet("Sprint Calendar")
-sheet(ws2, ["Sprint", "Weeks", "PI", "Phase", "Goal", "Points"], [8, 12, 8, 22, 80, 8],
-      [[f"S{k}", sweeks(k), SPRINTS[k][0], SPRINTS[k][1], SPRINTS[k][2] or "Build – see Sprint Backlog", sum(LOAD[k].values())] for k in sorted(SPRINTS)], freeze="A2")
+sheet(ws2, ["Sprint", "Weeks", "Phase", "Stage", "Goal", "Points", "Ends with"], [10, 12, 12, 22, 80, 8, 50],
+      [[slab(k), sweeks(k), SPRINTS[k][0], SPRINTS[k][1], SPRINTS[k][2] or "Build – see Sprint Backlog", sum(LOAD[k].values()), PLAYBACK.get(k, "Sprint review" if k in BNAME else "")] for k in sorted(SPRINTS)], freeze="A2")
 ws3 = wb.create_sheet("Capacity")
 sheet(ws3, ["Sprint"] + TEAMS + ["Total"], [8] + [13] * len(TEAMS) + [9],
       [[f"S{k}"] + [LOAD[k][t] for t in TEAMS] + [sum(LOAD[k].values())] for k in range(1, 16)] + [["Velocity"] + [VELOCITY[t] for t in TEAMS] + [sum(VELOCITY.values())]], freeze="B2")
@@ -455,7 +467,7 @@ for b, order in FLOW.items():
         fr.append([b, CONS[b][1], v["epic_id"], v["epic"]["name"], k + 1, ref, PROC[ref][1], us[ref]["feature"], us[ref]["id"], us[ref]["text"], f"S{STORY_SPRINT[us[ref]['id']]}", PROC[ref][4]])
 sheet(ws4, ["BPD", "BPD name", "Epic", "Epic name", "Step", "Process", "Process name", "Feature", "Story", "User story", "Sprint", "Developments"],
       [8, 30, 7, 40, 6, 8, 40, 9, 11, 60, 8, 22], fr)
-ws5 = wb.create_sheet("PI 0 Workshops")
+ws5 = wb.create_sheet("Discover Workshops")
 sheet(ws5, ["Sprint", "BPD", "Workshop", "Type", "Processes", "Duration"], [8, 8, 45, 22, 16, 10], wrows, freeze="A2")
 wb.save(OUT_X)
 print(OUT_X, len(ITEMS), "backlog rows", TOTAL_PTS, "points; over velocity:", OVER, "; moved:", len(MOVED), "; levelled:", LEVELLED)
