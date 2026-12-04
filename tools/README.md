@@ -17,6 +17,7 @@ Output paths are hardcoded inside each script — adjust if the folder structure
 | `gen_ui_eval.py` | UI Technology Evaluation |
 | `gen_ec_ai_roadmap.py` | AI/ML Roadmap |
 | `extract_catalog.py` | `Enrollment Center/program-catalog.json` from the demo CATALOG (CAP seed data) |
+| `gen_business_services_roles.py` | `Business Services - Features and Role Capabilities - SAP Service Cloud V2 for Utilities v1.0.docx` (root): 169 business services, features, what each role can perform, role-to-service matrix. After running, open in Word and update fields to rebuild the TOC |
 
 ## One-shot patch scripts (already applied — do NOT re-run)
 
