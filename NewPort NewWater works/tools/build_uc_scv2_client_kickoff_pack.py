@@ -11,6 +11,7 @@ sys.path.insert(0, HERE)
 from nnww_docx_style import BrandedDoc
 from nnww_ami_common import xlsx
 import nnww_client_alias as CA
+import nnww_zoom_questions as ZQ
 
 ROOT = os.path.dirname(HERE)
 OUTDIR = os.path.join(ROOT, "Solution Design", "Service Cloud", "Client Kickoff")
@@ -46,7 +47,7 @@ SECTIONS = [
         "How much history must move from the current CRM (interactions, open cases, attachments)? Would read-only access to the old system be acceptable?",
         "Are there reports or dashboards agents and supervisors rely on daily?"]),
     ("4. Integrations and specific processes", [
-        "Contact centre (Zoom): is a Service Cloud V2 integration available or planned by Zoom? Are call recording and transcription licensed?",
+        "Contact centre (Zoom): is a Service Cloud V2 integration available or planned by Zoom? Are call recording and transcription licensed? (Full list: Zoom Contact Center sheet of the information request, ZQ01–ZQ16.)",
         "Cityworks: can it call a web service when a work order is created and closed? Who owns that system?",
         "Customer letters: which of today's letters are still used, and how often? Is the Datamatx print-file format fixed?",
         "Credits and refunds: what approval thresholds and approvers apply today? Must approvals stay with customer service?",
@@ -118,7 +119,9 @@ for head, qs in SECTIONS:
 xp = os.path.join(OUTDIR, "Utility_Client_SCv2_Information_Request_v1.0.xlsx")
 xlsx(xp, [
     ("Information request", ["#", "Area", "Information requested", "Why we need it", "Format", "Client owner", "Due date", "Status", "Comments"],
-     [[f"IR{i:02d}", *r, "", "", "Open", ""] for i, r in enumerate(REQUESTS, start=1)]),
+     [[f"IR{i:02d}", *r, "", "", "Open", ""] for i, r in enumerate(REQUESTS + ZQ.REQUESTS, start=1)]),
     ("Open questions", ["#", "Area", "Question", "Answer", "Answered by", "Date"], qrows),
+    ("Zoom Contact Center", ["#", "Topic", "Question", "Why it matters", "Answer", "Answered by", "Date", "Status"],
+     [[*q, "", "", "", "Open"] for q in ZQ.QUESTIONS]),
 ])
-print(p); print(xp); print(n, "questions;", len(REQUESTS), "requests")
+print(p); print(xp); print(n, "questions;", len(REQUESTS) + len(ZQ.REQUESTS), "requests;", len(ZQ.QUESTIONS), "Zoom questions")

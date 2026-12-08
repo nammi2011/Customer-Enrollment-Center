@@ -17,6 +17,7 @@ import docx
 from nnww_docx_style import BrandedDoc
 import nnww_client_alias as CA
 import nnww_enrich as EN
+import nnww_zoom_questions as ZQ
 
 ROOT = os.path.dirname(HERE)
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
@@ -225,7 +226,7 @@ D.table(["#", "Open landscape decision", "Options"], [
     ("L1", "Enterprise reporting after BW 7.4", "Retain BW, move to BW/4HANA, or adopt SAP Datasphere / Analytics Cloud – deferred in the current scope"),
     ("L2", "Application lifecycle management after Solution Manager 7.2", "SAP Cloud ALM or Solution Manager – to confirm"),
     ("L3", "Event-driven integration", "SAP Event Mesh is not licensed; asynchronous flows use Cloud Integration JMS queues and can move to Event Mesh later"),
-    ("L4", "Zoom Contact Center / IVR", "Named in the SOW; integrated through the Service Cloud V2 CTI widget"),
+    ("L4", "Zoom Contact Center / IVR", "Named in the SOW. Zoom-delivered adapter (none found), Synqed connector from the Zoom Marketplace (A′) or the D8 build (Smart Embed + Integration Suite) – decided by ZQ01, ZQ17 and ZQ18; all open questions in section 4.4"),
 ], [0.4, 2.6, 4.0], size=7.6)
 D.h("2.2 Assumptions", 2)
 for t in ["S/4HANA Utilities is reached by conversion from the current ECC system and runs in SAP's private cloud.",
@@ -239,7 +240,7 @@ D.table(["Dependency", "Needed for"], [
     ("BTP subaccounts: Integration Suite, Identity Authentication, Work Zone", "Integration and single sign-on"),
     ("Cloud Connector and certificates to S/4HANA and partners", "All TO-BE interfaces"),
     ("Partner API contracts (AMI head-end, portal, payment plans, CMMS)", "Re-platformed and replaced interfaces"),
-    ("Zoom Contact Center / IVR CTI connector and test tenant", "Service Cloud V2 telephony integration"),
+    ("Zoom Contact Center connector for Service Cloud V2 (or D8), IVR call-flow design and Zoom test tenant (ZQ01, ZQ05, ZQ14)", "Service Cloud V2 telephony integration and IVR self-service"),
 ], [3.6, 3.4], size=8)
 D.h("2.4 Constraints", 2)
 for t in ["Clean Core: no modifications to SAP code or SAP-delivered integration content.",
@@ -325,7 +326,7 @@ D.table(["Application", "TO-BE status"], [
     ("Clevest, Cityworks, GIS, AME", "Retained; re-platformed onto Integration Suite"),
     ("SEW portal, IVR payments", "Retained; REST APIs through API Management on S/4 standard services"),
     ("PromisePay, Datamatx, MUNIS, Bank of America, third-party jurisdictions", "Retained; re-platformed onto Integration Suite (API or managed SFTP)"),
-    ("IVR / phone system", "Replaced by a new contact-centre platform integrated with SCv2 and S/4 APIs"),
+    ("IVR / phone system", "Replaced by Zoom Contact Center (voice, IVR, routing, recording); softphone embedded in the Service Cloud V2 agent desktop; IVR self-service through S/4HANA APIs"),
     ("SAP CRM 7.0", "Retired; read-only for 60 days after go-live as fallback reference"),
     ("SAP PI 7.5", "Retired; all interfaces moved to Integration Suite"),
     ("Custom AMI programs (≈ 37)", "Retired; replaced by S/4HANA standard AMI framework and services"),
@@ -343,6 +344,34 @@ h, rows = tab(SD_T, "Synchronous services")
 D.table(h, rows, [2.0, 2.6, 2.4], size=7.2)
 h, rows = tab(SD_T, "8.4 SCv2")
 D.table(h, rows, [1.9, 1.9, 2.4, 0.8], size=7.2)
+D.h("Contact-centre integration (Zoom Contact Center ↔ Service Cloud V2 ↔ S/4HANA)", 3)
+D.body("Zoom Contact Center replaces the current phone system and IVR (named in the SOW). Zoom owns telephony; Service Cloud V2 owns the customer, "
+       "the interaction and the case; S/4HANA stays the system of record for account data the IVR reads or updates.")
+D.table(["Capability", "Runs in", "TO-BE design"], [
+    ("Voice, IVR menus, queues, skills, business hours, callbacks", "Zoom", "Configured and administered in Zoom (SOPs 1–3); Service Cloud V2 routes e-mail and cases only"),
+    ("IVR self-service (balance, last payment, payment arrangement)", "Zoom → S/4HANA", "Zoom IVR calls S/4HANA standard APIs exposed through Integration Suite / API Management; same rules as the agent desktop"),
+    ("Phone card payments", "Zoom → SEW IVR", "Transfer to the SEW payment IVR as today; recording paused during card entry; no card data in Service Cloud V2"),
+    ("Softphone and screen-pop", "Zoom widget in Service Cloud V2", "Embedded through the Service Cloud V2 third-party telephony integration; customer found by IVR account number, then caller number, then manual search"),
+    ("Interaction logging and wrap-up", "Service Cloud V2", "Phone interaction created on the timeline; Zoom wrap-up code mapped to the Service Cloud V2 interaction reason"),
+    ("Recording link, transcript, AI summary", "Zoom → Integration Suite → Service Cloud V2", "Secure link (Zoom login) and transcript written to the interaction after the call – only if licensed (ZQ02, ZQ08)"),
+    ("Agent sign-on", "City directory → Cloud Identity Services / Zoom", "Single sign-on to both; one identity per agent"),
+    ("Telephony KPIs", "Zoom", "Zoom reports; case and interaction KPIs in Service Cloud V2 analytics (SOP 5)"),
+], [1.9, 1.5, 3.6], size=7.2)
+D.table(["Option", "When", "Effort and SOW position"], [
+    ("A – Zoom-delivered Service Cloud V2 adapter", "Zoom ships or announces a connector before build (ZQ01) – none found in December 2026", "Configuration only; no WRICEF item"),
+    ("A′ – Synqed connector for SAP Customer Experience (Zoom Marketplace)", "City accepts a third-party connector and Synqed proves it on Service Cloud V2 (ZQ17, ZQ18)",
+     "Licence cost, configuration only; client-side, no server component; screen-pop, notes and wrap-up sync, click-to-call. Recording link / transcript to confirm"),
+    ("B – D8 build: Zoom widget + Integration Suite flow", "No delivered adapter", "8–15 person-days; WRICEF item needing agreement through change control"),
+    ("Fallback – Zoom client side by side", "None of A, A′ or B agreed", "No integration; agent searches and logs manually"),
+], [2.2, 2.2, 2.6], size=7.4)
+D.body("All embedded options need the Zoom Contact Center Smart Embed module (ZQ17). Service Cloud V2 has no native telephony: the softphone is connected to the Agent Desktop "
+       "through the CTI widget adapter and a phone channel, and SAP requires a valid licence with the telephony provider (KBA 3720982). "
+       "If A′ is chosen, run a Synqed proof of concept against the Service Cloud V2 test tenant before the build sprint; if B, the build uses Zoom Smart Embed events "
+       "for screen-pop and logging and the Zoom Contact Center APIs / webhooks for the recording link and transcript through Integration Suite.")
+D.body("Agents who work directly in S/4HANA screens (back office) can use the Synqed connector for SAP S/4HANA (Zoom Marketplace; Zoom Contact Center licence and Smart Embed). "
+       "Zoom IVR self-service reaches S/4HANA through standard APIs in Integration Suite / API Management whichever option is chosen.")
+D.body(f"Open questions for the City and Zoom ({ZQ.QUESTIONS[0][0]}–{ZQ.QUESTIONS[-1][0]}; also on the 'Zoom Contact Center' sheet of the information request):")
+D.table(["#", "Topic", "Question", "Decides"], [list(q) for q in ZQ.QUESTIONS], [0.5, 0.9, 3.5, 2.1], size=6.8)
 D.h("AMI integration (S/4HANA ↔ AMI head-end)", 3)
 h, rows = tab(SX_T, "4. Mapping of Each Current Flow")
 D.table([h[0], h[2], h[3], h[5]], [(r[0], r[2], r[3], r[5]) for r in rows], [1.6, 1.8, 2.2, 1.4], size=7.0)
