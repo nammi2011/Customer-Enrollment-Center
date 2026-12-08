@@ -155,10 +155,10 @@ figure_landscape(
 figure_landscape(
     TOBE_PNG, "Utility Client – TO-BE application landscape (SAP cloud, Clean Core)",
     [(1, 30, "Customer channels", ["New IVR and contact centre", "Customer portal and app (SEW)", "E-mail, chat, walk-in"], 0),
-     (34, 30, "SAP BTP services", ["Identity Authentication, Work Zone", "Build Process Automation", "AI Units (Joule)"], 2),
+     (34, 30, "SAP BTP services", ["Cloud Identity Services", "SAP Build (Work Zone, process automation)", "AI Units (Joule)"], 2),
      (91, 38, "Analytics and ALM", ["S/4 embedded analytics (CDS)", "Enterprise reporting: decision open", "ALM tool: decision open"], 0)],
     [(1, 38, "SAP Service Cloud V2", ["+ Add-On for Utilities", "Agent desktop, cases, routing", "Knowledge, e-mail, chat", "Guided moves, financials", "Collections, deposits"], 1, GR),
-     (46, 38, "SAP Integration Suite", ["Cloud Integration (3 tenants)", "SAP-delivered packages", "API Management, JMS queues", "Cloud Connector", "Monitoring and alerting"], 2, "white"),
+     (46, 38, "SAP Integration Suite", ["Cloud Integration (3 tenants, BTP credits)", "SAP-delivered packages", "API Management, JMS queues", "Cloud Connector", "Monitoring and alerting"], 2, "white"),
      (91, 38, "SAP S/4HANA Utilities", ["Private cloud, converted from ECC", "Billing, FI-CA, collections", "Device mgmt, meter reading", "AMI integration (standard)", "S/4HANA Service, PM, MM, FI"], 3, "white")],
     ("External and retained systems – all through SAP Integration Suite", ["AMI head-end (operational tier) · Field mobility · CMMS · GIS · Fleet · Portal, IVR and payments · Payment plans · Bank",
                                                                            "City finance · Print provider · Address service · Third-party jurisdictions · KPI reporting"]),
@@ -223,28 +223,36 @@ D.h("2.1 Risks and open decisions", 2)
 h, rows = tab(SD_T, "11. Risks")
 D.table(h, rows, [0.3, 1.6, 1.6, 2.5, 1.0], size=7.2)
 D.table(["#", "Open landscape decision", "Options"], [
-    ("L1", "Enterprise reporting after BW 7.4", "Retain BW, move to BW/4HANA, or adopt SAP Datasphere / Analytics Cloud – deferred in the current scope"),
+    ("L1", "Enterprise reporting after BW 7.4", "Retain BW, move to BW/4HANA, or adopt SAP Datasphere / Analytics Cloud (25 Analytics Cloud users and HANA Cloud are on the latest Bill of Materials) – deferred in the current scope"),
     ("L2", "Application lifecycle management after Solution Manager 7.2", "SAP Cloud ALM or Solution Manager – to confirm"),
-    ("L3", "Event-driven integration", "SAP Event Mesh is not licensed; asynchronous flows use Cloud Integration JMS queues and can move to Event Mesh later"),
+    ("L3", "Event-driven integration", "The Event Mesh capability comes with Integration Suite (entitlement to confirm under the BTP Enterprise Agreement); Advanced Event Mesh is not licensed. Asynchronous flows use Cloud Integration JMS queues and can move to Event Mesh later"),
     ("L4", "Zoom Contact Center / IVR", "Named in the SOW. Zoom-delivered adapter (none found), Synqed connector from the Zoom Marketplace (A′) or the D8 build (Smart Embed + Integration Suite) – decided by ZQ01, ZQ17 and ZQ18; all open questions in section 4.4"),
 ], [0.4, 2.6, 4.0], size=7.6)
 D.h("2.2 Assumptions", 2)
 for t in ["S/4HANA Utilities is reached by conversion from the current ECC system and runs in SAP's private cloud.",
-          "SAP Integration Suite (three tenants) is the only integration platform after go-live; SAP PI 7.5 is retired.",
+          "SAP Integration Suite (three tenants: development, test, production), paid from the SAP BTP Enterprise Agreement cloud credits, is the only integration platform after go-live; SAP PI 7.5 is retired.",
           "External partners provide test and production endpoints in time for integration testing.",
           "Interval (hourly) AMI data stays in the AMI head-end; SAP holds register reads, events and commands."]:
     D.bullet(t)
 D.h("2.3 Dependencies", 2)
 D.table(["Dependency", "Needed for"], [
     ("S/4HANA conversion (CVI, custom code adaptation, simplification items)", "Every TO-BE SAP application"),
-    ("BTP subaccounts: Integration Suite, Identity Authentication, Work Zone", "Integration and single sign-on"),
+    ("SAP BTP Enterprise Agreement credits sized for Integration Suite; BTP subaccounts: Integration Suite, Cloud Identity Services, SAP Build", "Integration, single sign-on and approvals"),
     ("Cloud Connector and certificates to S/4HANA and partners", "All TO-BE interfaces"),
     ("Partner API contracts (AMI head-end, portal, payment plans, CMMS)", "Re-platformed and replaced interfaces"),
     ("Zoom Contact Center connector for Service Cloud V2 (or D8), IVR call-flow design and Zoom test tenant (ZQ01, ZQ05, ZQ14)", "Service Cloud V2 telephony integration and IVR self-service"),
 ], [3.6, 3.4], size=8)
 D.h("2.4 Constraints", 2)
 for t in ["Clean Core: no modifications to SAP code or SAP-delivered integration content.",
-          "Licensed volumes: Integration Suite 51 × 10,000 messages a month; Service Cloud V2 for 50 users.",
+          "Licensed volumes (latest Bill of Materials, term 31 March 2026 – 31 March 2027): Service Cloud V2 and the utilities add-on for 50 users each; "
+          "a second 'SAP Service Cloud' line of 50 users is to be clarified (possible duplicate).",
+          "Integration Suite has no named subscription on the latest Bill of Materials: tenants and messages are consumed from the SAP BTP Enterprise Agreement cloud credits. "
+          "Unused credits expire at the end of each credit period and overage is billed at list price, so the credit value must cover three tenants and the message volume. "
+          "Messages of unmodified SAP-delivered SAP-to-SAP flows are not counted; edited, extension and custom flows are.",
+          "SAP Build replaces the separate Build Work Zone and Build Process Automation subscriptions: 458 base, 136 premium and 11 developer users, runtime 6,650 (unit to confirm). "
+          "Approvers of any approval workflow must hold an SAP Build user.",
+          "AI Units: 50 on the latest Bill of Materials (5,000 units a year if blocks of 100, down from 7,500) – premium AI features (Joule, case summaries) draw from this pool.",
+          "S/4HANA Cloud Private Edition: 136 full use equivalents; utilities: 130,000 points of delivery. WalkMe: 100 active users each for SAP CX and S/4HANA.",
           "Service Cloud V2 Add-On for Utilities limits stated by SAP (for example, the move wizard shows division categories 01, 02, 03 and 91 only).",
           "No principal propagation in the Service Cloud V2 utilities integration: S/4 changes post under a technical user and are audited."]:
     D.bullet(t)
@@ -313,10 +321,10 @@ D.table(["Application", "TO-BE role", "Replaces"], [
     ("SAP S/4HANA Utilities (private cloud)", "Utilities core: customer, contract, device, meter reading, billing, FI-CA, collections, AMI integration framework, BRFplus rules, BPEM", "SAP ERP 6.0 IS-U / CCS, EDM"),
     ("SAP S/4HANA – logistics and finance", "S/4HANA Service (maintenance service orders), PM, MM, QM, finance", "ECC PM / CS, MM, QM, FI / CO"),
     ("SAP Service Cloud V2 + Add-On for Utilities", "Agent desktop, interactions, cases, routing, knowledge, e-mail and chat, guided moves, financials", "SAP CRM 7.0 Interaction Center"),
-    ("SAP Integration Suite", "Single integration hub: Cloud Integration, API Management, Cloud Connector, JMS queues, monitoring", "SAP PI 7.5, point-to-point links, SFTP scripts"),
-    ("SAP Identity Authentication, Build Work Zone", "Single sign-on federated to the client directory; launchpad for SCv2 and S/4 apps", "Local SAP logons"),
-    ("SAP Build Process Automation", "Approval workflows where S/4 flexible workflow does not cover the need", "Custom workflows"),
-    ("SAP AI Units (Joule, generative AI)", "Case summaries, e-mail drafts, consumption summaries", "–"),
+    ("SAP Integration Suite", "Single integration hub: Cloud Integration, API Management, Cloud Connector, JMS queues, monitoring – consumed from the BTP Enterprise Agreement credits", "SAP PI 7.5, point-to-point links, SFTP scripts"),
+    ("SAP Cloud Identity Services, SAP Build Work Zone", "Single sign-on federated to the client directory; launchpad for SCv2 and S/4 apps (SAP Build users)", "Local SAP logons"),
+    ("SAP Build (process automation)", "Approval workflows where S/4 flexible workflow does not cover the need (SAP Build users and runtime)", "Custom workflows"),
+    ("SAP AI Units (Joule, generative AI)", "Case summaries, e-mail drafts, consumption summaries (50 AI Units on the latest Bill of Materials)", "–"),
     ("Analytics", "S/4 embedded analytics (CDS) and SCv2 analytics; enterprise reporting platform is an open decision (L1)", "SAP BW 7.4 (to be decided)"),
     ("Application lifecycle management", "Open decision (L2): SAP Cloud ALM or Solution Manager", "Solution Manager 7.2 (to be decided)"),
 ], [2.0, 3.4, 1.6], size=7.4)
@@ -332,7 +340,13 @@ D.table(["Application", "TO-BE status"], [
     ("Custom AMI programs (≈ 37)", "Retired; replaced by S/4HANA standard AMI framework and services"),
 ], [2.4, 4.6], size=7.6)
 D.h("4.4 TO-BE integration", 2)
+BOM_FIX = [  # licence statements in the Solution Design v1.1 text, restated for the latest Bill of Materials
+    ("51 × 10,000 messages a month licensed.", "tenants and messages consumed from the SAP BTP Enterprise Agreement cloud credits (latest Bill of Materials)."),
+    ("SAP Event Mesh is not in the Bill of Materials, so", "Advanced Event Mesh is not licensed and the Event Mesh capability of Integration Suite is still to be confirmed, so"),
+]
 for t in txt(SD_X, "8.1 Integration principles"):
+    for a_, b_ in BOM_FIX:
+        t = t.replace(a_, b_)
     D.bullet(t)
 h, rows = tab(SD_T, "8.5 S/4HANA")
 D.body("Every external system and its TO-BE integration pattern:")
@@ -450,7 +464,7 @@ D.table(["SAP product", "Used for"], [
     ("SAP S/4HANA Service, PM, MM, QM, FI / CO", "Service orders, maintenance, materials, quality, finance"),
     ("SAP Service Cloud V2 + Add-On for Utilities", "Front office for customer service and the contact centre"),
     ("SAP Integration Suite", "All integrations"),
-    ("SAP BTP: Identity Authentication, Build Work Zone, Build Process Automation, AI Units", "Identity, launchpad, approvals, AI"),
+    ("SAP BTP (Enterprise Agreement): Cloud Identity Services, SAP Build (Work Zone, process automation), AI Units", "Identity, launchpad, approvals, AI"),
 ], [2.6, 4.4], size=8)
 
 D.h("Document Control")
