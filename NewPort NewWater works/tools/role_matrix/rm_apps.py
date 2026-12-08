@@ -76,3 +76,54 @@ def app_rows(RS, order):
             roles = {c: v for c, v in acc.items()} if ty == "Business" else {"ADM": "A"}
             out.append((n, t, a, fid, ty, chk, roles))
     return out, noapp, X
+
+# ---------------------------------------------------------------- v1.4 – Contract Account tab visibility per role
+EXTRA.append(("BALRT", "Business Alerts", "sap.crm.service.businessAlertsService", "CA",
+              "Read wherever the role has Contract Account – Exceptions tab (BPEM cases from S/4HANA) on contract account and premise."))
+
+LAYOUTS = [  # id, page layout name, roles, purpose
+    ("L1", "ZUC_CA_AGENT", ["CCC"], "Contact centre agent – payment arrangements and cases, bank data read-only, no exceptions"),
+    ("L2", "ZUC_CA_BILLING_COLL", ["CCS", "SUP", "DIG", "RSO"], "Billing & collections, supervisors and digital support – all tabs"),
+    ("L3", "ZUC_CA_BUSINESS_DESK", ["BCS", "BCA", "BCM", "FE", "CR", "RA", "TM"], "Commercial desk and engineering roles – overview, financials, cases and locks (read)"),
+    ("L4", "ZUC_CA_READ_ONLY", ["PMS", "PMA", "IQP"], "Read-only roles – overview, financials and cases"),
+    ("STD", "SAP standard (no rule)", ["ADM"], "Administrator – standard layout with every tab"),
+]
+# tab, service key behind it, layouts that show it, cap (max access shown in the layout, None = service access)
+TABS = [
+    ("Central", "CA", {"L1", "L2", "L3", "L4", "STD"}, None, "Overview cards: Open Items (Make Payments), Payment Plan, Installment Plan, Promise to Pay"),
+    ("Payment Arrangement", "COL", {"L1", "L2", "STD"}, None, "Installment plan, promise to pay, budget billing / payment plan"),
+    ("Financials", "FIN", {"L1", "L2", "L3", "L4", "STD"}, None, "Open items, invoices, payments, one-time payment, deferral"),
+    ("Exceptions", "BALRT", {"L2", "STD"}, None, "BPEM / external alerts from S/4HANA"),
+    ("Cases", "CASE", {"L1", "L2", "L3", "L4", "STD"}, None, "Cases linked to the contract account"),
+    ("Locks", "CA", {"L1", "L2", "L3", "STD"}, {"L3": "R"}, "Invoicing, dunning and payment locks"),
+    ("Bank Data", "CA", {"L1", "L2", "STD"}, {"L1": "R"}, "Bank accounts and payment cards (sensitive – control by service access, not only by layout)"),
+]
+CARDS = [  # Central card, shown in layouts, action needs
+    ("Open Items – Make Payments", {"L1", "L2", "STD"}, "Financials W"),
+    ("Payment Plan (+)", {"L1", "L2", "STD"}, "Contract Account W"),
+    ("Installment Plan (+)", {"L1", "L2", "STD"}, "Contract Account + Collections W"),
+    ("Promise to Pay (+)", {"L1", "L2", "STD"}, "Collections W"),
+]
+
+def layout_of(code):
+    return next(l for l in LAYOUTS if code in l[2])
+
+def tab_matrix(RS):
+    X = extra_services(RS)
+    acc = lambda key, code: (RS.get(key) or X.get(key) or {}).get(code, "")
+    out = []
+    for tab, key, shown, cap, what in TABS:
+        row = {}
+        for code in D.CODES:
+            lid = layout_of(code)[0]
+            a = acc(key, code)
+            if lid not in shown:
+                row[code] = "–"
+            elif not a:
+                row[code] = "no svc"
+            else:
+                row[code] = (cap or {}).get(lid, a) if a != "A" else "A"
+                if row[code] == "R" and a == "W" and cap and lid in cap:
+                    row[code] = "R*"
+        out.append((tab, key, what, row))
+    return out
