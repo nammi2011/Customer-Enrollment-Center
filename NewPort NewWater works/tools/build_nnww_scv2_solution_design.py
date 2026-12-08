@@ -452,6 +452,43 @@ for txt in [
 ]:
     bullet(txt)
 
+doc.add_heading("6.3 Extensibility scope (RFP traceability)", 2)
+body("The RFP does not list SCv2 extensions; it sets the rules for them. Waterworks requires a clean core that 'must prioritize standardization and efficiency over replicating current ECC customizations', with SAP BTP for necessary extensions (Attachment A §2). The SCv2 extensibility scope is therefore: standard Utilities add-on and configuration first; inside SCv2 only key-user / low-code extensibility; code side-by-side on BTP; business rules in S/4HANA so that SCv2, the SEW portal and the IVR share them.")
+doc.add_heading("RFP requirements that shape extensibility", 3)
+table(["Source", "Requirement", "Consequence for SCv2 extensibility"], [
+    ["RFP §1.1; Att. A §2", "Clean core; minimise customisation; SAP BTP for necessary extensions; standardisation over replicating ECC customisations", "In-app key-user tools only (fields, code lists, layouts, light custom logic, mashups, custom services); code on BTP; rules in S/4 (BRFplus)"],
+    ["RFP §2.2.2", "Custom Code Rationalisation Plan – a disposition for every custom object", "97 CRM objects dispositioned (CRM Developments Inventory v2.0): 65 (67%) need no code; only the remainder becomes extensions"],
+    ["RFP §2.2.3", "Continuity of customer service, billing and collections", "Standard SCv2 Utilities processes (§4–5); extensions only close gaps"],
+    ["RFP §2.2.3", "SEW portal via APIs; review all integrations (GIS, payment processors, MDM, finance)", "Side-by-side on Integration Suite / API Management – not inside SCv2 (SC-I06, §8)"],
+    ["Att. A §1.5", "New interface between the new phone system / IVR and SAP; IVR payment arrangements; PromisePay", "CTI widget (SC-I01), IVR self-service APIs (SC-I02), PromisePay flows (§8.5)"],
+    ["Att. A §2", "Use granular AMI data; integrate IVR technology", "Standard AMI on the premise; mashup or API only if more detail is needed"],
+    ["RFP §2.2.7", "Least privilege, segregation of duties, security review of all custom developments", "Role-based page layouts, code-list restrictions and field-attribute overrides; security review of every extension (§9)"],
+    ["City IT Standards", "ESRI ArcGIS, Power BI, Laserfiche, Active Directory", "GIS mashup; Power BI / CDS analytics (SC-R01); document mashup if needed; SSO via IAS federated to City AD (configuration)"],
+], [1.25, 2.6, 3.15], size=7.4)
+doc.add_heading("Extensibility scope by tool", 3)
+table(["Layer", "Tool", "NNWW scope", "Ref."], [
+    ["SCv2 in-app", "Extension fields and S/4 mappings", "NNWW fields on customer, premise, contract account and case, mapped via Cloud Integration exits; number fixed in the fit-to-standard workshops", "SC-X03"],
+    ["SCv2 in-app", "Custom code lists, code-list restrictions", "Case categories / reasons per case type (from the CRM interaction reasons), complaint sub-reasons; values restricted by case type and role", "Config"],
+    ["SCv2 in-app", "Page layouts and assignment rules", "Four contract account layouts (agent, billing & collections, business desk, read-only); same approach for case, premise and customer", "Role matrix 5.7–5.9"],
+    ["SCv2 in-app", "Custom logic (validations / determinations)", "Light only – mandatory fields per case type, save checks; move, order and deposit rules stay in S/4 BRFplus", "SC-E01/E02 in S/4"],
+    ["SCv2 in-app", "Mashups", "S/4 deep links and Work Zone apps (BPEM, owner allocation), agent card-payment page (SEW hosted page, no card data in SCv2), ESRI GIS / outage map, Zoom panel if no adapter", "SC-X02, SC-F01"],
+    ["SCv2 in-app", "Custom services", "Letter request service; review the three tenant custom services (ContractAccount, CreatePremises, CreateTMD)", "SC-X01"],
+    ["SCv2 in-app", "CTI widget framework", "Softphone, screen-pop on ANI, IVR-authenticated context", "SC-I01"],
+    ["SCv2 in-app", "Language adaptation; analytics", "Utility terminology (Residential / Commercial Customer), Spanish if required; front-office stories, Power BI via S/4 CDS", "Config, SC-R01"],
+    ["SAP BTP", "Integration Suite / API Management", "IVR self-service APIs, SEW portal APIs, S/4 events to cases, service-order extension flows, address validation, PromisePay and Clevest flows", "SC-I02–I06"],
+    ["SAP BTP", "SAP Build process automation or S/4 flexible workflow", "Charge / credit / refund approvals", "SC-W01"],
+    ["SAP BTP (later)", "Address type-ahead extension", "City Esri address locator (risk 13)", "Risk 13"],
+    ["S/4HANA (not SCv2)", "BRFplus, released enhancement points, code lists", "Move service-order determination, move validations, sewer / solid-waste divisions, extra meter-reading reasons", "SC-E01, E02, E04, E05"],
+], [0.95, 1.6, 3.55, 0.9], size=7.4)
+doc.add_heading("Guardrails and open points", 3)
+for lead, txt in [
+    ("Not in scope.", "No rebuild of CRM Web UI customisations or custom UI5 apps inside SCv2 without an approved gap; no business rules in SCv2 custom logic that the portal or IVR also need; no card data in SCv2."),
+    ("Transport.", "Custom logic and language adaptations are not transported by Change Project – keep them few and scripted per tenant."),
+    ("Governance.", "Every extension gets a security review (RFP §2.2.7) and is listed in the clean-core monitoring (RFP §2.2.2)."),
+    ("Open points that size the scope.", "Number of NNWW extension fields (SC-X03); Zoom certified adapter vs CTI widget work; Esri locator and Data Quality Management licence (IR17 / IR23); Laserfiche document mashup; future of the tenant custom services."),
+]:
+    bullet(txt, bold_lead=lead)
+
 # ============================================================== 7 reuse
 page_break()
 doc.add_heading("7. Existing Code: Reuse and Retirement", 1)
