@@ -32,7 +32,7 @@ SP = load("build_nnww_scv2_sprint_plan.py", "# ---------------------------------
 TS = load("build_nnww_scv2_test_strategy.py", "\n# ================================================================== document\n")
 BrandedDoc, SC, PROC, sweeks = SP["BrandedDoc"], SP["SC"], SP["PROC"], SP["sweeks"]
 E2E = {e[0]: e for e in TS["E2E"]}
-OUT = os.path.join(SC, "NNWW_SCv2_End_User_Training_Plan_v1.0.docx")
+OUT = os.path.join(SC, "NNWW_SCv2_End_User_Training_Plan_v1.1.docx")
 OUT_X = os.path.join(SC, "NNWW_SCv2_Training_Tracker_v1.0.xlsx")
 FIG = os.path.join(SC, "figures_scv2", "fig_training_timeline.png")
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
@@ -175,10 +175,10 @@ ax.set_title("End-user training timeline (Sprints 16–26)", fontsize=11, fontwe
 fig.savefig(FIG, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 End-User Training Plan", f"v1.0  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 End-User Training Plan", f"v1.1  |  {DATE}")
 D.title("End-User Training Plan – SAP Service Cloud V2", "Audiences, curriculum, session schedule, environment, materials and readiness",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Training plan aligned with Workshop Plan, Deploy plan and Security & Roles Design", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Training plan aligned with Workshop Plan, Deploy plan and Security & Roles Design", DATE, "Nammiai"], ["1.1", "Section 7.1 WalkMe digital adoption scope (RFP §2.2.6, BOM WalkMe lines)", "2026-12-08", "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 
 D.h("1. Purpose and Scope", 1)
 D.body("This plan prepares every NNWW user of SAP Service Cloud V2 to work confidently from go-live. It defines who is trained, on what, when, where and how readiness is measured. It covers end users of the seven business roles and the business administrators; IT and integration administrators are trained through knowledge transfer in hypercare.")
@@ -197,7 +197,7 @@ D.table(["Element", "Design"], [
     ["Train-the-trainer", "Integrator trainers certify [2] NNWW super-users per role area in Sprints 20–21; super-users deliver end-user classes"],
     ["Classroom, hands-on", f"Max {CLASS_MAX} learners per class; each learner has a training user in the training tenant; exercises follow real NNWW scenarios"],
     ["E-learning", "M00 introduction and navigation before the first class (30–60 min, self-paced)"],
-    ["WalkMe in-app guidance", "Guided flows for moves, payment arrangements, cases and service orders (licensed); available in training and production"],
+    ["WalkMe in-app guidance", "WalkMe Premium for SAP CX (100 active users, BOM 8019548): guided flows, field tips, release ShoutOuts and adoption analytics in training and production – scope in 7.1"],
     ["Validators first", f"{VALIDATORS} validators trained in Sprint 21 so they can start the parallel run in Sprint 22 and act as floor support at go-live"],
     ["Role-based", "Each role takes only its modules (role matrix §4); supervisors also take the supervision module"],
     ["Reinforcement", "Quick reference cards, knowledge-base articles, floor walkers in go-live week, refresher in week 4 of hypercare"],
@@ -257,10 +257,26 @@ D.table(["Material", "Content", "Owner", "Ready by"], [
     ["Participant workbook", "Step-by-step exercises per module (based on E2E scenarios)", "Integrator trainer", "S20"],
     ["Quick reference cards", "One page per top process (moves, arrangements, cases, service orders, payments)", "Change lead", "S21"],
     ["E-learning M00", "Programme intro and navigation", "Change lead", "S21"],
-    ["WalkMe flows", "In-app guidance for the top processes", "WalkMe author", "S21"],
+    ["WalkMe flows", "Smart Walk-Thrus, SmartTips, ShoutOuts and Resource Center for the top processes (7.1)", "WalkMe author", "S21"],
     ["Assessments", "Practical task + 10-question quiz per role (pass ≥ [80] %)", "Integrator trainer", "S21"],
     ["Knowledge-base articles", "How-to articles linked from the agent desktop", "NNWW super-users", "S23"],
 ], [1.5, 3.0, 1.4, 1.1], size=7.8)
+
+D.h("7.1 WalkMe digital adoption (scope)", 2)
+D.body("The RFP does not name WalkMe; the scope follows from RFP §2.2.6 (staff 'continuously trained as the environment and systems evolve', ongoing training, refreshers and user adoption support, change effectiveness measured and reported), the training deliverables (§2.1) and knowledge transfer (§2.2.9). The Bill of Materials licenses WalkMe Premium for SAP CX solutions (8019548, 100 active users) for the SCv2 front office and WalkMe Premium for SAP S/4HANA Private (8019676, 100 active users) for the back office, which is outside this plan.")
+D.table(["Area", "SCv2 WalkMe scope"], [
+    ["Content type", "Tenant set to SAP-Provided today (test). For go-live import the SAP content into NNWW's WalkMe system and switch to Custom Content so flows follow NNWW processes and SOPs – decision before S20; no tenant change until decided"],
+    ["Smart Walk-Thrus", "Move-in / move-out / transfer; payment arrangement, promise to pay and budget billing; one-time payment via the SEW hosted page; bill inquiry and high-bill case by case type; create customer with the right BP role and address fields; locks, bank data and BPEM exceptions"],
+    ["SmartTips", "Mandatory address fields (Street, House No., City, Postal Code, Region), case category per case type, Contract Partner as default role"],
+    ["ShoutOuts", "Go-live day messages; change notes for each quarterly SAP release and late fixes after UAT"],
+    ["Resource Center", "Links to the NNWW SOPs, quick reference cards and knowledge-base articles from inside SCv2"],
+    ["Segmentation", "Content targeted by business role / page layout (agent, billing & collections, business desk, read-only – Business Role Matrix 5.7)"],
+    ["Analytics", "Adoption and drop-off reports per flow for hypercare and for the change-effectiveness reporting in RFP §2.2.6"],
+    ["Not in scope", "WalkMe supports, not replaces, classroom training; no automation of data entry in financial steps; S/4HANA WalkMe is owned by the back-office stream"],
+    ["Technical", "WalkMe domains in System Settings > Content Security Policy; WalkMe SSO; usage analytics included in the privacy review (RFP §2.2.7)"],
+    ["Ownership", "Integrator WalkMe author builds the first flows (after UAT, ready S21); NNWW change lead and super-users trained as WalkMe editors and maintain content after hypercare"],
+    ["Decisions", "Custom vs SAP-provided content; who the 100 CX users are (SCv2 50 + second SAP Service Cloud line 50?); content owner; Spanish content"],
+], [1.5, 5.5], size=7.8)
 
 D.h("8. Evaluation and Readiness", 1)
 D.table(["Level", "Measure", "Target"], [

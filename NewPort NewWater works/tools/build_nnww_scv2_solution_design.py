@@ -489,6 +489,32 @@ for lead, txt in [
 ]:
     bullet(txt, bold_lead=lead)
 
+doc.add_heading("6.4 Digital adoption (WalkMe)", 2)
+body("WalkMe is not named in the RFP; it serves RFP §2.2.6 (continuous training, refreshers, user adoption support, measured change effectiveness) and is licensed on the Bill of Materials: WalkMe Premium for SAP CX solutions (8019548, 100 active users) for SCv2 and WalkMe Premium for SAP S/4HANA Private (8019676, 100 active users) for the back office. Activated in the tenant under System Settings > System Preferences > WalkMe with content type SAP-Provided.")
+for lead, txt in [
+    ("Scope.", "Custom Content for go-live (SAP content imported into NNWW's WalkMe system and adapted): walk-throughs for moves, payment arrangements, one-time payment, bill inquiry cases, customer creation with BP role and address, locks, bank data and BPEM; SmartTips on mandatory fields; ShoutOuts for go-live and quarterly releases; Resource Center with the SOPs; content segmented by business role / page layout; adoption analytics."),
+    ("Design impact.", "No SCv2 extension needed – WalkMe overlays the standard screens, so content is built after UAT when page layouts are stable. WalkMe domains are added to the Content Security Policy; usage analytics go through the privacy review (§9)."),
+    ("Open points.", "Content type decision; who the 100 CX users are against 50 SCv2 users (second 'SAP Service Cloud' line, risk 7); content ownership after hypercare; Spanish content. Detail in the End-User Training Plan v1.1, section 7.1."),
+]:
+    bullet(txt, bold_lead=lead)
+
+doc.add_heading("6.5 Analytics scope", 2)
+body("RFP §1.1 lists reporting / analytics in scope and RFP §2.2.3 asks for improved analytics; Attachment A retires BW 7.4 and the CRM reports #214, #378, #379 and #383. The City IT Standards name Power BI, and the Bill of Materials carries SAP Analytics Cloud (20 + 5 users). Analytics is split into three layers so that each KPI is reported where its data lives; detail in FS SC-R01 Front-Office Analytics.")
+table(["Layer", "Content", "NNWW scope", "Ref."], [
+    ["SCv2 embedded analytics (SAC)", "SAP standard stories in the tenant: Agents Performance, Case Escalation, Case Insights, Service consumption, SLA Compliance, Time Log", "Reference only – unassigned from business roles once the NNWW copies are live; Service consumption for the Administrator (licence use)", "Tenant"],
+    ["SCv2 embedded analytics (SAC)", "NNWW stories (copies of the standard stories with NNWW case types, teams and channels)", "R01 Case insights, R02 SLA compliance, R03 Agent performance, R04 Escalations, R06 Repeat contacts (3+ cases in 30 days). Built in the new story format (ODE); classic stories are deprecated and not copied", "SC-R01"],
+    ["SCv2 embedded analytics (SAC)", "Design Widgets / Widget Models", "KPI cards on the home page and agent desktop: my open cases, SLA at risk, team backlog", "SC-R01"],
+    ["SCv2 administration", "Assign / Unassign Roles; SSO Configuration for SAC; SAC User Replication Failures", "Stories assigned per business role (role matrix 5.11); SSO set up once; replication failures checked in the operations runbook", "Role matrix"],
+    ["S/4HANA (CDS / Fiori)", "Released CDS views and Fiori analytical apps", "R05 move-in / move-out statistics by channel (agent, SEW portal, mass) replacing #378, #379, #383; financials, collections, dunning, write-off and AMI consumption analytics stay in S/4", "SC-R01"],
+    ["Enterprise", "SAC enterprise (BOM 20 + 5) or Power BI (City standard)", "Management dashboards combining SCv2 and S/4 data; Power BI reads S/4 CDS via OData and SCv2 via APIs / data export", "Decision"],
+], [1.35, 2.0, 2.85, 0.8], size=7.4)
+for lead, txt in [
+    ("Not in scope.", "No 1:1 rebuild of BW or CRM reports – operational lists use SCv2 list views and saved queries; telephony KPIs (handle time, abandon rate, service level) come from Zoom Contact Center analytics; Customer Alert Count (#214) is replaced by business alerts on the premise and contract account."),
+    ("Design impact.", "No SCv2 extension; stories and widgets are key-user content, built after UAT when case types and teams are stable, and moved with the Change Project where supported. Story access follows business roles, so analytics adds no new authorisation concept."),
+    ("Open points.", "SAC enterprise or Power BI for management dashboards; story-to-role assignment sign-off; whether and where to combine Zoom telephony KPIs with case KPIs; owner of KPI definitions and targets."),
+]:
+    bullet(txt, bold_lead=lead)
+
 # ============================================================== 7 reuse
 page_break()
 doc.add_heading("7. Existing Code: Reuse and Retirement", 1)

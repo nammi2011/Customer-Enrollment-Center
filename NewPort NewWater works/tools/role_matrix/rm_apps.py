@@ -212,3 +212,41 @@ EXT_SCOPE_DECISIONS = [
     ("EXT-D06", "CTI for CP&S Digital Support (DIG) and RSO?", "Only if they take calls in SCv2"),
     ("EXT-D07", "Approver role and thresholds for charges, credits and refunds", "Supervisor (SUP) approves; thresholds from the information request (credit / refund approval table)"),
 ]
+
+# ---------------------------------------------------------------- v1.9 – Analytics scope (Solution Design 6.5): story / widget × role
+_BUS = "Analytics (sap.crm.service.analyticsBusinessUserStoriesService, Read)"
+ANALYTICS = [  # story or widget, ref, service, marks, note
+    ("R01 Case insights (NNWW copy of Case Insights)", "SC-R01", _BUS,
+     _marks(codes={"CCS": "✓", "SUP": "✓", "BCM": "✓", "PMS": "✓", "BCS": "?", "RSO": "?"}), "Volumes by case type, channel, team; BCS / RSO on decision (ANA-D02)"),
+    ("R02 SLA compliance (copy of SLA Compliance)", "SC-R01", _BUS,
+     _marks(codes={"CCS": "✓", "SUP": "✓", "BCM": "✓"}), "SLA per case type and priority"),
+    ("R03 Agent performance (copy of Agents Performance)", "SC-R01", _BUS,
+     _marks(codes={"CCS": "✓", "SUP": "✓", "BCM": "?"}), "Individual performance – supervisors only; BCM on decision (ANA-D03)"),
+    ("R04 Escalations (copy of Case Escalation)", "SC-R01", _BUS,
+     _marks(codes={"CCS": "✓", "SUP": "✓", "BCM": "✓"}), "Escalated and overdue cases"),
+    ("R06 Repeat contacts (3+ cases in 30 days)", "SC-R01", _BUS,
+     _marks(codes={"CCS": "✓", "SUP": "✓", "BCM": "✓", "PMS": "✓"}), "First-contact resolution proxy; input to process improvement"),
+    ("Time Log (SAP standard)", "Tenant", _BUS,
+     _marks(codes={"SUP": "?"}), "Only if time recording on cases is used (ANA-D04)"),
+    ("Service consumption (SAP standard)", "Tenant", "Admin story",
+     _marks(), "Licence and service use – administrator only"),
+    ("Other SAP standard stories (Agents Performance, Case Escalation, Case Insights, SLA Compliance)", "Tenant", _BUS,
+     _marks(), "Kept for reference; unassigned from business roles once the NNWW copies are live (no duplicate KPIs)"),
+    ("Widget – My open cases", "SC-R01", _BUS,
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓"}), "Home page / agent desktop card for every case-working role"),
+    ("Widget – SLA at risk", "SC-R01", _BUS,
+     _marks({"CC": "✓", "BC": "✓"}, {"BCS": "✓"}), "Own and team cases close to the SLA breach"),
+    ("Widget – Team backlog", "SC-R01", _BUS,
+     _marks(codes={"CCS": "✓", "SUP": "✓", "BCM": "✓", "BCS": "✓"}), "Open cases by team and age"),
+    ("Story design (Design Stories, Design Widgets, Widget Models)", "SC-R01", "Analytics - User Story Service (admin)",
+     _marks(codes={"CCS": "D"}), "D = designs; CCS is the BI super user (ANA-D01); built in the new story format (ODE), not classic"),
+    ("R05 Move-in / move-out statistics", "SC-R01", "None in SCv2 – S/4 CDS / Fiori (S/4 role)",
+     _marks(adm=""), "Replaces CRM #378, #379, #383; users need an S/4 analytics role"),
+]
+ANA_DECISIONS = [
+    ("ANA-D01", "Who designs stories and widgets in production (administrator only, or the CCC BI super user CCS too)?", "Design in the test tenant by the integrator and CCS; administrator moves them; CCS gets the design service"),
+    ("ANA-D02", "Case insights for the business desk super users (BCS) and RSO?", "Only if they own case queues in SCv2; otherwise the team-backlog widget is enough"),
+    ("ANA-D03", "Agent performance for BCD management (BCM)?", "No by default (individual data); team-level KPIs through R01 / R02"),
+    ("ANA-D04", "Is time recording used on cases (Time Log story)?", "Decide in the case workshop; assign Time Log to SUP only if yes"),
+    ("ANA-D05", "Management dashboards: SAC enterprise (BOM 20 + 5) or Power BI?", "Outside SCv2 roles; decide with City IT (Solution Design 6.5)"),
+]

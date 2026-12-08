@@ -34,6 +34,10 @@ CTD = load("build_nnww_scv2_conversion_tdd.py", "# =============================
 BrandedDoc = GEN["I"]["BrandedDoc"]
 SC = GEN["I"]["OUTDIR"].rsplit(os.sep, 1)[0]            # .../Solution Design/Service Cloud
 TDDIR, FSDIR = os.path.join(SC, "Technical Designs"), os.path.join(SC, "Functional Specifications")
+if not glob.glob(os.path.join(FSDIR, "FS SC-*.docx")):  # specs moved to 'Gap Designs FDD-TDD' (FS in the folder, TDD in its 'Technical Designs' subfolder)
+    FSDIR = os.path.join(SC, "Gap Designs FDD-TDD")
+if not glob.glob(os.path.join(TDDIR, "TDD SC-*.docx")):
+    TDDIR = os.path.join(SC, "Gap Designs FDD-TDD", "Technical Designs")
 OUT = os.path.join(SC, "NNWW_SCv2_Technical_Design_Index_v1.0.docx")
 OUT_X = os.path.join(SC, "NNWW_SCv2_Development_Design_Register_v1.0.xlsx")
 
