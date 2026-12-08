@@ -169,3 +169,46 @@ EXT_DECISIONS = [
     ("EXT-D03", "Field editability by role: use 'Allow Override by Business Role' or separate page layouts?", "Override by role for single fields; layouts for tabs and actions"),
     ("EXT-D04", "Label changes (Commercial / Residential Customer) and Spanish texts", "Agree the terminology list before UAT; re-import per tenant"),
 ]
+
+# ---------------------------------------------------------------- v1.8 – Extensibility scope (Solution Design 6.3) and role impact
+_G = {"CC": ["CCC"], "BC": ["CCS", "SUP", "DIG", "RSO"], "BD": ["BCS", "BCA", "BCM", "FE", "CR", "RA", "TM"], "RO": ["PMS", "PMA", "IQP"]}
+def _marks(groups=None, codes=None, adm="A"):
+    m = {"ADM": adm}
+    for g, v in (groups or {}).items():
+        for c in _G[g]:
+            m[c] = v
+    m.update(codes or {})
+    return m
+EXT_SCOPE = [  # item, SD ref, services the business roles need, marks, note
+    ("Extension fields and S/4 mappings", "SC-X03", "None extra – shown through the entity services (customer, premise, contract account, case)",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓", "RO": "R"}), "Editability by role via 'Allow Override by Business Role' (EXT-D03)"),
+    ("Custom code lists and code-list restrictions", "Config", "Case (code lists come with the entity)",
+     _marks({"CC": "✓r", "BC": "✓", "BD": "✓r", "RO": "R"}), "✓r = restricted values by role (e.g., agents cannot set priority Critical)"),
+    ("Page layouts and assignment rules", "5.7–5.8", "None – assignment rule on the business role",
+     _marks({"CC": "L1", "BC": "L2", "BD": "L3", "RO": "L4"}, adm="Main"), "Layout per role group (5.7)"),
+    ("Custom logic (validations / determinations)", "Light; rules in S/4", "None – runs on save for every user",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓", "RO": "✓"}), "Applies to all; built by the integrator only (EXT-D02)"),
+    ("Mashups – S/4 deep links and Work Zone apps", "SC-X02", "Mashups (sap.crm.service.mashupService, Read)",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓", "RO": "–"}), "BPEM, owner allocation and other S/4 apps; S/4 / Work Zone authorisation still needed (EXT-D01)"),
+    ("Mashup – agent card-payment page (SEW hosted)", "SC-F01", "Mashups + Financials Write",
+     _marks({"CC": "✓", "BC": "✓", "BD": "–", "RO": "–"}), "Only roles that take payments (Make Payment shown in L1 / L2)"),
+    ("Mashup – ESRI GIS / outage map", "SC-X02", "Mashups (Read)",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓", "RO": "R"}), "City ArcGIS (IT Standards)"),
+    ("Custom service – letter request", "SC-X01", "New custom service (customer.*) – add to roles when built",
+     _marks({"CC": "✓", "BC": "✓", "BD": "–", "RO": "–"}), "Business desk on request (EXT-D05)"),
+    ("Tenant custom services ContractAccountService, CreatePremisesService", "Section 4", "customer.ssc.service.ContractAccountService / CreatePremisesService",
+     _marks({"BC": "?"}), "? = confirm purpose and backend calls before adding to any role"),
+    ("Tenant custom service CreateTMDService", "Section 4", "customer.ssc.service.CreateTMDService",
+     _marks(), "Back office / administrator only – never in agent roles"),
+    ("CTI widget (softphone, screen-pop)", "SC-I01", "Computer Telephony Integration (sap.crm.service.ctiService) + Phone",
+     _marks({"CC": "✓"}, {"CCS": "✓", "SUP": "✓", "DIG": "?"}), "Contact-centre users only; DIG on decision (EXT-D06); Zoom adapter or widget per vendor"),
+    ("Approvals – charge / credit / refund", "SC-W01", "Approvals (sap.crm.service.approvalService) if approvals run in SCv2; else S/4 flexible workflow (S/4 role)",
+     _marks({"CC": "Req"}, {"CCS": "Req", "DIG": "Req", "RSO": "Req", "SUP": "Appr"}), "Req = requests, Appr = approves; thresholds from the information request (EXT-D07)"),
+    ("Front-office analytics (stories)", "SC-R01", "Analytics (sap.crm.service.analyticsBusinessUserStoriesService); designers: Analytics - User Story Service",
+     _marks(codes={"SUP": "✓", "CCS": "✓", "BCM": "✓", "PMS": "✓"}), "Supervisors and managers; Power BI from S/4 CDS outside SCv2 roles"),
+]
+EXT_SCOPE_DECISIONS = [
+    ("EXT-D05", "Letter request for the business desk roles (BCS … TM)?", "Not at go-live; add the custom service if their process needs letters"),
+    ("EXT-D06", "CTI for CP&S Digital Support (DIG) and RSO?", "Only if they take calls in SCv2"),
+    ("EXT-D07", "Approver role and thresholds for charges, credits and refunds", "Supervisor (SUP) approves; thresholds from the information request (credit / refund approval table)"),
+]
