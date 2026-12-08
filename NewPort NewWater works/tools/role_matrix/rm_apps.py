@@ -13,7 +13,7 @@ for e in pdf:
 SETTINGS_APPS = {"emailMtaConfig", "emailMonitor", "idPSetupUI", "iamConfiguration", "dataConnectorConfigApp", "communicationSystemsApp", "monitoringApp",
                  "eventMonitoringApp", "valuemappingApp", "flex", "codeListRestrictionsUi", "pageLayouts", "assignmentRules", "languageAdaptation", "whereUsed",
                  "partySchemeApp", "externalidmappingApp", "mlScenarioMngmntAdmin", "mlScenarioMngmntGenAIAdmin", "shelladmin", "workflowAdmin", "dataimpex",
-                 "userAdmin", "roleAdmin", "commonadminui"}
+                 "userAdmin", "roleAdmin", "commonadminui", "pageLayouts", "assignmentRules", "flex", "mashupAuthoring", "mashupDemo", "flexMashupConfigAdmin"}
 
 def full_id(tid, app):
     m = re.match(r"sap\.crm\.(md\.)?service\.(\w+)", tid)
@@ -41,6 +41,14 @@ EXTRA = [  # key, name, technical ID, derive-from key (or None = admin only), ru
     ("UADM", "Utilities Admin Settings", "sap.crm.service.commonIntegrationService", None, "Administrator only – Utilities card in System Settings (Admin switch on)."),
     ("USR", "User Settings", "sap.crm.service.userService", None, "Administrator only – business users and role assignment."),
     ("ROLE", "Roles", "sap.crm.service.roleService", None, "Administrator only – business roles (roleAdmin)."),
+    ("PLAY", "Page Layouts and Assignment Rules", "sap.crm.service.pageLayoutService", None, "Administrator only – page layouts and assignment rules (5.7 / 5.8)."),
+    ("EXTS", "Extensibility and Flexibility", "sap.crm.service.extensibilityService", None, "Administrator only – Extensibility Administration, adaptation (flex), custom logic (5.9)."),
+    ("CCL", "Custom Code List", "sap.crm.service.customCodeListService", None, "Administrator only – custom code lists (5.9)."),
+    ("CLR", "Code List Restrictions", "sap.crm.service.codeListRestrictionService", None, "Administrator only – code list restrictions (5.9)."),
+    ("MASH", "Mashups", "sap.crm.service.mashupService", None, "Administrator (authoring); business roles that display mashups need it too – decision EXT-D01 (5.9)."),
+    ("CSB", "Custom Services", "sap.crm.service.customServiceBridgeService", None, "Administrator only – create custom services (5.9)."),
+    ("LANG", "Language Adaptation", "sap.crm.service.languageAdaptationService", None, "Administrator only – labels and translations (5.9)."),
+    ("SHELL", "Shell", "sap.crm.service.shellService", None, "Administrator only – shell administration incl. navigation order (Work Center Sequence – confirm) (5.9)."),
 ]
 
 def extra_services(RS):
@@ -81,28 +89,41 @@ def app_rows(RS, order):
 EXTRA.append(("BALRT", "Business Alerts", "sap.crm.service.businessAlertsService", "CA",
               "Read wherever the role has Contract Account – Exceptions tab (BPEM cases from S/4HANA) on contract account and premise."))
 
-LAYOUTS = [  # id, page layout name, roles, purpose
-    ("L1", "ZUC_CA_AGENT", ["CCC"], "Contact centre agent – payment arrangements and cases, bank data read-only, no exceptions"),
-    ("L2", "ZUC_CA_BILLING_COLL", ["CCS", "SUP", "DIG", "RSO"], "Billing & collections, supervisors and digital support – all tabs"),
-    ("L3", "ZUC_CA_BUSINESS_DESK", ["BCS", "BCA", "BCM", "FE", "CR", "RA", "TM"], "Commercial desk and engineering roles – overview, financials, cases and locks (read)"),
-    ("L4", "ZUC_CA_READ_ONLY", ["PMS", "PMA", "IQP"], "Read-only roles – overview, financials and cases"),
-    ("STD", "SAP standard (no rule)", ["ADM"], "Administrator – standard layout with every tab"),
+LAYOUTS = [  # id, page layout name, roles, purpose, sequence on the Page Layouts screen (1 = highest, wins for multi-role users)
+    ("L2", "ZUC_CA_BILLING_COLL", ["CCS", "SUP", "DIG", "RSO"], "Billing, collections, supervisors and digital support – invoices, reversals, dunning, disconnection documents, locks, bank data", 1),
+    ("L1", "ZUC_CA_AGENT", ["CCC"], "Front-office agents – inquiries, balances, payment intake, payment arrangements", 2),
+    ("L3", "ZUC_CA_BUSINESS_DESK", ["BCS", "BCA", "BCM", "FE", "CR", "RA", "TM"], "Business desk, field and specialist roles – overview, financials, cases, locks, bank data if they set up accounts", 3),
+    ("L4", "ZUC_CA_READ_ONLY", ["PMS", "PMA", "IQP"], "Inquiry / read-only – status only, no posting or master-data edit (with Read access on the services)", 4),
+    ("STD", "SAP standard Main Layout (no rule)", ["ADM"], "Administrator – un-overridden Main Layout", "–"),
 ]
-# tab, service key behind it, layouts that show it, cap (max access shown in the layout, None = service access)
+# tab, service key behind it, layouts that show it, cap (max access shown in the layout), content
 TABS = [
-    ("Central", "CA", {"L1", "L2", "L3", "L4", "STD"}, None, "Overview cards: Open Items (Make Payments), Payment Plan, Installment Plan, Promise to Pay"),
+    ("Central", "CA", {"L1", "L2", "L3", "L4", "STD"}, None, "Open Items (Make Payment), Budget Billing / Payment Plan, Installment Plan, Promise to Pay, Disconnection Documents cards"),
     ("Payment Arrangement", "COL", {"L1", "L2", "STD"}, None, "Installment plan, promise to pay, budget billing / payment plan"),
-    ("Financials", "FIN", {"L1", "L2", "L3", "L4", "STD"}, None, "Open items, invoices, payments, one-time payment, deferral"),
-    ("Exceptions", "BALRT", {"L2", "STD"}, None, "BPEM / external alerts from S/4HANA"),
+    ("Financials", "FIN", {"L1", "L2", "L3", "L4", "STD"}, None, "Financial documents, payment behaviour, open items, invoices, collections"),
+    ("Exceptions", "BALRT", {"L1", "L2", "L3", "L4", "STD"}, None, "S/4HANA BPEM exceptions with editable Notes column (visible by default)"),
     ("Cases", "CASE", {"L1", "L2", "L3", "L4", "STD"}, None, "Cases linked to the contract account"),
-    ("Locks", "CA", {"L1", "L2", "L3", "STD"}, {"L3": "R"}, "Invoicing, dunning and payment locks"),
-    ("Bank Data", "CA", {"L1", "L2", "STD"}, {"L1": "R"}, "Bank accounts and payment cards (sensitive – control by service access, not only by layout)"),
+    ("Locks", "CA", {"L1", "L2", "L3", "STD"}, {"L1": "R"}, "Contract account and contract locks (hidden by default – enable via adaptation; lock / block reason code lists imported)"),
+    ("Bank Data", "CA", {"L1", "L2", "L3", "STD"}, None, "Bank data table – Add, Delete, Generate IBAN (hidden by default – enable via adaptation; payment methods with Bank Details Required)"),
+    ("Premises and Contracts", "CA", {"L1", "L2", "L3", "L4", "STD"}, None, "Up to 1,000 contracts grouped by premise (visible by default)"),
 ]
-CARDS = [  # Central card, shown in layouts, action needs
-    ("Open Items – Make Payments", {"L1", "L2", "STD"}, "Financials W"),
-    ("Payment Plan (+)", {"L1", "L2", "STD"}, "Contract Account W"),
-    ("Installment Plan (+)", {"L1", "L2", "STD"}, "Contract Account + Collections W"),
-    ("Promise to Pay (+)", {"L1", "L2", "STD"}, "Collections W"),
+CARDS = [  # control, where, layouts that show it, default state, needs
+    ("Make Payment", "Central > Open Items", {"L1", "L2", "L3", "STD"}, "Visible", "Financials W"),
+    ("Create (+) budget billing / payment plan", "Central > Budget Billing & Payment Plan", {"L1", "L2", "L3", "STD"}, "Visible when a plan is active", "Contract Account W"),
+    ("Installment Plan / Promise to Pay (+)", "Central / Payment Arrangement", {"L1", "L2", "STD"}, "Visible", "Contract Account + Collections W"),
+    ("Disconnection Documents card", "Central", {"L1", "L2", "L3", "STD"}, "Hidden by default – enable via adaptation", "Collections (disconnection documents from S/4HANA)"),
+    ("Actions column – Reverse / Deferral", "Financials > Open Items", {"L2", "STD"}, "Hidden by default – enable via adaptation", "Financials W; reverse eligibility checked in S/4HANA (BAPI_CTRACDOCUMENT_REVERSE)"),
+    ("Create Invoice / Invoice Reversal", "Financials > Invoices", {"L2", "STD"}, "Hidden by default – enable via adaptation; reversal needs Feature Activation Hub 'Utilities - Invoice Reversal'", "Financials W"),
+    ("Add / Delete / Generate IBAN", "Bank Data", {"L1", "L2", "L3", "STD"}, "Hidden with the tab – enable via adaptation", "Contract Account W"),
+]
+LAYOUT_TESTS = [
+    ("TAB-T01", "User with the CCC role opens a contract account", "ZUC_CA_AGENT; Create Invoice and Open Items Reverse hidden"),
+    ("TAB-T02", "User with CCS or SUP", "ZUC_CA_BILLING_COLL; Locks, Bank Data, Disconnection Documents, Create Invoice and Open Items actions visible"),
+    ("TAB-T03", "User with BCS or FE", "ZUC_CA_BUSINESS_DESK with the tabs and cards in 5.7"),
+    ("TAB-T04", "User with PMS, PMA or IQP", "ZUC_CA_READ_ONLY; Bank Data, Make Payment, Create Invoice and Reverse hidden; write blocked by Read access on Contract Account and Financials"),
+    ("TAB-T05", "Administrator", "Main Layout (no rule matches)"),
+    ("TAB-T06", "User holding both SUP and CCC", "Highest layout in the Page Layouts list wins – ZUC_CA_BILLING_COLL"),
+    ("TAB-T07", "Same user after a role change", "New layout only after log off / on"),
 ]
 
 def layout_of(code):
@@ -127,3 +148,24 @@ def tab_matrix(RS):
                     row[code] = "R*"
         out.append((tab, key, what, row))
     return out
+
+
+# ---------------------------------------------------------------- v1.7 – Extensibility functions and their role impact
+EXT_FUNCS = [  # function, what it does, utility example, scope, service (technical ID), transport
+    ("Extensibility Administration", "Extend an entity (Case, Account, Individual Customer, Contract Account, Premise): custom fields, field attributes (creatable, updatable, required, hidden), validations and determinations, S/4 extension mapping.", "Life-support flag or service type on Premise; block a move-in case without move date.", "Tenant-wide; field attributes per role with 'Allow Override by Business Role'", "Extensibility and Flexibility – sap.crm.service.extensibilityService (extensibilityAdmin)", "Fields: yes; validations / determinations: no – rebuild per tenant"),
+    ("Assignment Rules", "Conditions (business role, country, language, user, territory) that decide which page layout a user gets; AND within a block, OR between groups.", "ZR_CA_AGENT: business role = agent role ID → ZUC_CA_AGENT.", "Per role", "Page Layouts and Assignment Rules – sap.crm.service.pageLayoutService (assignmentRules)", "Yes – roles must exist in the target (role IDs)"),
+    ("Page Layouts", "Named screen variants adapted in adaptation mode (tabs, sections, cards, fields, buttons); one layout per user, list order decides.", "The four contract account layouts (5.7).", "Per role", "Page Layouts and Assignment Rules – sap.crm.service.pageLayoutService (pageLayouts)", "Yes"),
+    ("Custom Logic Administration", "Troubleshooting: disable all validations / determinations created by a user to separate SAP from custom errors (rules are built in Extensibility Administration).", "Disable a developer's rules in test to isolate a move-in error.", "Tenant-wide (test tenant)", "Extensibility and Flexibility (confirm; Custom Logic Trace service also in the tenant list)", "No"),
+    ("Custom Code Lists", "Own drop-down lists for custom fields (ID, entries, sorting); translated via Language Adaptation.", "Complaint sub-reason, meter access issue, utility service type.", "Tenant-wide", "Custom Code List – sap.crm.service.customCodeListService", "Yes (with the extension fields)"),
+    ("Code List Restrictions", "Restrict allowed values of a standard code list by a control field or business role; default value; optional enforcement for API / replication.", "Billing dispute case type gets only billing categories; agents cannot set priority Critical.", "Per role or per control value", "Code List Restrictions – sap.crm.service.codeListRestrictionService (codeListRestrictionsUi)", "Yes"),
+    ("Mashup Authoring", "Embed external web content (URL / HTML mashups) with parameters from the record; added as tab, section, button or workspace; host in Content Security Policy.", "Outage map, City GIS parcel viewer, S/4 WebGUI (CAA1), Zoom agent panel.", "Tenant-wide; shown per layout / role", "Mashups – sap.crm.service.mashupService (mashupAuthoring admin; mashupApp for users)", "Yes"),
+    ("Custom Services", "Create new custom objects / apps – entity-based (data in SC V2) or mashup-based (external REST API with generated UI).", "Tenant custom services ContractAccountService, CreatePremisesService, CreateTMDService (section 4).", "Per role – each custom service is added to business roles", "Custom Services – sap.crm.service.customServiceBridgeService", "Yes"),
+    ("Work Center Sequence", "Order of the left navigation menu and the default start app; users still see only the apps of their role.", "Agent Desktop first, then Cases, Individual Customers, Accounts, Contract Accounts, Premises.", "Tenant-wide", "Shell – sap.crm.service.shellService (shelladmin) – confirm", "Yes"),
+    ("Language Adaptation", "Rename / translate field labels, code-list texts, messages and timeline texts (same language = rename); Excel export / import.", "Account → Commercial Customer; Individual Customer → Residential Customer; Spanish texts if required.", "Tenant-wide", "Language Adaptation – sap.crm.service.languageAdaptationService (languageAdaptation)", "No – re-import per tenant"),
+]
+EXT_DECISIONS = [
+    ("EXT-D01", "Mashups for business users (outage map, GIS, Zoom panel): add the Mashups service with Read to the agent, billing and business-desk roles?", "Yes, once the first mashup is in scope; authoring stays admin-only"),
+    ("EXT-D02", "Who may build custom logic, custom fields and code lists (key user vs integrator only)?", "Integrator in the test tenant only; key user read access"),
+    ("EXT-D03", "Field editability by role: use 'Allow Override by Business Role' or separate page layouts?", "Override by role for single fields; layouts for tabs and actions"),
+    ("EXT-D04", "Label changes (Commercial / Residential Customer) and Spanish texts", "Agree the terminology list before UAT; re-import per tenant"),
+]

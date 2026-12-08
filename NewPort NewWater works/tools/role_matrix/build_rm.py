@@ -12,7 +12,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 out_docx, out_xlsx = sys.argv[1], sys.argv[2]
-VER, DATE = "1.4", "2026-12-08"
+VER, DATE = "1.7", "2026-12-08"
 import rm_apps as A
 import json as _json
 _B = {o["tid"]: o["basis"] for o in _json.load(open("svc_cat.json", encoding="utf-8"))}
@@ -84,8 +84,8 @@ p = doc.add_paragraph(); r = p.add_run("Migrated from the C4C role matrix 'C4C R
 doc.add_paragraph(f"Version {VER} · {DATE} · Draft for role workshop · Companion workbook: 'SC V2 Business Role Matrix v{VER}.xlsx'")
 table(["Item", "Detail"], [
     ("Source", "C4C Roles For Businesses 5.22.2018_v2.xlsx – sheet 'C4C Roles' (90 function/action rows × 16 roles, S/4HANA transaction and notes) and hidden sheet 'C4C' (work center / view inventory, no assignments)."),
-    ("Reference", "Business Services – Features and Role Capabilities – SAP Service Cloud V2 for Utilities v1.2 (service catalogue, A/W/R codes, base roles AG, BC, TL, DS, KU, SA); Business Services in SAP Service Cloud V2 for Utilities v1.1 (164 services from the tenant); SAP Set-Up Guide 'Users and Control' (scv2 roles.pdf, SAP Help Portal, generated 2026-12-08) – business users, business roles, mandatory and default services, restriction rules, copy role, Sign In as Another User, List of Business Services."),
-    ("Version history", "v1.0 (2026-12-07): matrix migrated from the 2018 C4C role matrix. v1.1 (2026-12-08): Locks tab rows (invoicing, dunning, payment locks) aligned with the Utilities Configuration Guide; checked against the SAP Set-Up Guide – service IDs verified (Source column in section 5), Change History and Autoflow services mapped, appointments moved to Global Calendar, mandatory vs default services, admin role services, SAP role rules (section 6), restriction design (section 7), build steps with role copy and Sign In as Another User. v1.2 (2026-12-08): Basis column (SAP / Inferred / SAP (not in screenshots)) added to the Excel Role Matrix and Role Services sheets and to sections 5 and 5.1; Basis legend. v1.3 (2026-12-08): apps per role from the Business Services and App List v1.1 – utilities and support services added to the roles (5.3), App List per role with UI app IDs (5.4), apps by role summary (5.5), services without an own app (5.6); new Excel sheet 'Role Apps'. v1.4 (2026-12-08): Contract Account tab visibility per role (5.7) – page layouts, assignment rules, tab × role matrix, Central card actions and decisions; Business Alerts added to the role services (Exceptions tab); new Excel sheet 'CA Tabs'."),
+    ("Reference", "Business Services – Features and Role Capabilities – SAP Service Cloud V2 for Utilities v1.2 (service catalogue, A/W/R codes, base roles AG, BC, TL, DS, KU, SA); Business Services in SAP Service Cloud V2 for Utilities v1.1 (164 services from the tenant); Contract Account Page Layouts and Assignment Rules Configuration Guide (layouts, default visibility, precedence, transport); SAP Set-Up Guide 'Users and Control' (scv2 roles.pdf, SAP Help Portal, generated 2026-12-08) – business users, business roles, mandatory and default services, restriction rules, copy role, Sign In as Another User, List of Business Services."),
+    ("Version history", "v1.0 (2026-12-07): matrix migrated from the 2018 C4C role matrix. v1.1 (2026-12-08): Locks tab rows (invoicing, dunning, payment locks) aligned with the Utilities Configuration Guide; checked against the SAP Set-Up Guide – service IDs verified (Source column in section 5), Change History and Autoflow services mapped, appointments moved to Global Calendar, mandatory vs default services, admin role services, SAP role rules (section 6), restriction design (section 7), build steps with role copy and Sign In as Another User. v1.2 (2026-12-08): Basis column (SAP / Inferred / SAP (not in screenshots)) added to the Excel Role Matrix and Role Services sheets and to sections 5 and 5.1; Basis legend. v1.3 (2026-12-08): apps per role from the Business Services and App List v1.1 – utilities and support services added to the roles (5.3), App List per role with UI app IDs (5.4), apps by role summary (5.5), services without an own app (5.6); new Excel sheet 'Role Apps'. v1.4 (2026-12-08): Contract Account tab visibility per role (5.7) – page layouts, assignment rules, tab × role matrix, Central card actions and decisions; Business Alerts added to the role services (Exceptions tab); new Excel sheet 'CA Tabs'. v1.5 (2026-12-08): 5.8 step-by-step implementation of the page layouts and assignment rules (prerequisite service, layouts, rules by business role ID, assignment, adaptation, precedence, transport with Change Project); Page Layouts and Assignment Rules service in the administrator role (5.2). v1.6 (2026-12-08): aligned with the 'Contract Account Page Layouts and Assignment Rules Configuration Guide' – layout sequence for multi-role users, default visibility of tabs and controls, Premises and Contracts tab, control × layout table (Disconnection Documents, Open Items Reverse / Deferral, Create Invoice / Invoice Reversal, Bank Data actions), Exceptions and Bank Data per the guide, Extensibility service prerequisite, field attributes vs layout conditions, transport limits, verification tests; matrix rows 8 and 9 (Bill Reversal, Create Invoice) moved from gap to confirm. v1.7 (2026-12-08): 5.9 Extensibility functions and their role impact (what each System Settings > Extensibility function does, scope per role or tenant-wide, business service, transport, decisions); extensibility services added to the administrator role; new Excel sheet 'Extensibility'."),
     ("Result", f"{len(rows)} legacy rows mapped: {FITC['STD']} standard, {FITC['CONF']} standard area to confirm in the tenant, {FITC['GAP']} not in SC V2 standard (S/4HANA or extension), {FITC['NU']} retired. 16 SC V2 business roles proposed with {len(RS)} matrix-driven business services, {len(A.EXTRA)} utilities / support services (5.3) and the baseline services; {len(APPROWS)} apps in the App List of which {sum(1 for r in APPROWS if r[4] == 'Business')} business apps (5.4)."),
     ("Status", "Draft. Role assignments (x) are carried over unchanged from the 2018 matrix; the business confirms them in the role workshop. 'Confirm' rows are checked in the tenant before the role build."),
 ], [4.0, 20.9])
@@ -150,7 +150,7 @@ doc.add_heading("5.1 Baseline services in every role", level=2)
 doc.add_paragraph("Mandatory services are added by SAP and come back if removed. Default services are added when the role is created and can be removed (SAP Set-Up Guide).")
 table(["Service", "Technical ID", "Type", "Basis", "Recommendation"], [(n, t, ty, BASIS(t), r) for n, t, ty, r in D.BASE], [4.0, 6.6, 3.0, 2.4, 8.9])
 doc.add_heading("5.2 Administrator role additions", level=2)
-table(["Service", "Technical ID", "Setting"], D.ADMIN_EXTRA, [4.5, 8.0, 12.4])
+table(["Service", "Technical ID", "Setting"], D.ADMIN_EXTRA + [("Page Layouts and Assignment Rules", "sap.crm.service.pageLayoutService", "Read/Write – apps pageLayouts and assignmentRules (admin apps) for the contract account layouts in 5.7 / 5.8.")], [4.5, 8.0, 12.4])
 
 doc.add_heading("5.3 Utilities and support services added in v1.3", level=2)
 doc.add_paragraph("Services the utilities screens depend on that the 2018 matrix rows do not drive (Business Services and App List v1.1, section 5). Access is taken from the related matrix service as shown.")
@@ -183,27 +183,61 @@ NOAPP_TXT = {"Collections": "Collections data on the contract account (dunning, 
 table(["Service", "Technical ID", "What it gives"], [(n, t, NOAPP_TXT.get(n, "Data access only.")) for n, t, _ in NOAPP], [4.5, 8.0, 12.4], size=8)
 
 doc.add_heading("5.7 Contract Account tab visibility per role", level=2)
-doc.add_paragraph("Three things decide what a user sees on the contract account (tabs Central, Payment Arrangement, Financials, Exceptions, Cases, Locks, Bank Data): (1) the business service behind the tab must be in the role – without it the tab is not shown; Read or Write on that service decides whether actions (+ Create, Make Payments, + on the Central cards) are available; (2) a page layout, assigned to the business role by an assignment rule, hides or reorders tabs, Central cards and left-panel sections; (3) the Utilities settings (System Settings > Utilities > Contract Account) switch functions on or off for the whole tenant. A page layout is not security: hidden data is still reachable through search or API if the role has the service – sensitive data such as bank data is controlled by service access.")
+doc.add_paragraph("Three things decide what a user sees on the contract account (tabs Central, Payment Arrangement, Financials, Exceptions, Cases, Locks, Bank Data, Premises and Contracts): (1) the business service behind the tab must be in the role – without it the tab is not shown; Read or Write on that service decides whether actions (+ Create, Make Payments, + on the Central cards) are available; (2) a page layout, assigned to the business role by an assignment rule, hides or reorders tabs, Central cards and left-panel sections; (3) the Utilities settings (System Settings > Utilities > Contract Account) switch functions on or off for the whole tenant. A page layout is not security: hidden data is still reachable through search or API if the role has the service – sensitive data such as bank data is controlled by service access.")
 doc.add_paragraph().add_run("Page layouts and assignment rules").bold = True
-table(["#", "Page layout (proposed name)", "Assignment rule – business role", "Roles", "Purpose"],
-      [(lid, name, ", ".join(dict(zip(D.CODES, [r[2] for r in D.ROLES]))[c] for c in codes) if lid != "STD" else "– (no rule)", ", ".join(codes), why) for lid, name, codes, why in A.LAYOUTS],
-      [1.0, 4.2, 7.6, 4.4, 7.7], size=7.5)
+table(["Order", "Page layout (proposed name)", "Rule name", "Assignment rule – business role", "Roles", "Purpose"],
+      [(str(seq), name, ("ZR_" + name[4:]) if lid != "STD" else "–", ", ".join(dict(zip(D.CODES, [r[2] for r in D.ROLES]))[c] for c in codes) if lid != "STD" else "– (no rule)", ", ".join(codes), why) for lid, name, codes, why, seq in A.LAYOUTS],
+      [1.1, 3.9, 3.4, 6.4, 3.6, 6.5], size=7.2)
+doc.add_paragraph("Order = position on the Page Layouts screen (drag and drop). A user gets only one page layout; if a user has roles in two layouts, the higher one wins. ZUC_CA_BILLING_COLL is first so supervisors and billing staff who also hold the agent role keep their actions; ZUC_CA_READ_ONLY is last so an inquiry role never removes the controls of an operational role.")
 doc.add_paragraph().add_run("Tab × role").bold = True
 TM = A.tab_matrix(RS)
 table(["Tab", "Service", "Content"] + D.CODES, [(t, A.cat.get((D.S.get(k) or [None, next(x[2] for x in A.EXTRA if x[0] == k)])[1], {}).get("name", k), w) + tuple(r[c] for c in D.CODES) for t, k, w, r in TM],
       [2.6, 2.4, 4.6] + [0.95] * 16, size=6.8, center_from=3)
 doc.add_paragraph("W = tab shown with actions; R = shown read-only; R* = service has write but the layout shows the tab read-only (remove edit actions in the layout or reduce the service to Read); A = administrator; – = hidden by the page layout; no svc = the layout shows the tab but the role does not have the service, so it does not appear.")
-doc.add_paragraph().add_run("Central card actions").bold = True
-table(["Card / action", "Shown in layouts", "Needs"], [(c, ", ".join(sorted(l)), n) for c, l, n in A.CARDS], [6.0, 6.0, 12.9], size=8)
+doc.add_paragraph().add_run("Controls × layout (cards, action columns, buttons)").bold = True
+LNAME = {l[0]: l[1].replace("ZUC_CA_", "") for l in A.LAYOUTS if l[0] != "STD"}
+table(["Control", "Where", "Default state"] + [LNAME[k] for k in ("L1", "L2", "L3", "L4")] + ["Needs"],
+      [(c, w, dflt) + tuple("Show" if k in l else "Hide" for k in ("L1", "L2", "L3", "L4")) + (n,) for c, w, l, dflt, n in A.CARDS],
+      [4.2, 3.6, 5.2, 1.7, 2.1, 2.1, 1.8, 4.2], size=7.2)
+doc.add_paragraph("Hidden by default = not on the SAP standard screen; switch it on in the layouts that need it (Main Layout stays hidden, so the administrator sees it only if enabled there too). Read-only layout: Central cards stay visible but Make Payment and the Create (+) icons are hidden.")
 gaps = [(t, (D.S.get(k) or [next(x[1] for x in A.EXTRA if x[0] == k)])[0], c) for t, k, w, r in TM for c in D.CODES if r[c] == "no svc"]
 doc.add_paragraph().add_run("Decisions").bold = True
 dec = [("TAB-D01", "Confirm the four page layouts and their roles in the role workshop.", "Layouts and rules as above"),
-       ("TAB-D02", "Bank Data for contact centre agents: read-only or hidden?", "Proposed read-only; changes by billing & collections"),
-       ("TAB-D03", "Exceptions (BPEM) tab for agents?", "Proposed hidden for agents; BPEM worked by billing & collections"),
-       ("TAB-D04", "Capture the tabs to the right of Bank Data (scroll arrow) in the tenant and add them to this table.", "Tenant check")]
+       ("TAB-D02", "Bank Data for contact centre agents: maintain (Add / Delete / IBAN) or read-only?", "Guide: visible with actions for agents; alternative read-only with changes by billing & collections – decide with Finance (sensitive data)"),
+       ("TAB-D03", "Exceptions (BPEM) tab: visible for all layouts?", "Guide: visible in every layout (BPEM notes editable); BPEM processing stays with billing & collections"),
+       ("TAB-D04", "Layout order for users with more than one role", "BILLING_COLL > AGENT > BUSINESS_DESK > READ_ONLY (see Order column)"),
+       ("TAB-D06", "Create Invoice and Invoice Reversal in SC V2 (matrix rows 8 and 9 moved from GAP to CONF)", "Confirm the SC V2 functions cover the S/4HANA scope (EA14 / EA19 / EA20); activate 'Utilities - Invoice Reversal' only if billing agrees")]
 for t, svc, c in gaps:
-    dec.append((f"TAB-D{len(dec) + 1:02d}", f"{c}: layout shows '{t}' but the role does not have the {svc} service.", f"Add {svc} to the role (Write if {c} changes data on this tab) or hide the tab in the layout"))
+    dec.insert(4, (f"TAB-D05", f"{c}: layout shows '{t}' but the role does not have the {svc} service.", f"Add {svc} to the role (Write if {c} changes data on this tab) or hide the tab in the layout"))
+ro = [c for c in next(l for l in A.LAYOUTS if l[0] == "L4")[2] for k in ("CA", "FIN") if RS.get(k, {}).get(c) == "W"]
+for c in dict.fromkeys(ro):
+    ws_ = [D.S[k][0] for k in ("CA", "FIN") if RS.get(k, {}).get(c) == "W"]
+    dec.append((f"TAB-D{len(dec) + 1:02d}", f"{c} is in the read-only layout but the 2018 matrix ticks write rows for it, so it gets Write on {', '.join(ws_)} (e.g., Bill Reversal).", f"Recommended: set {', '.join(ws_)} to Read for {c} and leave reversals to billing & collections; or move {c} to ZUC_CA_BILLING_COLL"))
+dec.sort(key=lambda x: x[0])
 table(["#", "Decision", "Proposal"], dec, [1.6, 13.0, 10.3], size=8)
+
+doc.add_heading("5.8 Implementing the page layouts and assignment rules", level=2)
+doc.add_paragraph("Step-by-step set-up of the layouts in 5.7. Confirm each screen in the tenant before saving.")
+IMPL = [
+    ("Prerequisite", "Administrator role has the business service Page Layouts and Assignment Rules (sap.crm.service.pageLayoutService – in the tenant service list) with the apps pageLayouts and assignmentRules (sap.crm.pagelayoutservice.uiapp.pageLayouts / .assignmentRules – naming convention, confirm in the App List). Both are admin apps: Admin switch on. For adaptation the role also needs Extensibility and Flexibility (sap.crm.service.extensibilityService, apps flex and extensibilityAdmin – in the tenant service list); for the result check Contract Account and Financials with Write."),
+    ("1. Create the layouts", "User Menu > System Settings > All Settings > Extensibility > Page Layouts > + (Add) > enter the name > Save: " + ", ".join(l[1] for l in A.LAYOUTS if l[0] != "STD") + ". The name cannot be changed after saving. Do not create a layout or rule for the Administrator – users without a rule keep the Main Layout (SAP standard)."),
+    ("2. Create the rules", "Extensibility > Assignment Rules > + (Add): one rule per layout with condition Business Role = the generated business role ID of each role (section 2 and the Excel 'Roles' sheet, column 'Role ID confirmed') – not the matrix codes CCC, SUP, … Several roles in one rule are combined with OR; several rules on one layout are also evaluated with OR. Save."),
+    ("3. Assign the rules", "Extensibility > Page Layouts > Assign Rules next to each layout > select its rule > Save. Then drag the layouts into the order in 5.7 (BILLING_COLL, AGENT, BUSINESS_DESK, READ_ONLY) – one layout per user, the highest matching layout wins. New layouts apply to users after they log off and on."),
+    ("4. Adapt each layout", "Open a contract account > Start Adaptation > select the layout in the adaptation bar (e.g., ZUC_CA_AGENT) > show / hide / reorder tabs, Central cards, left-panel sections and actions as in 5.7 (tabs, cards and action columns per the tab × role and controls tables; enable the hidden-by-default elements – Locks, Bank Data, Disconnection Documents, Open Items actions, Create Invoice – only where shown) > publish and end the session > repeat for the other layouts. Test with 'Sign In as Another User' for one user of each layout."),
+    ("Precedence", "If a control is changed in both the Main Layout and a page layout, the page layout wins; changes that do not conflict are combined. Keep tenant-wide changes in the Main Layout and only the role differences in the page layouts."),
+    ("Field attributes", "Extensibility Administration > Field Attributes (creatable, updatable, required, hidden) apply to the entity in every layout; layout conditions control tabs, sections and buttons per layout. To vary field editability by role use 'Allow Override by Business Role'; where a field attribute does not restrict as configured, add a Validation (custom logic) to block the update on save."),
+    ("5. Transport", "Change Project (Registered Services: Page Layouts and Assignment Rules, plus Roles) to test and production. Business role IDs are generated per tenant: transport the business roles in the same change project, or re-point the rules to the role IDs of the target tenant after import – otherwise the rules do not resolve and users fall back to the Main Layout. Custom logic (dynamic properties, validations, determinations) and language adaptations are not transported by the extensibility change project – plan them separately."),
+    ("Read-only roles", "ZUC_CA_READ_ONLY hides controls only; PMS, PMA and IQP need Read access (Write = No Access) on Contract Account and Financials so no posting is possible through search or API – see the decision on IQP in 5.7."),
+]
+table(["Step", "What to do"], IMPL, [3.4, 21.5], size=8)
+doc.add_paragraph().add_run("Verification tests").bold = True
+table(["#", "Test", "Expected result"], A.LAYOUT_TESTS, [1.8, 8.0, 15.1], size=8)
+
+doc.add_heading("5.9 Extensibility functions and their role impact", level=2)
+doc.add_paragraph("What each function under System Settings > Extensibility does, whether it acts per role or for the whole tenant, the business service the administrator needs and whether Change Project transports it. All are admin apps (Admin switch on); the services are in the administrator role (5.3). Service IDs from the tenant service list; 'confirm' = mapping of the function to the service not yet seen in the tenant.")
+table(["Function", "What it does", "Utility example", "Scope", "Business service (admin)", "Transport"], A.EXT_FUNCS, [3.2, 6.4, 4.6, 3.2, 4.6, 2.9], size=7)
+doc.add_paragraph().add_run("Decisions").bold = True
+table(["#", "Decision", "Proposal"], A.EXT_DECISIONS, [1.6, 13.0, 10.3], size=8)
 
 doc.add_heading("6. SAP rules for business roles (SAP Set-Up Guide)", level=1)
 table(["Rule", "What it means for this matrix"], D.RULES, [4.0, 20.9])
@@ -226,7 +260,7 @@ for k, s in enumerate([
     "Business Services: add the services of section 5; review the default services (5.1) and remove Data Import and Export from business roles.",
     "Set access per service: R = Read Unrestricted / Write No Access; W = Read and Write Unrestricted; add restriction rules from section 7 (Restriction Rule > Unassigned).",
     "App List: check the apps against section 5.4 (business apps on, admin apps off via the Admin Apps filter) in business roles; admin role: Admin switch On and Enable All Admin Apps on. Save.",
-    "Page layouts (5.7): Extensibility > Page Layouts > Add the four layouts; Start Adaptation on a contract account, select each layout and hide / reorder tabs, Central cards and left-panel sections; Extensibility > Assignment Rules > Add one rule per layout with condition Business Role = the role IDs; users log off and on.",
+    "Page layouts (5.7, steps in 5.8): create the four layouts, one assignment rule per layout on the generated business role IDs, assign the rules, adapt each layout on a contract account; users log off and on.",
     "Build the base agent role (CCC) first, test it, then use inline Copy for the variants (CCS, SUP, BCD, …) and adjust the differences; copies are Active and have no users.",
     "Assigned Business Users: add the users (the administrator needs User and Role services); set the role to Active; users log off and on.",
     "Test each role with 'Sign In as Another User' against the matrix rows (Excel sheet 'Role Matrix', column 'Test result'); check the role's Changes tab for an audit of the build.",
@@ -265,7 +299,7 @@ rm = wb.active; rm.title = "Read Me"; rm.column_dimensions["A"].width = 22; rm.c
 for i, (a, b) in enumerate([("SC V2 Business Role Matrix", None), ("Version", f"{VER} · {DATE}"),
         ("Source", "C4C Roles For Businesses 5.22.2018_v2.xlsx – same rows, same role ticks, same S/4HANA Tcode and notes. Checked against the SAP Set-Up Guide 'Users and Control' (scv2 roles.pdf)."),
         ("New columns", "SC V2 screen / tab, Business service, Technical ID, Access (R/W), Fit (STD / CONF / GAP / NU), S/4HANA backend, SC V2 note, plus yellow input columns Decision and Test result."),
-        ("Sheets", "Role Matrix (the 2018 layout, extended) · Roles (C4C role → SC V2 role ID) · Role Services (service × role R/W/A, with Basis) · Role Apps (app × role, UI app ID, Business / Admin) · CA Tabs (contract account tab × role, page layouts and assignment rules) · SAP Rules · Restrictions · Gaps (GAP, CONF, NU rows) · Work Centers (hidden C4C sheet mapped) · Legend"),
+        ("Sheets", "Role Matrix (the 2018 layout, extended) · Roles (C4C role → SC V2 role ID) · Role Services (service × role R/W/A, with Basis) · Role Apps (app × role, UI app ID, Business / Admin) · CA Tabs (contract account tab × role, page layouts and assignment rules) · Extensibility (functions, scope, service, transport) · SAP Rules · Restrictions · Gaps (GAP, CONF, NU rows) · Work Centers (hidden C4C sheet mapped) · Legend"),
         ("Companion", f"SC V2 Business Role Matrix v{VER}.docx")], 1):
     c = rm.cell(row=i, column=1, value=a); c.font = Font(name=F, bold=True, size=14 if b is None else 10, color="0B3D91")
     if b:
@@ -335,9 +369,20 @@ for k, (t, key, w, r_) in enumerate(TMX, 2):
         v = r_[c]; ws.cell(row=k, column=j).fill = PatternFill("solid", fgColor={"W": "E2EFDA", "R": "DDEBF7", "R*": "FFF2CC", "–": "EDEDED", "no svc": "F8CBAD", "A": "E2EFDA"}[v])
     ws.cell(row=k, column=20).fill = INP; ws.cell(row=k, column=21).fill = INP
 n0 = len(TMX) + 3
-put_row(ws, n0, ["Page layout", "ID", "Roles", "Purpose"], bold=(1, 2, 3, 4))
-for k, (lid, name, codes, why) in enumerate(A.LAYOUTS, n0 + 1):
-    put_row(ws, k, [name, lid, ", ".join(codes), why], bold=(1,))
+put_row(ws, n0, ["Page layout", "Order", "Roles", "Purpose"], bold=(1, 2, 3, 4))
+for k, (lid, name, codes, why, seq) in enumerate(A.LAYOUTS, n0 + 1):
+    put_row(ws, k, [name, seq, ", ".join(codes), why], bold=(1,))
+n1 = n0 + len(A.LAYOUTS) + 2
+put_row(ws, n1, ["Control", "Where", "Default state"] + ["AGENT", "BILLING_COLL", "BUSINESS_DESK", "READ_ONLY"] + ["Needs"], bold=tuple(range(1, 9)))
+for k, (c, w, l, dflt, need) in enumerate(A.CARDS, n1 + 1):
+    put_row(ws, k, [c, w, dflt] + ["Show" if x in l else "Hide" for x in ("L1", "L2", "L3", "L4")] + [need], bold=(1,))
+ws = wb.create_sheet("Extensibility")
+hdr(ws, ["Function", "What it does", "Utility example", "Scope", "Business service (admin)", "Transport", "Decision / owner", "Status"], [26, 60, 44, 30, 46, 30, 30, 12], "B2")
+for k, t in enumerate(A.EXT_FUNCS, 2):
+    put_row(ws, k, list(t) + [None, "Open"], bold=(1,)); ws.cell(row=k, column=7).fill = INP; ws.cell(row=k, column=8).fill = INP
+n2 = len(A.EXT_FUNCS) + 3
+for k, t in enumerate(A.EXT_DECISIONS, n2):
+    put_row(ws, k, [t[0], t[1], t[2], None, None, None, None, "Open"], bold=(1,)); ws.cell(row=k, column=8).fill = INP
 ws = wb.create_sheet("SAP Rules")
 hdr(ws, ["Rule", "What it means for this matrix"], [26, 120], "A2")
 for k, t in enumerate(D.RULES, 2):
