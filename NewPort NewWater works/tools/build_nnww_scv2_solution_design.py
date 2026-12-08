@@ -20,6 +20,8 @@ from docx.shared import Pt, RGBColor, Inches
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTER = sorted(__import__("glob").glob(os.path.join(ROOT, "**", "NNWW_RICEFW_Disposition_Register_v1.0.xlsx"), recursive=True))[0]
 SERVICE_LIST = r"C:\Users\jnamm\OneDrive\Documents\Service Cloud for Utilities\Service Cloud v2 Latest Material\SAP Utilities_V2_ServiceList_April_2026 (1).xlsx"
+if not os.path.exists(SERVICE_LIST):  # file moved: fall back to the copy in the NNWW documents folder
+    SERVICE_LIST = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "NewPort NewWater works", "SAP Utilities_V2_ServiceList_April_2026 (1).xlsx")
 FIG = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "figures_scv2")
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.1.docx")
 LOGO = r"C:\Users\jnamm\OneDrive\Documents\SAP Standard Material\Nammiai Templates\Logo\logo_banner.png"
