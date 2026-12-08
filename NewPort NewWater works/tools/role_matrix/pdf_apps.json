@@ -1,0 +1,974 @@
+[
+{
+"name": "List of Business Services This document provides a list of business services available in SAP Sales Cloud Version 2,SAP Service Cloud Version 2 and SAP Enterprise Service Management. Accounts Monitor, store, and track business information about customers, prospects, and partners.",
+"tid": "sap.crm.md.service.accountService",
+"app": "sap.crm.md.accountservice.uiapp.accountApp",
+"desc": ""
+},
+{
+"name": " Note",
+"tid": "sap.crm.md.service.accountHierarchyService",
+"app": "sap.crm.md.accounthierarchyservice.uiapp.accountHierarc",
+"desc": "Ensure that your administrator has access to the user service in addition to the role service to assign users to your technical roles. You can't assign technical users if Write Access is set to No Access for User service. If otherwise, the user can't edit the role but can edit the user assignments. Account Hierarchy Map complex organizational structures of a business partner or a large customer with multiple subsidiaries."
+},
+{
+"name": "Account Hierarchy Admin",
+"tid": "sap.crm.md.service.accountHierarchyService",
+"app": "sap.crm.md.accounthierarchyservice.uiapp.accountHierarc",
+"desc": "Configure account hierarchy settings."
+},
+{
+"name": "Address Add, modify, or delete addresses.",
+"tid": "sap.crm.md.service.addressService",
+"app": "sap.crm.md.addressservice.uiapp.addressAdminApp",
+"desc": ""
+},
+{
+"name": "Agent Desktop",
+"tid": "sap.crm.service.agentDeskService",
+"app": "sap.crm.agentdeskservice.uiapp.agentDesk",
+"desc": "Review customer information, create and process cases, manage interactions, and review knowledge base articles."
+},
+{
+"name": "Agent Desktop Settings",
+"tid": "sap.crm.service.agentDeskService",
+"app": "sap.crm.agentdeskservice.uiapp.agentDeskAdmin",
+"desc": "Configure agent desktop settings."
+},
+{
+"name": "Agent Inbox",
+"tid": "sap.crm.service.agentInboxService",
+"app": "Alerts Service",
+"desc": "View entities assigned to a service agent for processing."
+},
+{
+"name": "",
+"tid": "sap.crm.service.alertsService",
+"app": "",
+"desc": "Configure alert services to receive notifications."
+},
+{
+"name": "Analytics",
+"tid": "sap.crm.service.analyticsBusinessUserStoriesService",
+"app": "sap.crm.analyticsbusinessuserstoriesservice.uiapp.anaSt",
+"desc": "Create analytical stories and models."
+},
+{
+"name": "Analytics - SAC Setup Service",
+"tid": "sap.crm.service.analyticsSacSPSetupService",
+"app": "sap.crm.analyticssacspsetupservice.uiapp.idPSetupUI",
+"desc": "Configure SAP Analytics Cloud setup."
+},
+{
+"name": "Analytics - User Story Service",
+"tid": "sap.crm.service.analyticsUserStoriesService",
+"app": "",
+"desc": "View stories assigned to"
+},
+{
+"name": "your user. Application Log",
+"tid": "sap.crm.service.applicationLogService",
+"app": "sap.crm.service.applicationLogService",
+"desc": "View a summary of all errors that occurred during the processing of custom logic external hooks."
+},
+{
+"name": "Approvals",
+"tid": "sap.crm.service.approvalService",
+"app": "sap.crm.service.approvalService",
+"desc": "Create approvals for streamlining your business processes."
+},
+{
+"name": "Attachments",
+"tid": "sap.crm.service.documentService",
+"app": "sap.crm.documentservice.uiapp.document",
+"desc": "Choose the files that you want to upload or download."
+},
+{
+"name": "Attachments Admin",
+"tid": "",
+"app": "sap.crm.documentservice.uiapp.documentAdmin",
+"desc": "Configure your attachment settings."
+},
+{
+"name": "Audit Log",
+"tid": "sap.crm.service.auditService",
+"app": "sap.crm.documentservice.uiapp.documentAdmin",
+"desc": "Review security- relevant chronological records of user actions."
+},
+{
+"name": "Authorization Service",
+"tid": "sap.crm.service.authService",
+"app": "",
+"desc": "Configure authorization services."
+},
+{
+"name": "Autoflow",
+"tid": "sap.crm.service.workflowService",
+"app": "sap.crm.workflowservice.uiapp.workflowAdmin",
+"desc": "Automate your business processes by creating rules that can trigger various events."
+},
+{
+"name": "Built-In Support Service",
+"tid": "sap.crm.service.builtinSupportService",
+"app": "sap.crm.builtinsupportservice.uiapp.builtinSupportUi",
+"desc": "Find help, create tickets, and contact support right in your cloud application."
+},
+{
+"name": "Built-In Support Service Admin",
+"tid": "sap.crm.service.builtinSupportService",
+"app": "sap.crm.builtinsupportservice.uiapp.builtinSupportAdmin",
+"desc": "Configure support services to find help, create tickets, and"
+},
+{
+"name": "contact support right in your cloud application. Business Documents",
+"tid": "sap.crm.service.businessDocumentService and sap.crm.service.",
+"app": "",
+"desc": "Capture data from email message or case subject and description, attachments of various file types, or using manual data entry."
+},
+{
+"name": "Business Partners Capture, monitor, store, and track all critical information about business partners.",
+"tid": "sap.crm.md.service.businessPartnerService",
+"app": "sap.crm.md.businesspartnerservice.uiapp.businessPartner",
+"desc": ""
+},
+{
+"name": "Business Partners Admin",
+"tid": "sap.crm.md.service.businessPartnerService",
+"app": "sap.crm.md.businesspartnerservice.uiapp.businessPartner",
+"desc": "Configure business partner settings."
+},
+{
+"name": "Business Partner Relationship",
+"tid": "sap.crm.md.service.businessPartnerRelationshipService",
+"app": "sap.crm.md.businesspartnerrelationshipservice.uiapp.bus",
+"desc": "Add relationships between different business partners."
+},
+{
+"name": "Call Lists Administration",
+"tid": "sap.crm.service.callListService",
+"app": "sap.crm.calllistservice.uiapp.callListAdminApp",
+"desc": "Configure settings for Call lists."
+},
+{
+"name": "Call Lists",
+"tid": "sap.crm.service.callListService",
+"app": "sap.crm.calllistservice.uiapp.callList",
+"desc": "Create call lists from the database of contacts, prospects, and leads. Also track and manage them."
+},
+{
+"name": "Case",
+"tid": "sap.crm.service.caseService",
+"app": "sap.crm.caseservice.uiapp.case",
+"desc": "Create cases and manage case phases and steps."
+},
+{
+"name": "Case Management",
+"tid": "sap.crm.service.caseService",
+"app": "sap.crm.caseservice.uiapp.caseAdmin",
+"desc": "Create case types and configure case settings."
+},
+{
+"name": "Case Type",
+"tid": "sap.crm.service.caseTypeService",
+"app": "sap.crm.caseservice.uiapp.caseAdmin",
+"desc": "Create and configure case types to match the workflow used by your organization."
+},
+{
+"name": "Change History",
+"tid": "sap.crm.service.changeHistoryService",
+"app": "sap.crm.service.changehistoryservice.uiapp.changeHistor",
+"desc": "Check when and by whom an entity was modified."
+},
+{
+"name": "Change Project",
+"tid": "sap.crm.service.changeProjectService",
+"app": "sap.crm.changeprojectservice.uiapp.changeProjectApp",
+"desc": "Record and transport configuration changes from a source tenant to a target tenant."
+},
+{
+"name": "",
+"tid": "sap.crm.service.chatService",
+"app": "sap.crm.chatservice.uiapp.chatInteraction",
+"desc": "Chat Chat with customers to resolve their service issues."
+},
+{
+"name": "Code List Restrictions",
+"tid": "sap.crm.service.codeListRestrictionService",
+"app": "sap.crm.codelistrestrictionservice.uiapp.codeListRestri",
+"desc": "Restrict the availability of code values based on a combination of business entity, code field, and control field."
+},
+{
+"name": "Competitor",
+"tid": "sap.crm.md.service.competitorService",
+"app": "sap.crm.md.competitorservice.uiapp.competitorApp",
+"desc": "Create new competitors and maintain competitor information."
+},
+{
+"name": "Competitor Product",
+"tid": "sap.crm.md.service.competitorProductService",
+"app": "sap.crm.md.competitorproductservice.uiapp.competitorPro",
+"desc": "Create and maintain comprehensive records of competitor products."
+},
+{
+"name": "Computer Telephony Integration (CTI)",
+"tid": "sap.crm.service.ctiService",
+"app": "sap.crm.ctiservice.uiapp.cti",
+"desc": "Speak with customers using partner- supplied computer"
+},
+{
+"name": "telephony service. Contacts",
+"tid": "sap.crm.md.service.contactPersonService",
+"app": "sap.crm.md.contactpersonservice.uiapp.contactApp",
+"desc": "Maintain the details for contacts by creating a contact or using the relation between a contact and an account."
+},
+{
+"name": "Contract Account",
+"tid": "sap.crm.service.contractAccountService",
+"app": "sap.crm.contractaccountservice.uiapp.contractaccout",
+"desc": "Manage contract account and their related plans."
+},
+{
+"name": "Customer Insights",
+"tid": "sap.crm.service.insightsService",
+"app": "sap.crm.insightsservice.uiapp.insightssap.crm.insightss",
+"desc": "Analyze customer data and feedback to generate insights."
+},
+{
+"name": "Customer Insights Summary Service",
+"tid": "sap.crm.service.insightsSummaryService",
+"app": "",
+"desc": "Summarize customer data to enable sales teams to customize their approach."
+},
+{
+"name": "Customer Returns Create, manage, and track return orders.",
+"tid": "sap.crm.service.returnOrderService",
+"app": "sap.crm.returnorderservice.uiapp.returnOrderAdmin",
+"desc": ""
+},
+{
+"name": "Custom Services",
+"tid": "sap.crm.service.customServiceBridgeService",
+"app": "",
+"desc": "Integrate externally developed services with SAP Sales and Service Cloud Version 2 to extend business processes and leverage core platform capabilities, such as autoflow, search, analytics, timeline, and"
+},
+{
+"name": "generated user interfaces. Data Connector Metric Service",
+"tid": "sap.crm.service.dataConnectorMetricService",
+"app": "sap.crm.returnorderservice.uiapp.returnOrderAdmin",
+"desc": "View and manage the communication metrics in a dashboard."
+},
+{
+"name": "Data Connector Service",
+"tid": "sap.crm.service.dataConnectorService",
+"app": "sap.crm.dataconnectorservice.uiapp.dataConnectorConfigAppsap.crm.d",
+"desc": "Configure and monitor communication systems."
+},
+{
+"name": "sap.crm.dataconnectorservice.uiapp.monitoringApp Data Import and Export",
+"tid": "sap.crm.service.dataImpexService",
+"app": "sap.crm.dataimpexservice.uiapp.dataimpex",
+"desc": "Import and export data."
+},
+{
+"name": "Data Depersonalization",
+"tid": "sap.crm.service.dppService",
+"app": "sap.crm.dppservice.uiapp.depersonalize",
+"desc": "Remove personal data of employees, individual customers, and contacts on their request."
+},
+{
+"name": "Data Disclosure",
+"tid": "sap.crm.service.dppService",
+"app": "sap.crm.dppservice.uiapp.disclosure",
+"desc": "Disclose personal data of employees, individual customers, and contacts."
+},
+{
+"name": "Data Workbench",
+"tid": "sap.crm.service.dataworkbenchService",
+"app": "sap.crm.dataworkbenchservice.uiapp.dataworkbench",
+"desc": "Import data from a third- party system or a csv file."
+},
+{
+"name": "Digital Assistant - CX AI Toolkit Admin Service",
+"tid": "sap.crm.service.digitalAssistantCxaitkAdminService",
+"app": "sap.crm.digitalassistantcxaitkadminservice.uiapp.cxaiTo",
+"desc": "Integrate the CX AI Toolkit from the settings page."
+},
+{
+"name": "Digital Assistant - CX AI Toolkit Service",
+"tid": "sap.crm.service.digitalAssistantCxaitkService",
+"app": "sap.crm.digitalassistantcxaitkservice.uiapp.cxaiToolKit",
+"desc": "Analyze enterprise data with trusted AI that helps you improve sales performance and enhance customer service."
+},
+{
+"name": "Digital Selling Workspace",
+"tid": "sap.crm.service.dswService",
+"app": "sap.crm.dswservice.uiapp.dswApp",
+"desc": "Gather information and insights required for productive customer conversations."
+},
+{
+"name": "Document Extraction Specify what information to extract from attachments and how that information maps to business document header and line item fields.",
+"tid": "sap.crm.service.documentExtractionService",
+"app": "",
+"desc": ""
+},
+{
+"name": "Document Service",
+"tid": "sap.crm.service.documentService",
+"app": "sap.crm.documentservice.uiapp.document",
+"desc": "Configure document services."
+},
+{
+"name": "E-mail Action",
+"tid": "sap.crm.service.emailActionService",
+"app": "sap.crm.emailactionservice.uiapp.emailAction",
+"desc": "Add or remove e-mails."
+},
+{
+"name": "E-mail Channel",
+"tid": "sap.crm.service.emailChannelService",
+"app": "sap.crm.emailchannelservice.uiapp.emailChannel",
+"desc": "Create and manage e-mail channels used for customer interactions and case routing."
+},
+{
+"name": "Email Monitor",
+"tid": "sap.crm.service.emailMonitorService",
+"app": "sap.crm.emailmonitorservice.uiapp.emailMonitor",
+"desc": "Monitor inbound and outbound emails."
+},
+{
+"name": "Email MTA Configuration",
+"tid": "sap.crm.service.emailMtaConfigService",
+"app": "sap.crm.emailmtaconfigservice.uiapp.emailMtaConfig",
+"desc": "Configure a Mail Transfer Agent (MTA) to send emails through your company’s Simple Mail Transfer Protocol (SMTP) server or to use the default MTA."
+},
+{
+"name": "Email",
+"tid": "sap.crm.service.emailService",
+"app": "sap.crm.emailservice.uiapp.email",
+"desc": "Create and send email messages to customers."
+},
+{
+"name": "Email Interaction",
+"tid": "sap.crm.service.emailService",
+"app": "sap.crm.emailservice.uiapp.emailInteraction",
+"desc": "Track email interactions."
+},
+{
+"name": "Employees",
+"tid": "sap.crm.md.service.employeeService",
+"app": "sap.crm.md.employeeservice.uiapp.employeeApp",
+"desc": "Create employees in the system."
+},
+{
+"name": "Enrichment Service",
+"tid": "sap.crm.service.enrichmentService",
+"app": "",
+"desc": "Provide additional related-entity information to dependent services such as Autoflow and email templates."
+},
+{
+"name": "ESM Backend Integration Service",
+"tid": "sap.crm.service.esmBackendIntegrationService",
+"app": "sap.crm.esmbackendintegrationservice.uiapp.integrationA",
+"desc": "Enable an integration option with backend systems such as an S/4HANA system"
+},
+{
+"name": "ESM Common Control Service Expose Angular components that are reused in ESM Form and ESM Business Document.",
+"tid": "sap.crm.service.esmCommonControlService",
+"app": "sap.crm.esmcommoncontrolservice.uiapp.commonControlApp",
+"desc": ""
+},
+{
+"name": "ESM Condition Service",
+"tid": "sap.crm.service.esmConditionService",
+"app": "sap.crm.esmconditionservice.uiapp.conditionApp",
+"desc": "Define conditions in ESM Form and ESM Business Document."
+},
+{
+"name": "Event Bridge",
+"tid": "sap.crm.service.eventBridgeService",
+"app": "sap.crm.eventbridgeservice.uiapp.eventBridgeAdmin",
+"desc": "Enable event bridge service for your users."
+},
+{
+"name": "Extensibility Admin",
+"tid": "sap.crm.service.extensibilityService",
+"app": "sap.crm.extensibilityservice.uiapp.extensibilityAdmin",
+"desc": "Create extension fields and define the field attributes. You can also"
+},
+{
+"name": "create custom validations and determinations. External ID Mapping",
+"tid": "sap.crm.service.externalIdMappingService",
+"app": "sap.crm.externalidmappingservice.uiapp.externalidmappin",
+"desc": "View and modify ID mapping for master data."
+},
+{
+"name": "External Link",
+"tid": "sap.crm.service.externalNavigationService",
+"app": "sap.crm.externalnavigationservice.uiapp.externalNavigat",
+"desc": "Create links to the objects in the external systems."
+},
+{
+"name": "Favorites",
+"tid": "sap.crm.service.favoriteService",
+"app": "sap.crm.favoriteservice.uiapp.favorite",
+"desc": "Mark frequently used objects to enable quick access in the future."
+},
+{
+"name": "Favorites Workspace",
+"tid": "sap.crm.service.favoriteService",
+"app": "sap.crm.favoriteservice.uiapp.favoriteWorkspace",
+"desc": "View all your favorites in one place."
+},
+{
+"name": "Feedback",
+"tid": "sap.crm.service.feedbackService",
+"app": "sap.crm.feedbackservice.uiapp.feedbacksap.crm.feedbacks",
+"desc": "Configure feedback service."
+},
+{
+"name": "Financials",
+"tid": "ap.crm.servsice.financialsService",
+"app": "sap.crm.financialsservice.uiapp.financials",
+"desc": "Create financial transactions and their related services for contract account."
+},
+{
+"name": "Flag",
+"tid": "sap.crm.service.flagService",
+"app": "",
+"desc": "Mark an item to highlight it."
+},
+{
+"name": "Flexibility Change the look and feel of the solution for all users by changing layout settings, adding mashups and fields, as well as adding extension fields.",
+"tid": "sap.crm.service.extensibilityService",
+"app": "sap.crm.extensibilityservice.uiapp.flex",
+"desc": ""
+},
+{
+"name": "Form",
+"tid": "sap.crm.service.formService and sap.crm.service.formAdminSer",
+"app": "",
+"desc": "Configure the form service to work with forms."
+},
+{
+"name": "Functional Location",
+"tid": "sap.crm.service.functionalLocationService",
+"app": "sap.crm.functionallocationservice.uiapp.functionalLocationsap.crm",
+"desc": "Maintain physical location of the object that requires servicing or maintenance."
+},
+{
+"name": "Global Calendar",
+"tid": "sap.crm.service.calendarService",
+"app": "sap.crm.calendarservice.uiapp.globalCalendarApp",
+"desc": "View all appointments or visits days of an organizational unit within a particular company or region."
+},
+{
+"name": "Groupware Integration",
+"tid": "sap.crm.service.groupwareSsiService",
+"app": "sap.crm.groupwaressiservice.uiapp.groupwareSsi",
+"desc": "Use SAP Sales Cloud Version 2 features from Microsoft Outlook or your Gmail inbox."
+},
+{
+"name": "sap.crm.groupwaressiservice.uiapp.groupwareSsiAdmin Guided Selling Work through the sales cycle across various phases by creating opportunities.",
+"tid": "sap.crm.service.guidedSellingService",
+"app": "sap.crm.guidedsellingservice.uiapp.guidedSelling",
+"desc": ""
+},
+{
+"name": "Holiday Calendar",
+"tid": "sap.crm.service.holidayCalendarService",
+"app": "sap.crm.holidaycalendarservice.uiapp.holidayCalendarApp",
+"desc": "Add holidays of an organizational unit within a particular company or region."
+},
+{
+"name": "Home Page Explore the default start page that provides various card types and helps you with essential information and easy navigation.",
+"tid": "sap.crm.service.homepageService",
+"app": "sap.crm.homepageservice.uiapp.homepage",
+"desc": ""
+},
+{
+"name": "Home Page Admin Arrange the start page with information and activities based on business roles.",
+"tid": "sap.crm.service.homepageService",
+"app": "sap.crm.homepageservice.uiapp.homepageadmin",
+"desc": ""
+},
+{
+"name": "Identity and",
+"tid": "sap.crm.service.iamConfigurationService",
+"app": "sap.crm.iamconfigurationservice.uiapp.iamConfiguration",
+"desc": "Access Management Configuration Service Configure authentication and authorization mechanism for your users."
+},
+{
+"name": "Inbound Data Connector",
+"tid": "sap.crm.service.inboundDataConnectorService",
+"app": "",
+"desc": "Configure inbound configurations to receive messages from external systems."
+},
+{
+"name": "Individual Customers Manage, monitor, store, and track business information about individual customers.",
+"tid": "sap.crm.md.service.individualCustomerService",
+"app": "sap.crm.md.individualcustomerservice.uiapp.individualCu",
+"desc": ""
+},
+{
+"name": "Installed Bases Arrange installed items hierarchically at your customer’s location.",
+"tid": "sap.crm.service.installedBaseService",
+"app": "sap.crm.installedbaseservice.uiapp.installedBase",
+"desc": ""
+},
+{
+"name": "Knowledge Base",
+"tid": "sap.crm.service.knowledgeBaseService",
+"app": "sap.crm.knowledgebaseservice.uiapp.knowledgebase",
+"desc": "Search for, review, and share Knowledge Base Articles."
+},
+{
+"name": "Knowledge Base Settings",
+"tid": "sap.crm.service.knowledgeBaseService",
+"app": "sap.crm.knowledgebaseservice.uiapp.knowledgebaseAdmin",
+"desc": "Configure knowledge base settings."
+},
+{
+"name": "Language Adaptation Service Override the standard SAP texts and customize field label terminology to fit your",
+"tid": "sap.crm.service.languageAdaptationService",
+"app": "sap.crm.languageadaptationservice.uiapp.languageAdaptat",
+"desc": ""
+},
+{
+"name": "business needs. Language, Region, & Currency",
+"tid": "sap.crm.service.i18nService",
+"app": "sap.crm.i18nservice.uiapp.i18napp",
+"desc": "Choose language, region, and currency settings."
+},
+{
+"name": "Language, Region, & Currency Admin",
+"tid": "sap.crm.service.i18nService",
+"app": "sap.crm.i18nservice.uiapp.i18nAdmin",
+"desc": "Configure language, region, and currency settings."
+},
+{
+"name": "Lead",
+"tid": "sap.crm.service.leadService",
+"app": "sap.crm.service.leadService (Lead)",
+"desc": "Capture interest in products and services, and qualify and nurture the interest to convert them to opportunities for sales."
+},
+{
+"name": "sap.crm.service.leadService (Lead Administration) Library Store, share files with the other users, and link files as attachments in sales and service entities.",
+"tid": "sap.crm.service.libraryService",
+"app": "sap.crm.libraryservice.uiapp.libraryApp",
+"desc": ""
+},
+{
+"name": "sap.crm.libraryservice.uiapp.libraryAdminApp Machine Learning Topic Analyzer Service",
+"tid": "sap.crm.service.mlNlpTopicAnalyzerService",
+"app": "sap.crm.mlnlptopicanalyzerservice.uiapp.topicAnalyzerRe",
+"desc": "Use Generative AI to view trending topics."
+},
+{
+"name": "Machine Learning Management Generative AI Service",
+"tid": "sap.crm.service.mlScenarioManagementGenAIService",
+"app": "sap.crm.mlscenariomanagementgenaiservice.uiapp.mlScenar",
+"desc": "Generate account synopsis, case summary, and draft email response for cases."
+},
+{
+"name": "Machine Learning Management Service",
+"tid": "sap.crm.service.mlScenarioManagementService",
+"app": "sap.crm.mlscenariomanagementservice.uiapp.mlScenarioMng",
+"desc": "Use case text to identify sentiment, translate case text, and identify profane language."
+},
+{
+"name": "Mashups",
+"tid": "sap.crm.service.mashupService",
+"app": "sap.crm.mashupservice.uiapp.mashupApp",
+"desc": "Integrate SAP Cloud solution data with data from online Web services or applications."
+},
+{
+"name": "Mashup Authoring",
+"tid": "sap.crm.service.mashupService",
+"app": "sap.crm.mashupservice.uiapp.mashupAuthoring",
+"desc": "Activate pre- configured mashups and create new mashups."
+},
+{
+"name": "Mashup Configuration Configure, access, and use mashups.",
+"tid": "sap.crm.service.extensibilityService",
+"app": "sap.crm.extensibilityservice.uiapp.flexMashupConfigAdmi",
+"desc": ""
+},
+{
+"name": "Mashup Demo",
+"tid": "sap.crm.service.mashupService",
+"app": "sap.crm.mashupservice.uiapp.mashupDemo",
+"desc": "Display mashup service consumption."
+},
+{
+"name": "Messaging Exchange text messages with customers to resolve their service issues.",
+"tid": "sap.crm.service.chatService",
+"app": "sap.crm.chatservice.uiapp.messageInteraction",
+"desc": ""
+},
+{
+"name": "Microsoft Teams Collaborate through Microsoft Teams across chats, meetings, and shared workspaces.",
+"tid": "sap.crm.service.msteamsService",
+"app": "sap.crm.msteamsservice.uiapp.msteamsadminAppsap.crm.msteamsservice",
+"desc": ""
+},
+{
+"name": "Mobile Administration",
+"tid": "sap.crm.service.mobileAdminService",
+"app": "sap.crm.mobileadminservice.uiapp.mobile",
+"desc": "Configure mobile application for your users."
+},
+{
+"name": "Move Process",
+"tid": "sap.crm.service.moveIntegrationService",
+"app": "sap.crm.moveintegrationservice.uiapp.moveApp",
+"desc": "Create move processes and their related services."
+},
+{
+"name": "",
+"tid": "sap.crm.service.noteService",
+"app": "",
+"desc": "Store and maintain notes with rich text support for host objects like case, account, visit, and so on."
+},
+{
+"name": "Opportunity",
+"tid": "sap.crm.service.opportunityService",
+"app": "",
+"desc": "Configure access restrictions for Guided Selling, Pipeline Manager, Forecast Tracker, and Pipeline Flow."
+},
+{
+"name": "Organizational Units",
+"tid": "sap.crm.md.service.organizationalUnitService",
+"app": "sap.crm.md.organizationalunitservice.uiapp.organization",
+"desc": "Create an element of an organizational model."
+},
+{
+"name": "Organizational Unit Admin",
+"tid": "sap.crm.md.service.organizationalUnitService",
+"app": "sap.crm.md.organizationalunitservice.uiapp.organization",
+"desc": "Maintain organizational units."
+},
+{
+"name": "Outbound Data Connector",
+"tid": "sap.crm.service.outboundDataConnectorService",
+"app": "sap.crm.outbounddataconnectorservice.uiapp.eventMonitor",
+"desc": "Configure outbound configurations to send messages to external systems."
+},
+{
+"name": "Output Management",
+"tid": "sap.crm.service.outputManagementService",
+"app": "sap.crm.outputmanagementservice.uiapp.outputManagementA",
+"desc": "Manage activities related to the output of documents."
+},
+{
+"name": "Page Layouts and Assignments Rules",
+"tid": "sap.crm.service.pageLayoutService",
+"app": "sap.crm.pagelayoutservice.uiapp.assignmentRulessap.crm.",
+"desc": "Create and assign rules to page layouts."
+},
+{
+"name": "Partners",
+"tid": "sap.crm.md.service.partnerService",
+"app": "sap.crm.md.partnerservice.uiapp.partnerApp",
+"desc": "Create and manage business information about partners."
+},
+{
+"name": "Partner Contacts",
+"tid": "sap.crm.md.service.partnerContactService",
+"app": "sap.crm.md.partnercontactservice.uiapp.partnerContactAp",
+"desc": "Create and manage business information about partner contacts."
+},
+{
+"name": "Party Processing",
+"tid": "sap.crm.service.partyProcessingService",
+"app": "sap.crm.partyprocessingservice.uiapp.partyProcessingApp",
+"desc": "Configure and maintain involved parties in various"
+},
+{
+"name": "business transactions. Phone",
+"tid": "sap.crm.service.phoneService",
+"app": "sap.crm.phoneservice.uiapp.phone",
+"desc": "Track and review phone call activities."
+},
+{
+"name": "Playbook Build a sales framework to guide your sales representatives through the entire sales cycle and help accelerate deals.",
+"tid": "sap.crm.service.salesPlaybookService",
+"app": "sap.crm.salesplaybookservice.uiapp.salesPlaybook",
+"desc": ""
+},
+{
+"name": "Premise",
+"tid": "sap.crm.service.premiseService",
+"app": "sap.crm.premiseservice.uiapp.premise",
+"desc": "Manage premise and their related services."
+},
+{
+"name": "Pricing",
+"tid": "sap.crm.service.pricingMasterDataService",
+"app": "sap.crm.pricingmasterdataservice.uiapp.pricingMasterData",
+"desc": "Configure pricing components and master data to enable native price calculation."
+},
+{
+"name": "sap.crm.pricingmasterdataservice.uiapp.pricingMasterDataAdmi Products Create, view, and update products in an organizational master data.",
+"tid": "sap.crm.md.service.productService",
+"app": "sap.crm.md.productservice.uiapp.productApp",
+"desc": ""
+},
+{
+"name": "Product Groups Create, view, and update product groups in an organizational master data.",
+"tid": "sap.crm.md.service.productGroupService",
+"app": "sap.crm.md.productgroupservice.uiapp.productGroupApp",
+"desc": ""
+},
+{
+"name": "Product List",
+"tid": "business services sap.crm.service.productListService",
+"app": "sap.crm.productlistservice.uiapp.productListApp",
+"desc": "Configure targeted product proposals, exclusions, listings."
+},
+{
+"name": "sap.crm.productlistservice.uiapp.productListAdminApp Product Installation Point",
+"tid": "sap.crm.service.productInstallPointService",
+"app": "sap.crm.productinstallpointservice.uiapp.productInstallPointsap.cr",
+"desc": "Maintain physical location of the object that requires servicing or maintenance."
+},
+{
+"name": "Promotions",
+"tid": "sap.crm.service.promotionService)",
+"app": "sap.crm.promotionservice.uiapp.promotionApp",
+"desc": "Capture and manage brand promotions to reward customer loyalty, create brand awareness, and increase revenue."
+},
+{
+"name": "sap.crm.promotionservice.uiapp.promotionAdminApp Qualtrics XM Discover",
+"tid": "sap.crm.service.qualtricsXmDiscoverService",
+"app": "sap.crm.qualtricsxmdiscoverservice.uiapp.xmDiscoverAppL",
+"desc": "Create and configure feedback flow."
+},
+{
+"name": "Question Bank",
+"tid": "sap.crm.service.questionBankService",
+"app": "sap.crm.questionbankservice.uiapp.questionBankApp",
+"desc": "Store survey questions in the question bank for easy reuse in multiple surveys."
+},
+{
+"name": "",
+"tid": "sap.crm.md.service.ralAppService",
+"app": "sap.crm.md.ralappservice.uiapp.ralApp",
+"desc": "Read Access Logging Monitor and record access to sensitive personal data."
+},
+{
+"name": "Registered Products",
+"tid": "sap.crm.service.registeredProductService",
+"app": "sap.crm.registeredproductservice.uiapp.registeredProduc",
+"desc": "Use products that are associated with a specific customer and generally has a serial number."
+},
+{
+"name": "Roles",
+"tid": "sap.crm.service.roleService",
+"app": "sap.crm.roleservice.uiapp.roleAdmin",
+"desc": "Configure different user roles in the system to access specific services."
+},
+{
+"name": "Campaign",
+"tid": "sap.crm.service.campaignService",
+"app": "sap.crm.service.campaignService",
+"desc": "Engage with customers and prospects to promote"
+},
+{
+"name": "products and services. Sales Order",
+"tid": "sap.crm.service.salesOrderService",
+"app": "sap.crm.salesorderservice.uiapp.salesOrderAdmin",
+"desc": "Record and view sales interactions related to sales orders."
+},
+{
+"name": "sap.crm.salesorderservice.uiapp.salesOrderApp Sales Quote",
+"tid": "sap.crm.service.salesQuoteService",
+"app": "sap.crm.salesquoteservice.uiapp.salesQuoteApp",
+"desc": "Create and manage sales quotations for business partners."
+},
+{
+"name": "salesquoteservice.uiapp.salesQuoteAdminApp SAML IdP",
+"tid": "sap.crm.service.saml2idpService",
+"app": "sap.crm.saml2idpservice.uiapp.idpConfigAdmin",
+"desc": "Configure SAML IdP services for your users."
+},
+{
+"name": "",
+"tid": "sap.crm.service.searchService",
+"app": "sap.crm.searchservice.uiapp.searchApp",
+"desc": "Search Search for entity details across the solution."
+},
+{
+"name": "",
+"tid": "sap.crm.service.searchService",
+"app": "sap.crm.searchservice.uiapp.searchAdmin",
+"desc": "Search Admin Manage global search settings."
+},
+{
+"name": "",
+"tid": "sap.crm.service.searchReferringService",
+"app": "",
+"desc": "Search Referring Service Maintain the attributes of referring entities up to date."
+},
+{
+"name": "Security Policies",
+"tid": "sap.crm.service.securityPolicyService",
+"app": "sap.crm.securitypolicyservice.uiapp.securityPolicyAdmin",
+"desc": "Create security policies for your organization."
+},
+{
+"name": "Service Category Catalog",
+"tid": "sap.crm.service.serviceCategoryService",
+"app": "sap.crm.servicecategoryservice.uiapp.serviceCatalogClas",
+"desc": "Configure service catalog classifications."
+},
+{
+"name": "Service Category Catalog Settings",
+"tid": "sap.crm.service.serviceCategoryService",
+"app": "sap.crm.servicecategoryservice.uiapp.serviceCatalogAdmi",
+"desc": "Create and manage service category catalogs."
+},
+{
+"name": "Service Category Path",
+"tid": "sap.crm.service.serviceCategoryService",
+"app": "",
+"desc": "View a multilevel"
+},
+{
+"name": "classification (path) of selected categories in transactional objects, for example, a case, phone call, or chat. Service Category Catalog Selection Select a catalog from a drop- down list of available catalogs. Used in interactions dialogues to select a catalog.",
+"tid": "sap.crm.service.serviceCategoryService",
+"app": "sap.crm.servicecategoryservice.uiapp.serviceCatalogSele",
+"desc": ""
+},
+{
+"name": "Service Level Create, view, and maintain service level agreements.",
+"tid": "sap.crm.service.serviceLevelService",
+"app": "sap.crm.servicelevelservice.uiapp.serviceLevel",
+"desc": ""
+},
+{
+"name": "Service Orders Replicate service orders to external systems.",
+"tid": "sap.crm.service.s4hcServiceOrderService",
+"app": "",
+"desc": ""
+},
+{
+"name": "(cloud) sap.crm.service.s4hopServiceOrderService(On-prem mashup) (cloud) sap.crm.s4hopserviceorderservice.uiapp.s4hopServiceOrder(On-prem ma Service Quotation",
+"tid": "sap.crm.service.s4hcServiceQuotationService",
+"app": "sap.crm.s4hcservicequotationservice.uiapp.s4hcServiceQu",
+"desc": "Create and manage service quotations for business partners."
+},
+{
+"name": "sap.crm.servicequotationservice.uiapp.serviceQuotationAdmin Settings",
+"tid": "sap.crm.service.adminService",
+"app": "sap.crm.adminservice.uiapp.admin",
+"desc": "Configure dashboard settings for your system."
+},
+{
+"name": "Settings",
+"tid": "sap.crm.service.adminService",
+"app": "sap.crm.adminservice.uiapp.adminconsole",
+"desc": "Configure administration settings for your system."
+},
+{
+"name": "Shell Modify the appearance and behaviour of the system",
+"tid": "sap.crm.service.shellService",
+"app": "sap.crm.shellservice.uiapp.shelladmin",
+"desc": ""
+},
+{
+"name": "using the options available in Appearance and Behaviour, Content Security Policy, and Walkme. Also, under Usage and Statistics, you can enable External RUM Integration. This feature has restricted availability. Spatial Services",
+"tid": "sap.crm.spatialservice.uiapp.spatial",
+"app": "sap.crm.spatialservice.uiapp.spatialAdmin",
+"desc": "Validate addresses in entities and notify the user whether an address is verified or not."
+},
+{
+"name": "Surveys Design Time",
+"tid": "sap.crm.service.surveyDesignService",
+"app": "sap.crm.surveydesignservice.uiapp.survey",
+"desc": "Create surveys that sales representatives can use to collect business- related data."
+},
+{
+"name": "Surveys Runtime Answer surveys and help collect important information for deriving insights.",
+"tid": "sap.crm.service.surveyService",
+"app": "sap.crm.surveydesignservice.uiapp.survey",
+"desc": ""
+},
+{
+"name": "Surveys Administration",
+"tid": "sap.crm.service.surveyDesignService",
+"app": "sap.crm.surveydesignservice.uiapp.surveyAdminApp",
+"desc": "Configure your settings for surveys."
+},
+{
+"name": "Target Group Segment customers and prospects to form the right target audience for sales campaigns.",
+"tid": "",
+"app": "",
+"desc": ""
+},
+{
+"name": "sap.crm.service.targetGroupService sap.crm.service.targetGroupMemberService Tasks",
+"tid": "sap.crm.service.taskService",
+"app": "",
+"desc": "Create and manage your"
+},
+{
+"name": "tasks associated with entities such as leads, opportunities, and quotes, and so on. sap.crm.taskservice.uiapp.taskApp sap.crm.taskservice.uiapp.taskAdmin sap.crm.taskservice.uiapp.taskTile sap.crm.taskservice.uiapp.taskManagerApp Templates",
+"tid": "sap.crm.service.templateService",
+"app": "sap.crm.templateservice.uiapp.template",
+"desc": "Create and edit templates."
+},
+{
+"name": "Template Settings",
+"tid": "sap.crm.service.templateService",
+"app": "sap.crm.templateservice.uiapp.templateAdmin",
+"desc": "Configure template settings."
+},
+{
+"name": "Timeline",
+"tid": "sap.crm.service.timelineService",
+"app": "sap.crm.timelineservice.uiapp.timeline",
+"desc": "View timeline events for your apps."
+},
+{
+"name": "Timeline Settings",
+"tid": "sap.crm.service.timelineService",
+"app": "sap.crm.timelineservice.uiapp.timelineAdmin",
+"desc": "Configure timeline for your apps."
+},
+{
+"name": "User Settings",
+"tid": "sap.crm.service.userService",
+"app": "sap.crm.userservice.uiapp.userAdmin",
+"desc": "Configure user settings."
+},
+{
+"name": "Utilities Admin Settings",
+"tid": "sap.crm.service.commonIntegrationService",
+"app": "sap.crm.commonintegrationservice.uiapp.commonadminui",
+"desc": "Configure utilities admin settings."
+},
+{
+"name": "Value Mapping",
+"tid": "sap.crm.service.valueMappingService",
+"app": "sap.crm.valuemappingservice.uiapp.valuemappingApp",
+"desc": "Create value mappings to map code lists and their values between your system and the external system."
+},
+{
+"name": "Warranty",
+"tid": "sap.crm.service.warrantyService",
+"app": "sap.crm.warrantyservice.uiapp.warranty",
+"desc": "Assign a warranty to a registered product or installation point, and determine its coverage in a ticket."
+},
+{
+"name": "Where-Used",
+"tid": "sap.crm.service.whereUsedService",
+"app": "sap.crm.whereusedservice.uiapp.whereUsed",
+"desc": "Get a list of content, within a system, where objects such as extensions fields, code lists, and so on is used or referenced."
+},
+{
+"name": "Working Day Calendar",
+"tid": "sap.crm.service.workingDayCalendarService",
+"app": "sap.crm.workingdaycalendarservice.uiapp.workingDayCalen",
+"desc": "Add working days of an organizational unit within a particular company or region."
+}
+]

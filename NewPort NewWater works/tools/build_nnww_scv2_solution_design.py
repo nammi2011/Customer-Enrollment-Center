@@ -93,7 +93,7 @@ PROCESSES = [
         ("6.2", "High-bill investigation", "CFG", "High-bill case type using consumption, AMI usage and follow-up letter", "SC-X01, SC-X02", "#315"),
         ("6.3", "Bill correction (reversal and rebill)", "STD", "Invoice full / adjustment reversal and rebill (feature 'Utilities - Invoice Reversal'); Create Invoice / Bill Now", "—", "#206"),
         ("6.4", "Budget billing", "STD", "isu_c4c_v2_budget_bill_plan: simulate, create, edit, delete", "—", "#56"),
-        ("6.5", "Manual charges and credits with approval", "EXT", "Manual posting (isu_c4c_v2_manual_posting); approval in S/4 flexible workflow or SAP Build Process Automation", "SC-W01", "#70, #71, #216"),
+        ("6.5", "Manual charges and credits with approval", "EXT", "Manual posting (isu_c4c_v2_manual_posting); approval in S/4 flexible workflow or SAP Build (process automation)", "SC-W01", "#70, #71, #216"),
     ]),
     ("7", "Payments, Credit and Collections", [
         ("7.1", "Payment and account-balance inquiry", "STD", "Open items (aging), payments, financial documents, KPI cards", "—", "#216"),
@@ -145,7 +145,7 @@ DEVS = [
     ("SC-X01", "X", "Letter request service", "Entity-based custom service in SCv2 ('Request letter') calling S/4 correspondence / output management for the 13 CSR letters; letter logged on timeline", "SCv2 custom service + Cloud Integration + S/4 output", "Medium", "#215, #304, #306–#315, #318, #319"),
     ("SC-X02", "X", "Customer Hub mashups and deep links", "Deep links to S/4 Fiori (owner allocation, BPEM processing, implausible reads, device / hydrant, backflow, service orders) and read-only Sentryx hourly-usage mashup", "SCv2 mashups (URL / HTML)", "Low", "#206, #208, #209, #212, #216, #225, #229"),
     ("SC-X03", "X", "NNWW extension fields and mappings", "Extension fields (bankruptcy status, jurisdiction / sewer provider, hydrant flag, backflow, LCRR, critical-need, language) with iFlow custom exits and S/4 proxy extension", "SCv2 extension fields + Cloud Integration exits", "Medium", "Z fields on contract account"),
-    ("SC-W01", "W", "Charge / credit / refund approval", "Approval of manual postings and refunds initiated from SCv2", "S/4 flexible workflow (or Build Process Automation)", "Medium", "#70, #71"),
+    ("SC-W01", "W", "Charge / credit / refund approval", "Approval of manual postings and refunds initiated from SCv2", "S/4 flexible workflow (or SAP Build process automation)", "Medium", "#70, #71"),
     ("SC-F01", "F", "Agent card-payment page", "Hosted SEW payment page opened from SCv2 so card data never enters SCv2 (PCI); payment posted to S/4 via SEW payment interface", "SCv2 mashup + SEW gateway", "Medium", "#50"),
     ("SC-R01", "R", "Front-office analytics", "SCv2 contact-centre dashboards; S/4 CDS views for move and portal statistics", "SCv2 analytics + S/4 CDS", "Low", "#214, #378, #379, #383"),
     ("SC-C01", "C", "Interaction history migration", "Extract 24 months of CRM interaction records and notes; load as SCv2 interactions / timeline; older history archived read-only", "Extract + SCv2 data workbench / APIs", "Medium", "#226 (archive mapping)"),
@@ -321,14 +321,14 @@ table(["Item", "Detail"], [
     ["Version / date", "v1.1 – 26 September 2026 – draft for fit-to-standard workshops"],
     ["Change in v1.1", "Service orders: customer-requested field work is created as an SCv2 service order and replicated to an S/4HANA maintenance service order that generates the PM order executed in Clevest (SAP Maintenance Service for Utilities). SC-I03 re-scoped to the utilities extension of SAP's service-order integration (Medium); SC-I04 no longer carries order status. Aligned with NNWW SCv2 Functional Scope by Model v1.1"],
     ["Purpose", "Define the Service Cloud Version 2 business process scope for NNWW, the developments needed to meet the RFP, how much existing code is reused or retired, and the complete integration of Service Cloud V2 with S/4HANA Utilities and every connected NNWW system"],
-    ["NNWW sources", "RFP Consulting Services – SAP System Integration (Addendum #3); Attachment A Current System Landscape and Projected Future Landscape; SAP Bill of Materials (30 Dec 2025); City IT Standards; SAP Readiness Check (PU1, 25 Jul 2025); NNWW RICEFW Disposition Register v1.0"],
+    ["NNWW sources", "RFP Consulting Services – SAP System Integration (Addendum #3); Attachment A Current System Landscape and Projected Future Landscape; SAP Bill of Materials (30 Dec 2025, superseded by the latest extract, term 31 Mar 2026 – 31 Mar 2027); City IT Standards; SAP Readiness Check (PU1, 25 Jul 2025); NNWW RICEFW Disposition Register v1.0"],
     ["SAP sources", "SAP Service Cloud Version 2, Add-On for Utilities (Jan 2026); SAP Service Cloud Version 2 Utilities Integration with SAP S/4HANA (Jan 2026); SAP Utilities V2 Service List (April 2026); Solution Guide for SAP Service Cloud Version 2; SAP Service Cloud V2 integration with SAP S/4HANA (Sep 2026); SAP Service Cloud V2 integration with SAP Field Service Management; SAP S/4HANA Maintenance Service for Utilities cookbook (S/4HANA 2023 reference edition, applied to the S/4HANA 2025 target)"],
     ["Companion documents", "NNWW Solution Document – SCv2 CRM Replacement and Standard AMI v1.0; NNWW CRM Developments – SCv2 Criticality Assessment v1.0; NNWW Sentryx–SAP E2E Integration Design v1.4; NNWW SCv2 Functional Scope by Model v1.1; NNWW SCv2 Case Management and Extensibility Design v1.1"],
 ], [1.5, 5.5], size=8.5)
 
 # ============================================================== 1 executive summary
 doc.add_heading("1. Executive Summary", 1)
-body("NNWW will replace SAP CRM 7.0 Interaction Center with SAP Service Cloud Version 2 (SCv2) and its Utilities add-on, licensed for 50 users in the SAP Bill of Materials, connected to S/4HANA Utilities through SAP Integration Suite. The RFP itself does not name Service Cloud; the requirement comes from Attachment A (CRM 7.0 Interaction Center, IVR replacement, SEW portal) and the Bill of Materials, and from the RFP's clean-core, fit-to-standard and API-integration principles (§1.1, §2.2.2, §2.2.3).")
+body("NNWW will replace SAP CRM 7.0 Interaction Center with SAP Service Cloud Version 2 (SCv2) and its Utilities add-on, licensed for 50 users in the SAP Bill of Materials, connected to S/4HANA Utilities through SAP Integration Suite (consumed from the SAP BTP Enterprise Agreement cloud credits on the latest Bill of Materials). The RFP itself does not name Service Cloud; the requirement comes from Attachment A (CRM 7.0 Interaction Center, IVR replacement, SEW portal) and the Bill of Materials, and from the RFP's clean-core, fit-to-standard and API-integration principles (§1.1, §2.2.2, §2.2.3).")
 body("The design fits NNWW's front office to SAP-delivered SCv2 capability wherever it exists, keeps all utilities data mastered in S/4HANA, and builds only what the standard does not cover.")
 table(["Question", "Answer"], [
     ["Service Cloud V2 business processes", f"{len(PROCESSES)} process areas and {len(all_l3)} level-3 processes for a water utility. {ful['STD']} are delivered by the SCv2 Utilities add-on standard, {ful['CFG']} by SCv2 configuration, {ful['S4']} stay in S/4HANA and are launched from SCv2, {ful['EXT']} need an NNWW development, and {ful['3P']} are fulfilled by an external system through Integration Suite"],
@@ -337,7 +337,7 @@ table(["Question", "Answer"], [
     ["Integration – SCv2 ↔ S/4HANA", f"SAP-delivered: 3 Cloud Integration packages, 4 replication flows plus bidirectional BP replication, and {sl_rows - 4} synchronous service operations over {len(svc)} S/4 SOAP services (isu_c4c_v2_*). NNWW adds about 12 custom iFlows (alerts, letters, service orders, events, exits)"],
     ["Integration – other systems", f"All {len(iface)} legacy interfaces with 16 external systems move from PI 7.5, SFTP and point-to-point RFC to Integration Suite. SCv2 itself connects directly only to the new contact-centre platform (CTI widget), identity (IAS / Entra ID) and read-only mashups; every other system is reached through S/4HANA"],
 ], [1.9, 5.1], size=8.5)
-body("Five points need an SAP or NNWW decision before build: sewer and solid-waste visibility in the move wizard (SCv2 shows division categories 01, 02, 03 and 91 only); the absence of principal propagation in the utilities integration (S/4 changes post under a technical user, audited in ISU_C4C_V2_AUDIT); card payments without card data in SCv2 (PCI); S/4HANA Service (maintenance service order) licence and configuration for SCv2 service orders; and the size of the 50-user SCv2 licence against the contact-centre and back-office user population.", bold_lead="Decisions needed.")
+body("Six points need an SAP or NNWW decision before build: sewer and solid-waste visibility in the move wizard (SCv2 shows division categories 01, 02, 03 and 91 only); the absence of principal propagation in the utilities integration (S/4 changes post under a technical user, audited in ISU_C4C_V2_AUDIT); card payments without card data in SCv2 (PCI); S/4HANA Service (maintenance service order) licence and configuration for SCv2 service orders; and the size of the 50-user SCv2 licence against the contact-centre and back-office user population; and address entry – premise-first creation and address validation at go-live, type-ahead from the City's GIS address locator later (risk 13).", bold_lead="Decisions needed.")
 
 # ============================================================== 2 requirements
 doc.add_heading("2. Client Requirements and How the Design Meets Them", 1)
@@ -362,7 +362,7 @@ table(["Source", "Requirement", "How the SCv2 design meets it"], [
     ["Attachment A §1.5", "New interface between the new phone system / IVR and SAP", "CTI widget in SCv2 (SC-I01) and IVR self-service APIs on S/4 (SC-I02)"],
     ["Attachment A §1.5", "Improve PromisePay so both balances show on the bill", "PromisePay interface re-platformed; plan balance passed to S/4 for bill print (§8.5)"],
     ["Attachment A §2", "Prioritise standardisation over replicating ECC customisations; BTP for extensions; include IVR", "Standard-first fulfilment: only " + str(ful['EXT']) + " of " + str(len(all_l3)) + " processes need development"],
-    ["Bill of Materials", "SCv2 + Utilities add-on (50 users), Integration Suite (3 tenants, 51 × 10k messages / month), Build Work Zone (300 users), Build Process Automation (10 users), WalkMe for SAP CX, AI Units", "Design uses only licensed products; SAP Build Apps is not included for fewer than 100 SCv2 users, so custom UIs are SCv2 custom services and mashups"],
+    ["Bill of Materials (latest, term 31 Mar 2026 – 31 Mar 2027)", "SCv2 + Utilities add-on (50 users each; a second 'SAP Service Cloud' line of 50 to be clarified); SAP BTP Enterprise Agreement (Integration Suite consumed from cloud credits – no named tenant or message subscription); SAP Build (458 base, 136 premium, 11 developer users, runtime 6,650) replacing Build Work Zone and Build Process Automation; AI Units 50; WalkMe for SAP CX (100); Analytics Cloud (25)", "Design uses only licensed products; Integration Suite capacity depends on the BTP credit value; custom UIs stay SCv2 custom services and mashups (whether SAP Build developer users cover SAP Build Apps is to be confirmed)"],
 ], [1.1, 2.6, 3.3], size=7.8)
 
 # ============================================================== 3 architecture
@@ -373,7 +373,7 @@ table(["Component", "Role", "System of record for"], [
     ["SAP Service Cloud V2 + Utilities add-on", "Agent desktop for contact centre and customer-facing back office; Customer Hub; cases; channels", "Interactions, cases, activities, knowledge, routing, SLA, consent"],
     ["SAP S/4HANA Utilities (Cloud PE)", "Utilities core: customer, contract, device, billing, FI-CA, collections, AMI framework, service orders", "BP, contract account, premise, contracts, devices, reads, bills, payments, dunning, disconnections, orders"],
     ["SAP Integration Suite", "Single integration hub: Cloud Integration, API Management, Cloud Connector", "None (no data at rest beyond monitoring)"],
-    ["SAP Build Work Zone + IAS", "Single sign-on launchpad for SCv2 and S/4 Fiori apps; identity federated to City directory", "User identity (City directory)"],
+    ["SAP Build Work Zone (SAP Build users) + IAS", "Single sign-on launchpad for SCv2 and S/4 Fiori apps; identity federated to City directory", "User identity (City directory)"],
     ["Contact-centre platform (to be selected)", "Telephony, ACD, IVR, recording; softphone inside SCv2", "Call records and recordings"],
     ["Mueller Sentryx", "AMI head-end and hourly interval data", "Interval reads, device events, valve status"],
     ["SEW", "Customer portal, IVR payments, card gateway", "Portal registrations; card tokens"],
@@ -487,10 +487,10 @@ page_break()
 doc.add_heading("8. Integration Architecture", 1)
 doc.add_heading("8.1 Integration principles and platform", 2)
 for lead, txt in [
-    ("Platform:", "SAP Integration Suite, three tenants (DEV, QA, PRD) with Cloud Integration and API Management; Cloud Connector to S/4 (resource path /sap/bc/srt/ for the utilities services); 51 × 10,000 messages a month licensed."),
+    ("Platform:", "SAP Integration Suite, three tenants (DEV, QA, PRD) with Cloud Integration and API Management; Cloud Connector to S/4 (resource path /sap/bc/srt/ for the utilities services); tenants and messages consumed from the SAP BTP Enterprise Agreement cloud credits (latest Bill of Materials)."),
     ("SAP content first:", "the three SCv2 Utilities packages (Master Data, Premise, Contract Account) and the SCv2–S/4 master-data integration are copied and configured, never edited (SAP Note 3531297); NNWW logic is added only through the Custom Exit (asynchronous) and Request / Response Exit (synchronous) extension points calling local iFlows via ProcessDirect."),
     ("Protocols:", "SCv2 exchanges JSON with Cloud Integration; Cloud Integration calls S/4 through SOAP web services (isu_c4c_v2_*); the utilities integration does not use OData. External partners use REST (API Management) or SFTP where the partner requires files."),
-    ("Events:", "SAP Event Mesh is not in the Bill of Materials, so S/4 → SCv2 events (SC-I04) use S/4 outbound messages to Cloud Integration; Event Mesh can be added later without changing SCv2."),
+    ("Events:", "Advanced Event Mesh is not in the Bill of Materials and the Event Mesh capability of Integration Suite is still to be confirmed under the BTP Enterprise Agreement, so S/4 → SCv2 events (SC-I04) use S/4 outbound messages to Cloud Integration; Event Mesh can be added later without changing SCv2."),
     ("Security:", "X.509 client certificates between Cloud Integration and S/4 and partners; OAuth 2.0 for API Management consumers (IVR, SEW, Sentryx); no principal propagation in the utilities integration – every S/4 change from SCv2 is logged in ISU_C4C_V2_AUDIT with the agent's identity."),
 ]:
     bullet(txt, lead)
@@ -548,7 +548,7 @@ doc.add_heading("8.4 SCv2 ↔ other systems", 2)
 table(["System", "Integration", "Purpose", "Dev."], [
     ["Zoom Contact Center / IVR (named in the SOW)", "SCv2 CTI widget in live activity center (ctiService); client-side events; up to 5 providers", "Screen-pop, auto-logged interactions, IVR context, recording link", "SC-I01"],
     ["SAP Identity Authentication + City directory (AD / Entra ID)", "SAML / OIDC federation", "Single sign-on for SCv2, Work Zone and S/4 Fiori; least privilege", "Config"],
-    ["SAP Build Work Zone", "Launchpad tiles and deep links", "One entry point for SCv2 and S/4 apps", "Config"],
+    ["SAP Build Work Zone (SAP Build users)", "Launchpad tiles and deep links", "One entry point for SCv2 and S/4 apps", "Config"],
     ["Microsoft 365 / City e-mail", "SCv2 e-mail channel (shared mailboxes)", "E-mail cases, outbound e-mail", "Config"],
     ["Mueller Sentryx", "Read-only mashup / API proxy via API Management", "Hourly usage and leak view on premise", "SC-X02"],
     ["SEW payment gateway", "Hosted payment page opened from SCv2", "Agent-assisted card payment without card data in SCv2", "SC-F01"],
@@ -620,7 +620,7 @@ doc.add_heading("8.7 Monitoring, volumes and support", 2)
 for txt in [
     "Cloud Integration message monitoring with alerting on failed messages to the 24/7 support team (RFP §2.2.8); certificate-expiry alerts for Sentryx, SEW and partner certificates.",
     "SCv2 integration monitor for inbound replication; S/4 SOAMANAGER / SRT logs for service calls; ISU_C4C_V2_AUDIT for SCv2-initiated changes.",
-    "Message budget: at roughly 9,600 calls a month and about 15 federated calls per interaction, the SCv2 front office uses about 150,000 messages a month before AMI and partner flows – to be validated against the 510,000 licensed in the first performance test.",
+    "Message budget: at roughly 9,600 calls a month and about 15 federated calls per interaction, the SCv2 front office uses about 150,000 messages a month before AMI and partner flows – plus the Zoom IVR self-service calls – to be turned into a BTP Enterprise Agreement credit estimate in Design and validated in the first performance test (unmodified SAP-delivered flows are not counted).",
     "Performance and load testing of Customer Hub load times on accounts with many contract accounts (SAP notes a possible time-out).",
 ]:
     bullet(txt)
@@ -662,12 +662,13 @@ table(["#", "Item", "Impact", "Proposed handling", "Owner"], [
     ["4", "SCv2 service orders need S/4HANA Service (maintenance service order → PM order) configured and licensed; FI-CA billing restrictions documented for S/4HANA 2023 (Note 3330419), to be re-checked for the 2025 target", "Field-order flow and chargeable work depend on it", "Confirm licence coverage; follow SAP Maintenance Service for Utilities; test Clevest on MSO-generated PM orders", "NNWW + Integrator"],
     ["5", "BPEM create / close and letter requests not in SCv2", "Back-office steps leave SCv2", "Deep links (SC-X02); letter service (SC-X01)", "NNWW Customer Service"],
     ["6", "Owner allocation, hydrant and mass moves not in SCv2", "Back office stays in S/4", "S/4 apps via Work Zone", "NNWW Customer Service"],
-    ["7", "SCv2 licence: 50 users", "Contact-centre plus back-office users may exceed 50", "Count named users by role; back office on S/4 Fiori where possible", "NNWW + SAP account team"],
-    ["8", "SAP Build Apps not included under 100 users; Event Mesh not in BoM", "Limits UI and event options", "SCv2 custom services and mashups; S/4 outbound messages for events", "Integrator"],
+    ["7", "SCv2 licence: 50 users (plus a second 'SAP Service Cloud' line of 50 on the latest BoM)", "Contact-centre plus back-office users may exceed 50; the second line may be a duplicate", "Count named users by role; back office on S/4 Fiori where possible; clarify line 8019832 with SAP", "NNWW + SAP account team"],
+    ["8", "Integration Suite has no named subscription on the latest BoM – paid from BTP Enterprise Agreement credits; Advanced Event Mesh not licensed", "Credits may not cover three tenants and the message volume; overage billed at list price", "Credit estimate per interface in Design; keep SAP-delivered flows unmodified; S/4 outbound messages for events", "Integrator + SAP account team"],
     ["9", "Contact-centre platform not yet selected", "CTI and IVR APIs depend on vendor", "Select vendor with an SCv2 CTI adapter by month 3", "NNWW IT"],
     ["10", "City IT Standards name a different CRM product as the City standard", "Positioning question", "Confirm SCv2 as the Waterworks standard for customer care", "NNWW IT"],
     ["11", "CRM 7.0 system custom code not yet scanned (Web UI, BOL, actions)", "Hidden requirements found late", "SCMON / UPL and enhancement-set inventory in month 1", "Integrator"],
     ["12", "Meter reading reasons limited to 02, 09, 10; AMI reads not editable in SCv2", "Some read scenarios need S/4", "SC-E05; AMI read corrections in S/4", "NNWW Metering"],
+    ["13", "Address entry: SCv2 has no address type-ahead; free-text address lines (Address Line 1–4) do not map to S/4 street / house number fields; 'Validate Address' needs SAP Data Quality Management (not on the latest BoM)", "Wrong or duplicate addresses; BP replication errors to S/4", "Go-live: premise-first customer creation, Street / House No. / City / Postal Code / Region mandatory, address lines hidden; Validate Address if DQM is licensed. Later release: type-ahead extension on BTP using the City's Esri address locator (USPS-certified service for out-of-City mailing addresses); AI used only to split pasted free-text addresses", "NNWW IT + GIS"],
 ], [0.32, 1.85, 1.5, 1.98, 1.1], size=7.4)
 
 # ============================================================== appendices

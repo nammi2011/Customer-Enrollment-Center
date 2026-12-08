@@ -1,0 +1,2875 @@
+[
+{
+"area": "4.1 Utilities front office",
+"name": "Premise",
+"tid": "sap.crm.service.premiseService",
+"apps": "premise",
+"feature": "Premise workspace: list and card view, quick view, header pane (address, type, owner, external alerts, service status per division, active / moving-in / moving-out customers), Central cards (Moving In & Out, Services with billed consumption and supply guarantee, Recent Cases, Recent Service Orders), tabs for Customers, Services, Cases, Service Orders, Exceptions, Disconnection Documents and the move processes.",
+"perform": "Find a premise and see who is active, moving in or moving out; check service status (fully operational, disconnection started, fully or partially disconnected); read 12 cycles of billed consumption and generate an AI consumption summary; create, estimate, validate, override and edit meter readings for one or many meters; ping an AMI meter, view ping history and trigger a remote reconnect; open or create cases and service orders for the premise; add notes to S/4HANA exceptions (BPEM); view disconnection documents; launch move-in, move-out and transfer; export the premise list to CSV or Excel.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "R",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Point of Delivery",
+"tid": "sap.crm.service.pointOfDeliveryService",
+"apps": "",
+"feature": "Points of delivery replicated from S/4HANA Utilities and linked to the premise; shown as a tab on the premise once enabled in Utilities Admin Settings.",
+"perform": "See the points of delivery (connection points for electricity, gas or water) that belong to a premise and their IDs when answering supply or metering questions.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "R",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Contract Account",
+"tid": "sap.crm.service.contractAccountService",
+"apps": "contractaccout (SAP spelling)",
+"feature": "Contract account workspace: list with search on ID, external ID, name and collective account; quick view; header pane with Amount Due, Open and Payable, last and scheduled payment, creditworthiness and history, security deposit, invoice delivery method, fixed address, collective account and premises; Central cards (Open Items aging, Budget Billing or Payment Plan, Installment Plan, Promise to Pay, Dunning, Recent Invoices, Recent Cases, Active Contracts, Correspondence History, Disconnection Documents); tabs Financials, Locks, Payment Arrangements, Bank Data, Exceptions, Premises and Contracts.",
+"perform": "Look up a customer's account and explain the balance; see aging of open items; view and create installment plans, promise to pay, budget billing and payment plans by division; create, edit and delete contract account locks, contract locks and billing blocks; maintain bank data (bank details or IBAN) and assign payment methods; set the invoice delivery method and fixed address; read S/4HANA exceptions and add notes; open the contract account create mashup (S/4HANA transaction CAA1); import and export via Data Import and Export.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "R",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Financials",
+"tid": "sap.crm.service.financialsService",
+"apps": "financials",
+"feature": "Financials tab of the contract account: Financial Documents (365 days) with KPI cards for Payment Behavior, Collection Analysis and Monthly Bill Amount; Open Items with deferral date and reversal; Invoices with PDF preview, invoice creation and simulation, full or adjustment reversal and rebill; Payments; Security Deposit actions; Collections block (dunning, returns, correspondence, write-offs); Make Payment and Manual Posting.",
+"perform": "Take a one-time payment against open items with existing or new bank details; defer the due date of one or more open items; preview and email an invoice PDF; create or simulate an invoice (bill now, invoice now); reverse an invoice fully or per billing document and rebill after correcting meter readings; post manual charges or credits; reverse, release or partially release a security deposit; read dunning history, returns and write-offs. Note: Write access is per service, so hide reversal, manual posting and invoice creation from agents with page layouts or adaptation rather than relying on the service.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Financial Customer Care",
+"tid": "sap.crm.service.financialCustomerCareService",
+"apps": "",
+"feature": "Financial overview of a customer across contract accounts drawn from S/4HANA contract accounts receivable and payable; configured on its own Financials Customer Care settings card.",
+"perform": "Open a consolidated financial picture of the customer before discussing arrears, refunds or payment options; drill from the overview into the contract account.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "W",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Collections",
+"tid": "sap.crm.service.collectionsIntegrationService",
+"apps": "",
+"feature": "Collections functions on the contract account: dunning card with history and simulated next dunning step, promise to pay lifecycle, security deposits, contract account and contract locks, billing blocks, disconnection documents and AMI reconnection.",
+"perform": "Explain the customer's dunning position and the next dunning date and amount; create, withdraw, replace, reactivate or change the status of a promise to pay; calculate and request security deposits; set dunning, payment, interest, invoice or correspondence locks for a period; view disconnection documents and start reconnection.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Move Process",
+"tid": "sap.crm.service.moveIntegrationService",
+"apps": "moveApp",
+"feature": "Guided move-in, move-out and transfer wizard launched from the premise, the agent desktop or the Create menu. Steps: Customer and Premise (who, where, when with working-day calendar), Service (activate per division, move-in or move-out meter readings, rate category), Contract Account and Billing (existing or new account, security deposit calculation or waiver, joint invoicing, mailing address options, notes), Review with terms and conditions. Dry-run validation at every step, alerts from S/4HANA, Submit or Submit via MDT, change of move dates, reversal, forced move-out.",
+"perform": "Sign a customer up at a premise, end a customer's supply, or transfer an active customer to another premise; pick the move date against the working-day calendar; choose services and enter start or final readings; reuse or create the contract account; calculate or waive the deposit; set the mailing address; see S/4HANA validation alerts before submitting; change a move-in or move-out date and update readings; reverse a move; see forced-out customers.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Utilities Admin Settings",
+"tid": "sap.crm.service.commonIntegrationService",
+"apps": "commonadminui",
+"feature": "Utilities settings cards: General (meter reading table, utilities insights), Import Code Lists from S/4HANA, Dynamic Code Lists (AMI status, meter reading reasons), Move Process defaults (date limits, default address type, country, currency, services), Terms and Conditions, Contract Account, Collections, Payment Arrangement, Financials, Contract, Security Deposit, Premise, Point of Delivery visibility, Financials Customer Care.",
+"perform": "Switch utilities options on or off, import and maintain code lists, set move-process defaults and terms text, and decide which utilities tabs and cards users see.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "Utilities",
+"tid": "sap.crm.service.utilitiesService",
+"apps": "",
+"feature": "Base service of the Utilities add-on. Mandatory business service: SAP adds it to every role with the Utilities SKU; it cannot be removed (bin icon greyed out in the role; greyed checkbox in the Add Business Services dialog).",
+"perform": "No direct user task; it enables the utilities entities, search and routing keys for the other utilities services. Screens come only from the other utilities services (Premise, Contract Account, Financials, Move Process, Financial Customer Care). Note: Mandatory service; cannot be removed – this is expected, not an error.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "W"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "ContractAccountService (custom)",
+"tid": "customer.ssc.service.ContractAccountService",
+"apps": "Generated UI",
+"feature": "Custom service built in this tenant around the contract account, exposed through a generated UI. Scope to be confirmed with its author.",
+"perform": "Expected: create or enrich a contract account from the front office without the S/4HANA mashup. Confirm before adding to a role.",
+"basis": "Inferred",
+"roles": {
+"AG": "?",
+"BC": "?",
+"TL": "?",
+"DS": "–",
+"KU": "?",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "CreatePremisesService (custom)",
+"tid": "customer.ssc.service.CreatePremisesService",
+"apps": "Generated UI",
+"feature": "Custom service, by its name for creating premises from the front office with a generated UI.",
+"perform": "Expected: capture a new premise (new service address) and hand it to S/4HANA. Confirm the backend call and validations before adding to a role.",
+"basis": "Inferred",
+"roles": {
+"AG": "?",
+"BC": "–",
+"TL": "?",
+"DS": "?",
+"KU": "?",
+"SA": "–"
+}
+},
+{
+"area": "4.1 Utilities front office",
+"name": "CreateTMDService (custom)",
+"tid": "customer.ssc.service.CreateTMDService",
+"apps": "Generated UI",
+"feature": "Custom service, by its name for creating technical master data (connection object, premise, installation, device location) with a generated UI.",
+"perform": "Expected: back-office creation of technical master data for new connections. Confirm scope with its author; keep out of agent roles.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "?",
+"KU": "?",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Accounts",
+"tid": "sap.crm.md.service.accountService",
+"apps": "accountApp",
+"feature": "Organization records for customers, prospects and partners with addresses, contacts, relationships, timeline and utilities tabs.",
+"perform": "Find a commercial customer, view and update contact details and addresses, see its contract accounts, premises, cases and interactions.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Account Hierarchy",
+"tid": "sap.crm.md.service.accountHierarchyService",
+"apps": "accountHierarchyApp, accountHierarchyAdminApp",
+"feature": "Parent and subsidiary structures for large or multi-site customers; admin app for hierarchy settings.",
+"perform": "Model a property manager or landlord with many sites; navigate from the parent to each subsidiary's accounts.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Individual Customers",
+"tid": "sap.crm.md.service.individualCustomerService",
+"apps": "individualCustomerApp",
+"feature": "Records for residential and other person customers: identification, addresses, communication data, relationships, timeline, contract accounts and premises.",
+"perform": "Identify a residential customer, update phone, email and mailing address, see their contract accounts, premises, cases, interactions and insights.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Contacts",
+"tid": "sap.crm.md.service.contactPersonService",
+"apps": "contactApp",
+"feature": "Contact persons and their link to accounts, with function, department and communication data.",
+"perform": "Add or update the people who speak for a commercial customer and record who is authorised.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Business Partners",
+"tid": "sap.crm.md.service.businessPartnerService",
+"apps": "businessPartnerApp, businessPartnerAdminApp",
+"feature": "Generic business partner records with roles; admin app for business partner settings.",
+"perform": "Work with any partner regardless of type; configure business partner roles and settings (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Business Partner Relationship",
+"tid": "sap.crm.md.service.businessPartnerRelationshipService",
+"apps": "businessPartnerRelationshipAdminApp",
+"feature": "Relationship types between business partners (for example 'has the contact person', 'is landlord of').",
+"perform": "Link customers, landlords, authorised third parties and contacts; configure relationship types (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Business Partner Merge",
+"tid": "sap.crm.md.service.businessPartnerMergeService",
+"apps": "",
+"feature": "Merge of duplicate business partner records into a surviving record.",
+"perform": "Resolve duplicates found by the duplicate check by merging records, keeping the master record from S/4HANA.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Address",
+"tid": "sap.crm.md.service.addressService",
+"apps": "addressAdminApp",
+"feature": "Address maintenance for all master data objects; admin app for address settings and formats.",
+"perform": "Add, change and remove addresses; configure address formats and validation (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Reference Address",
+"tid": "sap.crm.service.referenceAddressService",
+"apps": "",
+"feature": "Shared address reused across records.",
+"perform": "Reuse one validated address on several records instead of retyping it.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Employees",
+"tid": "sap.crm.md.service.employeeService",
+"apps": "employeeApp",
+"feature": "Employee records with org assignment, working hours and sales responsibility.",
+"perform": "Create and maintain the employees that become business users; set working hours used in service levels.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "W",
+"SA": "A"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Organizational Units",
+"tid": "sap.crm.md.service.organizationalUnitService",
+"apps": "organizationalUnitApp, organizationalUnitAdminApp",
+"feature": "Org model (service and sales organizations, org units, managers, employees) used by routing, calendars and restriction rules; default service (added to new roles; can be removed).",
+"perform": "Build and maintain the org structure; everyone else reads it for routing and restrictions. Note: Default service (removable).",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "R",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Partners",
+"tid": "sap.crm.md.service.partnerService",
+"apps": "partnerApp",
+"feature": "Records for partner companies (contractors, agencies).",
+"perform": "Keep partner companies such as plumbing or electrical contractors who act for customers.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Partner Contacts",
+"tid": "sap.crm.md.service.partnerContactService",
+"apps": "partnerContactApp",
+"feature": "Contacts at partner companies.",
+"perform": "Record who to call at a partner company.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Suppliers",
+"tid": "sap.crm.md.service.supplierService",
+"apps": "",
+"feature": "Supplier records.",
+"perform": "Keep suppliers used in service orders or returns; rarely needed in a utilities front office.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Supplier Contacts",
+"tid": "sap.crm.md.service.supplierContactService",
+"apps": "",
+"feature": "Contacts at suppliers.",
+"perform": "Record supplier contact persons.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Competitor",
+"tid": "sap.crm.md.service.competitorService",
+"apps": "competitorApp",
+"feature": "Competitor records (sales).",
+"perform": "Record competing retailers in deregulated markets; not needed otherwise.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Competitor Product",
+"tid": "sap.crm.md.service.competitorProductService",
+"apps": "competitorProductAdminApp",
+"feature": "Competitor product records (sales).",
+"perform": "Record competitor tariffs or products.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Products",
+"tid": "sap.crm.md.service.productService",
+"apps": "productApp",
+"feature": "Product master used in service orders, quotations, registered products and the utilities sales process.",
+"perform": "Look up and maintain products such as meters, services and tariffs.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Product Groups",
+"tid": "sap.crm.md.service.productGroupService",
+"apps": "productGroupApp",
+"feature": "Grouping of products.",
+"perform": "Maintain product groups for catalogs and reporting.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Product Metrics",
+"tid": "sap.crm.service.productMetricsService",
+"apps": "",
+"feature": "Measurements or counters defined for products.",
+"perform": "Hold meter or counter definitions attached to products.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Plant",
+"tid": "sap.crm.md.service.plantService",
+"apps": "",
+"feature": "Plants replicated from the ERP system.",
+"perform": "Reference the plant on service orders and products.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "R",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Sales Territory",
+"tid": "sap.crm.md.service.salesTerritoryService",
+"apps": "",
+"feature": "Territories used for assignment and territory-based restriction rules.",
+"perform": "Maintain the service territories (districts, depots) used to restrict access and route work.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Master Data",
+"tid": "sap.crm.md.service.masterDataService",
+"apps": "",
+"feature": "Shared foundation behind the master data apps.",
+"perform": "No direct user task; required for the master data apps to work.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "R",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Attribute",
+"tid": "sap.crm.md.service.attributeService",
+"apps": "",
+"feature": "Classification attributes for master data.",
+"perform": "Define attributes such as vulnerability flag, life-support equipment or language preference.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Attribute Set",
+"tid": "sap.crm.md.service.attributeSetService",
+"apps": "",
+"feature": "Attribute sets grouping attributes.",
+"perform": "Group attributes into sets that appear on the customer.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Duplicate Check",
+"tid": "sap.crm.service.duplicateCheckService",
+"apps": "",
+"feature": "Duplicate warning on creating customers and contacts; settings card Duplicate Check.",
+"perform": "Get a warning and the possible match when creating a customer; tune thresholds (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "R",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "ML Duplicate Check Result",
+"tid": "sap.crm.service.mlDuplicateCheckResultService",
+"apps": "",
+"feature": "Duplicates proposed by machine learning for review.",
+"perform": "Review and act on duplicate candidates found by the ML job.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "External ID Mapping",
+"tid": "sap.crm.service.externalIdMappingService",
+"apps": "externalidmappingApp",
+"feature": "ID mapping between this tenant and external systems such as S/4HANA.",
+"perform": "Check and correct the mapping of a customer, premise or contract account to its S/4HANA ID when a replication fails.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.2 Customers and master data",
+"name": "Party Processing",
+"tid": "sap.crm.service.partyProcessingService",
+"apps": "partyProcessingApp, partySchemeApp",
+"feature": "Party schemes: which parties (customer, contact, service employee, org unit) appear on a transaction and how they are determined.",
+"perform": "Configure party roles and determination for cases, service orders and interactions (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Agent Desktop",
+"tid": "sap.crm.service.agentDeskService",
+"apps": "agentDesk, agentDeskAdmin",
+"feature": "Single screen for identifying the customer (also by contract account ID and premise ID), the Customer Hub with contract account and premise cards, live interactions (phone, email, chat), case creation and processing, knowledge search, templates and the Create menu for guided move processes and payments; admin app for desktop settings.",
+"perform": "Confirm the caller, see their contract accounts, premises and amounts due, start a move-in, move-out or payment from the Create menu, work the case while on the call; configure the desktop (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Agent Inbox",
+"tid": "sap.crm.service.agentInboxService",
+"apps": "",
+"feature": "Inbox of items (emails, chats, cases, tasks) assigned to the agent or their queues.",
+"perform": "Pick the next item to work, see what is waiting in the team's queues (team lead).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Case",
+"tid": "sap.crm.service.caseService",
+"apps": "case, caseAdmin",
+"feature": "Case object with phases and steps, categories, parties, timeline, notes, attachments, related utilities objects (contract account, premise) and case-level AI (summary, sentiment, translation); admin app Case Management for case types and settings.",
+"perform": "Create and process cases for bill inquiries, service requests, complaints, field work and trouble calls; escalate, reassign and close; configure case types and settings (admin).",
+"basis": "SAP (not in screenshots)",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Case Type",
+"tid": "sap.crm.service.caseTypeService",
+"apps": "",
+"feature": "Case type definitions matching the organization's workflow: phases, steps, statuses, mandatory fields.",
+"perform": "Define the case types that map to the NNWW business process designs (admin).",
+"basis": "SAP (not in screenshots)",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Chat",
+"tid": "sap.crm.service.chatService",
+"apps": "",
+"feature": "Live chat channel with customers, routed to agents and recorded as interactions.",
+"perform": "Chat with customers from the agent desktop and convert to a case.",
+"basis": "SAP (not in screenshots)",
+"roles": {
+"AG": "W",
+"BC": "–",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Computer Telephony Integration",
+"tid": "sap.crm.service.ctiService",
+"apps": "cti",
+"feature": "Telephony overlay with a partner provider: inbound screen pop, outbound dialling, call events, auto-minimise.",
+"perform": "Answer and make calls, identify the caller automatically, log the call to the customer and case.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Phone",
+"tid": "sap.crm.service.phoneService",
+"apps": "phone",
+"feature": "Phone call activities with duration, direction, notes and follow-ups.",
+"perform": "Log and review phone calls as interactions on the customer and case.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Email",
+"tid": "sap.crm.service.emailService",
+"apps": "email, emailInteraction",
+"feature": "Email composer and email interactions linked to cases and customers, with templates and attachments.",
+"perform": "Write, reply to and send emails; track the thread on the case timeline.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Email Action",
+"tid": "sap.crm.service.emailActionService",
+"apps": "emailAction",
+"feature": "Actions on emails: add to or remove from a case or record.",
+"perform": "Attach a stray email to the right case or detach a wrong one.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Email Channel",
+"tid": "sap.crm.service.emailChannelService",
+"apps": "emailChannel",
+"feature": "Mailboxes used for customer interactions and case routing, assigned to org units. Restricting the service hides channels not assigned to the user's org unit.",
+"perform": "Set up and maintain the shared mailboxes (admin); choose a sending channel (agent).",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Email Monitor",
+"tid": "sap.crm.service.emailMonitorService",
+"apps": "emailMonitor",
+"feature": "Monitor of inbound and outbound email processing with error states.",
+"perform": "See stuck or failed emails and re-trigger processing.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Email MTA Configuration",
+"tid": "sap.crm.service.emailMtaConfigService",
+"apps": "emailMtaConfig",
+"feature": "Outbound mail transfer agent settings: company SMTP or SAP default.",
+"perform": "Configure how outbound mail is sent (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Letter Interaction",
+"tid": "sap.crm.service.letterInteractionService",
+"apps": "",
+"feature": "Letters recorded as customer interactions.",
+"perform": "Log an inbound letter or an outbound customer letter on the timeline.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Person Interaction",
+"tid": "sap.crm.service.personInteractionService",
+"apps": "",
+"feature": "In-person contacts such as walk-in visits.",
+"perform": "Record a counter visit as an interaction.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Transcript",
+"tid": "sap.crm.service.transcriptService",
+"apps": "",
+"feature": "Transcripts of calls or chats stored with the interaction.",
+"perform": "Read the transcript of a chat or a transcribed call.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Microsoft Teams",
+"tid": "sap.crm.service.msteamsService",
+"apps": "msteams, msteamsadminApp, mobile",
+"feature": "Teams chats, meetings and shared workspaces started from a record; admin and mobile apps.",
+"perform": "Collaborate with back office or field staff on a case without leaving it.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Knowledge Base",
+"tid": "sap.crm.service.knowledgeBaseService",
+"apps": "knowledgebase, knowledgebaseAdmin",
+"feature": "Knowledge articles with search, recommendation on cases and sharing by email; admin app.",
+"perform": "Find the right procedure or answer while on a call and send the article to the customer; curate articles (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Note",
+"tid": "sap.crm.service.noteService",
+"apps": "",
+"feature": "Rich-text notes on cases, customers and other records.",
+"perform": "Capture what the customer said and what was agreed.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Tasks",
+"tid": "sap.crm.service.taskService",
+"apps": "taskApp, taskAdmin, taskTile, taskManagerApp",
+"feature": "Tasks linked to records with owner, due date and status; task tile and task manager.",
+"perform": "Create follow-ups for yourself or others; team leads see and reassign team tasks.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Timeline",
+"tid": "sap.crm.service.timelineService",
+"apps": "timeline, timelineAdmin",
+"feature": "Chronological history of interactions, changes and documents on a record; admin app decides what appears.",
+"perform": "See everything that happened on a customer, premise or contract account in order.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "R",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Templates",
+"tid": "sap.crm.service.templateService",
+"apps": "template, templateAdmin",
+"feature": "Email and text templates with placeholders; admin app for template settings.",
+"perform": "Use approved wording for replies and letters; author templates (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Global Calendar",
+"tid": "sap.crm.service.calendarService",
+"apps": "globalCalendarApp",
+"feature": "Appointments and visit days for an organizational unit.",
+"perform": "See team appointments and planned visits.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Approvals",
+"tid": "sap.crm.service.approvalService",
+"apps": "",
+"feature": "Approval processes on cases and other objects, with approvers and conditions.",
+"perform": "Request approval for a credit, refund or waiver (agent); approve or reject (team lead); design the process (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Delegate",
+"tid": "sap.crm.service.delegateService",
+"apps": "",
+"feature": "Substitution during absence.",
+"perform": "Hand your inbox and approvals to a colleague while away.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Attachments and Document Service",
+"tid": "sap.crm.service.documentService",
+"apps": "document, documentAdmin",
+"feature": "File upload and download on records; admin app for attachment settings.",
+"perform": "Attach bills, photos or forms to a case; configure size and type limits (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Library",
+"tid": "sap.crm.service.libraryService",
+"apps": "libraryApp, libraryAdminApp",
+"feature": "Shared document library with folders and sharing, attachable to service records.",
+"perform": "Find standard letters, forms and guides and attach them to cases.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Alerts Service",
+"tid": "sap.crm.service.alertsService",
+"apps": "",
+"feature": "Alert configuration so users receive notifications.",
+"perform": "Receive notifications on assignments and escalations; configure alerts (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Business Alerts",
+"tid": "sap.crm.service.businessAlertsService",
+"apps": "",
+"feature": "Alerts raised by business conditions, including external alerts from S/4HANA shown on the premise and contract account.",
+"perform": "See outage, credit, vulnerability or exception alerts for the customer before acting.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Feedback",
+"tid": "sap.crm.service.feedbackService",
+"apps": "feedback, feedbackAdmin",
+"feature": "Customer feedback and surveys linked to cases; admin app.",
+"perform": "Send a post-contact survey and see the result on the case; configure surveys (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Qualtrics XM Discover",
+"tid": "sap.crm.service.qualtricsXmDiscoverService",
+"apps": "xmDiscoverAppLauncher",
+"feature": "Feedback flow to Qualtrics XM Discover.",
+"perform": "Launch Qualtrics insights from the application; configure the connection (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.3 Agent workspace, cases and interactions",
+"name": "Time Log",
+"tid": "sap.crm.service.timeLogService",
+"apps": "",
+"feature": "Time recording on work items.",
+"perform": "Record time spent on a case or service order.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Registered Products",
+"tid": "sap.crm.service.registeredProductService",
+"apps": "registeredProduct",
+"feature": "Products tied to a specific customer, usually by serial number.",
+"perform": "Record a customer-owned device such as a smart thermostat or backflow device.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Installed Bases",
+"tid": "sap.crm.service.installedBaseService",
+"apps": "installedBase",
+"feature": "Hierarchy of items installed at a customer site.",
+"perform": "See what is installed at a site when planning field work.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Installation Point",
+"tid": "sap.crm.service.installationPointService",
+"apps": "",
+"feature": "Points in an installed base where products are installed.",
+"perform": "Maintain where each item sits in the installed base.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Product Installation Point",
+"tid": "sap.crm.service.productInstallPointService",
+"apps": "productInstallPoint, productInstallPointAdmin",
+"feature": "Physical location of an object that needs servicing; admin app.",
+"perform": "Maintain installation points and their settings.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Functional Location",
+"tid": "sap.crm.service.functionalLocationService",
+"apps": "functionalLocation, functionalLocationAdmin",
+"feature": "Physical location of an object that needs servicing or maintenance; admin app.",
+"perform": "Reference the functional location (for example a pump station or district) on service orders.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Warranty",
+"tid": "sap.crm.service.warrantyService",
+"apps": "warranty",
+"feature": "Warranties assigned to registered products or installation points.",
+"perform": "Check whether a device is under warranty before charging.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "W",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Level",
+"tid": "sap.crm.service.serviceLevelService",
+"apps": "serviceLevel",
+"feature": "Service level agreements with reaction and completion times, calendars and milestones.",
+"perform": "See the SLA clock on a case (agent); define SLAs (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Category Catalog",
+"tid": "sap.crm.service.serviceCategoryService",
+"apps": "serviceCatalogClassification, serviceCatalogAdmin, serviceCategoryPath, serviceCatalogSelection",
+"feature": "Service category catalogs used to classify cases, calls and chats; default service (added to new roles; can be removed).",
+"perform": "Pick the category on a case or interaction; build and release catalogs (key user). Note: Default service (removable).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Contract",
+"tid": "sap.crm.service.serviceContractService",
+"apps": "",
+"feature": "Service contracts linked to the customer.",
+"perform": "See which maintenance or service agreements the customer holds.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Order",
+"tid": "sap.crm.service.serviceOrderService",
+"apps": "",
+"feature": "Service orders with items, parties, scheduling, premise, device location or meter link; created from a premise or case.",
+"perform": "Create a field work order for a meter exchange, leak check or reconnection; track status and priority.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "R",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Orders (S/4HANA Cloud)",
+"tid": "sap.crm.service.s4hcServiceOrderService",
+"apps": "externalReplica",
+"feature": "Replication of service orders to S/4HANA Cloud.",
+"perform": "Hand service orders to S/4HANA Service for execution and costing.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Orders (S/4HANA on-premise)",
+"tid": "sap.crm.service.s4hopServiceOrderService",
+"apps": "s4hopServiceOrder",
+"feature": "Mashup to S/4HANA on-premise service orders.",
+"perform": "Open the S/4HANA service order screen from the case.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Quotation",
+"tid": "sap.crm.service.serviceQuotationService",
+"apps": "serviceQuotationAdmin",
+"feature": "Service quotation configuration.",
+"perform": "Configure quotations (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Quotation (S/4HANA Cloud)",
+"tid": "sap.crm.service.s4hcServiceQuotationService",
+"apps": "s4hcServiceQuotation",
+"feature": "Service quotations for business partners managed with S/4HANA Cloud.",
+"perform": "Quote chargeable work such as a new connection.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Service Confirmation",
+"tid": "sap.crm.service.serviceConfirmationService",
+"apps": "",
+"feature": "Confirmation of work done on a service order.",
+"perform": "Record completed work, time and parts.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Customer Returns",
+"tid": "sap.crm.service.returnOrderService",
+"apps": "returnOrderAdmin",
+"feature": "Return orders for products.",
+"perform": "Process returned devices; rarely used in a utilities front office.",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.4 Service objects and orders",
+"name": "Document Flow",
+"tid": "sap.crm.service.documentFlowService",
+"apps": "",
+"feature": "Preceding and follow-up documents of a record.",
+"perform": "Trace a case to its service order, quotation and confirmation.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Business Documents",
+"tid": "sap.crm.service.businessDocumentService",
+"apps": "",
+"feature": "Structured data captured from an email or case text, from attachments or by manual entry.",
+"perform": "Turn an emailed form or bill dispute into structured fields on the case.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Business Documents Admin",
+"tid": "sap.crm.service.businessDocumentAdminService",
+"apps": "",
+"feature": "Business document types.",
+"perform": "Define document types and their fields (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Document Extraction",
+"tid": "sap.crm.service.documentExtractionService",
+"apps": "",
+"feature": "Rules that pull values from attachments into header and line fields.",
+"perform": "Configure extraction of account numbers, amounts and dates from attachments (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Form",
+"tid": "sap.crm.service.formService",
+"apps": "",
+"feature": "Forms filled by agents or requesters and processed on cases.",
+"perform": "Fill in a structured request form (for example a start-service or payment-plan request).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Form Admin",
+"tid": "sap.crm.service.formAdminService",
+"apps": "",
+"feature": "Form design and configuration.",
+"perform": "Design forms, fields and validations (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "ESM Backend Integration",
+"tid": "sap.crm.service.esmBackendIntegrationService",
+"apps": "integrationApp",
+"feature": "Connection of forms and documents to a backend such as S/4HANA.",
+"perform": "Configure what a submitted form posts to the backend (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "ESM Common Control",
+"tid": "sap.crm.service.esmCommonControlService",
+"apps": "commonControlApp",
+"feature": "Shared screen components for forms and business documents.",
+"perform": "No direct user task.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "ESM Condition",
+"tid": "sap.crm.service.esmConditionService",
+"apps": "conditionApp",
+"feature": "Conditions used in forms and business documents.",
+"perform": "Define conditions that show, hide or require fields (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "ESM Finance",
+"tid": "sap.crm.service.esmFinanceService",
+"apps": "",
+"feature": "Finance shared-service scenarios.",
+"perform": "Not used in a utilities front office unless finance shared services are in scope.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Self-Service",
+"tid": "sap.crm.service.selfserviceService",
+"apps": "",
+"feature": "Requester self-service portal: raise and follow own cases.",
+"perform": "Customers or internal requesters raise and track their own cases; assigned to the portal role, not to agents. Note: Assign to a dedicated Self-Service Requester role.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Self-Service Catalog",
+"tid": "sap.crm.service.selfserviceCatalogService",
+"apps": "",
+"feature": "Catalog of requestable services in the portal.",
+"perform": "Offer a menu of requests (start service, report a leak, payment plan) in the portal.",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Self-Service Admin",
+"tid": "sap.crm.service.selfserviceAdminService",
+"apps": "",
+"feature": "Portal configuration.",
+"perform": "Configure the portal and its catalog (key user).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.5 Forms, business documents, self-service and output",
+"name": "Output Management",
+"tid": "sap.crm.service.outputManagementService",
+"apps": "outputManagementApp",
+"feature": "Output of documents such as generated PDFs, templates and channels.",
+"perform": "Generate and send a letter or PDF from a case; configure output forms (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Customer Insights",
+"tid": "sap.crm.service.insightsService",
+"apps": "insights, insightsAdminApp",
+"feature": "Insights generated from customer data and feedback, including Utilities Insights (consumption summary); admin app.",
+"perform": "Read the customer's insights panel before and during a contact; activate Utilities Insights (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Customer Insights Summary",
+"tid": "sap.crm.service.insightsSummaryService",
+"apps": "",
+"feature": "Account synopsis: generated summary of a customer's data.",
+"perform": "Get a short briefing on the customer when the call starts.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Insights 360",
+"tid": "sap.crm.service.insights360Service",
+"apps": "",
+"feature": "Combined 360-degree customer view.",
+"perform": "See customer, interactions, cases, contract accounts and premises in one view.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Insights Highlights",
+"tid": "sap.crm.service.insightsHighlightsService",
+"apps": "",
+"feature": "Key points picked out for a customer.",
+"perform": "See the highlights (repeat contacts, open arrears, recent outage) at a glance.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Insights Signals",
+"tid": "sap.crm.service.insightsSignalsService",
+"apps": "",
+"feature": "Signals such as risk or change indicators.",
+"perform": "Spot churn, hardship or complaint risk early.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Machine Learning Management",
+"tid": "sap.crm.service.mlScenarioManagementService",
+"apps": "mlScenarioMngmntAdmin",
+"feature": "Switches for case sentiment detection, case text translation and profanity detection.",
+"perform": "Turn classic ML scenarios on or off (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Machine Learning Management Generative AI",
+"tid": "sap.crm.service.mlScenarioManagementGenAIService",
+"apps": "mlScenarioMngmntGenAIAdmin",
+"feature": "Switches for account synopsis, case summary and drafted email replies.",
+"perform": "Turn generative AI scenarios on or off and set their options (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Machine Learning Topic Analyzer",
+"tid": "sap.crm.service.mlNlpTopicAnalyzerService",
+"apps": "topicAnalyzerResult",
+"feature": "Trending topics found by generative AI across cases.",
+"perform": "See what customers are contacting about this week (team lead).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "ML Custom Named Entity Recognition",
+"tid": "sap.crm.service.mlCnerService",
+"apps": "",
+"feature": "Entity extraction from free text (account numbers, meter numbers, addresses).",
+"perform": "Have account and meter numbers recognised in emails and proposed on the case.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "ML Recommendation",
+"tid": "sap.crm.service.mlRecommendationService",
+"apps": "",
+"feature": "Recommendations such as similar cases, knowledge articles or next steps.",
+"perform": "Get suggested articles and similar resolved cases while working a case.",
+"basis": "Inferred",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Digital Assistant - CX AI Toolkit",
+"tid": "sap.crm.service.digitalAssistantCxaitkService",
+"apps": "cxaiToolKit",
+"feature": "SAP CX AI Toolkit assistant for questions over enterprise data.",
+"perform": "Ask the assistant to summarise, draft or look up information.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Digital Assistant - CX AI Toolkit Admin",
+"tid": "sap.crm.service.digitalAssistantCxaitkAdminService",
+"apps": "cxaiToolKitAdmin",
+"feature": "Connection and configuration of the CX AI Toolkit.",
+"perform": "Connect and configure the toolkit (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Digital Assistant - SAP Digital Assistant",
+"tid": "sap.crm.service.digitalAssistantSapDaService",
+"apps": "",
+"feature": "SAP Digital Assistant (Joule-style) inside the application.",
+"perform": "Use the assistant to navigate and act in natural language.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Analytics",
+"tid": "sap.crm.service.analyticsBusinessUserStoriesService",
+"apps": "anaStoryBusinessUser",
+"feature": "Analytical stories and models built on SAP Analytics Cloud embedded content.",
+"perform": "Build dashboards for case volumes, SLA, move volumes and collections (team lead, key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Analytics - User Story Service",
+"tid": "sap.crm.service.analyticsUserStoriesService",
+"apps": "anaStoryAdmin",
+"feature": "Stories assigned to the user.",
+"perform": "Open the dashboards assigned to you.",
+"basis": "SAP",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Analytics - SAC Setup Service",
+"tid": "sap.crm.service.analyticsSacSPSetupService",
+"apps": "idPSetupUI",
+"feature": "SAP Analytics Cloud connection and identity setup.",
+"perform": "Set up the analytics connection (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.6 AI, insights and analytics",
+"name": "Analytics Data Channel Manager",
+"tid": "sap.crm.service.analyticsDataChannelManagerService",
+"apps": "",
+"feature": "Data feeds that supply analytics.",
+"perform": "Manage data channels (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Data Connector",
+"tid": "sap.crm.service.dataConnectorService",
+"apps": "dataConnectorConfigApp, communicationSystemsApp, monitoringApp",
+"feature": "Communication systems, communication configurations (the CNS entries used by every utilities integration flow) and message monitoring.",
+"perform": "Create the S/4HANA communication system, activate the utilities inbound and outbound services, and watch message traffic (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "R",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Data Connector Metric",
+"tid": "sap.crm.service.dataConnectorMetricService",
+"apps": "",
+"feature": "Dashboard of communication metrics.",
+"perform": "Monitor volumes and failures of integration calls (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "R",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Inbound Data Connector",
+"tid": "sap.crm.service.inboundDataConnectorService",
+"apps": "",
+"feature": "Receipt of messages from external systems (premise, contract account and point of delivery replication).",
+"perform": "Configure and troubleshoot inbound replication (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Outbound Data Connector",
+"tid": "sap.crm.service.outboundDataConnectorService",
+"apps": "eventMonitoringApp",
+"feature": "Sending of messages and events to external systems; event monitoring.",
+"perform": "Configure outbound calls such as meter reading, move and payment services; monitor events (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Event Bridge",
+"tid": "sap.crm.service.eventBridgeService",
+"apps": "eventBridgeAdmin",
+"feature": "Event bridge administration.",
+"perform": "Enable business events for downstream consumers (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Value Mapping",
+"tid": "sap.crm.service.valueMappingService",
+"apps": "valuemappingApp",
+"feature": "Mapping of code list values between this tenant and external systems.",
+"perform": "Map S/4HANA codes (divisions, lock reasons, meter reading reasons) to tenant values (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "External Link",
+"tid": "sap.crm.service.externalNavigationService",
+"apps": "externalNavigationApp",
+"feature": "Links that open objects in external systems.",
+"perform": "Add a link that opens the S/4HANA business partner or device from the record (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Mashups",
+"tid": "sap.crm.service.mashupService",
+"apps": "mashupApp, mashupAuthoring, mashupDemo",
+"feature": "Embedded external web content: HTML and URL mashups, authoring and activation; used for contract account creation (CAA1) and utilities object search.",
+"perform": "Embed S/4HANA screens, GIS maps or payment portals in the agent's screen (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Custom Services",
+"tid": "sap.crm.service.customServiceBridgeService",
+"apps": "",
+"feature": "Registration of externally developed services so they get search, timeline, autoflow and generated UI.",
+"perform": "Register BTP-built services such as the three customer.ssc services (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "R",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Extensibility and Flexibility",
+"tid": "sap.crm.service.extensibilityService",
+"apps": "extensibilityAdmin, flex, flexMashupConfigAdmin",
+"feature": "Extension fields, validations, determinations, adaptation of layouts for all users, mashup placement.",
+"perform": "Add fields, hide or show utilities tabs and cards, make terms and conditions mandatory, add custom buttons on the premise (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Custom Code List",
+"tid": "sap.crm.service.customCodeListService",
+"apps": "",
+"feature": "Custom values for drop-down fields.",
+"perform": "Maintain utility-specific code values (key user).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Code List Restrictions",
+"tid": "sap.crm.service.codeListRestrictionService",
+"apps": "codeListRestrictionsUi",
+"feature": "Restriction of offered code values by entity, field and controlling field.",
+"perform": "Limit case categories or reasons by case type (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Custom Logic Trace",
+"tid": "sap.crm.service.customLogicTraceService",
+"apps": "",
+"feature": "Trace of custom logic executions.",
+"perform": "Troubleshoot validations and determinations (key user).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Application Log",
+"tid": "sap.crm.service.applicationLogService",
+"apps": "",
+"feature": "Errors raised by custom logic external hooks.",
+"perform": "Review failed external hook calls (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Page Layouts and Assignment Rules",
+"tid": "sap.crm.service.pageLayoutService",
+"apps": "pageLayouts, assignmentRules",
+"feature": "Page layouts per role or condition and the rules that assign them.",
+"perform": "Give agents a simpler contract account screen than specialists (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Language Adaptation",
+"tid": "sap.crm.service.languageAdaptationService",
+"apps": "languageAdaptation",
+"feature": "Replacement of standard texts and field labels.",
+"perform": "Rename labels to the utility's terms, for example 'Service Address' for premise (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Where-Used",
+"tid": "sap.crm.service.whereUsedService",
+"apps": "whereUsed",
+"feature": "Where an extension field or code list is referenced.",
+"perform": "Check impact before changing a field (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Enrichment Service",
+"tid": "sap.crm.service.enrichmentService",
+"apps": "",
+"feature": "Related-record data supplied to autoflow and email templates.",
+"perform": "No direct user task; lets templates and rules use customer and case fields.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Autoflow",
+"tid": "sap.crm.service.workflowService",
+"apps": "workflowAdmin",
+"feature": "Rules that trigger actions (notifications, field updates, emails, approvals, API calls) on events and schedules.",
+"perform": "Automate case routing, SLA warnings, move confirmations and approval requests (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Change History",
+"tid": "sap.crm.service.changeHistoryService",
+"apps": "",
+"feature": "When and by whom an entity was modified.",
+"perform": "See who changed a case or customer field and when.",
+"basis": "SAP (not in screenshots)",
+"roles": {
+"AG": "R",
+"BC": "R",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Change Project",
+"tid": "sap.crm.service.changeProjectService",
+"apps": "",
+"feature": "Recording and transport of configuration changes between tenants.",
+"perform": "Move configuration from test to production in a controlled way (admin).",
+"basis": "SAP (not in screenshots)",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Open Resource Discovery",
+"tid": "sap.crm.service.openResourceDiscoveryService",
+"apps": "",
+"feature": "Metadata of the tenant's APIs and events.",
+"perform": "Expose API and event metadata for BTP and integration teams (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Configuration Package",
+"tid": "sap.crm.service.configurationPackageService",
+"apps": "",
+"feature": "Bundling of configuration for transfer between tenants.",
+"perform": "Package settings for transport (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Customer Feature Toggle",
+"tid": "sap.crm.service.customerFeatureToggleService",
+"apps": "",
+"feature": "Feature Activation Hub switches (for example Utilities: IBAN).",
+"perform": "Activate optional features before they become default (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "Data Import and Export",
+"tid": "sap.crm.service.dataImpexService",
+"apps": "dataimpex",
+"feature": "Import and export of data (customers, premises, contract accounts, meter readings) by CSV or Excel; default service (added to new roles; can be removed).",
+"perform": "Load and extract data in bulk; used by the steward for clean-up and by agents for list export. Note: Default service (removable).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.7 Integration and extensibility",
+"name": "SAP Start Content",
+"tid": "sap.crm.service.sapStartContentService",
+"apps": "",
+"feature": "Content exposed to SAP Start.",
+"perform": "Surface tiles and tasks in SAP Start (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Settings",
+"tid": "sap.crm.service.adminService",
+"apps": "admin, adminconsole",
+"feature": "Settings dashboard and administration console.",
+"perform": "Open System Settings and the admin console (key user, admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "User Settings",
+"tid": "sap.crm.service.userService",
+"apps": "userAdmin",
+"feature": "Business users and API users.",
+"perform": "Create and lock users, assign roles (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Roles",
+"tid": "sap.crm.service.roleService",
+"apps": "roleAdmin",
+"feature": "Business roles and technical roles, business services, restrictions and app lists.",
+"perform": "Create roles and assign services and apps (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Identity and Access Management Configuration",
+"tid": "sap.crm.service.iamConfigurationService",
+"apps": "iamConfiguration",
+"feature": "Authentication and authorization configuration.",
+"perform": "Configure IAM (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "SAML IdP",
+"tid": "sap.crm.service.saml2idpService",
+"apps": "idpConfigAdmin",
+"feature": "SAML identity provider for single sign-on.",
+"perform": "Connect the corporate identity provider (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Security Policies",
+"tid": "sap.crm.service.securityPolicyService",
+"apps": "securityPolicyAdmin",
+"feature": "Password and session security policies.",
+"perform": "Set password rules and session limits (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Audit Log",
+"tid": "sap.crm.service.auditService",
+"apps": "",
+"feature": "Chronological record of security-relevant user actions; utilities changes in S/4HANA are also logged in view ISU_C4C_V2_ADT_V with the V2 user.",
+"perform": "Investigate who did what and when (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Read Access Logging",
+"tid": "sap.crm.md.service.ralAppService",
+"apps": "ralApp",
+"feature": "Log of who viewed sensitive personal data.",
+"perform": "Monitor access to bank data and other sensitive fields (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Data Depersonalization and Disclosure",
+"tid": "sap.crm.service.dppService",
+"apps": "depersonalize, disclosure",
+"feature": "Removal or disclosure of a person's data on request.",
+"perform": "Fulfil data subject requests (admin, data protection officer).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Tenant",
+"tid": "sap.crm.service.tenantService",
+"apps": "",
+"feature": "Tenant-level information and settings.",
+"perform": "Read tenant details (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Shell",
+"tid": "sap.crm.service.shellService",
+"apps": "shelladmin",
+"feature": "Appearance and behaviour, content security policy (needed for invoice PDF preview), in-app guidance.",
+"perform": "Set theme, logo, auto sign-out and the Blob frame source for PDFs (admin).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Home Page",
+"tid": "sap.crm.service.homepageService",
+"apps": "homepage, homepageadmin",
+"feature": "Start page with cards (KPI, filtered lists, mashups, messages) arranged per business role; default service (added to new roles; can be removed).",
+"perform": "Use the start page (all); design it per role (key user). Note: Default service (removable).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Search",
+"tid": "sap.crm.service.searchService",
+"apps": "searchApp, searchAdmin",
+"feature": "Global search across all records, including contract account and premise; mandatory service (cannot be removed; re-added if deleted).",
+"perform": "Search by name, account ID, premise ID, address or phone; configure search (admin). Note: Mandatory service.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Language, Region and Currency",
+"tid": "sap.crm.service.i18nService",
+"apps": "i18napp, i18nAdmin",
+"feature": "Personal and system-wide language, region and currency; mandatory service (cannot be removed; re-added if deleted).",
+"perform": "Set personal preferences (all); configure system defaults (admin). Note: Mandatory service.",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Favorites",
+"tid": "sap.crm.service.favoriteService",
+"apps": "favorite, favoriteWorkspace",
+"feature": "Favorite records and the favorites workspace; assigned to new roles by default (check the bin icon in the role: greyed = mandatory).",
+"perform": "Pin frequently used records. Note: Pre-assigned service (check bin icon).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "W"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Flag",
+"tid": "sap.crm.service.flagService",
+"apps": "",
+"feature": "Flagging of records; assigned to new roles by default (check the bin icon in the role: greyed = mandatory).",
+"perform": "Flag a record to highlight it. Note: Pre-assigned service (check bin icon).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "W"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Tag",
+"tid": "sap.crm.service.tagService",
+"apps": "",
+"feature": "Tags on records; default service (added to new roles; can be removed).",
+"perform": "Label records with tags for quick filtering. Note: Default service (removable).",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "W"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Recent Items",
+"tid": "sap.crm.service.recentItemService",
+"apps": "",
+"feature": "Recently viewed records; mandatory service (cannot be removed; re-added if deleted).",
+"perform": "Reopen what you just worked on. Note: Mandatory service.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "W"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Personalization",
+"tid": "sap.crm.service.personalizationService",
+"apps": "",
+"feature": "Personal layout, filter and list settings.",
+"perform": "Save personal views; the admin decides whether personalization is allowed.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Built-In Support",
+"tid": "sap.crm.service.builtinSupportService",
+"apps": "builtinSupportUi, builtinSupportAdminUi",
+"feature": "In-app help, SAP support tickets and support contact; assigned to new roles by default (check the bin icon in the role: greyed = mandatory).",
+"perform": "Find help and raise an SAP ticket from the application; configure (admin). Note: Pre-assigned service (check bin icon).",
+"basis": "SAP",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "A",
+"SA": "A"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "End User Feedback",
+"tid": "sap.crm.service.endUserFeedbackService",
+"apps": "",
+"feature": "Product feedback to SAP from within the application.",
+"perform": "Send feedback on the product.",
+"basis": "Inferred",
+"roles": {
+"AG": "W",
+"BC": "W",
+"TL": "W",
+"DS": "W",
+"KU": "W",
+"SA": "W"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Holiday Calendar",
+"tid": "sap.crm.service.holidayCalendarService",
+"apps": "holidayCalendarApp",
+"feature": "Holidays per organizational unit, used in service levels and move-date calendars.",
+"perform": "Maintain holidays (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Working Day Calendar",
+"tid": "sap.crm.service.workingDayCalendarService",
+"apps": "workingDayCalendarApp",
+"feature": "Working days per organizational unit, shown in the move-process date picker.",
+"perform": "Maintain working days (key user).",
+"basis": "SAP",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "R",
+"DS": "–",
+"KU": "A",
+"SA": "–"
+}
+},
+{
+"area": "4.8 Administration, security and platform",
+"name": "Tablet Admin",
+"tid": "sap.crm.service.tabletAdminService",
+"apps": "",
+"feature": "Tablet application configuration.",
+"perform": "Configure the tablet app for field or counter staff (admin).",
+"basis": "Inferred",
+"roles": {
+"AG": "–",
+"BC": "–",
+"TL": "–",
+"DS": "–",
+"KU": "–",
+"SA": "A"
+}
+}
+]

@@ -74,11 +74,13 @@ REQUESTS = [
     ("Integrations", "Zoom Contact Center licences and integration options", "Contact-centre integration decision", "Vendor information"),
     ("Integrations", "Payment gateway vendor, hosted-page capability, PCI documentation", "Card payment design", "Vendor information"),
     ("Integrations", "Datamatx print-file specification", "Letter output", "Specification"),
+    ("Integrations", "Does the City have an Esri (GIS) address locator or geocoding service, and can the utility call it (URL, authentication, address-point coverage vs. S/4HANA premises)?", "Address type-ahead and validation when creating customers in Service Cloud V2", "Service details / contact"),
     ("Organisation", "Team structure, user counts by role", "Roles, queues, licences", "Org chart / list"),
     ("Organisation", "Routing rules, business hours, holiday calendars, service-level targets", "Routing and service-level configuration", "Document"),
     ("Security", "Identity provider and single sign-on approach", "User access set-up", "Document"),
     ("Security", "Current role list and data-retention / privacy rules", "Roles and data protection", "Document"),
     ("Licences and systems", "Service Cloud V2 edition and user counts; Integration Suite; Build Process Automation users", "Confirm what can be used", "Order form / list"),
+    ("Licences and systems", "Is SAP Data Quality Management, microservices for location data (address validation on SAP BTP) licensed or covered by BTP credits?", "The 'Validate Address' check in Service Cloud V2", "Order form / confirmation"),
     ("Licences and systems", "Status of test and production tenants and S/4HANA environments", "Project set-up", "List"),
     ("Training", "Existing training material and preferred training approach", "Training plan", "Documents"),
 ]

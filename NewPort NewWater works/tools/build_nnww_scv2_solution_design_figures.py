@@ -72,9 +72,9 @@ for NOAMI, SUF in ((False, ""), (True, "_svc")):      # _svc = Service Cloud V2 
     box(ax, 0.2, 4.55, 4.9, 2.95, "SAP Service Cloud V2 + Utilities add-on",
         "• Agent Desktop, live activity (CTI, e-mail, chat)\n• Customer Hub: contract account, premise,\n   financials, payment arrangements, locks,\n   bank data, BPEM exceptions, meter reads\n"
         "• Guided move-in / move-out / transfer\n• Cases: NNWW case types, routing, SLA,\n   approvals, knowledge, autoflow\n" + T("• AMI ping & remote reconnect · alerts", "• Alerts · notes · correspondence") + "\n• Service orders → S/4HANA Service → PM\n• 50 users (BoM) · AI units", "scv2", fs=7.8)
-    box(ax, 5.5, 4.55, 5.0, 2.95, "SAP Integration Suite (3 tenants)",
+    box(ax, 5.5, 4.55, 5.0, 2.95, "SAP Integration Suite (3 tenants, BTP credits)",
         "Cloud Integration\n• SAP packages: SCv2 Utilities Master Data,\n   Premise, Contract Account (copy, never edit)\n• NNWW custom iFlows (alerts, letters, service\n   orders, events, " + T("Sentryx, ", "") + "SEW, payments, 3rd party)\n"
-        "API Management: IVR, SEW" + T(", Sentryx", "") + " APIs\nCloud Connector → S/4 (SOAP, OData, RFC)\n51 × 10k messages / month (BoM)", "btp", fs=7.8)
+        "API Management: IVR, SEW" + T(", Sentryx", "") + " APIs\nCloud Connector → S/4 (SOAP, OData, RFC)\nConsumed from BTP Enterprise Agreement credits", "btp", fs=7.8)
     box(ax, 10.9, 4.55, 4.9, 2.95, "SAP S/4HANA Utilities (Cloud PE)",
         "• IS-U / FI-CA: BP, CA, contracts, move-in/out,\n   billing, dunning, disconnection docs, BPEM\n• isu_c4c_v2_* SOAP services" + T(" (47)", "") + " + replication\n• BRFplus: move service-order determination\n"
         + T("• AMI framework (Sentryx), EDM", "• Device management, meter reading") + "\n• S/4HANA Service maintenance orders → PM\n• Output management (letters, bills)\n• Fiori apps in Work Zone (back office,\n   owner allocation, BPEM processing)", "s4", fs=7.8)
