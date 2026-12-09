@@ -4,7 +4,7 @@
 Sources (facts):
   SG   = Solution Guide for SAP Service Cloud Version 2, chapter 35 'AI Configuration' (pp. 669-691; 35.1 Predictive AI).
   ISLM = SAP S/4HANA 2025 'Intelligent Scenario Lifecycle Management' (help.sap.com extract, Oct 2025).
-  NNWW = AI Configuration Design v1.2, Business Role Matrix v1.10 (5.12), Solution Design, latest Bill of Materials.
+  NNWW = AI Configuration Design v1.5, Business Role Matrix v1.13 (5.12), Solution Design, latest Bill of Materials.
 Everything marked 'proposal' is an NNWW design proposal for the workshops, not an SAP fact.
 
 Usage: python build_nnww_scv2_ai_model_designs.py
@@ -22,7 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTDIR = os.path.join(ROOT, "Solution Design", "Service Cloud", "AI Model Designs")
 FIG = os.path.join(OUTDIR, "figures")
 os.makedirs(FIG, exist_ok=True)
-VER, DATE = "v1.0", "8 December 2026"
+VER, DATE = "v1.1", "8 December 2026"
+ARCH_VER = VER
 HDR = "Newport News Waterworks  |  SCv2 Predictive AI"
 
 C = {"scv2": "#DCEFE3", "sap": "#E3ECF7", "s4": "#FCEBD7", "btp": "#EFE3F5", "user": "#F2F2F2", "no": "#FFFFFF"}
@@ -118,6 +119,18 @@ def fig_model(m, path):
     fig.tight_layout(); fig.savefig(path, dpi=170); plt.close(fig)
 
 
+def fig_layers(path):
+    fig, ax = plt.subplots(figsize=(10, 6.4)); ax.set_xlim(0, 10); ax.set_ylim(0, 6.4); ax.axis("off")
+    rows = [("4  Custom agents (Joule Studio / Agent Builder + CAP tool service on BTP)", "Customer Service Agent (SCv2 desktop)\nBPEM Resolution Analyst → Billing, Meter Reading, Finance (FI-CA)", "btp", "BTP EA credits\n– confirm"),
+            ("3  Joule (SAP assistant)", "Copilot in SCv2; case creation with BIE case type;\nhosting route for the custom agents", "sap", "SKU 8019164\non BOM – confirm"),
+            ("2  SCv2 generative AI (AI Units)", "Case Summary · E-mail Drafter · Text Editing · Account Synopsis\nUtilities Insights · Business Information Extraction · Duplicate Check", "scv2", "Go-live"),
+            ("1  SCv2 Predictive AI (embedded, no licence)", "Profanity Check · Case Type · Categorization · Sentiment\nTopic Analyzer · Similar Cases · Translation", "scv2", "Go-live /\nwave 2")]
+    for i, (t, sub, k, st) in enumerate(rows):
+        y = 4.9 - i * 1.55
+        box(ax, 0.1, y, 7.7, 1.35, t, sub, k, fs=9.0, tfs=10.0)
+        box(ax, 7.95, y, 1.95, 1.35, "Status", st, "user", fs=9.0, tfs=9.5)
+    fig.tight_layout(); fig.savefig(path, dpi=170); plt.close(fig)
+
 # ------------------------------------------------------------------ common SAP facts (SG 35.1)
 STATUS_LONG = ("Created → Training in Preparation → Data Extraction is Pending → Data Extraction is in Progress → Data Preprocessing is Pending → "
                "Data Preprocessing is in Progress → Training Triggered → Training is Pending → Training in Progress → Training Completed (or Training Failed) → Active / Inactive. "
@@ -165,7 +178,8 @@ MODELS = [
   nnww=["Migrated CRM history arrives as interactions, not cases – the model learns only from cases created in SCv2.",
         "At ~9,600 contacts a month only the 8–12 largest categories are expected to reach 500 cases in six months; the readiness example in SG 35.1.1.1 shows that a model covering 33 % of categories can still automate 80 % of cases.",
         "Category on case close must be mandatory (custom logic / field attribute) from go-live, otherwise the training data never becomes usable.",
-        f"Training scope (proposal): case types {CASE_TYPES}."],
+        f"Training scope (proposal): case types {CASE_TYPES}.",
+        "Go-live alternative (AI Configuration Design v1.5, §12H): Business Information Extraction classes Category Level 1–2 predict the category from catalog / category descriptions without training data (consumes AI Units). Use them for e-mail cases in phase 2 (3–6 months after go-live) and compare with this model when its readiness report is green; BIE Category Level 1 and this model can't be active together (Text Prompting and Search Design 5.3)."],
   build=[
     ("Agree the category tree", "Two levels, 7 level-1 nodes (Billing, Payments, Start/Stop/Transfer, Metering, Account, Water quality and service, Complaint) – AI Configuration Design §4A", "Customer Service"),
     ("Configure the service category catalog", "Service category catalog in SCv2 with the agreed IDs; assign to the case types", "Integrator"),
@@ -214,7 +228,8 @@ MODELS = [
           "Works during e-mail-to-case conversion only; requires the switch 'Case Type Determination From AI' in the e-mail channel determination rules."],
   nnww=["Applies to the shared inboxes (billing, payments, start/stop, general customer service – to be confirmed) where today one default case type is used.",
         "Candidate types: ZBIL, ZPAY, ZMOV, ZMTR, ZACC; complaints (ZCMP) stay rule-based (keywords / inbox) – proposal.",
-        "Until the model is live, the e-mail channel keeps rule-based determination by inbox address."],
+        "Until the model is live, the e-mail channel keeps rule-based determination by inbox address.",
+        "Go-live alternative: a Business Information Extraction scenario with the standard class case type (AI Configuration Design v1.5, §12H) – no training data, consumes AI Units."],
   build=[
     ("Confirm inboxes and rules", "E-mail channel configuration: inbox → default case type; keep as fallback", "Customer Service + integrator"),
     ("Ensure correct case types on cases", "Agents correct the type before closing; supervisor sampling", "Supervisors"),
@@ -402,7 +417,7 @@ def write_model(m):
     D.title(f"{m['title']} – Model Design", f"Model {m['id']} · how to build it in SAP Service Cloud V2, what S/4HANA and BTP provide, and the S/4HANA (ISLM) option",
             "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
     D.table(["Item", "Detail"], [["Document", f"NNWW SCv2 AI Model Design – {m['title']} {VER}"], ["Model", m["id"]], ["SAP source", m["sg"]],
-                                 ["Wave", m["wave"]], ["Companion documents", "SCv2 Predictive AI Architecture v1.0 (this folder); AI Configuration Design v1.2; Business Role Matrix v1.10 (5.12)"]], [1.5, 5.5], size=8.3)
+                                 ["Wave", m["wave"]], ["Version history", "v1.0 (8 Dec 2026): first issue. v1.1 (8 Dec 2026): aligned with AI Configuration Design v1.5 and the Architecture and Build Guide v1.1 (AI layers and agents, section 11); phase-2 alternative via Business Information Extraction where relevant; Text Prompting and Search Design v1.0 (model 08) added to the folder."], ["Companion documents", "SCv2 Predictive AI Architecture and Build Guide v1.1 (this folder); AI Configuration Design v1.5; Business Role Matrix v1.13 (5.12)"]], [1.5, 5.5], size=8.3)
     D.h("1. Purpose and Business Outcome", 1); D.body(m["purpose"])
     D.table(["KPI", "Target (proposal)"], [list(k) for k in m["outcome"]], [3.5, 3.5], size=8)
     D.h("2. Where It Is Built and Why", 1)
@@ -426,7 +441,7 @@ def write_model(m):
     D.table(["Aspect", "Assessment"], [["Verdict", i["verdict"]], ["Why", i["why"]], ["Training dataset", i["train"]], ["Apply dataset", i["apply"]],
                                        ["Target", i["target"]], ["Algorithm / library", i["algo"]], ["Integration", i["extra"]]], [1.4, 5.6], size=7.8, bold_col=1, bold_vals=("Not recommended", "Not feasible", "Not feasible in S/4", "Not applicable"))
     if i["verdict"] == "Not recommended" and i["train"] != "—":
-        D.body("If NNWW still decides to build it in S/4HANA, follow the platform set-up and build steps in the Architecture document, sections 8.1 and 8.2, with these model-specific settings:")
+        D.body("If NNWW still decides to build it in S/4HANA, follow the platform set-up and build steps in the Architecture and Build Guide v1.1, sections 8.1 and 8.2, with these model-specific settings:")
         steps(D, [("Replicate case text", "Integration Suite iFlow: SCv2 case API (completed cases, 12 months) → custom table ZNN_CASE_TXT in S/4 (no PII beyond the case ID; delete after training)", "Integrator"),
                   ("Derive text features", "Keyword / term-frequency features per category in the training CDS view or a pre-processing AMDP – validate with a data scientist", "Data scientist"),
                   ("CDS views", f"{i['train']}; {i['apply']}; target {i['target']}", "ABAP developer"),
@@ -438,7 +453,7 @@ def write_model(m):
     D.h("9. Operations", 1)
     for t in m["ops"]:
         D.bullet(t)
-    D.bullet("Access: model administration with the Machine Learning Management service (administrator); results per role as in the Business Role Matrix v1.10, section 5.12.")
+    D.bullet("Access: model administration with the Machine Learning Management service (administrator); results per role as in the Business Role Matrix v1.13, section 5.12.")
     D.h("10. Risks and Decisions", 1)
     D.table(["Risk", "Mitigation"], [list(r) for r in m["risks"]], [3.0, 4.0], size=7.8)
     for t in m["decisions"]:
@@ -450,11 +465,12 @@ def write_model(m):
 def write_arch():
     fa = os.path.join(FIG, "fig_ai_architecture.png"); fig_architecture(fa)
     fl = os.path.join(FIG, "fig_ai_lifecycle.png"); fig_lifecycle(fl)
-    D = BrandedDoc(f"{HDR}  |  Architecture", f"{VER}  |  {DATE}")
+    D = BrandedDoc(f"{HDR}  |  Architecture", f"{ARCH_VER}  |  {DATE}")
     D.title("SCv2 Predictive AI – Architecture and Build Guide", "End-to-end architecture, platform responsibilities (Service Cloud V2, SAP machine learning, BTP, S/4HANA) and step-by-step build plan for the seven NNWW models",
             "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
-    D.table(["Item", "Detail"], [["Document", f"NNWW SCv2 Predictive AI Architecture and Build Guide {VER}"],
-        ["Sources", "Solution Guide for SAP Service Cloud Version 2, ch. 35 AI Configuration; SAP S/4HANA 2025 Intelligent Scenario Lifecycle Management; AI Configuration Design v1.2; Business Role Matrix v1.10; Bill of Materials (latest)"],
+    D.table(["Item", "Detail"], [["Document", f"NNWW SCv2 Predictive AI Architecture and Build Guide {ARCH_VER}"],
+        ["Version history", "v1.0 (8 Dec 2026): architecture, model catalogue, lifecycle, master plan, S/4 ISLM path. v1.1 (8 Dec 2026): section 11 AI agents and how they fit (four AI layers, agent designs v1.1); companion AI Configuration Design v1.5; decision 7."],
+        ["Sources", "Solution Guide for SAP Service Cloud Version 2, ch. 35 AI Configuration; SAP S/4HANA 2025 Intelligent Scenario Lifecycle Management; AI Configuration Design v1.5; Business Role Matrix v1.13; Bill of Materials (latest)"],
         ["Model documents", "01 Case Categorization · 02 Case Type Determination · 03 Similar Case Recommendation · 04 NLP Classification · 05 Case Topic Analyzer · 06 Profanity Check · 07 Machine Translation (this folder)"]], [1.5, 5.5], size=8.3)
 
     D.h("1. Key Architecture Decision", 1)
@@ -485,7 +501,7 @@ def write_arch():
         ["ZNN_SIM_CASE_01", "Similar Case Recommendation", "Subject + description", "Side pane top 6 / Solution Center 10", "Representative sample per case type", "Wave 2 / later"],
         ["ZNN_MT_01", "Machine Translation", "E-mail / note text", "Translation popup", "None (SAP model)", "If Spanish confirmed"],
     ], [1.15, 1.2, 1.25, 1.4, 1.2, 0.8], size=7.0)
-    D.body("Case Summarization (classic ML) is not used: Generative AI Case Summary replaces it and both cannot be active together (SG 35.1.5.2). Generative AI features are designed in the AI Configuration Design v1.2.")
+    D.body("Case Summarization (classic ML) is not used: Generative AI Case Summary replaces it and both cannot be active together (SG 35.1.5.2). Generative AI features are designed in the AI Configuration Design v1.5.")
 
     D.h("4. Runtime Flows", 1)
     for lead, txt in [
@@ -601,8 +617,27 @@ ENDMETHOD.
         ["4", "Priority rule for negative sentiment", "NNWW Customer Service"],
         ["5", "Spanish need (translation, sentiment, prompts)", "NNWW Customer Service"],
         ["6", "Whether any S/4 ISLM use case (8.3) gets a business case", "NNWW IT + Finance"],
+        ["7", "Joule entitlement (SKU 8019164) and BTP runtime for the NNWW agent tool service (section 11)", "NNWW IT + SAP account team"],
     ], [0.3, 4.9, 1.8], size=8)
-    out = os.path.join(OUTDIR, f"NNWW_SCv2_AI_00_Architecture_and_Build_Guide_{VER}.docx"); D.save(out); return out
+    D.h("11. AI Agents and How They Fit", 1)
+    fly = os.path.join(FIG, "fig_ai_layers.png"); fig_layers(fly)
+    D.body("NNWW has four AI layers. The lower two are SAP standard in SCv2 and need configuration only; Joule is SAP's assistant; the top layer is the set of NNWW agent designs (October 2026, folder 'AI Agenets', version 1.1 aligned with this guide). Each layer reuses the one below instead of duplicating it.")
+    D.figure(fly, "Figure 3 – NNWW AI layers", 6.0)
+    D.table(["Agent (design v1.1)", "Works in", "Uses from SCv2 layers 1–3", "Hands off to", "Status / prerequisites"], [
+        ["Customer Service Agent", "SCv2 agent desktop; drafts replies, never sends", "Generative AI settings, PII exit, AI Units, prompts P01–P06, Text Editing; case type / category from BIE (phase 2) or ZNN_CASE_CAT_01 / ZNN_CASE_TYPE_01 (wave 2); similar cases", "BPEM Resolution Analyst findings (read only)", "Joule entitlement + CAP runtime to confirm; until then SCv2 standard generative AI covers drafting"],
+        ["BPEM Resolution Analyst", "S/4 BPEM (EMMA) queue; orchestrator", "None directly – BPEM cases are S/4 objects; customer follow-up via the Customer Service Agent", "Billing, Meter Reading, Finance analysts", "CAP runtime + Joule for S/4 / Agent Builder to confirm"],
+        ["Billing Analyst", "Outsorted bills, high bills, adjustments", "ZHBL cases categorised in SCv2; Utilities Insights consumption summary for agents", "Customer Service Agent (findings)", "As above; SAP outsorted-document ML licence to confirm"],
+        ["Meter Reading Analyst", "Implausible / missing reads (MR01, MR02)", "ZMTR cases; Topic Analyzer trends for read problems; prompt P06", "BPEM Resolution Analyst", "As above"],
+        ["Finance Analyst (FI-CA)", "Payments, clarification, collections (SOX perimeter)", "ZPAY / ZCOL cases; prompt P02; role restrictions", "BPEM Resolution Analyst", "As above"],
+    ], [1.25, 1.35, 2.0, 1.1, 1.3], size=6.9)
+    for lead, txt in [
+        ("Sequence.", "Layers 1–2 at go-live; layer 1 wave 2 after six months of cases; Joule only after entitlement and onboarding; custom agents only after the runtime is confirmed and the SCv2 layers are stable."),
+        ("Shared controls.", "One AI Unit pool (50), one PII exit, one role model (role matrix 5.12), one prompt catalogue – agent drafts count in the AI design usage model."),
+        ("No duplication.", "Where SAP releases its own utilities agents (outsorted billing documents, implausible readings, Case Management Assistant), the NNWW agents orchestrate them rather than rebuild them."),
+        ("Other agent designs.", "Meter Scheduler and Rate Designer (same folder) work on S/4 scheduling and tariff master data and do not touch SCv2."),
+    ]:
+        D.bullet(txt, lead)
+    out = os.path.join(OUTDIR, f"NNWW_SCv2_AI_00_Architecture_and_Build_Guide_{ARCH_VER}.docx"); D.save(out); return out
 
 
 if __name__ == "__main__":
