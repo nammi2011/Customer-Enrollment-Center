@@ -14,8 +14,8 @@ from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"),
-                   "Service Cloud", "Functional Specifications", "NNWW_SCv2_Case_Intake_Forms_Design_v1.0.docx")
-VER, DATE = "v1.0", "9 December 2026"
+                   "Service Cloud", "Functional Specifications", "NNWW_SCv2_Case_Intake_Forms_Design_v1.1.docx")
+VER, DATE = "v1.1", "9 December 2026"
 COLS = ["#", "Label", "Control", "Values / source", "Required / rule", "Notes"]
 W = [0.3, 1.45, 0.8, 1.9, 1.2, 1.35]
 
@@ -92,7 +92,7 @@ dict(
             ("Reject reason", "Dropdown", "Repair proof missing, Outside window, Previous adjustment in 12 months, Not customer-side leak, Other", "Required if Reject", "Drives the S/4 letter (SC-X01)"),
         ]),
     ],
-    buttons=[("Submit for approval", "Sets the case to approval status → SC-W01 workflow; no external call", "Agent variant; disabled until sections 1–3 are valid"),
+    buttons=[("Submit for approval", "Sets the case to status Z3 Pending Approval → SC-W01 approval workflow; no external call", "Agent variant; disabled until sections 1–3 are valid"),
              ("Post adjustment to S/4", "Calls iFlow ZNN_FRM_ADJ_POST (FI-CA credit / adjustment request); Is Post Action on → form read-only after success", "Billing variant; Decision = Approve or Partially approve")],
     rules=["Form read-only after a successful post action or when the case is Completed.", "Validation: repaired date ≥ discovered date; at least one period selected.", "Self-service edit rule: none (agent-only form)."],
     tests=[("ADJ-01", "Toilet leak, plumber, proof yes, 2 periods", "History pre-filled; eligible; submit enabled"),
@@ -172,6 +172,108 @@ dict(
            ("INC-02", "No water, open incident in zone selected", "Case linked as child; restoration message shown"),
            ("INC-03", "Planned outage inquiry", "Outage message; work-order button hidden"),
            ("INC-04", "Dispatch variant creates work order", "Cityworks number written back")]),
+dict(
+    id="ZNN_FRM_MOV", name="Move-In Exception Capture", ct="ZMOV – Move request exception", cat="Customer Service › Moves",
+    owner="Customer Service Center", why="Routine moves run in the standard Utilities move-in / move-out wizards. ZMOV cases are the exceptions – a failed SEW portal move, bankruptcy move-in, hydrant account, landlord / owner allocation, deceased customer or backdated move. The form records the exception facts once so the back office can complete the move in S/4 without calling the customer back.",
+    variants=[("Agent (default)", "CSR – sections 1–3"), ("Back office", "Customer Service back-office role – section 4 visible")],
+    sections=[
+        ("1. Exception", [
+            ("Exception category", "Dropdown", "Code list ZNN_MOV_EXC: Portal move failed, Backdated move, Landlord / owner allocation, Hydrant account, Bankruptcy move-in, Deceased customer, Other", "Required", "Drives sections 2–3; initial value from case category"),
+            ("Move direction", "Radio Buttons", "Move-in, Move-out, Transfer", "Required", ""),
+            ("Requested move date", "Date", "All dates", "Required", ""),
+            ("Portal error reference", "Text", "SEW request ID / error code from the portal event", "Required if category = Portal move failed", "Pre-filled from the SEW event payload where present"),
+        ]),
+        ("2. Backdated move", [
+            ("Backdate reason", "Dropdown", "Customer moved before calling, Portal failure, Landlord notice late, Agency referral, Other", "Required if category = Backdated move", "Hidden otherwise"),
+            ("Days backdated", "Number", "0 decimals; determination = today − requested date", "Read only", "> [30] days → supervisor approval (Z3)"),
+            ("Meter read at move date", "Radio Buttons", "Customer read supplied, AMI interval read available, Estimate, Field read needed", "Required if category = Backdated move", "AMI read checked with isu_c4c_v2_meter_read"),
+        ]),
+        ("3. Landlord, hydrant and special accounts", [
+            ("Owner allocation agreement on premise", "Text", "Auto-filled from S/4 owner allocation (yes / no, agreement number)", "Read only", "Shown for Landlord / owner allocation"),
+            ("Landlord action", "Radio Buttons", "Bill to owner between tenants, Remove owner allocation, New agreement needed", "Required if category = Landlord / owner allocation", "S/4 Fiori deep link to owner allocation (SC-X02)"),
+            ("Hydrant meter / permit number", "Text", "—", "Required if category = Hydrant account", ""),
+            ("Hydrant use period", "Date", "Only future dates", "Required if category = Hydrant account", "End date of the permit"),
+            ("Bankruptcy case reference", "Text", "Court case number only", "Required if category = Bankruptcy move-in", "Bankruptcy Z-field set in S/4 by back office"),
+            ("Forwarding address", "Paragraph", "Guidance: capture the forwarding / mailing address in the standard move-out wizard (business partner address), not in this form", "—", "Address is personal data – kept out of the form (deviation from the source note)"),
+        ]),
+        ("4. Back office (variant 2)", [
+            ("Open balance / active contract check", "Text", "Result of the validation button", "Read only", ""),
+            ("Move completed in S/4", "Checkbox", "—", "Required before closure", ""),
+            ("S/4 move document", "Text", "Written back by the button", "Read only", ""),
+        ]),
+    ],
+    buttons=[("Validate move", "Calls iFlow ZNN_FRM_MOV_CHECK: open balance, active contracts and locks at the premise via the standard move services (isu_c4c_v2_move, isu_c4c_v2_contracts_get, isu_c4c_v2_locks); result written to section 4", "Both variants; requested date and direction filled"),
+             ("Execute move in S/4", "Calls iFlow ZNN_FRM_MOV_POST (isu_c4c_v2_move) with the corrected date; Is Post Action on → form read-only", "Back-office variant; validation passed; Z3 approval done if backdated > [30] days")],
+    rules=["Form read-only after a successful move post or when the case is Completed.", "Determination: days backdated > [30] → case status Z3 Pending Approval.", "Validation: hydrant use period end ≥ requested move date."],
+    tests=[("MOV-01", "Portal move failed, move-in next week", "Portal reference pre-filled; validate shows no open balance"),
+           ("MOV-02", "Backdated 45 days", "Backdate reason required; Z3 Pending Approval set"),
+           ("MOV-03", "Landlord / owner allocation", "Owner agreement auto-filled; deep link available"),
+           ("MOV-04", "Back office executes move", "S/4 move document written back; form read-only")]),
+dict(
+    id="ZNN_FRM_PAY", name="Payment Arrangement Intake", ct="ZPAY – Payment and arrangement", cat="Credit & Collections › Arrangements",
+    owner="Credit & Collections", why="Standard instalment plans and promises to pay are created with the Utilities add-on screens. ZPAY cases cover the exceptions – plans outside the standard rules, hardship, or a broken promise being renegotiated. The form collects the proposal, lets S/4 list the eligible options and submits the proposal, so Collections approves a complete request.",
+    variants=[("Agent (default)", "CSR – sections 1–3"), ("Collections review", "Credit & Collections role – section 4 visible")],
+    sections=[
+        ("1. Request", [
+            ("Arrangement type", "Radio Buttons", "Promise to pay, Instalment plan, Extension of existing plan", "Required", ""),
+            ("Reason", "Dropdown", "Code list ZNN_PAY_REASON: Temporary hardship, High bill (leak / estimate), Medical expense, Job loss, Weather / disaster, Disputed amount, Other", "Required", "Reason code only – details stay in the case note (personal / financial data)"),
+            ("Amount due", "Text", "Auto-filled from S/4 (open items on the contract account)", "Read only", "isu_c4c_v2_financial_amount"),
+            ("Broken arrangements in last 12 months", "Text", "Auto-filled from S/4", "Read only", "Eligibility input"),
+        ]),
+        ("2. Proposal", [
+            ("Eligible plan options", "Dropdown", "Dynamic: plans S/4 allows for this account (key = plan option, text = instalments / max term)", "Required if type = Instalment plan", "Dynamic data source, iFlow ZNN_FRM_PAY_OPTIONS"),
+            ("Down payment", "Number", "2 decimals", "Required if type = Instalment plan", "Policy minimum [x] % of amount due (determination)"),
+            ("Number of instalments", "Number", "0 decimals, min 2, max from selected option", "Required if type = Instalment plan", ""),
+            ("Preferred due day", "Dropdown", "1st, 5th, 10th, 15th, 20th, 25th, With next bill", "Optional", ""),
+            ("Promise date(s)", "Table", "Columns: Date (date, future), Amount (number, 2 decimals)", "Required if type = Promise to pay", "Max [3] rows; sum must equal amount promised"),
+            ("Disconnection pending", "Checkbox", "Auto-filled from S/4 dunning / disconnection document", "Read only", "Yes → priority High; message strip"),
+        ]),
+        ("3. Agreement", [
+            ("Terms read to customer", "Checkbox", "—", "Required", "Script paragraph above the checkbox"),
+            ("Confirmation channel", "Radio Buttons", "Letter (S/4), E-mail from case", "Required", "Letter via SC-X01"),
+        ]),
+        ("4. Collections review (variant 2)", [
+            ("Decision", "Radio Buttons", "Approve, Approve with changes, Reject", "Required", ""),
+            ("Reject reason", "Dropdown", "Broken arrangements limit, Down payment too low, Term too long, Other", "Required if Reject", ""),
+            ("S/4 plan / promise number", "Text", "Written back by the post button", "Read only", ""),
+        ]),
+    ],
+    buttons=[("Submit proposal to S/4", "Calls iFlow ZNN_FRM_PAY_POST → isu_c4c_v2_installment_plan or isu_c4c_v2_promise_to_pay; Is Post Action on → form read-only when S/4 accepts", "Collections variant, Decision = Approve / Approve with changes; or agent variant for in-policy proposals (decision IF-D11)")],
+    rules=["Form Read-Only Condition: locked once S/4 returns the plan / promise number.", "Validation: promise-date amounts sum to the promised amount; instalments within the option's maximum.", "Determination: out-of-policy proposal → case status Z3 Pending Approval."],
+    tests=[("PAY-01", "Instalment plan, hardship, 6 instalments", "Options list loads; down payment checked; submit possible"),
+           ("PAY-02", "Promise to pay, 2 dates", "Table sum validated"),
+           ("PAY-03", "Disconnection pending", "Priority High; message strip"),
+           ("PAY-04", "Collections approves and posts", "S/4 number written back; form read-only")]),
+dict(
+    id="ZNN_FRM_COL", name="Critical-Need / Medical Hold Request", ct="ZCOL – Collections and disconnection (critical-need / medical hold)", cat="Credit & Collections › Holds",
+    owner="Credit & Collections (supervisor)", why="A critical-need or medical hold stops disconnection for a period. The facts must be complete and checked by a supervisor before the hold is set in S/4. Because this touches health information, the form holds only certificate status and dates – never the condition, equipment detail or physician identity – and needs a privacy review before go-live (decision IF-D10).",
+    variants=[("Agent (default)", "CSR – sections 1–2"), ("Supervisor review", "Supervisor role – section 3 visible")],
+    sections=[
+        ("1. Request", [
+            ("Hold type", "Radio Buttons", "Critical-need (life-support equipment), Medical certificate hold, Weather hold", "Required", ""),
+            ("Disconnection status", "Text", "Auto-filled from S/4: pending disconnection document / date, or already disconnected", "Read only", "Already disconnected → reconnection case (ZCOL) priority Immediate"),
+            ("Existing critical-need flag on premise", "Checkbox", "Pre-filled from S/4 premise Z-field", "Read only", ""),
+        ]),
+        ("2. Certification", [
+            ("Certificate received", "Radio Buttons", "Yes – on file, Requested – customer to send, Not required (weather hold)", "Required", "Certificate document goes to the case attachments / archive, not the form"),
+            ("Certificate date", "Date", "Only past dates", "Required if certificate = Yes", ""),
+            ("Certificate valid until", "Date", "Only future dates", "Required if certificate = Yes", "Policy maximum [90] days (validation)"),
+            ("Requested hold until", "Date", "Only future dates", "Required", "≤ certificate valid-until date"),
+            ("Health details", "Paragraph", "Guidance: do not record the condition, equipment, physician or occupant names – the form only records that a valid certificate exists", "—", "Forms are not for personal data (SAP)"),
+        ]),
+        ("3. Supervisor review (variant 2)", [
+            ("Supervisor checked certificate", "Checkbox", "—", "Required before submit", ""),
+            ("Decision", "Radio Buttons", "Approve hold, Approve shorter hold, Reject", "Required", ""),
+            ("Approved hold until", "Date", "Only future dates", "Required if approved", ""),
+            ("S/4 lock reference", "Text", "Written back by the button", "Read only", ""),
+        ]),
+    ],
+    buttons=[("Set disconnection hold in S/4", "Calls iFlow ZNN_FRM_COL_POST → dunning / disconnection lock on the contract account (isu_c4c_v2_locks) and critical-need Z-field; Is Post Action on", "Supervisor variant only; certificate checked; Decision = Approve")],
+    rules=["Submit blocked until certificate dates and the supervisor check are filled (Rule Configuration + Form Service validation).", "Form read-only after the lock is set or when the case is Completed.", "Determination: already disconnected → priority Immediate and reconnection category."],
+    tests=[("COL-01", "Critical-need, certificate on file", "Dates required; hold ≤ certificate validity"),
+           ("COL-02", "Certificate requested, not yet received", "Agent can save; submit not possible"),
+           ("COL-03", "Already disconnected", "Priority Immediate; reconnection category"),
+           ("COL-04", "Supervisor approves", "S/4 lock set; reference written back; form read-only")])
 ]
 
 IFLOWS = [
@@ -185,13 +287,20 @@ IFLOWS = [
     ("ZNN_FRM_BKF_DEVICES", "Dynamic list + auto-fill", "Backflow devices at the premise with last / next test", "S/4 EAM", "BKF"),
     ("ZNN_FRM_BKF_POST", "Button (post)", "Post test result / create or change device", "S/4 EAM", "BKF"),
     ("ZNN_FRM_INC_WO", "Button", "Create Cityworks work order", "Cityworks API", "INC"),
+    ("ZNN_FRM_MOV_CHECK", "Button (validate)", "Open balance, active contracts, locks at the premise", "S/4 IS-U (isu_c4c_v2_move, _contracts_get, _locks)", "MOV"),
+    ("ZNN_FRM_MOV_POST", "Button (post)", "Execute the corrected move-in / move-out", "S/4 IS-U (isu_c4c_v2_move)", "MOV"),
+    ("ZNN_FRM_PAY_OPTIONS", "Dynamic list + auto-fill", "Eligible plan options, amount due, broken arrangements, disconnection status", "S/4 FI-CA (isu_c4c_v2_financial_amount, _installment_plan)", "PAY"),
+    ("ZNN_FRM_PAY_POST", "Button (post)", "Create instalment plan or promise to pay", "S/4 FI-CA (isu_c4c_v2_installment_plan / _promise_to_pay)", "PAY"),
+    ("ZNN_FRM_COL_POST", "Button (post)", "Set dunning / disconnection lock and critical-need flag", "S/4 FI-CA / IS-U (isu_c4c_v2_locks)", "COL"),
 ]
 
 COMMON = [
+    ("Services and settings", "Business services sap.crm.service.formService (runtime) and sap.crm.service.formAdminService (administration); System Settings configuration reference S194 Forms, S195 Form Categories, S196 Form Integration"),
+    ("Restricted features", "Currency Amount fields need a support case on component CEC-CRM-FORM (SAP Solution Guide). The Forms reference note also lists Auto-Fill Actions as restricted – not stated in the Solution Guide copy used here; confirm with SAP before relying on pre-fill / auto-fill (IF-D08)"),
     ("Naming", "Form IDs ZNN_FRM_<area>; code lists ZNN_<area>_<field>; iFlows ZNN_FRM_<purpose>"),
     ("Where", "User Menu › System Settings › Forms (create, designer, versions, variants); Forms › Form Categories; All Settings › Forms › Form Integration (outbound configurations); Extensibility Administration › Form Service (validations, determinations)"),
     ("Case type link", "Each form is linked to its case type in the form determination table; the Forms tab then shows on the case"),
-    ("Categories", "Regulatory › Water Quality; Regulatory › Cross-Connection Control; Billing › Adjustments; Field Operations › Incidents (max 4 levels, 100 categories)"),
+    ("Categories", "Regulatory › Water Quality; Regulatory › Cross-Connection Control; Billing › Adjustments; Field Operations › Incidents; Customer Service › Moves; Credit & Collections › Arrangements; Credit & Collections › Holds (max 4 levels, 100 categories)"),
     ("Personal data", "SAP states Forms don't support collecting personal data. No names, phone numbers, e-mails, medical details or account holder data in form fields or form attachments; the customer, contact and documents with personal data stay on the case"),
     ("Variants", "Two per form (agent + specialist), selected by business-role rule; variants can only change control configuration (required, read-only, hidden), not add controls"),
     ("Limits", "100 controls per form, 40 controls with conditions, 20 table columns, 10 initial table rows, 5 variants, 20 auto-fill actions per version, 300 forms per system – largest NNWW form ≈26 controls including sections and buttons"),
@@ -202,6 +311,10 @@ COMMON = [
 ]
 
 DECISIONS = [
+    ("IF-D08", "Auto-fill / pre-fill availability: confirm with SAP (CEC-CRM-FORM) whether Auto-Fill Actions need activation in the NNWW tenants; fallback is a 'Load from S/4' button using the same iFlow", "Integrator – raise the case in the build sprint"),
+    ("IF-D09", "Scope grows from four to seven forms (ZMOV, ZPAY, ZCOL added) – update the Functional Scope by Model (Forms and Documents) and the build plan", "NNWW Customer Service + integrator"),
+    ("IF-D10", "Privacy review of the critical-need / medical hold form (ZNN_FRM_COL) before go-live; if rejected, keep the hold request as case fields and attachments only", "NNWW Privacy / City Attorney"),
+    ("IF-D11", "Payment arrangements: may agents submit in-policy proposals directly, or does every ZPAY proposal go through Collections review?", "Credit & Collections"),
     ("IF-D01", "Confirm the four forms and their fields with each owning team (workshop)", "Water Quality, Billing, CCC, Field Services"),
     ("IF-D02", "Integration in wave 1 or later: go-live with manual entry and read-only pre-fills only, buttons (post / work order) in phase 2?", "NNWW IT + integrator – proposal: pre-fills and lists at go-live, post buttons phase 2"),
     ("IF-D03", "Currency Amount field for credit amount: request feature via CEC-CRM-FORM or use Number with 2 decimals", "Integrator – proposal: Number"),
@@ -213,12 +326,13 @@ DECISIONS = [
 
 # --------------------------------------------------------------- document
 D = BrandedDoc("Newport News Waterworks  |  SCv2 Case Intake Forms Design", f"{VER}  |  {DATE}")
-D.title("Case Intake Forms Design", "SAP Service Cloud V2 forms for water-quality complaints, leak adjustments, backflow and main breaks",
+D.title("Case Intake Forms Design", "SAP Service Cloud V2 forms for water quality, leak adjustments, backflow, main breaks, move exceptions, payment arrangements and critical-need holds",
         "Newport News Waterworks – CRM 7.0 replacement")
 D.table(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Case Intake Forms Design {VER} ({DATE}) – draft for the forms workshop"],
-    ["Scope", "Four SCv2 Forms on case types ZWQL, ZADJ, ZBKF and ZINC (Functional Scope by Model – Forms and Documents). Customer letters stay S/4 Adobe forms (SC-X01); SCv2 Output Management not used"],
-    ["Basis", "Functional Scope by Model v1.1; Case Management and Extensibility Design v1.1 (case types, statuses, service levels, R7 parent-child); SAP Solution Guide for SCv2 ch.27 Forms and ch.56.5.13 Change Project – Forms"],
+    ["Scope", "Seven SCv2 Forms on case types ZWQL, ZADJ, ZBKF, ZINC (Functional Scope by Model – Forms and Documents) and ZMOV, ZPAY, ZCOL (added in v1.1, decision IF-D09). Customer letters stay S/4 Adobe forms (SC-X01); SCv2 Output Management form templates not used"],
+    ["Version history", "v1.0 (9 Dec 2026): four forms ZWQL, ZADJ, ZBKF, ZINC. v1.1 (9 Dec 2026): aligned with the reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' – three forms added (move-in exception ZMOV, payment arrangement ZPAY, critical-need / medical hold ZCOL); business services and settings S194–S196; restricted features (Currency Amount, Auto-Fill Actions to confirm); Forms vs. Output Management form templates; when to use a form instead of a standard Utilities wizard; decisions IF-D08 to IF-D11. Where the note proposes personal data in a form (forwarding address, hardship notes, physician details) this design keeps it out of the form"],
+    ["Basis", "Functional Scope by Model v1.1; Case Management and Extensibility Design v1.1 (case types, statuses, service levels, R7 parent-child); SAP Solution Guide for SCv2 ch.27 Forms and ch.56.5.13 Change Project – Forms; reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' (Forms.pdf)"],
     ["Values in [brackets]", "NNWW policy values to confirm (decision IF-D04)"],
 ], [1.5, 5.5], size=8.5)
 
@@ -231,6 +345,15 @@ D.body("Each form has an agent variant and a specialist variant, structured sect
 
 D.h("2. Common Design", 1)
 D.table(["Topic", "Design"], [list(c) for c in COMMON], [1.2, 5.8], size=7.6)
+D.h("Forms or a standard Utilities wizard?", 2)
+D.body("Routine end-to-end processes stay in the standard Utilities add-on screens: move-in, move-out and transfer wizards, instalment plan and promise to pay, budget billing. A form is used only when the agent needs structured case-level intake, multi-step exception capture or a custom validation button on the case. That is why ZMOV and ZPAY forms cover exceptions only, and why the form buttons call the same standard isu_c4c_v2_* services as the wizards.")
+D.h("Forms versus Output Management form templates", 2)
+D.table(["Dimension", "Forms (case intake – this document)", "Form templates (Output Management – not used at NNWW)"], [
+    ["Purpose", "Interactive, rule-driven data capture on cases with optional API validation and submission", "Read-only PDF print forms generated from stored data for printing, e-mail attachment or fax"],
+    ["Path", "User Menu › System Settings › Forms; All Settings › Forms › Form Integration", "User Menu › System Settings › All Settings › Output Management › Maintain Form Template"],
+    ["Tooling", "Browser drag-and-drop Form Designer; up to 5 variants per version", "Adobe LiveCycle Designer (.xdp upload); language and country / region variants"],
+    ["NNWW use", "Seven intake forms (sections 3–9)", "None – customer letters, bills and dunning stay S/4 Adobe forms printed by Datamatx (SC-X01, decision CS-17)"],
+], [1.1, 2.9, 3.0], size=7.4)
 
 for n, f in enumerate(FORMS, 3):
     D.h(f"{n}. {f['id']} – {f['name']}", 1)
@@ -254,11 +377,11 @@ for n, f in enumerate(FORMS, 3):
 
 n = 3 + len(FORMS)
 D.h(f"{n}. Integration (iFlows)", 1)
-D.body("Each iFlow is reached through a Form Integration outbound configuration on a communication system (S/4 through Cloud Connector, Cityworks API). Pre-fill runs when a new form opens; auto-fill runs when its input field changes; dynamic lists load once their required inputs are filled.")
+D.body("Each iFlow is reached through a Form Integration outbound configuration on a communication system (S/4 through Cloud Connector, Cityworks API). Test both success and error responses with S/4 test data before transporting a form. Pre-fill runs when a new form opens; auto-fill runs when its input field changes; dynamic lists load once their required inputs are filled.")
 D.table(["iFlow", "Used as", "Returns / does", "Target", "Forms"], [list(i) for i in IFLOWS], [1.5, 1.0, 2.4, 1.4, 0.7], size=7.2)
 
 D.h(f"{n + 1}. Build Steps", 1)
-for t in ["Create code lists ZNN_WQ_TYPE, ZNN_ADJ_REASON, ZNN_BKF_TYPE, ZNN_INC_TYPE and the smaller value lists (Settings › custom code lists).",
+for t in ["Create code lists ZNN_WQ_TYPE, ZNN_ADJ_REASON, ZNN_BKF_TYPE, ZNN_INC_TYPE, ZNN_MOV_EXC, ZNN_PAY_REASON and the smaller value lists (Settings › custom code lists).",
           "Create form categories (Forms › Form Categories).",
           "Create the communication systems and Form Integration outbound configurations; deploy the iFlows in Cloud Integration.",
           "Create each form (Forms › Create New Form), build sections and controls in the Form Designer, set conditions, pre-fill and auto-fill actions, buttons; Validate.",
@@ -269,7 +392,7 @@ for t in ["Create code lists ZNN_WQ_TYPE, ZNN_ADJ_REASON, ZNN_BKF_TYPE, ZNN_INC_
     D.bullet(t)
 
 D.h(f"{n + 2}. Open Decisions", 1)
-D.table(["ID", "Decision", "Owner / proposal"], [list(d) for d in DECISIONS], [0.7, 4.0, 2.3], size=7.6)
+D.table(["ID", "Decision", "Owner / proposal"], [list(d) for d in sorted(DECISIONS)], [0.7, 4.0, 2.3], size=7.6)
 
 D.save(OUT)
 print(OUT)
