@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_AI_Configuration_Design_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_AI_Configuration_Design_v1.2.docx")
 
 GL, W2, NO = "Go-live", "Wave 2 (after data)", "Not in scope"
 FEATURES = [
@@ -28,11 +28,11 @@ FEATURES = [
     ("Registered Product Summary", "Generative AI", "Summary of a registered product", "Registered products are out of scope", "—", NO, "SG 541"),
     ("Case Categorization", "Intelligent Service (ML)", "Predicts category (≤4 levels) for new cases; readiness report; default confidence 60", "All channels once trained on NNWW SCv2 cases", "≥1,000 categorised cases and ≥500 per category; embedded (no extra licence)", W2, "SG 517–521"),
     ("Case Type Determination", "Intelligent Service (ML)", "Predicts case type during e-mail-to-case", "Shared mailboxes feeding several case types", "Training data from SCv2 e-mail cases", W2, "SG 532"),
-    ("Similar Case Recommendation", "Intelligent Service (ML)", "Top 3 similar cases", "Complex billing / metering cases", "1 year of data; ~22,000 cases recommended", W2, "SG 521"),
-    ("NLP Classification (sentiment)", "Intelligent Service (ML)", "Sentiment on e-mail-originated cases", "Escalation of negative e-mails to supervisors", "E-mail cases only", W2, "SG 523"),
-    ("Case Topic Analyzer", "Intelligent Service (ML)", "Topic clusters across cases (English)", "Identify emerging issues (e.g., leak events, billing runs)", "~3,000 cases", W2, "SG 530"),
+    ("Similar Case Recommendation", "Intelligent Service (ML)", "Top 6 similar cases in the side pane; up to 10 in the Solution Center", "Complex billing / metering cases", "1 year of data; ~22,000 cases recommended", W2, "SG 521"),
+    ("NLP Classification (sentiment)", "Intelligent Service (ML)", "Sentiment (strong / weak positive, neutral, weak / strong negative) on e-mail-originated cases", "Escalation of negative e-mails to supervisors", "E-mail cases only", W2, "SG 523"),
+    ("Case Topic Analyzer", "Intelligent Service (ML)", "Topic clusters across cases (English); topics labelled by the business", "Identify emerging issues (e.g., leak events, billing runs)", "~3,000 cases", W2, "SG 530"),
     ("Machine Translation", "Intelligent Service", "Translates case text", "Spanish-speaking customers (confirm need)", "Embedded", W2, "SG 525"),
-    ("Profanity Check", "Intelligent Service", "Flags profanity (English)", "Agent protection on e-mail / chat", "Embedded", GL, "SG 536"),
+    ("Profanity Check", "Intelligent Service", "Flags profanity in the agent's drafted e-mail reply (English)", "Outbound quality: popup before an agent sends a reply with profane words", "Embedded", GL, "SG 536"),
     ("Case Summarization (ML)", "Intelligent Service", "Summarises e-mail interactions (Outlook / Gmail)", "Superseded by GenAI Case Summary", "English only", NO, "SG 528"),
     ("Joule", "Assistant", "Conversational copilot in SCv2", "Later option", "BTP onboarding, Joule SKU, early-adopter programme (CEC-CRM-JOU)", NO, "SG 551"),
     ("SAP CX AI Toolkit", "Add-on", "Smart actions and agents for accounts, contacts, cases", "Later option", "Separate licence; SSO; limited data centres", NO, "SG 553–555"),
@@ -48,7 +48,7 @@ CONFIG = [
     ("Business Information Extraction", "Machine Learning › Generative AI › Business Information Extraction (scenario) + case type › Features Settings", "Scenario for e-mail case types ZBIL, ZPAY, ZMOV, ZACC, ZMTR", "SG 376–377"),
     ("Duplicate check variant", "Generative AI › Duplicate Check (disables rule-based variant)", "Account and Individual Customer; match threshold tuned in test", "SG 544–545, 815"),
     ("Intelligent Services (wave 2)", "Settings › Machine Learning › Intelligent Service › scenario › readiness report › train › activate", "One active model per scenario; confidence threshold tuned per scenario", "SG 517–537"),
-    ("Profanity check", "Intelligent Service › Profanity Check", "E-mail and chat", "SG 536"),
+    ("Profanity check", "Intelligent Service › Profanity Check", "Agent e-mail replies (English); popup before sending", "SG 536"),
 ]
 PROMPTS = [
     ("P01 High-bill response", "CCC, CCS, RSO", "Write a courteous reply to a customer questioning a high water bill. Explain that usage for the bill period was higher than usual, list the checks NNWW performed, suggest checking for leaks (toilets, irrigation, outside taps) and offer a follow-up. Plain language, under 180 words. Do not promise credits."),
@@ -68,12 +68,12 @@ USAGE = [
     ("Regenerations", "Each regeneration counts as a new transaction", "+[10–20] %"),
 ]
 MODELS = [
-    ("ZNN_PROF_01 Profanity Check", "SAP-delivered model, no NNWW training", "Profanity flag on e-mail and chat text", "None", "Flag only; no automatic action", "Go-live"),
+    ("ZNN_PROF_01 Profanity Check", "SAP-delivered model, no NNWW training", "Profanity in the agent's reply draft", "None", "Popup before sending; no automatic action", "Go-live"),
     ("ZNN_CASE_CAT_01 Case Categorization", "Completed cases of types ZBIL, ZHBL, ZPAY, ZCOL, ZMOV, ZMTR, ZACC, ZCMP; all channels; last 6–12 months; subject and description", "Category levels 1–2", ">= 1,000 categorised cases and >= 500 per category; readiness report green", "Confidence 60 (default) as suggestion only; default-apply only if hold-out accuracy >= 85 %", "Wave 2"),
     ("ZNN_CASE_TYPE_01 Case Type Determination", "E-mail-to-case cases from the shared mailboxes", "Case type ZBIL / ZPAY / ZMOV / ZMTR / ZACC", "Readiness report green per case type", "Suggestion; agent corrections feed the next retraining", "Wave 2"),
     ("ZNN_NLP_01 NLP Classification", "Inbound e-mail cases", "Sentiment (and language)", "E-mail cases only", "Negative sentiment raises priority or routes to the supervisor queue (business rule)", "Wave 2"),
     ("ZNN_TOPIC_01 Case Topic Analyzer", "All cases, English, rolling 90 days", "Topic clusters", "About 3,000 cases", "Insight for supervisors and analysts (emerging issues such as main breaks or billing-run errors); no action on the case", "Wave 2"),
-    ("ZNN_SIM_CASE_01 Similar Case Recommendation", "Completed cases with resolution notes – billing and metering types", "Top 3 similar cases", "About 1 year and ~22,000 cases", "Shown on the case; likely the last model to start", "Wave 2 / later"),
+    ("ZNN_SIM_CASE_01 Similar Case Recommendation", "Completed cases with resolution notes – billing and metering types", "Top 6 similar cases (side pane)", "About 1 year and ~22,000 cases", "Shown on the case; likely the last model to start", "Wave 2 / later"),
     ("ZNN_MT_01 Machine Translation", "SAP-delivered", "English <-> Spanish case text", "Spanish need confirmed (decision 4)", "On request by the agent", "If confirmed"),
 ]
 CAT_TREE = [
@@ -111,12 +111,12 @@ KPI = [
     ("AI Unit consumption", "Within budget each month"),
 ]
 
-D = BrandedDoc("Newport News Waterworks  |  SCv2 AI Configuration Design", "v1.1  |  8 December 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 AI Configuration Design", "v1.2  |  8 December 2026")
 D.title("AI Configuration Design", "SAP Service Cloud V2 generative AI and intelligent services for the NNWW front office (companion document SDD-06)",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Document", "NNWW SCv2 AI Configuration Design v1.1"],
-    ["Version history", "v1.0 (26 Sep 2026): feature catalogue, rollout, configuration, prompts, usage model, governance. v1.1 (8 Dec 2026): AI Units corrected to the latest Bill of Materials (50; was 75); tenant check of the AI Configuration menu (Predictive AI, Generative AI Settings, CX AI Toolkit, Joule); new section 4A Predictive AI model specifications (seven models, category tree, readiness gates, thresholds, lifecycle); AI services per business role (Business Role Matrix v1.10, section 5.12); decisions 6–9."],
+    ["Document", "NNWW SCv2 AI Configuration Design v1.2"],
+    ["Version history", "v1.0 (26 Sep 2026): feature catalogue, rollout, configuration, prompts, usage model, governance. v1.1 (8 Dec 2026): AI Units corrected to the latest Bill of Materials (50; was 75); tenant check of the AI Configuration menu (Predictive AI, Generative AI Settings, CX AI Toolkit, Joule); new section 4A Predictive AI model specifications (seven models, category tree, readiness gates, thresholds, lifecycle); AI services per business role (Business Role Matrix v1.10, section 5.12); decisions 6–9. v1.2 (8 Dec 2026): checked against Solution Guide ch. 35 – Similar Case Recommendation returns the top six (Solution Center up to ten), Profanity Check checks agent reply drafts (not inbound e-mails), sentiment values and topic labelling added; per-model build documents and the Predictive AI Architecture and Build Guide in folder 'AI Model Designs'."],
     ["Basis", "SAP SCv2 Solution Guide ch.31–32 (Machine Learning, CX AI Toolkit), Add-On for Utilities (Utilities Insights); Bill of Materials (SAP AI Units: 50 on the latest BOM, line 8019164; 75 × 100 capacity units on the December 2025 BOM); BPD Catalogue v1.3 (BPD-03 chapter CS-06, process 1.7); Security and Roles Design v1.0"],
 ], [1.5, 5.5], size=8.5)
 
@@ -153,7 +153,7 @@ D.table(["Wave", "Timing", "Features", "Entry condition"], [
 D.body("Categories with fewer than 500 cases are merged or excluded from the model; until the readiness report is green, agents categorise manually. Similar Case Recommendation needs about a year of data and around 22,000 cases, so it may start later than the other wave-2 features.")
 
 D.h("4A. Predictive AI Model Specifications", 1)
-D.body("One model per Predictive AI scenario (Settings > AI Configuration > Predictive AI > scenario > Add model > readiness report > train > activate). Only one model per scenario can be active. Migrated CRM history arrives as interactions, not cases, so no model can be trained at go-live: the readiness gates below are met from NNWW cases created in SCv2. Names follow ZNN_<scenario>_<nn>.")
+D.body("Build steps per model are in the separate model design documents and the Predictive AI Architecture and Build Guide (folder AI Model Designs). One model per Predictive AI scenario (Settings > AI Configuration > Predictive AI > scenario > Add model > readiness report > train > activate). Only one model per scenario can be active. Migrated CRM history arrives as interactions, not cases, so no model can be trained at go-live: the readiness gates below are met from NNWW cases created in SCv2. Names follow ZNN_<scenario>_<nn>.")
 D.table(["Model", "Training data", "Predicts", "Readiness gate", "Threshold and behaviour", "Wave"], [list(m) for m in MODELS],
         [1.15, 1.75, 0.9, 1.15, 1.45, 0.6], size=6.6)
 D.h("Proposed category tree for ZNN_CASE_CAT_01", 2)
