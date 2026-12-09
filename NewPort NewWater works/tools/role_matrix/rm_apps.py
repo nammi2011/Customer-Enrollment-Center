@@ -250,3 +250,46 @@ ANA_DECISIONS = [
     ("ANA-D04", "Is time recording used on cases (Time Log story)?", "Decide in the case workshop; assign Time Log to SUP only if yes"),
     ("ANA-D05", "Management dashboards: SAC enterprise (BOM 20 + 5) or Power BI?", "Outside SCv2 roles; decide with City IT (Solution Design 6.5)"),
 ]
+
+# ---------------------------------------------------------------- v1.10 – AI services per role (AI Configuration Design v1.1)
+AI_ROWS = [  # feature, AI design ref, service the role needs, marks, note
+    ("Account Synopsis (GenAI)", "§3", "Customer Insights Summary (sap.crm.service.insightsSummaryService, Read)",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓"}), "Consumes AI Units; not for read-only roles (AI-D03)"),
+    ("Case Summary (GenAI)", "§3", "Case + GenAI switched on; role service to confirm (AI-D01)",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓"}), "Handover and closure notes; agent reviews before save"),
+    ("E-mail Drafter with NNWW prompts (GenAI)", "§6", "Case / e-mail; prompts assigned to business roles (max 3 roles per prompt)",
+     _marks({"CC": "✓"}, {"CCS": "✓", "SUP": "✓", "DIG": "✓", "RSO": "✓", "FE": "✓", "BCS": "✓"}), "✓ = has at least one prompt; prompt-to-role table below (AI-D04)"),
+    ("Utilities Insights – consumption summary (GenAI)", "§3", "Customer Insights (sap.crm.service.insightsService, Read)",
+     _marks({"CC": "✓", "BC": "✓"}, {"BCS": "✓", "BCA": "✓", "RA": "✓"}), "'Generate Summary' on Premise; high-bill inquiries"),
+    ("Business Information Extraction (GenAI)", "§3", "ML Custom Named Entity Recognition (sap.crm.service.mlCnerService, Read) – Inferred",
+     _marks({"CC": "✓", "BC": "✓"}), "Runs on e-mail-to-case; IDs proposed on the case"),
+    ("AI Duplicate Check (GenAI)", "§3", "Runs on customer create; review: ML Duplicate Check Result (sap.crm.service.mlDuplicateCheckResultService, Write) – Inferred",
+     _marks({"CC": "✓", "BC": "✓"}, {"CCS": "W"}), "W = reviews duplicate candidates (data steward, AI-D05)"),
+    ("Predictive suggestions – categorization, case type, sentiment, profanity, translation", "§4A", "None extra – shown in the case for every case user",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓", "RO": "R"}), "Embedded; no AI Units; suggestions only until AI design decision 8"),
+    ("Similar Case Recommendation", "§4A", "ML Recommendation (sap.crm.service.mlRecommendationService, Read) – Inferred",
+     _marks({"CC": "✓", "BC": "✓", "BD": "✓"}), "Wave 2 / later; needs ~22,000 cases"),
+    ("Case Topic Analyzer results", "§4A", "Machine Learning Topic Analyzer (sap.crm.service.mlNlpTopicAnalyzerService; app topicAnalyzerResult)",
+     _marks(codes={"SUP": "W", "CCS": "✓", "BCM": "✓", "PMS": "R"}), "Emerging issues for supervisors and analysts"),
+    ("Predictive AI model training and activation", "§4A", "Machine Learning Management (sap.crm.service.mlScenarioManagementService) – admin app",
+     _marks(codes={"CCS": "?"}), "Administrator; CCS only if it owns the models (AI-D02)"),
+    ("Generative AI settings and prompt catalogue", "§5–6", "Machine Learning Management Generative AI (sap.crm.service.mlScenarioManagementGenAIService) – admin app",
+     _marks(), "Administrator maintains prompts and exits"),
+    ("Joule; SAP CX AI Toolkit", "§2", "None – out of scope (menus visible, entitlement to confirm)",
+     _marks(adm="–"), "Later option"),
+]
+PROMPT_ROLES = [  # prompt, roles (max 3), why
+    ("P01 High-bill response", "CCC, CCS, RSO", "Front office and billing / collections layout"),
+    ("P02 Payment arrangement confirmation", "CCC, CCS, RSO", "Roles that create payment arrangements"),
+    ("P03 Move-in confirmation", "CCC, DIG", "Agents and digital support (portal moves)"),
+    ("P04 Water-quality acknowledgement", "CCC, SUP, FE", "Agents, supervisor, field engineering"),
+    ("P05 Complaint acknowledgement", "CCC, SUP, BCS", "Complaints in the contact centre and business desk"),
+    ("P06 Leak alert follow-up", "CCC, CCS, FE", "AMI leak alerts and field follow-up"),
+]
+AI_DECISIONS = [
+    ("AI-D01", "Does a user need 'Machine Learning Management Generative AI' on the business role to use GenAI features (AI design step 'Authorise GenAI'), or only the administrator (the service catalog lists it as an admin app)?", "Test in the test tenant with a non-admin role before building the roles; add only the service that proves necessary"),
+    ("AI-D02", "Who trains and activates Predictive AI models – administrator only, or also the CCC BI super user (CCS)?", "Administrator activates; CCS reviews readiness reports and accuracy (no admin service)"),
+    ("AI-D03", "GenAI for read-only roles (PMS, PMA, IQP)?", "No – keeps the AI Unit pool (50 on the latest BOM) for case-working roles"),
+    ("AI-D04", "E-mail Drafter prompts: at most 3 business roles per prompt – which roles get which prompts?", "As in the prompt-to-role table; duplicate a prompt if more roles need it"),
+    ("AI-D05", "Owner of the AI duplicate-check review", "CCS as data steward; administrator as back-up"),
+]
