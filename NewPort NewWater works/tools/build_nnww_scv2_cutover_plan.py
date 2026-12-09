@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""NNWW - Cutover Plan (v1.0) for the SAP Service Cloud V2 go-live on the S/4HANA conversion weekend, plus an Excel
+"""NNWW - Cutover Plan (v1.1) for the SAP Service Cloud V2 go-live on the S/4HANA conversion weekend, plus an Excel
 cutover runbook with task dates calculated from the go-live date.
 
 Sources: Data Migration Design (cutover timeline, load sequence, reconciliation, mocks), Conversion Technical Design
@@ -19,7 +19,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-DATE = "26 September 2026"
+DATE, DATE11 = "26 September 2026", "9 December 2026"
 
 
 def load(fname, stop):
@@ -31,9 +31,10 @@ def load(fname, stop):
 
 SP = load("build_nnww_scv2_sprint_plan.py", "# ------------------------------------------------------------------ figures")
 DM = load("build_nnww_scv2_data_migration_design.py", "\n# ================================================================== document")
+GD = load("build_nnww_scv2_data_migration_step_guide.py", "# ---------------------------------------------------------------- document")
 BrandedDoc, SC = SP["BrandedDoc"], SP["SC"]
-OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.0.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.0.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.1.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.1.xlsx")
 FIG = os.path.join(SC, "figures_scv2", "fig_cutover_timeline.png")
 
 # ------------------------------------------------------------------ runbook
@@ -42,18 +43,21 @@ PH = ["Preparation", "Freeze", "Final preparation", "Cutover weekend", "Go-live"
 T = []
 
 
-def t(phase, day, time, task, system, owner, dur, pred, check):
-    T.append(dict(id=f"C{len(T) + 1:03d}", phase=phase, day=day, time=time, task=task, system=system, owner=owner, dur=dur, pred=pred, check=check))
+def t(phase, day, time, task, system, owner, dur, pred, check, gs=""):
+    T.append(dict(id=f"C{len(T) + 1:03d}", phase=phase, day=day, time=time, task=task, system=system, owner=owner, dur=dur, pred=pred, check=check, gs=gs))
     return T[-1]["id"]
 
 
 # preparation (T-8 weeks … T-2 weeks)
-a1 = t("Preparation", -56, "—", "Cutover plan v1.0 approved; roles and contact list confirmed", "—", "Cutover manager", "—", "—", "Signed by steering")
+a1 = t("Preparation", -56, "—", "Cutover plan v1.1 approved; roles and contact list confirmed", "—", "Cutover manager", "—", "—", "Signed by steering")
 a2 = t("Preparation", -49, "—", "Production tenants ready: SCv2 PRD, Integration Suite PRD, API Management PRD, Cloud Connector PRD", "SCv2 / BTP", "Integration lead", "[x] d", a1, "Tenant checklist complete")
 a3 = t("Preparation", -42, "—", "Security material, OAuth clients and certificates created per production system", "Integration Suite", "Integration lead", "[x] d", a2, "Connectivity tests green")
-a4 = t("Preparation", -35, "—", "Business users and roles provisioned in PRD (IAS federation with City Entra ID)", "SCv2 / IAS", "NNWW IT + integrator", "[x] d", a2, "Test log-on per role")
-a5 = t("Preparation", -28, "—", "Mock 3 dress rehearsal; timings recorded; cutover go / no-go checkpoint CP1 (M7)", "All", "Data migration lead", "[x] d", a3, "Within cutover window; reconciliation 100 %")
-a6 = t("Preparation", -28, "—", "Bulk interaction history extract (24 months → cut-off D1) prepared (loaded only after BPs exist in PRD – see decision C-D1)", "CRM / staging", "Data migration lead", "[x] h", a5, "Extract counts reconciled")
+am = t("Preparation", -42, "—", "Migration users and staging ready: ZMIG_EXTRACT (CRM), ZMIG_LOAD (S/4), SCv2 business role ZMIG_DATA_IMPORT with service sap.crm.service.dataImpexService; staging schema MIG_SC; SFTP", "CRM / S/4 / SCv2 / staging", "Data migration lead", "[x] d", a2, "Log-on per user; SFTP test file", gs="A2, A3")
+ao = t("Preparation", -38, "—", "Enable ID mapping; import org units and employees into PRD (Data Import, simulation first)", "SCv2", "SCv2 functional lead", "[x] h", am, "Org tree and employee assignments checked", gs="C1–C3")
+a4 = t("Preparation", -35, "—", "Business users and roles provisioned in PRD (IAS federation with City Entra ID)", "SCv2 / IAS", "NNWW IT + integrator", "[x] d", ao, "Test log-on per role", gs="C4")
+a5 = t("Preparation", -28, "—", "Mock 3 dress rehearsal; timings recorded; cutover go / no-go checkpoint CP1 (M7)", "All", "Data migration lead", "[x] d", a3, "Within cutover window; reconciliation 100 %", gs="All – Run Sheet copy 'Mock 3'")
+a6 = t("Preparation", -28, "—", "Bulk interaction history extracted (ZSC_MIG_IR_EXTRACT, 24 months → cut-off D1), loaded to staging and transformed (rules T01–T11); import only after BPs exist in PRD – decision C-D1", "CRM / staging", "Data migration lead", "[x] h", a5, "MIG_IR_RAW = MIG_IR_TGT + MIG_IR_ERR", gs="D1, D2, D4, D5")
+ar = t("Preparation", -21, "—", "Rejects from the bulk transformation decided (mainly 'BP not in SCv2'): link to another BP or archive only", "Staging", "NNWW Customer Service", "[x] d", a6, "Every MIG_IR_ERR row has a decision", gs="D6")
 a7 = t("Preparation", -21, "—", "Partner go-live windows confirmed: contact centre, SEW, IVR, Sentryx, Clevest, Datamatx, MUNIS, PromisePay, HRSD", "Partners", "Integration lead", "—", a5, "Written confirmations")
 a8 = t("Preparation", -21, "—", "Customer and staff communications approved (go-live notice, portal banner, IVR message)", "—", "NNWW Communications", "—", a1, "Approved texts")
 a9 = t("Preparation", -14, "—", "End-user training ≥ [95] % complete; floor-support roster published", "—", "Change lead", "—", "—", "Training Tracker")
@@ -61,25 +65,28 @@ a9 = t("Preparation", -14, "—", "End-user training ≥ [95] % complete; floor-
 f1 = t("Freeze", -14, "18:00", "Configuration and transport freeze (SCv2, Integration Suite, S/4 customising) – emergency changes via CAB only", "All", "Release manager", "—", a5, "Freeze notice sent")
 f2 = t("Freeze", -10, "—", "Production transports imported and verified: SCv2 tenant transport, TMS (iFlows, API proxies), CTS (S/4 objects)", "All", "Release manager", "[x] d", f1, "Transport log; smoke test in PRD")
 f3 = t("Freeze", -10, "—", "Custom logic (SC-X04) re-keyed in PRD and four-eyes checked; custom services and extension fields published", "SCv2", "SCv2 functional lead", "[x] h", f2, "Re-key checklist signed")
-f4 = t("Freeze", -9, "—", "Code lists, value mappings, service catalogs and case types verified in PRD", "SCv2 / Integration Suite", "SCv2 functional lead", "[x] h", f2, "Checklist")
+f4 = t("Freeze", -9, "—", "Code lists, value mappings, service catalogs and case types verified in PRD; migration extension fields, note type ZMIG and link type ZLFC present", "SCv2 / Integration Suite", "SCv2 functional lead", "[x] h", f2, "Checklist; download one import template to confirm the fields", gs="A4, A6, C5")
 f5 = t("Freeze", -7, "—", "Final go / no-go checkpoint CP2 (steering): readiness, parallel run, training, partners", "—", "Steering committee", "1 h", f4, "Decision minutes")
-f6 = t("Freeze", -7, "—", "Open CRM activities closed or flagged for migration as open cases (M10)", "CRM 7.0", "NNWW supervisors", "[x] d", f5, "Open-item report")
+f6 = t("Freeze", -7, "—", "Open CRM activities closed or flagged for migration as open cases (M10)", "CRM 7.0", "NNWW supervisors", "[x] d", f5, "Open-item report", gs="D3")
 # final preparation (T-1 week)
-p1 = t("Final preparation", -5, "—", "Final cleansing-check runs (addresses, locks, technical master data, Z-fields); zero open mandatory findings", "S/4", "Data migration lead", "[x] h", f6, "ZSC_MIG_CHK_* reports clean")
+p1 = t("Final preparation", -5, "—", "Final cleansing-check runs (addresses, locks, technical master data, Z-fields); zero open mandatory findings", "S/4", "Data migration lead", "[x] h", f6, "ZSC_MIG_CHK_* reports clean", gs="B0.1–B0.6")
 p2 = t("Final preparation", -4, "—", "Command centre set up; bridge line and status reporting schedule published", "—", "Cutover manager", "—", f5, "Bridge tested")
 p3 = t("Final preparation", -4, "17:00", "CRM master-data freeze: no new customers / moves in CRM from this point (urgent requests logged manually)", "CRM 7.0", "NNWW Customer Service", "—", f6, "Freeze notice to agents")
 # cutover weekend
 w1 = t("Cutover weekend", -3, "18:00", "Cutover start; CRM set to read-only; SEW portal and IVR self-service in maintenance mode", "CRM / SEW / IVR", "Cutover manager", "0.5 h", p3, "Read-only confirmed; maintenance pages live")
 w2 = t("Cutover weekend", -3, "18:30", "S/4HANA conversion completed and handed over by the S/4 programme (dependency)", "S/4", "S/4 programme", "[x] h", w1, "S/4 go-live confirmation")
-w3 = t("Cutover weekend", -2, "06:00", "Code lists / value mappings verified against S/4 PRD", "Integration Suite", "Integration lead", "0.5 h", w2, "Report ISU_C4C_V2_CODE_LIST_MAPPING")
-for obj, dur in (("Contract accounts (M03)", "[x] h"), ("Premises, connection objects, PoDs (M04, M05)", "[x] h"), ("Business partners and relationships (M01, M02, M13)", "[x] h"), ("Products (M06)", "[x] h")):
-    w3 = t("Cutover weekend", -2, "—", f"Initial load: {obj}", "S/4 → SCv2", "Data migration lead", dur, w3, "No failed messages in Integration Suite / SCv2 monitoring")
-w4 = t("Cutover weekend", -2, "—", "ZSC_MIG_RECON and External ID Mapping export; load MIG_IDMAP; activate deltas (FQEVENTS 1031, SWE2, DRF)", "S/4 / SCv2", "Data migration lead", "[x] h", w3, "100 % ID mapping; delta test per object type")
-w5 = t("Cutover weekend", -2, "—", "Interaction history: bulk (24 months → D1) and delta (D1 → freeze) import; open cases (M10); attachment links", "Staging → SCv2", "Data migration lead", "[x] h", w4, "Import logs; counts reconciled")
-w6 = t("Cutover weekend", -2, "20:00", "Checkpoint CP3: technical reconciliation complete", "—", "Cutover manager", "0.5 h", w5, "Reconciliation report signed by data migration lead")
+w3 = t("Cutover weekend", -2, "06:00", "Code lists / value mappings verified against S/4 PRD", "Integration Suite", "Integration lead", "0.5 h", w2, "Report ISU_C4C_V2_CODE_LIST_MAPPING", gs="A6")
+for obj, dur, g in (("Contract accounts (M03) – DRFOUT, model ZSC_INIT_CA", "[x] h", "B1"), ("Premises and connection objects (M04) – ISU_C4C_V2_TECH_OBJECTS_REPL", "[x] h", "B2"),
+                    ("Points of delivery (M05) – same report, after premises", "[x] h", "B3"), ("Business partners and relationships (M01, M02, M13) – DRFOUT, model ZSC_INIT_BP", "[x] h", "B4"), ("Products (M06)", "[x] h", "B5")):
+    w3 = t("Cutover weekend", -2, "—", f"Initial load: {obj}", "S/4 → SCv2", "Data migration lead", dur, w3, "No failed messages in Integration Suite / SCv2 monitoring; counts match", gs=g)
+w4 = t("Cutover weekend", -2, "—", "ZSC_MIG_RECON and External ID Mapping export; load MIG_IDMAP; activate deltas (FQEVENTS 1031, SWE2, DRF)", "S/4 / SCv2", "Data migration lead", "[x] h", w3, "100 % ID mapping; delta test per object type", gs="B6, B7")
+w5 = t("Cutover weekend", -2, "—", "Interaction history import: bulk (24 months → D1, already transformed) and delta extract (D1 → freeze, P_DELTA) – phone calls → tasks → e-mails → notes (Initial Load switch on; one file per month; parallel tasks)", "Staging → SCv2", "Data migration lead", "[x] h", w4, "Each import task Completed; error rows re-imported", gs="D7–D10, D13")
+w5 = t("Cutover weekend", -2, "—", "Open CRM follow-ups imported as open cases (M10) with notes; attachment links to the archive (link type ZLFC)", "Staging → SCv2", "Data migration lead", "[x] h", w5, "Open-case count = agreed list; archive link opens", gs="D11, D12")
+w5 = t("Cutover weekend", -2, "—", "Live check of S/4 transactional data in SCv2 on 10 customers: contracts, balances, meter reads, locks, test service order", "SCv2 / S/4", "Test lead + NNWW key users", "[x] h", w5, "Matches S/4 (EC60, FPL9, EL31)", gs="E1–E6")
+w6 = t("Cutover weekend", -2, "20:00", "Checkpoint CP3: technical reconciliation complete", "—", "Cutover manager", "0.5 h", w5, "Reconciliation report signed by data migration lead", gs="R1–R4")
 w7 = t("Cutover weekend", -1, "08:00", "Integration switch-over and connectivity tests (see partner switch-over table)", "Integration Suite / partners", "Integration lead", "[x] h", w6, "Test message per interface")
 w8 = t("Cutover weekend", -1, "10:00", "Smoke tests: 25 E2E scenario checkpoints in PRD with test customers (no customer impact)", "All", "Test lead", "[x] h", w7, "Smoke-test checklist passed")
-w9 = t("Cutover weekend", -1, "13:00", "Business verification: 50 customers compared CRM vs. SCv2 (history, balances, premises)", "SCv2", "NNWW data owner", "[x] h", w8, "Signed verification")
+w9 = t("Cutover weekend", -1, "13:00", "Business verification: 50 customers compared CRM vs. SCv2 (history, balances, premises)", "SCv2", "NNWW data owner", "[x] h", w8, "Signed verification", gs="R5")
 w10 = t("Cutover weekend", -1, "16:00", "Checkpoint CP4: go-live decision (point of no return)", "—", "Steering committee", "0.5 h", w9, "Go-live decision minutes")
 w11 = t("Cutover weekend", -1, "17:00", "Switch channels: CTI routing to SCv2, shared-mailbox forwarding, SEW / IVR out of maintenance", "Contact centre / M365 / SEW / IVR", "Integration lead + City IT", "1 h", w10, "Test call, test e-mail, portal request")
 w12 = t("Cutover weekend", -1, "18:00", "Go-live communications: staff message, customer notice, portal banner updated", "—", "NNWW Communications", "0.5 h", w11, "Messages sent")
@@ -90,9 +97,10 @@ g3 = t("Go-live", 0, "12:00", "Status call 1: incidents, integration monitoring,
 g4 = t("Go-live", 0, "17:00", "End-of-day review; overnight monitoring handover", "—", "Cutover manager", "0.5 h", g3, "Daily report")
 # stabilisation
 s1 = t("Stabilisation", 1, "—", "Daily hypercare stand-up and status report (first [4] weeks)", "—", "Hypercare lead", "—", g4, "Daily report")
+s1b = t("Stabilisation", 1, "—", "Migration evidence filed: import task logs and error files (SCv2 keeps them about one month), recon reports, sign-offs; Run Sheet closed", "SCv2 / staging", "Data migration lead", "[x] h", g4, "Evidence folder complete", gs="R6")
 s2 = t("Stabilisation", 5, "—", "First billing / dunning / payment runs after go-live checked end to end", "S/4 / SCv2", "Billing and collections leads", "—", g2, "Run results reviewed")
 s3 = t("Stabilisation", 28, "—", "Refresher training based on top issues", "—", "Change lead", "—", s1, "Attendance")
-s4 = t("Stabilisation", 60, "—", "CRM read-only period ends; archive extract (M17, M12) completed; CRM decommission approved (M9)", "CRM 7.0", "NNWW IT + integrator", "[x] d", s1, "Archive reconciled; decommission sign-off")
+s4 = t("Stabilisation", 60, "—", "CRM read-only period ends; archive extract (M17, M12) completed; CRM decommission approved (M9)", "CRM 7.0", "NNWW IT + integrator", "[x] d", s1, "Archive reconciled; decommission sign-off; staging data deleted (≤90 days)", gs="D12")
 
 CHECKPOINTS = [
     ("CP1", "T-4 weeks (mock 3)", "Mock 3 within cutover window; reconciliation 100 %; parallel run on track", "Steering committee"),
@@ -176,11 +184,12 @@ def dlabel(d):
 
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Plan", f"v1.0  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Plan", f"v1.1  |  {DATE11}")
 D.title("Cutover Plan – SAP Service Cloud V2 Go-Live", "Timeline, runbook, checkpoints, switch-over, communications and rollback",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Version", "Description", "Date", "Author"], [["1.0", "Cutover plan aligned with Data Migration Design, Conversion TDD and Deploy plan", DATE, "Nammiai"],
-                                                      ["1.1", "[Timings from mock 3]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
+                                                      ["1.1", "Migration steps from the Data Migration Step-by-Step Guide v1.0 and Run Sheet v1.0: guide step IDs on every migration task; migration users, org / employee import, bulk transformation and reject decisions, split weekend loads (B1–B7), history / open-case imports, live S/4 checks, evidence filing; section 5 rewritten", DATE11, "Nammiai"],
+                                                      ["1.2", "[Timings from mock 3]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
 D.h("1. Purpose and Strategy", 1)
 D.body("This plan moves NNWW's front office from CRM 7.0 to SAP Service Cloud V2 on the S/4HANA conversion weekend. It lists every task from eight weeks before go-live to CRM decommission, with owners, predecessors, checks and the go / no-go checkpoints, and is the basis for mock 3 (dress rehearsal) and the production cutover.")
 D.table(["Item", "Approach"], [
@@ -210,9 +219,21 @@ for ph in PH:
                                                                               for x in T if x["phase"] == ph], [0.45, 0.75, 2.2, 0.8, 0.9, 0.4, 0.45, 1.05], size=6.8)
 
 D.h("5. Data Migration in the Cutover", 1)
-D.table(["Step", "Activity", "Owner", "After"], [list(s) for s in DM["SEQ"]], [0.4, 4.2, 1.4, 1.0], size=7.6)
-D.table(["Check", "Method", "Target"], [list(r) for r in DM["RECON"]], [1.5, 3.7, 1.8], size=7.6)
-D.body("Decision C-D1 (open, from the Conversion Technical Design): bulk interaction history can only be imported once business partners exist in SCv2 PRD. Either load BPs early with deltas active, or import the bulk history on the weekend and size the window accordingly (currently planned on the weekend, task " + [x["id"] for x in T if "Interaction history" in x["task"]][0] + ").", bold_lead="Note:")
+D.body("Each migration task in the runbook carries the step ID from the Data Migration Step-by-Step Guide v1.0 (parts A–F), where the transactions, settings and checks are described. The data migration lead tracks the detail in the Data Migration Run Sheet v1.0 (one copy per mock and one for go-live) and reports progress at each checkpoint from its Summary sheet.")
+D.table(["Guide part", "What", "When in the cutover"], [
+    ["A Preparation", "Migration users, staging, extension fields, integration, code lists, mapping tables", "T-8 to T-2 weeks; code lists re-checked Saturday 06:00"],
+    ["B S/4 master data", "Cleansing checks, then replication CA → premises → PoDs → BPs → products; ID mapping; deltas", "Cleansing T-5 days; loads Saturday; deltas on before history import"],
+    ["C SCv2 master data", "ID mapping, org units, employees, users, catalogs", "T-6 to T-5 weeks in PRD; catalogs verified T-9 days"],
+    ["D CRM transactional data", "Extract, transform, reject decisions; import calls, tasks, e-mails, notes, open cases; archive links; delta", "Bulk transform T-4 weeks; imports Saturday after B7"],
+    ["E S/4 transactional data", "Nothing loaded – live check of contracts, balances, reads, locks, service orders", "Saturday after the imports"],
+    ["F Reconciliation", "Counts, field sample, integrity, messages (R1–R4); business validation (R5); evidence (R6)", "CP3 Saturday 20:00; R5 Sunday 13:00; R6 Monday + 1"],
+], [1.4, 3.5, 2.1], size=7.6)
+D.h("Migration tasks in the runbook", 2)
+D.table(["Task", "When", "Guide step", "Activity", "Owner"], [[x["id"], dlabel(x["day"]) + ("" if x["time"] == "—" else " " + x["time"]), x["gs"], x["task"], x["owner"]] for x in T if x["gs"]],
+        [0.5, 0.9, 0.9, 3.5, 1.2], size=7.0)
+D.h("Reconciliation targets", 2)
+D.table(["Step", "Check", "Method", "Target"], [list(r) for r in GD["RECON"]], [0.4, 1.3, 3.7, 1.6], size=7.4)
+D.body("Decision C-D1 (open, from the Conversion Technical Design): the bulk history import needs the business partners in SCv2 PRD. Option A – replicate BPs to PRD about T-5 weeks with deltas active and import the bulk history at T-4 weeks (the guide's preferred timing: shorter weekend). Option B – import bulk and delta history on the weekend (current plan, task " + [x["id"] for x in T if x["gs"] == "D7–D10, D13"][0] + "; mock 3 must prove it fits the window).", bold_lead="Note:")
 
 D.h("6. Technical Cutover", 1)
 for x in ["Production tenants and connectivity: SCv2, Integration Suite (Cloud Integration, API Management), Cloud Connector, IAS (C002–C004)",
@@ -255,24 +276,25 @@ print(OUT)
 wb = openpyxl.Workbook()
 HF, HFONT, BF = PatternFill("solid", fgColor="0F5132"), Font(bold=True, color="FFFFFF", name="Segoe UI", size=10), Font(name="Segoe UI", size=10)
 ws0 = wb.active; ws0.title = "Start"
-ws0["A1"] = "NNWW SCv2 – Cutover Runbook v1.0"; ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
+ws0["A1"] = "NNWW SCv2 – Cutover Runbook v1.1"; ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
 ws0["A3"] = "Go-live date (Monday):"; ws0["B3"] = "[enter date]"
+ws0["A6"] = "Column 'Guide step' points to the Data Migration Step-by-Step Guide v1.0; detail is tracked in the Data Migration Run Sheet v1.0."
 ws0["A5"] = "Enter the go-live Monday in B3 (as a date); task dates on the Runbook sheet are calculated from it (Fri = -3, Sat = -2, Sun = -1)."
 ws0.column_dimensions["A"].width = 60; ws0.column_dimensions["B"].width = 18
 wb.defined_names.add(openpyxl.workbook.defined_name.DefinedName("GoLive", attr_text="Start!$B$3"))
 ws = wb.create_sheet("Runbook")
-hdr = ["ID", "Phase", "Day offset", "Date", "Planned time", "Task", "System", "Owner", "Planned duration", "Predecessor", "Verification", "Status", "Actual start", "Actual end", "Comment"]
-for j, (h, wd) in enumerate(zip(hdr, [8, 16, 10, 14, 11, 60, 18, 22, 12, 11, 36, 12, 12, 12, 30]), start=1):
+hdr = ["ID", "Phase", "Day offset", "Date", "Planned time", "Task", "Guide step", "System", "Owner", "Planned duration", "Predecessor", "Verification", "Status", "Actual start", "Actual end", "Comment"]
+for j, (h, wd) in enumerate(zip(hdr, [8, 16, 10, 14, 11, 60, 12, 18, 22, 12, 11, 36, 12, 12, 12, 30]), start=1):
     c = ws.cell(row=1, column=j, value=h); c.fill, c.font = HF, HFONT; c.alignment = Alignment(wrap_text=True)
     ws.column_dimensions[openpyxl.utils.get_column_letter(j)].width = wd
 for i, x in enumerate(T, start=2):
-    vals = [x["id"], x["phase"], x["day"], f'=IF(ISNUMBER(GoLive),GoLive+C{i},"")', x["time"], x["task"], x["system"], x["owner"], x["dur"], x["pred"], x["check"], "Planned", "", "", ""]
+    vals = [x["id"], x["phase"], x["day"], f'=IF(ISNUMBER(GoLive),GoLive+C{i},"")', x["time"], x["task"], x["gs"], x["system"], x["owner"], x["dur"], x["pred"], x["check"], "Planned", "", "", ""]
     for j, v in enumerate(vals, start=1):
         c = ws.cell(row=i, column=j, value=v); c.font = BF; c.alignment = Alignment(wrap_text=True, vertical="top")
     ws[f"D{i}"].number_format = "ddd dd-mmm-yyyy"
 dv = openpyxl.worksheet.datavalidation.DataValidation(type="list", formula1='"Planned,In progress,Done,Blocked,Skipped"', allow_blank=True)
-ws.add_data_validation(dv); dv.add(f"L2:L{len(T) + 1}")
-ws.freeze_panes = "F2"; ws.auto_filter.ref = f"A1:O{len(T) + 1}"
+ws.add_data_validation(dv); dv.add(f"M2:M{len(T) + 1}")
+ws.freeze_panes = "F2"; ws.auto_filter.ref = f"A1:P{len(T) + 1}"
 for name, rows, hdr2, wid in (("Checkpoints", CHECKPOINTS, ["Checkpoint", "When", "Criteria", "Decision by", "Result", "Decision time"], [11, 18, 70, 22, 12, 14]),
                               ("Switch-over", SWITCH, ["Interface", "Action", "When", "Owner", "Verification", "Fallback", "Status"], [30, 50, 10, 20, 28, 28, 12]),
                               ("Contacts", [[r[0], r[1], r[2], "", "", ""] for r in ROLES_C], ["Role", "From", "Responsibility", "Name", "Phone", "Backup"], [24, 26, 50, 22, 16, 22]),
