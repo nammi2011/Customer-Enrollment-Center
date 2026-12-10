@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -362,6 +362,39 @@ D.table(["Test", "Steps", "Expected"], [
     ["OT-4", "Customer asks for a bill copy", "Invoice PDF retrieved and attached to an e-mail (OM11)"],
     ["OT-5", "Generate a case PDF (if a form template is used)", "Main template logo, address and footer appear"],
     ["OT-6", "Agent of another team opens the template list", "Restricted templates not offered"],
+], [0.6, 3.0, 3.4], size=6.6)
+
+D.h("4.6 Mobile app (supervisors only)", 2)
+D.body("Mobile Administration (Settings › Mobile Administration) controls the SAP Sales and Service Cloud mobile app (iOS / Android). The Solution Guide documents the role service Mobile Admin Service (sap.crm.service.mobileAdminService, app sap.crm.mobileadminservice.uiapp.mobile), mobile home-page cards (§5.3.2) and the Mobile Usage switch on mashups. Any other Mobile Administration settings are to be checked in the tenant. The mobile app uses the same business roles as the desktop; it is not a field-service tool – field crews use Clevest.")
+D.table(["User group", "Mobile app", "Reason"], [
+    ["CSRs (contact centre, walk-in)", "No", "Desktop agent workspace with CTI, e-mail and S/4 mashups"],
+    ["Back office (billing, collections)", "No", "Desktop work"],
+    ["Supervisors / managers", "Yes, optional", "Approvals away from the desk (5.0.0D), escalation and SLA alerts (5.0.0E), case look-up, analytics stories"],
+    ["Field crews", "No – Clevest", "Field orders go S/4 → Clevest"],
+    ["Water Quality / Compliance leads", "Optional", "Regulatory milestone alerts and case status"],
+], [2.0, 1.2, 3.8], size=6.6)
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", f"{AS} Users and Control › Business Roles", "Supervisors keep their normal role (mobile shows only what the role allows); Mobile Admin Service for administrators only", ""],
+    ["2", f"{AS} System Preferences › Home Page Mobile Relevant Cards", "Mark cards as mobile relevant", "SG §5.3.2"],
+    ["3", f"{AS} Mobile Administration › Home Page", "Show approvals, notifications, my team's cases, escalations; hide desktop-only cards", ""],
+    ["4", "Mashups (S/4, Clevest, portal)", "Mobile Usage off unless tested on a phone", ""],
+    ["5", "Sign-in", "Single sign-on via SAP Cloud Identity / customer identity provider, as on desktop", ""],
+    ["6", "Device policy (customer IT)", "Company or personal devices; device management (e.g. Intune) required or not", "Customer IT decision"],
+    ["7", "Notifications", "Push notifications are the in-app notifications sent by autoflow and approvals", "No separate setup expected – verify"],
+    ["8", f"{AS} Mobile Administration (other entries)", "Review the menu in the tenant and record any settings used", "Not in the Solution Guide"],
+], [0.3, 2.3, 3.0, 1.4], size=6.4)
+D.table(["Decision", "Where decided"], [
+    ["Which user groups get the app (supervisors only?)", "BPD-03 / BPD-12"],
+    ["Company or personal devices; device management required", "BPD-12 (security) / customer IT"],
+    ["Approving adjustments on a phone acceptable to audit", "BPD-04 / audit"],
+    ["Which home-page cards appear on mobile", "BPD-03"],
+], [4.6, 2.4], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["MO-1", "Supervisor signs in to the app with single sign-on", "Only the enabled home-page cards are shown"],
+    ["MO-2", "ZADJ approval request raised", "Push notification on the phone; approving lets the case continue"],
+    ["MO-3", "Escalate a case of the supervisor's team", "Escalation alert reaches the phone"],
+    ["MO-4", "User without the role opens the app", "Cannot open cases"],
+    ["MO-5", "Open a case with mashups", "Mashups with Mobile Usage off are not shown"],
 ], [0.6, 3.0, 3.4], size=6.6)
 
 # ================================================================ 6 case management
