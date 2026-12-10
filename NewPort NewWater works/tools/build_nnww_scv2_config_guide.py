@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -451,7 +451,7 @@ D.table(["#", "Where", "What to do", "Note"], [
     ["1", f"{AS} Company › Organizational Structure", "Service teams as org units with function Service; employees assigned (section 2.3)", "Customer Service Center, Billing, Credit & Collections, Metering & AMI, Field Services Dispatch, Water Quality, Cross-Connection Control, Engineering / New Service, Supervisors"],
     ["2", f"{AS} Cases › Case Routing to Team", "Adapt Columns: case type, category, channel / source (+ language or account class only if specialist teams exist); result = service team", "Every extra column slows evaluation"],
     ["3", "Same", "Add the rows below; catch-all row last › ✓ › Activate", "First match wins"],
-    ["4", f"{AS} Business Flow › Autoflow", "Case: category or case type changed → re-run routing (section 5.1)", "Moves recategorised cases to the new team"],
+    ["4", "Test in tenant", "Change category / case type on an open case and check whether routing is re-evaluated on save (test RT-2). Autoflow has no 're-run routing' action (5.0.0E); if routing is not re-evaluated, the agent or supervisor reassigns the team", "Decide the fallback before go-live"],
     ["5", "Test", "Checklist below", "Team on the case and in the team queue"],
 ], [0.3, 1.8, 2.9, 2.0], size=6.4)
 D.body("Proposal – confirm in the BPD-03 routing workshop (questions 03.9–03.11):", "Routing rules:")
@@ -563,7 +563,7 @@ D.table(["#", "Where", "What to do", "Note"], [
     ["2", f"{AS} Business Flow › Approval › + › Create Approval Process", "Process name; entity Case; Run All Steps (for amount bands); task subject and description; Email Notifications on", ""],
     ["3", "Same – per step", "Conditions (field, operator, value); approvers (direct / responsible); All Approvals Required and Automatic Approval as needed", "Automatic Approval off for money"],
     ["4", "Same", "Save and Activate", ""],
-    ["5", f"{AS} Cases › Case Types › e.g. ZADJ › Case Flow", "Approval step selecting the process; set status Z3 Pending Approval while waiting (assignment step or autoflow – verify in tenant); activate the case type version", "Ageing and SLA reports then show waiting approvals"],
+    ["5", f"{AS} Cases › Case Types › e.g. ZADJ › Case Flow", "Approval step selecting the process; set status Z3 Pending Approval while waiting with an Assignment step in the case flow (immediate autoflow field updates are not clearly documented – 5.0.0E); activate the case type version", "Ageing and SLA reports then show waiting approvals"],
     ["6", "Test", "Checklist below", ""],
 ], [0.3, 2.1, 3.2, 1.4], size=6.4)
 D.body("Proposal – confirm the approval matrix in BPD-03 (03.11) and BPD-04 (04.5–04.6):", "Approval processes:")
@@ -591,6 +591,48 @@ D.table(["Test", "Steps", "Expected"], [
     ["AP-7", "Approver opens the case", "Can read the case and add a note; without the Case service, cannot"],
     ["AP-8", "While waiting", "Case status Z3 Pending Approval; visible in the ageing story (AN02)"],
 ], [0.6, 2.6, 3.8], size=6.6)
+
+D.h("5.0.0E Worked example – autoflow", 3)
+D.body("An autoflow is an 'if this happens, then do that' rule on a business entity: when the conditions are met, actions run immediately or on a schedule (Solution Guide §34.1). Settings › Business Flow › Autoflow.")
+D.table(["", "Autoflow rule", "Scheduled autoflow rule"], [
+    ["Runs", "Immediately – On create, On update, or Explicit Trigger (Autoflow step in the case flow submitted by the agent)", "Before / after / on a date of the record (e.g. 10 days after a status change, 2 hours before a due date); times in UTC"],
+    ["Conditions", "Standard or extension fields; operators incl. Is Changed; Previous value for changes (e.g. Not Escalated → Escalated); ≤15 AND and ≤15 OR per rule", "Same without Previous value; ≤15 AND and ≤10 OR per rule"],
+    ["Typical use", "Notify, e-mail or send an event the moment something changes", "Reminders, follow-ups, time-based escalation"],
+], [1.0, 3.0, 3.0], size=6.6)
+D.table(["Action", "What it does", "Notes"], [
+    ["Send Email", "E-mail with an e-mail template; sender from an e-mail channel; recipients by role (e.g. case contact) or named", "Cases, leads and tasks only; templates per 4.5"],
+    ["Send Info Notification", "In-app notification to roles or named employees; placeholders in subject and text", "e.g. supervisor alerts"],
+    ["Send Event Notification", "Event to an external system via a communication system and subscribe path", "e.g. Integration Suite for portal status (alternative to Standard Events, 4.12A)"],
+    ["Update Field", "Sets field values (≤25 rows per card)", "Documented for scheduled rules; check what immediate rules offer in the tenant"],
+], [1.5, 3.2, 2.3], size=6.6)
+D.body("Limits and practice: ≤50 rules per entity; ≤5 action cards per action type; On create / On update rules run synchronously while the user saves – consolidate rules; rules affect all users of the entity; no language-dependent fields in conditions. Rule Logs (Autoflow › More › Rule Logs) show Not Executed / Completed / Completed with Errors and allow retry; 'Log All Rules' logs every evaluation for 5 minutes for debugging. Explicit Trigger rules are selected in a case type's Autoflow step.", "Limits:")
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", "Prerequisites", "E-mail templates and channels (4.3, 4.5); extension fields used in conditions; communication system for event actions", ""],
+    ["2", f"{AS} Business Flow › Autoflow › + › Rule (or Scheduled Rule)", "Entity; event type (On create / On update / Explicit Trigger) or schedule; conditions", "Use Previous value for 'changed from … to …'"],
+    ["3", "Same", "Actions (≤5 cards per type); Save; Activate", ""],
+    ["4", "Case type › Case Flow", "Autoflow step selecting Explicit Trigger rules (e.g. ZADJ 'Inform customer')", ""],
+    ["5", "Rule Logs", "Check runs during test; retry failed actions after the fix", ""],
+], [0.3, 2.3, 3.0, 1.4], size=6.4)
+D.body("Proposal – confirm in BPD-03 and BPD-08 (automatic customer e-mails, 4.5.3):", "Rules:")
+D.table(["Rule", "Type", "Condition", "Action"], [
+    ["Acknowledgement", "On create", "Case, channel = e-mail or portal", "Send Email – acknowledgement template to case contact (OM01)"],
+    ["Resolution e-mail", "On update", "Status changed to Completed; case type in ZBIL, ZPAY, ZMOV …", "Send Email – resolution template (OM02)"],
+    ["Escalation alert", "On update", "Escalation Status changed Not Escalated → Escalated", "Info notification to team supervisor"],
+    ["SLA warning", "Scheduled", "2 h before Resolution Due; status not Completed", "Info notification to processor and supervisor"],
+    ["Customer-action reminder", "Scheduled", "10 days after status = Customer Action", "Send Email – reminder (OM04)"],
+    ["Regulatory milestone", "Scheduled", "2 days before Completion Due; case type ZWQL / ZCMP", "Info notification to Water Quality / Compliance"],
+    ["Field order update", "On update", "Case status changed to Z2 / Z5", "Send Email – appointment / completion notice (OM03)"],
+    ["Case status to portal", "On update", "Status changed (only if portal status display is approved)", "Send Event Notification via Integration Suite"],
+    ["ZADJ inform customer", "Explicit Trigger", "Autoflow step 'Inform customer' in ZADJ", "Send Email – decision template"],
+], [1.4, 0.9, 2.3, 2.4], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["AF-1", "Create an e-mail case", "Acknowledgement received; Rule Logs Completed"],
+    ["AF-2", "Escalate a case", "Supervisor receives the in-app notification"],
+    ["AF-3", "Test case with Resolution Due 3 h ahead", "Warning about 2 h before the due time (UTC considered)"],
+    ["AF-4", "Customer Action reminder (test rule with a short duration)", "Reminder sent"],
+    ["AF-5", "Rule pointing to an inactive template", "Completed with Errors in Rule Logs; retry after the fix"],
+    ["AF-6", "Save a case with all rules active", "No noticeable save delay"],
+], [0.6, 3.0, 3.4], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
@@ -630,7 +672,7 @@ D.table(["Phase", "Step", "Type", "Detail"], [
 
 D.h("5.1 Business flow, approvals, forms and alerts", 2)
 steps([
-    ("Autoflow", f"{AS} Business Flow › Autoflow (≤50 rules / entity)", "Case: SLA breach → supervisor notification; completed → resolution e-mail; category change → re-route. Service Order: status change → update case status (Z2 / Z5) and customer e-mail", "SG 557–563"),
+    ("Autoflow", f"{AS} Business Flow › Autoflow (≤50 rules / entity)", "Case: escalation → supervisor notification; completed → resolution e-mail; service-order status change → customer e-mail. Case status Z2 / Z5 from service-order status via integration or case-flow assignment – verify. Rules in 5.0.0E", "SG 557–563"),
     ("Scheduled autoflow", f"{AS} Business Flow › Scheduled Autoflow", "Customer Action > 10 days → reminder; callback due; regulatory milestone − 2 days", "SG 564–569"),
     ("Approvals", f"{AS} Business Flow › Approval", "ZADJ by amount band; ZCOL holds / waivers; ZCMP formal response. Parallel only (no sequential) – ≤10 steps / approvers", "SG 571–576"),
     ("Feedback", f"{AS} Business Flow › Feedback", "Not activated (Qualtrics not licensed)", "SG 576–578"),
