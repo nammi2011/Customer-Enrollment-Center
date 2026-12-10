@@ -170,6 +170,32 @@ for el in new:
     body.remove(el); h414.addprevious(el)
 
 
+
+# 4.10 External Link – NNWW candidates and checks (inserted before 4.11)
+h411 = next(p for p in doc.paragraphs if p.style.name == "Heading 2" and p.text.startswith("4.11 "))._p
+new = []
+para("", bold_lead="Utilities notes – NNWW")
+para("External Link passes one ID ({displayId} = the record's external ID, i.e. the S/4 number from replication or migration). It only works on records that carry that ID – "
+     "replicated and migrated records do (see External ID Mapping and reconciliation step R3a); a record created in SC V2 that has not reached S/4 yet has no link target. "
+     "The agent still needs network access to S/4 (U03 is on-premise: corporate network or VPN), an S/4 user and ideally single sign-on; otherwise each click ends at the S/4 sign-in page.")
+table(["SC V2 object", "Opens in S/4", "Link pattern (example – confirm the S/4 launchpad and WebGUI URLs)", "Status"], [
+    ("Account / individual customer", "Business partner (BP or Fiori business partner fact sheet)", "https://<s4 host>/sap/bc/ui2/flp#BusinessPartner-displayFactSheet?BusinessPartner={displayId}", "Candidate"),
+    ("Contract account (utilities)", "Contract account display (CAA3) or account balance (FPL9)", "WebGUI: https://<s4 host>/sap/bc/gui/sap/its/webgui?~transaction=*CAA3 FKKVKP-VKONT={displayId}", "Verify object is offered"),
+    ("Premise / point of delivery", "Premise display (ES62) / point of delivery", "WebGUI with ~transaction=*ES62 and the premise field", "Verify object is offered"),
+    ("Service order", "S/4 service or maintenance order", "Fiori or WebGUI order display with the order number", "Candidate"),
+], [3.2, 4.0, 7.6, 3.2], bold_first=False)
+para("", bold_lead="Checks")
+for k, st in enumerate([
+    "Verify in the tenant which objects the Object list offers. If premise, point of delivery or utilities contract account are not offered, links from those screens need a custom button or mashup instead.",
+    "Test each link with a real migrated record in the test tenant: correct S/4 object opens, single sign-on works, no second login.",
+    "Limits for the 'by link' items in the CRM developments list: owner allocation (EC70/EC71), correct implausible read and calling EL27 need a transaction with parameters, sometimes several. External Link passes one ID only – test each case; where one ID is not enough, use a WebGUI URL with transaction parameters behind a custom action, or the user opens S/4 directly.",
+    "Per tenant: the link host is set per landscape – test tenant → test S/4, production tenant → production S/4. Check the hosts in production during cutover (freeze task C017) and in the go-live checklist (section 15).",
+    "If the S/4 page is embedded rather than opened in a new tab, add the S/4 host to the Content Security Policy settings.",
+], 1):
+    para(f"{k}. {st}")
+for el in new:
+    body.remove(el); h411.addprevious(el)
+
 # 4.14 NNWW note and section 15 go-live checklist items
 import copy as _copy
 ps = doc.paragraphs
@@ -192,7 +218,8 @@ for q in ps[i15 + 1:]:
         boxes.append(q)
 prev = boxes[-1]._p
 for txt in ("☐ Communication System Determination: no active rules in production (single S/4HANA system U03, section 4.14).",
-            "☐ Standard Events: only the event types agreed for NNWW enabled, 'Send Events to External Systems' copy points to the production iFlow, Event Hub off (section 4.12A)."):
+            "☐ Standard Events: only the event types agreed for NNWW enabled, 'Send Events to External Systems' copy points to the production iFlow, Event Hub off (section 4.12A).",
+            "☐ External Links: every link host points to production S/4HANA (not test); links tested with a migrated record and single sign-on (section 4.10)."):
     nbx = _copy.deepcopy(boxes[-1]._p)
     runs = nbx.findall(qn("w:r"))
     for r in runs[1:]:
@@ -218,7 +245,7 @@ for p in doc.paragraphs[:12]:
             r.text = r.text.replace("Version 1.12 · 2026-12-08", f"Version 1.13 · {DATE}")
         if r.text.startswith("v1.12: 9A"):
             r.text = ("v1.13: 5.2 shared configuration steps, 5.3 Integrate Customer Insights with Alerts, 5.4 use and configuration of every service (111) per communication configuration; "
-                      "template check of 10 Dec 2026 in 5.1; 4.12A Standard Events for NNWW (event decision, Event Hub vs communication configuration, troubleshooting incl. the 'active communication configuration already exists' error); 4.13 Inbound Custom Events rewritten (setup, limits, NNWW candidate events); 4.14 NNWW decision (no Communication System Determination rules) and two go-live checklist items in section 15. ") + r.text
+                      "template check of 10 Dec 2026 in 5.1; 4.12A Standard Events for NNWW (event decision, Event Hub vs communication configuration, troubleshooting incl. the 'active communication configuration already exists' error); 4.13 Inbound Custom Events rewritten (setup, limits, NNWW candidate events); 4.10 External Link NNWW notes (link candidates, utilities object check, limits for the 'by link' developments, per-tenant hosts); 4.14 NNWW decision (no Communication System Determination rules); three go-live checklist items in section 15. ") + r.text
 assert any(f"Version 1.13 · {DATE}" in p.text for p in doc.paragraphs[:12]), "version line not updated"
 assert any(p.text.startswith("v1.13:") for p in doc.paragraphs[:12]), "history not updated"
 for sec in doc.sections:
