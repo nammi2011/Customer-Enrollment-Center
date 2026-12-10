@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -330,6 +330,46 @@ kv(["Case type", "Schema", "Service level", "Catalog", "Key flow features"], [
     ["ZINC Main break", "ZF", "SL-URG", "Metering & Field", "Parent–child; mass e-mail"],
     ["ZBPM Back-office exception", "ZA", "SL-STD", "Billing & Payments", "Created by S/4 event (SC-I04)"],
 ], [1.9, 0.6, 1.1, 1.3, 2.1], size=7.2)
+D.h("5.0.0 Worked example – service levels and service level determination", 3)
+D.body("Service Levels define the targets (milestones Initial Review, Response, Resolution, Completion with a working-day calendar, time zone and working hours); Service Level Determination is the rules table that picks the service level for a case on create or change. The service level sets the case due dates, which drive the SLA Compliance story (10.12), escalation autoflows and ageing views (Solution Guide §19.1.6–19.1.7).")
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", f"{AS} General / working-day calendars", "Working-day calendar with City holidays; a 24×7 calendar (all 7 days, 00:00–24:00) for SL-URG", "No working hours = 24×7 by default"],
+    ["2", f"{AS} Cases › Service Levels", "Create each service level: name, milestones and durations, calendar, time zone (Eastern), daily time ranges › Save › Activate", "Hours count working hours only; days count working days but ignore time ranges"],
+    ["3", "Same", "One service level per duration variant (e.g. SL-STD-HIGH / SL-STD-NORMAL) where priority must change the targets", "Attribute-specific durations within one service level are not supported"],
+    ["4", f"{AS} Cases › Service Level Determination", "Adapt Columns once: case type, category, priority (+ channel or account class only if needed); result column = service level", "≤15 columns incl. result; extra columns slow evaluation"],
+    ["5", "Same", "Add rows (fields in a row = AND; rows top to bottom, first match wins); specific rows first, catch-all last › ✓ › Activate", "Large tables: export to Excel, edit, import"],
+    ["6", "Test", "Create one case per rule row (checklist below)", "Due dates on the case match the targets"],
+], [0.3, 1.8, 3.0, 1.9], size=6.4)
+D.body("Durations are proposals until the BPD-03 workshop (question 03.10, response and resolution targets) confirms them:", "Service levels:")
+D.table(["Service level", "Calendar", "Milestones (proposal)", "Used for"], [
+    ["SL-STD", "Business hours Mon–Fri, City holidays", "Response 1 day; Resolution 5 days", "General inquiries – ZBIL, ZPAY, ZMOV, ZACC, ZHBL, ZTPJ, ZBPM"],
+    ["SL-FIN", "Business hours", "Response 1 day; Resolution 10 days (approval included)", "Adjustments – ZADJ"],
+    ["SL-FLD", "Business hours", "Response 1 day; Completion per field order type", "Field and meter – ZFLD, ZMTR, ZNSV"],
+    ["SL-URG", "24×7", "Response 2 h; Resolution 24 h", "No water, main break (ZINC), urgent water quality, after-hours reconnection"],
+    ["SL-REG", "Business hours", "Completion = regulatory deadline", "Water quality / LCRR, formal complaints, backflow – ZWQL, ZCMP, ZBKF"],
+], [1.0, 1.6, 2.0, 2.4], size=6.6)
+D.body("Rows are evaluated top to bottom; the first match wins:", "Determination rules:")
+D.table(["#", "Case type", "Category", "Priority", "Service level"], [
+    ["1", "ZINC", "*", "*", "SL-URG"],
+    ["2", "ZWQL", "Health / illness reported", "*", "SL-URG"],
+    ["3", "ZWQL, ZCMP, ZBKF", "*", "*", "SL-REG"],
+    ["4", "ZCOL", "Reconnection", "Immediate", "SL-URG"],
+    ["5", "ZADJ", "*", "*", "SL-FIN"],
+    ["6", "ZFLD, ZMTR, ZNSV", "*", "*", "SL-FLD"],
+    ["7", "*", "*", "*", "SL-STD"],
+], [0.3, 1.6, 2.0, 1.0, 2.1], size=6.6)
+D.table(["Test", "Case to create", "Expected"], [
+    ["SLD-1", "ZINC main break, any priority", "SL-URG; due dates run through nights and weekends"],
+    ["SLD-2", "ZWQL with category 'Health / illness reported'", "SL-URG (row 2 before row 3)"],
+    ["SLD-3", "ZWQL other category; ZCMP; ZBKF", "SL-REG"],
+    ["SLD-4", "ZCOL Reconnection, priority Immediate vs Normal", "Immediate → SL-URG; Normal → SL-STD (catch-all)"],
+    ["SLD-5", "ZADJ", "SL-FIN"],
+    ["SLD-6", "ZFLD / ZMTR / ZNSV", "SL-FLD"],
+    ["SLD-7", "ZBIL created Friday 15:00", "SL-STD; Response due Monday 15:00 (1 day = working day)"],
+    ["SLD-8", "Change case type or category on an open case", "Service level and due dates re-determined"],
+    ["SLD-9", "Case created on a City holiday", "Holiday skipped in due-date calculation"],
+], [0.6, 2.8, 3.6], size=6.6)
+
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
 D.table(["#", "Where", "What to do", "Value / note"], [
