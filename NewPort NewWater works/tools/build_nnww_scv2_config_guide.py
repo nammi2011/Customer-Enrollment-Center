@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -646,7 +646,7 @@ kv(["Case type", "Schema", "Service level", "Catalog", "Key flow features"], [
     ["ZNSV New service", "ZF", "SL-STD", "Metering & Field", "Chargeable service order"],
     ["ZTPJ Third party", "ZR", "SL-STD", "Billing & Payments", "Status Z7"],
     ["ZCMP Complaint / compliment", "ZR", "SL-STD / SL-REG", "Customer & Account", "Approval; letter"],
-    ["ZINC Main break", "ZF", "SL-URG", "Metering & Field", "Parent–child; mass e-mail"],
+    ["ZINC Main break", "ZF", "SL-URG", "Metering & Field", "Parent–child; notify affected customers via outage tool / portal (not SC V2 mass e-mail – 4.3.1)"],
     ["ZBPM Back-office exception", "ZA", "SL-STD", "Billing & Payments", "Created by S/4 event (SC-I04)"],
 ], [1.9, 0.6, 1.1, 1.3, 2.1], size=7.2)
 D.h("5.0.0 Worked example – service levels and service level determination", 3)
@@ -928,6 +928,70 @@ D.table(["Decision", "Where decided"], [
     ["Case types surveyed and excluded", "BPD-08"],
     ["Frequency limit and consent rule", "BPD-08 / BPD-01"],
     ["Who acts on low scores, and how fast", "BPD-08"],
+], [4.6, 2.4], size=6.6)
+
+D.h("5.0.0G Worked example – service catalogs", 3)
+D.body("A service catalog (Settings › Service Catalogs › Catalog Definition; Solution Guide §20) is a tree of categories – the reason for the contact. The case type says how a case is processed; the category says why. Service levels, routing, analytics and machine learning use the category.")
+D.table(["SAP rule", "Consequence"], [
+    ["Up to 4 levels (top + 3 subcategory levels)", "Use 3 in practice"],
+    ["Category ID cannot be changed once saved; name and description can", "Agree IDs and a naming convention first"],
+    ["Deactivation is irreversible for catalogs and categories", "Never deactivate casually; never reuse an ID"],
+    ["Catalog used for selected entities: case, e-mail, chat, phone call", "Decide whether interactions get a contact reason"],
+    ["One catalog per case type, selectable only while the case type is a draft", "Catalogs before case types (5.0.1)"],
+    ["Copy; translate one by one or by bulk import", "Spanish only if required"],
+    ["Import from a spreadsheet template (Data Import – Service Categories and Catalogs)", "Import the same file in each tenant so IDs match; transport by change project not stated – verify"],
+    ["ML case categorisation needs ≥1,000 categorised cases and ≥500 per category; readiness report", "Keep categories few and well used"],
+], [3.6, 3.4], size=6.4)
+D.body("Four catalogs tied to case types (5.1 table); entity Case required, Phone Call / E-mail only if decided (BPD-03); level 1 = topic, level 2 = reason, level 3 only where routing or service level differ. Used by service level determination (5.0.0), routing (5.0.0A / B), analytics (10.12), ML categorisation and migration mapping from CRM categorisation schemas.", "Scope:")
+D.table(["Catalog", "Level 1 (examples)", "Level 2 (examples)"], [
+    ["Billing & Payments (BP)", "BP_BILL Bill inquiry; BP_HBL High bill; BP_ADJ Adjustments; BP_PAY Payments; BP_ARR Payment arrangement; BP_COL Collections / disconnection; BP_TPJ Third party", "BP_ADJ_LEAK, BP_ADJ_FROZEN, BP_ADJ_XMTR, BP_ADJ_EST, BP_ADJ_FEE, BP_ADJ_COURT; BP_COL_HOLD_MED, BP_COL_HOLD_DISP, BP_COL_RECON"],
+    ["Customer & Account (CA)", "CA_MOV Start / stop / transfer; CA_ACC Account maintenance; CA_CMP Complaint; CA_CPL Compliment; CA_INF General information", "CA_MOV_IN, CA_MOV_OUT, CA_MOV_XFER; CA_ACC_NAME, CA_ACC_DECEASED, CA_ACC_BANKR; CA_CMP_STAFF, CA_CMP_SERVICE, CA_CMP_REGUL"],
+    ["Metering & Field (MF)", "MF_MTR Meter / AMI; MF_FLD Field service; MF_NSV New service; MF_INC Main break / outage", "MF_MTR_READ, MF_MTR_TEST, MF_MTR_AMIALERT; MF_FLD_LEAK, MF_FLD_PRESSURE, MF_FLD_TURNON; MF_INC_MAIN, MF_INC_NOWATER"],
+    ["Regulatory (RG)", "RG_WQL Water quality; RG_BKF Backflow / cross-connection; RG_LCR Lead service line (LCRR)", "RG_WQL_TASTE, RG_WQL_COLOR, RG_WQL_ILLNESS; RG_BKF_TEST, RG_BKF_DISPUTE; RG_LCR_INQ, RG_LCR_MATERIAL"],
+], [1.4, 2.8, 2.8], size=6.2)
+D.body("No overlap at one level; an 'Other' category (…_OTH) per level 1, monitored (>5 % = catalog gap); agent-friendly names, no personal data; level 3 only where it changes routing, service level, approval or reporting; mandatory lowest level via custom-logic validation only if supported (verify); every category covered by a service level / routing rule or deliberately by the catch-all.", "Design rules:")
+D.table(["ID", "Use case", "Catalog use"], [
+    ["SC01", "Adjustments › Leak on ZADJ", "SL-FIN and Billing back office set automatically (5.0.0 / 5.0.0A)"],
+    ["SC02", "Water-quality illness report", "RG_WQL_ILLNESS → SL-URG, Water Quality team, ZREG note"],
+    ["SC03", "Top 10 contact reasons per month", "Analytics story by category"],
+    ["SC04", "Contact reason on a call without a case", "Catalog assigned to Phone Call (if decided)"],
+    ["SC05", "New reason during the year", "New subcategory (new ID); update service level / routing tables and analytics"],
+    ["SC06", "Reason no longer used", "Deactivate (irreversible); never reuse the ID; history kept"],
+    ["SC07", "CRM history migrated", "Mapping CRM categorisation codes → SC V2 IDs; unmapped → …_OTH"],
+    ["SC08", "E-mail cases categorised automatically", "ML case categorisation once volume allows; readiness report first"],
+    ["SC09", "Spanish-speaking agents", "Bulk-imported translations (if required)"],
+], [0.5, 2.4, 4.1], size=6.4)
+D.table(["#", "Step", "Note"], [
+    ["1", "BPD-03 agrees the catalog workbook (ID, name, description, level, parent, entities, case types)", ""],
+    ["2", "Catalog Definition › export template", ""],
+    ["3", "Fill and import in DEV; check the tree", ""],
+    ["4", "Entities per catalog", "Case; Phone Call / E-mail if decided"],
+    ["5", "Activate catalogs and categories", "Check names first – IDs are final"],
+    ["6", "Translations (if required)", ""],
+    ["7", "Case types (draft): select catalog; activate (5.0.1)", ""],
+    ["8", "Service level determination and routing rules with category IDs", "5.0.0, 5.0.0A / B"],
+    ["9", "Analytics stories by category", "10.12"],
+    ["10", "TEST and PRD: import the same file; compare IDs", "Checklist"],
+    ["11", "Migration: load CRM → SC V2 category mapping", "Migration guide"],
+    ["12", "After go-live: categorisation readiness report quarterly", "Chapter 10 AI"],
+], [0.3, 4.4, 2.3], size=6.4)
+D.body("Owner: Customer Service process owner with the SC V2 admin. Every change is a request naming the service-level, routing, analytics and ML impact. Quarterly review: 'Other' usage, unused categories, categories under 500 cases.", "Governance:")
+D.table(["Test", "Steps", "Expected"], [
+    ["CT-1", "Open the category picker on each case type", "Only the assigned catalog's categories"],
+    ["CT-2", "Set BP_ADJ_LEAK on ZADJ", "SL-FIN and Billing team"],
+    ["CT-3", "Try a deactivated category on a new case; open an old case", "Not selectable; old case still shows it"],
+    ["CT-4", "Compare DEV / TEST / PRD", "Same IDs"],
+    ["CT-5", "Open a migrated case", "Mapped category; unmapped → …_OTH"],
+    ["CT-6", "Categorise a phone call (if decided)", "Contact reason saved"],
+    ["CT-7", "Analytics story by category", "Correct grouping"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Catalog tree, IDs, number of levels", "BPD-03"],
+    ["Category on calls / e-mails or cases only", "BPD-03"],
+    ["Owner and change process", "BPD-03"],
+    ["Mandatory lowest level (custom logic)", "BPD-03 / build"],
+    ["Spanish translations", "BPD-03"],
+    ["CRM → SC V2 category mapping owner", "Migration"],
 ], [4.6, 2.4], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
