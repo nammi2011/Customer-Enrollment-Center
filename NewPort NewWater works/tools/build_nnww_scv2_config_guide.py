@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -369,6 +369,49 @@ D.table(["Test", "Case to create", "Expected"], [
     ["SLD-8", "Change case type or category on an open case", "Service level and due dates re-determined"],
     ["SLD-9", "Case created on a City holiday", "Holiday skipped in due-date calculation"],
 ], [0.6, 2.8, 3.6], size=6.6)
+
+D.h("5.0.0A Worked example – case routing to team", 3)
+D.body("Case Routing to Team is the rules table that places a case in the right service team (org unit with the Service function) when it is created or changed; team members see it in their queue (Solution Guide §19.1.9). It works like Service Level Determination: Adapt Columns once (≤15 columns incl. the result), fields in a row = AND, rows top to bottom with first match winning, Activate; Excel export / import for large tables.")
+D.table(["Setting", "Decides", "Client use"], [
+    ["Case Routing to Team", "Which team owns the case", "Main routing for all case types"],
+    ["Case Routing to Employee", "Which individual gets the case", "Key accounts and named supervisors only"],
+    ["Party schema", "Party roles on the case (Service & Support Team, Processor)", "Team routing fills the team; processor by pick-up, manual assignment or employee routing"],
+    ["Service Level Determination (5.0.0)", "Due dates", "Runs separately – routing does not change the service level"],
+], [1.8, 2.2, 3.0], size=6.6)
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", f"{AS} Company › Organizational Structure", "Service teams as org units with function Service; employees assigned (section 2.3)", "Customer Service Center, Billing, Credit & Collections, Metering & AMI, Field Services Dispatch, Water Quality, Cross-Connection Control, Engineering / New Service, Supervisors"],
+    ["2", f"{AS} Cases › Case Routing to Team", "Adapt Columns: case type, category, channel / source (+ language or account class only if specialist teams exist); result = service team", "Every extra column slows evaluation"],
+    ["3", "Same", "Add the rows below; catch-all row last › ✓ › Activate", "First match wins"],
+    ["4", f"{AS} Business Flow › Autoflow", "Case: category or case type changed → re-run routing (section 5.1)", "Moves recategorised cases to the new team"],
+    ["5", "Test", "Checklist below", "Team on the case and in the team queue"],
+], [0.3, 1.8, 2.9, 2.0], size=6.4)
+D.body("Proposal – confirm in the BPD-03 routing workshop (questions 03.9–03.11):", "Routing rules:")
+D.table(["#", "Case type", "Category", "Channel / other", "Service team"], [
+    ["1", "ZWQL", "*", "*", "Water Quality"],
+    ["2", "ZBKF", "*", "*", "Cross-Connection Control"],
+    ["3", "ZINC", "*", "*", "Field Services Dispatch"],
+    ["4", "ZFLD, ZMTR", "AMI / meter categories", "*", "Metering & AMI"],
+    ["5", "ZFLD", "*", "*", "Field Services Dispatch"],
+    ["6", "ZNSV", "*", "*", "Engineering / New Service"],
+    ["7", "ZADJ, ZHBL, ZBPM", "*", "*", "Billing"],
+    ["8", "ZCOL, ZPAY, ZTPJ", "*", "*", "Credit & Collections"],
+    ["9", "ZCMP", "*", "*", "Supervisors"],
+    ["10", "*", "*", "E-mail from billing@", "Billing"],
+    ["11", "*", "*", "*", "Customer Service Center"],
+], [0.3, 1.5, 1.7, 1.5, 2.0], size=6.6)
+D.table(["Decision", "Options", "Proposal"], [
+    ["Front office vs back office", "a) route at creation – agent hands every case to the team; b) agent keeps cases solved during the call; route only on hand-off (status Z1 Pending Back Office or category change)", "b) – rows 7 and 8 apply on hand-off; confirm in BPD-03"],
+    ["Specialist teams", "Language (e.g. Spanish), commercial / key accounts", "Add columns only if such teams exist"],
+    ["Visibility", "All agents see all cases vs restriction by org unit", "Decide with the role design; affects test 4"],
+], [1.6, 3.4, 2.0], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["RT-1", "Create one case per rule row", "Service team on the case as in the table"],
+    ["RT-2", "Recategorise an open case (e.g. ZBIL → ZADJ)", "Case moves to Billing"],
+    ["RT-3", "Case that matches no specific row", "Customer Service Center (catch-all)"],
+    ["RT-4", "Open the team queue as a member, and as a member of another team", "Visible to the team; hidden from others if access is restricted by org unit"],
+    ["RT-5", "Agent solves a ZBIL case during the call", "Agent stays processor; no hand-off (if option b)"],
+    ["RT-6", "E-mail to billing@", "Case created in Billing (row 10)"],
+], [0.6, 3.0, 3.4], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
