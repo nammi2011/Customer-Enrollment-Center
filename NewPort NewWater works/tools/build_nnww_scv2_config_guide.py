@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -312,6 +312,14 @@ D.table(["Template", "Case type", "Note type", "Sections / placeholders"], [
     ["Move details confirmed", "ZMOV", "ZRES", "Move date, premise, final-read method, deposit, order created"],
 ], [1.6, 1.0, 0.7, 3.7], size=6.6)
 
+D.table(["Notes touchpoint", "Where", "Behaviour"], [
+    ["Live call / chat", "Agent Desktop session information (notes field)", "Saved on the interaction – what was promised"],
+    ["Case handling", "Case › Notes (note types and templates)", "Case timeline; rich text"],
+    ["Back-office exceptions (BPEM)", "Premise › Exceptions › notes", "Synchronised with the S/4 clarification case (isu_c4c_v2_bpem) – visible to billing in Fiori"],
+    ["Approvals", "Approval step / approval notification", "Justification and approver comment kept with the case"],
+    ["Service orders (if SC V2 service orders used)", "Service order › Notes (S007 Internal Memo, S008 Customer Memo)", "Replicated with the order"],
+], [1.7, 2.4, 2.9], size=6.4)
+D.body("The assignment screen may also show an integration direction (inbound / outbound / bidirectional with S/4) – verify in the tenant. An alternative design with one note type per case type (e.g. justification, approval, collections, move notes) was reviewed; the six generic types above are kept because they work across all case types and keep the per-service limit low. Approval thresholds quoted elsewhere ($250 / $2,500) differ from 5.0.0D ($100 / $1,000) – confirm in BPD-04.", "Notes design:")
 D.h("4.4.1 Note type assignment per business service", 3)
 D.body("A note type is only offered to agents on the objects (business services) it is assigned to. Each business service already carries SAP's standard types – for example Service Order has S007 Internal Memo and S008 Customer Memo – and the client's Z types are added next to them. Seen in the tenant on 10 Dec 2026: Account, Service Order, Individual Customer, Contact, Product, Competitor Product, Phone Call, Chat, In-Person Interaction, Letter Interaction, Competitor, Change Project, Return Order (the list continues when scrolled: Case, Email, Task and others).", "How it works:")
 D.table(["#", "Step", "Detail"], [
@@ -444,9 +452,25 @@ D.table(["#", "Where", "What to do"], [
     ["C3", f"{AS} Output Management › Select Form Template", "Rule for entity Case (first match wins; blank parameter = any)"],
     ["C4", f"{AS} Users and Control › Business Roles", "Output Management service for administrators only"],
 ], [0.4, 2.2, 4.4], size=6.6)
+D.h("4.5.2A S/4HANA correspondence and the letter request (SC-X01)", 3)
+D.table(["Item", "Detail"], [
+    ["Volumes (RFP, per year)", "≈1.17 M bills, ≈157 k correspondence documents, ≈35 k backflow letters, ≈24 k LCRR communications – all stay in S/4 mass print with the print / mail vendor"],
+    ["Correspondence history", "Standard read from S/4 (isu_c4c_v2_corresp_hist_get) on the contract account Central and Correspondence tabs – issued letters, date, status"],
+    ["Letter Type field", "Code-list extension field on Case (SC-X03) on page layouts of ZADJ, ZHBL, ZCMP, ZBKF (others as decided)"],
+    ["Trigger", "Request Letter action / custom service → Integration Suite iFlow with case ID, contract account, business partner, letter type, optional note / address"],
+    ["S/4 side", "Correspondence request created (FI-CA correspondence, correspondence types, Print Workbench forms, mass print run); correspondence ID returned and visible in correspondence history and on the case timeline"],
+    ["S/4 configuration (functional team)", "FI-CA correspondence customizing (correspondence types, application forms), correspondence events for language / recipient / address / dispatch, Output Control (BRFplus / OPD) where used – per S/4 design"],
+    ["Paperless and final-bill address", "Standard: contract account invoice delivery method; Move-Out wizard mailing-address step"],
+    ["Optional", "SC V2 PDF output (main / form templates, 4.5.2 C); OpenText Document Presentment mashup only if licensed"],
+], [1.7, 5.3], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["OT-7", "Request Letter on ZADJ / ZHBL / ZCMP / ZBKF", "Correspondence request in S/4; ID returned to the case"],
+    ["OT-8", "Open correspondence history", "Issued letter listed"],
+    ["OT-9", "Move-out with a forwarding address", "Final bill destination updated in S/4"],
+], [0.6, 3.0, 3.4], size=6.6)
 D.h("4.5.3 Decisions and tests", 3)
 D.table(["Decision", "Where decided"], [
-    ["Which of the 13 CSR letters stay; per letter print or e-mail and approval", "BPD-08 (08.1)"],
+    ["Which CSR letters stay (16 letter types #304–#319 per Solution Design; BPD-08 question lists 13 – reconcile); per letter S/4 correspondence type, case types, print or e-mail and approval", "BPD-08 (08.1)"],
     ["Branding and template standards; languages", "BPD-08 (08.2)"],
     ["Which correspondence history agents must see", "BPD-08 (08.3)"],
     ["Customer e-mails automatic (autoflow) or agent-triggered only", "BPD-03 / BPD-08"],
@@ -480,6 +504,7 @@ D.table(["#", "Where", "What to do", "Note"], [
     ["7", "Notifications", "Push notifications are the in-app notifications sent by autoflow and approvals", "No separate setup expected – verify"],
     ["8", f"{AS} Mobile Administration (other entries)", "Review the menu in the tenant and record any settings used", "Not in the Solution Guide"],
 ], [0.3, 2.3, 3.0, 1.4], size=6.4)
+D.body("Configuration Reference v1.19 lists Mobile Administration settings S081–S099. Relevant only if a mobile persona is confirmed: S081 Tenant, S082 General (offline / sync), S083 Home Page, S092 Case (supervisors), S087 Account (key-account handlers). Sales objects (Opportunity, Lead, Sales Quote, Sales Order, Competitor, Subscription Contract) stay at SAP defaults; Appointment, Contact, Visit, Task, Registered Product, Individual Customer, Product, Phone Call normally not configured. Without a confirmed persona, Mobile Administration is out of scope for phase 1 and all settings stay at SAP defaults.", "Settings catalog:")
 D.table(["Decision", "Where decided"], [
     ["Which user groups get the app (supervisors only?)", "BPD-03 / BPD-12"],
     ["Company or personal devices; device management required", "BPD-12 (security) / customer IT"],
@@ -614,6 +639,56 @@ D.table(["Decision", "Where decided"], [
     ["Surveys out of scope; Feedback step or Feedback Flow", "BPD-08"],
 ], [4.6, 2.4], size=6.6)
 
+D.h("4.9 Interaction channels, calendars and service objects – scope", 2)
+D.table(["Area", "What it is (Solution Guide)", "Scope", "Section"], [
+    ["Phone calls", "Inbound / outbound call activities (phoneService, app …uiapp.phone); call results code list; CTI (ctiService, CTI Configuration + CSP script source); live interaction widget (≤5 providers, channels with unique IDs, identify customer by phone)", "Core", "4.2 + below"],
+    ["Chat / SMS", "Third-party chat or SMS provider in the widget; notify / accept / end events create chat activities; transcripts on the timeline", "Only if the new contact-centre platform or the portal offers chat – decision", "4.2 + below"],
+    ["In-person interactions", "Face-to-face contacts (counter, kiosk, video call) with own work center; Z interaction types; individual customers only – not accounts / contacts", "In scope – walk-in centre", "below"],
+    ["Calendars", "Working-day and holiday calendars per org unit / employee (service levels); Global Calendar of appointments and visits per org unit", "Working-day / holiday calendars in scope; Global Calendar not needed", "2.3, 5.0.0"],
+    ["Tasks", "Task Manager", "In scope", "4.8"],
+    ["Service catalogs", "Category trees", "In scope", "5.0.0G"],
+    ["Visits", "Sales visit planning (route groups, visit plans, dynamic visit planning)", "Out of scope", "–"],
+    ["Functional locations", "Physical location of serviced objects with products / registered products; custom party types", "Out of scope – premises, connection objects, installations and devices stay in S/4 IS-U and show via the Utilities add-on", "–"],
+    ["Product installation points / installed base", "Installation point (product, quantity, unit) and installed-base hierarchy; custom party types", "Out of scope – same reason; do not model premises or meters as SC V2 service objects", "–"],
+], [1.3, 2.9, 1.9, 0.9], size=6.2)
+D.table(["ID", "Use case", "Configuration"], [
+    ["IC01", "Inbound call: customer identified by phone number / contract account from IVR", "Widget channel Phone; identify by phone; CAD Custom_1 = contract account (SC-I01)"],
+    ["IC02", "Call outcome recorded", "Call results: Resolved, Case created, Callback required, Transferred, Abandoned"],
+    ["IC03", "Callback promised", "Phone call 'Callback Required' with date / time or a task (TK01)"],
+    ["IC04", "Outbound call from the case", "Call button through CTI; logged as outbound phone call"],
+    ["IC05", "Call recording", "Recording link on the timeline; playback in the provider widget"],
+    ["IC06", "Portal chat escalated to an agent (if chat exists)", "Widget channel Chat; transcript on the timeline; case from chat"],
+    ["IC07", "Walk-in customer at the counter", "In-person interaction type ZWLK Walk-in counter; case from the interaction"],
+    ["IC08", "Payment kiosk / cashier contact", "Type ZPAY Cashier / kiosk (if tracked)"],
+    ["IC09", "Commercial account walks in", "In-person not available for accounts – log as phone call with a note, or as an interaction on the contact person if the tenant allows (verify)"],
+    ["IC10", "Service levels count working time only", "Working-day calendar with City holidays per org unit; 24×7 calendar for SL-URG"],
+], [0.5, 2.6, 3.9], size=6.4)
+D.table(["#", "Step", "Where"], [
+    ["1", "Roles: phoneService + app …uiapp.phone; ctiService + apps …uiapp.cti (agents) and …uiapp.ctiAdmin (admins); in-person interaction service; chat (provider-dependent)", f"{AS} Users and Control › Business Roles"],
+    ["2", "Widget provider, URL and channels (Phone; Chat / SMS if used); active switch", f"{AS} Agent Desktop › Live Interaction Widget Settings"],
+    ["3", "CTI provider and Content Security Policy script source", f"{AS} CTI › CTI Configuration; General › Content Security Policy"],
+    ["4", "Call results", f"{AS} Phone Calls › Call Results"],
+    ["5", "In-person interaction types (codes start with Z): ZWLK Walk-in counter, ZPAY Cashier / kiosk, ZVID Video call (if used)", f"{AS} In-Person Interaction › In-Person Interaction Types"],
+    ["6", "Interaction Log create form: show in-person option", "Adaptation"],
+    ["7", "Working-day and holiday calendars; employee working hours and time zone", f"{AS} Company › Employees / calendars"],
+    ["8", "Note type assignment for Phone Call, Chat, In-Person Interaction (4.4.1)", f"{AS} Data Administration"],
+    ["9", "Catalog entities (Phone Call / Chat) only if contact reasons are captured on interactions (5.0.0G)", f"{AS} Service Catalogs"],
+], [0.3, 4.2, 2.5], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["CH-1", "Inbound test call with a known phone number", "Customer identified; phone call activity created"],
+    ["CH-2", "Set a call result and a callback", "Result saved; callback visible"],
+    ["CH-3", "Outbound call from a case", "Outbound activity on the timeline"],
+    ["CH-4", "Chat session (if in scope)", "Chat activity and transcript on the timeline"],
+    ["CH-5", "Walk-in interaction for an individual customer", "In-person activity with type ZWLK; case created from it"],
+    ["CH-6", "Case created Friday 16:00 with SL-STD", "Due dates skip the weekend and holidays"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Chat / SMS channel – which platform, if any", "BPD-03 / contact-centre vendor"],
+    ["In-person types to track; handling of commercial walk-ins", "BPD-03"],
+    ["Call result list", "BPD-03"],
+    ["Confirm functional locations, installation points, installed base and visits out of scope", "BPD-03 / solution design"],
+], [4.6, 2.4], size=6.6)
+
 # ================================================================ 6 case management
 D.page_break()
 D.h("5. Case Management", 1)
@@ -640,7 +715,7 @@ kv(["Case type", "Schema", "Service level", "Catalog", "Key flow features"], [
     ["ZMOV Move exception", "ZA", "SL-STD", "Customer & Account", "Deep link to S/4 owner allocation / mass move"],
     ["ZACC Account maintenance", "ZA", "SL-STD", "Customer & Account", "Attachments (ownership, death certificate)"],
     ["ZMTR Meter / AMI", "ZF", "SL-FLD", "Metering & Field", "AMI ping; service order"],
-    ["ZFLD Field service", "ZF", "SL-FLD / SL-URG", "Metering & Field", "Service order; autoflow Z2 / Z5"],
+    ["ZFLD Field service", "ZF", "SL-FLD / SL-URG", "Metering & Field", "Service order; Z2 / Z5 via integration or Assignment step (verify)"],
     ["ZWQL Water quality", "ZR", "SL-URG / SL-REG", "Regulatory", "Form; service order; supervisor to-do"],
     ["ZBKF Backflow", "ZR", "SL-STD / SL-REG", "Regulatory", "Form; deep link to S/4 EAM"],
     ["ZNSV New service", "ZF", "SL-STD", "Metering & Field", "Chargeable service order"],
@@ -994,6 +1069,92 @@ D.table(["Decision", "Where decided"], [
     ["CRM → SC V2 category mapping owner", "Migration"],
 ], [4.6, 2.4], size=6.6)
 
+D.h("5.0.0H Worked example – case types", 3)
+D.body("A case type (Settings › Cases › Case Types; Solution Guide §19.1) is the process template: status schema, phases and steps, number range, service catalog, main / subcase completion and additional features. The case type says how a case is handled; the category says why (5.0.0G).")
+D.table(["SAP rule", "Consequence"], [
+    ["Created by copying an active case type (Sample Case Type)", "Build one template type first (standard Intake and Close), then copy it"],
+    ["Code starts with Z, max 4 characters, no special characters", "Current codes fit"],
+    ["Business units chosen at creation", "Who can use the type"],
+    ["Catalog only while draft – cannot be added later", "Catalogs first (5.0.0G)"],
+    ["Case flow = phases with steps: To-Do, Autoflow, Approval, Mashup, Feedback, Input, Assignment", "Step guide below"],
+    ["Step preconditions: an unmet mandatory step blocks the phase; an optional step does not", "Mandatory steps for controls (evidence, approval)"],
+    ["Optional number range per type", "Decision: one shared range or one per type"],
+    ["Relationship settings: completion of main and subcases", "ZINC parent / child; ZHBL → ZADJ subcase"],
+    ["Additional features (business document) and feature settings", "Business documents not for go-live (4.8)"],
+    ["Activate or Close (draft); changes to an active type go into a new version", "Verify how open cases behave on a new version"],
+    ["ML case type determination (e-mail → case) needs ≥1,000 cases and ≥500 per type", "Few, well-used types; enable ~6 months after go-live"],
+], [3.6, 3.4], size=6.4)
+D.body("Separate case type only when the process differs (phases, steps, approval, mashup, form), the status schema differs, the catalog or service-level family differs, or ownership / reporting genuinely differs. A different reason with the same steps is a category.", "When to create a case type:")
+D.table(["Step type", "Use", "Example"], [
+    ["To-Do", "Instruction / checklist confirmed by the agent", "Verify identity (NT01); check read history"],
+    ["Input", "Case fields entered in the flow", "Adjustment amount and reason (ZADJ); move date (ZMOV)"],
+    ["Mashup", "External screen in the flow", "S/4 owner allocation (ZMOV); Sentryx usage (ZHBL); backflow EAM (ZBKF)"],
+    ["Approval", "Approval process (5.0.0D)", "ZADJ bands; ZCOL hold; ZCMP response"],
+    ["Autoflow", "Explicit-trigger rule (5.0.0E)", "Inform customer (ZADJ); letter request"],
+    ["Assignment", "Sets field values, e.g. status", "Z3 before approval; Z1 Pending Back Office"],
+    ["Feedback", "Survey e-mail with preconditions (5.0.0F)", "Close step on ZBIL, ZMOV, ZFLD if surveys approved"],
+], [1.0, 2.6, 3.4], size=6.4)
+D.body("Standard phases for every type: Intake (identity, category, contact details) → Investigate → Resolve → Close (ZRES resolution note, customer informed, optional Feedback step).", "Phases:")
+D.table(["Type", "Schema / SL", "Investigate / Resolve – main steps", "Special"], [
+    ["ZBIL Billing inquiry", "ZA / SL-STD", "Bill check (Financials tab), explain, optional letter request", "Feedback step"],
+    ["ZHBL High bill / usage", "ZF / SL-STD", "Sentryx mashup, read history, field order if needed", "Subcase ZADJ"],
+    ["ZADJ Adjustment", "ZA / SL-FIN", "Input amount / reason, evidence (ZINV attachment), Assignment Z3, Approval, back office posts in S/4, inform customer", "5.0.1"],
+    ["ZPAY Payment / arrangement", "ZA / SL-STD", "Customer Hub arrangement action, confirmation", "Letter OM06"],
+    ["ZCOL Collections / disconnection", "ZA / SL-URG or SL-STD", "Input hold reason / end date, Approval (hold), reconnect order", "Validation EX03"],
+    ["ZMOV Move exception", "ZA / SL-STD", "Owner-allocation mashup, ownership proof (ZOWN), confirmation", "Letter OM05"],
+    ["ZACC Account maintenance", "ZA / SL-STD", "Document check (ZLEG / ZOWN), update in S/4", "Restricted documents (4.7)"],
+    ["ZMTR Meter / AMI", "ZF / SL-FLD", "AMI ping, read check, service order", ""],
+    ["ZFLD Field service", "ZF / SL-FLD or SL-URG", "Service order (Z2), completion from S/4 (Z5)", "Status via integration or Assignment (verify)"],
+    ["ZWQL Water quality", "ZR / SL-URG or SL-REG", "Intake form, sample order, supervisor To-Do, regulatory review (Z6)", "ZREG notes, ZLAB"],
+    ["ZBKF Backflow", "ZR / SL-STD or SL-REG", "Form, EAM mashup, test result", ""],
+    ["ZNSV New service", "ZF / SL-STD", "Chargeable service order, engineering review", ""],
+    ["ZTPJ Third party", "ZR / SL-STD", "Hand-off, Awaiting Third Party (Z7)", ""],
+    ["ZCMP Complaint / compliment", "ZR / SL-STD or SL-REG", "Investigation, Approval (response), letter", "Routing to employee"],
+    ["ZINC Main break", "ZF / SL-URG", "Parent incident, child cases linked; notification via outage tool / portal", "Subcases complete with parent"],
+    ["ZBPM Back-office exception", "ZA / SL-STD", "Created by S/4 event (SC-I04); resolve in S/4", "No customer-contact steps"],
+], [1.5, 1.2, 3.0, 1.3], size=6.2)
+D.body("ZHBL vs ZBIL – keep separate only if high-bill cases need the field / usage steps, otherwise a ZBIL category (BP_HBL). ZTPJ – could be a category plus status Z7 inside other types. ML – 16 types × 500 cases ≈ 8,000+ categorised cases before case type determination is realistic.", "Review points (BPD-03):")
+D.table(["ID", "Use case", "Case type feature"], [
+    ["TY01", "Leak adjustment above $1,000", "ZADJ: Input, evidence precondition, Assignment Z3, Approval band 3, autoflow inform"],
+    ["TY02", "High bill needs a field check, then a credit", "ZHBL with field order, ZADJ subcase"],
+    ["TY03", "Main break with 40 customer calls", "ZINC parent; child cases complete with the parent"],
+    ["TY04", "Water-quality illness report", "ZWQL: form, SL-URG, regulatory review phase, ZREG notes"],
+    ["TY05", "Medical disconnection hold", "ZCOL: Input hold reason / end date, Approval, validation"],
+    ["TY06", "Move-in with ownership proof", "ZMOV: owner-allocation mashup, ZOWN mandatory step precondition"],
+    ["TY07", "S/4 billing exception creates a case", "ZBPM from event SC-I04, back-office routing"],
+    ["TY08", "E-mail to the billing mailbox becomes ZBIL", "Case type per mailbox; ML later"],
+    ["TY09", "Process change after go-live", "New case type version – verify behaviour of open cases"],
+    ["TY10", "Satisfaction after a move", "Feedback step at Close in ZMOV"],
+], [0.5, 2.4, 4.1], size=6.4)
+D.table(["#", "Step", "Note"], [
+    ["1", "Prerequisites: status dictionary Z1–Z7, schemas ZA / ZF / ZR, party schema, priorities, number range decision, service catalogs (5.0.0G), approvals (5.0.0D), explicit-trigger autoflows (5.0.0E), mashups, forms, note types (4.4), attachment types (4.7), extension fields (6.1)", ""],
+    ["2", "Template type (e.g. ZTPL, draft only): copy Sample; standard phases; Intake and Close steps", "Never used by agents"],
+    ["3", "Per type: copy template › code, description › business units › General Settings (status schema, number range, catalog while draft) › Case Flow (phases, steps, preconditions) › Relationship Settings › Features › Activate", ""],
+    ["4", "Rules using case types: service level determination, routing, autoflow conditions, feedback, analytics", "5.0.0–5.0.0F, 10.12"],
+    ["5", "E-mail channels: case type per mailbox", "4.3"],
+    ["6", "TEST / PRD: transport by change project or rebuild from this guide – verify early whether case types are transported; compare codes, versions, catalog links", "Verify"],
+    ["7", "After go-live: case type determination readiness report (~6 months)", "Chapter 10"],
+], [0.3, 5.0, 1.7], size=6.2)
+D.table(["Test", "Steps", "Expected"], [
+    ["TT-1", "Create a case of each type", "Right status schema, number range, catalog"],
+    ["TT-2", "ZADJ without ZINV evidence", "Mandatory step precondition blocks the phase change"],
+    ["TT-3", "ZADJ approval path", "Assignment sets Z3; approval result lets the case continue"],
+    ["TT-4", "Explicit-trigger autoflow step", "Inform e-mail sent"],
+    ["TT-5", "Mashup step", "Opens with the right premise / account"],
+    ["TT-6", "Complete a ZINC parent", "Child cases complete"],
+    ["TT-7", "Activate a new version", "New cases use it; check open cases"],
+    ["TT-8", "E-mail to each mailbox", "Expected case type"],
+    ["TT-9", "Service level and team per type and category", "As 5.0.0 / 5.0.0A"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Final list (ZHBL merged into ZBIL? ZTPJ as category?)", "BPD-03"],
+    ["Number ranges: shared or per type", "BPD-03"],
+    ["Mandatory vs optional steps per type", "BPD-03"],
+    ["Types with a Feedback step", "BPD-08"],
+    ["Subcase completion rules (ZINC, ZHBL → ZADJ)", "BPD-03"],
+    ["Version policy: approver and release timing", "BPD-12 / change board"],
+], [4.6, 2.4], size=6.6)
+
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
 D.table(["#", "Where", "What to do", "Value / note"], [
@@ -1150,6 +1311,29 @@ steps([
     ("Service definitions", "SE80 package ISU_C4C_PROXY", "Create / adjust ISU_C4C_V2_CA_PAYMENT_DATA, _PREMISE_BP, _CA_OVERVIEW, _BP_UTIL_DATA, _CONTRACTS_GET, _INVOICES, _BILL_DOCUMENT, _INSTALLMENT_PLAN, _PAYMENT_PLAN; activate", "AO 7–12"),
     ("Repair", "Reports WS_MANUAL_WEBI_AFTER_IMPORT, WEBI_CHECK_REPAIR", "Only if generation errors", "AO 8"),
 ])
+D.h("7.2 Integration Suite (CPI) – utilities packages and iFlow deployment", 2)
+D.table(["#", "Step", "Detail"], [
+    ["1", "Copy packages", "CPI › Discover › Integration: copy SAP Service Cloud V2 for Utilities Master Data, Contract Account and Premise integration packages (role AuthGroup.IntegrationDeveloper). Never edit SAP iFlows (clean core – SAP Note cited as 3531297, verify); use externalised parameters and exits"],
+    ["2", "Security material", "Monitor › Manage Security › Security Material: user credentials for the SC V2 inbound communication user and the S/4 technical user (names must match the iFlow receiver); or X.509 key pair in the keystore with its alias"],
+    ["3", "Deployment method", "Method 1 (recommended): configure and deploy each iFlow. Method 2: Automated Integration Flow Deployment Configurator (Cloud Connector location, S/4 client / host / port) – runtime variables with 400-day retention and annual re-deploy"],
+    ["4", "Async replication iFlows (S/4 → CPI → SC V2)", "Sender: user role ESBMessaging.send. Receiver: SC V2 host (no https://), port 443, Internet, chunking on, credential. SOAP: SAP RM, SAP Message ID. Copy the endpoint for SOAMANAGER"],
+    ["5", "Sync GET / POST iFlows (SC V2 → CPI → S/4)", "Receiver: S/4 virtual host / port + service path + client (e.g. /sap/bc/srt/scs/sap/isu_c4c_v2_promise_to_pay?sap-client=…), proxy On-Premise via Cloud Connector, credential; location ID if more than one Cloud Connector"],
+    ["6", "Custom exits", "More tab: Custom Exit (async) or Request / Response Exit (sync) = true; ProcessDirect receiver to the local exit iFlow; payload kept in CNSRequestPayload / S4HResponsePayload for Groovy"],
+    ["7", "Cloud Connector", "Cloud-to-on-premise mapping (ABAP, HTTPS, virtual host), resource /sap/bc/srt/ active; check in BTP cockpit"],
+    ["8", "S/4 SOAMANAGER", "Bind inbound isu_c4c_v2_* services; outbound logical ports with CPI endpoints for CO_ISU_C4C_V2_PREM_CONNOBJ_REP, CO_FKK_MDG_CONTRACT_ACCOUNT_BU, CO_ISU_C4C_V2_POD_REPL, CO_ISU_C4C_V2_UTIL_PREMISE_POD"],
+    ["9", "SC V2", "Communication system with the CPI runtime host; copy the utilities communication configurations; API paths match CPI endpoints (chapter 7 above)"],
+    ["10", "Package updates", "Design › package › Update package; enhanced iFlows redeploy; new iFlows configure and deploy"],
+    ["11", "Verification", "All iFlows Started; S/4 exposed in BTP cockpit; ping the four logical ports; initial / delta replication and a sync lookup succeed in SC V2 message monitoring"],
+], [0.3, 1.8, 4.9], size=6.2)
+D.h("7.3 Value mapping and code lists – where each code is maintained", 2)
+D.table(["Layer", "Where", "Codes", "Rule"], [
+    ["SC V2 value mapping", f"{AS} Integration › Value Mapping (own group with parent 'Integration with SAP S/4HANA')", "Party role, partner number type, region (local context = country); service order / quotation codes only if SC V2 service orders are used", "Pass-through where codes match; raise error for critical codes"],
+    ["Utilities code-list import", "S/4 report ISU_C4C_V2_CODE_LIST_MAPPING → Utilities › General Settings", "13 lists: lock reasons, billing / release blocks, invoice reversal reason, disconnection process variant and activity status, meter reading reasons", "Mandatory; values without S/4 description show a hyphen"],
+    ["CPI value mapping", "CPI iFlow value mapping", "Field-length mismatches (e.g. 2-character S/4 classification → 1-character ABC); logical system ↔ communication system per tier", "Explicit"],
+    ["Direct alignment", f"{AS} Business Partners code lists", "Industries, titles, legal forms, ID types, relationship categories", "Same keys as S/4 – no mapping"],
+], [1.4, 2.0, 2.4, 1.2], size=6.2)
+D.body("After each transport, re-assign the communication system and value mapping group on every copied communication configuration – they are not transported. Service order value mappings are deferred while field orders run as S/4 orders (SC-I03); this conflicts with the SC V2 service order set-up in chapter 8 – confirm the service order scope.", "Transport and scope:")
+
 
 # ================================================================ 9 service orders
 D.h("8. Service Orders and Products", 1)
@@ -1316,6 +1500,19 @@ D.table(["KPI outside SC V2 analytics", "Source"], [
     ["Bills, payments, consumption, dunning, write-offs", "S/4HANA analytics (Fiori) or the client's BI"],
     ["Cross-system KPIs (contacts per 1,000 bills, adjustment amount vs cases)", "Extract SC V2 data via APIs into the client's BI / data warehouse – integration item to decide"],
 ], [3.2, 3.8], size=6.8)
+
+D.table(["Topic / issue", "Rule or fix"], [
+    ["SAC onboarding", "Status In Progress ~20–30 min (resets after 1 h on failure); two SAML apps (SAC and BTP) in the identity service"],
+    ["Non-replicated SAC users", "Analytics › Non-Replicated SAC Users: read the reason, fix the IdP record, Replicate"],
+    ["Roles", "Designers: analyticsBusinessUserStoriesService + anaStoryBusinessUser; viewers: analyticsUserStoriesService + anaStoryAdmin (SG §44.3–44.4) – some external guides have these swapped"],
+    ["Story does not open", "Allow pop-ups for the tenant; in Edge, add the tenant, [*.]cloud.sap and the IdP to tracking-prevention exceptions"],
+    ["'User account not active'", "Subject name identifier mismatch or failed replication – check IdP attributes, replicate"],
+    ["User cannot see a story", "Assign the story to the user's role (Assign / Unassign Roles)"],
+    ["Tenant refresh", "Analytics settings (SSO, stories, non-replicated users) are not copied – configure per tenant"],
+    ["Custom service entities", "Restricted availability (ticket); as cited ≤15 entities, 25 fields each, 3 M records"],
+    ["Home-page SAC widgets", "Restricted availability; as cited up to 5 query tiles"],
+    ["API usage", "Aggregated API statistics story to watch throttling (HTTP 429) against the tenant's daily API limit"],
+], [1.7, 5.3], size=6.4)
 
 D.h("10.12.1 Analytics use cases", 3)
 D.body("Use cases that run on SC V2 data only (cases, categories, interactions, e-mails, phone calls, tasks, notes, approvals, service-order links, extension fields). Priority 'Day one' = build for go-live (with the story set above); 'Later' = post-go-live backlog. Confirm in the BPD-03 supervision and analytics workshop (questions 03.20–03.23). Fields marked 'verify' depend on what the standard analytical models expose in the tenant.")
