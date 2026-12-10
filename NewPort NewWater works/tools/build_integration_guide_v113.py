@@ -171,6 +171,31 @@ for el in new:
 
 
 
+
+# 4.8 Value Mapping – NNWW group and candidate mappings (inserted before 4.9)
+h49 = next(p for p in doc.paragraphs if p.style.name == "Heading 2" and p.text.startswith("4.9 "))._p
+new = []
+para("", bold_lead="Value Mapping Group – NNWW setup")
+for k, st in enumerate([
+    "Create one group for NNWW (e.g. 'NNWW S/4HANA') with SAP's read-only 'Integration with SAP S/4HANA' as Parent Mapping Group – it inherits SAP's standard mappings; add or override only what differs for NNWW.",
+    "Assign this group in the Value Mapping Group field of every utilities and core communication configuration copy (all on U03), so every message is translated the same way.",
+    "Rule for Missing Mapping: Raise Error for codes that must be right (business partner roles, relationship types, region); Pass-Through for codes identical in both systems. Pass-Through can push an unknown code into S/4 where it fails later; Raise Error stops the message visibly in Message Monitoring.",
+    "Per tenant: plan to re-create or import the group in each tenant (test, production) and confirm in the landscape whether it is carried over. Verified in production by cutover freeze task C014 ('value mappings verified in PRD').",
+    "Symptom of a gap: a 'value not found' or mapping error on a business partner / customer message in Message Monitoring – add the code pair to the group, then retry the message.",
+], 1):
+    para(f"{k}. {st}")
+table(["Value (code list)", "Why NNWW may need a mapping", "Rule for missing mapping", "Decide in"], [
+    ("Region / county", "Virginia region and locality keys if S/4 uses different keys than SC V2", "Raise Error", "BPD-01 customer master data"),
+    ("Business partner role", "Custom NNWW roles (e.g. landlord / owner) used for owner allocation", "Raise Error", "BPD-01 / BPD-02"),
+    ("Relationship type", "Custom relationship categories (owner–tenant, contact person)", "Raise Error", "BPD-01"),
+    ("Title, academic title", "Only if NNWW S/4 customizing uses its own keys", "Pass-Through", "BPD-01"),
+    ("Customer classification / communication preference", "Only if S/4 uses NNWW-specific codes", "Pass-Through", "BPD-01"),
+    ("Country, language", "Normally identical – no mapping needed", "Pass-Through", "–"),
+], [3.6, 7.0, 3.0, 4.4], bold_first=False)
+para("Not value mapping: utilities code lists (lock reasons, invoice reversal reasons, meter reading reasons, disconnection codes) are imported via Utilities › General Settings with the code list download utility (SAP Note 3691714) – see section 10.1.")
+for el in new:
+    body.remove(el); h49.addprevious(el)
+
 # 4.10 External Link – NNWW candidates and checks (inserted before 4.11)
 h411 = next(p for p in doc.paragraphs if p.style.name == "Heading 2" and p.text.startswith("4.11 "))._p
 new = []
@@ -245,7 +270,7 @@ for p in doc.paragraphs[:12]:
             r.text = r.text.replace("Version 1.12 · 2026-12-08", f"Version 1.13 · {DATE}")
         if r.text.startswith("v1.12: 9A"):
             r.text = ("v1.13: 5.2 shared configuration steps, 5.3 Integrate Customer Insights with Alerts, 5.4 use and configuration of every service (111) per communication configuration; "
-                      "template check of 10 Dec 2026 in 5.1; 4.12A Standard Events for NNWW (event decision, Event Hub vs communication configuration, troubleshooting incl. the 'active communication configuration already exists' error); 4.13 Inbound Custom Events rewritten (setup, limits, NNWW candidate events); 4.10 External Link NNWW notes (link candidates, utilities object check, limits for the 'by link' developments, per-tenant hosts); 4.14 NNWW decision (no Communication System Determination rules); three go-live checklist items in section 15. ") + r.text
+                      "template check of 10 Dec 2026 in 5.1; 4.12A Standard Events for NNWW (event decision, Event Hub vs communication configuration, troubleshooting incl. the 'active communication configuration already exists' error); 4.13 Inbound Custom Events rewritten (setup, limits, NNWW candidate events); 4.8 Value Mapping Group NNWW setup (own group with SAP parent, missing-mapping rules, per-tenant, candidate mappings); 4.10 External Link NNWW notes (link candidates, utilities object check, limits for the 'by link' developments, per-tenant hosts); 4.14 NNWW decision (no Communication System Determination rules); three go-live checklist items in section 15. ") + r.text
 assert any(f"Version 1.13 · {DATE}" in p.text for p in doc.paragraphs[:12]), "version line not updated"
 assert any(p.text.startswith("v1.13:") for p in doc.paragraphs[:12]), "history not updated"
 for sec in doc.sections:
