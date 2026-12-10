@@ -149,6 +149,7 @@ Q = {
         (3, "Which lock types may agents set or remove (dunning, disconnection, invoice), and under which rules?"),
         (3, "When and why are contract accounts created outside a move today? Volume per month?"),
         (3, "Bankruptcy and deceased-customer handling: steps, evidence documents and owners."),
+        (1, "Notes: which customer-level notes or remarks do agents keep today (CRM business-partner texts, ECC customer remarks)? Must they be migrated, and may agents edit or delete them?"),
     ],
     "BPD-02": [
         (1, "Monthly volumes of move-in, move-out and transfer by channel (agent, SEW portal, mass / apartment complexes)."),
@@ -184,6 +185,10 @@ Q = {
         (5, "Which alerts must agents see (collections, safety, critical-need, bankruptcy, PromisePay) and their priority."),
         (6, "Paper or electronic intake forms used today; documents customers provide; retention rules; use of Laserfiche."),
         (7, "Reports and KPIs used today (AHT, FCR, backlog, SLA); who consumes them."),
+        (6, "Notes: which CRM 7.0 text types are used today on interaction records and service requests (e.g. call note, internal note, reply, resolution)? Approximate volume, and which must be migrated? All migrated notes go to one read-only type ZMIG unless you need some kept separate (e.g. resolutions)."),
+        (6, "Notes: which note types do agents need going forward (proposal: customer statement, internal, resolution, field note, regulatory)? Which are internal only and which may the customer see (e.g. SEW portal, letters)?"),
+        (6, "Notes: edit and delete rules for audit – may an agent edit or delete their own note, only the latest one, or never? Who may correct someone else's note? Should a case allow only one resolution note?"),
+        (6, "Notes: which case types need a note template so notes are written the same way (proposal: identity verification, high-bill investigation, leak adjustment, water-quality complaint, payment arrangement, disconnection hold, move details)? What must each template contain, who maintains the templates, and should any be limited to one team?"),
     ],
     "BPD-04": [
         (1, "Top bill-inquiry reasons and monthly volumes; number of high-bill complaints."),
@@ -276,7 +281,7 @@ D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 BPD Workshop Pack v1.0 – for workshop preparation"],
     ["Basis", "BPD Catalogue v1.2 (8 BPDs, 21 chapters); Solution Design v1.1 (59 processes, developments); Case Management and Extensibility Design v1.1; RICEFW Register v1.0"],
     ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.1.xlsx (questions with answer columns); NNWW_SCv2_SAFe_Backlog_v1.0.xlsx (epics, features, stories, acceptance criteria – import-ready for Jira / Azure DevOps)"],
-    ["Change in v1.2", "BPD-04: four questions on the current CRM Billing Dashboard (users, reading actions and reasons, per-customer vs worklist use, invoice creation / reversal) – questions 04.9 to 04.12. BPD-02: three questions on owner allocation (monthly volume, who maintains it and where, landlord request channel) – questions 02.14 to 02.16; owner allocation stays in S/4HANA unless volumes justify a development. Customer timeline events (Integration Guide v1.13 §4.13 inbound custom events): BPD-05 05.10, BPD-06 06.11–06.13, BPD-08 08.7 – each event type agreed becomes a small development (custom service, iFlow, timeline event)"],
+    ["Change in v1.2", "BPD-04: four questions on the current CRM Billing Dashboard (users, reading actions and reasons, per-customer vs worklist use, invoice creation / reversal) – questions 04.9 to 04.12. BPD-02: three questions on owner allocation (monthly volume, who maintains it and where, landlord request channel) – questions 02.14 to 02.16; owner allocation stays in S/4HANA unless volumes justify a development. Customer timeline events (Integration Guide v1.13 §4.13 inbound custom events): BPD-05 05.10, BPD-06 06.11–06.13, BPD-08 08.7 – each event type agreed becomes a small development (custom service, iFlow, timeline event). Notes (note types, assignment rules, note templates; Configuration Guide v1.4 §4.4, Data Migration Guide step A4a): BPD-01 01.14, BPD-03 03.16–03.19"],
     ["Change in v1.1", "SAFe 6 agile backlog added per BPD: epic with hypothesis statement, business and enabler features with benefit hypothesis, user and enabler stories with BDD acceptance criteria (§3 and each BPD section)"],
 ], [1.5, 5.5], size=8.5)
 

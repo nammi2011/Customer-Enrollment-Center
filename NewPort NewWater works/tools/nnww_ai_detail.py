@@ -14,6 +14,8 @@ from docx.text.paragraph import Paragraph
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AI_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "AI"))
+if not os.path.isdir(AI_DIR):  # AI repository now kept under Solution Design / Service Cloud / AI Model Designs
+    AI_DIR = os.path.normpath(os.path.join(HERE, "..", "Solution Design", "Service Cloud", "AI Model Designs", "AI"))
 CACHE = os.path.join(HERE, "_ai_media")
 NS_A = "{http://schemas.openxmlformats.org/drawingml/2006/main}blip"
 NS_R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"

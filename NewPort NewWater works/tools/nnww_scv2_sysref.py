@@ -14,7 +14,8 @@ ROOT = os.path.dirname(HERE)
 
 
 def _latest(pattern):
-    fs = glob.glob(os.path.join(ROOT, pattern))
+    # inputs normally sit in the project root; SCV2_SYSREF_DIR points elsewhere when they are kept outside the repo
+    fs = glob.glob(os.path.join(os.environ.get("SCV2_SYSREF_DIR", ROOT), pattern))
     ver = lambda f: tuple(int(x) for x in re.search(r"v(\d+)\.(\d+)", os.path.basename(f)).groups())
     return max(fs, key=ver) if fs else None
 

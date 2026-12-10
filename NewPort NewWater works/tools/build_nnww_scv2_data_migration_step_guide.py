@@ -40,8 +40,9 @@ PREP = [
     # step, what, where / how, who, done when
     ("A1", "Freeze the scope and volumes", "Confirm objects M01–M19 (Data Migration Design §2) and count each in CRM and S/4 (SE16 / reports); record in the migration tracker", "Migration lead + NNWW data owner", "Signed scope list with counts"),
     ("A2", "Set up the migration users", "CRM: ZMIG_EXTRACT (display one-order data and texts, write ZMIG_OUT only). S/4: ZMIG_LOAD (DRFOUT, ISU_C4C_V2_TECH_OBJECTS_REPL, Z reports). SCv2: business role ZMIG_DATA_IMPORT with service sap.crm.service.dataImpexService (SG p.809), External ID Mapping and read of migrated objects", "Security / Basis + SCv2 admin", "Users can log on; no master-data change access"),
-    ("A3", "Build the staging area", "Schema MIG_SC on the secured NNWW server: MIG_IR_RAW, MIG_IR_NOTE, MIG_IR_ATT, ZMIG_CHANNEL, ZMIG_CATEGORY, MIG_IDMAP, MIG_IR_TGT, MIG_IR_ERR (+ ZMIG_RUNLOG in CRM); encrypted, named access only; SFTP with key authentication", "Integrator", "Tables created; SFTP test file transferred"),
-    ("A4", "Transport SCv2 configuration", "Extension fields Original Date, Original Agent, CRM Reference, Contract Account, Premise on Phone Call, Task, Email, Case; note type ZMIG; link type ZLFC; category 'Migrated – other'; case types", "SCv2 admin", "Fields visible in the import templates (download one to check)"),
+    ("A3", "Build the staging area", "Schema MIG_SC on the secured NNWW server: MIG_IR_RAW, MIG_IR_NOTE, MIG_IR_ATT, ZMIG_CHANNEL, ZMIG_CATEGORY, MIG_IDMAP, MIG_IR_TGT, MIG_IR_ERR, ZMIG_NOTETYPE (+ ZMIG_RUNLOG in CRM); encrypted, named access only; SFTP with key authentication", "Integrator", "Tables created; SFTP test file transferred"),
+    ("A4", "Transport SCv2 configuration", "Extension fields Original Date, Original Agent, CRM Reference, Contract Account, Premise on Phone Call, Task, Email, Case; note type ZMIG (assignment and rules in A4a); link type ZLFC; category 'Migrated – other'; case types", "SCv2 admin", "Fields visible in the import templates (download one to check)"),
+    ("A4a", "Set up note types for migrated notes", "Note Types Assignment: assign ZMIG to Phone Call, Email, Task and Case (plus Account and Individual Customer if customer-level CRM notes are migrated) – Enabled on, Internal on, Updatable By None, Deletable By None, no Max Count, so migrated history cannot be changed. Map the CRM 7.0 text types (text determination procedures of the interaction-record and service-request transaction types, BP texts) in table ZMIG_NOTETYPE: default every text type → ZMIG, keeping the CRM text type as the first line of the note; map a text type to a live type (e.g. ZRES) only where the BPD-03 workshop asks for it. A note type cannot be unassigned once a note exists, so do this before Mock 1", "SCv2 admin + NNWW Customer Service", "Assignment screenshot filed; ZMIG_NOTETYPE signed in the BPD-03 workshop (forms, notes, attachments)"),
     ("A5", "Set up the S/4 → SCv2 integration", "Communication system and arrangements, isu_c4c_v2_* iFlows deployed in Integration Suite, custom exits for Z-fields (SC-X03); message log level Info; one-off initial-load message volume agreed with SAP", "Integrator + Basis", "Test BP replicates end to end; no failed messages"),
     ("A6", "Load code lists and value mappings first", "Run report ISU_C4C_V2_CODE_LIST_MAPPING in S/4; load value-mapping groups in Integration Suite; check that every S/4 code used in active data has a SCv2 value", "Integrator", "No 'value mapping not found' errors in a 100-record sample"),
     ("A7", "Agree the mapping tables", "ZMIG_CHANNEL (IR category → Phone Call / Email / Task / Case) and ZMIG_CATEGORY (CRM class / action → SCv2 category path) signed off in the BPD-03 workshop", "NNWW Customer Service + integrator", "Both tables signed"),
@@ -109,7 +110,7 @@ CRM_TX = [
      "Open-item list agreed with NNWW supervisors"),
     ("D4", "Load to staging", "Load files into MIG_IR_RAW, MIG_IR_NOTE, MIG_IR_ATT with RUN_ID",
      "Row counts in staging = extract counts"),
-    ("D5", "Transform", "Run rules T01–T11: T01 resolve BP via MIG_IDMAP (no hit → MIG_IR_ERR); T02 entity via ZMIG_CHANNEL; T03 category via ZMIG_CATEGORY (default 'Migrated – other'); T04 subject; T05 Original Date / Agent; T06 notes as HTML, note type ZMIG; T07 status; T08 contract account / premise; T09 external_key = CRM object ID; T10 UTF-8 clean-up; T11 chunk by entity and month (≤45,000 rows CSV)",
+    ("D5", "Transform", "Run rules T01–T11: T01 resolve BP via MIG_IDMAP (no hit → MIG_IR_ERR); T02 entity via ZMIG_CHANNEL; T03 category via ZMIG_CATEGORY (default 'Migrated – other'); T04 subject; T05 Original Date / Agent; T06 notes as HTML, note type via ZMIG_NOTETYPE (default ZMIG), first line '[CRM <text ID> <description>]'; T07 status; T08 contract account / premise; T09 external_key = CRM object ID; T10 UTF-8 clean-up; T11 chunk by entity and month (≤45,000 rows CSV)",
      "MIG_IR_RAW = MIG_IR_TGT + MIG_IR_ERR for every entity"),
     ("D6", "Decide the rejects", "NNWW Customer Service reviews MIG_IR_ERR (mainly 'BP not in SCv2'): link to another BP, or archive only",
      "Every reject has a decision"),
@@ -180,7 +181,7 @@ D.table(["Item", "Detail"], [
     ["Purpose", "The run book a migration consultant follows in each mock and at cutover: what to do, where, in which order, and how to check it"],
     ["Basis", "Data Migration Design v1.0 (objects M01–M19, mocks, reconciliation); Conversion Technical Design v1.0 (SC-C01 interaction history, SC-C02 initial load and cleansing); Cutover Plan v1.0; SAP Solution Guide for SCv2 ch.45 Data Import and Export; SCv2 Utilities Integration with SAP S/4HANA (initial load)"],
     ["Values in [brackets]", "Measured in mock 1 and updated before mock 2"],
-    ["Change in v1.1", "Step R3a External ID Mapping reconciliation (unmapped, duplicate and orphan checks per entity; fix-and-reprocess rule)"],
+    ["Change in v1.1", "Step R3a External ID Mapping reconciliation (unmapped, duplicate and orphan checks per entity; fix-and-reprocess rule); step A4a note types for migrated notes (ZMIG assignment and read-only rules, CRM text type mapping table ZMIG_NOTETYPE, rule T06)"],
 ], [1.5, 5.5], size=8.5)
 
 D.h("1. What Moves, From Where, and How", 1)
@@ -213,6 +214,15 @@ D.table(["#", "Action", "Detail"], [list(r) for r in IMPORT_HOWTO], [0.4, 1.3, 5
 D.h("5. Part D – Transactional Data from CRM 7.0", 1)
 D.body("Scope: 24 months of interaction history (≈230,000+ records with notes) and the CRM follow-ups still open at freeze. Each record keeps its CRM object ID as the external key, so a re-run updates instead of duplicating (except Email, which is create-only).")
 D.table(["Step", "What", "How", "Check"], [list(r) for r in CRM_TX], [0.4, 1.2, 3.6, 1.8], size=7.0)
+D.h("Note types for migrated notes", 2)
+D.body("Every migrated note needs a note type that is assigned to its parent object, or the notes file (D10) fails. The design keeps history read-only and separate from live notes:")
+D.table(["CRM 7.0 source text", "SCv2 note type", "Rules (Note Types Assignment)", "Decision"], [
+    ["All interaction-record texts (call notes, e-mail body summary, internal notes)", "ZMIG Migrated note", "Internal on; Updatable By None; Deletable By None", "Default"],
+    ["Service-request / follow-up texts on records migrated as open cases (D11)", "ZMIG", "Same – agents add new notes with the live types (ZINT, ZRES …)", "Default"],
+    ["Resolution or reply text, if NNWW wants it searchable as a resolution", "ZRES Resolution (optional)", "Live rules from the Configuration Guide §4.4", "BPD-03 workshop"],
+    ["Business-partner texts (customer remarks) – only if in migration scope", "ZMIG on Account / Individual Customer", "Internal on; Updatable By None; Deletable By None", "BPD-01 workshop"],
+], [2.3, 1.4, 2.0, 1.3], size=7.0)
+D.body("Fill ZMIG_NOTETYPE from the text determination procedures in CRM (SPRO › CRM › Basic Functions › Text Management) for the transaction types in scope; list each text ID with its count from Mock 1 extraction. A text type without an entry falls back to ZMIG.")
 D.h("Load order inside Part D", 2)
 D.body("Business partners (Part B) → Phone Calls → Tasks → E-mails → Notes → open Cases → archive links. Bulk history is loaded four weeks before go-live; only the delta from D1 to freeze is loaded on the cutover weekend.")
 

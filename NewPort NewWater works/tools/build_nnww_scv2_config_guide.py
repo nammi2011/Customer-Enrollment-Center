@@ -16,10 +16,10 @@ import nnww_scv2_sysref as SR
 import nnww_scv2_shots as SS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Utility_Client_SCv2_Configuration_Guide_v1.3.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Utility_Client_SCv2_Configuration_Guide_v1.4.docx")
 AS = "Settings ›"          # User Menu › System Settings › All Settings ›
 
-VER, DATE = "v1.3", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.4", datetime.date.today().strftime("%d %B %Y")
 D = BrandedDoc("Newport News Waterworks  |  SCv2 Configuration Guide", f"{VER}  |  {DATE}")
 SHOWN = {}  # setting ID -> where its screenshot already appears
 W = [0.35, 1.55, 1.85, 2.55, 0.6]
@@ -59,6 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -187,12 +188,32 @@ steps([
 D.h("4.4 Knowledge base, notes, attachments, library", 2)
 steps([
     ("Knowledge provider", f"{AS} Integration › Communication Configuration › copy 'Knowledge Base Provider: SAP Build Work Zone'", "Work Zone (licensed): SAML trusted IdP + OAuth client in Work Zone; outbound communication system with OAuth 2.0 SAML bearer; API path for KB search", "SG 300–306, 321–327"),
-    ("Note types", f"{AS} Data Administration › Note Types / Assignment", "ZCST Customer statement, ZINT Internal, ZRES Resolution, ZFLD Field note, ZREG Regulatory – assigned to Case, Account, Individual Customer", "SG 721–722"),
-    ("Note templates", f"{AS} Data Administration › Note Template", "Identity verification, adjustment justification, disconnection-hold decision", "SG 722–724"),
+    ("Note types", f"{AS} Data Administration › Note Types", "User-defined codes start with Z, 2–4 characters; in-use types cannot be deleted. ZCST Customer statement, ZINT Internal, ZRES Resolution, ZFLD Field note, ZREG Regulatory, ZMIG Migrated note (CRM history)", "SG 721"),
+    ("Note type assignment", f"{AS} Data Administration › Note Types Assignment", "Per business service: Enabled, Internal, Updatable By, Update Latest Only, Deletable By, Delete Latest Only, Max Count – values in the table below. A type cannot be unassigned once a note exists; assign ZMIG before the first migration mock", "SG 721–722"),
+    ("Note templates", f"{AS} Feature Activation Hub (Note Templates) › Data Administration › Note Template", "Add apps sap.crm.templateservice.uiapp.template (agents) and …templateAdmin (admins) to the business roles; HTML layout with placeholders such as {{givenName}}; restrict by org unit where needed. Usable in Cases only. Templates in the table below", "SG 722–724"),
     ("Attachment / link types", f"{AS} Data Administration › Attachment and Link Types / Assignment", "ZOWN Ownership / lease, ZDTH Death certificate, ZBNK Bankruptcy order, ZPHO Photo, ZWQR Water-quality result, ZLFC Laserfiche link", "SG 713–714"),
     ("Attachment configuration", f"{AS} Data Administration › Attachment Configuration; MIME Types", "Size limit per City policy (≤200 MB); PDF, JPG, PNG, DOCX, XLSX, MSG", "SG 714–720"),
     ("Library", "Library › folders and access", "CSR reference: rate schedules, policies, scripts", "SG 766–775"),
 ])
+D.body("Note types and rules (proposal – confirm in the BPD-03 workshop 'Forms, notes, attachments and library'):", "Notes:")
+D.table(["Note type", "Use", "Assigned to", "Internal", "Updatable By", "Deletable By", "Max Count"], [
+    ["ZCST Customer statement", "What the customer said or asked, in their words", "Case, Account, Individual Customer, Phone Call", "No", "Self (Update Latest Only)", "None", "–"],
+    ["ZINT Internal", "Working notes between agents and back office", "Case, Account, Individual Customer, Phone Call, Task", "Yes", "Self", "None", "–"],
+    ["ZRES Resolution", "How the case was resolved; feeds the closure summary", "Case", "No", "Self (Update Latest Only)", "None", "1"],
+    ["ZFLD Field note", "Findings from field work (Clevest / S/4 order completion)", "Case", "Yes", "None", "None", "–"],
+    ["ZREG Regulatory", "Water-quality, LCRR, backflow and formal-complaint evidence", "Case", "Yes", "Self (Update Latest Only)", "None", "–"],
+    ["ZMIG Migrated note", "CRM 7.0 history loaded by data migration (step A4a)", "Phone Call, Email, Task, Case (+ Account, Individual Customer if in scope)", "Yes", "None", "None", "–"],
+], [1.2, 1.7, 1.6, 0.5, 0.9, 0.6, 0.5], size=6.6)
+D.body("Note templates (Cases only; proposal – confirm per case type in the BPD-03 / BPD-04 / BPD-05 / BPD-07 workshops). Templates give a consistent free-text narrative; structured facts stay in the case intake forms, so the agent is not asked twice:", "Templates:")
+D.table(["Template", "Case type", "Note type", "Sections / placeholders"], [
+    ["Identity verification", "All", "ZINT", "Caller, relationship to account, verification method, result"],
+    ["High-bill investigation summary", "Billing inquiry", "ZRES", "Period, usage vs prior year, AMI hourly finding, leak indication, outcome"],
+    ["Adjustment justification", "ZADJ", "ZINT", "Adjustment type, policy limit, amount, evidence, approver"],
+    ["Water-quality complaint", "ZWQL", "ZREG", "Symptom, location, sample taken, lab reference, customer advice given"],
+    ["Payment arrangement agreed", "ZPAY", "ZRES", "Amount, instalments, first due date, broken-promise rule explained"],
+    ["Disconnection-hold decision", "ZCOL", "ZINT", "Hold reason (medical, weather, dispute), evidence, end date, approver"],
+    ["Move details confirmed", "ZMOV", "ZRES", "Move date, premise, final-read method, deposit, order created"],
+], [1.6, 1.0, 0.7, 3.7], size=6.6)
 
 # ================================================================ 6 case management
 D.page_break()
