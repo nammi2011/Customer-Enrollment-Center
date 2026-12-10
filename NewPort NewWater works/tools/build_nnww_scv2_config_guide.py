@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -544,6 +544,53 @@ D.table(["Test", "Steps", "Expected"], [
     ["AC-3", "Fix the cause and Reprocess", "Status Reprocessed; case created"],
     ["AC-4", "Reprocess without fixing", "New Open entry logged"],
 ], [0.6, 3.2, 3.2], size=6.6)
+
+D.h("5.0.0D Worked example – approvals", 3)
+D.body("An approval stops a case at a defined point until one or more people approve it; on rejection the case returns to the agent with a comment for revision and resubmission (Solution Guide §34.2). Approvals are available for Case only; one case can have several active approval processes. External approval via SAP Build Process Automation needs a BPA licence and is not in scope.")
+D.table(["Feature", "Behaviour"], [
+    ["Conditions", "Groups on standard or extension fields; AND within a group, OR between groups; ≤10 AND and ≤10 OR conditions per rule; ≤10 steps per process"],
+    ["Approvers", "Direct approvers (named, ≤10 per rule) or Responsibles (e.g. processor, manager of processor)"],
+    ["Several approvers", "Parallel only – All Approvals Required = everyone must approve, otherwise one is enough; sequential approval is not supported"],
+    ["Run All Steps", "On: every step is evaluated and only steps whose conditions are met are triggered (others Not Applicable). Off: the process ends at the first step whose condition is not met"],
+    ["Automatic Approval", "Step auto-approved when no approver can be determined – keep off for financial approvals"],
+    ["Notifications", "In-app always; e-mail if Email Notifications is on (needs Approval Request and Approval Response templates for Case – 4.5)"],
+    ["Result to requester", "Approved, Auto Approved, Rejected, Not Applicable"],
+    ["Use in the process", "Selected in an Approval step of the case type flow (Case designer)"],
+    ["Access", "Approvers need the Case service, read access to the case and write access to its notes; admins need the approval services"],
+], [1.6, 5.4], size=6.6)
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", "Prerequisites", "Managers on org units (2.3) if 'manager of processor' is used; approval request / response e-mail templates; extension field 'Adjustment amount' on Case", "Conditions can only use fields that exist"],
+    ["2", f"{AS} Business Flow › Approval › + › Create Approval Process", "Process name; entity Case; Run All Steps (for amount bands); task subject and description; Email Notifications on", ""],
+    ["3", "Same – per step", "Conditions (field, operator, value); approvers (direct / responsible); All Approvals Required and Automatic Approval as needed", "Automatic Approval off for money"],
+    ["4", "Same", "Save and Activate", ""],
+    ["5", f"{AS} Cases › Case Types › e.g. ZADJ › Case Flow", "Approval step selecting the process; set status Z3 Pending Approval while waiting (assignment step or autoflow – verify in tenant); activate the case type version", "Ageing and SLA reports then show waiting approvals"],
+    ["6", "Test", "Checklist below", ""],
+], [0.3, 2.1, 3.2, 1.4], size=6.4)
+D.body("Proposal – confirm the approval matrix in BPD-03 (03.11) and BPD-04 (04.5–04.6):", "Approval processes:")
+D.table(["Process", "Case type", "Steps and conditions", "Approvers"], [
+    ["Adjustment approval", "ZADJ", "Step 1 amount ≤ $100; step 2 $100 < amount ≤ $1,000; step 3 amount > $1,000; Run All Steps on", "Step 1 manager of processor (team lead); steps 2–3 direct: billing supervisor / billing manager"],
+    ["Fee waiver", "ZCOL / ZADJ, category Fee waiver", "Any amount", "Credit & Collections supervisor"],
+    ["Disconnection hold", "ZCOL, category medical / dispute hold", "Hold end date > 30 days ahead or medical reason", "Credit & Collections lead"],
+    ["Deposit waiver", "ZMOV / ZACC, category Deposit waiver", "Any", "Credit supervisor"],
+    ["Formal complaint response", "ZCMP", "Before the response letter (OM09)", "Customer Service manager (+ Legal with All Approvals Required if needed)"],
+    ["Backdated move beyond limit", "ZMOV", "Move date more than n days in the past (n per BPD-02)", "Customer Service back-office lead"],
+], [1.4, 1.5, 2.3, 1.8], size=6.4)
+D.table(["Risk", "Mitigation"], [
+    ["Amount bands without Run All Steps – amounts above the first band end Not Applicable and nobody approves", "Run All Steps on; test each band"],
+    ["'Team lead then supervisor' expected in sequence", "Not supported – use one approver level per amount band, or parallel approvers with All Approvals Required"],
+    ["Missing manager + Automatic Approval on = automatic yes", "Automatic Approval off for financial approvals; managers maintained on org units"],
+    ["Approval mistaken for posting", "Approval only authorises; the back office posts the credit in S/4 (ZADJ 'Post' phase)"],
+], [3.4, 3.6], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["AP-1", "ZADJ case, amount $50", "Team lead receives the request; steps 2–3 Not Applicable; approval lets the case continue"],
+    ["AP-2", "ZADJ case, amount $500", "Only the billing supervisor receives it"],
+    ["AP-3", "ZADJ case, amount $2,500", "Only the billing manager receives it"],
+    ["AP-4", "Reject with a comment", "Case returns to the agent; resubmission restarts the approval"],
+    ["AP-5", "Processor without manager, Automatic Approval off", "Step cannot be determined – check result and agent message"],
+    ["AP-6", "Email Notifications on", "Request and response e-mails sent with the templates"],
+    ["AP-7", "Approver opens the case", "Can read the case and add a note; without the Case service, cannot"],
+    ["AP-8", "While waiting", "Case status Z3 Pending Approval; visible in the ageing story (AN02)"],
+], [0.6, 2.6, 3.8], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
