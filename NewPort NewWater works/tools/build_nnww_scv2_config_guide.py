@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -411,6 +411,40 @@ D.table(["Test", "Steps", "Expected"], [
     ["RT-4", "Open the team queue as a member, and as a member of another team", "Visible to the team; hidden from others if access is restricted by org unit"],
     ["RT-5", "Agent solves a ZBIL case during the call", "Agent stays processor; no hand-off (if option b)"],
     ["RT-6", "E-mail to billing@", "Case created in Billing (row 10)"],
+], [0.6, 3.0, 3.4], size=6.6)
+
+D.h("5.0.0B Worked example – case routing to employee", 3)
+D.body("Case Routing to Employee is the rules table that assigns a case directly to a named employee (fills the Processor) when it is created or changed (Solution Guide §19.1.8). Same mechanics as team routing: Adapt Columns (≤15 incl. result), fields in a row = AND, first matching row wins, Activate; Excel export / import. Use it for exceptions only – team routing (5.0.0A) stays the default, and both can run on the same case (team for back-up and reporting, processor for the named owner).")
+D.table(["", "Case Routing to Team", "Case Routing to Employee"], [
+    ["Result", "Service & Support Team", "Processor (named person)"],
+    ["Pick-up", "Team members pick from the queue", "Already assigned"],
+    ["Maintenance", "Stable – teams change rarely", "Change rules whenever people change role, leave or are absent"],
+    ["Use", "Default for all cases", "Exceptions: formal complaints, key accounts, specialist back-office work, partner liaison"],
+], [1.2, 2.6, 3.2], size=6.6)
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", f"{AS} Company › Employees / Organizational Structure", "Named employees active, in an org unit that can see the cases (if access is restricted by org unit)", "Otherwise the processor cannot open the case"],
+    ["2", f"{AS} Cases › Case Routing to Employee", "Adapt Columns: case type, category, account class (+ third party only if used); result = employee", "Keep columns minimal"],
+    ["3", "Same", "Add the rows below; no catch-all row (unmatched cases stay with team routing) › ✓ › Activate", "A catch-all would send every unmatched case to one person"],
+    ["4", "Support runbook", "Review the rules on every staff change and before planned absences", "Owner: CS supervisor / SCv2 admin"],
+    ["5", "Test", "Checklist below", "Processor and team both set"],
+], [0.3, 1.9, 3.0, 1.8], size=6.4)
+D.body("Examples – confirm roles, account classes and names in the BPD-03 routing workshop:", "Routing rules:")
+D.table(["#", "Case type", "Category / condition", "Employee (role)", "Why"], [
+    ["1", "ZCMP", "Council / regulator complaint", "Customer Service manager", "One accountable owner for formal complaints"],
+    ["2", "*", "Account class = key / commercial account (large industrial, City departments, military facilities)", "Key-account handler", "One contact for large customers"],
+    ["3", "ZBPM / ZACC", "Bankruptcy / deceased estate", "Back-office specialist", "Specialist, low-volume work"],
+    ["4", "ZTPJ", "Third party HRSD / JCSA", "Third-party liaison", "Single contact with the partner"],
+], [0.3, 1.0, 2.6, 1.4, 1.7], size=6.6)
+D.table(["Risk", "Mitigation"], [
+    ["Named employee absent or left – cases wait in a personal queue", "Keep the team set; supervisor reassigns from the team queue; rule review on staff changes"],
+    ["Used for workload balancing", "Use team queues instead; employee routing does not balance load"],
+    ["Employee cannot see the case", "Employee's org unit must have access when cases are restricted by org unit"],
+], [3.0, 4.0], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["RE-1", "Create a case for each rule", "Processor = named employee; Service & Support Team still set"],
+    ["RE-2", "Case matching no employee rule", "No processor; case in the team queue"],
+    ["RE-3", "Change the employee in a rule, create a new case", "New case to the new employee; existing cases unchanged"],
+    ["RE-4", "Sign in as the named employee", "Case in My Cases"],
 ], [0.6, 3.0, 3.4], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
