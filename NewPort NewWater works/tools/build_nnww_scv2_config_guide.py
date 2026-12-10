@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -396,6 +396,76 @@ D.table(["Test", "Steps", "Expected"], [
     ["MO-4", "User without the role opens the app", "Cannot open cases"],
     ["MO-5", "Open a case with mashups", "Mashups with Mobile Usage off are not shown"],
 ], [0.6, 3.0, 3.4], size=6.6)
+
+D.h("4.7 Data Administration – attachments, MIME types and audit logs", 2)
+D.body("Settings › Data Administration (Solution Guide §42) controls what can be attached to records and which notes can be written. Notes are covered in 4.4; this section covers attachments, file formats and the related audit logs (Settings › Logs and Changes, §43).")
+D.table(["Area", "What it does", "Key rules"], [
+    ["Attachment and Link Types", "Own document or link types", "Code starts with Z; type Document or Link"],
+    ["Attachment and Link Type Assignment", "Types offered per business service", "Assigned per business service"],
+    ["MIME Types for Attachments", "Allowed / blocked file formats and extensions", "Long SAP-delivered list; text/html needed for HTML e-mail and note templates"],
+    ["Attachment Configuration", "Max file size, password-protected files, thumbnails, download link validity", "≤200 MB; link validity ≤10 min; SAP advises against password-protected files"],
+    ["Note Types / Assignment / Templates", "Kinds of notes, where allowed, preset texts", "See 4.4"],
+    ["Logs and Changes › Audit Logs / Changes", "Security log (logins, configuration changes, personal data accessed / modified) and configuration change history", "Retention 7–14 months (default 7); export ≤30 days at a time, once per 24 h"],
+], [1.8, 2.6, 2.6], size=6.4)
+D.table(["Code", "Type", "Description", "Used on", "Example"], [
+    ["ZPHO", "Document", "Photo / site evidence", "Case, Service Order", "Leak, meter, main-break or water-quality photo"],
+    ["ZINV", "Document", "Repair / plumber invoice", "Case (ZADJ)", "Proof of leak repair"],
+    ["ZLEG", "Document", "Legal document", "Case, Individual Customer, Account", "Bankruptcy notice, court order, estate letter"],
+    ["ZOWN", "Document", "Ownership / tenancy proof", "Case (ZMOV), Individual Customer", "Lease, settlement statement, deed"],
+    ["ZMED", "Document", "Medical / critical-need certificate", "Case, Individual Customer", "Medical hold – sensitive, see below"],
+    ["ZLAB", "Document", "Lab / sample result", "Case (ZWQL)", "Water-quality sample result"],
+    ["ZCOR", "Document", "Customer correspondence", "Case, interactions", "Scanned letter, e-mail attachment"],
+    ["ZREG", "Document", "Regulatory / council record", "Case (ZCMP, ZWQL)", "Regulator inquiry, formal response"],
+    ["ZMIG", "Document", "Migrated CRM attachment", "Case, customer", "Only if CRM attachments are migrated"],
+    ["ZLNK", "Link", "External system link", "Case, Premise", "GIS map, Sentryx, S/4 document"],
+], [0.5, 0.7, 1.6, 1.8, 2.4], size=6.4)
+D.table(["Setting", "Recommendation", "Why"], [
+    ["Max file size", "25 MB", "Matches typical e-mail limits"],
+    ["Password-protected files", "Off", "Cannot be scanned or opened by colleagues"],
+    ["Thumbnails", "On", "Quick photo preview"],
+    ["Download link validity", "5 min", "Short-lived links (max 10)"],
+    ["MIME allow", "pdf, jpeg / jpg, png, heic (add if missing), tiff, docx / doc, xlsx / xls, msg / eml (message/rfc822), txt, text/html", "What customers and staff send; templates"],
+    ["MIME block", "x-bat, x-javascript, x-perl, x-shockwave-flash; macro-enabled Office (…macroEnabled.12); zip, rar, gzip, tar; application/octet-stream", "Malware risk; archives hide content – check octet-stream does not block legitimate uploads"],
+    ["Audit log retention", "14 months", "Annual audit cycle plus margin; longer via IT exports"],
+], [1.4, 3.4, 2.2], size=6.4)
+D.body("ZMED and ZLEG: anyone who can open the case can see its attachments. Options: (a) keep in SC V2 with org-unit restriction, (b) record only a flag and expiry date in SC V2 (EX05) and keep the document in the records system / S/4 – recommended for medical documents. Never attach documents showing SSN, bank / card numbers or driver's licence (reminder in NT01–NT07 footers). Attachments follow the record's retention rules – agree retention per type with records management.", "Sensitive documents:")
+D.table(["ID", "Use case", "Setting"], [
+    ["DA01", "Customer e-mails leak photos – attached to the e-mail case", "MIME jpeg / heic; ZPHO; e-mail to case (5.0.0C)"],
+    ["DA02", "Leak adjustment needs a plumber invoice before approval", "ZINV on ZADJ; validation if custom logic supports attachment checks (verify), else checklist step"],
+    ["DA03", "Move-in needs ownership / tenancy proof", "ZOWN on ZMOV and Individual Customer"],
+    ["DA04", "Bankruptcy or estate case", "ZLEG with restricted access"],
+    ["DA05", "Water-quality complaint with lab result", "ZLAB + ZREG note; regulatory retention"],
+    ["DA06", "Agent adds a GIS or Sentryx link", "ZLNK link type"],
+    ["DA07", "Malicious file sent by e-mail", "Blocked MIME type – upload rejected"],
+    ["DA08", "Audit asks who viewed a customer's personal data", "Audit log 'Personal data accessed'; 14-month retention; export"],
+    ["DA09", "Migrated CRM documents", "ZMIG (if in migration scope)"],
+], [0.5, 3.0, 3.5], size=6.4)
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", f"{AS} Data Administration › MIME Types for Attachments", "Allow / block per the list; text/html first", "Templates depend on it"],
+    ["2", f"{AS} Data Administration › Attachment Configuration", "25 MB; password-protected off; thumbnails on; link validity 5 min", ""],
+    ["3", f"{AS} Data Administration › Attachment and Link Types", "Create ZPHO … ZLNK", ""],
+    ["4", f"{AS} Data Administration › Attachment and Link Type Assignment", "Per business service: Case, Individual Customer, Account, Service Order, E-mail / Letter interaction", ""],
+    ["5", "Note types and templates", "See 4.4", ""],
+    ["6", f"{AS} Logs and Changes › Audit Logs", "Retention 14 months; owner for exports if required", ""],
+    ["7", "Transport", "Not stated in the guide – plan to re-key per tenant (as note types)", "Verify"],
+], [0.3, 2.6, 3.0, 1.1], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["DT-1", "Upload jpg, heic and pdf to a case", "Accepted with the right type"],
+    ["DT-2", "Upload .bat, .xlsm and .zip", "Rejected"],
+    ["DT-3", "Upload a 30 MB file", "Rejected with size message"],
+    ["DT-4", "Check types on ZADJ and on a service order", "ZINV offered on ZADJ; ZOWN not offered on service orders"],
+    ["DT-5", "Use a download link after 5 minutes", "Link expired"],
+    ["DT-6", "E-mail with a photo to a shared mailbox", "Case created with the attachment"],
+    ["DT-7", "View a customer; check audit log and export", "'Personal data accessed' logged; export works"],
+    ["DT-8", "User without org access opens a restricted case", "Case and attachments not accessible"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Attachment type list and naming", "BPD-03"],
+    ["Medical and legal documents: SC V2 with restriction or flag only", "BPD-01 / BPD-12"],
+    ["File size limit and formats (incl. HEIC)", "BPD-12 / customer IT"],
+    ["Retention per type; CRM attachments migrated or not", "BPD-12 / migration"],
+    ["Audit log retention and exports owner", "BPD-12"],
+], [4.6, 2.4], size=6.6)
 
 # ================================================================ 6 case management
 D.page_break()
