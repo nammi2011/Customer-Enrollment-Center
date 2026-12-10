@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.12 Library (features and limits, scope, access model, use cases LB01–LB10, setup, folder structure, tests LT-1 to LT-9, decisions); 4.11 knowledge base (options, restrictions, scope, use cases KB01–KB10, setup A/B/C, tests KT-1 to KT-7, decisions); 4.4 knowledge provider per 4.11 decision; 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 13.0 settings cards applicability (55 cards, reasons for not-relevant cards; detail in Add-On workbook v1.2); 4.13 notifications (types, related channels, scope and notification list, use cases NT01–NT12, setup, tests NF-1 to NF-9, decisions); 4.12 Library (features and limits, scope, access model, use cases LB01–LB10, setup, folder structure, tests LT-1 to LT-9, decisions); 4.11 knowledge base (options, restrictions, scope, use cases KB01–KB10, setup A/B/C, tests KT-1 to KT-7, decisions); 4.4 knowledge provider per 4.11 decision; 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -883,6 +883,76 @@ D.table(["Decision", "Where decided"], [
     ["Library files as e-mail attachments (verify in tenant)", "BPD-03"],
     ["Handling of records with an outdated attachment after replacement", "BPD-03"],
     ["Documents to migrate and who uploads", "BPD-03 / data migration"],
+], [4.6, 2.4], size=6.6)
+
+D.h("4.13 Notifications – scope, configuration and use cases", 2)
+D.body("Notifications in SC V2 are in-app messages to employees – the bell and the Notifications page (Solution Guide §4.2). Customer messages are a separate topic (see scope).")
+D.table(["Type", "Source", "User actions"], [
+    ["Info notifications", "Autoflow action Send Info Notification (immediate or scheduled); approval result (Approved / Rejected)", "View, dismiss, open the record"],
+    ["Approvals", "Approval process (5.0.0D)", "Approve / reject with a note, open the record; not cleared until acted on"],
+    ["Reminders", "Task due dates (4.8)", "Filter by priority, view, dismiss, open the task"],
+], [1.3, 3.4, 2.3], size=6.4)
+D.table(["Related channel", "Rule"], [
+    ["Approval e-mails", "'Enable Email Notifications' in the approval set-up; template link {{uiLink}} opens the record after login"],
+    ["Send Event Notification", "System-to-system event to a third-party system (communication system + subscribe path) – not a user message"],
+    ["Mobile push", "Same info and approval notifications on the mobile app (4.6, supervisors only)"],
+    ["Send Info Notification rules", "Language, subject, description with placeholders ('{'); recipients = roles and / or named employees (no processor / team option – verify); scheduled: before / after / on a date field, offset 1 h–180 days, max 5 info actions per rule"],
+    ["Bell panel", "Latest 5; Show All for the full list; Clear All clears info and reminders, not approvals"],
+], [1.7, 5.3], size=6.4)
+D.body("In scope: in-app info notifications, approval notifications, task reminders; approval e-mails only for approvers outside the contact centre. Not this topic: outage / main-break customer messages (outage tool / portal), customer e-mails (4.5), letters (S/4, SC-X01), S/4 PM service notifications (SC-I03).", "Scope:")
+D.table(["Notification", "Recipient", "Trigger"], [
+    ["Escalation alert", "Supervisor role", "Case Escalated"],
+    ["SLA warning", "Processor + supervisor role", "2 h before resolution due, not completed (scheduled)"],
+    ["Regulatory milestone", "Water Quality / Compliance role", "2 days before completion due, ZWQL / ZCMP (scheduled)"],
+    ["Approval request", "Approver role", "ZADJ / ZCOL / ZCMP approval step"],
+    ["Approval result", "Requester", "Approved / Rejected (system)"],
+    ["High-value adjustment", "Billing lead", "ZADJ amount > $1,000 approved"],
+    ["Back-office exception", "Billing back-office role", "ZBPM created from S/4 (SC-I04)"],
+    ["Main break surge", "Supervisors, CS manager", "New ZINC parent"],
+    ["Field completion", "Processor (if possible) or team role", "Status Z5 from S/4"],
+    ["Medical hold expiring", "Collections role", "5 days before hold end date (scheduled)"],
+    ["Task due", "Task owner", "Task reminder"],
+], [1.7, 2.2, 3.1], size=6.4)
+D.table(["ID", "Use case", "Feature"], [
+    ["NT01", "Supervisor learns of an escalated complaint", "Immediate autoflow → info notification to supervisor role"],
+    ["NT02", "Agent warned before a deadline is missed", "Scheduled 2 h before resolution due"],
+    ["NT03", "Water-quality case near its regulatory deadline", "Scheduled 2 days before; ZWQL"],
+    ["NT04", "Supervisor approves a $1,200 leak adjustment from the bell", "Approval notification with note"],
+    ["NT05", "Agent sees the adjustment was approved", "Approval result info notification"],
+    ["NT06", "Finance manager outside daily SC V2 use", "Approval e-mail with {{uiLink}}"],
+    ["NT07", "Billing back office told of a new S/4 exception", "On create ZBPM → billing role"],
+    ["NT08", "Main break opened", "On create ZINC parent → supervisors"],
+    ["NT09", "Medical hold about to expire", "Scheduled 5 days before hold end date (extension field)"],
+    ["NT10", "Callback task due", "Task reminder"],
+    ["NT11", "Field order completed", "Status Z5 → processor or team role"],
+    ["NT12", "Agent clears old alerts", "Clear All (approvals stay)"],
+], [0.5, 2.8, 3.7], size=6.4)
+D.table(["#", "Step", "Where"], [
+    ["1", "Recipient roles exist: supervisor, back office, Water Quality, collections (notifications go by role)", f"{AS} Users and Control (2.4.1)"],
+    ["2", "Immediate autoflows: escalation, ZBPM created, ZINC created, Z5 set, ZADJ > $1,000 approved – Send Info Notification, EN, subject e.g. 'Case {{ID}} escalated – {{Subject}}', roles / employees", "Business Flow › Autoflow (5.0.0E)"],
+    ["3", "Scheduled autoflows: SLA warning (−2 h resolution due), regulatory (−2 days completion due), medical hold (−5 days hold end date); offset 1 h–180 days; ≤5 info actions per rule", "Business Flow › Autoflow"],
+    ["4", "Approvals: approver determination, e-mail template with {{uiLink}}, Enable Email Notifications only for approvers outside the contact centre", "Business Flow › Approval (5.0.0D)"],
+    ["5", "Task reminders on tasks / task templates", "4.8"],
+    ["6", "Mobile push for supervisors – only if 4.6 approved", "Mobile Administration"],
+    ["7", "Noise control: no notifications for routine events; one rule per purpose; review volumes after 2 weeks of hypercare", "Process"],
+], [0.3, 4.6, 2.1], size=6.2)
+D.table(["Test", "Steps", "Expected"], [
+    ["NF-1", "Escalate a case", "Supervisor notified; click opens the case"],
+    ["NF-2", "Resolution due in 2 h, not completed", "Processor and supervisor warned on time"],
+    ["NF-3", "ZADJ approval step", "Approver approves in the bell with a note; requester gets the result"],
+    ["NF-4", "Approval e-mail", "Arrives; link opens the record after login"],
+    ["NF-5", "Clear All", "Info and reminders cleared; approvals stay"],
+    ["NF-6", "Task with a reminder", "Reminder at the due time"],
+    ["NF-7", "ZBPM created from S/4", "Billing role notified"],
+    ["NF-8", "Placeholder in the subject", "Case ID and subject filled"],
+    ["NF-9", "User without the recipient role", "Nothing received"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Final notification list and recipients", "BPD-03 / BPD-04"],
+    ["Processor / owner as recipient (verify) or team roles", "BPD-03"],
+    ["Approvers who also get e-mail", "BPD-04"],
+    ["SLA warning lead times", "BPD-03"],
+    ["Mobile push yes / no", "4.6"],
 ], [4.6, 2.4], size=6.6)
 
 # ================================================================ 6 case management
@@ -1775,6 +1845,17 @@ D.body(f"Every SAP Service Cloud V2 system setting in scope for NNWW, from the S
        "The NNWW value of each setting is agreed in the BPD workshops and recorded in the workbook's Client Decision column.")
 _sum = [r for r in SR._book()["Summary"].iter_rows(values_only=True) if r and r[0] and r[1] is not None]
 kv([str(c) for c in _sum[0][:7]], [[SR.adapt(c) if c is not None else "" for c in r[:7]] for r in _sum[1:]], [2.6, 0.8, 0.7, 0.7, 0.7, 0.7, 0.8], size=7.4)
+import build_scv2_settings_cards_workbook as SCW  # card applicability (also in the Add-On configuration workbook v1.2)
+D.h("13.0 Settings cards – applicability and proposed configuration", 2)
+D.body("Every System Settings card reviewed for this project: In scope, Partial, Decision (depends on an open scope decision) or Not relevant (with the reason). "
+       "The setting-level detail (path, SAP rule, proposed value, client value) is in 'SC V2 Add-On for Utilities – Configuration Workbook with Example Values v1.2', sheets Settings Cards and Card Settings.")
+_cnt = {}
+for c in SCW.CARDS:
+    _cnt[c[3]] = _cnt.get(c[3], 0) + 1
+kv(["Applicability", "Cards"], [[k, f"{_cnt.get(k, 0)}: " + ", ".join(c[1] for c in SCW.CARDS if c[3] == k)] for k in (SCW.IN, SCW.PART, SCW.DEC, SCW.NO)], [1.2, 5.8], size=6.8)
+D.table(["Card", "Applicability", "Why / why not", "Use cases", "Proposed configuration", "Guide"],
+        [[c[1], c[3], c[4], c[5], c[6], c[7]] for c in SCW.CARDS], [0.9, 0.7, 1.5, 1.3, 2.1, 0.5], size=5.8)
+D.body("Agent Inbox, Financial Services Delivery and Service Contract are not described in the January 2026 Solution Guide or the settings workbook v1.19: Agent Inbox is verified in the tenant release; the other two are classified from their purpose.", "Note:")
 for i, (cid, sec, name) in enumerate(AREAS, start=1):
     D.h(f"13.{i} {name} (chapter {sec}, {cid})", 2)
     cards = SR.settings(cid)
