@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -754,7 +754,7 @@ steps([
     ("Autoflow", f"{AS} Business Flow › Autoflow (≤50 rules / entity)", "Case: escalation → supervisor notification; completed → resolution e-mail; service-order status change → customer e-mail. Case status Z2 / Z5 from service-order status via integration or case-flow assignment – verify. Rules in 5.0.0E", "SG 557–563"),
     ("Scheduled autoflow", f"{AS} Business Flow › Scheduled Autoflow", "Customer Action > 10 days → reminder; callback due; regulatory milestone − 2 days", "SG 564–569"),
     ("Approvals", f"{AS} Business Flow › Approval", "ZADJ by amount band; ZCOL holds / waivers; ZCMP formal response. Parallel only (no sequential) – ≤10 steps / approvers", "SG 571–576"),
-    ("Feedback", f"{AS} Business Flow › Feedback", "Not activated (Qualtrics not licensed)", "SG 576–578"),
+    ("Feedback", f"{AS} Business Flow › Feedback", "Decision needed – see 5.0.0F (Qualtrics not licensed today)", "SG 576–578"),
     ("Forms", "Forms › Create Forms", "Water-quality intake, leak-adjustment request, backflow test dispute, main-break report (no personal data)", "SG 428–438"),
     ("Internal alerts", f"{AS} Alerts › Alert Groups / Alert Types", "Repeat contact (≥3 cases in 30 days), open complaint, key account", "SG 583–585"),
 ])
@@ -772,6 +772,76 @@ steps([
     ("Mashups", f"{AS} Extensibility › Mashups", "S/4 Fiori deep links (owner allocation, BPEM, backflow, service-order list); Sentryx usage; CAA1 web GUI (if kept)", "SG 133–146; AO 19"),
     ("Letter request custom service", f"{AS} Extensibility › Custom Services", "Entity-based custom service 'Request Letter' → CPI (SC-X01)", "SG 152–156"),
 ])
+
+D.h("6.1 Worked example – extensibility scope, transport and use cases", 2)
+D.body("Extensibility adds client-specific fields, rules, screens and connections without changing SAP code (Solution Guide §11).")
+D.table(["Tool", "What it does", "Key limits", "Scope"], [
+    ["Extension fields", "New fields on an entity (text, number, amount, date, checkbox, code list …)", "150 per root entity, 30 per sub-entity; ≤100 codes in a field code list; ≤10 searchable; deletion loses data", "Core – case, customer, contract account, premise, move, service order"],
+    ["Custom logic – validations", "Block a save with a message", "20 per entity; enabled per entity by SAP support ticket", "In scope"],
+    ["Custom logic – determinations", "Set a field value on save", "10 per entity; ≤20 Else-If branches", "In scope"],
+    ["Custom logic – external hooks", "Call an external API before / after save", "Must be fast; not copied in tenant copies", "Limited – one S/4 check via Integration Suite"],
+    ["Dynamic property rules", "Mandatory / read-only / hidden by condition or role", "Some entities need a support ticket", "In scope – mandatory fields by case type"],
+    ["Page layouts + assignment rules", "Layouts per role or condition", "–", "In scope – CSR, back office, supervisor"],
+    ["Custom code lists + restrictions", "Own picklists; dependent or role-based filtering", "100 lists × 2,000 values", "In scope – jurisdiction, adjustment / hold reason, letter type"],
+    ["Mashups (HTML, URL, web component)", "Embed / link external screens with parameters", "URL allowed in Content Security Policy", "Core – S/4 Fiori, Sentryx, Clevest / GIS links"],
+    ["Custom services", "Own objects with list, detail, quick-create, timeline; data outside SC V2", "30 total, ≤15 entity-based", "One – 'Request Letter' (SC-X01)"],
+    ["Forms", "Intake forms on a case", "–", "Per Case Intake Forms guide"],
+    ["Language adaptation", "Rename labels, translations", "–", "Spanish only if required"],
+    ["SAP Build Apps", "Low-code apps embedded in SC V2", "Included from 100 users, otherwise licence", "Out of scope for go-live"],
+    ["Side-by-side (BTP / Kyma / CAP)", "Full custom applications", "Separate BTP licence", "Out of scope – only Integration Suite licensed"],
+], [1.4, 2.0, 1.9, 1.7], size=6.2)
+D.table(["Transport rule (change project, SG §51.5)", "Consequence"], [
+    ["Transported: extension fields, field attributes, page layouts, assignment rules, data privacy; mashups", "Create once in DEV; edit mashup URLs in the target"],
+    ["Not transported: custom logic (validations, determinations, dynamic properties, external hooks), custom logic administration, code-list restrictions, custom services, language adaptation", "Rebuild in TEST and PRD from a re-key checklist"],
+    ["Business roles not transported (guide also says to transport roles first – contradictory)", "Recreate roles per tenant before transporting layouts and assignment rules"],
+    ["Initial-load publishing deletes all custom logic in the target", "Rebuild custom logic after every initial load"],
+    ["Field with same name but different type, or extra fields in the target, fail the initial load", "Create extension fields in DEV only"],
+], [4.0, 3.0], size=6.4)
+D.table(["ID", "Use case", "Tool", "Detail"], [
+    ["EX01", "S/4 context on the case", "Extension fields", "Contract account, premise, installation, division, device, S/4 order no. / status, BPEM no."],
+    ["EX02", "Adjustment approval data", "Field + validation", "Adjustment amount and reason required before the ZADJ approval step"],
+    ["EX03", "Disconnection hold", "Fields + validation", "Hold reason and end date; end date in the future and ≤90 days (confirm)"],
+    ["EX04", "Jurisdiction default", "Determination", "Jurisdiction from the premise – used for routing and service levels"],
+    ["EX05", "Critical-need customer", "Customer field + alert", "Medical / critical-need flag as a banner; excluded from surveys and disconnection"],
+    ["EX06", "Mandatory fields by case type", "Dynamic property rules", "ZMOV move date; ZWQL sample location; ZCMP complaint source"],
+    ["EX07", "Role-specific screens", "Page layouts", "CSR (simple), back office (S/4 fields), supervisor (approval / SLA fields)"],
+    ["EX08", "Dependent picklists", "Code lists + restrictions", "Category → adjustment reason; letter type by case type"],
+    ["EX09", "Duplicate field-order check", "External hook (pre-save)", "Integration Suite checks open S/4 orders at the premise → warning"],
+    ["EX10", "S/4 screens inside SC V2", "Mashups", "Owner allocation, BPEM, backflow, service-order list, Sentryx usage"],
+    ["EX11", "Letter request", "Custom service", "'Request Letter' → Integration Suite → S/4 (OM05–OM07)"],
+    ["EX12", "Reporting dimensions", "Extension fields", "Amounts, reasons, jurisdiction available in analytics (10.12)"],
+], [0.5, 1.6, 1.5, 3.4], size=6.4)
+D.table(["#", "Step", "Where", "Transported?"], [
+    ["1", "Support ticket to enable custom logic / dynamic properties for Case, Individual Customer, Account, Contract Account, Move, Service Order", "SAP support (component per SG §11.2.7)", "– (per tenant)"],
+    ["2", "Custom code lists", f"{AS} Extensibility › Code Lists", "Yes"],
+    ["3", "Extension fields per entity (Case Design §3)", "Extensibility Administration › entity › Custom Fields", "Yes"],
+    ["4", "Field attributes; searchable / filterable (≤10 searchable)", "Same", "Yes"],
+    ["5", "Page layouts + assignment rules per role", f"{AS} Extensibility › Page Layouts", "Yes (roles must exist in target)"],
+    ["6", "Dynamic property rules", "Extensibility Administration › entity", "No"],
+    ["7", "Validations and determinations", "Same › Validations / Determinations", "No"],
+    ["8", "External hook – Integration Suite endpoint and communication system", "Same › External Hooks", "No"],
+    ["9", "Code-list restrictions (Validation Relevant off for replicated fields)", f"{AS} Extensibility › Code List Restrictions", "No"],
+    ["10", "Mashups – allow URL in Content Security Policy, create, add to tabs", f"{AS} Extensibility › Mashups", "Yes (edit URL in target)"],
+    ["11", "Custom service 'Request Letter'", f"{AS} Extensibility › Custom Services", "No"],
+    ["12", "Monitor hook errors", "Custom Logic › Application Logs", "–"],
+], [0.3, 3.0, 2.4, 1.3], size=6.4)
+D.table(["Risk", "Mitigation"], [
+    ["Field sprawl", "Every field agreed in the design with owner and purpose"],
+    ["Slow external hook slows every save", "One hook only; short timeout; warn rather than block when S/4 is unavailable"],
+    ["Custom logic lost on initial load / not transported", "Re-key checklist; retest after each transport"],
+    ["Deleting a field loses its data", "Never delete after migration – hide instead"],
+    ["Roles not transported", "Recreate roles per tenant before layouts and assignment rules"],
+], [3.0, 4.0], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["EXT-1", "Open a case filled by integration / migration", "Each extension field on the right layout and populated"],
+    ["EXT-2", "Save ZADJ without amount", "Blocked with the validation message"],
+    ["EXT-3", "Save a case with a premise", "Jurisdiction determined"],
+    ["EXT-4", "Save ZMOV without move date", "Not possible"],
+    ["EXT-5", "Open a case as back office and as CSR", "Each sees its own layout"],
+    ["EXT-6", "External hook with an open S/4 order; then with S/4 unavailable", "Warning shown; save still works when S/4 is down; entry in application log"],
+    ["EXT-7", "Open each mashup", "Opens with the correct customer / premise"],
+    ["EXT-8", "After transport to TEST", "Fields and layouts arrived; custom logic rebuilt per checklist"],
+], [0.6, 3.0, 3.4], size=6.6)
 
 # ================================================================ 8 utilities add-on
 D.page_break()
