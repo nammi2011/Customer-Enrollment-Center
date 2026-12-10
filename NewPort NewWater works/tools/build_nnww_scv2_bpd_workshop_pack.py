@@ -17,9 +17,9 @@ import nnww_scv2_safe_backlog as BL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT_DOC = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_Workshop_Pack_v1.1.docx")
+OUT_DOC = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_Workshop_Pack_v1.2.docx")
 OUT_BL = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_SAFe_Backlog_v1.0.xlsx")
-OUT_XLS = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.0.xlsx")
+OUT_XLS = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.1.xlsx")
 
 
 def load(fname, stop):
@@ -164,6 +164,9 @@ Q = {
         (4, "Owner / landlord allocation: number of landlord agreements, automatic move-in to owner, maintenance process."),
         (4, "Hydrant accounts, bankruptcy moves, deceased customers, mass moves – steps and volumes."),
         (4, "Which documents are required for a move (lease, deed, ID) and where are they stored?"),
+        (4, "Owner allocation: how many owner allocations are created or changed per month (new rental properties, owner changes, ended agreements)?"),
+        (4, "Owner allocation: who creates and changes them today – CSRs during the call or the back office – and from which screen (CRM or ECC EC70 / EC71)?"),
+        (4, "Owner allocation: how do landlords request a new or changed allocation – phone, e-mail, SEW portal or paper form – and is a document (deed, management agreement) required?"),
     ],
     "BPD-03": [
         (1, "Contact volumes by channel (calls ~9,600 / month, e-mail, chat, walk-in) and service hours."),
@@ -191,6 +194,10 @@ Q = {
         (2, "Rebill / cancel process: who performs it, volumes, controls."),
         (2, "Letters sent after adjustments or investigations."),
         (3, "BPEM case categories that need customer contact, and who works them."),
+        (1, "CRM Billing Dashboard (RFP Attachment A, pp. 19 and 42): who uses it today (CSRs, billing team, back office) and how often? Please share screenshots of the selection screen and the result list."),
+        (1, "CRM Billing Dashboard: which meter-reading actions are done from CRM today – enter, correct, reverse – and with which reading reasons?"),
+        (1, "CRM Billing Dashboard: is it used per customer (from the customer screen) or as a worklist (for example all implausible reads for a route or portion)?"),
+        (2, "CRM Billing Dashboard: are invoices created or reversed (full or partial) from CRM today, and which roles may do it?"),
     ],
     "BPD-05": [
         (1, "Payment channels and volumes (SEW portal, IVR, counter, ACH, mobile app, PromisePay)."),
@@ -202,6 +209,7 @@ Q = {
         (3, "Deposit interest and refund rules."),
         (3, "Returned-payment (NSF) handling, write-off approvals, refund process via City Finance / MUNIS."),
         (3, "HRSD, JCSA and York County requests: volumes, service levels, what agents do."),
+        (1, "Customer timeline (information only, no case): should payments received (PromisePay, SEW portal, IVR) and broken payment arrangements show on the customer's timeline, or is the Contract Account view enough?"),
     ],
     "BPD-06": [
         (1, "Customer meter-read submissions: channels, validation, volumes."),
@@ -214,6 +222,9 @@ Q = {
         (4, "Chargeable services and price list (new connection, meter test, hydrant meter); billing method."),
         (4, "New service / construction intake: who, which data, role of Cityworks and Engineering."),
         (5, "Main-break and outage communication process; how affected customers are identified and notified."),
+        (2, "Customer timeline (information only, no case): should AMI leak or high-usage alerts already sent to the customer show on the customer's timeline, so agents see them before the customer calls? Which alert types?"),
+        (3, "Customer timeline (information only, no case): should completed field orders (turn-on, meter exchange, repair) show on the customer's timeline with the completion date?"),
+        (5, "Customer timeline (information only, no case): should outage or main-break notices show on the timeline of affected customers? Which system is the source (Cityworks, outage tool) and how are the affected premises identified?"),
     ],
     "BPD-07": [
         (1, "Water-quality complaint categories, volumes and regulatory response or reporting obligations."),
@@ -229,6 +240,7 @@ Q = {
         (2, "SEW portal functions in scope and how exceptions are handled today (≈111,000 registered users)."),
         (2, "IVR self-service functions required in the new IVR (balance, last payment, arrangements, payment)."),
         (2, "Proactive notifications (outage, bill ready, payment due) – channels and owners."),
+        (2, "Customer timeline (information only, no case): which SEW portal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline?"),
     ],
 }
 
@@ -255,7 +267,7 @@ def devs_for(chs):
 
 
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Workshop Pack", "v1.1  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Workshop Pack", "v1.2  |  10 December 2026")
 D.title("BPD Workshop Pack", "Processes, fit-to-standard, FRICE-W, workshops and pre-workshop questionnaires for each consolidated BPD",
         "Newport News Waterworks – SAP Service Cloud V2 front office (RFP #26-2778-1108)")
 tot_ws = sum(len(v) for v in WS.values())
@@ -263,7 +275,8 @@ tot_q = sum(len(v) for v in Q.values())
 D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 BPD Workshop Pack v1.0 – for workshop preparation"],
     ["Basis", "BPD Catalogue v1.2 (8 BPDs, 21 chapters); Solution Design v1.1 (59 processes, developments); Case Management and Extensibility Design v1.1; RICEFW Register v1.0"],
-    ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.0.xlsx (questions with answer columns); NNWW_SCv2_SAFe_Backlog_v1.0.xlsx (epics, features, stories, acceptance criteria – import-ready for Jira / Azure DevOps)"],
+    ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.1.xlsx (questions with answer columns); NNWW_SCv2_SAFe_Backlog_v1.0.xlsx (epics, features, stories, acceptance criteria – import-ready for Jira / Azure DevOps)"],
+    ["Change in v1.2", "BPD-04: four questions on the current CRM Billing Dashboard (users, reading actions and reasons, per-customer vs worklist use, invoice creation / reversal) – questions 04.9 to 04.12. BPD-02: three questions on owner allocation (monthly volume, who maintains it and where, landlord request channel) – questions 02.14 to 02.16; owner allocation stays in S/4HANA unless volumes justify a development. Customer timeline events (Integration Guide v1.13 §4.13 inbound custom events): BPD-05 05.10, BPD-06 06.11–06.13, BPD-08 08.7 – each event type agreed becomes a small development (custom service, iFlow, timeline event)"],
     ["Change in v1.1", "SAFe 6 agile backlog added per BPD: epic with hypothesis statement, business and enabler features with benefit hypothesis, user and enabler stories with BDD acceptance criteria (§3 and each BPD section)"],
 ], [1.5, 5.5], size=8.5)
 
@@ -376,7 +389,7 @@ body_font = Font(name="Segoe UI", size=10)
 thin = Side(style="thin", color="B7C9BD")
 ws0 = wb.active
 ws0.title = "Instructions"
-ws0["A1"] = "NNWW SAP Service Cloud V2 – Pre-Workshop Questionnaires v1.0"
+ws0["A1"] = "NNWW SAP Service Cloud V2 – Pre-Workshop Questionnaires v1.1"
 ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
 lines = [
     "Please complete the 'NNWW answer' column for your BPD at least one week before the workshop.",

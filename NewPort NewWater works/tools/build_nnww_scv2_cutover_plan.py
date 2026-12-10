@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""NNWW - Cutover Plan (v1.1) for the SAP Service Cloud V2 go-live on the S/4HANA conversion weekend, plus an Excel
+"""NNWW - Cutover Plan (v1.2) for the SAP Service Cloud V2 go-live on the S/4HANA conversion weekend, plus an Excel
 cutover runbook with task dates calculated from the go-live date.
 
 Sources: Data Migration Design (cutover timeline, load sequence, reconciliation, mocks), Conversion Technical Design
@@ -19,7 +19,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-DATE, DATE11 = "26 September 2026", "9 December 2026"
+DATE, DATE11, DATE12 = "26 September 2026", "9 December 2026", "10 December 2026"
 
 
 def load(fname, stop):
@@ -33,8 +33,8 @@ SP = load("build_nnww_scv2_sprint_plan.py", "# ---------------------------------
 DM = load("build_nnww_scv2_data_migration_design.py", "\n# ================================================================== document")
 GD = load("build_nnww_scv2_data_migration_step_guide.py", "# ---------------------------------------------------------------- document")
 BrandedDoc, SC = SP["BrandedDoc"], SP["SC"]
-OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.1.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.1.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.2.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.2.xlsx")
 FIG = os.path.join(SC, "figures_scv2", "fig_cutover_timeline.png")
 
 # ------------------------------------------------------------------ runbook
@@ -49,7 +49,7 @@ def t(phase, day, time, task, system, owner, dur, pred, check, gs=""):
 
 
 # preparation (T-8 weeks … T-2 weeks)
-a1 = t("Preparation", -56, "—", "Cutover plan v1.1 approved; roles and contact list confirmed", "—", "Cutover manager", "—", "—", "Signed by steering")
+a1 = t("Preparation", -56, "—", "Cutover plan v1.2 approved; roles and contact list confirmed", "—", "Cutover manager", "—", "—", "Signed by steering")
 a2 = t("Preparation", -49, "—", "Production tenants ready: SCv2 PRD, Integration Suite PRD, API Management PRD, Cloud Connector PRD", "SCv2 / BTP", "Integration lead", "[x] d", a1, "Tenant checklist complete")
 a3 = t("Preparation", -42, "—", "Security material, OAuth clients and certificates created per production system", "Integration Suite", "Integration lead", "[x] d", a2, "Connectivity tests green")
 am = t("Preparation", -42, "—", "Migration users and staging ready: ZMIG_EXTRACT (CRM), ZMIG_LOAD (S/4), SCv2 business role ZMIG_DATA_IMPORT with service sap.crm.service.dataImpexService; staging schema MIG_SC; SFTP", "CRM / S/4 / SCv2 / staging", "Data migration lead", "[x] d", a2, "Log-on per user; SFTP test file", gs="A2, A3")
@@ -66,6 +66,7 @@ f1 = t("Freeze", -14, "18:00", "Configuration and transport freeze (SCv2, Integr
 f2 = t("Freeze", -10, "—", "Production transports imported and verified: SCv2 tenant transport, TMS (iFlows, API proxies), CTS (S/4 objects)", "All", "Release manager", "[x] d", f1, "Transport log; smoke test in PRD")
 f3 = t("Freeze", -10, "—", "Custom logic (SC-X04) re-keyed in PRD and four-eyes checked; custom services and extension fields published", "SCv2", "SCv2 functional lead", "[x] h", f2, "Re-key checklist signed")
 f4 = t("Freeze", -9, "—", "Code lists, value mappings, service catalogs and case types verified in PRD; migration extension fields, note type ZMIG and link type ZLFC present", "SCv2 / Integration Suite", "SCv2 functional lead", "[x] h", f2, "Checklist; download one import template to confirm the fields", gs="A4, A6, C5")
+f4b = t("Freeze", -9, "—", "Integration settings verified in PRD: Communication System Determination has no active rules (single S/4HANA system U03 – an active rule with no or wrong systems silently stops outbound messages); Standard Events: only the event types agreed for NNWW enabled, 'Send Events to External Systems' copy points to the production iFlow, Event Hub off", "SCv2", "Integration lead", "0.5 h", f2, "Screenshots of both screens filed; Integration Guide v1.13 sections 4.12A, 4.14 and 15")
 f5 = t("Freeze", -7, "—", "Final go / no-go checkpoint CP2 (steering): readiness, parallel run, training, partners", "—", "Steering committee", "1 h", f4, "Decision minutes")
 f6 = t("Freeze", -7, "—", "Open CRM activities closed or flagged for migration as open cases (M10)", "CRM 7.0", "NNWW supervisors", "[x] d", f5, "Open-item report", gs="D3")
 # final preparation (T-1 week)
@@ -83,6 +84,7 @@ w4 = t("Cutover weekend", -2, "—", "ZSC_MIG_RECON and External ID Mapping expo
 w5 = t("Cutover weekend", -2, "—", "Interaction history import: bulk (24 months → D1, already transformed) and delta extract (D1 → freeze, P_DELTA) – phone calls → tasks → e-mails → notes (Initial Load switch on; one file per month; parallel tasks)", "Staging → SCv2", "Data migration lead", "[x] h", w4, "Each import task Completed; error rows re-imported", gs="D7–D10, D13")
 w5 = t("Cutover weekend", -2, "—", "Open CRM follow-ups imported as open cases (M10) with notes; attachment links to the archive (link type ZLFC)", "Staging → SCv2", "Data migration lead", "[x] h", w5, "Open-case count = agreed list; archive link opens", gs="D11, D12")
 w5 = t("Cutover weekend", -2, "—", "Live check of S/4 transactional data in SCv2 on 10 customers: contracts, balances, meter reads, locks, test service order", "SCv2 / S/4", "Test lead + NNWW key users", "[x] h", w5, "Matches S/4 (EC60, FPL9, EL31)", gs="E1–E6")
+w5 = t("Cutover weekend", -2, "—", "External ID Mapping reconciliation per entity (accounts, individual customers, contacts, contract accounts, premises, points of delivery): export from SCv2 Integration › External ID Mapping and compare with ZSC_MIG_RECON / MIG_IDMAP – no unmapped S/4 IDs, no duplicates, no orphans; migrated interactions and open cases on mapped customers; fix and reprocess, log manual changes", "SCv2 / S/4 / staging", "Data migration lead", "[x] h", w5, "100 % mapped; 0 duplicates; 0 orphans; fix log signed", gs="R3a")
 w6 = t("Cutover weekend", -2, "20:00", "Checkpoint CP3: technical reconciliation complete", "—", "Cutover manager", "0.5 h", w5, "Reconciliation report signed by data migration lead", gs="R1–R4")
 w7 = t("Cutover weekend", -1, "08:00", "Integration switch-over and connectivity tests (see partner switch-over table)", "Integration Suite / partners", "Integration lead", "[x] h", w6, "Test message per interface")
 w8 = t("Cutover weekend", -1, "10:00", "Smoke tests: 25 E2E scenario checkpoints in PRD with test customers (no customer impact)", "All", "Test lead", "[x] h", w7, "Smoke-test checklist passed")
@@ -98,6 +100,7 @@ g4 = t("Go-live", 0, "17:00", "End-of-day review; overnight monitoring handover"
 # stabilisation
 s1 = t("Stabilisation", 1, "—", "Daily hypercare stand-up and status report (first [4] weeks)", "—", "Hypercare lead", "—", g4, "Daily report")
 s1b = t("Stabilisation", 1, "—", "Migration evidence filed: import task logs and error files (SCv2 keeps them about one month), recon reports, sign-offs; Run Sheet closed", "SCv2 / staging", "Data migration lead", "[x] h", g4, "Evidence folder complete", gs="R6")
+s1c = t("Stabilisation", 1, "—", "External ID Mapping in hypercare: repair procedure handed to integration support (correct the external ID or merge the duplicate, then reprocess the message); edit rights on External ID Mapping limited to integration administrators; duplicate / unmapped check repeated weekly for the first [4] weeks", "SCv2", "Hypercare lead + integration lead", "[x] h", g4, "Procedure in the support runbook; weekly check results in the daily report", gs="R3a")
 s2 = t("Stabilisation", 5, "—", "First billing / dunning / payment runs after go-live checked end to end", "S/4 / SCv2", "Billing and collections leads", "—", g2, "Run results reviewed")
 s3 = t("Stabilisation", 28, "—", "Refresher training based on top issues", "—", "Change lead", "—", s1, "Attendance")
 s4 = t("Stabilisation", 60, "—", "CRM read-only period ends; archive extract (M17, M12) completed; CRM decommission approved (M9)", "CRM 7.0", "NNWW IT + integrator", "[x] d", s1, "Archive reconciled; decommission sign-off; staging data deleted (≤90 days)", gs="D12")
@@ -105,7 +108,7 @@ s4 = t("Stabilisation", 60, "—", "CRM read-only period ends; archive extract (
 CHECKPOINTS = [
     ("CP1", "T-4 weeks (mock 3)", "Mock 3 within cutover window; reconciliation 100 %; parallel run on track", "Steering committee"),
     ("CP2", "T-1 week", "UAT sign-offs; no open P1 / P2; training ≥ [95] %; partners confirmed; transports in PRD", "Steering committee"),
-    ("CP3", "Sat 20:00", "All initial loads and history imports reconciled; ID mapping 100 %; deltas active", "Cutover manager"),
+    ("CP3", "Sat 20:00", "All initial loads and history imports reconciled; External ID Mapping 100 % with no duplicates or orphans (R3a); deltas active", "Cutover manager"),
     ("CP4", "Sun 16:00", "Smoke tests passed; business verification signed; channels ready – point of no return", "Steering committee"),
 ]
 FREEZE = [
@@ -184,12 +187,13 @@ def dlabel(d):
 
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Plan", f"v1.1  |  {DATE11}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Plan", f"v1.2  |  {DATE12}")
 D.title("Cutover Plan – SAP Service Cloud V2 Go-Live", "Timeline, runbook, checkpoints, switch-over, communications and rollback",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Version", "Description", "Date", "Author"], [["1.0", "Cutover plan aligned with Data Migration Design, Conversion TDD and Deploy plan", DATE, "Nammiai"],
                                                       ["1.1", "Migration steps from the Data Migration Step-by-Step Guide v1.0 and Run Sheet v1.0: guide step IDs on every migration task; migration users, org / employee import, bulk transformation and reject decisions, split weekend loads (B1–B7), history / open-case imports, live S/4 checks, evidence filing; section 5 rewritten", DATE11, "Nammiai"],
-                                                      ["1.2", "[Timings from mock 3]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
+                                                      ["1.2", "External ID Mapping reconciliation per entity on the cutover weekend (guide step R3a, part of CP3) and in hypercare (repair procedure, restricted edit rights, weekly duplicate check); references to Data Migration Step-by-Step Guide and Run Sheet v1.1; freeze task to verify Communication System Determination (no active rules) and Standard Events (agreed events only, Event Hub off) in PRD", DATE12, "Nammiai"],
+                                                      ["1.3", "[Timings from mock 3]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
 D.h("1. Purpose and Strategy", 1)
 D.body("This plan moves NNWW's front office from CRM 7.0 to SAP Service Cloud V2 on the S/4HANA conversion weekend. It lists every task from eight weeks before go-live to CRM decommission, with owners, predecessors, checks and the go / no-go checkpoints, and is the basis for mock 3 (dress rehearsal) and the production cutover.")
 D.table(["Item", "Approach"], [
@@ -219,7 +223,7 @@ for ph in PH:
                                                                               for x in T if x["phase"] == ph], [0.45, 0.75, 2.2, 0.8, 0.9, 0.4, 0.45, 1.05], size=6.8)
 
 D.h("5. Data Migration in the Cutover", 1)
-D.body("Each migration task in the runbook carries the step ID from the Data Migration Step-by-Step Guide v1.0 (parts A–F), where the transactions, settings and checks are described. The data migration lead tracks the detail in the Data Migration Run Sheet v1.0 (one copy per mock and one for go-live) and reports progress at each checkpoint from its Summary sheet.")
+D.body("Each migration task in the runbook carries the step ID from the Data Migration Step-by-Step Guide v1.1 (parts A–F), where the transactions, settings and checks are described. The data migration lead tracks the detail in the Data Migration Run Sheet v1.1 (one copy per mock and one for go-live) and reports progress at each checkpoint from its Summary sheet.")
 D.table(["Guide part", "What", "When in the cutover"], [
     ["A Preparation", "Migration users, staging, extension fields, integration, code lists, mapping tables", "T-8 to T-2 weeks; code lists re-checked Saturday 06:00"],
     ["B S/4 master data", "Cleansing checks, then replication CA → premises → PoDs → BPs → products; ID mapping; deltas", "Cleansing T-5 days; loads Saturday; deltas on before history import"],
@@ -276,9 +280,9 @@ print(OUT)
 wb = openpyxl.Workbook()
 HF, HFONT, BF = PatternFill("solid", fgColor="0F5132"), Font(bold=True, color="FFFFFF", name="Segoe UI", size=10), Font(name="Segoe UI", size=10)
 ws0 = wb.active; ws0.title = "Start"
-ws0["A1"] = "NNWW SCv2 – Cutover Runbook v1.1"; ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
+ws0["A1"] = "NNWW SCv2 – Cutover Runbook v1.2"; ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
 ws0["A3"] = "Go-live date (Monday):"; ws0["B3"] = "[enter date]"
-ws0["A6"] = "Column 'Guide step' points to the Data Migration Step-by-Step Guide v1.0; detail is tracked in the Data Migration Run Sheet v1.0."
+ws0["A6"] = "Column 'Guide step' points to the Data Migration Step-by-Step Guide v1.1; detail is tracked in the Data Migration Run Sheet v1.1."
 ws0["A5"] = "Enter the go-live Monday in B3 (as a date); task dates on the Runbook sheet are calculated from it (Fri = -3, Sat = -2, Sun = -1)."
 ws0.column_dimensions["A"].width = 60; ws0.column_dimensions["B"].width = 18
 wb.defined_names.add(openpyxl.workbook.defined_name.DefinedName("GoLive", attr_text="Start!$B$3"))

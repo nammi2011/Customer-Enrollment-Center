@@ -18,7 +18,7 @@ src = open(os.path.join(HERE, "build_nnww_scv2_data_migration_step_guide.py"), e
 G = {"__file__": os.path.join(HERE, "build_nnww_scv2_data_migration_step_guide.py")}
 exec(src.split("# ---------------------------------------------------------------- document")[0], G)
 
-OUT = G["OUT"].replace("Step_by_Step_Guide_v1.0.docx", "Run_Sheet_v1.0.xlsx")
+OUT = G["OUT"].replace(f"Step_by_Step_Guide_{G['VER']}.docx", f"Run_Sheet_{G['VER']}.xlsx")
 NAVY, TEAL, GREY = "1F3864", "2E75B6", "F2F2F2"
 HDR = Font(bold=True, color="FFFFFF", name="Calibri", size=10)
 BODY = Font(name="Calibri", size=9)
@@ -49,7 +49,7 @@ for s, chk, method, target in G["RECON"]:
 DEPENDS = {"A6": "A5", "B0.1": "A1", "B1": "A6, B0.6", "B2": "B1", "B3": "B2", "B4": "B3", "B5": "A5", "B6": "B1–B5",
            "B7": "B6", "C1": "A4", "C2": "C1", "C3": "C2", "C4": "C3", "C5": "A4", "D1": "A3", "D2": "D1", "D3": "D1",
            "D4": "D2, D3", "D5": "D4, B6", "D6": "D5", "D7": "D5, B4", "D8": "D7", "D9": "D7", "D10": "D7–D9",
-           "D11": "D10", "D12": "D5", "D13": "D11, B7", "E1": "B6", "R1": "B6, D11", "R5": "R1–R4", "R6": "R1–R5"}
+           "D11": "D10", "D12": "D5", "D13": "D11, B7", "E1": "B6", "R1": "B6, D11", "R3a": "R3, B6, D11", "R5": "R1–R4", "R6": "R1–R5"}
 
 # ---------------------------------------------------------------- helpers
 def header(ws, row, cols, widths, fill=NAVY):

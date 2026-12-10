@@ -14,8 +14,8 @@ from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"),
-                   "Service Cloud", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.0.docx")
-VER, DATE = "v1.0", "9 December 2026"
+                   "Service Cloud", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.1.docx")
+VER, DATE = "v1.1", "10 December 2026"
 IMP_PATH = "User Menu › System Settings › All Settings › Data Import and Export › Import and Export Data"
 IDM_PATH = "User Menu › System Settings › All Settings › Data Import and Export › ID Mapping"
 
@@ -142,6 +142,7 @@ RECON = [
     ("R1", "Record counts", "Source vs. SCv2 per object and status (ZSC_MIG_RECON for S/4 objects; MIG_IR_RAW vs. MIG_IR_TGT vs. import task logs for CRM history)", "100 % or every difference explained"),
     ("R2", "Field sample", "200 random records per object compared field by field (SCv2 export vs. source)", "≥ [99] %; 100 % on mandatory fields"),
     ("R3", "Referential integrity", "Every interaction and case has an account; every premise has a PoD; no unmapped S/4 ID", "100 %"),
+    ("R3a", "External ID Mapping reconciliation", "SCv2: User Menu › System Settings › All Settings › Integration › External ID Mapping › Mapping of = Account, Individual Customer, Contact, Contract Account, Premise, Point of Delivery › Communication System = S/4 PRD › Search › export per entity. Compare with ZSC_MIG_RECON and MIG_IDMAP: (1) every in-scope S/4 ID has exactly one mapping (unmapped); (2) no S/4 ID mapped to two SCv2 records and no SCv2 record holding two S/4 IDs (duplicates); (3) no SCv2 customer without an S/4 mapping other than agreed SCv2-only records (orphans, e.g. created manually before replication); (4) every migrated interaction and open case sits on a mapped customer. Open 20 records per entity in SCv2 and check that utilities data loads from S/4. Fix: correct the external ID or merge the duplicate, then reprocess the failed messages; log every manual change", "100 % mapped; 0 duplicates; 0 orphans; manual fixes logged"),
     ("R4", "Integration messages", "Message Monitoring free of failed initial-load messages", "0 unresolved"),
     ("R5", "Business validation", "NNWW users open 50 customers and compare CRM and S/4 with SCv2 (history, notes, contract account, premise, balances)", "Signed by the NNWW data owner"),
     ("R6", "Evidence", "Import logs, error files, recon reports and sign-offs stored in the migration folder", "Complete per mock and go-live"),
@@ -154,7 +155,7 @@ CUTOVER = [
     ("T-0, step 2", "S/4 initial loads B1 → B2 → B3 → B4 → B5", "Integrator"),
     ("T-0, step 3", "B6 reconcile + ID-mapping export; B7 deltas on", "Integrator"),
     ("T-0, step 4", "Delta CRM history and open cases (D13, D11)", "Integrator"),
-    ("T-0, step 5", "Reconciliation R1–R5; go / no-go", "NNWW data owner"),
+    ("T-0, step 5", "Reconciliation R1–R5 incl. R3a External ID Mapping; go / no-go", "NNWW data owner"),
     ("T+0", "Smoke tests; e-mail channels and CTI switched to SCv2; go-live", "Cutover manager"),
     ("T+60 days", "CRM read-only period ends; archive extract (history > 24 months, attachments) verified; CRM decommissioned; staging data deleted (≤90 days)", "Integrator + City IT"),
 ]
@@ -179,6 +180,7 @@ D.table(["Item", "Detail"], [
     ["Purpose", "The run book a migration consultant follows in each mock and at cutover: what to do, where, in which order, and how to check it"],
     ["Basis", "Data Migration Design v1.0 (objects M01–M19, mocks, reconciliation); Conversion Technical Design v1.0 (SC-C01 interaction history, SC-C02 initial load and cleansing); Cutover Plan v1.0; SAP Solution Guide for SCv2 ch.45 Data Import and Export; SCv2 Utilities Integration with SAP S/4HANA (initial load)"],
     ["Values in [brackets]", "Measured in mock 1 and updated before mock 2"],
+    ["Change in v1.1", "Step R3a External ID Mapping reconciliation (unmapped, duplicate and orphan checks per entity; fix-and-reprocess rule)"],
 ], [1.5, 5.5], size=8.5)
 
 D.h("1. What Moves, From Where, and How", 1)

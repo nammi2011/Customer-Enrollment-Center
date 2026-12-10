@@ -34,9 +34,9 @@ PROC, PLAN, ITEMS, sweeks = SP["PROC"], SP["PLAN"], SP["ITEMS"], SP["sweeks"]
 CONS = {c[0]: c for c in WP["CONS"]}
 ROWS = BP["ROWS"]
 E2E, AT = TS["E2E"], TS["AT"]
-OUT = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_by_Sprint_v1.1.docx")
-OUT_Q = os.path.join(SC, "NNWW_SCv2_Business_Questionnaire_Pack_v1.1.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_v1.1.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_by_Sprint_v1.2.docx")
+OUT_Q = os.path.join(SC, "NNWW_SCv2_Business_Questionnaire_Pack_v1.2.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_v1.2.xlsx")
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 SLOTS = [("AM", "09:00"), ("PM", "13:30")]
@@ -437,10 +437,10 @@ for r in WSH:
 
 # ------------------------------------------------------------------ Word: workshop plan
 CATS = ["Fit-to-standard", "Design", "Playback", "Design walkthrough", "Backlog refinement", "Sprint review", "Data migration", "Test", "UAT preparation", "UAT", "UAT sign-off", "Training", "Deploy", "Gate / planning"]
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Workshop Plan by Sprint", f"v1.1  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Workshop Plan by Sprint", f"v1.2  |  {DATE}")
 D.title("Workshop Plan by Sprint – SAP Service Cloud V2", "Every business workshop from Sprint 1 to Sprint 26: schedule, content and clubbed questionnaires",
         "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Workshop plan aligned with Sprint Plan v1.0, Build Plan v1.0 and Workshop Pack v1.1", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases and gates (Project Plan, Sprint Plan and Build Plan v1.1): Discover from W4, Design gate in Sprint 9, SIT1 / SIT2 / City-led UAT, mock cutover, go-live in Sprint 26", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Workshop plan aligned with Sprint Plan v1.0, Build Plan v1.0 and Workshop Pack v1.1", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases and gates (Project Plan, Sprint Plan and Build Plan v1.1): Discover from W4, Design gate in Sprint 9, SIT1 / SIT2 / City-led UAT, mock cutover, go-live in Sprint 26", DATE, "Nammiai"], ["1.2", "BPD-04 bill-inquiry workshop: four questions added on the current CRM Billing Dashboard (users, reading actions, per-customer vs worklist use, invoice creation / reversal); BPD-02 transfers and exceptions workshop: three owner-allocation questions (volume, who maintains it, landlord request channel); customer timeline event questions (inbound custom events) in BPD-05, BPD-06 and BPD-08; Business Questionnaire Pack v1.2", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 D.h("1. Purpose and Planning Rules", 1)
 D.body(f"This plan lists all {len(WSH)} business workshops across the programme, with the exact week, day and slot, the NNWW and integrator participants, and the full content of each workshop. The pre-workshop questionnaires are clubbed into one questionnaire per business department (Business Questionnaire Pack v1.0) so each department answers once, section by section.")
 for t in ["Slots: AM 09:00 and PM 13:30 (durations ≤ 3 h); at most two workshops per day; a BPD has at most one workshop per day and one free day between its workshops.",
@@ -511,7 +511,7 @@ D.save(OUT)
 print(OUT)
 
 # ------------------------------------------------------------------ Word: business questionnaire pack (to send)
-Q2 = BrandedDoc("Newport News Waterworks  |  SCv2 Business Questionnaire Pack", f"v1.1  |  {DATE}")
+Q2 = BrandedDoc("Newport News Waterworks  |  SCv2 Business Questionnaire Pack", f"v1.2  |  {DATE}")
 Q2.title("Business Questionnaire Pack – SAP Service Cloud V2", "One consolidated questionnaire per department, ordered by workshop",
          "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
 Q2.h("How to complete", 1)
