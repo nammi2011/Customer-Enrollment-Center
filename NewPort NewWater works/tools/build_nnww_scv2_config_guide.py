@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -235,7 +235,7 @@ D.h("4.1 Agent desktop and timeline", 2)
 steps([
     ("General settings", f"{AS} Agent Desktop › General Settings", "Create activity from interaction – inbound and outbound; Open Agent Desktop", "SG 297–298"),
     ("Timeline", f"{AS} Timeline › Timeline Configuration", "Show case, service-order, e-mail, phone, move, payment events on account / individual customer / case", "SG 292"),
-    ("In-person interactions", f"{AS} In-Person Interaction › Types", "Z-types: Walk-in counter, Field visit (individual customers only)", "SG 309–313"),
+    ("In-person interactions", f"{AS} In-Person Interaction › Types", "Z-types: ZWLK Walk-in counter, ZPAY Cashier / kiosk, ZVID Video call if used (individual customers only) – see 4.9 / 4.10", "SG 309–313"),
     ("Utilities agent desktop", "Adaptation of Agent Desktop", "Search by contract account and premise; Create › Move-In / Move-Out / Make Payment", "AO 49"),
 ])
 D.h("4.2 Phone (CTI) and chat", 2)
@@ -687,6 +687,74 @@ D.table(["Decision", "Where decided"], [
     ["In-person types to track; handling of commercial walk-ins", "BPD-03"],
     ["Call result list", "BPD-03"],
     ["Confirm functional locations, installation points, installed base and visits out of scope", "BPD-03 / solution design"],
+], [4.6, 2.4], size=6.6)
+
+D.h("4.10 Interactions – scope, configuration and use cases", 2)
+D.body("An interaction is a live or recorded customer contact handled in Agent Desktop (Solution Guide §18) and stored as an activity on the timeline. Routing of phone, chat and SMS is done by the contact-centre platform, not by SC V2.")
+D.table(["Building block", "What it does", "SG"], [
+    ["Channels", "Phone, chat, SMS via the third-party widget (≤5 providers); e-mail, in-person and letter as SC V2 objects", "§18.3, 18.7"],
+    ["Automatic activity", "Create Activity from Interaction – inbound / outbound; Open Agent Desktop on accept", "§18.1.1"],
+    ["Customer search", "Identify by phone number or e-mail; manual confirmation if no or several matches", "§18.2"],
+    ["Customer Hub", "Customer details, Timeline tab, Entities tab, knowledge base, 'What would you like to do?' (message / case)", "§18.4"],
+    ["Session Information", "Wrong Customer?, subject, phone, direction, start / end, notes, category / sub-category, linked items", "§18.6"],
+    ["Timeline configuration", "Event visibility per subscribing entity", "§18.1.2"],
+    ["Widget payload", "Notify / accept / end events with ANI, external reference ID and custom fields", "§18.7"],
+], [1.5, 4.6, 0.9], size=6.4)
+D.table(["Interaction type", "Scope", "Notes"], [
+    ["Phone (inbound / outbound)", "Core", "New contact-centre vendor; IVR passes contract account and authentication flag (SC-I01); recording link on the timeline"],
+    ["E-mail", "Core", "Mailboxes create cases (4.3); replies on the case timeline"],
+    ["In-person", "In scope – walk-in centre", "Z types; individual customers only"],
+    ["Letter – inbound", "Decision", "A: scanned letter as ZCOR attachment on the case (simplest). B: letter interaction via scanning API"],
+    ["Letter – outbound", "Not in SC V2", "S/4 correspondence via SC-X01 (4.5.2A); SC V2 letter interaction needs the OpenText mashup"],
+    ["Chat / SMS", "Decision", "Only if the new platform or the portal offers it (4.9)"],
+    ["Migrated history", "In scope", "24 months of CRM interactions (SC-C01); ZMIG notes for reconciliation"],
+], [1.6, 1.4, 4.0], size=6.4)
+D.table(["ID", "Use case", "Feature"], [
+    ["IN01", "IVR-authenticated call opens the right customer", "Accept event → hub; contract account from the IVR data, else phone-number search"],
+    ["IN02", "Unknown or shared phone number", "No / several matches → Wrong Customer? or contract account / premise search"],
+    ["IN03", "Billing question resolved on the call", "Phone activity with category, notes, call result; no case"],
+    ["IN04", "Call needs follow-up", "Case from the hub, linked under Linked Items"],
+    ["IN05", "Repeat caller", "Timeline with earlier calls, e-mails, cases and migrated CRM history"],
+    ["IN06", "Callback promised", "Outbound call or task; outbound activity created automatically"],
+    ["IN07", "Walk-in pays and reports a leak", "In-person type ZWLK → case"],
+    ["IN08", "Commercial walk-in", "Against the contact person or as a phone activity with a note (verify)"],
+    ["IN09", "Scanned complaint letter", "ZCOR attachment on ZCMP, or letter interaction (decision)"],
+    ["IN10", "Main-break call surge", "Category 'Main break'; linked to the ZINC parent case"],
+    ["IN11", "Contact-reason reporting", "Interaction category from the catalog → Contact reasons story (10.12)"],
+    ["IN12", "Agent reviews a customer before calling", "Timeline filter by channel / period and keyword search"],
+], [0.5, 2.4, 4.1], size=6.4)
+D.table(["#", "Step", "Where"], [
+    ["1", "Roles: interaction, phone, CTI, in-person, letter services and apps (as scoped)", f"{AS} Users and Control › Business Roles"],
+    ["2", "Create Activity inbound and outbound; Open Agent Desktop", f"{AS} Agent Desktop › General Settings"],
+    ["3", "Provider, URL, Phone channel (identify by phone); Chat / SMS if used; Active", f"{AS} Agent Desktop › Live Interaction Widget Settings"],
+    ["4", "CTI provider; provider domain as CSP script source", f"{AS} CTI › CTI Configuration; General › Content Security Policy"],
+    ["5", "Widget data mapping: ANI, external reference ID, Custom_1 contract account, Custom_2 IVR intent, Custom_3 auth flag, recording ID", "Vendor adapter (SC-I01)"],
+    ["6", "Call results list", f"{AS} Phone Calls › Call Results"],
+    ["7", "In-person types ZWLK, ZPAY, ZVID (if used); show option on the Interaction Log create form", f"{AS} In-Person Interaction › Types; Adaptation"],
+    ["8", "Catalog for Phone Call / Chat / E-mail if interactions get a category – 10–15 contact reasons", f"{AS} Service Catalogs (5.0.0G)"],
+    ["9", "Note type assignment on Phone Call, Chat, In-Person, E-mail", f"{AS} Data Administration (4.4.1)"],
+    ["10", "Interaction, case, move, payment, service-order events for Account, Individual Customer, Case", f"{AS} Timeline › Timeline Configuration"],
+    ["11", "Utilities search by contract account / premise in the hub; Move-In, Move-Out, Make Payment", "Adaptation"],
+    ["12", "Letter interaction service, app and scanning API – only for option B", f"{AS} Users and Control; integration"],
+    ["13", "Interaction-history load; CRM channel → SC V2 activity type", "Data migration (SC-C01)"],
+], [0.3, 4.2, 2.5], size=6.2)
+D.table(["Test", "Steps", "Expected"], [
+    ["IT-1", "Inbound call with an IVR contract account", "Hub opens on that customer; phone activity created"],
+    ["IT-2", "Call from an unknown number", "Manual search; Wrong Customer? switches customer"],
+    ["IT-3", "Category, notes, call result; end call", "Activity complete with end time; on the timeline"],
+    ["IT-4", "Case from the hub", "Linked under Linked Items"],
+    ["IT-5", "Outbound call from a case", "Outbound activity"],
+    ["IT-6", "Walk-in for an individual customer", "In-person activity type ZWLK"],
+    ["IT-7", "Migrated customer's timeline", "CRM history visible; counts reconcile"],
+    ["IT-8", "Recording link", "Plays in the widget"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Chat / SMS yes or no, platform", "BPD-03 / contact-centre vendor"],
+    ["Inbound letters: attachment (A) or letter interaction (B)", "BPD-08"],
+    ["Category on every interaction or only on cases", "BPD-03"],
+    ["Commercial walk-ins", "BPD-03"],
+    ["Call result and in-person type lists", "BPD-03"],
+    ["IVR fields the vendor can pass", "SC-I01 / vendor"],
 ], [4.6, 2.4], size=6.6)
 
 # ================================================================ 6 case management
