@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -295,6 +295,75 @@ D.table(["Problem", "Likely cause", "Fix"], [
     ["Title shows {{displayId}}", "Placeholder name differs in the tenant", "Use the name from the Placeholder tab and re-upload"],
 ], [1.6, 2.7, 2.7], size=6.6)
 
+D.h("4.5 Output management – e-mails, letters and print forms", 2)
+D.body("Principle: SC V2 sends e-mails; S/4HANA produces letters and bills (it holds the mailing address, correspondence history, print-shop interface and legal texts). SC V2 Output Management (main template, Adobe form templates, form template rules – Solution Guide §39) is used minimally; outbound letters from SC V2 itself need SAP Document Presentment by OpenText (separate licence, not in scope).")
+D.table(["Output", "Produced in", "Reaches the customer", "Seen by the agent in SC V2"], [
+    ["Bills, final bills, budget-billing plans", "S/4HANA (print workbench / Adobe forms, print shop)", "Paper, e-bill (portal)", "Invoice PDF via 'Get Invoices PDF' (Financials configuration)"],
+    ["Dunning, disconnection notices, deposit letters", "S/4HANA FI-CA correspondence", "Paper / e-mail per S/4 settings", "Correspondence history (Collections configuration)"],
+    ["CSR letters (move confirmation, payment arrangement, adjustment result, meter test …)", "S/4HANA, triggered by the 'Request Letter' custom service (SC-X01)", "Print shop / mail, or PDF by e-mail", "Letter request status and optional PDF on the case / timeline"],
+    ["Customer e-mails (acknowledgement, resolution, appointment, reminders)", "SC V2 e-mail templates, sent by agent or autoflow", "E-mail", "E-mail interaction on the case"],
+    ["Approval e-mails", "SC V2 approval request / response templates", "E-mail to approvers", "Approval history"],
+    ["Notes and internal summaries", "SC V2 note templates (4.4)", "Internal", "Case notes"],
+    ["SC V2 print forms (case summary PDF)", "SC V2 Output Management", "PDF to print or attach", "Output history on the document"],
+    ["Outbound letters from SC V2", "SAP Document Presentment by OpenText", "Mail", "Letter interaction – not in scope"],
+], [1.7, 1.9, 1.4, 2.0], size=6.4)
+D.h("4.5.1 Output use cases", 3)
+D.table(["ID", "Use case", "Trigger", "Output", "Where configured"], [
+    ["OM01", "Case acknowledgement", "Case created from e-mail or portal", "E-mail 'We received your request, case {ID}'", "E-mail template + autoflow (case created, channel e-mail)"],
+    ["OM02", "Resolution e-mail", "Case completed", "E-mail with resolution text", "E-mail template + autoflow (status Completed)"],
+    ["OM03", "Appointment / field visit", "Service order scheduled (Clevest via S/4)", "E-mail with date and window", "E-mail template + autoflow on service-order status"],
+    ["OM04", "Customer-action reminder", "Customer Action > 10 days", "Reminder e-mail", "Scheduled autoflow + template"],
+    ["OM05", "Move confirmation letter", "ZMOV / move completed", "S/4 letter (paper or PDF)", "Request Letter → Integration Suite → S/4 correspondence"],
+    ["OM06", "Payment arrangement confirmation", "ZPAY completed", "S/4 letter and / or e-mail", "Request Letter or e-mail template"],
+    ["OM07", "Adjustment decision", "ZADJ approved / rejected", "S/4 letter with credit amount", "Request Letter; amount from the S/4 posting"],
+    ["OM08", "Water-quality response / sample result", "ZWQL milestone", "E-mail or letter with regulatory text", "E-mail template (if allowed) or S/4 letter; ZREG note keeps the evidence"],
+    ["OM09", "Formal complaint response", "ZCMP approved response", "Signed letter (PDF)", "S/4 letter, or SC V2 form template if drafted in SC V2"],
+    ["OM10", "Approval request", "Approval step", "Approval e-mail", "Approval request / response templates"],
+    ["OM11", "Bill copy on request", "Customer request", "Invoice PDF by e-mail", "Get Invoices PDF + attach to e-mail from the case"],
+    ["OM12", "Main-break notice", "ZINC parent incident", "E-mail to child-case customers", "E-mail template; mass sending to decide (no campaign tool in scope)"],
+    ["OM13", "Case file for regulator / council", "On request", "PDF case summary", "SC V2 form template (if a case form exists) or export"],
+], [0.5, 1.3, 1.4, 1.6, 2.2], size=6.2)
+D.h("4.5.2 Configuration", 3)
+D.body("A. SC V2 e-mail templates", "Setup:")
+D.table(["#", "Where", "What to do"], [
+    ["A1", f"{AS} Data Administration › MIME Types", "Allow text/html (prerequisite for HTML templates)"],
+    ["A2", f"{AS} Email Templates", "Branding template (header, footer, colours); response / workflow templates per use case – upload HTML layout, placeholders (case ID, customer name, subject), language variants (English; Spanish if required)"],
+    ["A3", "Email Templates › Business Restrictions", "Restrict team-specific templates by org unit"],
+    ["A4", f"{AS} Business Flow › Autoflow / Scheduled Autoflow", "Case: condition (status, case type, channel) → action Send e-mail with template and recipient (case contact) – OM01–OM04"],
+    ["A5", f"{AS} Email › Channels", "Outbound sender address per mailbox (e.g. customerservice@), aligned with inbound channels (4.3)"],
+], [0.4, 2.0, 4.6], size=6.6)
+D.body("B. S/4HANA letters triggered from SC V2 (SC-X01)", "Setup:")
+D.table(["#", "Where", "What to do"], [
+    ["B1", f"{AS} Extensibility › Custom Services", "Custom service 'Request Letter': letter type, case ID, contract account, business partner, free text"],
+    ["B2", "Case types ZMOV, ZPAY, ZADJ, ZCMP, ZWQL", "Button or case-flow step 'Request letter'"],
+    ["B3", "Integration Suite – package 'NNWW SCv2 Extensions'", "iFlow → S/4 correspondence / print workbench with the letter form per type"],
+    ["B4", "Return path", "Status and optional PDF link written back to the case (note / attachment) and timeline"],
+    ["B5", "Letter catalogue (BPD-08)", "One row per CSR letter: trigger, case type, S/4 form, channel (print / e-mail), approval"],
+], [0.4, 2.4, 4.2], size=6.6)
+D.body("C. SC V2 Output Management (minimal)", "Setup:")
+D.table(["#", "Where", "What to do"], [
+    ["C1", f"{AS} Output Management › Maintain Main Template", "Logo (≤40 × 20 mm), sender address, header divider, up to 4 footer blocks (phone, website, hours); Is Default on; org-unit variants only if needed (search runs up the org hierarchy, then default)"],
+    ["C2", f"{AS} Output Management › Maintain Form Template", "Only if a case summary PDF is required: copy the SAP template, edit in Adobe LiveCycle Designer (.xdp, SAP Note 2187332), language variant, publish; used templates cannot be deleted"],
+    ["C3", f"{AS} Output Management › Select Form Template", "Rule for entity Case (first match wins; blank parameter = any)"],
+    ["C4", f"{AS} Users and Control › Business Roles", "Output Management service for administrators only"],
+], [0.4, 2.2, 4.4], size=6.6)
+D.h("4.5.3 Decisions and tests", 3)
+D.table(["Decision", "Where decided"], [
+    ["Which of the 13 CSR letters stay; per letter print or e-mail and approval", "BPD-08 (08.1)"],
+    ["Branding and template standards; languages", "BPD-08 (08.2)"],
+    ["Which correspondence history agents must see", "BPD-08 (08.3)"],
+    ["Customer e-mails automatic (autoflow) or agent-triggered only", "BPD-03 / BPD-08"],
+    ["Main-break notices from SC V2, the outage tool or the portal", "BPD-06 (main breaks) / BPD-08"],
+], [4.6, 2.4], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["OT-1", "E-mail to a shared mailbox creates a case", "Acknowledgement e-mail with case ID (OM01)"],
+    ["OT-2", "Complete a case for a customer with language Spanish (if used)", "Resolution e-mail in the customer's language (OM02)"],
+    ["OT-3", "Request letter from a ZMOV case", "S/4 letter produced; status (and PDF) back on the case (OM05)"],
+    ["OT-4", "Customer asks for a bill copy", "Invoice PDF retrieved and attached to an e-mail (OM11)"],
+    ["OT-5", "Generate a case PDF (if a form template is used)", "Main template logo, address and footer appear"],
+    ["OT-6", "Agent of another team opens the template list", "Restricted templates not offered"],
+], [0.6, 3.0, 3.4], size=6.6)
+
 # ================================================================ 6 case management
 D.page_break()
 D.h("5. Case Management", 1)
@@ -446,6 +515,35 @@ D.table(["Test", "Steps", "Expected"], [
     ["RE-3", "Change the employee in a rule, create a new case", "New case to the new employee; existing cases unchanged"],
     ["RE-4", "Sign in as the named employee", "Case in My Cases"],
 ], [0.6, 3.0, 3.4], size=6.6)
+
+D.h("5.0.0C Worked example – case auto creation monitoring (e-mail to case)", 3)
+D.body("Case Auto Creation Monitoring is the error log for e-mail to case: when an e-mail reaches an inbound channel and no case can be created, an entry with the exception message and status Open is written. After fixing the cause, Reprocess sets the entry to Reprocessed; if the case is then created it appears normally, otherwise a new Open entry is logged (Solution Guide §19.3.5). It covers e-mail to case only – not integration messages, events or data imports. A failed entry is a customer e-mail with no case, no SLA and no owner, visible only on this screen.")
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", f"{AS} Cases › Case Auto Creation Monitoring", "Filter status Open; open the entry and read the exception message", "Pin the screen for the supervisor"],
+    ["2", f"{AS} Email › Channels (or the setting named in the message)", "Fix the cause (table below)", "Channel per shared mailbox: customerservice@, billing@, collections@, waterquality@, backflow@"],
+    ["3", "Case Auto Creation Monitoring", "Reprocess the entry", "Reprocessed + case created, or a new Open entry with the next reason"],
+    ["4", "Cases", "Check the new case: case type, team, service level, customer", "Agent informs the customer if the delay was long"],
+], [0.3, 2.0, 2.6, 2.1], size=6.4)
+D.body("SAP does not list failure reasons; these are the usual causes to look for in the exception message:", "Typical causes:")
+D.table(["Cause", "Fix"], [
+    ["Channel inactive, or its case type inactive or changed", "Activate the channel / case type; check the case type set on the channel"],
+    ["A field mandatory for the case type is not filled from an e-mail (mandatory-field or dynamic property rule)", "Limit the rule to agent-created cases, or default the value on the channel"],
+    ["No customer determined and no default account on the channel", "Maintain the channel's default account"],
+    ["Attachment too large or MIME type not allowed", "Attachment configuration / MIME types (section 4.4)"],
+    ["Category, routing or service level rule error after a change", "Correct the rule (5.0.0, 5.0.0A), then reprocess"],
+], [3.4, 3.6], size=6.6)
+D.table(["When", "Routine", "Owner"], [
+    ["Daily (operations)", "Check Open entries; target zero at end of day", "Supervisor checks; SCv2 admin fixes channel / rule causes"],
+    ["Cutover day (mailbox switch from CRM)", "Hourly check from the moment the forwarding is switched; test e-mail to every mailbox first", "Hypercare lead + SCv2 admin"],
+    ["Hypercare", "Open-entry count on the hypercare board (analytics AN27) and in the daily stand-up", "Hypercare lead"],
+    ["After any change to case types, mandatory fields or channels", "Test e-mail to each affected mailbox; nothing logged", "SCv2 admin"],
+], [1.8, 3.4, 1.8], size=6.6)
+D.table(["Test", "Steps", "Expected"], [
+    ["AC-1", "Send a test e-mail to each shared mailbox", "Case created with the right case type, team and service level; no log entry"],
+    ["AC-2", "Deactivate a test channel's case type (or make a field mandatory) and send an e-mail", "Entry with status Open and a readable exception message"],
+    ["AC-3", "Fix the cause and Reprocess", "Status Reprocessed; case created"],
+    ["AC-4", "Reprocess without fixing", "New Open entry logged"],
+], [0.6, 3.2, 3.2], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
