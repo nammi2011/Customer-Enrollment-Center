@@ -128,6 +128,7 @@ table(["Check", "Where", "What breaks the estimate"], [
     ["Register setup", "Device and installation register data", "A register with no periodic consumption or estimation basis, flagged as not needing reads, or not billing-relevant"],
     ["Device changes", "Device history", "Meter replaced or removed close to the move-out date, so registers differ before and after"],
     ["Duplicate readings", "EL31", "A reading already exists on the move-out date with another reading reason"],
+    ["Rate determination (known cause)", "EL28; installation (ES32) and the register rate data in the installation structure", "The register's rate type has no rate determination entry for the installation's rate category (valid from the installation date), so S/4 finds no rate or estimation basis. Usually shown together with 'Rate determination for rate type <X> of rate category <Y> does not exist' – the same message appears on Create Meter Reading › Estimate in SC V2. Owner: IS-U billing team"],
 ], [1.3, 1.9, 3.3])
 
 para("Step 3 – If it fails only from SC V2: move-out request checks", "Heading 3")
@@ -156,6 +157,7 @@ table(["Finding", "Fix"], [
                                           "If the request itself is built wrongly by the standard integration, it is an SAP defect: search SAP notes and raise an incident on CEC-CRM-UTIL with both parameter sets"],
     ["Reason code", "Map the move-out final reading reason in the SC V2 – S/4HANA code list mapping (report ISU_C4C_V2_CODE_LIST_MAPPING and Integration Suite value mapping), and allow it for estimation in S/4HANA meter reading configuration"],
     ["Register or device", "Correct the register settings or the device record, then re-replicate the premise and device to SC V2"],
+    ["Rate determination missing", "S/4: maintain rate determination for rate category + rate type (valid from the installation date), or correct the register rate type in the installation structure. Reproduce the estimate in S/4 (EL28) before retesting the move-out in SC V2"],
 ], [1.8, 4.7])
 
 para("Workaround", "Heading 3")
@@ -177,6 +179,7 @@ bullets(["Where it fails: SC V2 demo tenant, NNWW sandbox, or S/4HANA directly",
 para("Case log", "Heading 3")
 table(["Date", "Observed", "Status", "Next"], [
     ["Dec 10, 2026", "Error on SC V2 move-out; the same move-out works in EC55", "Open – cause in the move-out request (step 3)", "Capture the request and compare parameters with EC55 (step 4)"],
+    ["Dec 10, 2026", "Known cause added from Integration Guide v1.13 §13.1: missing rate determination for the register's rate type (step 2)", "To check", "Check the full message text for 'Rate determination for rate type … does not exist'; test the estimate in EL28 for the device. If EC55 really estimated without an entered reading, this cause is less likely and step 3 stays the lead"],
 ], [1.0, 2.2, 1.6, 1.7])
 
 para("Still to add", "Heading 2")
