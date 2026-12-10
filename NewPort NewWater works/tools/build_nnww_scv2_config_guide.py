@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -204,7 +204,7 @@ D.table(["Note type", "Use", "Assigned to", "Internal", "Updatable By", "Deletab
     ["ZREG Regulatory", "Water-quality, LCRR, backflow and formal-complaint evidence", "Case", "Yes", "Self (Update Latest Only)", "None", "–"],
     ["ZMIG Migrated note", "CRM 7.0 history loaded by data migration (step A4a)", "Phone Call, Email, Task, Case (+ Account, Individual Customer if in scope)", "Yes", "None", "None", "–"],
 ], [1.2, 1.7, 1.6, 0.5, 0.9, 0.6, 0.5], size=6.6)
-D.body("Note templates (Cases only; proposal – confirm per case type in the BPD-03 / BPD-04 / BPD-05 / BPD-07 workshops). Templates give a consistent free-text narrative; structured facts stay in the case intake forms, so the agent is not asked twice:", "Templates:")
+D.body("Note templates (Cases only; proposal – confirm per case type in the BPD-03 / BPD-04 / BPD-05 / BPD-07 workshops). Upload files NT01–NT07 from the project folder Solution Design / Service Cloud / Note Templates (Template Type Response Template, Object Type Case, Channel Type Note; Documents tab). Templates give a consistent free-text narrative; structured facts stay in the case intake forms, so the agent is not asked twice:", "Templates:")
 D.table(["Template", "Case type", "Note type", "Sections / placeholders"], [
     ["Identity verification", "All", "ZINT", "Caller, relationship to account, verification method, result"],
     ["High-bill investigation summary", "Billing inquiry", "ZRES", "Period, usage vs prior year, AMI hourly finding, leak indication, outcome"],
@@ -214,6 +214,86 @@ D.table(["Template", "Case type", "Note type", "Sections / placeholders"], [
     ["Disconnection-hold decision", "ZCOL", "ZINT", "Hold reason (medical, weather, dispute), evidence, end date, approver"],
     ["Move details confirmed", "ZMOV", "ZRES", "Move date, premise, final-read method, deposit, order created"],
 ], [1.6, 1.0, 0.7, 3.7], size=6.6)
+
+D.h("4.4.1 Note type assignment per business service", 3)
+D.body("A note type is only offered to agents on the objects (business services) it is assigned to. Each business service already carries SAP's standard types – for example Service Order has S007 Internal Memo and S008 Customer Memo – and the client's Z types are added next to them. Seen in the tenant on 10 Dec 2026: Account, Service Order, Individual Customer, Contact, Product, Competitor Product, Phone Call, Chat, In-Person Interaction, Letter Interaction, Competitor, Change Project, Return Order (the list continues when scrolled: Case, Email, Task and others).", "How it works:")
+D.table(["#", "Step", "Detail"], [
+    ["1", "Open the screen", f"{AS} Data Administration › Note Types Assignment"],
+    ["2", "Select the business service", "Left pane, e.g. Case. The right pane shows Assigned Note Types (standard and custom) and the Changes tab"],
+    ["3", "Add the custom type", "+ › choose the Z type (it must exist in Note Types first)"],
+    ["4", "Set the rules", "Enabled; Internal; Updatable By (All / Self / None); Update Latest Only; Deletable By (All / Self / None); Delete Latest Only; Max Count – scroll the table right to see all columns"],
+    ["5", "Accept and repeat", "Accept (✓) per row; repeat for every business service in the matrix below"],
+    ["6", "Standard types", "Leave SAP's standard types as they are where integration or reports use them. Where only Z types should be used, switch the standard type's Enabled off before go-live – a type cannot be unassigned once a note exists"],
+    ["7", "Check", "Open a record of that object as an agent: only the expected types are offered in the note editor"],
+], [0.3, 1.6, 5.1], size=6.8)
+D.body("Assignment matrix (proposal – Y = assign; blank = do not assign):", "Matrix:")
+D.table(["Business service", "ZCST", "ZINT", "ZRES", "ZFLD", "ZREG", "ZMIG", "Standard types / remarks"], [
+    ["Case", "Y", "Y", "Y (max 1)", "Y", "Y", "Y", "Main object for notes; templates are available here only"],
+    ["Account", "Y", "Y", "", "", "", "Y*", "Commercial customers; *only if customer-level CRM notes are migrated (Q 01.14)"],
+    ["Individual Customer", "Y", "Y", "", "", "", "Y*", "Residential customers; *as for Account"],
+    ["Phone Call", "Y", "Y", "", "", "", "Y", "Migrated call history and live calls"],
+    ["Email", "", "Y", "", "", "", "Y", "Migrated e-mail history; the e-mail body itself is not a note"],
+    ["Task", "", "Y", "", "", "", "Y", "Migrated follow-ups and live tasks"],
+    ["In-Person Interaction / Letter Interaction", "Y", "Y", "", "", "", "Y*", "*only if ZMIG_CHANNEL maps walk-ins or letters to these objects"],
+    ["Service Order", "", "", "", "", "", "", "Keep standard S007 Internal Memo / S008 Customer Memo; check how the S/4HANA service order integration transfers texts before adding Z types"],
+    ["Contact", "", "", "", "", "", "", "Keep standard types; contact persons rarely need notes"],
+    ["Product, Competitor, Competitor Product, Change Project, Return Order, Chat", "", "", "", "", "", "", "Not used for notes – leave as delivered"],
+], [1.8, 0.45, 0.45, 0.6, 0.45, 0.45, 0.45, 2.35], size=6.4)
+
+D.h("4.4.2 UAT scenarios – notes", 3)
+D.body("Run with the business roles of the agent, back-office user, supervisor and auditor. Pass when every expected result holds.")
+D.table(["#", "Scenario", "Steps", "Expected result"], [
+    ["N01", "High-bill call", "Create billing inquiry case › add ZCST customer statement › add ZINT AMI finding › close with ZRES using the High-bill investigation template", "Template fills the case data; ZINT is marked internal; case closes with one resolution note"],
+    ["N02", "Second resolution blocked", "On the same case try to add a second ZRES", "Blocked by Max Count 1"],
+    ["N03", "Edit and delete rules", "Agent edits own latest ZRES; tries an older own note; another agent tries to edit it; anyone tries to delete it", "Only the author's latest note is editable; no delete option for anyone"],
+    ["N04", "Leak adjustment approval", "ZADJ case › ZINT with Adjustment justification template › send for approval", "Approver sees type, policy limit, amount, evidence and approver in one note"],
+    ["N05", "Field finding", "Complete a turn-on order (Clevest / S/4) › open the case", "ZFLD note present (by integration or back office per decision); not editable"],
+    ["N06", "Water-quality complaint", "ZWQL case › ZREG with Water-quality complaint template", "Note saved; cannot be deleted; visible to Water Quality team"],
+    ["N07", "Disconnection hold", "ZCOL case › ZINT with Disconnection-hold decision template; a second agent opens the account next day", "Second agent sees reason, evidence, end date and approver"],
+    ["N08", "Migrated history", "Open a migrated customer › timeline › CRM call note", "ZMIG note with '[CRM <text ID> <description>]' first line; read-only for every role"],
+    ["N09", "Identity verification", "Start a call › ZINT with Identity verification template", "Caller, method and result recorded before account details are given"],
+    ["N10", "Move confirmed", "ZMOV case › ZRES with Move details confirmed template", "Move date, premise, final-read method, deposit and order recorded"],
+    ["N11", "Right types per object", "Open the note editor on Case, Account, Phone Call, Email, Task and Service Order", "Only the types in the matrix (4.4.1) are offered; disabled standard types do not appear"],
+    ["N12", "Internal vs customer-facing", "Add ZINT and ZCST on a case; check any customer-facing output (SEW portal, letters, e-mail) that shows notes", "ZINT never appears outside SC V2; ZCST appears only where agreed"],
+    ["N13", "Template access", "Agent of another org unit opens the template list", "Restricted templates are not offered; unrestricted ones are"],
+    ["N14", "No sensitive data", "Spot-check 20 UAT notes", "No card numbers, full SSNs or medical details in note text – documents attached with the right attachment type instead"],
+], [0.4, 1.3, 2.9, 2.4], size=6.4)
+
+D.h("4.4.2A Where note templates are 'assigned'", 3)
+D.body("In the standard a note template is not assigned to a note type or to a case type – the agent picks it while writing a case note (Solution Guide §42.7–42.8). Four settings decide who sees it and where:")
+D.table(["Control", "Where", "Effect"], [
+    ["Object Type / Channel Type", f"{AS} Data Administration › Note Templates › General Information (Case / Note)", "Template is offered in case notes"],
+    ["Business Restrictions", "Note Templates › template › Business Restrictions › Organizational Units › search and add", "Only agents of the selected org units see it; with no unit added, everyone sees it – the only real 'assignment'"],
+    ["Business role", f"{AS} Users and Control › Business Roles", "sap.crm.templateservice.uiapp.template for agents, …templateAdmin for admins – without it there is no Add Template icon"],
+    ["Feature Activation Hub", f"{AS} System Preferences › Feature Activation Hub", "Note Templates switched on"],
+], [1.4, 2.8, 2.8], size=6.6)
+D.body("Not in the standard: picking a note type (e.g. ZRES) does not filter the template list, and a case type (e.g. ZADJ) does not limit which templates appear. Steer it instead with:", "Limits:")
+D.table(["Technique", "How", "Proposal"], [
+    ["Restrict by team", "Business Restrictions per template", "NT04 Water quality → Water Quality unit; NT03 Adjustment and NT06 Disconnection hold → Billing / Collections back office; NT02, NT05, NT07 → Customer Service and back office; NT01 Identity verification → no restriction"],
+    ["Naming convention", "Template Name = '<case type> – <purpose> (<note type>)'", "e.g. 'ZADJ – Adjustment justification (ZINT)', 'ZWQL – Water-quality complaint (ZREG)', 'ALL – Identity verification (ZINT)'"],
+    ["Point to it in the case flow", "To-Do step text in the case type", "ZADJ step 'Check policy and history': 'Add an internal note with template ZADJ – Adjustment justification'"],
+], [1.4, 2.0, 3.6], size=6.6)
+D.body("If a later release offers a field that links a template to a note type or case type, record it here and use it instead of the naming convention.")
+
+D.h("4.4.3 End-to-end test – case creation, assignment, notes and templates", 3)
+D.body("Run in the test tenant with fictitious data (e.g. 'Test Customer Notes 01'). Steps 1–4 are set up once; steps 5–9 are the test itself and cover UAT scenarios N01, N02, N03, N09 and N11.")
+D.table(["Step", "Where", "What to do", "Check"], [
+    ["1 Note types", f"{AS} Data Administration › Note Types", "+ in User-Defined Note Types: ZCST, ZINT, ZRES, ZREG (ZFLD and ZMIG later); ✓ per row", "Codes start with Z, 2–4 characters; try in the test tenant first – used types cannot be deleted"],
+    ["2 Assign to Case", f"{AS} Data Administration › Note Types Assignment › Case", "+ per type with the rules of 4.4 (ZRES Max Count 1; Deletable By None for all); scroll the row right for all columns; ✓", "Leave SAP's standard types until the client decides"],
+    ["3 Switch on templates", f"{AS} Feature Activation Hub; Users and Control › Business Roles", "Activate Note Templates (irreversible); add sap.crm.templateservice.uiapp.template (agent role) and …templateAdmin (admin role); sign out and in", "Add Template icon appears in the case note editor"],
+    ["4 Upload templates", f"{AS} Data Administration › Note Templates", "+ › name › Response Template / Case / Note › Documents › Upload NT01–NT07 › Viewer › Placeholder › Save", "Placeholder tab lists displayId and subject; otherwise correct the title line in the HTML"],
+    ["5 Create a case", "Cases › + (or Create › Case on the customer)", "Case type (e.g. ZBIL, ZADJ, ZWQL), test customer, subject 'Test – high bill November', priority, category, contract account / premise if shown › Save", "Case ID created; status Open"],
+    ["6 Assign", "Case › Processor / Assigned To; Service Team", "Assign to Me or to a test agent; or check that routing (Cases › Case Routing to Team) placed it in the expected team", "Case in the assignee's worklist; status Open / In Process"],
+    ["7 Notes with templates", "Case › Notes › +", "Pick the note type first (ZINT) › Add Template › Identity verification › overwrite the hints › Save; add ZCST and ZINT free text; add ZRES with High-bill investigation summary", "Template text fills in, with case ID and subject in the title"],
+    ["8 Rules", "Same case; second test agent", "Second ZRES; edit latest vs older own note; second agent edits your note; try delete; look at ZINT / ZREG; open notes on Service Order; agent role without the template app", "Refused / allowed / not allowed / no delete / marked internal / Z types not offered / no Add Template icon"],
+    ["9 Close and record", "Case › status Completed / Closed", "Close the case; record pass / fail with screenshots against N01–N14 (4.4.2)", "ZRES still present and read-only"],
+], [1.1, 1.6, 2.6, 1.7], size=6.4)
+D.table(["Problem", "Likely cause", "Fix"], [
+    ["Note type not offered", "Not assigned to Case or Enabled off", "Step 2"],
+    ["No Add Template icon", "Template app missing from the role or Feature Activation Hub not on", "Step 3, then sign out and in"],
+    ["Template not offered", "Business Restrictions limit it to another org unit", "Clear the restriction or add the unit"],
+    ["Title shows {{displayId}}", "Placeholder name differs in the tenant", "Use the name from the Placeholder tab and re-upload"],
+], [1.6, 2.7, 2.7], size=6.6)
 
 # ================================================================ 6 case management
 D.page_break()
@@ -250,6 +330,42 @@ kv(["Case type", "Schema", "Service level", "Catalog", "Key flow features"], [
     ["ZINC Main break", "ZF", "SL-URG", "Metering & Field", "Parent–child; mass e-mail"],
     ["ZBPM Back-office exception", "ZA", "SL-STD", "Billing & Payments", "Created by S/4 event (SC-I04)"],
 ], [1.9, 0.6, 1.1, 1.3, 2.1], size=7.2)
+D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
+D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
+D.table(["#", "Where", "What to do", "Value / note"], [
+    ["1", f"{AS} Service Catalogs › Catalog Definition", "Open or create catalog Billing & Payments (Name, ID, Description) › select the entities it is used for", "Entities: Case (add Email / Phone Call if agents categorise those too)"],
+    ["2", "Same catalog", "Add Parent Category 'Adjustments' › Add Subcategory per reason (Name, ID, Description) › Save", "IDs are permanent – agree them first; up to 4 levels; proposal in the table below"],
+    ["3", "Same catalog", "Activate the catalog (header) and the categories", "Deactivation is irreversible – a deactivated category cannot be re-activated"],
+    ["4", f"{AS} Cases › Status Dictionary Entries; Status Schemas", "Check Z3 Pending Approval exists and schema ZA contains it", "Schema ZA: Open, In Process, Z3, Customer Action, Completed, Closed"],
+    ["5", f"{AS} Cases › Case Types", "Select the active Sample Case Type › Action › Copy to New Case Type › code ZADJ, description 'Adjustment / credit', business units › Create", "Code starts with Z, ≤4 characters, no spaces"],
+    ["6", "ZADJ › General Settings", "Status schema ZA; number range (View/edit number range table); select catalog Billing & Payments – now, while draft", "Catalog cannot be added after activation"],
+    ["7", "ZADJ › Case Flow", "Phases and steps (next table); add preconditions where a step needs data first", "Steps: To-Do, Input, Approval, Autoflow, Mashup, Assignment"],
+    ["8", "ZADJ › Relationship Settings", "Completion mechanism for main and subcases (ZADJ is often a subcase of ZHBL)", "Parent ZHBL completes after ZADJ"],
+    ["9", "ZADJ › Additional Features / Feature Settings", "Business document if needed; enable features used (notes, attachments, forms)", "Leak-adjustment request form (section 5.1)"],
+    ["10", "ZADJ", "Save › Close (draft) for review, then Activate", "Active version used for new cases"],
+    ["11", f"{AS} Cases › Service Level Determination; Case Routing to Team", "Rule: case type ZADJ (× category × priority) → SL-FIN; route to Billing back office", "Service level SL-FIN"],
+    ["12", f"{AS} Business Flow › Approval", "Approval on ZADJ by amount band (e.g. ≤ $100 team lead, > $100 billing supervisor – values per BPD-04)", "Parallel only, ≤10 steps / approvers"],
+    ["13", f"{AS} Extensibility › Page Layouts / Forms determination", "Mandatory fields for ZADJ; leak-adjustment form determined for category Adjustments › Leak", "Per Case Intake Forms guide"],
+    ["14", "Test", "Create a ZADJ case for a test customer › pick category › run the flow › request approval › approve › complete", "Category list shows only Billing & Payments; SLA SL-FIN; approval reaches the approver; Z3 while pending"],
+], [0.3, 1.8, 2.9, 2.0], size=6.4)
+D.table(["Category ID (proposal)", "Name", "Level", "Use"], [
+    ["BP_ADJ", "Adjustments", "1", "Parent – not selectable alone if the case type requires a leaf"],
+    ["BP_ADJ_LEAK", "Leak adjustment", "2", "Customer-side leak repaired; policy share of excess usage"],
+    ["BP_ADJ_FROZEN", "Frozen / burst pipe", "2", "Weather-related burst"],
+    ["BP_ADJ_XMTR", "Cross-meter / wrong premise", "2", "Meter linked to the wrong premise; rebill both"],
+    ["BP_ADJ_EST", "Estimated read correction", "2", "Estimate replaced by actual read"],
+    ["BP_ADJ_FEE", "Fee waiver", "2", "Late, reconnect or NSF fee waived"],
+    ["BP_ADJ_COURT", "Courtesy credit", "2", "Goodwill credit within the agent limit"],
+], [1.6, 1.6, 0.5, 3.3], size=6.6)
+D.table(["Phase", "Step", "Type", "Detail"], [
+    ["Intake", "Capture adjustment request", "Input", "Category, period, amount requested, contract account; leak-adjustment form for BP_ADJ_LEAK"],
+    ["Intake", "Evidence received", "To-Do (mandatory)", "Plumber invoice / photos attached (attachment type ZPHO); precondition: attachment present"],
+    ["Review", "Check policy and history", "To-Do (mandatory)", "Adjustments in last 12 months; ZINT note with the Adjustment justification template (NT03)"],
+    ["Review", "Approval", "Approval", "By amount band; status Z3 while pending"],
+    ["Post", "Post credit in S/4HANA", "To-Do / Mashup", "Back office posts in S/4 (FI-CA); reference in the case"],
+    ["Close", "Inform customer", "Autoflow", "Resolution e-mail; ZRES note"],
+], [0.9, 1.7, 1.2, 3.2], size=6.6)
+
 D.h("5.1 Business flow, approvals, forms and alerts", 2)
 steps([
     ("Autoflow", f"{AS} Business Flow › Autoflow (≤50 rules / entity)", "Case: SLA breach → supervisor notification; completed → resolution e-mail; category change → re-route. Service Order: status change → update case status (Z2 / Z5) and customer e-mail", "SG 557–563"),
@@ -447,8 +563,52 @@ ai_table("Open Decisions", [0.4, 4.8, 1.8])
 D.h("10.12 Analytics configuration", 2)
 steps([
     ("SAC single sign-on", f"{AS} Analytics › SSO Configuration for SAP Analytics Cloud", "Onboard SAC tenant; two IAS SAML applications; link IdP", "SG 731–734"),
-    ("Stories", "Analytics › Design Stories / Standard Stories", "Copy SAP_Case Insights, Agents Performance, Case Escalation, SLA Compliance; publish to supervisor role", "SG 734–745"),
+    ("Roles", f"{AS} Users and Control › Business Roles", "Designers (analyst, supervisor lead): sap.crm.service.analyticsBusinessUserStoriesService + app …anaStoryBusinessUser. Viewers (supervisors, managers): sap.crm.service.analyticsUserStoriesService + its app", "SG 734–738"),
+    ("Stories", "Analytics › Design Stories / Standard Stories", "Copy SAP_Case Insights, Agents Performance, Case Escalation, SLA Compliance (never edit the SAP_ originals – overwritten on update); publish to supervisor role", "SG 734–745"),
+    ("Custom stories", f"{AS} Analytics › Design Stories › New", "Query Designer: drag a standard analytical model, add related models and extension fields; use the Counter field for counts; build the go-live stories in the table below", "SG 734–736"),
+    ("Per tenant", "Each tenant", "Stories are not carried by tenant copy or transport (planned feature) – rebuild or re-save in PRD; list them in the cutover checklist", "SG 730"),
 ])
+D.body("Scope: embedded SAP Analytics Cloud on SC V2 data only – standard analytical models (cases, interactions, e-mails, phone calls, tasks, accounts …) and extension fields. Not available (Jan 2026): S/4HANA or other source data, home-page tiles, hierarchies, currency / unit conversion, multi-select code-list values, relative date selection, reuse of models across stories, ID-based sorting.", "Scope and limits:")
+D.table(["Story (go-live set)", "Base", "Content", "Users"], [
+    ["Supervisor backlog", "Copy of SAP_Case Insights", "Open, unassigned and escalated cases by case type (ZBIL, ZADJ, ZWQL …), service team, priority, source", "Supervisors (daily)"],
+    ["SLA and regulatory deadlines", "Copy of SAP_SLA Compliance Metrics", "Cases past initial response / resolution / completion due; filter ZWQL, ZCMP, ZBKF and SL-REG / SL-URG", "Supervisors, Water Quality, Compliance"],
+    ["Agent productivity", "Copy of SAP_Agents Performance Metrics", "Open and closed cases per agent and priority", "Supervisors, CS management"],
+    ["Contact reasons", "Custom (cases + interactions)", "Volume by service category and channel; first-contact proxy = completed same day without subcase", "CS management"],
+    ["Adjustments and approvals", "Custom (cases, extension field amount)", "ZADJ count and amount by category; approval cycle time; ageing in Z3", "Billing, Finance"],
+    ["Hypercare", "Custom (cases, e-mails, notes)", "Daily e-mail-to-case volume, backlog trend, ZMIG note counts for reconciliation R5", "Project, hypercare lead"],
+], [1.4, 1.5, 2.8, 1.3], size=6.6)
+D.table(["KPI outside SC V2 analytics", "Source"], [
+    ["AHT, ACD, abandon rate, telephony service level", "Contact-centre / IVR platform reporting"],
+    ["Bills, payments, consumption, dunning, write-offs", "S/4HANA analytics (Fiori) or the client's BI"],
+    ["Cross-system KPIs (contacts per 1,000 bills, adjustment amount vs cases)", "Extract SC V2 data via APIs into the client's BI / data warehouse – integration item to decide"],
+], [3.2, 3.8], size=6.8)
+
+D.h("10.12.1 Analytics use cases", 3)
+D.body("Use cases that run on SC V2 data only (cases, categories, interactions, e-mails, phone calls, tasks, notes, approvals, service-order links, extension fields). Priority 'Day one' = build for go-live (with the story set above); 'Later' = post-go-live backlog. Confirm in the BPD-03 supervision and analytics workshop (questions 03.20–03.23). Fields marked 'verify' depend on what the standard analytical models expose in the tenant.")
+D.body('1. Contact-centre supervision (daily)', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN01', 'Live backlog board', 'Case: status, case type, priority, service team, processor, escalation flag; Counter', 'Open / unassigned / escalated count by team × case type × priority', 'Supervisors', 'Move agents between queues before SLAs break', 'Day one', 'Routing to teams live; teams = service units'], ['AN02', 'Ageing cases', 'Case: created on, status (incl. Z1, Z3, Z7), case type', 'Open cases in age bands 0–3 / 4–7 / 8–14 / >14 days by status', 'Supervisors, back-office leads', 'Chase stuck cases; find approval / back-office / third-party bottlenecks', 'Day one', 'Z statuses used consistently'], ['AN03', 'Callback commitments', 'Task (or case) with due date and owner', 'Callbacks due today, overdue, completed late', 'Supervisors, agents', 'Keep promised callbacks', 'Later', 'Callback recorded as task with due date'], ['AN04', 'Repeat contacts', 'Case and interactions per account / individual customer, created on', 'Customers with ≥3 cases or interactions in 30 days; top categories for them', 'Supervisors, CS management', 'Supervisor call-back; root-cause fixes', 'Later', 'Interactions linked to the customer'], ['AN05', 'Agent workload and productivity', 'Case: processor, priority, case type, status, completed on', 'Cases opened / completed per agent per day; open by priority', 'Supervisors, CS management', 'Coaching, fair distribution, staffing', 'Day one', 'Agent-level reporting agreed (Q 03.23)']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body('2. Service levels and regulatory compliance', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN06', 'SLA compliance by case type', 'Case: initial response / resolution / completion due and actual, service level, case type', '% within each due date by SL-STD / SL-FIN / SL-FLD / SL-URG / SL-REG', 'CS management, City reporting', 'Report performance; tune service levels', 'Day one', 'Service level determination live'], ['AN07', 'Water-quality and LCRR deadlines', 'Case ZWQL / LCRR category: due dates, status, category', 'Due in 48 h, overdue, closed within regulatory time', 'Water Quality, Compliance', 'No missed regulatory responses; audit evidence', 'Day one', 'SL-REG on regulatory categories'], ['AN08', 'Formal complaints', 'Case ZCMP: source / category (council, regulator, customer), dates', 'Volume by source; time to formal response', 'CS management, City', 'Complaint reporting', 'Later', 'Complaint source as category or extension field'], ['AN09', 'Backflow follow-up', 'Case ZBKF: status, category, due dates', 'Open disputes; overdue follow-ups', 'Cross-Connection Control', 'Keep programme on track', 'Later', 'ZBKF categories agreed']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body('3. Billing, collections and adjustments', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN10', 'High-bill inquiries', 'Case ZHBL with subcases ZADJ / service order; category; created on', 'Weekly volume; share leading to adjustment or meter test', 'Billing, CS management', 'Detect billing / estimation issues early', 'Day one', 'ZHBL–ZADJ relationship used'], ['AN11', 'Adjustments', 'Case ZADJ: category, extension field adjustment amount, status', 'Count and amount by category (leak, frozen, courtesy, fee waiver) and month', 'Billing, Finance', 'Finance control; policy limits; seasonal patterns', 'Day one', "Extension field 'Adjustment amount' on Case"], ['AN12', 'Approval cycle', 'Case ZADJ / ZCOL: time in Z3, approver', 'Request-to-approval time; waiting by approver', 'Billing / Collections supervisors', 'Remove approval delays; adjust amount bands', 'Later', 'Approvals on ZADJ / ZCOL live'], ['AN13', 'Payment arrangements and holds', 'Case ZPAY / ZCOL: category, hold reason and end date (extension fields)', 'Arrangements by type; holds by reason; holds ending in 7 days', 'Credit & Collections', 'Workload; review holds before they expire', 'Later', 'Hold reason / end date fields'], ['AN14', 'Back-office exceptions', 'Case ZBPM (created by S/4 events, SC-I04): category, status', 'Created vs closed; backlog by category', 'Billing back office', 'One view of back-office backlog', 'Later', 'SC-I04 live']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body('4. Field service and operations', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN15', 'Field-related cases', 'Case ZFLD / ZMTR: status Z2 / Z5 with timestamps', 'Time from order created (Z2) to work completed (Z5)', 'Field Services, CS management', "Field responsiveness from the customer's side", 'Later', 'Service-order status autoflow Z2 / Z5'], ['AN16', 'Main breaks', 'Case ZINC parent with child cases; area (premise / extension field); created on', 'Children and contacts per incident, by area and day', 'Field Services, Communications', 'Size customer impact; plan proactive messages', 'Later', 'ZINC parent–child used; area field'], ['AN17', 'AMI-related contacts', 'Case categories for AMI (leak alert, valve, no reads)', 'Volume by AMI category and week', 'Metering & AMI', 'Effect of AMI alerts on contact volume', 'Later', 'AMI categories in the catalog'], ['AN18', 'Move volumes', 'Case ZMOV and move categories; created on', 'Weekly volume; month-end and student-move peaks', 'CS management', 'Staff for peaks', 'Later', 'Move categories agreed']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body('5. Channels and self-service', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN19', 'Contact reasons by channel', 'Case and interactions: category, source / channel', 'Top 20 categories per channel (phone, e-mail, chat, walk-in, portal)', 'CS management', 'Which reasons to move to self-service', 'Day one', 'Catalog agreed (BPD-03)'], ['AN20', 'E-mail to case', 'Case from e-mail: mailbox / channel, first response', 'Volume per shared mailbox; time to first response', 'Supervisors', 'Mailbox staffing; later ML case-type determination', 'Day one', 'Mailbox per case type configured'], ['AN21', 'First-contact resolution proxy', 'Case: created / completed date, subcase flag, reopen', '% completed same day without subcase or reopen', 'CS management', 'Track FCR target; training', 'Later', 'Agreed FCR definition'], ['AN22', 'Self-service failure', "Cases with category 'portal transaction failed'", 'Volume by portal function', 'CS, portal owner', 'Fix portal journeys', 'Later', 'Category for portal failures']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body('6. Quality, knowledge and AI', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN23', 'Note discipline', 'Case with notes: note type ZRES present at closure; template usage', 'Closed cases without ZRES; template use by case type', 'QA, supervisors', 'QA checks; reinforce standards', 'Later', 'Note types live (4.4); notes exposed in the data model – verify'], ['AN24', 'Category accuracy', 'Case change history / category changed after creation', 'Share of cases recategorised, by original category', 'CS management, catalog owner', 'Improve catalog; prepare AI classification', 'Later', 'Change data available in the model – verify'], ['AN25', 'AI adoption', 'Cases with AI summary / drafted e-mail used (if in the data model)', 'Usage by feature and team', 'CS management, AI owner', 'AI value and AI Unit consumption', 'Later', 'AI features live (chapter 10); data availability – verify']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body('7. Project, migration and hypercare', 'Area:')
+D.table(['ID', 'Use case', 'Data (SC V2 models / fields)', 'Measure / breakdown', 'Users', 'Decision supported', 'Priority', 'Prerequisite'], [['AN26', 'Migration reconciliation', 'Phone Call / Email / Task with extension field CRM Reference; ZMIG notes; Original Date', 'Migrated records and notes by month vs CRM extract counts', 'Migration lead, data owner', 'Sign-off of R5 business validation', 'Day one', 'Migration extension fields (A4)'], ['AN27', 'Hypercare board', "Case and e-mail volume; backlog; category 'go-live issue'", 'Daily volume, backlog trend, go-live issues open', 'Project, hypercare lead', 'Steer stabilisation; decide end of hypercare', 'Day one', 'Category or tag for go-live issues'], ['AN28', 'Integration health', 'Aggregated API Statistics (usage statistics)', 'API calls per service; 429 responses', 'Integration support', 'Detect integration overload early', 'Day one', 'Usage statistics data source (SG 44.6)']], [0.45, 0.9, 1.35, 1.25, 0.8, 1.0, 0.5, 0.95], size=6.0)
+D.body("What makes these use cases work:", "Prerequisites:")
+D.table(["#", "Prerequisite", "Why"], [
+    ["1", "Agreed service catalog and case types (BPD-03)", "Most use cases break down by category and case type; change after go-live breaks trends"],
+    ["2", "Extension fields for key values (adjustment amount, hold reason / end date, jurisdiction, area)", "Only fields in the model can be counted or summed"],
+    ["3", "Status discipline (Z1–Z7) and approvals in the flow", "Ageing and bottleneck reports depend on statuses being set"],
+    ["4", "Categories or tags for special events (main break, go-live issue, portal failure)", "Lets incidents and hypercare be measured separately"],
+    ["5", "Agreed KPI definitions (FCR, repeat contact, SLA met)", "Same number in every story and report"],
+    ["6", "Viewer and designer roles; stories rebuilt in PRD", "Stories are not transported (planned feature)"],
+], [0.3, 3.0, 3.7], size=6.6)
+
 ai_screens({"S045", "S046", "S047"}, "analytics configuration")
 
 # ================================================================ 12 go-live
