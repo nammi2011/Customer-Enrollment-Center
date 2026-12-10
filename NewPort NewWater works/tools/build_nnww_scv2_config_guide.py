@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -128,7 +128,7 @@ steps([
 ])
 D.h("2.4 Users, roles and security", 2)
 kv(["Business role (proposal)", "Main services / apps", "Restriction"], [
-    ["Z_CSR – Customer service representative", "Agent Desktop, Customer Hub, Accounts, Individual Customers, Contacts, Cases, Service Orders, Contract Account, Premise, Move Process, Financials, Knowledge Base", "Read all; write own and team cases"],
+    ["Z_CSR – Customer service representative", "Agent Desktop, Customer Hub, Accounts, Individual Customers, Contacts, Cases, Service Orders, Contract Account, Premise, Move Process, Financials, Knowledge Base", "Read and write all cases (decision BPD-12 – see 2.4.1)"],
     ["Z_CSR_SENIOR / Z_SUPERVISOR", "As CSR + approvals, analytics stories, case reassignment", "Org unit: My Service Org"],
     ["Z_BILLING", "Cases, Contract Account, Financials (invoice reversal, manual posting), Premise", "Org unit: Billing"],
     ["Z_COLLECTIONS", "Cases, Contract Account, Financials, Locks, Payment Arrangements, AMI reconnect", "Org unit: Credit & Collections"],
@@ -146,6 +146,74 @@ steps([
     ("Business users", f"{AS} Users and Control › Users › Business Users", "One per employee (unique e-mail); assign roles. Decide on SCIM provisioning before any local users are created", "SG 198–199, 239–241"),
     ("CSRF mode", f"{AS} Users and Control › Settings", "Strict (change to None only if Microsoft Teams integration is adopted)", "SG 239, 753"),
 ])
+
+D.h("2.4.1 Worked example – users, roles and access", 3)
+D.body("Settings › Users and Control (Solution Guide §13) decides who can sign in, how, and what each person can see and change.")
+D.table(["Area", "What it does", "Key rules"], [
+    ["Users", "Business users (people), technical / API users, communication users (one scenario each), initial user (locked after provisioning)", "User validity is separate from employee validity – an employee end date does not end the login; password reset link 60 min"],
+    ["Business roles", "Services (data), apps (screens) and work centres, assigned to users", "All services unrestricted by default; apps control screens, restriction rules control records; with two roles the more permissive wins; copying a role does not copy users"],
+    ["Restriction rules", "Read / write limited by Myself, Employees reporting to me, Specific employees, My service organization, My organizational unit, Specific organizational unit, Territory, Sales data", "'Specific org unit' for customers needs the Trusted Authorization Unit field; rule types per service vary – verify"],
+    ["Technical roles", "Authorisations for API / technical users", "Read unrestricted; write unrestricted or no access"],
+    ["Security policies", "Password rules", "Fallback only when single sign-on is used"],
+    ["IdP configuration", "SAML single sign-on", "Certificate warning 20 days ahead; 'Renew' stops SSO until the IdP is updated – plan as a change"],
+    ["Settings", "CSRF mode; SCIM API for user provisioning", "Strict by default"],
+], [1.4, 2.8, 2.8], size=6.4)
+D.body("Business roles are not transported by change project (SG §51.5) – create them in each tenant before transporting page layouts and assignment rules.", "Transport:")
+D.table(["Topic", "Approach"], [
+    ["Sign-on", "SSO via SAP Cloud Identity federated to the customer directory; password login only for a break-glass admin"],
+    ["Provisioning", "Decide SCIM (automatic joiners / leavers) or manual before any local user is created"],
+    ["Roles", "As 2.4"],
+    ["Data access", "Customers: read for all. Cases: see rule below. Settings, extensibility, integration: admins only"],
+    ["Integration users", "One technical / communication user per system (S/4, Integration Suite, portal, IVR); certificate or OAuth in PRD"],
+    ["Separation of duties", "No CSR or back-office user holds admin; admins use a separate admin user"],
+    ["Audit", "Audit log retention 14 months (4.7); quarterly role review"],
+], [1.6, 5.4], size=6.6)
+D.body("CSR: read and write all cases (a call-back note on a billing case is a write). Back office: read all; write 'My organizational unit' unless working across teams. Supervisors: 'Employees reporting to me' or 'My service organization'. Confidential cases (bankruptcy, legal, medical): standard rules restrict by person, org unit or territory – not by case category – so keep sensitive documents out of SC V2 and record only a flag (4.7, EX05). Verify the rule types the Case service offers.", "Case access rule:")
+D.table(["ID", "Use case", "How"], [
+    ["UC01", "New CSR joins", "Directory group → identity service → SCIM (or admin) creates user with Z_CSR; employee in org unit; SSO on day 1"],
+    ["UC02", "CSR moves to Billing", "Role Z_BILLING and new org unit; routing team follows the org unit; open cases reassigned"],
+    ["UC03", "Employee leaves", "Disabled in the directory → SCIM locks the user; user validity end date; supervisor reassigns open cases"],
+    ["UC04", "Temporary supervisor cover", "Add Z_SUPERVISOR with validity end date; remove afterwards"],
+    ["UC05", "Contractor / temporary staff", "Z_CSR + user validity end date; no Settings access"],
+    ["UC06", "Supervisor sees team workload", "'Employees reporting to me' + analytics viewer role"],
+    ["UC07", "Back office edits only own cases", "Case write 'My organizational unit'"],
+    ["UC08", "Integration S/4 / Integration Suite", "Communication user per system; certificate / OAuth; no business role"],
+    ["UC09", "Identity provider outage", "Break-glass admin with password login and strong policy; credentials held by customer IT"],
+    ["UC10", "SSO certificate renewal", "Renew and update the IdP in one change window"],
+    ["UC11", "Audit: who can approve adjustments", "Role report of approver roles + approval history"],
+    ["UC12", "Quarterly access review", "Export users and roles; managers confirm; remove what is not needed"],
+], [0.5, 2.0, 4.5], size=6.4)
+D.table(["#", "Step", "Note"], [
+    ["1", "Org units, employees, managers (2.3)", "Approvals and 'reporting to me' depend on managers"],
+    ["2", "Identity service: SC V2 application, SAML, subject = e-mail, federation", ""],
+    ["3", "IdP configuration: download metadata, trusted IdP, Active + Default", "Test with one user before disabling password login"],
+    ["4", "Security policy: strong policy for break-glass admin; password login off for others", "Verify per-policy option"],
+    ["5", "SCIM setup or manual user procedure", "Decision first"],
+    ["6", "Business roles: services, apps, restriction rules, activate", "Recreate in TEST and PRD"],
+    ["7", "Technical / communication users per integration", "Integration Guide"],
+    ["8", "Business users: roles; validity dates for temporary staff", ""],
+    ["9", "CSRF Strict", ""],
+    ["10", "Runbook: joiner / mover / leaver, quarterly review, certificate renewal", ""],
+], [0.3, 4.2, 2.5], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["UR-1", "CSR signs in with SSO", "Agent screens; no Settings"],
+    ["UR-2", "CSR adds a note to a billing case", "Allowed (if write-all approved)"],
+    ["UR-3", "Billing user edits a collections case", "Not allowed (restricted write)"],
+    ["UR-4", "Supervisor opens team view", "Team cases and approvals visible"],
+    ["UR-5", "User with two roles", "More permissive access applies – documented"],
+    ["UR-6", "Locked / expired user signs in", "Refused; open cases visible to supervisor"],
+    ["UR-7", "SSO off; break-glass admin signs in", "Password login works"],
+    ["UR-8", "Integration user calls another scenario", "Refused"],
+    ["UR-9", "Compare roles TEST vs PRD", "Identical per checklist"],
+    ["UR-10", "Check audit log", "Logins and configuration changes recorded"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["SCIM or manual provisioning", "BPD-12 / customer IT"],
+    ["Case write access for CSRs: all cases or team only", "BPD-12"],
+    ["Final role list, services and apps", "BPD-12"],
+    ["Break-glass admin holder and control", "BPD-12 / customer IT"],
+    ["Validity rules for temporary staff; quarterly review owner", "BPD-12"],
+], [4.6, 2.4], size=6.6)
 
 # ================================================================ 4 customer model
 D.page_break()
@@ -185,6 +253,35 @@ steps([
     ("Templates", f"{AS} Email › Templates", "Branding (NNWW HTML), signature per employee, acknowledgement, status update, resolution, approval request / response", "SG 588–589, 595–598"),
     ("Monitoring", "Email › Monitor", "Inbound / outbound monitor; reprocess failures", "SG 318, 589–605"),
 ])
+D.h("4.3.1 E-mail – limits, deliverability and use cases", 3)
+D.table(["Topic", "Rule (Solution Guide §36)", "Approach"], [
+    ["Inbound", "Organisation mailboxes auto-forward to the tenant address, preserving sender, message ID and full MIME body", "Server-side forwarding per shared mailbox"],
+    ["Default mail transfer agent", "≤20 channels; rolling 8,000 outbound e-mails per 24 h – above the limit nothing is sent and queued e-mails must be processed manually", "Customer mail server removes both limits – decision"],
+    ["Size", "30 MB per e-mail in and out", "Fits the 25 MB attachment limit (4.7)"],
+    ["Deliverability", "Custom MAIL FROM domain with SPF / DKIM", "Send as the customer domain"],
+    ["DKIM / DMARC failures", "Trusted forwarding domains list", "Add the customer's forwarding domain"],
+    ["BCC", "Inbound BCC to channel can be enabled; outbound BCC address per channel", "Outbound BCC to an archive mailbox if records require it"],
+    ["Access by channel / org unit", "emailService restriction – restricted availability (support ticket)", "Collections mailbox visible to Credit & Collections only"],
+    ["Recipient-language templates", "Restricted availability (support ticket)", "Only if Spanish templates are used"],
+    ["Template access", "templateService restriction by org unit", "Team-specific templates"],
+    ["Monitoring", "Inbound / outbound monitors; reprocess", "Daily check (5.0.0C routine)"],
+], [1.5, 3.0, 2.5], size=6.4)
+D.table(["ID", "Use case", "Setup"], [
+    ["EM01", "Shared mailbox e-mail → case of the mailbox's type", "Channel object Case; case type; auto-forward"],
+    ["EM02", "Customer reply joins the same case", "Case ID in subject; test that replies do not create new cases"],
+    ["EM03", "Collections mailbox visible to Credit & Collections only", "E-mail access restriction (ticket)"],
+    ["EM04", "Agent replies with a template", "Response templates with branding (4.5)"],
+    ["EM05", "Automatic acknowledgement", "Autoflow (OM01)"],
+    ["EM06", "Main-break notice to thousands", "Not via SC V2 above 8,000 / day – outage tool or portal"],
+    ["EM07", "E-mail in spam / bounced", "MAIL FROM domain, SPF / DKIM, outbound monitor"],
+    ["EM08", "Records retention of outbound e-mail", "Outbound BCC to archive mailbox (decision)"],
+], [0.5, 3.0, 3.5], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["ET-1", "E-mail to each mailbox; reply to the acknowledgement", "Case of the right type; reply joins the same case"],
+    ["ET-2", "Collections e-mail opened by a CSR (restriction enabled)", "Not visible"],
+    ["ET-3", "Outbound e-mail to an external test mailbox", "From the customer domain, not in spam; BCC copy if chosen"],
+    ["ET-4", "Force an outbound failure", "Shown in outbound monitor; reprocess works"],
+], [0.6, 3.0, 3.4], size=6.6)
 D.h("4.4 Knowledge base, notes, attachments, library", 2)
 steps([
     ("Knowledge provider", f"{AS} Integration › Communication Configuration › copy 'Knowledge Base Provider: SAP Build Work Zone'", "Work Zone (licensed): SAML trusted IdP + OAuth client in Work Zone; outbound communication system with OAuth 2.0 SAML bearer; API path for KB search", "SG 300–306, 321–327"),
@@ -465,6 +562,56 @@ D.table(["Decision", "Where decided"], [
     ["File size limit and formats (incl. HEIC)", "BPD-12 / customer IT"],
     ["Retention per type; CRM attachments migrated or not", "BPD-12 / migration"],
     ["Audit log retention and exports owner", "BPD-12"],
+], [4.6, 2.4], size=6.6)
+
+D.h("4.8 Tasks, Customer Insights, Business Documents and Surveys", 2)
+D.table(["Area", "What it is", "Scope"], [
+    ["Tasks", "Personal to-dos in Task Manager (My Day / My Planned / My Important) linked to customers and cases", "In scope – call-backs, follow-ups"],
+    ["Customer Insights", "Overview on the account page: key metrics, highlights, timeline", "Limited – open cases, activities, custom highlights; ≤5 custom metrics only if needed"],
+    ["Business Documents", "Generative-AI extraction from attachments / e-mails into structured records on a case", "Not for go-live – phase 2 pilot"],
+    ["Surveys", "Survey design / runtime services and question bank – documented for sales reps", "Out of scope – customer surveys via Feedback (5.0.0F)"],
+], [1.4, 3.3, 2.3], size=6.6)
+D.body("Task Manager: My Day (overdue and today), My Planned (by due date), My Important (urgent / immediate). Fields: subject, account, contact, category (default General Task), priority (default Normal), start / due date (default today), related items (e.g. case), owner, notes, attachments. Users set defaults in User Settings; administrators in general settings. A task is a free-standing reminder, unlike a case To-Do step. The autoflow e-mail action supports tasks.", "Tasks:")
+D.table(["ID", "Use case", "How"], [
+    ["TK01", "Call back with meter-test results", "Phone call 'Callback Required' or task linked to the case with due date"],
+    ["TK02", "Chase a missing document (plumber invoice, lease)", "Task on ZADJ / ZMOV due in 10 days"],
+    ["TK03", "Supervisor quality review", "Task to supervisor, category QA review"],
+    ["TK04", "Back-office follow-up after an S/4 posting", "Task on the case for the next working day"],
+    ["TK05", "Migrated CRM activities", "Task with ZMIG notes (migration A4a)"],
+    ["TK06", "Overdue reminder", "Scheduled autoflow: due date passed, status Open → e-mail owner"],
+], [0.5, 2.6, 3.9], size=6.4)
+D.table(["#", "Step", "Note"], [
+    ["1", "Task categories: Call-back, Document chase, QA review, Follow-up", "Maintenance path not in the guide – verify"],
+    ["2", "Defaults (priority, due date)", "General settings"],
+    ["3", "Note type assignment for Task (4.4.1)", "Includes ZMIG"],
+    ["4", "Roles: Task service and Task Manager app for CSRs, back office, supervisors", ""],
+    ["5", "Optional overdue autoflow (TK06)", "5.0.0E"],
+], [0.3, 4.2, 2.5], size=6.4)
+D.body("Standard key metrics are sales-oriented (leads, opportunities, quotes, credit-limit usage, invoices, purchase orders, contracts, sales orders); only Open Cases and Activities apply. The S/4 integration package covers SD data, not utilities billing or contract accounts. Custom key metrics: ≤5, from a generic Integration Suite iFlow with a fixed JSON response (bar, column, pie, indicator). Custom highlights come from saved advanced filters. Roles: insightsService, insightsHighlightsService, Signal; apps …uiapp.insights and …insightsAdminApp. The guide describes the account details page – verify display for Individual Customers.", "Customer Insights:")
+D.table(["ID", "Metric / highlight", "Source", "Go-live"], [
+    ["CI01", "Open cases (standard)", "SC V2", "Yes"],
+    ["CI02", "Cases last 12 months by type (custom, pie)", "SC V2 via iFlow", "Optional"],
+    ["CI03", "Balance / overdue amount (custom, indicator)", "S/4 FI-CA via iFlow", "Only if add-on tabs are not enough"],
+    ["CI04", "Consumption last 12 months (custom, column)", "S/4 / Sentryx via iFlow", "Only if add-on tabs are not enough"],
+    ["CI05", "Open service orders (custom, indicator)", "S/4 via iFlow", "Optional"],
+    ["CI06", "Highlight: open complaint / escalated case", "Custom highlight (filter)", "Yes"],
+    ["CI07", "Highlight: case waiting on customer", "Custom highlight (filter)", "Yes"],
+], [0.5, 2.8, 1.9, 1.8], size=6.4)
+D.body("Structured header / line-item records on a case filled manually or by generative AI from attachments, e-mails or case text; schemas Invoice, Payment advice, Purchase order or custom; actions call external APIs; enabled per case type; export / import between tenants. SAP caveats: extraction schemas are not covered by SAP support or warranty; the product does not support collection, processing and storage of personal data; generative AI activation and Content Security Policy 'unsafe-eval' required. Phase 2 candidates: BD01 plumber invoice → ZADJ amount / date / vendor; BD02 commercial remittance advice; BD03 backflow test report. Not in go-live scope.", "Business Documents:")
+D.body("Surveys – Design Time / Runtime / Administration and Question Bank are documented for sales representatives; the Service guide has no survey chapter. Customer satisfaction uses Feedback Flow or the case-flow Feedback step (5.0.0F). Internal checklists via Surveys only after go-live, if at all.", "Surveys:")
+D.table(["Test", "Steps", "Expected"], [
+    ["TI-1", "Create a task from a case due today", "In My Day; linked to the case"],
+    ["TI-2", "Leave a task overdue (TK06 active)", "Reminder e-mail to owner"],
+    ["TI-3", "Open an individual customer and an account", "Insights with Open Cases and custom highlights – note where it appears"],
+    ["TI-4", "(If built) custom metric", "iFlow data in the right chart"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Mail server (default or customer); outbound BCC archive", "BPD-12 / customer IT"],
+    ["Support tickets: e-mail restriction by org unit, recipient-language templates", "Build team"],
+    ["Task categories; who uses Task Manager", "BPD-03"],
+    ["Customer Insights: highlights only or custom metrics (which)", "BPD-01 / BPD-03"],
+    ["Business Documents phase 2 pilot (BD01)", "Post go-live roadmap"],
+    ["Surveys out of scope; Feedback step or Feedback Flow", "BPD-08"],
 ], [4.6, 2.4], size=6.6)
 
 # ================================================================ 6 case management
@@ -766,7 +913,7 @@ D.table(["#", "Where", "What to do", "Note"], [
     ["2", f"{AS} Email Templates", "Survey invitation template with survey link and case ID placeholder; branding template (4.5)", ""],
     ["3", f"{AS} Email › Channels", "No-reply or customer-service sender", ""],
     ["4", f"{AS} Business Flow › Feedback Flow › +", "Entity Case; description; subject; template; sender; role-based recipient = case contact; Save; Activate", ""],
-    ["5", "Conditions", "Check in the tenant whether Feedback Flow takes conditions; if not, send the invitation with an autoflow rule (status Completed, case type in list, contact e-mail not null)", "Verify"],
+    ["5", "Conditions", "Use the case-flow Feedback step (channel, template, survey, preconditions) in the case types to be surveyed – this gives per-case-type control (4.8); alternatively an autoflow rule (status Completed, case type in list, contact e-mail not null)", "Verify"],
     ["6", "Qualtrics only", "Connector; feedback visible on the case; low-score follow-up rule", ""],
 ], [0.3, 2.2, 3.4, 1.1], size=6.4)
 D.table(["Test", "Steps", "Expected"], [
