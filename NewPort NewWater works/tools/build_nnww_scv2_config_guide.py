@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -666,6 +666,52 @@ D.table(["Test", "Steps", "Expected"], [
     ["AF-5", "Rule pointing to an inactive template", "Completed with Errors in Rule Logs; retry after the fix"],
     ["AF-6", "Save a case with all rules active", "No noticeable save delay"],
 ], [0.6, 3.0, 3.4], size=6.6)
+
+D.h("5.0.0F Business Flow overview and feedback flow", 3)
+D.body("Settings › Business Flow holds the no-code process automation of SC V2. Scope:", "Overview:")
+D.table(["Item", "What it does", "Scope", "Section"], [
+    ["Autoflow (immediate)", "On create / on update / explicit trigger → e-mail, in-app notification, event", "In scope – acknowledgement, resolution, escalation alert, field-order notice, ZADJ inform customer", "5.0.0E"],
+    ["Scheduled autoflow", "Before / after / on a date → e-mail, notification, field update", "In scope – SLA warning, customer-action reminder, regulatory milestone", "5.0.0E"],
+    ["Approval", "Case approval steps with conditions and approvers", "In scope – ZADJ amount bands, waivers, holds, complaint response, backdated move", "5.0.0D"],
+    ["Feedback Flow", "Survey invitation at a case milestone", "Decision needed – depends on Qualtrics or another survey tool", "below"],
+    ["External approval (Build Process Automation)", "Approval in SAP Build", "Out of scope – no BPA licence", "5.0.0D"],
+    ["Related: Business Alerts (internal / external)", "Banners in the agent workspace", "In scope via S/4 alerts (SC-E03)", "Integration"],
+], [1.6, 2.0, 2.6, 0.8], size=6.4)
+D.body("Feedback Flow (Settings › Business Flow › Feedback Flow; Solution Guide §34.3) sends a survey e-mail when a case reaches a milestone; the response is stored as a Feedback record linked to the case. Only Case is supported. SC V2 sends the invitation only – the survey and the return of answers come from Qualtrics (separate licence). Without Qualtrics the template can link to the customer's own survey tool, but answers stay there unless an integration is built.", "Feedback flow:")
+D.table(["ID", "Use case", "Trigger", "Survey"], [
+    ["FB01", "Post-contact satisfaction", "Case Completed; channel phone / walk-in; ZBIL, ZPAY, ZGEN", "CSAT 1–5, 'issue resolved?', comment"],
+    ["FB02", "Move experience", "ZMOV Completed", "Ease of start / stop service"],
+    ["FB03", "Field visit quality", "ZFLD / service order completed", "Crew on time, problem fixed"],
+    ["FB04", "Complaint closure", "ZCMP Completed (only if upheld / resolved – agree with Customer Service)", "Satisfaction with handling"],
+    ["FB05", "Annual relationship NPS", "Campaign from the survey tool", "Out of SC V2 scope"],
+], [0.5, 1.5, 2.8, 2.2], size=6.4)
+D.table(["Rule", "How"], [
+    ["Exclusions", "No survey for collections / disconnection, water quality, regulatory or deceased-customer cases – restrict by case type and category"],
+    ["Fatigue", "At most one survey per customer per n days – no built-in throttle; survey tool or custom check"],
+    ["Consent", "Only contacts with an e-mail address and survey consent"],
+    ["Results", "Qualtrics: feedback on the case and in analytics, low score creates a follow-up. Otherwise reported from the survey tool"],
+], [1.4, 5.6], size=6.6)
+D.table(["#", "Where", "What to do", "Note"], [
+    ["1", "Decision", "Qualtrics (licence + connector) or the customer's survey tool (link only)", "BPD-08"],
+    ["2", f"{AS} Email Templates", "Survey invitation template with survey link and case ID placeholder; branding template (4.5)", ""],
+    ["3", f"{AS} Email › Channels", "No-reply or customer-service sender", ""],
+    ["4", f"{AS} Business Flow › Feedback Flow › +", "Entity Case; description; subject; template; sender; role-based recipient = case contact; Save; Activate", ""],
+    ["5", "Conditions", "Check in the tenant whether Feedback Flow takes conditions; if not, send the invitation with an autoflow rule (status Completed, case type in list, contact e-mail not null)", "Verify"],
+    ["6", "Qualtrics only", "Connector; feedback visible on the case; low-score follow-up rule", ""],
+], [0.3, 2.2, 3.4, 1.1], size=6.4)
+D.table(["Test", "Steps", "Expected"], [
+    ["FF-1", "Complete a ZBIL phone case", "Survey e-mail to the case contact"],
+    ["FF-2", "Complete a ZCOL case", "No survey"],
+    ["FF-3", "Contact without e-mail address", "Nothing sent; no error on the case"],
+    ["FF-4", "(Qualtrics) answer the survey", "Feedback record on the case; low score triggers a follow-up"],
+    ["FF-5", "Open the link in the e-mail", "Correct survey opens with the case ID"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Surveys today? Tool; Qualtrics planned?", "BPD-08"],
+    ["Case types surveyed and excluded", "BPD-08"],
+    ["Frequency limit and consent rule", "BPD-08 / BPD-01"],
+    ["Who acts on low scores, and how fast", "BPD-08"],
+], [4.6, 2.4], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
