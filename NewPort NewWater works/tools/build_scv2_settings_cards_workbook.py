@@ -160,7 +160,7 @@ CARDS = [
   "5.0.0AA, 8.2"),
  ("D. Master data", "Registered Products", "Registered Products", NO,
   "Meters and devices are IS-U devices in S/4, shown via the utilities premise view.",
-  "–", "Not configured; do not model meters as registered products.", "4.9"),
+  "–", "Not configured; do not model meters as registered products; field hidden on layouts.", "4.9, 5.0.0AB"),
  ("D. Master data", "Installed Bases", "Installed Bases", NO,
   "Installed base hierarchy duplicates IS-U technical master data.",
   "–", "Not configured.", "4.9"),
