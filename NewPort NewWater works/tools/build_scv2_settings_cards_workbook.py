@@ -239,11 +239,11 @@ CARDS = [
   "Walk-in customer reports a leak – interaction ZWLK, then a case.",
   "Types ZWLK Walk-in counter, ZPAY Cashier / kiosk, ZAPT Appointment, ZVID Video call, ZEVT Event (as decided).",
   "4.2.4, 4.9, 4.10"),
- ("F. Activities", "Agent Inbox", None, DEC,
-  "Unified agent work queue (cases, e-mails); generally available in all tenants since October 2026 (What's New), not in the January 2026 Solution Guide.",
-  "Agent works the team queue from one list.",
-  "Decide supervisor / back-office use; configure assignment types and queues per service team aligned with case routing; otherwise use case work lists with saved filters.",
-  "Verify"),
+ ("F. Activities", "Agent Inbox", None, IN,
+  "Personal list of work items assigned to the user (cases, service orders, service quotes, tasks – no e-mails or approvals); generally available in all tenants since October 2026; only items assigned after configuration appear.",
+  "Billing analyst works own cases and follow-up tasks from one list sorted by due date.",
+  "Agent Inbox service in back-office and supervisor roles (CSRs optional); System Settings › Agent Inbox › Assignments: Cases, Tasks, Service Orders on, Service Quotes off; team queues stay in case views; configure before the migration load.",
+  "4.8.3"),
  ("F. Activities", "Visits", "Visits", NO,
   "Sales visit planning (route groups, visit plans); utility field work runs as service orders to S/4 / Clevest.",
   "–", "Not configured; no visit apps in roles; hide 'Create visit' on cases.", "5.0.0AJ, 4.9"),
@@ -347,7 +347,7 @@ VAL = {
  "S320": "Deposit reasons / waiver reasons from S/4", "S321": "AMI ping / reconnect for AMI meters", "S322": "Date threshold, defaults, T&C (sheet 'General & Move')", "S323": "Not used",
 }
 EXTRA = {  # cards not in the v1.19 settings list
- "Agent Inbox": [("Agent Inbox", "Settings › Agent Inbox (admin settings: assignment types)", "Queues per service team if available", "Generally available in all tenants since October 2026 (What's New)")],
+ "Agent Inbox": [("Agent Inbox", "System Settings › Agent Inbox › Assignments", "Cases, Tasks, Service Orders on; Service Quotes off", "Personal list, not team queues; only items assigned after configuration appear (4.8.3)")],
  "Financial Services Delivery": [("Financial Services Delivery", "Settings › Financial Services Delivery", "Not configured", "Industry function for banking / insurance")],
  "Service Contract": [("Service Contract", "Settings › Service Contract", "Not configured", "Entitlement contracts for equipment service")],
 }
