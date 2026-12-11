@@ -35,9 +35,9 @@ PROC, PLAN, ITEMS, sweeks = SP["PROC"], SP["PLAN"], SP["ITEMS"], SP["sweeks"]
 CONS = {c[0]: c for c in WP["CONS"]}
 ROWS = BP["ROWS"]
 E2E, AT = TS["E2E"], TS["AT"]
-OUT = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_by_Sprint_v1.3.docx")
-OUT_Q = os.path.join(SC, "NNWW_SCv2_Business_Questionnaire_Pack_v1.3.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Workshop_Plan_v1.3.xlsx")
+OUT = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Workshop_Plan_by_Sprint_v1.3.docx")
+OUT_Q = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Business_Questionnaire_Pack_v1.3.docx")
+OUT_X = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Workshop_Plan_v1.3.xlsx")
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 SLOTS = [("AM", "09:00"), ("PM", "13:30")]

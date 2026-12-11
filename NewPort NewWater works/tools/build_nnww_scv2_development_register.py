@@ -16,8 +16,8 @@ import nnww_scv2_alignment as A
 
 ROOT = os.path.dirname(HERE)
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
-OUT = os.path.join(SC, "NNWW_SCv2_Development_Register_v1.0.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Development_Build_Tracker_v1.2.xlsx")
+OUT = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Development_Register_v1.0.docx")
+OUT_X = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Development_Build_Tracker_v1.2.xlsx")
 DATE = A.ALIGN_DATE
 
 # Configuration Guide v1.4 sections each build depends on

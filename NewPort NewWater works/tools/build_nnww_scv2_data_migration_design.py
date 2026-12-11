@@ -13,7 +13,7 @@ import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Data_Migration_Design_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "NNWW_SCv2_Data_Migration_Design_v1.1.docx")
 
 REPL, IMP, CFG, NOT, ARC = "Replication from S/4", "SCv2 Data Import", "Configuration load", "Not migrated", "Archive (read-only)"
 OBJECTS = [

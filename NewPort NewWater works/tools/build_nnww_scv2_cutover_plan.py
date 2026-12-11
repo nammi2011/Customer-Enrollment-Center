@@ -34,8 +34,8 @@ SP = load("build_nnww_scv2_sprint_plan.py", "# ---------------------------------
 DM = load("build_nnww_scv2_data_migration_design.py", "\n# ================================================================== document")
 GD = load("build_nnww_scv2_data_migration_step_guide.py", "# ---------------------------------------------------------------- document")
 BrandedDoc, SC = SP["BrandedDoc"], SP["SC"]
-OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.3.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.3.xlsx")
+OUT = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Cutover_Plan_v1.3.docx")
+OUT_X = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Cutover_Runbook_v1.3.xlsx")
 FIG = os.path.join(SC, "figures_scv2", "fig_cutover_timeline.png")
 
 # ------------------------------------------------------------------ runbook

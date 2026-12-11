@@ -37,8 +37,8 @@ PLAN = BP["PLAN"]
 PROC = {p[0]: p for _, _, pl in SD["PROCESSES"] for p in pl}
 BACKLOG = BL.build_backlog(CAT["CONSOLIDATED"], CAT["BYID"], PP["DEV"], PROC)
 CONS = {c[0]: c for c in CAT["CONSOLIDATED"]}
-OUT = os.path.join(SC, "NNWW_SCv2_Sprint_Plan_v1.2.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Sprint_Backlog_v1.2.xlsx")
+OUT = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Sprint_Plan_v1.2.docx")
+OUT_X = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Sprint_Backlog_v1.2.xlsx")
 FIGDIR = os.path.join(SC, "figures_scv2")
 
 # ------------------------------------------------------------------ sprint calendar

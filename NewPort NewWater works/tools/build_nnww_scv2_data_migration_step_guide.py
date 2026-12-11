@@ -15,7 +15,7 @@ from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"),
-                   "Service Cloud", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.2.docx")
+                   "Service Cloud", "Latest Docs", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.2.docx")
 VER, DATE = "v1.2", "11 December 2026"
 IMP_PATH = "User Menu › System Settings › All Settings › Data Import and Export › Import and Export Data"
 IDM_PATH = "User Menu › System Settings › All Settings › Data Import and Export › ID Mapping"

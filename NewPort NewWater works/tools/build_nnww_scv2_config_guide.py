@@ -16,7 +16,7 @@ import nnww_scv2_sysref as SR
 import nnww_scv2_shots as SS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Utility_Client_SCv2_Configuration_Guide_v1.4.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "Utility_Client_SCv2_Configuration_Guide_v1.4.docx")
 AS = "Settings ›"          # User Menu › System Settings › All Settings ›
 
 VER, DATE = "v1.4", datetime.date.today().strftime("%d %B %Y")

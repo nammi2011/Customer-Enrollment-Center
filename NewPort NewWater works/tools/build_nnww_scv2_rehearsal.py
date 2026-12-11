@@ -28,8 +28,8 @@ CP = load("build_nnww_scv2_cutover_plan.py", "\n# ------------------------------
 BrandedDoc, SC, DM = CP["BrandedDoc"], CP["SC"], CP["DM"]
 T, CHECKPOINTS, SWITCH, FREEZE, ROLLBACK = CP["T"], CP["CHECKPOINTS"], CP["SWITCH"], CP["FREEZE"], CP["ROLLBACK"]
 DATE = "26 September 2026"
-OUT_D = os.path.join(SC, "NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.1.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.1.xlsx")
+OUT_D = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.1.docx")
+OUT_X = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.1.xlsx")
 
 
 def task(fragment):

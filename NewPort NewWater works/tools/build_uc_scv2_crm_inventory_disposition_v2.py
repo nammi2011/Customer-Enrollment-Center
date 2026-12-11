@@ -22,7 +22,7 @@ from nnww_ami_common import xlsx
 import nnww_client_alias as CA
 
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.1.docx")
+OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.1.docx")
 DATE = datetime.date.today().strftime("%d %B %Y")
 
 # builds, gaps and SOP fit from the fit-gap builder, so every document tells the same story
