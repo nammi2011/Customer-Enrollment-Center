@@ -18,6 +18,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 DATE = "26 September 2026"
+DATE12 = "11 December 2026"
 
 
 def load(fname, stop):
@@ -32,8 +33,8 @@ SP = load("build_nnww_scv2_sprint_plan.py", "# ---------------------------------
 TS = load("build_nnww_scv2_test_strategy.py", "\n# ================================================================== document\n")
 BrandedDoc, SC, PROC, sweeks = SP["BrandedDoc"], SP["SC"], SP["PROC"], SP["sweeks"]
 E2E = {e[0]: e for e in TS["E2E"]}
-OUT = os.path.join(SC, "NNWW_SCv2_End_User_Training_Plan_v1.1.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Training_Tracker_v1.0.xlsx")
+OUT = os.path.join(SC, "Latest Docs", "NNWW_SCv2_End_User_Training_Plan_v1.2.docx")
+OUT_X = os.path.join(SC, "Latest Docs", "NNWW_SCv2_Training_Tracker_v1.1.xlsx")
 FIG = os.path.join(SC, "figures_scv2", "fig_training_timeline.png")
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 
@@ -81,6 +82,73 @@ MOD = [
     ("M15", "Go-live readiness: help, WalkMe and issue reporting", 0.5, "Classroom", [], ["Z_CSR", "Z_SUPERVISOR", "Z_BILLING", "Z_COLLECTIONS", "Z_METERING", "Z_FIELD", "Z_ADMIN"],
      ["Use WalkMe guidance and the knowledge base", "Report an issue to the hypercare desk", "Know what changes on go-live day"], ["Go-live walkthrough"]),
 ]
+# ------------------------------------------------------------------ v1.2: curriculum on the latest BPD details
+# (BPD Catalogue v1.5, Configuration Guide v1.4 decisions, case types, Development Register v1.0 – D1–D9, G10–G12; AMI outside SvC)
+import nnww_scv2_alignment as AL
+V12 = {  # module: (title or None, processes or None, roles or None, objectives, exercises or None)
+    "M01": (None, None, None, ["Find and verify a customer by name, address, contract account or premise",
+                               "Log a routine inquiry as a timeline entry; open a case only for work that needs tracking",
+                               "Read the business alerts A01–A12 in priority order (S/4 alert logic G12)", "Use knowledge articles and AI summaries"], None),
+    "M02": (None, None, None, ["Accept a call with screen-pop and IVR context (Zoom Contact Center; adapter D8 only if none is delivered)",
+                               "Work e-mail and chat in the service-unit queues; mailboxes collections@, waterquality@, backflow@ by channel organization",
+                               "Schedule and complete callbacks"], None),
+    "M03": (None, None, None, ["Create and change customers with USPS-validated addresses (G10)",
+                               "Maintain authorised parties and landlords as relationships (party roles Z01 / Z02); alerts A11 invalid e-mail, A12 authorised party",
+                               "Log account maintenance as ZACC; attach deceased / bankruptcy evidence as attachment types ZDTH / ZBNK",
+                               "Change invoice delivery, paperless and bank data (ACH); read premise services and devices"], None),
+    "M04": (None, None, None, ["Complete a guided move-in and move-out in the standard move wizard; order type, final-account payment method and dunning come from the S/4 rule (D1)",
+                               "Transfer, change a move date, reverse a move; read the move-wizard alerts (A01 critical need, A07 lead service line)",
+                               "Log a move exception as ZMOV; open owner allocation in S/4 by link",
+                               "Know what is not in the wizard at go-live: sewer / solid-waste and forwarding-address extensions are contingent (G13 / G14)"], None),
+    "M05": (None, None, None, ["Create a case with the default case type for the role, category and guided steps",
+                               "Use the statuses Z3 awaiting approval, Z7 awaiting third party, Z8 cancelled and the priorities Immediate / Urgent / Normal / Low (no High)",
+                               "Work the service-unit queue and meet the service level",
+                               "Handle complaints and compliments (ZCMP) with response approval and manual submit; see back-office exceptions (ZBPM, from S/4 events D4)"], None),
+    "M06": (None, None, None, ["Explain a bill and send an invoice copy (ZBIL); read alert A06 estimated reads",
+                               "Run a high-bill investigation (ZHBL) with a ZADJ sub-case",
+                               "Request an adjustment or credit (ZADJ, form FRM_ADJ): approval by amount band, case locked while awaiting approval",
+                               "Request a letter through S/4 correspondence (D3); set up budget billing"], None),
+    "M07": (None, None, None, ["Answer balance and payment questions; read alerts A01–A05 (critical need, disconnection pending, bankruptcy, arrangement, cash only)",
+                               "Take a card payment on the PCI payment page by link – no card data in SAP (embedded page G11 optional)",
+                               "Create a promise to pay or instalment plan (ZPAY); PromisePay plan status on the contract account if D6 is agreed",
+                               "Work collections and disconnections (ZCOL; disconnection pending = Urgent; medical hold with approval) and third-party cut-offs (ZTPJ)"], None),
+    "M08": ("Metering, usage and meter-reading inquiries", ["5.1", "5.2", "5.5", "5.6"], ["Z_CSR", "Z_METERING"],
+            ["Enter a customer read; show billed consumption and reading history",
+             "Log meter and reading questions as ZMTR; follow up implausible reads and S/4 exception cases (ZBPM)",
+             "Open Sentryx by link for AMI details – AMI / MDM operations (hourly usage, alarms, remote connect) run in S/4HANA and Sentryx, outside SvC"],
+            ["E2E-12", "E2E-08"]),
+    "M09": (None, None, None, ["Create a service order from a case with the SAP-delivered service-order content (ZFLD, ZNSV)",
+                               "Track status from Clevest; see the Cityworks work-order number on the case (D5); cancel an order",
+                               "Handle main breaks as ZINC parent case (Immediate) with copy sub-cases that keep the parent link"], None),
+    "M10": (None, None, None, ["Log a water-quality case (ZWQL) with intake form FRM_WQ and visit order; SL-URG for a health risk",
+                               "Handle a backflow case (ZBKF, form FRM_BKF) with S/4 device data; regulatory status schema ZR and SL-REG register",
+                               "Work waterquality@ and backflow@ mail; read alerts A07 lead service line, A08 backflow overdue, A09 open regulatory complaint"], None),
+    "M11": ("Letters, notifications, surveys and self-service support", None, None,
+            ["Request standard letters and forms through S/4 correspondence with Datamatx (D3); one-click from the case only if D7 is agreed",
+             "Use e-mail templates and post-case surveys (critical-need customers excluded)",
+             "Support customers using the SEW portal and Zoom IVR – both integrate with S/4, outside SvC"], None),
+    "M12": (None, None, None, ["Monitor the nine service-unit queues and reassign work; secondary org units for cross-trained staff",
+                               "Approve adjustments by amount band (ZADJ), medical holds (ZCOL) and complaint responses (ZCMP); D9 workflow only if agreed",
+                               "Use service-level, backlog and move / portal dashboards"], None),
+    "M13": (None, None, None, ["Open BPEM (ZBPM back-office exceptions), owner allocation and read-correction apps in S/4 from SvC",
+                               "Return to the case with the result"], None),
+    "M14": (None, None, None, ["Maintain users, org units, business roles and the nine service-unit queues",
+                               "Maintain case types, categories, routing rule tables, service levels, code lists and knowledge articles (Configuration Guide v1.4)",
+                               "Follow change control (transports, team change governance)"], None),
+}
+for _i, _m in enumerate(MOD):
+    if _m[0] in V12:
+        t, pr, ro, ob, ex = V12[_m[0]]
+        MOD[_i] = (_m[0], t or _m[1], _m[2], _m[3], pr if pr is not None else _m[4], ro or _m[5], ob, ex or _m[7])
+# BPD alignment per module: BPDs, case types, master-list builds
+MOD_BPD = {"M00": ([], [], []), "M01": (["BPD-03", "BPD-01"], [], ["G12"]), "M02": (["BPD-03", "BPD-08"], [], ["D8"]),
+           "M03": (["BPD-01"], ["ZACC"], ["G10"]), "M04": (["BPD-02"], ["ZMOV"], ["D1", "D2"]),
+           "M05": (["BPD-03"], ["ZCMP", "ZBPM"], ["D4"]), "M06": (["BPD-04"], ["ZBIL", "ZHBL", "ZADJ"], ["D3", "D9"]),
+           "M07": (["BPD-05"], ["ZPAY", "ZCOL", "ZTPJ"], ["D6", "G11"]), "M08": (["BPD-06"], ["ZMTR"], []),
+           "M09": (["BPD-06"], ["ZFLD", "ZNSV", "ZINC"], ["D5"]), "M10": (["BPD-07"], ["ZWQL", "ZBKF"], []),
+           "M11": (["BPD-08", "BPD-04"], [], ["D3", "D7"]), "M12": (["BPD-03", "BPD-04", "BPD-05"], ["ZADJ", "ZCOL", "ZCMP"], ["D9"]),
+           "M13": (["BPD-03", "BPD-02", "BPD-06"], ["ZBPM"], []), "M14": (["BPD-03"], list(AL.CASE_TYPES), []), "M15": ([], [], [])}
+assert set(MOD_BPD) == {m[0] for m in MOD} and all(c in AL.CASE_TYPES for v in MOD_BPD.values() for c in v[1]) and all(AL.is_master(d) for v in MOD_BPD.values() for d in v[2])
 MODD = {m[0]: m for m in MOD}
 
 
@@ -175,10 +243,10 @@ ax.set_title("End-user training timeline (Sprints 16–26)", fontsize=11, fontwe
 fig.savefig(FIG, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 End-User Training Plan", f"v1.1  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 End-User Training Plan", f"v1.2  |  {DATE12}")
 D.title("End-User Training Plan – SAP Service Cloud V2", "Audiences, curriculum, session schedule, environment, materials and readiness",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Training plan aligned with Workshop Plan, Deploy plan and Security & Roles Design", DATE, "Nammiai"], ["1.1", "Section 7.1 WalkMe digital adoption scope (RFP §2.2.6, BOM WalkMe lines)", "2026-12-08", "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Training plan aligned with Workshop Plan, Deploy plan and Security & Roles Design", DATE, "Nammiai"], ["1.1", "Section 7.1 WalkMe digital adoption scope (RFP §2.2.6, BOM WalkMe lines)", "2026-12-08", "Nammiai"], ["1.2", "Curriculum on the latest BPD details: Configuration Guide v1.4 decisions and case types per module, master development list D1–D9 / G10–G12, AMI outside SvC (M08 now metering and meter-reading inquiries; Sentryx by link); new 4.3 BPD alignment; tracker v1.1", DATE12, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 
 D.h("1. Purpose and Scope", 1)
 D.body("This plan prepares every NNWW user of SAP Service Cloud V2 to work confidently from go-live. It defines who is trained, on what, when, where and how readiness is measured. It covers end users of the seven business roles and the business administrators; IT and integration administrators are trained through knowledge transfer in hypercare.")
@@ -189,7 +257,7 @@ D.table(["Item", "Value"], [
     ["Approach", "Train-the-trainer: NNWW super-users certified in Sprints 20–21 deliver end-user classes with integrator trainer support"],
     ["Schedule", f"Admins S20 · validators S21 · end users S22–S23 (W44–W47) · {len(SESS)} half-day sessions in 2 rooms"],
     ["Readiness target", "≥ [95] % of users trained and assessed before the go-live go / no-go (Deploy plan)"],
-    ["Sources", "Security & Roles Design v1.0, Workshop Plan by Sprint v1.0, Test Strategy v1.0, Project Plan v1.0"],
+    ["Sources", "BPD Catalogue v1.5, Configuration Guide v1.4, Development Register v1.0, Security & Roles Design v1.1, Workshop Plan by Sprint v1.3, Test Strategy v1.1, Project Plan v1.2"],
 ], [1.6, 5.4], size=8)
 
 D.h("2. Training Approach", 1)
@@ -216,6 +284,11 @@ D.table(["Module"] + [a[1] for a in AUD], [[m[0]] + ["●" if r in m[5] else "" 
         [["Classroom hours"] + [f"{sum(m[2] for m in curriculum(r) if m[3] == 'Classroom'):g}" for r in roles],
          ["Half-day blocks"] + [len(blocks(r)) for r in roles]], [1.0] + [0.857] * 7, size=7.4)
 D.body("● = module required for the role. Half-day blocks pack the role's classroom modules, in teaching order, into sessions of up to 3.5 hours (09:00–12:30, 13:30–17:00).")
+D.h("4.3 BPD alignment", 2)
+D.body("Each module teaches the processes, case types and decisions signed in the BPDs; developments on the master list are taught only once agreed and built (optional and contingent items marked).")
+D.table(["Module", "BPDs", "Case types", "Developments (master list)"],
+        [[m[0], ", ".join(MOD_BPD[m[0]][0]) or "—", ("all 16 (administration)" if m[0] == "M14" else ", ".join(MOD_BPD[m[0]][1])) or "—",
+          "; ".join(f"{d} {AL.DEVS[d][0]} ({AL.DEVS[d][2].split(' (')[0]})" for d in MOD_BPD[m[0]][2]) or "—"] for m in MOD], [0.6, 1.3, 1.6, 3.5], size=7.2)
 D.h("4.2 Module details", 2)
 for m in MOD:
     D.h(f"{m[0]} {m[1]}", 3)
@@ -223,6 +296,8 @@ for m in MOD:
         ["Duration / delivery", f"{m[2]:g} h · {m[3]}"],
         ["Roles", ", ".join(next(a[1] for a in AUD if a[0] == r) for r in m[5])],
         ["Processes", "; ".join(f"{p} {PROC[p][1]}" for p in m[4]) or "—"],
+        ["BPDs / case types", " · ".join(x for x in [", ".join(MOD_BPD[m[0]][0]), ("all 16" if m[0] == "M14" else ", ".join(f"{c} {AL.CASE_TYPES[c][0]}" for c in MOD_BPD[m[0]][1]))] if x) or "—"],
+        ["Developments", ", ".join(f"{d} {AL.DEVS[d][0]}" for d in MOD_BPD[m[0]][2]) or "None – SAP standard and configuration"],
         ["Learning objectives", " · ".join(m[6])],
         ["Exercises", " · ".join(f"{x} {E2E[x][1]}" if x in E2E else x for x in m[7])],
     ], [1.4, 5.6], size=7.4)
@@ -328,7 +403,7 @@ def sheet(ws, hdr, wid, rows, start=1):
 
 
 ws0 = wb.active; ws0.title = "Start"
-ws0["A1"] = "NNWW SCv2 – End-User Training Tracker v1.0"; ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
+ws0["A1"] = "NNWW SCv2 – End-User Training Tracker v1.1 (curriculum on the latest BPD details)"; ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
 ws0["A3"] = "Project start date (Monday of week 1):"; ws0["B3"] = "[enter date]"
 ws0["A5"] = "Enter the start date in B3 (as a date); session dates are calculated from it. Update headcounts on the Audiences sheet."
 ws0.column_dimensions["A"].width = 60; ws0.column_dimensions["B"].width = 18
@@ -339,8 +414,9 @@ sheet(ws1, ["Role", "Name", "Who", "Planned users", "Confirmed users", "Classes 
 for i in range(2, len(AUD) + 2):
     ws1[f"F{i}"] = f"=ROUNDUP(IF(ISNUMBER(E{i}),E{i},D{i})/{CLASS_MAX},0)"
 ws2 = wb.create_sheet("Curriculum")
-sheet(ws2, ["Module", "Title", "Hours", "Delivery", "Processes", "Learning objectives", "Exercises"] + [a[1] for a in AUD], [8, 44, 7, 11, 24, 60, 30] + [11] * len(AUD),
-      [[m[0], m[1], m[2], m[3], ", ".join(m[4]), "\n".join(m[6]), ", ".join(m[7])] + ["●" if a[0] in m[5] else "" for a in AUD] for m in MOD])
+sheet(ws2, ["Module", "Title", "Hours", "Delivery", "Processes", "BPDs", "Case types", "Developments", "Learning objectives", "Exercises"] + [a[1] for a in AUD], [8, 44, 7, 11, 24, 16, 20, 14, 60, 30] + [11] * len(AUD),
+      [[m[0], m[1], m[2], m[3], ", ".join(m[4]), ", ".join(MOD_BPD[m[0]][0]), "all 16" if m[0] == "M14" else ", ".join(MOD_BPD[m[0]][1]), ", ".join(MOD_BPD[m[0]][2]),
+        "\n".join(m[6]), ", ".join(m[7])] + ["●" if a[0] in m[5] else "" for a in AUD] for m in MOD])
 ws3 = wb.create_sheet("Sessions")
 sheet(ws3, ["ID", "Week", "Day", "Date", "Start", "Room", "Class", "Role", "Planned learners", "Block", "Modules", "Hours", "Trainer", "Status"],
       [10, 7, 6, 14, 7, 16, 28, 14, 10, 7, 20, 7, 18, 12],

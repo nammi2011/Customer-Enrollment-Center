@@ -515,6 +515,13 @@ def build_training(D):
     s_agenda(D); s_objectives(D)
     s = D.slide(f"Curriculum for {role}", "Training")
     D.table(s, 0.6, 1.6, 12.1, ["Module", "Title", "Hours", "Delivery"], [[m[0], m[1], f"{m[2]:g}", m[3]] for m in mods], [1.0, 8.2, 1.2, 1.7], size=11, row_h=0.4)
+    # v1.3: what the role works with, per the latest BPD details (Training Plan v1.2 §4.3)
+    MB = TP["MOD_BPD"]
+    s = D.slide(f"What {role} works with in SvC", "BPD alignment",
+                notes="Case types, decisions and developments per module from the signed BPDs and the Configuration Guide v1.4; optional and contingent developments are taught only once agreed and built.")
+    D.table(s, 0.6, 1.6, 12.1, ["Module", "BPDs", "Case types", "Developments (master list)"],
+            [[m[0], ", ".join(MB[m[0]][0]) or "—", ("all 16" if m[0] == "M14" else ", ".join(f"{c} {AL.CASE_TYPES[c][0]}" for c in MB[m[0]][1])) or "—",
+              ", ".join(f"{d} ({AL.DEVS[d][2].split(' (')[0]})" for d in MB[m[0]][2]) or "Standard"] for m in mods], [1.0, 2.4, 5.6, 3.1], size=10.5, row_h=0.42)
     for m in [m for m in mods if m[4]][:4]:
         s = D.slide(f"{m[0]} {m[1]}", "Module", notes="Exercises follow the end-to-end scenarios; use the training tenant customers.")
         D.text(s, 0.6, 1.6, 5.2, 4.6, [("Learning objectives", 14, True, GREEN)] + [(f"• {o}", 13, False, BODY) for o in m[6]] + [("Exercises", 14, True, GREEN), (", ".join(m[7]), 12, False, BODY)])
