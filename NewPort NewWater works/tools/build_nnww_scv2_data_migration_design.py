@@ -13,24 +13,24 @@ import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "NNWW_SCv2_Data_Migration_Design_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "NNWW_SCv2_Data_Migration_Design_v1.2.docx")
 
 REPL, IMP, CFG, NOT, ARC = "Replication from S/4", "SCv2 Data Import", "Configuration load", "Not migrated", "Archive (read-only)"
 OBJECTS = [
     # id, object, source, target, method, volume, dependency / note, BPD
     ("M01", "Business partners – individual customers and accounts", "S/4HANA (after CVI)", "SCv2 Account / Individual Customer", REPL, "[x] active BPs (357,078 customers to convert per Readiness Check, incl. inactive)", "DRF outbound implementation 986_3; CVI complete", "BPD-01"),
-    ("M02", "BP relationships and contacts", "S/4HANA", "SCv2 relationships / Contact", REPL, "[x]", "With M01", "BPD-01"),
+    ("M02", "BP relationships and contacts", "S/4HANA", "SCv2 relationships / Contact", REPL, "[x]", "With M01; authorised party Z01 and landlord Z02 by relationship mapping (§5B)", "BPD-01, BPD-02"),
     ("M03", "Contract accounts", "S/4HANA FI-CA", "SCv2 Contract Account", REPL, "[x]", "DRF BO DRF_0036, implementation DRF_0036_3, PACK_SIZE_BULK 20", "BPD-01"),
     ("M04", "Premises and connection objects", "S/4HANA IS-U", "SCv2 Premise", REPL, "≈130,000 points of delivery (BoM sizing)", "Report ISU_C4C_V2_TECH_OBJECTS_REPL; BAdI ISU_C4C_V2_TECH_OBJS_REPL", "BPD-01"),
     ("M05", "Points of delivery and premise–PoD links", "S/4HANA IS-U", "SCv2 PoD", REPL, "≈130,000", "With M04", "BPD-01"),
     ("M06", "Service products", "S/4HANA", "SCv2 Product", REPL, "[x] (tens)", "Communication configuration 'Replicate Product from SAP S/4HANA'", "BPD-06"),
-    ("M07", "Org units, employees, business users", "NNWW HR / City directory", "SCv2 Org Unit, Employee, User", IMP, "[x] (≤50 SCv2 users + back-office employees)", "Data Import (Org Unit, Employee, User); IAS federation", "BPD-03"),
-    ("M08", "Service catalogs and categories", "Workshop workbook", "SCv2 Service Catalog / Category", IMP, "4 catalogs, ≤4 levels", "IDs permanent; deactivation irreversible", "BPD-03"),
+    ("M07", "Org units, employees, business users", "NNWW HR / City directory", "SCv2 Org Unit, Employee, User", IMP, "[x] (≤50 SCv2 users + back-office employees)", "Data Import (Org Unit, Employee, User); nine service-unit queues and secondary org units for cross-trained staff (BPD-03 routing); IAS federation", "BPD-03"),
+    ("M08", "Service catalogs and categories", "Workshop workbook", "SCv2 Service Catalog / Category", IMP, "4 catalogs (Billing & Payments, Customer & Account, Metering & Field, Regulatory), ≤4 levels", "IDs permanent; deactivation irreversible; ZCMP uses Regulatory as primary and Customer & Account as additional catalog", "BPD-03"),
     ("M09", "Interaction history – last 24 months", "CRM 7.0 interaction records", "SCv2 Phone Call / Email / Task with notes", IMP, "[x] (≈115,000 account-inquiry calls a year → order of 230,000+ records)", "Decision S-3; SC-C01", "BPD-03"),
-    ("M10", "Open CRM follow-ups / service requests", "CRM 7.0", "SCv2 Case (open)", IMP, "[x] – minimise by closing before cutover", "Only open items; case type by mapping", "BPD-03"),
+    ("M10", "Open CRM follow-ups / service requests", "CRM 7.0", "SCv2 Case (open)", IMP, "[x] – minimise by closing before cutover", "Only open items that need tracking (BPD-03: routine inquiries stay timeline entries); case type, status and priority by mapping (§5A)", "BPD-01 – BPD-07"),
     ("M11", "Notes on interactions", "CRM 7.0 texts", "Notes sub-entity (note type ZMIG)", IMP, "With M09 / M10", "HTML content + note type", "BPD-03"),
-    ("M12", "Attachments on interactions", "CRM 7.0 / content server", "Link to archive / Laserfiche (link type ZLFC)", ARC, "[x]", "SCv2 Data Import cannot import attachments", "BPD-03"),
-    ("M13", "Extension-field values (bankruptcy, critical-need, jurisdiction …)", "S/4 Z-fields (FKKVKP, BP, premise)", "SCv2 extension fields", REPL, "With M01–M05", "Custom exits (SC-X03); values must be mastered in S/4", "BPD-01"),
+    ("M12", "Attachments on interactions", "CRM 7.0 / content server", "Link to archive / Laserfiche (link type ZLFC)", ARC, "[x]", "SCv2 Data Import cannot import attachments; deceased / bankruptcy evidence linked with attachment types ZDTH / ZBNK (BPD-01)", "BPD-01, BPD-03"),
+    ("M13", "Extension-field values (bankruptcy, critical-need, jurisdiction …)", "S/4 Z-fields (FKKVKP, BP, premise)", "SCv2 extension fields", REPL, "With M01–M05", "Custom exits for Z-fields (configuration); values must be mastered in S/4 – they drive the S/4 alert logic G12 (A01–A08, §5B)", "BPD-01, BPD-05"),
     ("M14", "Code lists and value mappings", "S/4 customising", "SCv2 code lists / value mapping", CFG, "—", "Report ISU_C4C_V2_CODE_LIST_MAPPING; value-mapping groups", "All"),
     ("M15", "Knowledge articles and scripts", "CRM / desk guides", "Knowledge base (Work Zone)", CFG, "[x]", "Re-authored, not migrated", "BPD-03"),
     ("M16", "Consent / marketing permissions", "CRM 7.0 (if used)", "SCv2 consent", IMP, "[x] – confirm use", "Open decision: SCv2 consent import path", "BPD-01"),
@@ -59,7 +59,9 @@ CLEANSE = [
     ("Technical master data out of sync", "Reuse logic of legacy #243 as a check; correct in S/4", "Integrator + Metering", "M04, M05"),
     ("Contracts with CRM error statuses", "Clear before extract (legacy #237 logic)", "Integrator", "M09"),
     ("Interaction records without a valid BP", "Report and decide: link to BP or archive only", "NNWW Customer Service", "M09"),
-    ("Open CRM activities", "Close or complete before cutover; remaining → M10", "NNWW supervisors", "M10"),
+    ("Open CRM activities", "Close or complete before cutover; remaining → M10 with a target case type (§5A); routine inquiries closed, not migrated as cases", "NNWW supervisors", "M10"),
+    ("Alert-driving values (critical need, bankruptcy, cash only, lead service line, backflow …)", "Complete and correct in S/4 before the load (§5B) – the S/4 alert logic G12 reads them live", "NNWW Customer Service + Billing + Water Quality", "M13"),
+    ("Relationship categories", "Map CRM / S/4 relationship categories to party roles Z01 authorised party and Z02 landlord (§5B)", "NNWW Customer Service", "M02"),
     ("Z-field values only in CRM", "Move to S/4 Z-fields before conversion so they replicate (M13)", "Integrator", "M13"),
 ]
 SEQ = [
@@ -78,7 +80,7 @@ SEQ = [
 ]
 MOCKS = [
     ("Mock 1", "Build phase", "Initial loads M03–M07, M13; sample of M09 (1 month)", "Load runs end to end; mapping rules validated"),
-    ("Mock 2", "Before UAT", "Full initial load + full 24-month history + open cases", "Counts reconcile 100 %; sample checks ≥ [99] %; UAT data basis"),
+    ("Mock 2", "Before UAT", "Full initial load + full 24-month history + open cases by case type", "Counts reconcile 100 %; sample checks ≥ [99] %; UAT data basis for the UAT Test Scripts v1.1 of all 8 BPDs"),
     ("Mock 3", "Dress rehearsal", "Production-like run with cutover timings", "Within cutover window; go / no-go input"),
 ]
 RECON = [
@@ -86,6 +88,8 @@ RECON = [
     ("Key fields", "Random sample (e.g., 200 per object) compared field by field", "≥ [99] % match; 100 % on mandatory fields"),
     ("Referential integrity", "Every interaction linked to a replicated BP; every premise to a PoD", "100 %"),
     ("External ID mapping", "All S/4 IDs mapped in SCv2", "100 %"),
+    ("Open cases by case type", "Open cases per case type, status and queue vs. the agreed open-item list (§5A)", "100 %; every case in the right queue"),
+    ("Relationships and alerts", "Z01 / Z02 relationships per account; alerts A01–A08 shown on 20 sample customers whose S/4 values are set", "100 % on the sample"),
     ("Business validation", "NNWW users open 50 customers and compare CRM vs. SCv2 history", "Signed by data owner"),
     ("Integration messages", "Message Monitoring free of failed initial-load messages", "0 unresolved"),
 ]
@@ -116,14 +120,76 @@ RISKS = [
     ("Import volume limits", "SCv2 recommends ≤25,000 records per XLSX / ≤50,000 per CSV file", "Chunk files; parallel import tasks; test throughput in mock 1"),
 ]
 
+# ------------------------------------------------------------------ v1.2: BPD alignment (Configuration Guide v1.4 decisions)
+NOT_MIGRATED_CT = {"ZBPM": "Not a migration target – created after go-live by S/4 events (D4); open BPEM cases stay in S/4"}
+CT_RULE = {"ZBIL": "Open billing inquiries that need follow-up; routine ones closed", "ZHBL": "Open high-bill investigations; an open adjustment becomes a ZADJ sub-case",
+           "ZADJ": "Awaiting approval → Z3; approval runs again in SvC by amount band", "ZPAY": "Open arrangement requests; agreed plans stay in S/4",
+           "ZCOL": "Medical hold awaiting approval → Z3; disconnection pending → Urgent", "ZMOV": "Open move exceptions only; normal moves run in S/4",
+           "ZACC": "Open account maintenance; deceased / bankruptcy evidence linked as ZDTH / ZBNK", "ZMTR": "Open meter inquiries; AMI data stays in Sentryx / S/4",
+           "ZFLD": "Open field requests; the S/4 service order stays in S/4", "ZNSV": "Open new-service requests; Cityworks work-order number carried",
+           "ZINC": "Open incidents always Immediate; child cases keep the parent link", "ZWQL": "Health-risk items → SL-URG; regulatory schema ZR",
+           "ZBKF": "Open backflow cases; regulatory schema ZR", "ZCMP": "Response awaiting approval → Z3; primary catalog Regulatory",
+           "ZTPJ": "Awaiting HRSD / third party → Z7"}
+CASE_MAP = [  # case type, name, schema, catalog, first queue, BPD, migration rule
+    (k, v[0], v[1], v[4], v[3], v[7], NOT_MIGRATED_CT.get(k) or CT_RULE[k])
+    for k, v in _AL.CASE_TYPES.items()]
+STATUS_MAP = [  # CRM open status, SvC status, note
+    ("Open / new", "Open", "All schemas (ZA, ZF, ZR)"),
+    ("In process", "In Process", "All schemas"),
+    ("Waiting for approval", "Z3 Awaiting approval", "ZADJ amount bands, ZCOL medical hold, ZCMP response – the case stays locked while awaiting approval"),
+    ("Waiting for third party / external", "Z7 Awaiting third party", "e.g. ZTPJ (HRSD), field work by Cityworks"),
+    ("Waiting for customer", "In Process + note", "No customer-wait status in the agreed schemas [confirm in BPD-03]"),
+    ("Completed / cancelled", "Not migrated as a case", "Closed items are history (M09); Z8 Cancelled is not used for migrated cases"),
+]
+PRIO_MAP = [  # CRM priority, SvC priority, rule
+    ("Very high / emergency", "Immediate", "ZINC main break is always Immediate"),
+    ("High", "Urgent [confirm]", "SvC has no High (BPD-03 decision); critical-need customers and disconnection pending are Urgent"),
+    ("Medium / normal", "Normal", "Default"),
+    ("Low", "Low", "—"),
+]
+REL_MAP = [  # source relationship, SvC target, BPD, note
+    ("Authorised contact / power of attorney", "Relationship with party role Z01 Authorised party", "BPD-01", "Alert A12 'authorised party on file' shows after load"),
+    ("Landlord / property owner", "Relationship with party role Z02 Landlord", "BPD-01, BPD-02", "Owner allocation itself stays in S/4 (by link)"),
+    ("Contact person of a business account", "Standard contact-person relationship", "BPD-01", "—"),
+    ("Other CRM relationship categories", "Not migrated or mapped in S/4 first [BPD-01 workshop]", "BPD-01", "S/4 is the master – relationships reach SvC by replication only"),
+]
+ATT_MAP = [  # CRM attachment / evidence, target, BPD
+    ("Death certificate / deceased evidence", "Archive link (ZLFC) with attachment type ZDTH on the account or ZACC case", "BPD-01"),
+    ("Bankruptcy notice", "Archive link (ZLFC) with attachment type ZBNK", "BPD-01"),
+    ("Medical certificate (critical need / medical hold)", "Archive link (ZLFC) on the ZCOL case; critical-need flag mastered in S/4 (A01)", "BPD-05"),
+    ("All other attachments", "Archive link (ZLFC) – not imported", "All"),
+]
+ALERT_FIELDS = [  # S/4 value that must be complete before the load, alert, BPD
+    ("Critical-need / medical flag", "A01 critical need", "BPD-02, BPD-05"),
+    ("Disconnection pending (dunning / disconnection document)", "A02 disconnection pending", "BPD-05"),
+    ("Bankruptcy indicator", "A03 bankruptcy", "BPD-05"),
+    ("Payment arrangement / installment plan", "A04 arrangement", "BPD-05"),
+    ("Cash-only indicator", "A05 cash only", "BPD-05"),
+    ("Estimated reads", "A06 estimated reads", "BPD-04"),
+    ("Lead service line on the premise", "A07 lead service line", "BPD-02, BPD-07"),
+    ("Backflow test overdue (device)", "A08 backflow overdue", "BPD-07"),
+]
+MIG_BPD = [  # BPD, what the migration delivers, decisions that shape it
+    ("BPD-01", "Accounts, contacts, contract accounts, premises by replication (M01–M05); Z-fields (M13)", "S/4 number ranges kept (SvC ranges unset); authorised party Z01 / landlord Z02; USPS addresses cleansed in S/4 (G10 option A); evidence as ZDTH / ZBNK; alerts A11 / A12 after load"),
+    ("BPD-02", "No move data migrated – moves run live in S/4", "Open move exceptions → ZMOV; landlord relationships Z02; owner allocation by link"),
+    ("BPD-03", "Interaction history (M09, M11), org units and queues (M07), catalogs (M08)", "History as timeline entries, not cases; routing by case type and category to the nine queues; priorities without High; statuses Z3 / Z7; ZBPM only from D4 after go-live"),
+    ("BPD-04", "Open billing items → ZBIL / ZHBL / ZADJ", "Open adjustments awaiting approval → Z3, approval re-run in SvC by amount band"),
+    ("BPD-05", "Open payment and collections items → ZPAY / ZCOL / ZTPJ", "Medical hold awaiting approval → Z3; disconnection pending → Urgent; alert values A01–A05 complete in S/4"),
+    ("BPD-06", "Open field, meter, new-service and incident items → ZFLD / ZMTR / ZNSV / ZINC", "Service orders and AMI data stay in S/4 (AMI / MDM outside SvC); Cityworks work-order number on open ZNSV / ZINC cases"),
+    ("BPD-07", "Open water-quality and backflow items → ZWQL / ZBKF", "Regulatory schema ZR; health-risk items SL-URG; alerts A07 / A08 values in S/4"),
+    ("BPD-08", "Consent / marketing permissions (M16), if used", "Letters stay in S/4 correspondence (D3) – correspondence history is not migrated to SvC; surveys start after go-live"),
+]
+assert len(CASE_MAP) == 16 and {r[0] for r in MIG_BPD} == set(_AL.BPD_DECISIONS)
+
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Data Migration Design", "v1.1  |  11 December 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Data Migration Design", "v1.2  |  11 December 2026")
 D.title("Data Migration Design", "CRM 7.0 to SAP Service Cloud V2 and S/4HANA initial load (companion document SDD-04)",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Document", "NNWW SCv2 Data Migration Design v1.0 – for approval with the Solution Design"],
-    ["Basis", "Solution Design v1.1 (decision S-3: 24 months of interaction history); BPD Catalogue v1.3; Development Specifications (SC-C01, SC-C02); Test Strategy v1.0 (mocks); SAP SCv2 Solution Guide ch.41 Data Import; SCv2 Utilities Integration guide (initial load); SAP Readiness Check"],
-    ["Related developments", "SC-C01 Interaction history migration (BPD-03); SC-C02 Initial load and data cleansing (BPD-01)"],
+    ["Document", "NNWW SCv2 Data Migration Design v1.2 – for approval with the Solution Design"],
+    ["Basis", "Solution Design v1.2 (decision S-3: 24 months of interaction history); BPD Catalogue v1.5; Configuration Guide v1.4 (BPD decisions); Development Register v1.0 (master list D1–D9, G10–G12); Test Strategy v1.2 (mocks, E2E-25 migrated history); SAP SCv2 Solution Guide ch.41 Data Import; SCv2 Utilities Integration guide (initial load); SAP Readiness Check"],
+    ["Related work", "Data migration (interaction history; initial load and cleansing) – not a master-list development. Builds that touch the migration: G10 (USPS addresses, option A in S/4), G12 (alerts from S/4 values), D4 (back-office exceptions as ZBPM cases after go-live)"],
+    ["Change in v1.2", "Aligned with the latest BPD details: migration by BPD (§2A); open CRM items mapped to the 16 case types with status and priority rules (§5A); relationships Z01 / Z02, evidence attachment types ZDTH / ZBNK and alert-driving S/4 values (§5B); org units and queues, catalogs; cleansing, reconciliation and open decisions extended; AMI sizing removed (AMI / MDM outside SvC)"],
 ], [1.5, 5.5], size=8.5)
 
 D.h("1. Principles", 1)
@@ -140,7 +206,11 @@ for lead, txt in [
 D.h("2. Migration Object Inventory", 1)
 D.table(["ID", "Object", "Source", "Target", "Method", "Volume", "Dependency / note", "BPD"], [list(o) for o in OBJECTS],
         [0.35, 1.3, 0.85, 1.0, 0.8, 1.05, 1.25, 0.45], size=6.6)
-D.body("Volumes in [brackets] are measured in discovery from CRM 7.0 and S/4. Known sizing: ≈130,000 points of delivery (Bill of Materials), 133,500 AMI meters, 114,852 account-inquiry calls a year (RFP §1.2).")
+D.body("Volumes in [brackets] are measured in discovery from CRM 7.0 and S/4. Known sizing: ≈130,000 points of delivery (Bill of Materials), 114,852 account-inquiry calls a year (RFP §1.2).")
+
+D.h("2A. Migration by BPD", 1)
+D.body("What the migration delivers for each business process design and which Configuration Guide v1.4 decisions shape it.")
+D.table(["BPD", "What the migration delivers", "Decisions that shape it"], [list(r) for r in MIG_BPD], [0.7, 2.8, 3.5], size=7.4)
 
 D.h("3. SAP Service Cloud V2 Data Import Capabilities and Limits", 1)
 D.table(["Topic", "SAP behaviour (SG ch.41)", "Design response"], [
@@ -167,7 +237,19 @@ D.table(["Step", "Component", "Purpose"], [
 
 D.h("5. Mapping – CRM Interaction Records to SCv2", 1)
 D.table(["CRM source", "SCv2 target", "Rule", "Required"], [list(m) for m in IR_MAP], [1.6, 2.0, 2.7, 0.7], size=7.4)
-D.body("Extension fields added for migration (part of SC-X03): Original Date, Original Agent, CRM Reference, Contract Account, Premise on Phone Call / Email / Task / Case.")
+D.body("Extension fields added for migration (configuration): Original Date, Original Agent, CRM Reference, Contract Account, Premise on Phone Call / Email / Task / Case.")
+
+D.h("5A. Open CRM Items to Case Types (M10)", 1)
+D.body("Only follow-ups that still need work at freeze become cases (BPD-03: a routine inquiry is a timeline entry). Each is mapped to one of the 16 case types; the case type sets the status schema, the catalog and – through the routing rule tables – the queue. Rules that fire on save (e.g. Urgent for disconnection pending) are applied in the load file, because imports do not trigger them.")
+D.table(["Case type", "Name", "Schema", "Catalog", "First queue", "BPD", "Migration rule"], [list(r) for r in CASE_MAP], [0.55, 1.15, 0.5, 1.15, 1.25, 0.55, 1.85], size=6.8)
+D.table(["CRM open status", "SvC status", "Note"], [list(r) for r in STATUS_MAP], [1.7, 1.6, 3.7], size=7.2)
+D.table(["CRM priority", "SvC priority", "Rule"], [list(r) for r in PRIO_MAP], [1.5, 1.3, 4.2], size=7.2)
+
+D.h("5B. Relationships, Evidence and Alert Values", 1)
+D.table(["Source relationship", "SvC target", "BPD", "Note"], [list(r) for r in REL_MAP], [1.8, 2.3, 0.9, 2.0], size=7.2)
+D.table(["CRM attachment / evidence", "Target", "BPD"], [list(r) for r in ATT_MAP], [2.0, 4.0, 1.0], size=7.2)
+D.body("Alerts A01–A08 are calculated live by the S/4 alert logic (G12) and A09–A12 in SvC; none is migrated. The S/4 values behind them must be complete before the load:")
+D.table(["S/4 value", "Alert", "BPD"], [list(r) for r in ALERT_FIELDS], [3.2, 2.2, 1.6], size=7.2)
 
 D.h("6. Data Cleansing", 1)
 D.table(["Issue", "Action", "Owner", "Objects"], [list(c) for c in CLEANSE], [1.8, 2.7, 1.6, 0.9], size=7.4)
@@ -214,10 +296,13 @@ D.table(["#", "Decision", "Owner"], [
     ["3", "Consent / marketing permissions in CRM – migrate or re-capture", "NNWW Customer Service + Legal"],
     ["4", "Initial-load message volume approach with SAP", "Integrator + SAP"],
     ["5", "Treatment of interaction records without a valid BP", "NNWW data owner"],
+    ["6", "CRM priority High → Urgent or Normal (SvC has no High)", "NNWW Customer Service (BPD-03)"],
+    ["7", "CRM / S/4 relationship categories that map to Z01 authorised party and Z02 landlord", "NNWW Customer Service (BPD-01)"],
+    ["8", "Customer-wait status for migrated open cases (no such status in the agreed schemas)", "NNWW Customer Service (BPD-03)"],
 ], [0.3, 4.9, 1.8], size=8)
 
 D.h("Appendix A – Category Mapping Template", 1)
-D.body("Completed in BPD-03 workshop 3; one row per CRM class / action combination in use.")
+D.body("Completed in BPD-03 workshop 3; one row per CRM class / action combination in use. Catalogs: Billing & Payments, Customer & Account, Metering & Field, Regulatory. Case types for open items: " + ", ".join(r[0] for r in CASE_MAP if r[0] not in NOT_MIGRATED_CT) + ".")
 D.table(["CRM class", "CRM action", "Records (24 months)", "SCv2 catalog", "Category L1", "Category L2", "Case type (open items)"],
         [["[class]", "[action]", "[n]", "[catalog]", "[L1]", "[L2]", "[type]"] for _ in range(6)], [0.9, 0.9, 1.0, 1.1, 1.0, 1.0, 1.1], size=7.6)
 D.save(OUT)
