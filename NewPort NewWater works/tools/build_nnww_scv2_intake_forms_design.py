@@ -14,8 +14,8 @@ from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"),
-                   "Service Cloud", "Functional Specifications", "NNWW_SCv2_Case_Intake_Forms_Design_v1.1.docx")
-VER, DATE = "v1.1", "9 December 2026"
+                   "Service Cloud", "Functional Specifications", "NNWW_SCv2_Case_Intake_Forms_Design_v1.2.docx")
+VER, DATE = "v1.2", "11 December 2026"
 COLS = ["#", "Label", "Control", "Values / source", "Required / rule", "Notes"]
 W = [0.3, 1.45, 0.8, 1.9, 1.2, 1.35]
 
@@ -226,7 +226,7 @@ dict(
             ("Number of instalments", "Number", "0 decimals, min 2, max from selected option", "Required if type = Instalment plan", ""),
             ("Preferred due day", "Dropdown", "1st, 5th, 10th, 15th, 20th, 25th, With next bill", "Optional", ""),
             ("Promise date(s)", "Table", "Columns: Date (date, future), Amount (number, 2 decimals)", "Required if type = Promise to pay", "Max [3] rows; sum must equal amount promised"),
-            ("Disconnection pending", "Checkbox", "Auto-filled from S/4 dunning / disconnection document", "Read only", "Yes → priority High; message strip"),
+            ("Disconnection pending", "Checkbox", "Auto-filled from S/4 dunning / disconnection document", "Read only", "Yes → priority Urgent; message strip"),
         ]),
         ("3. Agreement", [
             ("Terms read to customer", "Checkbox", "—", "Required", "Script paragraph above the checkbox"),
@@ -242,7 +242,7 @@ dict(
     rules=["Form Read-Only Condition: locked once S/4 returns the plan / promise number.", "Validation: promise-date amounts sum to the promised amount; instalments within the option's maximum.", "Determination: out-of-policy proposal → case status Z3 Pending Approval."],
     tests=[("PAY-01", "Instalment plan, hardship, 6 instalments", "Options list loads; down payment checked; submit possible"),
            ("PAY-02", "Promise to pay, 2 dates", "Table sum validated"),
-           ("PAY-03", "Disconnection pending", "Priority High; message strip"),
+           ("PAY-03", "Disconnection pending", "Priority Urgent; message strip"),
            ("PAY-04", "Collections approves and posts", "S/4 number written back; form read-only")]),
 dict(
     id="ZNN_FRM_COL", name="Critical-Need / Medical Hold Request", ct="ZCOL – Collections and disconnection (critical-need / medical hold)", cat="Credit & Collections › Holds",
@@ -331,7 +331,7 @@ D.title("Case Intake Forms Design", "SAP Service Cloud V2 forms for water qualit
 D.table(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Case Intake Forms Design {VER} ({DATE}) – draft for the forms workshop"],
     ["Scope", "Seven SCv2 Forms on case types ZWQL, ZADJ, ZBKF, ZINC (Functional Scope by Model – Forms and Documents) and ZMOV, ZPAY, ZCOL (added in v1.1, decision IF-D09). Customer letters stay S/4 Adobe forms (SC-X01); SCv2 Output Management form templates not used"],
-    ["Version history", "v1.0 (9 Dec 2026): four forms ZWQL, ZADJ, ZBKF, ZINC. v1.1 (9 Dec 2026): aligned with the reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' – three forms added (move-in exception ZMOV, payment arrangement ZPAY, critical-need / medical hold ZCOL); business services and settings S194–S196; restricted features (Currency Amount, Auto-Fill Actions to confirm); Forms vs. Output Management form templates; when to use a form instead of a standard Utilities wizard; decisions IF-D08 to IF-D11. Where the note proposes personal data in a form (forwarding address, hardship notes, physician details) this design keeps it out of the form"],
+    ["Version history", "v1.2 (11 Dec 2026): ZPAY disconnection-pending rule sets priority Urgent (SCv2 has no High code – Immediate, Urgent, Normal, Low). v1.0 (9 Dec 2026): four forms ZWQL, ZADJ, ZBKF, ZINC. v1.1 (9 Dec 2026): aligned with the reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' – three forms added (move-in exception ZMOV, payment arrangement ZPAY, critical-need / medical hold ZCOL); business services and settings S194–S196; restricted features (Currency Amount, Auto-Fill Actions to confirm); Forms vs. Output Management form templates; when to use a form instead of a standard Utilities wizard; decisions IF-D08 to IF-D11. Where the note proposes personal data in a form (forwarding address, hardship notes, physician details) this design keeps it out of the form"],
     ["Basis", "Functional Scope by Model v1.1; Case Management and Extensibility Design v1.1 (case types, statuses, service levels, R7 parent-child); SAP Solution Guide for SCv2 ch.27 Forms and ch.56.5.13 Change Project – Forms; reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' (Forms.pdf)"],
     ["Values in [brackets]", "NNWW policy values to confirm (decision IF-D04)"],
 ], [1.5, 5.5], size=8.5)

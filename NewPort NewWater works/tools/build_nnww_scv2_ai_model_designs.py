@@ -289,7 +289,7 @@ MODELS = [
   flow_note="Training: Save and Train (representative sample per active case type) → activate → test → Enable Similar Case Recommendation",
  ),
  dict(
-  id="ZNN_NLP_01", slug="04_NLP_Classification_Sentiment", title="NLP Classification (sentiment)", sg="SG 35.1.3 (pp. 676–678)",
+  id="ZNN_NLP_01", ver="v1.2", date="11 December 2026", slug="04_NLP_Classification_Sentiment", title="NLP Classification (sentiment)", sg="SG 35.1.3 (pp. 676–678)",
   wave="Wave 2",
   purpose="Detect negative sentiment in e-mails that create cases, so that angry or distressed customers (e.g., shut-off notices, high bills) are prioritised and supervisors see them early.",
   outcome=[("Strong-negative e-mail cases answered within SLA", "≥ [95] %"), ("Escalations from e-mail cases", "−[x] %")],
@@ -297,7 +297,7 @@ MODELS = [
   languages="Not listed separately in SG 35.1.3 – confirm Spanish support with SAP before relying on it for Spanish e-mails.",
   prereq=["Sentiment is identified only for cases created from e-mail channels.", "Values: Not Available, Strong Positive, Weak Positive, Neutral, Weak Negative, Strong Negative; magnitude grows with emotional content and text length.",
           "Neutral can mean low emotion or mixed emotions that cancel out; the model does not distinguish angry from sad."],
-  nnww=["Business rule (proposal): Strong Negative → priority High and supervisor queue notification; Weak Negative → no change.",
+  nnww=["Business rule (proposal): Strong Negative → priority Urgent (SCv2 has no High code – Immediate, Urgent, Normal, Low) and supervisor queue notification; Weak Negative → no change.",
         "Rule implemented with standard case determination / autoflow on the sentiment field – no extension."],
   build=[
     ("Create the model", "Create icon › name ZNN_NLP_01", "Administrator"),
@@ -306,20 +306,20 @@ MODELS = [
     ("Activate", "Activate icon after Training Completed", "Administrator"),
     ("Confidence", "Adjust threshold confidence level (default 60)", "Administrator"),
     ("Test", "Test console › Input = e-mail text › Classify", "Customer Service"),
-    ("Priority rule", "Case autoflow / determination: if sentiment = Strong Negative then priority High and notify supervisor queue", "Integrator"),
+    ("Priority rule", "Case autoflow / determination: if sentiment = Strong Negative then priority Urgent and notify supervisor queue", "Integrator"),
     ("Supervisor view", "List view filter 'Strong negative – open' on the supervisor home page", "Integrator"),
   ],
   view="The Sentiment output field on the case shows the value for e-mail-originated cases.",
   s4=[("None", "SCv2 e-mail text only", "—")],
   islm=dict(verdict="Not feasible in S/4", why="E-mail text is not in S/4; sentiment needs a language model (side-by-side ISLM Generative AI scenario with Generative AI Hub – not in the BOM).",
             train="—", apply="—", target="—", algo="LLM via Generative AI Hub (not licensed)", extra="—"),
-  tests=[("NLP-01", "Test console with 10 angry, 10 neutral, 10 positive e-mails", "Expected class in ≥ 80 %"), ("NLP-02", "Strong-negative e-mail to inbox", "Case priority High, supervisor notified"),
+  tests=[("NLP-01", "Test console with 10 angry, 10 neutral, 10 positive e-mails", "Expected class in ≥ 80 %"), ("NLP-02", "Strong-negative e-mail to inbox", "Case priority Urgent, supervisor notified"),
          ("NLP-03", "Case created by phone", "Sentiment Not Available")],
   ops=["Review the priority rule after one month (too many escalations?)."],
   risks=[("Over-escalation", "Only Strong Negative triggers the rule; monthly review"), ("Spanish e-mails misclassified", "Confirm language support; exclude if unsupported")],
   decisions=["Rule for Strong / Weak Negative.", "Spanish coverage."],
   flow=[("E-mail case", "customer e-mail\ncreates a case", "user"), ("Sentiment", "SAP ML service:\nstrong / weak\npositive … negative", "sap"), ("Case field", "Sentiment on the\ncase", "scv2"),
-        ("Rule", "Strong Negative →\npriority High", "scv2"), ("Supervisor", "queue / list view", "user")],
+        ("Rule", "Strong Negative →\npriority Urgent", "scv2"), ("Supervisor", "queue / list view", "user")],
   flow_note="Training: create model → Sentiment switch on → Save and Train → activate → confidence (default 60) → test console 'Classify'",
  ),
  dict(
@@ -413,11 +413,12 @@ MODELS = [
 # ------------------------------------------------------------------ model document
 def write_model(m):
     fp = os.path.join(FIG, f"flow_{m['slug']}.png"); fig_model(m, fp)
-    D = BrandedDoc(f"{HDR}  |  {m['title']} model design", f"{VER}  |  {DATE}")
+    MV, MD = m.get("ver", VER), m.get("date", DATE)
+    D = BrandedDoc(f"{HDR}  |  {m['title']} model design", f"{MV}  |  {MD}")
     D.title(f"{m['title']} – Model Design", f"Model {m['id']} · how to build it in SAP Service Cloud V2, what S/4HANA and BTP provide, and the S/4HANA (ISLM) option",
             "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
-    D.table(["Item", "Detail"], [["Document", f"NNWW SCv2 AI Model Design – {m['title']} {VER}"], ["Model", m["id"]], ["SAP source", m["sg"]],
-                                 ["Wave", m["wave"]], ["Version history", "v1.0 (8 Dec 2026): first issue. v1.1 (8 Dec 2026): aligned with AI Configuration Design v1.5 and the Architecture and Build Guide v1.1 (AI layers and agents, section 11); phase-2 alternative via Business Information Extraction where relevant; Text Prompting and Search Design v1.0 (model 08) added to the folder."], ["Companion documents", "SCv2 Predictive AI Architecture and Build Guide v1.1 (this folder); AI Configuration Design v1.5; Business Role Matrix v1.13 (5.12)"]], [1.5, 5.5], size=8.3)
+    D.table(["Item", "Detail"], [["Document", f"NNWW SCv2 AI Model Design – {m['title']} {MV}"], ["Model", m["id"]], ["SAP source", m["sg"]],
+                                 ["Wave", m["wave"]], ["Version history", "v1.0 (8 Dec 2026): first issue. v1.1 (8 Dec 2026): aligned with AI Configuration Design v1.5 and the Architecture and Build Guide v1.1 (AI layers and agents, section 11); phase-2 alternative via Business Information Extraction where relevant; Text Prompting and Search Design v1.0 (model 08) added to the folder." + (" v1.2 (11 Dec 2026): priority rule corrected from High to Urgent – SCv2 case priorities are Immediate, Urgent, Normal, Low." if m.get("ver") == "v1.2" else "")], ["Companion documents", "SCv2 Predictive AI Architecture and Build Guide v1.1 (this folder); AI Configuration Design v1.5; Business Role Matrix v1.13 (5.12)"]], [1.5, 5.5], size=8.3)
     D.h("1. Purpose and Business Outcome", 1); D.body(m["purpose"])
     D.table(["KPI", "Target (proposal)"], [list(k) for k in m["outcome"]], [3.5, 3.5], size=8)
     D.h("2. Where It Is Built and Why", 1)
@@ -458,7 +459,7 @@ def write_model(m):
     D.table(["Risk", "Mitigation"], [list(r) for r in m["risks"]], [3.0, 4.0], size=7.8)
     for t in m["decisions"]:
         D.bullet(t, "Decision.")
-    out = os.path.join(OUTDIR, f"NNWW_SCv2_AI_Model_{m['slug']}_{VER}.docx"); D.save(out); return out
+    out = os.path.join(OUTDIR, f"NNWW_SCv2_AI_Model_{m['slug']}_{MV}.docx"); D.save(out); return out
 
 
 # ------------------------------------------------------------------ architecture document
@@ -641,6 +642,9 @@ ENDMETHOD.
 
 
 if __name__ == "__main__":
-    print(write_arch())
+    only = sys.argv[1:]
+    if not only:
+        print(write_arch())
     for m in MODELS:
-        print(write_model(m))
+        if not only or m["slug"].split("_")[0] in only:
+            print(write_model(m))
