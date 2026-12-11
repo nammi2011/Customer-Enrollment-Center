@@ -163,7 +163,7 @@ CARDS = [
   "–", "Not configured; do not model meters as registered products; field hidden on layouts.", "4.9, 5.0.0AB"),
  ("D. Master data", "Installed Bases", "Installed Bases", NO,
   "Installed base hierarchy duplicates IS-U technical master data.",
-  "–", "Not configured.", "4.9"),
+  "–", "Not configured; not in Global Search; CRM IBase references mapped to premise / installation.", "4.9, 5.0.0AC"),
  ("D. Master data", "Functional Locations", "Functional Locations", NO,
   "Premises, connection objects and devices stay in S/4 IS-U.",
   "–", "Not configured.", "4.9"),
