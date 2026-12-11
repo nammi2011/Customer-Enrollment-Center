@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.0I worked example forms (SAP rules, 7 forms, review points, use cases FM01–FM12, setup, tests FT-1 to FT-10, decisions); 13.0 settings cards applicability (55 cards, reasons for not-relevant cards; detail in Add-On workbook v1.2); 4.13 notifications (types, related channels, scope and notification list, use cases NT01–NT12, setup, tests NF-1 to NF-9, decisions); 4.12 Library (features and limits, scope, access model, use cases LB01–LB10, setup, folder structure, tests LT-1 to LT-9, decisions); 4.11 knowledge base (options, restrictions, scope, use cases KB01–KB10, setup A/B/C, tests KT-1 to KT-7, decisions); 4.4 knowledge provider per 4.11 decision; 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.0J worked example business alerts (external / internal, SAP rules, 15 alerts, review points, use cases BA01–BA12, setup, tests BT-1 to BT-10, decisions); 5.1 internal alerts line points to 5.0.0J; 5.0.0I worked example forms (SAP rules, 7 forms, review points, use cases FM01–FM12, setup, tests FT-1 to FT-10, decisions); 13.0 settings cards applicability (55 cards, reasons for not-relevant cards; detail in Add-On workbook v1.2); 4.13 notifications (types, related channels, scope and notification list, use cases NT01–NT12, setup, tests NF-1 to NF-9, decisions); 4.12 Library (features and limits, scope, access model, use cases LB01–LB10, setup, folder structure, tests LT-1 to LT-9, decisions); 4.11 knowledge base (options, restrictions, scope, use cases KB01–KB10, setup A/B/C, tests KT-1 to KT-7, decisions); 4.4 knowledge provider per 4.11 decision; 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -1496,6 +1496,83 @@ D.table(["Decision", "Where decided"], [
     ["Form owners (Water Quality, Billing, Collections, CS)", "CS management"],
 ], [4.6, 2.4], size=6.6)
 
+D.h("5.0.0J Worked example – business alerts", 3)
+D.body("Business Alerts (Solution Guide §35) are banners in the Alerts section of the Agent Desktop Overview tab, grouped by priority or as a flat list. They describe the customer in front of the agent – not user notifications (4.13).")
+D.table(["Type", "Source", "Entities", "How it works"], [
+    ["External alerts", "External system via communication system / configuration; UI calls the API each time the component loads (live)", "Account, Contract Account, Premise, Contact, Individual Customer (Agent Desktop only)", "Request: user ID, login language, context entity, UUID, display ID. Response list: signalType, object, message, groupText, icon, color (red / yellow / green → error / warning / info), optional navigation URL"],
+    ["Internal alerts", "Rules on SC V2 data", "Contact, Individual Customer, Account only", "Alert groups (code, description, colour band); alert types (name, group, entity, lifecycle Event, message, rule with Match Any / Match All / Count, roles, active)"],
+], [1.0, 2.0, 1.6, 2.4], size=6.2)
+D.body("Test evaluation criteria (saved filter) mandatory – fewer than 100 records in a test tenant; in production, rule changes apply after the weekend run; admin needs alertsService with apps businessAlertsAdmin and businessAlertsTypeAdmin. Utilities add-on: S/4 alerts via ISU_C4C_V2_ALERTS_GET (Note 3618340), CPI 'Get Alerts' iFlow and communication configuration 'Integrate Customer Insights with Alerts'; alerts also shown in the move-in / move-out / transfer wizards.", "SAP rules:")
+D.body("External alerts from S/4 (SC-E03) for everything S/4 owns (billing, collections, premise, device); internal alerts only on SC V2 data.", "Scope:")
+D.table(["Alert", "Type", "Source / rule", "Colour", "Seen by"], [
+    ["Critical-need / medical certificate on file", "External", "S/4 premise or BP critical-need flag", "Red", "All CSR roles"],
+    ["Disconnection pending / disconnected", "External", "S/4 disconnection document status", "Red", "CSR, Collections"],
+    ["Bankruptcy", "External", "S/4 BP / contract account lock", "Red", "CSR, Collections, Billing"],
+    ["Broken promise to pay / active arrangement", "External", "S/4 FI-CA", "Yellow", "CSR, Collections"],
+    ["Returned payment (NSF) / cash only", "External", "S/4 FI-CA payment lock / returns", "Yellow", "CSR, Collections"],
+    ["Deposit required / outstanding", "External", "S/4 security deposit", "Yellow", "CSR"],
+    ["Estimated reads ≥3 / meter access issue", "External", "S/4 meter reading history", "Yellow", "CSR, Metering"],
+    ["Lead / galvanised service line (LCRR)", "External", "S/4 LCRR inventory on the premise", "Yellow", "CSR, Water Quality"],
+    ["Backflow test overdue", "External", "S/4 EAM", "Yellow", "CSR, Cross-Connection"],
+    ["Open main break in the area", "External", "ZINC near premise, if feasible", "Yellow", "CSR"],
+    ["Open regulatory complaint (ZCMP / ZWQL)", "Internal", "Open case of that type (verify rule reaches cases)", "Red", "CSR, supervisors"],
+    ["Repeat contact (≥3 cases in 30 days)", "Internal", "Count on cases (verify)", "Yellow", "CSR, supervisors"],
+    ["Invalid e-mail address", "Internal", "Bounce / missing e-mail", "Green", "CSR"],
+    ["Key account / commercial", "Internal", "Account classification", "Green", "CSR"],
+    ["Authorised party / landlord on file", "Internal", "BP relationship exists", "Green", "CSR"],
+], [2.0, 0.7, 2.2, 0.6, 1.5], size=6.2)
+D.body("1) Internal rules only see Contact / Individual Customer / Account data – verify that Count reaches cases; else move case-based alerts into the SC-E03 external API. "
+       "2) External alerts are a live call on every panel load – keep S/4 logic light, cache in Integration Suite if needed, load-test. "
+       "3) No sensitive detail in messages ('Critical-need customer – see premise'). "
+       "4) Keep to 8–12 alerts. "
+       "5) Critical-need also drives survey (5.0.0F) and disconnection (S/4) exclusions.", "Review points:")
+D.table(["ID", "Use case", "Alert"], [
+    ["BA01", "Call from a customer with a medical certificate", "Red critical-need before any collections talk"],
+    ["BA02", "Call about a disconnection notice", "Red disconnection pending with link"],
+    ["BA03", "New arrangement after a broken one", "Yellow broken promise to pay"],
+    ["BA04", "Cheque offered", "Yellow cash only"],
+    ["BA05", "Move-in at a lead service line premise", "LCRR alert in the move wizard"],
+    ["BA06", "High bill after estimated reads", "Yellow estimated reads"],
+    ["BA07", "Commercial customer, backflow overdue", "Yellow backflow overdue"],
+    ["BA08", "Caller with open water-quality complaint", "Red open regulatory complaint with link"],
+    ["BA09", "Fourth call in a month", "Yellow repeat contact"],
+    ["BA10", "E-mail bounced", "Green invalid e-mail"],
+    ["BA11", "Property manager calls", "Green authorised party"],
+    ["BA12", "Bankruptcy filed", "Red bankruptcy – no collection activity"],
+], [0.5, 2.8, 3.7], size=6.4)
+D.table(["#", "Step", "Where"], [
+    ["E1", "Copy / adjust FM from ISU_C4C_V2_ALERTS_GET (Note 3618340) with the client's alert logic; message, group, colour, URL; language from request", "S/4"],
+    ["E2", "Deploy 'Get Alerts' iFlow (utilities package) or custom iFlow in the extensions package; map request / response", "Integration Suite"],
+    ["E3", "Copy 'Integrate Customer Insights with Alerts'; API path = iFlow endpoint; activate; check response", f"{AS} Integration › Communication Configurations"],
+    ["E4", "Unhide Alerts section (Agent Desktop overview, utilities objects); Move Processes › General › Alerts = On", f"Adaptation; {AS} Utilities"],
+    ["E5", "Load test: panel load with alerts < 2 s", "Test"],
+    ["I1", "Admin role: alertsService + businessAlertsAdmin + businessAlertsTypeAdmin", f"{AS} Users and Control"],
+    ["I2", "Alert groups HIGH (red), MEDIUM (yellow), INFO (green)", f"{AS} Business Alerts › Alert Groups"],
+    ["I3", "Alert types: name, group, entity, lifecycle Event, message, rule (Match Any / All / Count), test criteria (<100 records in TEST), roles, active", f"{AS} Business Alerts › Alert Types"],
+    ["I4", "Saved filters for test criteria per entity", "Entity work lists"],
+    ["I5", "PRD: plan rule changes around the weekend run", "Change process"],
+    ["G1", "Final list and wording in BPD-03 workshop 5 (SC-E03); owner per alert; review after hypercare", "Governance"],
+], [0.4, 4.4, 2.2], size=6.2)
+D.table(["Test", "Steps", "Expected"], [
+    ["BT-1", "Customer with critical-need flag in S/4", "Red alert on overview"],
+    ["BT-2", "Remove flag in S/4, reload", "Alert gone (live call)"],
+    ["BT-3", "Pending disconnection", "Red alert with working link"],
+    ["BT-4", "Move-in at LCRR premise", "Alert in move wizard"],
+    ["BT-5", "Internal 'Authorised party' with relationship", "Green alert"],
+    ["BT-6", "User without the alert role", "Internal alert not shown"],
+    ["BT-7", "Deactivate an alert type", "No longer shown"],
+    ["BT-8", "20 parallel Agent Desktop loads", "Alerts within target time; no iFlow errors"],
+    ["BT-9", "Spanish login (if used)", "Message in Spanish when S/4 returns it"],
+    ["BT-10", "Case-based internal rule (open ZCMP)", "Works, or logic moved to SC-E03"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Final alert list, wording, colours", "BPD-03 workshop 5 (SC-E03)"],
+    ["Case-based alerts internal or external", "BPD-03 / integration"],
+    ["Roles per alert", "BPD-03"],
+    ["Wording of sensitive alerts", "BPD-03 / Privacy"],
+    ["Performance target and caching", "Integration"],
+], [4.6, 2.4], size=6.6)
+
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
 D.body("ZADJ is a case type (the process); its categories (the reason) come from the Billing & Payments service catalog. A catalog can only be attached to a case type while the case type is still a draft, so build in this order: catalog and categories → status schema → case type → determination rules → test.")
 D.table(["#", "Where", "What to do", "Value / note"], [
@@ -1539,7 +1616,7 @@ steps([
     ("Approvals", f"{AS} Business Flow › Approval", "ZADJ by amount band; ZCOL holds / waivers; ZCMP formal response. Parallel only (no sequential) – ≤10 steps / approvers", "SG 571–576"),
     ("Feedback", f"{AS} Business Flow › Feedback", "Decision needed – see 5.0.0F (Qualtrics not licensed today)", "SG 576–578"),
     ("Forms", "Forms › Create Forms", "Water-quality intake, leak-adjustment request, backflow test dispute, main-break report (no personal data)", "SG 428–438"),
-    ("Internal alerts", f"{AS} Alerts › Alert Groups / Alert Types", "Repeat contact (≥3 cases in 30 days), open complaint, key account", "SG 583–585"),
+    ("Internal alerts", f"{AS} Alerts › Alert Groups / Alert Types", "Repeat contact (≥3 cases in 30 days), open complaint, key account – full alert list, SAP rules and external S/4 alerts in 5.0.0J", "SG 579–585"),
 ])
 
 # ================================================================ 7 extensibility
