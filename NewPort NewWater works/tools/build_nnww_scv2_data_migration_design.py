@@ -19,7 +19,7 @@ REPL, IMP, CFG, NOT, ARC = "Replication from S/4", "SCv2 Data Import", "Configur
 OBJECTS = [
     # id, object, source, target, method, volume, dependency / note, BPD
     ("M01", "Business partners – individual customers and accounts", "S/4HANA (after CVI)", "SCv2 Account / Individual Customer", REPL, "[x] active BPs (357,078 customers to convert per Readiness Check, incl. inactive)", "DRF outbound implementation 986_3; CVI complete", "BPD-01"),
-    ("M02", "BP relationships and contacts", "S/4HANA", "SCv2 relationships / Contact", REPL, "[x]", "With M01; authorised party Z01 and landlord Z02 by relationship mapping (§5B)", "BPD-01, BPD-02"),
+    ("M02", "BP relationships and contacts", "S/4HANA", "SCv2 relationships / Contact", REPL, "[x]", "With M01; landlord Z01 and authorised party Z02 by relationship mapping (§5B)", "BPD-01, BPD-02"),
     ("M03", "Contract accounts", "S/4HANA FI-CA", "SCv2 Contract Account", REPL, "[x]", "DRF BO DRF_0036, implementation DRF_0036_3, PACK_SIZE_BULK 20", "BPD-01"),
     ("M04", "Premises and connection objects", "S/4HANA IS-U", "SCv2 Premise", REPL, "≈130,000 points of delivery (BoM sizing)", "Report ISU_C4C_V2_TECH_OBJECTS_REPL; BAdI ISU_C4C_V2_TECH_OBJS_REPL", "BPD-01"),
     ("M05", "Points of delivery and premise–PoD links", "S/4HANA IS-U", "SCv2 PoD", REPL, "≈130,000", "With M04", "BPD-01"),
@@ -61,7 +61,7 @@ CLEANSE = [
     ("Interaction records without a valid BP", "Report and decide: link to BP or archive only", "NNWW Customer Service", "M09"),
     ("Open CRM activities", "Close or complete before cutover; remaining → M10 with a target case type (§5A); routine inquiries closed, not migrated as cases", "NNWW supervisors", "M10"),
     ("Alert-driving values (critical need, bankruptcy, cash only, lead service line, backflow …)", "Complete and correct in S/4 before the load (§5B) – the S/4 alert logic G12 reads them live", "NNWW Customer Service + Billing + Water Quality", "M13"),
-    ("Relationship categories", "Map CRM / S/4 relationship categories to party roles Z01 authorised party and Z02 landlord (§5B)", "NNWW Customer Service", "M02"),
+    ("Relationship categories", "Map CRM / S/4 relationship categories to party roles Z01 property manager / landlord and Z02 authorised party (§5B)", "NNWW Customer Service", "M02"),
     ("Z-field values only in CRM", "Move to S/4 Z-fields before conversion so they replicate (M13)", "Integrator", "M13"),
 ]
 SEQ = [
@@ -89,7 +89,7 @@ RECON = [
     ("Referential integrity", "Every interaction linked to a replicated BP; every premise to a PoD", "100 %"),
     ("External ID mapping", "All S/4 IDs mapped in SCv2", "100 %"),
     ("Open cases by case type", "Open cases per case type, status and queue vs. the agreed open-item list (§5A)", "100 %; every case in the right queue"),
-    ("Relationships and alerts", "Z01 / Z02 relationships per account; alerts A01–A08 shown on 20 sample customers whose S/4 values are set", "100 % on the sample"),
+    ("Relationships and alerts", "Landlord (Z01) and authorised-party (Z02) relationships per account, with no Z01 / Z02 swap; alerts A01–A08 shown on 20 sample customers whose S/4 values are set", "100 % on the sample"),
     ("Business validation", "NNWW users open 50 customers and compare CRM vs. SCv2 history", "Signed by data owner"),
     ("Integration messages", "Message Monitoring free of failed initial-load messages", "0 unresolved"),
 ]
@@ -148,8 +148,8 @@ PRIO_MAP = [  # CRM priority, SvC priority, rule
     ("Low", "Low", "—"),
 ]
 REL_MAP = [  # source relationship, SvC target, BPD, note
-    ("Authorised contact / power of attorney", "Relationship with party role Z01 Authorised party", "BPD-01", "Alert A12 'authorised party on file' shows after load"),
-    ("Landlord / property owner", "Relationship with party role Z02 Landlord", "BPD-01, BPD-02", "Owner allocation itself stays in S/4 (by link)"),
+    ("Authorised contact / power of attorney", "Relationship with party role Z02 Authorised party", "BPD-01", "Alert A12 'authorised party on file' shows after load; no automatic e-mails to Z02 (privacy)"),
+    ("Landlord / property owner", "Relationship with party role Z01 Property manager / landlord", "BPD-01, BPD-02", "Owner allocation itself stays in S/4 (by link)"),
     ("Contact person of a business account", "Standard contact-person relationship", "BPD-01", "—"),
     ("Other CRM relationship categories", "Not migrated or mapped in S/4 first [BPD-01 workshop]", "BPD-01", "S/4 is the master – relationships reach SvC by replication only"),
 ]
@@ -170,8 +170,8 @@ ALERT_FIELDS = [  # S/4 value that must be complete before the load, alert, BPD
     ("Backflow test overdue (device)", "A08 backflow overdue", "BPD-07"),
 ]
 MIG_BPD = [  # BPD, what the migration delivers, decisions that shape it
-    ("BPD-01", "Accounts, contacts, contract accounts, premises by replication (M01–M05); Z-fields (M13)", "S/4 number ranges kept (SvC ranges unset); authorised party Z01 / landlord Z02; USPS addresses cleansed in S/4 (G10 option A); evidence as ZDTH / ZBNK; alerts A11 / A12 after load"),
-    ("BPD-02", "No move data migrated – moves run live in S/4", "Open move exceptions → ZMOV; landlord relationships Z02; owner allocation by link"),
+    ("BPD-01", "Accounts, contacts, contract accounts, premises by replication (M01–M05); Z-fields (M13)", "S/4 number ranges kept (SvC ranges unset); landlord Z01 / authorised party Z02; USPS addresses cleansed in S/4 (G10 option A); evidence as ZDTH / ZBNK; alerts A11 / A12 after load"),
+    ("BPD-02", "No move data migrated – moves run live in S/4", "Open move exceptions → ZMOV; landlord relationships Z01; owner allocation by link"),
     ("BPD-03", "Interaction history (M09, M11), org units and queues (M07), catalogs (M08)", "History as timeline entries, not cases; routing by case type and category to the nine queues; priorities without High; statuses Z3 / Z7; ZBPM only from D4 after go-live"),
     ("BPD-04", "Open billing items → ZBIL / ZHBL / ZADJ", "Open adjustments awaiting approval → Z3, approval re-run in SvC by amount band"),
     ("BPD-05", "Open payment and collections items → ZPAY / ZCOL / ZTPJ", "Medical hold awaiting approval → Z3; disconnection pending → Urgent; alert values A01–A05 complete in S/4"),
@@ -189,7 +189,7 @@ D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Data Migration Design v1.2 – for approval with the Solution Design"],
     ["Basis", "Solution Design v1.2 (decision S-3: 24 months of interaction history); BPD Catalogue v1.5; Configuration Guide v1.4 (BPD decisions); Development Register v1.0 (master list D1–D9, G10–G12); Test Strategy v1.2 (mocks, E2E-25 migrated history); SAP SCv2 Solution Guide ch.41 Data Import; SCv2 Utilities Integration guide (initial load); SAP Readiness Check"],
     ["Related work", "Data migration (interaction history; initial load and cleansing) – not a master-list development. Builds that touch the migration: G10 (USPS addresses, option A in S/4), G12 (alerts from S/4 values), D4 (back-office exceptions as ZBPM cases after go-live)"],
-    ["Change in v1.2", "Aligned with the latest BPD details: migration by BPD (§2A); open CRM items mapped to the 16 case types with status and priority rules (§5A); relationships Z01 / Z02, evidence attachment types ZDTH / ZBNK and alert-driving S/4 values (§5B); org units and queues, catalogs; cleansing, reconciliation and open decisions extended; AMI sizing removed (AMI / MDM outside SvC)"],
+    ["Change in v1.2", "Aligned with the latest BPD details: migration by BPD (§2A); open CRM items mapped to the 16 case types with status and priority rules (§5A); relationships Z01 landlord / Z02 authorised party (role codes corrected 11 December 2026), evidence attachment types ZDTH / ZBNK and alert-driving S/4 values (§5B); org units and queues, catalogs; cleansing, reconciliation and open decisions extended; AMI sizing removed (AMI / MDM outside SvC)"],
 ], [1.5, 5.5], size=8.5)
 
 D.h("1. Principles", 1)
@@ -297,7 +297,7 @@ D.table(["#", "Decision", "Owner"], [
     ["4", "Initial-load message volume approach with SAP", "Integrator + SAP"],
     ["5", "Treatment of interaction records without a valid BP", "NNWW data owner"],
     ["6", "CRM priority High → Urgent or Normal (SvC has no High)", "NNWW Customer Service (BPD-03)"],
-    ["7", "CRM / S/4 relationship categories that map to Z01 authorised party and Z02 landlord", "NNWW Customer Service (BPD-01)"],
+    ["7", "CRM / S/4 relationship categories that map to Z01 property manager / landlord and Z02 authorised party", "NNWW Customer Service (BPD-01)"],
     ["8", "Customer-wait status for migrated open cases (no such status in the agreed schemas)", "NNWW Customer Service (BPD-03)"],
 ], [0.3, 4.9, 1.8], size=8)
 

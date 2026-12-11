@@ -40,6 +40,10 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 
 # ------------------------------------------------------------------ audiences (roles from the Security & Roles Design)
 ROLE_INFO = {r[0]: r for r in SR["ROLES"]}
+# training audience Z_FIELD = the four field roles of the Security and Roles Design v1.2, trained together
+_FIELD = ["Z_FIELD_DISPATCH", "Z_WATER_QUALITY", "Z_CROSS_CONNECTION", "Z_NEW_SERVICE"]
+assert all(r in ROLE_INFO for r in _FIELD)
+ROLE_INFO["Z_FIELD"] = ("Z_FIELD", "Field / regulatory (training group)", "Roles " + ", ".join(_FIELD))
 AUD = [  # role id, short name, planning headcount (assumption), training wave (sprint)
     ("Z_CSR", "CSR", 28, 22), ("Z_SUPERVISOR", "Supervisor", 4, 22), ("Z_BILLING", "Billing", 6, 22),
     ("Z_COLLECTIONS", "Collections", 5, 23), ("Z_METERING", "Metering", 3, 23), ("Z_FIELD", "Field / regulatory", 4, 23), ("Z_ADMIN", "Business admin", 3, 20)]
@@ -93,7 +97,7 @@ V12 = {  # module: (title or None, processes or None, roles or None, objectives,
                                "Work e-mail and chat in the service-unit queues; mailboxes collections@, waterquality@, backflow@ by channel organization",
                                "Schedule and complete callbacks"], None),
     "M03": (None, None, None, ["Create and change customers with USPS-validated addresses (G10)",
-                               "Maintain authorised parties and landlords as relationships (party roles Z01 / Z02); alerts A11 invalid e-mail, A12 authorised party",
+                               "Maintain landlords (party role Z01) and authorised parties (Z02) as relationships; no automatic e-mails to Z02; alerts A11 invalid e-mail, A12 authorised party",
                                "Log account maintenance as ZACC; attach deceased / bankruptcy evidence as attachment types ZDTH / ZBNK",
                                "Change invoice delivery, paperless and bank data (ACH); read premise services and devices"], None),
     "M04": (None, None, None, ["Complete a guided move-in and move-out in the standard move wizard; order type, final-account payment method and dunning come from the S/4 rule (D1)",

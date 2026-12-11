@@ -42,9 +42,9 @@ os.makedirs(OUTDIR, exist_ok=True)
 OUT_X = os.path.join(OUTDIR, "NNWW_SCv2_UAT_Execution_Workbook_v1.1.xlsx")
 
 ROLE_RULES = [("CSR", "Z_CSR"), ("supervisor", "Z_SUPERVISOR"), ("Service manager", "Z_SUPERVISOR"), ("billing specialist", "Z_BILLING"), ("back-office", "Z_BILLING"),
-              ("collections", "Z_COLLECTIONS"), ("metering", "Z_METERING"), ("dispatcher", "Z_FIELD"), ("water-quality", "Z_FIELD"), ("cross-connection", "Z_FIELD"),
-              ("engineering", "Z_FIELD"), ("customer", "Customer (SEW portal / IVR test channel)")]
-OWNER_ROLE = {"BPD-01": "Z_CSR", "BPD-02": "Z_CSR", "BPD-03": "Z_CSR", "BPD-04": "Z_BILLING", "BPD-05": "Z_COLLECTIONS", "BPD-06": "Z_METERING", "BPD-07": "Z_FIELD", "BPD-08": "Z_CSR"}
+              ("collections", "Z_COLLECTIONS"), ("metering", "Z_METERING"), ("dispatcher", "Z_FIELD_DISPATCH"), ("water-quality", "Z_WATER_QUALITY"), ("cross-connection", "Z_CROSS_CONNECTION"),
+              ("engineering", "Z_NEW_SERVICE"), ("customer", "Customer (SEW portal / IVR test channel)")]
+OWNER_ROLE = {"BPD-01": "Z_CSR", "BPD-02": "Z_CSR", "BPD-03": "Z_CSR", "BPD-04": "Z_BILLING", "BPD-05": "Z_COLLECTIONS", "BPD-06": "Z_METERING", "BPD-07": "Z_WATER_QUALITY", "BPD-08": "Z_CSR"}
 DATA = {
     "1": "Customer with active contract account and phone number [BP / CA]", "2": "Customer with an open case of the relevant type [BP / case]",
     "3": "New customer data; existing customer [BP]; valid and invalid US addresses", "4": "Vacant premise with installed meter [premise]; vacant premise without meter [premise]; hydrant premise [premise]; occupied premise [CA]",

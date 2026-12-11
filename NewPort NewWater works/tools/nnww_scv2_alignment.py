@@ -133,7 +133,7 @@ BPD_DECISIONS = OrderedDict([
     ("BPD-01", [
         ("Case type", "ZACC account maintenance; deceased and bankruptcy evidence as attachment types ZDTH / ZBNK, not separate case types", "5.0.0H, 4.7"),
         ("Number ranges", "S/4 owns BP, contract account and premise numbers; SvC contract account / premise range unset or aligned with a reserved S/4 interval", "5.0.0R, 5.0.0RA"),
-        ("Party roles", "Authorised party / landlord as relationship and party role Z01 / Z02", "5.0.0O, 5.0.0OA"),
+        ("Party roles", "Property manager / landlord (Z01) and authorised party (Z02) as relationship and party role; no automatic e-mails to Z02", "5.0.0O, 5.0.0OA"),
         ("Address", "USPS validation by G10 option A (S/4 regional structure)", "G10"),
         ("Alerts", "A11 invalid e-mail, A12 authorised party on file", "5.0.0JA"),
     ]),
