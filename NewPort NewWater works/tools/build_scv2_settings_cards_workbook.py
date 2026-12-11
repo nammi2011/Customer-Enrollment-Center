@@ -147,7 +147,7 @@ CARDS = [
   "3"),
  ("D. Master data", "Territories", "Territories", NO,
   "Territories serve sales coverage and account routing; case routing uses service teams.",
-  "–", "Not configured.", "–"),
+  "–", "Not configured; no territory restriction rules in roles.", "5.0.0Y"),
  ("D. Master data", "Business Partners", "Business Partners", IN,
   "BP code lists must match S/4 for replication; relationships model landlord / tenant and authorised parties.",
   "Landlord linked to tenant account; authorised party may discuss the account.",
