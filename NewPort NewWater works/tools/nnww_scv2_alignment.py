@@ -295,6 +295,8 @@ def relabel(text):
                                                    for x in [m.group(1)] + _re.findall(r"[A-Z]\d\d", m.group(2)))), t)
     t = _re.sub(r"SC-[A-Z]\d\d", lambda m: RELABEL.get(m.group(0), m.group(0)), t)
     t = _re.sub(r"\b([DG]\d{1,2})(?:\s*[,/]\s*\1\b)+", r"\1", t)
+    t = _re.sub(r"(G1[34]) \(contingent\) / (G1[34]) \(contingent\)", r"\1 / \2 (contingent)", t)
+    t = _re.sub(r"\(earlier (G1[34](?: / G1[34])?) \(contingent\)\)", r"(\1, contingent)", t)
     return t
 
 

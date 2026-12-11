@@ -203,6 +203,53 @@ def devs_of(ref):
     return [t.strip() for t in PROC[ref][4].split(",") if t.strip().startswith("SC-")]
 
 
+# v1.3: content per the latest BPD details – Configuration Guide v1.4 decisions, case types, master development list D1–D9 / G10–G12
+AL = WP["A"]
+DEC_WS, BUILD_WS = WP["DEC_WS"], WP["BUILD_WS"]
+AMI_RX = re.compile(r"\bAMI\b|Sentryx|valve", re.I)
+
+
+def masters_of(ref):
+    """Master-list builds behind the process's legacy development references (removed / no-development items dropped)."""
+    out = []
+    for d in devs_of(ref):
+        for m in re.findall(r"\b[DG]\d{1,2}\b", AL.dg_for(d)):
+            if AL.is_master(m) and m not in out:
+                out.append(m)
+    return out
+
+
+def s_bpd_decisions(D, b, i=None, title="Proposed decisions to confirm"):
+    dw = DEC_WS.get(b, {})
+    rows = [[t, AL.relabel(d), s_, ""] for t, d, s_ in AL.BPD_DECISIONS.get(b, []) if i is None or dw.get(t, 1) == i]
+    for k, ch in enumerate(chunks(rows, 6)):
+        if not ch:
+            return
+        s = D.slide(title + (f" ({k + 1}/{len(chunks(rows, 6))})" if len(rows) > 6 else ""), "Configuration Guide v1.4",
+                    notes="These are the proposed decisions from the Configuration Guide v1.4 for this BPD. Confirm each, or record what should change and why.")
+        D.table(s, 0.6, 1.6, 12.1, ["Topic", "Proposed decision", "Reference", "NNWW confirms / changes"], ch, [1.9, 6.0, 1.9, 2.3], size=10.5, row_h=0.7)
+
+
+def s_case_types(D, b):
+    rows = [[k, v[0], v[2], v[3], v[4]] for k, v in AL.CASE_TYPES.items() if v[7] == b]
+    if not rows:
+        return
+    s = D.slide(f"Case types for {b}", "Configuration Guide v1.4",
+                notes="Case types, service levels and routing as proposed in the Configuration Guide v1.4. Confirm names, service level and the receiving unit.")
+    D.table(s, 0.6, 1.6, 12.1, ["Case type", "Name", "Service level", "Routing", "Service unit"], rows, [1.2, 3.0, 2.6, 3.0, 2.3], size=11, row_h=0.45)
+
+
+def s_master_builds(D, b, i=None, title=None):
+    ds = [d for d in AL.DEVS if AL.OWNER[d] == b and (i is None or BUILD_WS[d] == i)]
+    if not ds:
+        return
+    s = D.slide(title or f"Developments for {b} (master list)", "Development Register v1.0",
+                notes="Builds on the master development list. Each needs a confirmed business rule set; if a build is not agreed under the SOW, the no-development fallback applies.")
+    D.table(s, 0.6, 1.6, 12.1, ["ID", "Development", "Built in", "Need", "Person-days", "Replaces (CRM)"],
+            [[d, AL.DEVS[d][0], AL.DEVS[d][1][:60], AL.DEVS[d][2], AL.DEVS[d][3], AL.DEVS[d][6]] for d in ds],
+            [0.6, 3.0, 2.6, 2.0, 1.1, 2.8], size=10, row_h=0.6)
+
+
 # ------------------------------------------------------------------ common slides
 def s_agenda(D):
     s = D.slide("Agenda", "Workshop", notes="Keep to time; decisions go to the decision log slide.")
@@ -256,10 +303,10 @@ def s_process_fit(D, ref):
     p = PROC[ref]
     dv = devs_of(ref)
     rows = [["Standard fit", fit(p), "", ""]]
+    for m in masters_of(ref):
+        rows.append([f"Development {m}", AL.DEVS[m][0], "", "Confirm need / scope"])
     for d in dv:
-        rows.append([f"Development {d}", ROWS[d]["title"], "", "Confirm need / scope"])
-    for d in dv:
-        for o in ROWS[d]["opens"][:2]:
+        for o in [o for o in ROWS[d]["opens"] if not AMI_RX.search(o)][:2]:
             rows.append(["Decision", o[:110], "", ""])
     rows += [["Configuration value", "", "", ""], ["Configuration value", "", "", ""]]
     s = D.slide(f"{ref} {pname(ref)} – fit, deltas and decisions", "Fit-to-standard",
@@ -304,6 +351,11 @@ def build_fts(D):
     refs = ws.get("refs") or []
     D.title_slide(f"{b} {CONS[b][1]} · {ws['cat']} workshop {ws.get('ws_no', '')}", when_txt(ws))
     s_agenda(D); s_objectives(D); s_bpd_context(D, b, refs); s_method(D); s_questionnaire(D)
+    i = ws.get("ws_no")
+    if i == 1:
+        s_case_types(D, b)
+    s_bpd_decisions(D, b, i)
+    s_master_builds(D, b, i, title="Developments to confirm in this workshop")
     for r in refs:
         s_process_standard(D, r); s_process_fit(D, r)
     if refs:
@@ -323,13 +375,12 @@ def build_playback(D):
     refs = list(dict.fromkeys(r.strip() for w in WS[b] for r in w[2].split(",") if r.strip() in PROC))
     for i, ch in enumerate(chunks(refs, 10)):
         s = D.slide(f"{b} scope and fit" + (f" ({i + 1}/{len(chunks(refs, 10))})" if len(refs) > 10 else ""), "Playback")
-        D.table(s, 0.6, 1.6, 12.1, ["Process", "Name", "Fit", "Developments"], [[r, PROC[r][1], fit(PROC[r]), PROC[r][4]] for r in ch], [0.9, 5.0, 3.8, 2.4], size=11, row_h=0.4)
+        D.table(s, 0.6, 1.6, 12.1, ["Process", "Name", "Fit", "Developments"], [[r, PROC[r][1], fit(PROC[r]), ", ".join(masters_of(r)) or "—"] for r in ch], [0.9, 5.0, 3.8, 2.4], size=11, row_h=0.4)
     for r in refs[:4]:
         s_process_standard(D, r)
-    devs = sorted({d for r in refs for d in devs_of(r)})
-    s = D.slide("FRICE-W for this BPD", "Playback", notes="Each development traces to a workshop decision; confirm or drop.")
-    D.table(s, 0.6, 1.6, 12.1, ["ID", "Development", "Type", "Complexity", "Sprints"], [[d, ROWS[d]["title"], ROWS[d]["type"], ROWS[d]["cx"], f"S{5 + PLAN[d][0]}–S{5 + PLAN[d][1]}"] for d in devs],
-            [1.0, 6.0, 1.8, 1.5, 1.8], size=11, row_h=0.4)
+    s_case_types(D, b)
+    s_bpd_decisions(D, b, None, title=f"{b} decisions for sign-off")
+    s_master_builds(D, b, None, title=f"{b} developments (master list) – confirm or drop")
     decs = [x for w in WSH if b in w["bpds"] and w["cat"] in ("Fit-to-standard", "Design") for x in w["decisions"]]
     s_decisions(D, list(dict.fromkeys(decs)))
     s = D.slide(f"{b} sign-off", "Decision", notes="Sign-off or conditional sign-off with listed conditions and dates.")
@@ -342,14 +393,26 @@ def build_playback(D):
 def build_walkthrough(D):
     ws = D.ws
     d = ws["dev"]
-    f = FSD.get(d, {})
+    f = dict(FSD.get(d, {}))
     t = TDD.get(d)
+    ms = [m for m in re.findall(r"\b[DG]\d{1,2}\b", AL.dg_for(d)) if AL.is_master(m)]
+    removed = AL.dg_for(d).startswith("Removed")
+    # v1.3: requirement from the master list; AMI / Sentryx items are outside the SvC scope
+    if ms:
+        f["req"] = " ".join(f"{m}: {AL.PURPOSE[m][0].upper() + AL.PURPOSE[m][1:]}." for m in ms)
+    elif removed:
+        f["req"] = "Removed from the SvC scope: AMI / MDM integration runs in S/4HANA and Sentryx (Development Register v1.0). This walkthrough only confirms the removal."
+    elif AMI_RX.search(f.get("req", "")):
+        f["req"] = AL.relabel(AL.dg_for(d))
+    f["tests"] = [] if removed else [x for x in f.get("tests", []) if not AMI_RX.search(" ".join(map(str, x)))]
+    if removed or (t and AMI_RX.search(t["pattern"])):
+        t = None
     D.title_slide(f"Development design walkthrough · {ROWS[d]['type']} · {ROWS[d]['cx']} complexity", when_txt(ws))
     s_agenda(D); s_objectives(D)
     s = D.slide("Business requirement", "Functional specification")
     D.text(s, 0.6, 1.6, 7.4, 4.8, [("Requirement", 14, True, GREEN), (f.get("req", "—"), 13, False, BODY), ("Owning BPD", 14, True, GREEN), (ROWS[d]["bpd"] + " – " + CONS[ROWS[d]["bpd"]][1], 13, False, BODY),
                                    ("Legacy objects replaced", 14, True, GREEN), (str(ROWS[d]["legacy"]), 12, False, BODY)])
-    D.card(s, 8.3, 1.6, 4.4, 4.6, "Technology", [ROWS[d]["tech"], "FS: " + os.path.basename(ROWS[d]["fs"]), "TDD: " + os.path.basename(ROWS[d]["td"])], size=11)
+    D.card(s, 8.3, 1.6, 4.4, 4.6, "Master list (Development Register v1.0)", ([] if ms else [AL.relabel(AL.dg_for(d))]) + [f"{m} – {AL.DEVS[m][0]} ({AL.DEVS[m][2]}, {AL.DEVS[m][3]} person-days)" for m in ms] + [ROWS[d]["tech"]], size=11)
     refs = [r for r in PROC if d in devs_of(r)]
     for r in refs[:3]:
         s_process_standard(D, r)
@@ -358,7 +421,7 @@ def build_walkthrough(D):
         D.text(s, 0.6, 1.6, 12.1, 1.3, [(t["pattern"], 13, False, BODY)])
         D.table(s, 0.6, 3.0, 12.1, ["ID", "Design decision", "Rationale"], [list(x) for x in t["decisions"]][:6], [0.6, 6.0, 5.5], size=11, row_h=0.5)
     s = D.slide("Open points to decide", "Decisions")
-    D.table(s, 0.6, 1.6, 12.1, ["#", "Open point", "NNWW decision", "Owner", "By"], [[f"O{i + 1}", o, "", "", ""] for i, o in enumerate(ROWS[d]["opens"][:8])], [0.6, 6.2, 3.0, 1.3, 1.0], size=11, row_h=0.5)
+    D.table(s, 0.6, 1.6, 12.1, ["#", "Open point", "NNWW decision", "Owner", "By"], [[f"O{i + 1}", o.replace("Please provide the NNWW decision or input: ", ""), "", "", ""] for i, o in enumerate(W["dev_questions"](d))], [0.6, 6.2, 3.0, 1.3, 1.0], size=11, row_h=0.5)
     tests = f.get("tests", [])
     s = D.slide("Test cases to confirm", "Testing", notes="Confirm scenarios and test data; functional owner executes these in FUT.")
     D.table(s, 0.6, 1.6, 12.1, ["#", "Scenario", "Expected result", "Type"], [[i + 1, x[0], x[3], x[4]] for i, x in enumerate(tests[:10])], [0.5, 4.3, 5.9, 1.4], size=10.5, row_h=0.42)

@@ -35,6 +35,21 @@ WS, Q, SAP_OBJ, fit = WP["WS"], WP["Q"], WP["SAP_OBJ"], WP["fit"]
 PROC, PLAN, ITEMS, sweeks = SP["PROC"], SP["PLAN"], SP["ITEMS"], SP["sweeks"]
 
 
+def wt_label(d):
+    """v1.3: walkthrough title on the master list (D1–D9, G10–G12); removed / configuration items without a legacy ID."""
+    dg = _AL.dg_for(d)
+    ms = [m for m in re.findall(r"\b[DG]\d{1,2}\b", dg) if _AL.is_master(m)]
+    t = ROWS[d]["title"]
+    if ms:
+        return f"{' + '.join(ms)} {t}"
+    if dg.startswith("Removed"):
+        return f"{t} (removed – AMI outside SvC)"
+    m = re.match(r"(G\d\d) \(contingent\)", _AL.relabel(d))
+    if m:
+        return f"{t} ({m.group(1)}, contingent)"
+    return f"{t} ({dg[0].lower() + dg[1:]})" if dg else t
+
+
 def dev_questions(d):
     """v1.3: design-walkthrough questions on the master list – AMI / Sentryx items are outside the SvC scope; builds point to their FDD."""
     dg = _AL.dg_for(d)
@@ -181,6 +196,14 @@ def devs_of(refs):
     return out
 
 
+def bpd_decisions(b, i, n=6):
+    """v1.3: proposed decisions (Configuration Guide v1.4) and master-list builds to confirm in workshop i of BPD b."""
+    dw = WP["DEC_WS"].get(b, {})
+    out = [f"{t}: {_AL.relabel(d)}" for t, d, _s in _AL.BPD_DECISIONS.get(b, []) if dw.get(t, 1) == i]
+    out += [f"{d} – {_AL.DEVS[d][0]}: confirm need or no-development fallback" for d in _AL.DEVS if _AL.OWNER[d] == b and WP["BUILD_WS"][d] == i]
+    return out[:n]
+
+
 def decisions_for(devs, n=6):
     out = []
     for d in devs:
@@ -239,10 +262,10 @@ for b, wl in WS.items():
             cat = "Design"
         add(k, di, sl, cat=cat, title=w[0], bpds=[b], dur=w[3], nnww=w[4], integ=INTEG["fts" if cat == "Fit-to-standard" else "design"], ws_no=i, refs=refs,
             objectives=[f"Confirm the standard fit for processes {', '.join(refs) or 'in scope'}", "Capture NNWW rules and values for configuration (CDD)",
-                        "Identify deltas; confirm or reject developments" + (f" ({', '.join(dv)})" if dv else "")],
+                        "Confirm the proposed decisions (Configuration Guide v1.4) and the master-list builds for this BPD"],
             agenda=agenda(hours(w[3]), items),
             inputs=[f"Questionnaire answers {qs[0][0]}–{qs[-1][0]}" if qs else "BPD draft section", f"{b} draft (BPD Drafts)", "Legacy object list (BPD Workshop Pack)"],
-            decisions=decisions_for(dv) or ["Configuration values per process"],
+            decisions=bpd_decisions(b, i) or ["Configuration values per process"],
             outputs=[f"Fit classification: " + "; ".join(f"{r} {fit(PROC[r])}" for r in refs) if refs else "Fit classification", "Configuration values for CDD", "Updated BPD section and actions"],
             questions=[q[0] for q in qs])
 for b, wl in WS.items():
@@ -280,11 +303,11 @@ for k in BUILD:
             continue
         b = ROWS[d]["bpd"]
         di, sl = place(k, bpds=[b], weeks=[sprint_weeks(k)[0]])
-        add(k, di, sl, cat="Design walkthrough", title=f"{d} {ROWS[d]['title']} – design walkthrough", bpds=[b], dur="1.5 h",
+        add(k, di, sl, cat="Design walkthrough", title=f"{wt_label(d)} – design walkthrough", bpds=[b], dur="1.5 h",
             nnww=f"{CONS[b][3]} key users" + (" (contingent – confirm need first)" if PLAN[d][4] else ""), integ=INTEG["build"], dev=d,
             objectives=[f"Walk through FS / TDD of {d} with the business", "Close business open points before build", f"Confirm the {ROWS[d]['tests']} FS test cases and test data"],
             agenda=agenda(1.5, [(1, "Requirement and scope recap (FS)"), (2, "Solution walkthrough (TDD) and screens / messages"), (2, "Open points and decisions"), (1, "Test cases and test data")]),
-            inputs=[f"FS {d} v0.1", f"TDD {d} v1.0 draft"], decisions=ROWS[d]["opens"][:6] or ["No open business points"], outputs=["Decisions logged; TDD updated", "Definition of Ready confirmed"],
+            inputs=[f"FS {d} v0.1", f"TDD {d} v1.0 draft"], decisions=[q.replace("Please provide the NNWW decision or input: ", "") for q in dev_questions(d)] or ["No open business points"], outputs=["Decisions logged; TDD updated", "Definition of Ready confirmed"],
             questions=[f"{d}.Q{i}" for i in range(1, len(dev_questions(d)) + 1)])
     # backlog refinement for next build sprint
     if nxt:
@@ -453,7 +476,7 @@ CATS = ["Fit-to-standard", "Design", "Playback", "Design walkthrough", "Backlog 
 D = BrandedDoc("Newport News Waterworks  |  SCv2 Workshop Plan by Sprint", f"v1.3  |  {DATE}")
 D.title("Workshop Plan by Sprint – SAP Service Cloud V2", "Every business workshop from Sprint 1 to Sprint 26: schedule, content and clubbed questionnaires",
         "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Workshop plan aligned with Sprint Plan v1.0, Build Plan v1.0 and Workshop Pack v1.1", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases and gates (Project Plan, Sprint Plan and Build Plan v1.1): Discover from W4, Design gate in Sprint 9, SIT1 / SIT2 / City-led UAT, mock cutover, go-live in Sprint 26", DATE, "Nammiai"], ["1.2", "BPD-04 bill-inquiry workshop: four questions added on the current CRM Billing Dashboard (users, reading actions, per-customer vs worklist use, invoice creation / reversal); BPD-02 transfers and exceptions workshop: three owner-allocation questions (volume, who maintains it, landlord request channel); customer timeline event questions (inbound custom events) in BPD-05, BPD-06 and BPD-08; notes questions (CRM text types to migrate, note types, edit / delete rules, note templates) in BPD-01 and the BPD-03 forms, notes, attachments and library workshop; analytics questions (current reports, day-one dashboards, KPIs outside SC V2, story roles) in the BPD-03 supervision and analytics workshop; Business Questionnaire Pack v1.2", DATE, "Nammiai"], ["1.3", "Questions from BPD Workshop Pack v1.3: AMI questions reworded (AMI outside the SvC scope), Configuration Guide v1.4 decisions and developments D1–D9, G10–G12 to confirm per BPD. Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Workshop plan aligned with Sprint Plan v1.0, Build Plan v1.0 and Workshop Pack v1.1", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases and gates (Project Plan, Sprint Plan and Build Plan v1.1): Discover from W4, Design gate in Sprint 9, SIT1 / SIT2 / City-led UAT, mock cutover, go-live in Sprint 26", DATE, "Nammiai"], ["1.2", "BPD-04 bill-inquiry workshop: four questions added on the current CRM Billing Dashboard (users, reading actions, per-customer vs worklist use, invoice creation / reversal); BPD-02 transfers and exceptions workshop: three owner-allocation questions (volume, who maintains it, landlord request channel); customer timeline event questions (inbound custom events) in BPD-05, BPD-06 and BPD-08; notes questions (CRM text types to migrate, note types, edit / delete rules, note templates) in BPD-01 and the BPD-03 forms, notes, attachments and library workshop; analytics questions (current reports, day-one dashboards, KPIs outside SC V2, story roles) in the BPD-03 supervision and analytics workshop; Business Questionnaire Pack v1.2", DATE, "Nammiai"], ["1.3", "Questions from BPD Workshop Pack v1.3: AMI questions reworded (AMI outside the SvC scope), Configuration Guide v1.4 decisions and developments D1–D9, G10–G12 to confirm per BPD. Decisions needed per BPD workshop from the Configuration Guide v1.4; design walkthroughs titled on the master list (removed, no-development and contingent items marked); workshop decks add proposed decisions, case types and master-list builds per BPD. Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 D.h("1. Purpose and Planning Rules", 1)
 D.body(f"This plan lists all {len(WSH)} business workshops across the programme, with the exact week, day and slot, the NNWW and integrator participants, and the full content of each workshop. The pre-workshop questionnaires are clubbed into one questionnaire per business department (Business Questionnaire Pack v1.0) so each department answers once, section by section.")
 for t in ["Slots: AM 09:00 and PM 13:30 (durations ≤ 3 h); at most two workshops per day; a BPD has at most one workshop per day and one free day between its workshops.",
