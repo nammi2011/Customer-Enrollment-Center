@@ -260,7 +260,7 @@ CARDS = [
   "8.1, 7.3"),
  ("E. Service", "Service Quotes", "Service Quotes", NO,
   "Chargeable new-service quotes are prepared in S/4 / engineering; no SC V2 quotation requirement.",
-  "–", "Not enabled (revisit with ZNSV if quotes must be sent from SC V2).", "8"),
+  "–", "Not enabled at go-live; Phase 2 option for new-connection quotes (S/4 MSQ1, CEC-CRM-SRVQ).", "8, 5.0.0AI"),
  ("E. Service", "Customer Returns", "Customer Returns", NO,
   "Return orders need Sales Cloud sales orders; no product returns in a water utility.",
   "–", "Not enabled.", "–"),
