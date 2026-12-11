@@ -204,7 +204,7 @@ CARDS = [
  ("E. Service", "Knowledge Base", "Knowledge Base", DEC,
   "Knowledge panel in scope; provider depends on where CSR content lives.",
   "Agent searches 'estimated read' during a call.",
-  "Native provider (Work Zone / NICE / Generic) or mashup (SharePoint) or Library fallback.",
+  "Native provider (Work Zone / NICE / Generic) or Generic widget via integration flow for SharePoint (iframe mashup discontinued) or Library fallback.",
   "4.11"),
  ("E. Service", "Business Document", "Business Document", NO,
   "GenAI business documents / extraction not needed for go-live and not supported for personal data (extraction beta).",
@@ -240,9 +240,9 @@ CARDS = [
   "Types ZWLK Walk-in counter, ZPAY Cashier / kiosk, ZVID Video call (if used).",
   "4.9, 4.10"),
  ("F. Activities", "Agent Inbox", None, DEC,
-  "Unified agent work queue (cases, e-mails) in newer releases; not described in the January 2026 Solution Guide used for this design.",
+  "Unified agent work queue (cases, e-mails); generally available in all tenants since October 2026 (What's New), not in the January 2026 Solution Guide.",
   "Agent works the team queue from one list.",
-  "Verify availability in the tenant release; if available, configure queues per service team aligned with case routing; otherwise use case work lists with saved filters.",
+  "Decide supervisor / back-office use; configure assignment types and queues per service team aligned with case routing; otherwise use case work lists with saved filters.",
   "Verify"),
  ("F. Activities", "Visits", "Visits", NO,
   "Sales visit planning (route groups, visit plans).",
@@ -347,7 +347,7 @@ VAL = {
  "S320": "Deposit reasons / waiver reasons from S/4", "S321": "AMI ping / reconnect for AMI meters", "S322": "Date threshold, defaults, T&C (sheet 'General & Move')", "S323": "Not used",
 }
 EXTRA = {  # cards not in the v1.19 settings list
- "Agent Inbox": [("Agent Inbox", "Settings › Agent Inbox (verify in tenant release)", "Queues per service team if available", "Not in the January 2026 Solution Guide")],
+ "Agent Inbox": [("Agent Inbox", "Settings › Agent Inbox (admin settings: assignment types)", "Queues per service team if available", "Generally available in all tenants since October 2026 (What's New)")],
  "Financial Services Delivery": [("Financial Services Delivery", "Settings › Financial Services Delivery", "Not configured", "Industry function for banking / insurance")],
  "Service Contract": [("Service Contract", "Settings › Service Contract", "Not configured", "Entitlement contracts for equipment service")],
 }
