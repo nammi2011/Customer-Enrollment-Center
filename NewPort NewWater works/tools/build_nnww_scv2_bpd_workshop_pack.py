@@ -12,14 +12,16 @@ import os, sys, re, collections
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as A
+A.hook_saves()  # any earlier SC ID in saved files → master list D1–D9, G10–G12
 from nnww_docx_style import BrandedDoc
 import nnww_scv2_safe_backlog as BL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT_DOC = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_Workshop_Pack_v1.2.docx")
-OUT_BL = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_SAFe_Backlog_v1.0.xlsx")
-OUT_XLS = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.1.xlsx")
+OUT_DOC = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_Workshop_Pack_v1.3.docx")
+OUT_BL = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_SAFe_Backlog_v1.1.xlsx")
+OUT_XLS = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.2.xlsx")
 
 
 def load(fname, stop):
@@ -88,7 +90,7 @@ WS = {
     ],
     "BPD-02": [
         ("Move-in end to end", "Fit-to-standard demo", "4.1, 4.5, 4.8", "3 h", "Customer Service, Billing, Metering"),
-        ("Move rules: deposit, order determination, AMI valve", "Design (BRFplus)", "4.1, 4.2", "3 h", "Customer Service, Metering & AMI, Field Services, Credit"),
+        ("Move rules: deposit, order determination (D1) and move defaults", "Design (BRFplus)", "4.1, 4.2", "3 h", "Customer Service, Metering, Field Services, Credit"),
         ("Move-out and final account", "Fit-to-standard + design", "4.2", "2 h", "Customer Service, Billing, Collections"),
         ("Transfers, date changes, reversals and exceptions", "Design", "4.3, 4.4, 4.6, 4.7", "3 h", "Customer Service back office, Billing"),
         ("BPD-02 playback and sign-off", "Playback", "All", "1.5 h", "Approver + co-approver"),
@@ -111,13 +113,13 @@ WS = {
     ],
     "BPD-05": [
         ("Payments and payment arrangements", "Fit-to-standard demo", "7.1, 7.2, 7.3, 7.4", "3 h", "Credit & Collections, Customer Service, Finance, SEW"),
-        ("Collections: dunning, disconnection, reconnection, holds", "Design", "7.6, 5.4", "3 h", "Credit & Collections, Metering & AMI"),
+        ("Collections: dunning, disconnection, reconnection, holds", "Design", "7.6, 5.4", "3 h", "Credit & Collections, Field Services"),
         ("Deposits, returns, write-offs, refunds and third parties", "Design", "7.5, 7.7, 10.1", "2 h", "Credit & Collections, Finance, HRSD liaison"),
         ("BPD-05 playback and sign-off", "Playback", "All", "1.5 h", "Approver"),
     ],
     "BPD-06": [
-        ("Metering and AMI inquiries", "Fit-to-standard demo", "5.1, 5.2, 5.3", "2 h", "Metering & AMI, Customer Service"),
-        ("AMI alerts, implausible reads and meter tests", "Design", "5.5, 5.6", "2 h", "Metering & AMI, Billing"),
+        ("Metering and meter-reading inquiries", "Fit-to-standard demo", "5.1, 5.2, 5.3", "2 h", "Metering, Customer Service"),
+        ("Implausible reads, meter tests and S/4 exception cases", "Design", "5.5, 5.6", "2 h", "Metering, Billing"),
         ("Service orders end to end (SCv2 → S/4HANA Service → PM → Clevest)", "Fit-to-standard demo + design", "8.1, 8.2, 8.5", "3 h", "Field Services, Customer Service, Clevest admin, IT"),
         ("Chargeable work, new service and construction", "Design", "10.2", "2 h", "Engineering / New Service, Billing, Finance"),
         ("Main breaks and service interruptions", "Design", "10.3", "1.5 h", "Field Services, Customer Service, Communications"),
@@ -157,9 +159,9 @@ Q = {
         (1, "Which services are set up per premise (water, sewer, solid waste) and how does this differ for Newport News, Hampton and HRSD customers?"),
         (1, "Welcome letters or confirmations sent at move-in and move-out?"),
         (2, "Security-deposit policy: who pays, amount basis, credit check source, waivers and approvers."),
-        (2, "Service-order determination today: when is it turn-on vs install meter vs AMI remote valve open? Hydrant rules?"),
-        (2, "AMI valve open / close timing and exceptions (critical-need, vacant premises, landlord)."),
-        (3, "Final-read method (AMI vs estimate vs field), final-bill timing, final-account payment method and dunning procedure."),
+        (2, "Service-order determination for the move rule (D1): when is it turn-on vs install meter? Hydrant rules? (AMI remote valve operations run in S/4 / Sentryx, outside the SvC scope.)"),
+        (2, "Moves without a field visit: which move situations need no order and which need a field order (critical need, vacant premises, landlord revert)?"),
+        (3, "Final-read method (AMI read in S/4, estimate or field), final-bill timing, final-account payment method and dunning procedure."),
         (3, "What happens to a premise after move-out – landlord revert, vacancy, turn-off?"),
         (4, "Frequency and authorisation of move-date changes and reversals; impact on issued orders."),
         (4, "Owner / landlord allocation: number of landlord agreements, automatic move-in to owner, maintenance process."),
@@ -182,7 +184,7 @@ Q = {
         (4, "Response and resolution targets today (formal or informal) and any regulatory time limits."),
         (4, "Approval matrix: who approves what (adjustments, waivers, write-offs, holds)."),
         (5, "Complaint policy: formal complaints, City Council / regulator complaints, compliments handling."),
-        (5, "Which alerts must agents see (collections, safety, critical-need, bankruptcy, PromisePay) and their priority."),
+        (5, "Business alerts: please confirm the proposed catalogue A01–A12 (critical need, disconnection pending, bankruptcy, arrangement, cash only, estimated reads, lead service line, backflow overdue, open regulatory complaint, open high-bill case, invalid e-mail, authorised party) – wording, colour, owner and agent action. Is any alert missing?"),
         (6, "Paper or electronic intake forms used today; documents customers provide; retention rules; use of Laserfiche."),
         (7, "Reports and KPIs used today (AHT, FCR, backlog, SLA); who consumes them."),
         (6, "Notes: which CRM 7.0 text types are used today on interaction records and service requests (e.g. call note, internal note, reply, resolution)? Approximate volume, and which must be migrated? All migrated notes go to one read-only type ZMIG unless you need some kept separate (e.g. resolutions)."),
@@ -196,7 +198,7 @@ Q = {
     ],
     "BPD-04": [
         (1, "Top bill-inquiry reasons and monthly volumes; number of high-bill complaints."),
-        (1, "High-bill investigation steps today; how AMI hourly data is used."),
+        (1, "High-bill investigation steps today and which consumption data agents need in SvC (billed consumption, reading history); AMI hourly data stays in Sentryx and is opened by link."),
         (1, "Budget-billing eligibility, enrolment and review rules."),
         (1, "Who answers sewer and solid-waste charge questions (NNWW vs HRSD vs City)?"),
         (2, "Adjustment types (leak, frozen pipes, cross meter, no basis, courtesy) with policy limits and approval matrix."),
@@ -214,7 +216,7 @@ Q = {
         (1, "Promise-to-pay and instalment rules: eligibility, maximum terms, broken-promise handling, approvals."),
         (1, "PromisePay enrolment steps and data exchanged; how balances appear on the bill."),
         (2, "Dunning and disconnection policy: steps, notices, weather guard, critical-need / medical holds."),
-        (2, "Remote disconnect / reconnect via AMI: automatic vs agent-triggered; reconnection fees; after-hours reconnect."),
+        (2, "Disconnection and reconnection orders: dunning run vs agent request, reconnection fees, after-hours reconnect. (AMI remote operations run in S/4, outside the SvC scope.)"),
         (3, "Deposit interest and refund rules."),
         (3, "Returned-payment (NSF) handling, write-off approvals, refund process via City Finance / MUNIS."),
         (3, "HRSD, JCSA and York County requests: volumes, service levels, what agents do."),
@@ -222,8 +224,8 @@ Q = {
     ],
     "BPD-06": [
         (1, "Customer meter-read submissions: channels, validation, volumes."),
-        (1, "Which AMI data agents need (hourly usage, alarms, valve status) and from where (Sentryx vs S/4)."),
-        (2, "AMI alert types (leak, continuous flow, tamper, reverse flow): which should create a case or customer contact?"),
+        (1, "Which meter data agents need in SvC (device, reading history, consumption)? Please confirm that AMI hourly usage, alarms and valve status stay in Sentryx / S/4 and are opened by link."),
+        (2, "AMI events handled in S/4 / Sentryx (leak, continuous flow, tamper): should any of them reach SvC as a back-office case through S/4 events (D4), or are they handled fully outside SvC?"),
         (2, "Meter-test requests: fees, process, results letter."),
         (3, "Field order types today and monthly volumes; which start from a CSR and which are system-generated?"),
         (3, "Clevest: order types supported, status codes returned, cancellation behaviour, appointment windows."),
@@ -231,7 +233,7 @@ Q = {
         (4, "Chargeable services and price list (new connection, meter test, hydrant meter); billing method."),
         (4, "New service / construction intake: who, which data, role of Cityworks and Engineering."),
         (5, "Main-break and outage communication process; how affected customers are identified and notified."),
-        (2, "Customer timeline (information only, no case): should AMI leak or high-usage alerts already sent to the customer show on the customer's timeline, so agents see them before the customer calls? Which alert types?"),
+        (2, "Customer timeline (information only, no case): should leak or high-usage notices already sent to the customer by S/4 / Sentryx show on the customer's timeline, so agents see them before the customer calls? Which notice types?"),
         (3, "Customer timeline (information only, no case): should completed field orders (turn-on, meter exchange, repair) show on the customer's timeline with the completion date?"),
         (5, "Customer timeline (information only, no case): should outage or main-break notices show on the timeline of affected customers? Which system is the source (Cityworks, outage tool) and how are the affected premises identified?"),
     ],
@@ -252,6 +254,22 @@ Q = {
         (2, "Customer timeline (information only, no case): which SEW portal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline?"),
     ],
 }
+
+# v1.3: confirm the Configuration Guide v1.4 decisions and the builds owned by each BPD (appended – earlier IDs keep their numbers)
+DEC_WS = {"BPD-01": {"Party roles": 2, "Address": 2}, "BPD-02": {"Move defaults": 2, "Owner allocation": 4, "Contingent": 2},
+          "BPD-03": {"Interactions vs cases": 3, "Statuses": 3, "Default case type by role": 3, "Routing": 4, "Priorities": 4,
+                     "Back-office exceptions": 4, "Complaints": 5, "CTI": 1},
+          "BPD-04": {"Approval": 2, "Letters": 2}, "BPD-05": {"Approval": 2, "Priority": 2, "Alerts": 2},
+          "BPD-06": {"Service orders": 3, "Cityworks": 3, "Sub-cases": 5}, "BPD-07": {"Alerts": 2}, "BPD-08": {"Self-service": 2}}
+BUILD_WS = {"D1": 2, "D2": 4, "D3": 1, "D7": 1, "D4": 4, "D8": 1, "G12": 5, "D5": 3, "D6": 1, "G11": 1, "D9": 2, "G10": 2}
+for _b, _decs in A.BPD_DECISIONS.items():
+    for _topic, _dec, _sec in _decs:
+        Q[_b].append((DEC_WS.get(_b, {}).get(_topic, 1), A.relabel(f"Please confirm the proposed decision – {_topic}: {_dec} (Configuration Guide v1.4 / reference {_sec}). If not, what should change?")))
+for _d, _v in A.DEVS.items():
+    _b = A.OWNER[_d]
+    Q[_b].append((BUILD_WS[_d], f"Development {_d} – {_v[0]} ({_v[2]}, indicative {_v[3]} person-days): please confirm the business need, rules and volumes in the {_d} FDD (Gap Designs pack). "
+                               f"If it is not agreed under the SOW, is the no-development fallback acceptable?"))
+assert all(1 <= q[0] <= len(WS[b]) for b in Q for q in Q[b])
 
 # ------------------------------------------------------------------ legacy objects per BPD
 
@@ -276,15 +294,16 @@ def devs_for(chs):
 
 
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Workshop Pack", "v1.2  |  10 December 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Workshop Pack", "v1.3  |  11 December 2026")
 D.title("BPD Workshop Pack", "Processes, fit-to-standard, FRICE-W, workshops and pre-workshop questionnaires for each consolidated BPD",
         "Newport News Waterworks – SAP Service Cloud V2 front office (RFP #26-2778-1108)")
 tot_ws = sum(len(v) for v in WS.values())
 tot_q = sum(len(v) for v in Q.values())
 D.table(["Item", "Detail"], [
-    ["Document", "NNWW SCv2 BPD Workshop Pack v1.0 – for workshop preparation"],
-    ["Basis", "BPD Catalogue v1.2 (8 BPDs, 21 chapters); Solution Design v1.1 (59 processes, developments); Case Management and Extensibility Design v1.1; RICEFW Register v1.0"],
-    ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.1.xlsx (questions with answer columns); NNWW_SCv2_SAFe_Backlog_v1.0.xlsx (epics, features, stories, acceptance criteria – import-ready for Jira / Azure DevOps)"],
+    ["Document", "NNWW SCv2 BPD Workshop Pack v1.3 – for workshop preparation"],
+    ["Basis", "BPD Catalogue v1.5 (8 BPDs, 21 chapters); BPD drafts v0.2; Solution Design v1.2 (59 processes, developments D1–D9, G10–G12); Configuration Guide v1.4; Case Management and Extensibility Design v1.2; Development Register v1.0; RICEFW Register v1.0"],
+    ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.2.xlsx (questions with answer columns); NNWW_SCv2_SAFe_Backlog_v1.1.xlsx (epics, features, stories, acceptance criteria – import-ready for Jira / Azure DevOps)"],
+    ["Change in v1.3", f"Aligned with the latest scope: AMI / MDM questions reworded (AMI runs in S/4 and Sentryx, outside the SvC scope) – workshops 02.2, 05.2, 06.1, 06.2 retitled; alert question 03 now confirms the catalogue A01–A12; {sum(len(v) for v in A.BPD_DECISIONS.values())} decision-confirmation questions from the Configuration Guide v1.4 decisions per BPD and {len(A.DEVS)} questions on the developments D1–D9, G10–G12 appended to each BPD (earlier question numbers unchanged); SAFe backlog on the master development list"],
     ["Change in v1.2", "BPD-04: four questions on the current CRM Billing Dashboard (users, reading actions and reasons, per-customer vs worklist use, invoice creation / reversal) – questions 04.9 to 04.12. BPD-02: three questions on owner allocation (monthly volume, who maintains it and where, landlord request channel) – questions 02.14 to 02.16; owner allocation stays in S/4HANA unless volumes justify a development. Customer timeline events (Integration Guide v1.13 §4.13 inbound custom events): BPD-05 05.10, BPD-06 06.11–06.13, BPD-08 08.7 – each event type agreed becomes a small development (custom service, iFlow, timeline event). Notes (note types, assignment rules, note templates; Configuration Guide v1.4 §4.4, Data Migration Guide step A4a): BPD-01 01.14, BPD-03 03.16–03.19. Analytics (stories, KPIs, data outside SC V2, roles; Configuration Guide v1.4 §10.12): BPD-03 03.20–03.23"],
     ["Change in v1.1", "SAFe 6 agile backlog added per BPD: epic with hypothesis statement, business and enabler features with benefit hypothesis, user and enabler stories with BDD acceptance criteria (§3 and each BPD section)"],
 ], [1.5, 5.5], size=8.5)
@@ -398,7 +417,7 @@ body_font = Font(name="Segoe UI", size=10)
 thin = Side(style="thin", color="B7C9BD")
 ws0 = wb.active
 ws0.title = "Instructions"
-ws0["A1"] = "NNWW SAP Service Cloud V2 – Pre-Workshop Questionnaires v1.1"
+ws0["A1"] = "NNWW SAP Service Cloud V2 – Pre-Workshop Questionnaires v1.2"
 ws0["A1"].font = Font(name="Segoe UI", size=14, bold=True, color="0F5132")
 lines = [
     "Please complete the 'NNWW answer' column for your BPD at least one week before the workshop.",

@@ -692,7 +692,7 @@ table(["External system", "#", "Direction", "Target pattern", "Disposition"], ro
 body("Systems with no Attachment A interface but in scope: the new phone system / IVR (SC-I01, SC-I02), USPS address data (SC-I05), US Weather Service feed for the dunning weather guard (S/4 standard), and York County cut-off requests (handled like HRSD).")
 
 doc.add_heading("8.6 End-to-end scenarios", 2)
-figure(os.path.join(FIG, "fig3_move_in.png"), "Figure 3 – Move-in with automatic service order and AMI valve open", 7.0)
+figure(os.path.join(FIG, "fig3_move_in.png"), "Figure 3 – Move-in with automatic service order", 7.0)
 table(["Scenario", "Flow across systems"], [
     ["Move-in / move-out / transfer (agent)", "CTI screen-pop → SCv2 guided move (dry-run) → isu_c4c_v2_move → S/4 move-in document, contract, deposit → BRFplus (SC-E01) → AMI connection-status change to Sentryx (valve open / close + start read) or field order to Clevest → status back to case (SC-I04)"],
     ["Move via SEW portal", "SEW → API Management → S/4 move service (same BRFplus rules) → exceptions create SCv2 case (SC-I06, SC-I04)"],

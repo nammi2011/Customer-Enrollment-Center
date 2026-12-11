@@ -52,15 +52,15 @@ for d, sp in SPEC.items():
 
 # ---------------------------------------------------------------- end-to-end scenarios
 E2E = [
-    ("E2E-01", "Move-in with AMI valve open", "BPD-02, BPD-01, BPD-03", "SCv2, Integration Suite, S/4, Sentryx", "CTI screen-pop → guided move-in (dry-run) → S/4 move-in, deposit, CA → BRFplus → AMI connection-status change → Sentryx valve open + start read → case / timeline", "Critical"),
+    ("E2E-01", "Move-in with automatic service order", "BPD-02, BPD-01, BPD-03", "SCv2, Integration Suite, S/4, Clevest", "CTI screen-pop → guided move-in (dry-run) → S/4 move-in, deposit, CA → BRFplus order rule (D1) → turn-on / install-meter order to Clevest → case / timeline", "Critical"),
     ("E2E-02", "Move-in, non-AMI meter, turn-on order to Clevest", "BPD-02, BPD-06", "SCv2, S/4, PM, Clevest", "Move-in → BRFplus turn-on / install order → PM order → Clevest completion → status back", "Critical"),
-    ("E2E-03", "Move-out with final bill and valve close", "BPD-02, BPD-04", "SCv2, S/4, Sentryx", "Move-out with forwarding address → final read (AMI) → valve close → final bill → final-account payment method / dunning", "Critical"),
+    ("E2E-03", "Move-out with final bill and turn-off", "BPD-02, BPD-04", "SCv2, S/4, Clevest", "Move-out with forwarding address → final read (from S/4) → turn-off order (D1) → final bill → final-account payment method / dunning", "Critical"),
     ("E2E-04", "Transfer with deposit transfer", "BPD-02, BPD-05", "SCv2, S/4", "Transfer wizard → move-out + move-in → deposit transferred", "High"),
     ("E2E-05", "SEW portal move-in with exception case", "BPD-08, BPD-02, BPD-03", "SEW, API Management, S/4, SCv2", "Portal request → S/4 move service (same rules) → success; invalid request → ZMOV case routed", "Critical"),
     ("E2E-06", "IVR-authenticated call with promise to pay at first contact", "BPD-03, BPD-05", "IVR / contact centre, SCv2, S/4", "IVR auth → transfer with CAD → screen-pop → promise to pay → interaction only (no case)", "Critical"),
     ("E2E-07", "E-mail to case with SLA escalation and resolution", "BPD-03", "M365, SCv2", "E-mail to billing@ → ZBIL case → routing → SLA breach → supervisor notified → resolution e-mail → closed", "High"),
     ("E2E-08", "High-bill investigation to rebill, adjustment and letter", "BPD-04, BPD-06, BPD-08", "SCv2, S/4, Sentryx", "ZHBL case → usage mashup → on-demand read → reversal / rebill → ZADJ approval → posting → adjustment letter", "Critical"),
-    ("E2E-09", "Non-pay disconnection, payment and remote reconnect", "BPD-05, BPD-06", "S/4, Sentryx, SCv2, SEW", "Dunning → disconnection document → valve close → payment → Remote Reconnect → valve open → document completed", "Critical"),
+    ("E2E-09", "Non-pay disconnection, payment and reconnection", "BPD-05, BPD-06", "S/4, SCv2, SEW", "Dunning → disconnection document → disconnection order (AMI remote operations run in S/4 / Sentryx, outside the SvC scope) → payment → reconnection order → document completed; agent sees status in SCv2", "Critical"),
     ("E2E-10", "Agent card payment on SEW hosted page", "BPD-05", "SCv2, SEW, S/4", "Hosted page → card entry in SEW only → payment posted to S/4 → visible in Financials; no card data in SAP", "Critical"),
     ("E2E-11", "IVR self-service balance and promise to pay", "BPD-08, BPD-05", "IVR, API Management, S/4", "Balance < 2 s → eligible promise to pay created; ineligible rejected", "High"),
     ("E2E-12", "AMI leak alert to case and field visit", "BPD-06, BPD-03", "Sentryx, S/4, SCv2, Clevest", "Continuous-flow event → S/4 AMI event → BPEM → SCv2 case + customer e-mail → service order if needed", "High"),

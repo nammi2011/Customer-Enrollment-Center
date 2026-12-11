@@ -43,7 +43,7 @@ AT, E2E = W["AT"], W["E2E"]
 BACKLOG = SP["BACKLOG"]
 STORIES = {s["id"]: (b, s) for b, v in BACKLOG.items() for s in v["stories"]}
 SC = SP["SC"]
-OUTROOT = os.path.join(SC, "Workshop Materials")
+OUTROOT = os.environ.get("NNWW_WM_OUT") or os.path.join(SC, "Workshop Materials")  # env: build outside OneDrive, then copy
 LOGO = r"C:\Users\jnamm\OneDrive\Documents\SAP Standard Material\Nammiai Templates\Logo\logo_banner.png"
 DAYS = W["DAYS"]
 
