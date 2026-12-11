@@ -276,7 +276,7 @@ CARDS = [
 
 # proposed configuration per setting ID (relevant settings); others derive from the card
 VAL = {
- "S001": "Company › Service Organization › 9 service units (see card); technical sales org only if service orders replicate", "S002": "Not used unless products need plants",
+ "S001": "Company › Service Organization › 9 service units (see card); technical sales org only if service orders replicate", "S002": "Not used unless product replication or service-order items need plants; replicate from S/4 only (guide 5.0.0Z)",
  "S003": "All agents and back-office staff; one primary unit; manager flag for supervisors; working-day calendar; time zone ET",
  "S004": "Mirror S/4 key only if service orders replicate (Decision)", "S005": "Mirror S/4 key only if service orders replicate (Decision)",
  "S006": "One business user per employee; roles assigned; created after the SCIM decision", "S007": "Z_CSR, Z_SUPERVISOR, Z_BILLING, Z_COLLECTIONS, Z_METERING, Z_FIELD_DISPATCH, Z_WATER_QUALITY, Z_NEW_SERVICE, Z_ADMIN, Z_INTEGRATION_ADMIN; restriction rules per 2.4.1",
