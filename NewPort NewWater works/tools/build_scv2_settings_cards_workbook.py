@@ -208,7 +208,7 @@ CARDS = [
   "4.11"),
  ("E. Service", "Business Document", "Business Document", NO,
   "GenAI business documents / extraction not needed for go-live and not supported for personal data (extraction beta).",
-  "–", "Not configured for go-live.", "4.8"),
+  "–", "Not configured for go-live; Business Documents switch off on all case types; Phase 2 pilot candidate remittance advice (no residential personal data).", "4.8.5"),
  ("E. Service", "Forms", "Forms", IN,
   "Intake forms for structured data (water quality, backflow, claims).",
   "Water-quality intake form with symptom, location, sample request.",
