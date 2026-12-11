@@ -169,7 +169,7 @@ CARDS = [
   "–", "Not configured; ZINC uses location / asset ID extension fields instead.", "4.9, 5.0.0AD"),
  ("D. Master data", "Product Installation Points", "Product Installation Points", NO,
   "Installation points belong to IS-U in S/4.",
-  "–", "Not configured.", "4.9"),
+  "–", "Not configured; Installation Points off in Global Search; 'installation' = IS-U installation.", "4.9, 5.0.0AE"),
  ("E. Service", "Cases", "Cases", IN,
   "Case management is the core of the SC V2 scope.",
   "16 case types (billing, adjustments, collections, moves, field, water quality, backflow, complaints, main break …).",
