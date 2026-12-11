@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P9_1" name="9.1 CSR letter request (13 letter types)" isExecutable="false">
     <documentation>Correspondence history is standard (isu_c4c_v2_corresp_hist_get); requesting a letter is not – custom service to S/4 output management
-Fit to standard: Extension. Development / extension: SC-X01. Replaces legacy objects: #215, #304, #306–#315, #318, #319.
+Fit to standard: Extension. Development / extension: D3, D7. Replaces legacy objects: #215, #304, #306–#315, #318, #319.
 SAP standard object / process: Correspondence history + letter request service
 BPD: BPD-08 Customer Communications and Self-Service · Process area: CS-17 Manage Customer Correspondence and Notifications · Owner: Customer Service</documentation>
     <laneSet id="ls_P9_1">

@@ -20,10 +20,10 @@ from nnww_ami_common import xlsx
 from nnww_ami_deck import Deck
 
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "Solution Design", "Signavio")
+OUT = os.environ.get("NNWW_SIGNAVIO_OUT") or os.path.join(ROOT, "Solution Design", "Signavio")  # env: build outside OneDrive, then copy
 MOD, PRE, FIG = os.path.join(OUT, "01 BPMN Models"), os.path.join(OUT, "02 Model Previews"), os.path.join(OUT, "figures")
 DATE = datetime.date.today().strftime("%d %B %Y")
-VER = "v1.0"
+VER = "v1.1"
 
 A = B.architecture()
 PROCS = [(g, a, p) for g in A for a in g["areas"] for p in a["procs"]]
@@ -35,9 +35,16 @@ def safe(t, n=60):
 L1_FOLDER = {"SCv2": "01 Customer Service and Engagement", "AMI": "02 Meter to Cash - Advanced Metering"}
 
 # ================================================================== 1 BPMN models and previews
-for d in (MOD, PRE, FIG):
+def _clear(d):
+    # OneDrive folders: shutil.rmtree can fail on some file names; fall back to the Windows shell
     if os.path.isdir(d):
-        shutil.rmtree(d)
+        shutil.rmtree(d, ignore_errors=True)
+    if os.path.isdir(d):
+        import subprocess
+        subprocess.run(["cmd", "/c", "rmdir", "/s", "/q", d], check=False)
+    assert not os.path.isdir(d), f"could not clear {d}"
+for d in (MOD, PRE, FIG):
+    _clear(d)
     os.makedirs(d)
 INV = []
 for g, a, p in PROCS:
@@ -122,7 +129,7 @@ ATTRS = [  # name, applies to, type, values / source, purpose
     ("Process owner", "Diagram", "Dictionary (role / person)", "BPD approver, e.g. Customer Service, Metering & AMI", "Approver in the governance workflow"),
     ("Co-owner", "Diagram", "Dictionary (role / person)", "BPD co-approver", "Second approver where the BPD names one"),
     ("Fit to standard", "Diagram", "List", "Standard, Configuration, Development, Extension", "Clean-core reporting"),
-    ("Developments (FRICE-W)", "Diagram", "Text", "SC-E01 …, AM-E01 …", "Links the model to the build backlog"),
+    ("Developments (FRICE-W)", "Diagram", "Text", "D1 … G12 (SCv2), AM-E01 … (AMI)", "Links the model to the build backlog"),
     ("Legacy reference", "Diagram", "Text", "CRM / ECC object numbers replaced", "Decommissioning traceability"),
     ("Release / PI", "Diagram", "List", "PI 1, PI 2, PI 3, Deploy", "When the process goes live in build"),
     ("Model status", "Diagram", "List", "Draft, In review, Approved, Published, Retired", "Driven by the governance workflow"),
@@ -323,7 +330,7 @@ D = BrandedDoc("NNWW | SAP Signavio Implementation Guide", f"Nammiai | SAP Signa
 D.title("SAP Signavio Implementation Guide", "Process models for every NNWW business process and step-by-step rollout of SAP Signavio",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  SAP Service Cloud V2 and AMI tracks")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [(VER, DATE, "First issue for NNWW review", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), (VER, DATE, "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("Sources: NNWW BPD drafts v0.1 (SCv2 BPD-01 to BPD-08, AMI-BPD-01 to AMI-BPD-05), CDD drafts v0.1, BPD catalogues, sprint and workshop plans. "
        "SAP Signavio menu names are given as orientation and marked [verify label] where they depend on the tenant release or edition; NNWW decisions are marked [confirm].")
 
@@ -442,7 +449,7 @@ except PermissionError:
 
 # ================================================================== 6 overview deck
 K = Deck("Newport News Waterworks · SAP Signavio · process models and implementation", eyebrow="NEWPORT NEWS WATERWORKS · SAP SIGNAVIO")
-K.title_slide("SAP Signavio for NNWW", f"{len(INV)} process models and a step-by-step rollout", f"{DATE} · SCv2 and AMI tracks · v1.0 draft")
+K.title_slide("SAP Signavio for NNWW", f"{len(INV)} process models and a step-by-step rollout", f"{DATE} · SCv2 and AMI tracks · v1.1 draft")
 K.cards("Why SAP Signavio", [("One process truth", ["Every BPD process as a BPMN model", "Same steps, roles and SAP objects as the signed BPDs"]),
                               ("Governed change", ["Review and approval by process owners", "Only approved versions published"]),
                               ("Measured", ["Process mining on S/4HANA data after go-live", "KPIs per process"])], "Purpose")

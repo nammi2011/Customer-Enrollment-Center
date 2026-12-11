@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P10_2" name="10.2 New service and construction intake (Cityworks)" isExecutable="false">
     <documentation>Intake case → SCv2 service order (new connection, chargeable) → S/4 maintenance service order / PM order → Cityworks
-Fit to standard: Configuration. Development / extension: SC-I03. Replaces legacy objects: #17–#30.
+Fit to standard: Configuration. Replaces legacy objects: #17–#30.
 SAP standard object / process: Case + service order (new connection)
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-14 Manage New Service and Construction Requests · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P10_2">

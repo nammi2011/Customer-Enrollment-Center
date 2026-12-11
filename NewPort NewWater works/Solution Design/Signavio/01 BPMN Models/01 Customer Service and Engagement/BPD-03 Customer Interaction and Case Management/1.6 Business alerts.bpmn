@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P1_6" name="1.6 Business alerts (collections, safety, critical-need, bankruptcy)" isExecutable="false">
     <documentation>External alerts are reference-only: S/4 function module built from ISU_C4C_V2_ALERTS_GET (Note 3618340) + iFlow from SAP sample 'Get Alerts'; priority carried as alert attribute
-Fit to standard: Extension. Development / extension: SC-E03. Replaces legacy objects: #214, #221.
+Fit to standard: Extension. Development / extension: G12. Replaces legacy objects: #214, #221.
 SAP standard object / process: Business alerts (external / internal)
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-19 Manage Business Alerts and Customer Insights · Owner: Customer Service</documentation>
     <laneSet id="ls_P1_6">

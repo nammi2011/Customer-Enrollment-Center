@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P11_2" name="11.2 Move and portal statistics" isExecutable="false">
     <documentation>S/4 CDS / embedded analytics
-Fit to standard: S4. Development / extension: SC-R01. Replaces legacy objects: #378, #379, #383.
+Fit to standard: S4. Replaces legacy objects: #378, #379, #383.
 SAP standard object / process: S/4 CDS analytics
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-21 Front-Office Supervision, Quality and Analytics · Owner: Customer Service</documentation>
     <laneSet id="ls_P11_2">

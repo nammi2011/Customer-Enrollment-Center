@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P5_6" name="5.6 Implausible reads, re-reads and meter tests" isExecutable="false">
     <documentation>S/4 BPEM / Fiori; implausible-read count visible on premise card
-Fit to standard: S4. Development / extension: SC-X02. Replaces legacy objects: #209.
+Fit to standard: S4. Replaces legacy objects: #209.
 SAP standard object / process: S/4 BPEM / meter-reading correction
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P5_6">

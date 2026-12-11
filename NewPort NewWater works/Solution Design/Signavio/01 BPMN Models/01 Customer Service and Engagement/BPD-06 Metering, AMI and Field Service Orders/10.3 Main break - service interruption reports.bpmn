@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P10_3" name="10.3 Main break / service interruption reports" isExecutable="false">
     <documentation>Case type; Cityworks work order; mass-interaction handling
-Fit to standard: Configuration. Development / extension: SC-I03.
+Fit to standard: Configuration.
 SAP standard object / process: Case (parent–child)
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-15 Handle Main Breaks and Service Interruptions · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P10_3">

@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P7_2" name="7.2 One-time payment taken by agent (card / ACH)" isExecutable="false">
     <documentation>Make payment (isu_c4c_v2_otp_create) from bank IDs; card payments through SEW gateway hosted page – no card data in SCv2
-Fit to standard: Extension. Development / extension: SC-F01. Replaces legacy objects: #50.
+Fit to standard: Extension. Development / extension: G11. Replaces legacy objects: #50.
 SAP standard object / process: Make payment (one-time payment)
 BPD: BPD-05 Payments, Collections and Third-Party Jurisdictions · Process area: CS-09 Handle Payments, Payment Arrangements and Collections · Owner: Credit &amp; Collections</documentation>
     <laneSet id="ls_P7_2">

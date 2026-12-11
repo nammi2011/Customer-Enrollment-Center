@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P1_2" name="1.2 Customer identification and verification" isExecutable="false">
     <documentation>Global search (accounts, contract accounts, premises); ISU object search (isu_c4c_v2_object_search); Customer Hub; verification questions in guided flow
-Fit to standard: Standard. Development / extension: SC-X03. Replaces legacy objects: #229.
+Fit to standard: Standard. Replaces legacy objects: #229.
 SAP standard object / process: Customer search, Customer Hub, ISU object search
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
     <laneSet id="ls_P1_2">

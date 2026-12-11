@@ -24,6 +24,15 @@ src = open(os.path.join(HERE, "build_uc_scv2_sop_inventory_fit_gap.py"), encodin
 F = {"__file__": os.path.join(HERE, "build_uc_scv2_sop_inventory_fit_gap.py")}
 exec(compile(src[:src.rindex("# ---------------------------------------------------------------- document")], "fitgap", "exec"), F)
 gap_row, gap_sow, use, DETAIL = F["gap_row"], F["gap_sow"], F["use"], F["DETAIL"]
+# G12 added by the alignment of 11 Dec 2026 (S/4 side of the external alert catalogue, Configuration Guide 5.0.0J / 5.0.0JA)
+import nnww_scv2_alignment as AL
+_g = AL.DEVS["G12"]
+F["EXTRA"]["G12"] = ("G12", _g[0], "SC-E03", _g[1], _g[2], _g[4], _g[3])
+use["G12"] = ["CRM A: Set Priority for IC Alerts (Note 2388153)", "CRM A: Customer Alert Count report"]
+DETAIL["G12"] = dict(
+  fun=[("Business need", "Agents see the City's customer, premise and contract-account alerts (critical need, disconnection pending, bankruptcy, payment arrangement, cash only, estimated reads, lead service line, backflow overdue) with the agreed colour and wording, evaluated live in S/4HANA – replacing the CRM IC alert prioritisation."),
+       ("No-development fallback", "No external alerts: agents check locks, disconnection documents and notes manually on each tab; only SvC internal alerts (A09–A12) are shown")],
+  tec=[("Effort / open points", "5–8 person-days. Open: confirm the critical-need indicator field and the LCRR service-line attribute in S/4HANA; confirm the delivered alert interface (Note 3618340) for S/4HANA 2025 and the response fields; load test on four panels (overview, premise, contract account, move wizard)")])
 # full (untruncated) CRM object names for the "Used by" line
 for g in use:
     use[g] = [u for u in use[g] if u.startswith("SOP ")]
@@ -332,6 +341,47 @@ G["G11"] = dict(
     perf="Low.",
     unit=[("UT-01", "Approved / declined", "Correct posting")],
     transport="SvC change project.")
+G["G12"] = dict(
+    req=[("G12-R01", "Alerts A01–A08 of the catalogue are returned for the account, contract account and premise in context", "Must"),
+         ("G12-R02", "Each alert carries the agreed group (HIGH red / MEDIUM yellow / INFO green), message (≤80 characters, no sensitive detail) and navigation", "Must"),
+         ("G12-R03", "Alert texts and switches are maintained in S/4HANA customizing without code changes", "Should"),
+         ("G12-R04", "Response time fits a live call on every panel load", "Must")],
+    current="CRM 7.0 Interaction Center alerts with a custom prioritisation (Note 2388153) and an alert count report.",
+    steps=[("CSR", "Opens the Agent Desktop overview, premise, contract account or move wizard", "SvC"),
+           ("System", "SvC calls the external alert service with the entity in context", "SvC → Integration Suite"),
+           ("System", "The delivered 'Get Alerts' iFlow calls the S/4HANA alert function module", "Integration Suite → S/4HANA"),
+           ("System", "The function module evaluates A01–A08 and returns the active alerts with group and message", "S/4HANA"),
+           ("CSR", "Sees the alerts grouped by priority and follows the agreed action (Configuration Guide 5.0.0JA)", "SvC")],
+    rules=[("BR-01", "A01 critical need: indicator on BP or premise valid today → HIGH", "BPD-03 / CS manager"),
+           ("BR-02", "A02 disconnection pending: open disconnection document → HIGH; 'Disconnected' if completed and not reconnected", "BPD-05"),
+           ("BR-03", "A03 bankruptcy: FI-CA lock with bankruptcy reason valid today → HIGH", "BPD-05"),
+           ("BR-04", "A04 arrangement: open promise to pay / instalment plan → MEDIUM; broken within 12 months → 'Broken arrangement'", "BPD-05"),
+           ("BR-05", "A05 cash only: incoming-payment lock after returned payments → MEDIUM", "BPD-05"),
+           ("BR-06", "A06 last 3 billing reads estimated → MEDIUM", "BPD-04"),
+           ("BR-07", "A07 lead / galvanised service line on the premise → MEDIUM", "BPD-07"),
+           ("BR-08", "A08 backflow test past due → MEDIUM", "BPD-07")],
+    ui=[("Agent Desktop overview", "Alerts section (grouped by priority)"), ("Premise / contract account left panel", "External alerts unhidden by adaptation"), ("Move wizard", "Alerts expanded by default")],
+    auth=[("All CSR roles", "See alerts; no maintenance"), ("S/4 billing super-user", "Maintains alert texts and switches in customizing")],
+    exc=[("S/4HANA not reachable", "No alerts shown; panel still loads; message monitoring entry"), ("Condition data missing", "Alert not returned; logged for the data owner")],
+    accept=[("AT-01", "Customer with critical-need indicator", "A01 red on overview, premise and contract account"),
+            ("AT-02", "Open disconnection document", "A02 red"), ("AT-03", "Customer with five alerts", "Grouped, red first, Show More"),
+            ("AT-04", "Alert text changed in customizing", "New text shown without transport of code")],
+    assume=["SAP Note 3618340 delivers the alert interface for the S/4HANA release in use", "Critical-need and LCRR attributes exist in S/4HANA (confirm fields)"],
+    arch="SvC external alerts → delivered 'Get Alerts' iFlow (Integration Suite, configured not copied) → S/4HANA function module in the customer namespace following the ISU_C4C_V2_ALERTS_GET pattern → condition checks on IS-U / FI-CA data → alert list back to SvC",
+    objects=[("Function module", "Z_ISU_C4C_V2_ALERTS_GET", "Evaluates A01–A08 and returns the alert list"),
+             ("Customizing table", "ZCS_ALERT_CAT", "Alert ID, group, message text, active switch, navigation"),
+             ("Class", "ZCL_CS_ALERT_RULES", "One method per alert condition (testable)"),
+             ("iFlow configuration", "Get Alerts (SAP sample)", "Endpoint and mapping parameters only")],
+    logic=["Read the context entity (BP, contract account or premise) and resolve the related objects",
+           "Run the active alert checks in ZCL_CS_ALERT_RULES (A01–A08); stop early when the entity has no relevant data",
+           "Read group, message and navigation from ZCS_ALERT_CAT", "Return the list sorted by group (HIGH, MEDIUM, INFO)"],
+    mapping=[("ZCS_ALERT_CAT-GROUP", "Alert group / colour", "HIGH red, MEDIUM yellow, INFO green"), ("ZCS_ALERT_CAT-TEXT", "Alert message", "≤80 characters"), ("Context entity", "Display ID", "As sent by SvC")],
+    config=["Communication arrangement for the alert service (Utilities add-on)", "Unhide external alerts on premise and contract account panels (adaptation)", "Move wizard: alerts expanded"],
+    errors=[("Timeout", "Return no alerts within the timeout; log in message monitoring"), ("Rule exception", "Skip that alert; log; return the others")],
+    security=["Read-only access to IS-U / FI-CA data with the technical user", "No sensitive detail (medical condition, bankruptcy case number) in message texts"],
+    perf="Live call on four panels; target < 1 s at peak; load test BT-8 / BT-15 (Configuration Guide 5.0.0J / 5.0.0JA). Cache in Integration Suite only if the target is missed.",
+    unit=[("UT-01", "Each rule with and without condition data", "Alert returned / not returned"), ("UT-02", "Inactive switch in ZCS_ALERT_CAT", "Alert not returned"), ("UT-03", "Entity with all eight conditions", "Eight alerts, sorted by group")],
+    transport="S/4HANA transport (function module, class, table); customizing entries by customizing transport; iFlow configuration per tenant.")
 assert set(G) == set(use)
 
 
@@ -408,10 +458,11 @@ def doc_for(g):
     return name
 
 
-names = {g: doc_for(g) for g in G}
+ONLY = sys.argv[1:]  # e.g. "G12" – rebuild only these; the other v1.0 documents are kept as issued
+names = {g: (doc_for(g) if (not ONLY or g in ONLY) else f"Utility_Client_SCv2_{g}_FDD_TDD_v1.0.docx") for g in G}
 
 # index
-D = BrandedDoc("Utility Client  |  SCv2 Gap Designs – FDD / TDD Index", f"v1.0  |  {DATE}")
+D = BrandedDoc("Utility Client  |  SCv2 Gap Designs – FDD / TDD Index", f"v1.1  |  {DATE}")
 D.title("Gap Designs – Functional and Technical Design Index", "Developments still required after the standard-feature replacement, with their FDD / TDD documents",
         "Utility Client – S/4HANA Migration Project, Service Cloud V2 scope")
 D.body("Standard replacements are in the Standard Feature Replacement Guide v1.0. This pack covers only what standard cannot: D1–D3 and G10 option A are S/4HANA work "
@@ -419,10 +470,11 @@ D.body("Standard replacements are in the Standard Feature Replacement Guide v1.0
 D.table(["ID", "Development", "Where", "Needed?", "Effort (d)", "Document"], [[g, gap_row(g)[1], gap_row(g)[3], gap_row(g)[4], gap_row(g)[5], names[g]] for g in G],
         [0.45, 1.8, 1.4, 1.1, 0.6, 1.65], size=6.8)
 D.body("Object names are proposals in the customer namespace; confirm released SAP APIs and enhancement spots for S/4HANA 2025 and the Service Cloud V2 release in Discover.")
-ipath = os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Index_v1.0.docx")
+D.body("v1.1 (11 December 2026): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide 5.0.0J / 5.0.0JA), replacing the earlier SC-E03. D1–D9, G10–G12 are the master development list; earlier SC IDs are reconciled in the Development Register v1.0.")
+ipath = os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Index_v1.1.docx")
 D.save(ipath); CA.alias_docx(ipath)
 
-xlsx(os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Objects_v1.0.xlsx"), [
+xlsx(os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Objects_v1.1.xlsx"), [
     ("Requirements", ["Gap", "ID", "Requirement", "Priority"], [[g, *x] for g in G for x in G[g]["req"]]),
     ("Objects", ["Gap", "Object type", "Name", "Purpose"], [[g, *x] for g in G for x in G[g]["objects"]]),
     ("Acceptance tests", ["Gap", "ID", "Scenario", "Expected"], [[g, *x] for g in G for x in G[g]["accept"]]),

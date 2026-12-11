@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_3" name="4.3 Transfer of service" isExecutable="false">
     <documentation>Transfer wizard incl. security deposit transfer (isu_c4c_v2_transfer_sec)
-Fit to standard: Standard. Development / extension: SC-E01. Replaces legacy objects: #59.
+Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #59.
 SAP standard object / process: Transfer
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_3">

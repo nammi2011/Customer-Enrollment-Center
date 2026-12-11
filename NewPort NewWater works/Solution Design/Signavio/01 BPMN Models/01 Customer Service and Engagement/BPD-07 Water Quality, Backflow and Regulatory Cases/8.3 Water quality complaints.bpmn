@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P8_3" name="8.3 Water quality complaints" isExecutable="false">
     <documentation>Water-quality case type → SCv2 service order (water-quality visit) → S/4 → Clevest
-Fit to standard: Configuration. Development / extension: SC-I03. Replaces legacy objects: #36, #38.
+Fit to standard: Configuration. Replaces legacy objects: #36, #38.
 SAP standard object / process: Case (water quality) + service order
 BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 Handle Water Quality, Backflow and Regulatory Cases · Owner: Water Quality / Cross-Connection</documentation>
     <laneSet id="ls_P8_3">

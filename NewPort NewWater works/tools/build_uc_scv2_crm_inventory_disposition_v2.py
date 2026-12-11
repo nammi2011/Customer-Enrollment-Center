@@ -22,7 +22,7 @@ from nnww_ami_common import xlsx
 import nnww_client_alias as CA
 
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.0.docx")
+OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.1.docx")
 DATE = datetime.date.today().strftime("%d %B %Y")
 
 # builds, gaps and SOP fit from the fit-gap builder, so every document tells the same story
@@ -31,6 +31,9 @@ _src = open(_p, encoding="utf-8").read()
 FG = {"__file__": _p, "__name__": "fitgap"}
 exec(compile(_src[:_src.index("# ---------------------------------------------------------------- derived")], "fitgap", "exec"), FG)
 BUILDS, EXTRA, SOP, R = FG["BUILDS"], FG["EXTRA"], FG["SOP"], FG["R"]
+import nnww_scv2_alignment as AL
+_g = AL.DEVS["G12"]
+EXTRA = OrderedDict(list(EXTRA.items()) + [("G12", ("G12", _g[0], "SC-E03", _g[1], _g[2], _g[4], _g[3]))])  # v2.1
 GAPS = OrderedDict(list(BUILDS.items()) + list(EXTRA.items()))
 
 RET, STD, CFG, LNK, S4, OUT_ = ("Retire", "Standard add-on", "SvC configuration", "S/4HANA by link", "S/4HANA back office", "Out of SvC scope")
@@ -67,8 +70,8 @@ INV = [
     ("A", "Hydrant Move-In Tool", "1.9", 21, "Low", STD, "Standard guided move-in after the hydrant installation; mass use via the remediated program", "D2"),
     ("A", "Post Charge/Credit at Contract Account (with BP contact)", "1.9", 17, "Low", LNK, "FI-CA posting in S/4HANA by link; reason on the case (contact replaced by the case)", "D9 (optional)"),
     ("A", "Post Charge/Credit at Contract (with BP contact)", "1.9", 17, "Medium", LNK, "As above, at contract level", "D9 (optional)"),
-    ("A", "Customer Alert Count", "1.9", 31, "Low", CFG, "Add-on external alerts and SvC analytics on alerts", ""),
-    ("A", "Set Priority for IC Alerts (SAP Note 2388153)", "1.9", 34, "Medium", CFG, "Case priority and workflow-rule notifications; external-alert severity", ""),
+    ("A", "Customer Alert Count", "1.9", 31, "Low", CFG, "Add-on external alerts (S/4 logic G12, catalogue A01–A08) and SvC analytics on alerts", "G12"),
+    ("A", "Set Priority for IC Alerts (SAP Note 2388153)", "1.9", 34, "Medium", CFG, "External-alert groups HIGH / MEDIUM / INFO from the S/4 alert logic (G12); case priority rules – Immediate / Urgent / Normal / Low", "G12"),
     # B - move-in / move-out orchestration triggered from CRM
     ("B", "Move-In Service Order Create from CRM", "1.9", 20, "Medium", STD, "Guided move-in with the Work Orders card; order type and defaults by rule", "D1"),
     ("B", "Move-Out Service creation from CRM", "1.9", 20, "Low", STD, "Guided move-out; hydrant device removal in S/4HANA", "D1"),
@@ -203,11 +206,13 @@ opt = [g for g in GAPS if g not in req]
 pct = lambda a, b: f"{round(100 * a / b)} %"
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Utility Client  |  CRM Developments Inventory and Service Cloud V2 Disposition", f"v2.0  |  {DATE}")
+D = BrandedDoc("Utility Client  |  CRM Developments Inventory and Service Cloud V2 Disposition", f"v2.1  |  {DATE}")
 D.title("CRM Developments Inventory & Service Cloud V2 Disposition",
         "Every CRM-dependent development, where it goes on Service Cloud V2, and what is left to build",
         "Utility Client – S/4HANA Migration Project · Rebuild of the 9 November 2026 disposition on the SOW, SOP and latest Bill of Materials basis")
 
+D.body("v2.1 (" + AL.ALIGN_DATE + "): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide v1.4, 5.0.0J / 5.0.0JA); the two CRM alert objects now point to G12. "
+       "The builds D1–D9, G10–G12 are the master development list for the BPDs, Signavio models, Solution Design v1.2 and the Development Register v1.0.")
 D.h("1. Summary", 1)
 D.body(f"A recount of the RFP attachment 'Current System Landscape and Projected Future Landscape' finds {N} CRM-dependent objects plus {len(FORMS)} agent-launched letter forms. "
        f"{no_code} of the {N} objects ({pct(no_code, N)}) need no code on either side: {by_disp[RET]} are retired with CRM, {by_disp[STD]} are covered by the standard utilities add-on, "
@@ -222,7 +227,7 @@ D.table(["Topic", "9 November 2026", "This version"], [
     ["Inventory", "About 75 objects, estimated from groupings", f"{N} objects and {len(FORMS)} letter forms, listed one by one with section and page of the attachment (appendix A)"],
     ["Scope", "Front office incl. AMI views and remote connect / disconnect", "Service Cloud V2 only, per the SOW; AMI / MDM integration with S/4HANA excluded"],
     ["Disposition", "Five dispositions; about 12 objects re-platformed on BTP", "Four no-development levers first; move workflows, credit / refund approval and hydrant tools moved from 're-platform' to 'standard first, build only the residue'"],
-    ["Builds", "Not itemised", f"{len(GAPS)} items (D1–D9, G10, G11) with platform, effort and SOW position (section 6)"],
+    ["Builds", "Not itemised", f"{len(GAPS)} items (D1–D9, G10–G12) with platform, effort and SOW position (section 6)"],
     ["Telephony", "New phone system, vendor unknown", "Zoom Contact Center (named in the SOW); D8 only if Zoom has no delivered Service Cloud V2 adapter"],
     ["SOPs", "Not covered", "All 55 SOPs mapped to Service Cloud V2 (section 8)"],
     ["Licences", "BOM of 30 December 2025 (Integration Suite 3 tenants, Build Process Automation 10, Work Zone 300, 75 AI Units)",
@@ -271,7 +276,7 @@ D.table(["#", "Lever / disposition", "Use when", "Where it lands"], [
     ["3", CFG, "Case types, routing, service levels, extension fields, screen adaptation, data import, analytics", "Administrator settings, transported by change project"],
     ["4", LNK, "Back-office transactions an agent needs now and then", "External link / URL mashup with parameters, Fiori launchpad role, SSO"],
     ["5", S4, "Mass jobs, interfaces and data-quality programs", "S/4HANA custom code remediated in the conversion (clean-core ATC checks); CRM calls removed"],
-    ["6", "Build (D1–D9, G10, G11)", "Automation the standard does not give and the City wants to keep", "S/4HANA rules / programs, Integration Suite flows, SAP Build"],
+    ["6", "Build (D1–D9, G10–G12)", "Automation the standard does not give and the City wants to keep", "S/4HANA rules / programs, Integration Suite flows, SAP Build"],
 ], [0.3, 1.5, 3.0, 2.2], size=7.6)
 D.body("Two rules keep it honest. No CRM 'dashboard' is rebuilt inside Service Cloud V2: the S/4HANA app exists, so the link is the answer unless agents need it on most calls. "
        "Interaction records are not recreated one for one: cases are opened for work that needs tracking; a routine inquiry is a timeline entry.")
@@ -337,7 +342,7 @@ for x in [
     "SOP register (55 SOPs) – NNWW SOP document",
     "CRM Developments Inventory and Service Cloud V2 Disposition, 9 November 2026 (superseded by this version)",
     "CRM Processes on Service Cloud V2 – No-Development Fit and Required Developments, 3 December 2026 (v1.1)",
-    "Service Cloud V2 Development Build Plan v1.1; SOP and CRM Inventory Fit-Gap v1.1; Gap Designs FDD-TDD pack",
+    "Service Cloud V2 Development Register v1.0 and Build Tracker v1.2; SOP and CRM Inventory Fit-Gap v1.1; Gap Designs FDD-TDD pack (Index v1.1)",
     "SAP Bill of Materials – latest extract (term 31 March 2026 – 31 March 2027) and the Bill of Materials Analysis v1.1",
 ]:
     D.bullet(x)

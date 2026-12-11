@@ -181,7 +181,8 @@ def bpmn_xml(group, area, proc):
     a('    </bpmndi:BPMNPlane>')
     a('  </bpmndi:BPMNDiagram>')
     a('</definitions>')
-    return "\n".join(E), lanes
+    import nnww_scv2_alignment as _A
+    return _A.realign("\n".join(E)), lanes
 
 
 # ------------------------------------------------------------------ preview image (same layout)

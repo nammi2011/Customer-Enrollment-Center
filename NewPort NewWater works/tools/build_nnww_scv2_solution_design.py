@@ -7,7 +7,9 @@ Inputs:  1-solution-design/NNWW_RICEFW_Disposition_Register_v1.0.xlsx
          1-solution-design/figures_scv2/*.png  (tools/build_nnww_scv2_solution_design_figures.py)
 Usage:   python build_nnww_scv2_solution_design.py
 """
-import os, re, collections
+import os, re, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as A
 import openpyxl
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -23,7 +25,7 @@ SERVICE_LIST = r"C:\Users\jnamm\OneDrive\Documents\Service Cloud for Utilities\S
 if not os.path.exists(SERVICE_LIST):  # file moved: fall back to the copy in the NNWW documents folder
     SERVICE_LIST = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "NewPort NewWater works", "SAP Utilities_V2_ServiceList_April_2026 (1).xlsx")
 FIG = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "figures_scv2")
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.2.docx")
 LOGO = r"C:\Users\jnamm\OneDrive\Documents\SAP Standard Material\Nammiai Templates\Logo\logo_banner.png"
 
 GREEN_DARK = RGBColor(0x0F, 0x51, 0x32)
@@ -152,6 +154,21 @@ DEVS = [
     ("SC-C02", "C", "Initial load and data cleansing", "Initial load of contract accounts, technical objects and BPs using the standard replication reports; cleansing of BP address usage, locks and technical master data", "Standard reports (ISU_C4C_V2_TECH_OBJECTS_REPL, DRF)", "Medium", "#243, #244, #246 (sync logic reused as checks)"),
 ]
 
+# ---- alignment of 11 Dec 2026: D1–D9, G10–G12 are the development master list (nnww_scv2_alignment)
+DEVS_SC = DEVS
+DEVS = A.sd_tuples(DEVS_SC)
+PROCESSES = [(gid, gname, [tuple(A.dev_ids(v) if i == 4 else A.realign(v) for i, v in enumerate(p)) for p in plist])
+             for gid, gname, plist in PROCESSES]
+# process-level corrections from the v2.0 disposition and Configuration Guide v1.4 (id -> {field index: value})
+PROC_FIX = {
+    "3.2": {3: "Standard address maintenance on the account; S/4HANA checks the address against USPS postal reference data in the regional structure (G10 option A; DQM option B needs a licence)"},
+    "4.5": {4: "Contingent (G13 if SAP confirms a build)"},
+    "5.5": {2: "S4", 3: "AMI alarms are handled in S/4HANA / Sentryx back office (AMI / MDM integration outside the SvC scope); the agent sees the resulting BPEM case on the Exceptions tab and opens a ZMTR case if the customer must be contacted", 4: "—"},
+    "6.5": {3: "Manual posting (isu_c4c_v2_manual_posting) from a ZADJ case; approval by amount bands in the SvC case approval step (Configuration Guide 5.0.0D, 5.0.0QA) and FI-CA dual control; a Build Process Automation flow (D9) only if still wanted"},
+    "9.3": {2: "3P", 3: "New Zoom IVR → S/4HANA APIs (outside SvC); exceptions reach SvC as ZBPM cases via D4", 4: "—"},
+}
+PROCESSES = [(gid, gname, [tuple(PROC_FIX.get(p[0], {}).get(i, v) for i, v in enumerate(p)) for p in plist]) for gid, gname, plist in PROCESSES]
+
 # ============================================================== helpers
 doc = Document()
 sec = doc.sections[0]
@@ -190,7 +207,8 @@ def rule(p, color="1B8A4C", size=8):
     bdr.append(b); p._p.get_or_add_pPr().append(bdr)
 
 
-def body(text, bold_lead=None):
+def body(text, bold_lead=None, raw=False):
+    text = text if raw else A.realign(text)
     p = doc.add_paragraph()
     if bold_lead:
         p.add_run(bold_lead + " ").bold = True
@@ -199,6 +217,7 @@ def body(text, bold_lead=None):
 
 
 def bullet(text, bold_lead=None):
+    text = A.realign(text)
     p = doc.add_paragraph(style="List Bullet")
     if bold_lead:
         p.add_run(bold_lead + " ").bold = True
@@ -207,7 +226,9 @@ def bullet(text, bold_lead=None):
     return p
 
 
-def table(headers, rows, widths, size=8, bold_col=None, bold_vals=("Critical", "High")):
+def table(headers, rows, widths, size=8, bold_col=None, bold_vals=("Critical", "High"), raw=False):
+    if not raw:
+        rows = [[A.realign(v) for v in row] for row in rows]
     t = doc.add_table(rows=1, cols=len(headers))
     t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
     for i, h in enumerate(headers):
@@ -252,7 +273,7 @@ _add_heading = doc.add_heading
 
 
 def _heading(text, level=1):
-    h = _add_heading(text, level)
+    h = _add_heading(A.realign(text), level)
     if PB[0]:
         h.paragraph_format.page_break_before = True
         PB[0] = False
@@ -266,7 +287,7 @@ hp = sec.header.paragraphs[0]
 hp.text = "Newport News Waterworks  |  SAP Service Cloud V2 Solution Design"
 hp.runs[0].font.size = Pt(8); rule(hp, size=6)
 fp = sec.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-fr = fp.add_run("v1.1  |  26 September 2026  |  Page "); fr.font.size = Pt(8)
+fr = fp.add_run("v1.2  |  11 December 2026  |  Page "); fr.font.size = Pt(8)
 for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
     run = fp.add_run(); run.font.size = Pt(8)
     if tag:
@@ -318,7 +339,8 @@ s = doc.add_paragraph(); s.add_run("Newport News Waterworks – CRM 7.0 replacem
 rule(s)
 table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Solution Design – Processes, Developments, Integration"],
-    ["Version / date", "v1.1 – 26 September 2026 – draft for fit-to-standard workshops"],
+    ["Version / date", "v1.2 – 11 December 2026 – draft for fit-to-standard workshops"],
+    ["Change in v1.2", A.ALIGN_NOTE + " Development IDs SC-C01…SC-X04 are replaced by D1–D9 and G10–G12 (reconciliation in §6.0); process development references and step texts realigned; G12 added for the S/4 logic of the external alert catalogue (Configuration Guide 5.0.0JA)."],
     ["Change in v1.1", "Service orders: customer-requested field work is created as an SCv2 service order and replicated to an S/4HANA maintenance service order that generates the PM order executed in Clevest (SAP Maintenance Service for Utilities). SC-I03 re-scoped to the utilities extension of SAP's service-order integration (Medium); SC-I04 no longer carries order status. Aligned with NNWW SCv2 Functional Scope by Model v1.1"],
     ["Purpose", "Define the Service Cloud Version 2 business process scope for NNWW, the developments needed to meet the RFP, how much existing code is reused or retired, and the complete integration of Service Cloud V2 with S/4HANA Utilities and every connected NNWW system"],
     ["NNWW sources", "RFP Consulting Services – SAP System Integration (Addendum #3); Attachment A Current System Landscape and Projected Future Landscape; SAP Bill of Materials (30 Dec 2025, superseded by the latest extract, term 31 Mar 2026 – 31 Mar 2027); City IT Standards; SAP Readiness Check (PU1, 25 Jul 2025); NNWW RICEFW Disposition Register v1.0"],
@@ -332,7 +354,7 @@ body("NNWW will replace SAP CRM 7.0 Interaction Center with SAP Service Cloud Ve
 body("The design fits NNWW's front office to SAP-delivered SCv2 capability wherever it exists, keeps all utilities data mastered in S/4HANA, and builds only what the standard does not cover.")
 table(["Question", "Answer"], [
     ["Service Cloud V2 business processes", f"{len(PROCESSES)} process areas and {len(all_l3)} level-3 processes for a water utility. {ful['STD']} are delivered by the SCv2 Utilities add-on standard, {ful['CFG']} by SCv2 configuration, {ful['S4']} stay in S/4HANA and are launched from SCv2, {ful['EXT']} need an NNWW development, and {ful['3P']} are fulfilled by an external system through Integration Suite"],
-    ["Required developments", f"{len(DEVS)} objects: {sum(d[1].startswith('E') for d in DEVS)} enhancements, {sum(d[1] == 'I' for d in DEVS)} interfaces, {sum(d[1] == 'X' for d in DEVS)} extensions, 1 workflow, 1 form/page, 1 report and 2 conversion objects; {sum(d[5] == 'High' for d in DEVS)} rated High complexity"],
+    ["Required developments", f"{len(DEVS)} builds (D1–D9, G10–G12): {sum(1 for d in A.DEVS.values() if d[2].startswith('Required'))} required, {sum(1 for d in A.DEVS.values() if not d[2].startswith('Required'))} optional or conditional; {sum(1 for d in A.DEVS.values() if 'S/4HANA' in d[1].split(' ')[0])} on the S/4HANA side; {sum(d[5] == 'High' for d in DEVS)} rated High complexity"],
     ["Existing code – reuse vs retire", f"{n_fo} front-office custom objects in scope. CRM code reused: none – SCv2 is SaaS, so all 42 CRM 7.0 objects retire. Of the {n_fo}: {n_ret} retire ({pct(n_ret)}), {n_std} are replaced by SAP standard ({pct(n_std)}), {n_rep} are re-platformed on Integration Suite with their business logic reused ({pct(n_rep)}), and {n_rev} need a fit-to-standard decision ({pct(n_rev)}) – at most 9 ECC move workflows are candidates to carry over as-is"],
     ["Integration – SCv2 ↔ S/4HANA", f"SAP-delivered: 3 Cloud Integration packages, 4 replication flows plus bidirectional BP replication, and {sl_rows - 4} synchronous service operations over {len(svc)} S/4 SOAP services (isu_c4c_v2_*). NNWW adds about 12 custom iFlows (alerts, letters, service orders, events, exits)"],
     ["Integration – other systems", f"All {len(iface)} legacy interfaces with 16 external systems move from PI 7.5, SFTP and point-to-point RFC to Integration Suite. SCv2 itself connects directly only to the new contact-centre platform (CTI widget), identity (IAS / Entra ID) and read-only mashups; every other system is reached through S/4HANA"],
@@ -425,7 +447,10 @@ for pid, pname, plist in PROCESSES:
 # ============================================================== 6 developments
 page_break()
 doc.add_heading("6. Required Developments", 1)
-body("These are the only builds the SCv2 scope needs. Everything else is SAP standard or configuration. IDs are referenced from the process catalogue.")
+body("These are the only builds the SCv2 scope needs. Everything else is SAP standard or configuration. IDs are referenced from the process catalogue. The list is the master development list of the CRM Developments Inventory and Disposition v2.0 (D1–D9, G10, G11) plus G12 for the S/4 logic of the external alert catalogue (Configuration Guide 5.0.0JA).")
+doc.add_heading("6.0 Reconciliation of earlier development IDs", 2)
+table(["Earlier ID", "Now", "Note"], [[k, v[0], v[1]] for k, v in A.SC_TO_DG.items()], [0.8, 1.1, 5.1], size=7.3, raw=True)
+table(["ID", "Status", "Effort (days)", "SOW position"], [[k, v[2], v[3], v[4]] for k, v in A.DEVS.items()], [0.5, 2.0, 0.9, 3.6], size=7.2)
 table(["ID", "Type", "Development", "Scope", "Technology", "Cmplx", "Legacy logic reused"],
       [list(d) for d in DEVS], [0.55, 0.4, 1.0, 2.25, 1.15, 0.65, 1.0], size=7.1, bold_col=5, bold_vals=("High",))
 cnt = collections.Counter(d[5] for d in DEVS)

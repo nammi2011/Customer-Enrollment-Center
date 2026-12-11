@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P1_1" name="1.1 Inbound call handling – CTI screen-pop, IVR hand-off" isExecutable="false">
     <documentation>Live activity center with third-party CTI widget (ctiService); IVR-authenticated account passed in Custom_1…4 fields
-Fit to standard: Extension. Development / extension: SC-I01. Replaces legacy objects: New (phone/IVR replacement).
+Fit to standard: Extension. Development / extension: D8. Replaces legacy objects: New (phone/IVR replacement).
 SAP standard object / process: Agent Desktop – live activity (CTI widget)
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
     <laneSet id="ls_P1_1">

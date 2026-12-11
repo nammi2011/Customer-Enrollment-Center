@@ -4,7 +4,7 @@
     <participant id="pool_PA5_3" name="Newport News Waterworks – A5.3 Customer usage in portal and SCv2" processRef="proc_PA5_3"/>
   </collaboration>
   <process id="proc_PA5_3" name="A5.3 Customer usage in portal and SCv2" isExecutable="false">
-    <documentation>SEW portal fed from Sentryx Consumption API with SAP account crosswalk; SCv2 hourly usage mashup (SC-X02)
+    <documentation>SEW portal fed from Sentryx Consumption API with SAP account crosswalk; SCv2 hourly usage mashup (configuration)
 Fit to standard: 3P.
 SAP standard object / process: SEW portal; SCv2 usage mashup
 BPD: AMI-BPD-05 AMI Operations, Monitoring and Analytics · Process area: A5 Operations, Monitoring and Analytics · Owner: NNWW IT (AMI operations)</documentation>
@@ -45,7 +45,7 @@ BPD: AMI-BPD-05 AMI Operations, Monitoring and Analytics · Process area: A5 Ope
       <incoming>PA5_3_f3</incoming><outgoing>PA5_3_f4</outgoing>
     </serviceTask>
     <userTask id="PA5_3_t4" name="40 CSR views same usage in SCv2 mashup during interactions">
-      <documentation>CSR views same usage in SCv2 mashup during interactions.; System: SCv2; SAP object: Usage mashup (SC-X02)</documentation>
+      <documentation>CSR views same usage in SCv2 mashup during interactions.; System: SCv2; SAP object: Usage mashup (configuration)</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>PA5_3_f4</incoming><outgoing>PA5_3_f5</outgoing>
     </userTask>

@@ -4,7 +4,7 @@
     <participant id="pool_PA3_4" name="Newport News Waterworks – A3.4 Move-in and move-out with AMI" processRef="proc_PA3_4"/>
   </collaboration>
   <process id="proc_PA3_4" name="A3.4 Move-in and move-out with AMI" isExecutable="false">
-    <documentation>Move-out final read (on-demand), vacancy disconnect after policy days; move-in reconnect and read – orchestrated with SCv2 move determination (SC-E01)
+    <documentation>Move-out final read (on-demand), vacancy disconnect after policy days; move-in reconnect and read – orchestrated with SCv2 move determination (D1)
 Fit to standard: Standard. Development / extension: AM-I04, AM-I05. Replaces legacy objects: #5, #6, #10, #11, #82.
 SAP standard object / process: Move-in / move-out; on-demand read; disconnection document
 BPD: AMI-BPD-03 Remote Disconnection and Reconnection · Process area: A3 Remote Disconnection and Reconnection · Owner: Credit &amp; Collections</documentation>
@@ -24,7 +24,7 @@ BPD: AMI-BPD-03 Remote Disconnection and Reconnection · Process area: A3 Remote
     </laneSet>
     <startEvent id="PA3_4_start" name="Start"><outgoing>PA3_4_f1</outgoing></startEvent>
     <userTask id="PA3_4_t1" name="10 Move-out request in SCv2">
-      <documentation>Move-out request in SCv2; move determination identifies AMI device and valve capability.; System: SCv2; SAP object: Move-out (SC-E01); EC55 in S/4.</documentation>
+      <documentation>Move-out request in SCv2; move determination identifies AMI device and valve capability.; System: SCv2; SAP object: Move-out (D1); EC55 in S/4.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>PA3_4_f1</incoming><outgoing>PA3_4_f2</outgoing>
     </userTask>

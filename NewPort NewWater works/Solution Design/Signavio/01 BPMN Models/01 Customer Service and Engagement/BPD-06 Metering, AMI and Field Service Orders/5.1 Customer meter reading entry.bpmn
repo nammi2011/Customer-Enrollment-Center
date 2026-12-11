@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P5_1" name="5.1 Customer meter reading entry" isExecutable="false">
     <documentation>isu_c4c_v2_meter_read: estimate, validate, save, override; standard reading reasons 02, 09, 10 only
-Fit to standard: Standard. Development / extension: SC-E05.
+Fit to standard: Standard.
 SAP standard object / process: Premise – meter reading
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P5_1">

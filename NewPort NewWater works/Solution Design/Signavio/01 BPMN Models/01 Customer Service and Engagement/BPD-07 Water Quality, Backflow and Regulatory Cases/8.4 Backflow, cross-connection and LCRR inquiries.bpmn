@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P8_4" name="8.4 Backflow, cross-connection and LCRR inquiries" isExecutable="false">
     <documentation>Case type; backflow data from S/4 EAM via deep link
-Fit to standard: Configuration. Development / extension: SC-X02. Replaces legacy objects: Backflow letters.
+Fit to standard: Configuration. Replaces legacy objects: Backflow letters.
 SAP standard object / process: Case (backflow) + S/4 EAM
 BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 Handle Water Quality, Backflow and Regulatory Cases · Owner: Water Quality / Cross-Connection</documentation>
     <laneSet id="ls_P8_4">

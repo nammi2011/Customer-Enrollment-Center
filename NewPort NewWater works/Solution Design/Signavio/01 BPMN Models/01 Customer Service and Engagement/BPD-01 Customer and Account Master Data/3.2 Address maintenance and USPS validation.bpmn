@@ -4,8 +4,8 @@
     <participant id="pool_P3_2" name="Newport News Waterworks – 3.2 Address maintenance and USPS validation" processRef="proc_P3_2"/>
   </collaboration>
   <process id="proc_P3_2" name="3.2 Address maintenance and USPS validation" isExecutable="false">
-    <documentation>Standard address maintenance; USPS validation service in Integration Suite; premise-address formatting in CL_ISU_C4C_V2_OBJECT_ADDRESS
-Fit to standard: Extension. Development / extension: SC-I05. Replaces legacy objects: #207, #176–#205.
+    <documentation>Standard address maintenance on the account; S/4HANA checks the address against USPS postal reference data in the regional structure (G10 option A; DQM option B needs a licence)
+Fit to standard: Extension. Development / extension: G10. Replaces legacy objects: #207, #176–#205.
 SAP standard object / process: BP address; S/4 regional structure
 BPD: BPD-01 Customer and Account Master Data · Process area: CS-01 Manage Customer Master (Business Partner) · Owner: Customer Service</documentation>
     <laneSet id="ls_P3_2">

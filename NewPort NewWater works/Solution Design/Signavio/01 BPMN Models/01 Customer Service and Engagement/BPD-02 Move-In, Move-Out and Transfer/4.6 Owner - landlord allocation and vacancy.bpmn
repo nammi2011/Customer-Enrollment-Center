@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_6" name="4.6 Owner / landlord allocation and vacancy" isExecutable="false">
     <documentation>Not in the add-on (owner only displayed on premise); S/4 owner allocation (EC70/EC71) via deep link
-Fit to standard: S4. Development / extension: SC-X02. Replaces legacy objects: #78, #368, #370, #372, #374.
+Fit to standard: S4. Replaces legacy objects: #78, #368, #370, #372, #374.
 SAP standard object / process: S/4 owner allocation
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_6">

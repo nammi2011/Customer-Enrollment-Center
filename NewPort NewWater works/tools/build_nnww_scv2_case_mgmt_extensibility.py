@@ -16,7 +16,7 @@ from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "figures_scv2")
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Case_Management_and_Extensibility_Design_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Case_Management_and_Extensibility_Design_v1.2.docx")
 os.makedirs(FIG, exist_ok=True)
 
 # ================================================================= figure: resolution paths
@@ -62,7 +62,7 @@ for i, (t, b) in enumerate(paths):
     y = y0 - i * gap
     bx(5.9, y - step_h, 3.4, step_h, t, b, "#E6EEF7", "#2F5F8F", fs=6.8, tfs=7.8)
     ar(5.2, 2.6, 5.9, y - step_h / 2)
-bx(9.9, 2.2, 2.4, 3.2, "Communicate", "E-mail template from\ncase · letter request\n(SC-X01) · callback\nactivity · timeline entry\n· SLA escalation to\nsupervisor (autoflow)", "#F3F8E8", "#6E9F2A")
+bx(9.9, 2.2, 2.4, 3.2, "Communicate", "E-mail template from\ncase · letter request\n(D3 / D7) · callback\nactivity · timeline entry\n· SLA escalation to\nsupervisor (autoflow)", "#F3F8E8", "#6E9F2A")
 bx(12.6, 2.2, 2.3, 3.2, "Complete & close", "Resolution notes +\nreason code · status 05\nCompleted → 06 Closed\n· feedback step sends\nsurvey · analytics:\nSLA and escalation\nmetrics", "#E8F4EC", "#1B8A4C")
 for i in range(7):
     y = y0 - i * gap - step_h / 2
@@ -89,19 +89,19 @@ CASE_TYPES = [
     ("ZBKF", "Backflow and cross-connection", "Test due / overdue, test result dispute, device registration, letter inquiry", "Phone, e-mail, letter response", "R2, R4", "ZR", "SL-STD / SL-REG", "Cross-Connection Control", "S/4 EAM backflow data (deep link)"),
     ("ZNSV", "New service and construction", "New connection, meter size change, service upgrade, temporary / hydrant meter", "Phone, e-mail, Cityworks", "R4, R5", "ZF", "SL-STD", "Engineering / New Service", "Connection object; chargeable SCv2 service order (new connection) → S/4 → Cityworks"),
     ("ZTPJ", "Third-party jurisdiction", "HRSD sewer billing dispute, JCSA usage, York County cut-off, third-party reconnect", "Phone, third-party request", "R6, R4", "ZR", "SL-STD", "Billing; Credit & Collections", "Third-party disconnection documents (S/4)"),
-    ("ZCMP", "Complaint and compliment", "Service complaint, employee conduct, escalated / executive complaint, compliment (thank-you letter)", "Phone, e-mail, chat, letter", "R2, R3", "ZR", "SL-STD / SL-REG", "Supervisors", "Letter request (SC-X01)"),
+    ("ZCMP", "Complaint and compliment", "Service complaint, employee conduct, escalated / executive complaint, compliment (thank-you letter)", "Phone, e-mail, chat, letter", "R2, R3", "ZR", "SL-STD / SL-REG", "Supervisors", "Letter request (D3 / D7)"),
     ("ZINC", "Main break / service interruption", "Main break, no water, planned outage inquiry", "Phone, Cityworks", "R7, R5", "ZF", "SL-URG", "Field Services dispatch", "Cityworks work order; parent–child cases"),
-    ("ZBPM", "Back-office exception follow-up", "BPEM escalation needing customer contact (billing outsort, implausible read, move-in without meter)", "S/4 event (SC-I04)", "R4, R8", "ZA", "SL-STD", "Billing; Metering & AMI", "BPEM case (isu_c4c_v2_bpem, notes)"),
+    ("ZBPM", "Back-office exception follow-up", "BPEM escalation needing customer contact (billing outsort, implausible read, move-in without meter)", "S/4 event (D4)", "R4, R8", "ZA", "SL-STD", "Billing; Metering & AMI", "BPEM case (isu_c4c_v2_bpem, notes)"),
 ]
 RES = [
     ("R1", "First-contact resolution (no case)", "Agent completes the request with a Customer Hub standard action (payment plan, promise to pay, bill copy, move, meter read, paperless). The interaction is logged on the timeline; no case is created.", "Standard"),
     ("R2", "Guided case flow", "Case-type phases and steps (to-do, input, assignment) lead the agent; S/4 changes are made from the Customer Hub inside the case; knowledge articles and AI summary support the agent.", "Configuration"),
-    ("R3", "Approval-controlled resolution", "Approval step routes the request (adjustment, write-off, deposit waiver, courtesy credit) to the approver; posting in S/4 only after approval; approval history on the case.", "Configuration + SC-W01"),
-    ("R4", "Back-office hand-off to S/4", "Mashup step or deep link opens the S/4 Fiori app (owner allocation, BPEM processing, implausible read, backflow); case status Z1 Pending back office until done.", "Configuration + SC-X02"),
-    ("R5", "Field dispatch", "Agent creates an SCv2 service order from the case; SAP's integration replicates it to an S/4 maintenance service order, which generates the PM order Clevest executes; order status returns to the SCv2 service order and autoflow moves the case to Z2 / Z5.", "Standard + SC-I03 (utilities extension)"),
+    ("R3", "Approval-controlled resolution", "Approval step routes the request (adjustment, write-off, deposit waiver, courtesy credit) to the approver; posting in S/4 only after approval; approval history on the case.", "Configuration + D9"),
+    ("R4", "Back-office hand-off to S/4", "Mashup step or deep link opens the S/4 Fiori app (owner allocation, BPEM processing, implausible read, backflow); case status Z1 Pending back office until done.", "Configuration"),
+    ("R5", "Field dispatch", "Agent creates an SCv2 service order from the case; SAP's integration replicates it to an S/4 maintenance service order, which generates the PM order Clevest executes; order status returns to the SCv2 service order and autoflow moves the case to Z2 / Z5.", "Standard (utilities extension)"),
     ("R6", "Third-party / regulatory coordination", "Case waits on HRSD, JCSA, York County or a regulator; statuses Z6 / Z7; regulatory service level; letters and evidence as attachments.", "Configuration"),
     ("R7", "Parent–child mass incident", "One parent case per main break or outage; each affected customer gets a subcase; relationship setting completes subcases with the parent.", "Configuration"),
-    ("R8", "Automated resolution", "Autoflow or an S/4 event completes the case (e.g., remote reconnect confirmed, AMI alert cleared, order completed) and sends the customer notice.", "Configuration + SC-I04"),
+    ("R8", "Automated resolution", "Autoflow or an S/4 event completes the case (e.g., remote reconnect confirmed, AMI alert cleared, order completed) and sends the customer notice.", "Configuration + D4"),
 ]
 STATUS = [
     ("01", "Open", "Open", "Processor action", "Standard"),
@@ -142,16 +142,16 @@ CONFIG = [
     ("Case auto-creation monitoring", "Settings › Cases › Case Auto Creation Monitoring", "Reprocess failed e-mail-to-case"),
 ]
 CASE_EXT = [
-    ("Extension fields on Case (≈15)", "No-code extension", "Contract account, premise, installation, division (water / sewer / solid waste), S/4 order no. and status, BPEM case no., meter / device no., AMI alert type, adjustment amount and reason, jurisdiction, regulatory flag, letter type, callback date", "SC-X03"),
-    ("Validations on Case", "No-code extension (custom logic, ≤20 per entity)", "Adjustment amount and reason mandatory for ZADJ; premise mandatory for ZFLD / ZWQL / ZMTR; block completion while S/4 order open", "SC-X04"),
-    ("Determinations on Case", "No-code extension (≤10 per entity)", "Priority from category and critical-need alert; regulatory flag from category; division from premise", "SC-X04"),
-    ("External hook on Case", "Development (endpoint as Integration Suite iFlow)", "Pre-hook to check S/4 open orders / BPEM for the premise before save; post-hook warning messages", "SC-X04"),
+    ("Extension fields on Case (≈15)", "No-code extension", "Contract account, premise, installation, division (water / sewer / solid waste), S/4 order no. and status, BPEM case no., meter / device no., AMI alert type, adjustment amount and reason, jurisdiction, regulatory flag, letter type, callback date", "Extension (config)"),
+    ("Validations on Case", "No-code extension (custom logic, ≤20 per entity)", "Adjustment amount and reason mandatory for ZADJ; premise mandatory for ZFLD / ZWQL / ZMTR; block completion while S/4 order open", "Custom logic (config)"),
+    ("Determinations on Case", "No-code extension (≤10 per entity)", "Priority from category and critical-need alert; regulatory flag from category; division from premise", "Custom logic (config)"),
+    ("External hook on Case", "Development (endpoint as Integration Suite iFlow)", "Pre-hook to check S/4 open orders / BPEM for the premise before save; post-hook warning messages", "Custom logic (config)"),
     ("Autoflow rules", "Configuration", "SLA breach → supervisor notification; completion → e-mail + survey; category change → re-route; timeline events", "Config"),
-    ("Mashup steps", "Configuration + SC-X02", "S/4 Fiori deep links (BPEM, owner allocation, backflow, service orders); Sentryx usage", "SC-X02"),
-    ("Service order from case", "Standard + development", "SCv2 service order from ZFLD, ZWQL, ZMTR, ZNSV, ZINC → S/4 maintenance service order → PM order; utilities extension iFlows map premise, installation, device", "SC-I03"),
-    ("S/4 events to case", "Development", "BPEM escalation, AMI alert, portal move exception, instalment-plan deactivation create / update cases (service-order status arrives through the standard integration)", "SC-I04"),
-    ("Letter request", "Development", "'Request letter' from ZADJ, ZHBL, ZCMP, ZBKF", "SC-X01"),
-    ("Interaction history migration", "Development (conversion)", "24 months of CRM interaction records to SCv2 timeline", "SC-C01"),
+    ("Mashup steps", "Configuration", "S/4 Fiori deep links (BPEM, owner allocation, backflow, service orders); Sentryx usage", "Mashup (config)"),
+    ("Service order from case", "Standard + development", "SCv2 service order from ZFLD, ZWQL, ZMTR, ZNSV, ZINC → S/4 maintenance service order → PM order; utilities extension iFlows map premise, installation, device", "Standard integration"),
+    ("S/4 events to case", "Development", "BPEM escalation, AMI alert, portal move exception, instalment-plan deactivation create / update cases (service-order status arrives through the standard integration)", "D4"),
+    ("Letter request", "Development", "'Request letter' from ZADJ, ZHBL, ZCMP, ZBKF", "D3 / D7"),
+    ("Interaction history migration", "Development (conversion)", "24 months of CRM interaction records to SCv2 timeline", "Data migration"),
 ]
 FLOWS = [
     ("ZHBL High bill / usage investigation", [
@@ -187,7 +187,7 @@ FLOWS = [
     ("ZMOV Move request exception", [
         ("1 Review", "Portal or agent move error; bankruptcy / hydrant / owner / deceased category"),
         ("2 Correct", "Guided move from Customer Hub, or S/4 deep link (owner allocation, mass move)"),
-        ("3 Confirm", "Service order / valve status via SC-I04 · customer e-mail"),
+        ("3 Confirm", "Service order / valve status via D4 · customer e-mail"),
     ]),
 ]
 
@@ -211,59 +211,59 @@ MATRIX = [  # object, L1..L7
 OBJECTS = [
     ("Move-in", "Guided move-in: who / where / when, services per division with move-in reading and rate category, existing or new contract account, security deposit (calculate or waive), joint invoicing, mailing address, notes, terms and conditions; dry-run checkpoints call S/4 at every step; move-in date change and reversal.",
      [
-        ("Service-order determination and AMI valve", "L7", "BRFplus Z_CS_MOVE_SO_DET in S/4 move processing: turn-on / install-meter / hydrant; AMI connection-status change for Sentryx meters", "SC-E01"),
-        ("NNWW move validations (open orders, bankruptcy, deposit, backdating)", "L7 + L6", "S/4 BRFplus validations returned in dry-run through the Simulate Move request / response exit", "SC-E02"),
-        ("Owner / tenant, ID verified, critical-need, paperless, language", "L2 + L6", "Extension fields on the move entity mapped to S/4 via request exit (and to BP / CA)", "SC-X03"),
-        ("Mandatory fields by customer type", "L1 + L3", "Dynamic property rules and validations on Move Integration Service", "SC-X04"),
-        ("Sewer and solid-waste services visible", "L6 / L7", "Only division categories 01, 02, 03, 91 are shown – response exit or S/4 determination if sewer / solid waste use other categories", "SC-E04"),
-        ("Mailing-address logic", "L7", "Enhancement point EHP_ISU_C4C_ADDRESS_LOGIC_MI (spot ES_ISU_C4C_MOVE_EDIT)", "SC-E07"),
-        ("Deposit rules (credit / bankruptcy / waiver approval)", "L7 + L4", "S/4 security-deposit determination; SCv2 approval for waiver", "SC-E02, SC-W01"),
+        ("Service-order determination and AMI valve", "L7", "BRFplus Z_CS_MOVE_SO_DET in S/4 move processing: turn-on / install-meter / hydrant; AMI connection-status change for Sentryx meters", "D1"),
+        ("NNWW move validations (open orders, bankruptcy, deposit, backdating)", "L7 + L6", "S/4 BRFplus validations returned in dry-run through the Simulate Move request / response exit", "D1"),
+        ("Owner / tenant, ID verified, critical-need, paperless, language", "L2 + L6", "Extension fields on the move entity mapped to S/4 via request exit (and to BP / CA)", "Extension (config)"),
+        ("Mandatory fields by customer type", "L1 + L3", "Dynamic property rules and validations on Move Integration Service", "Custom logic (config)"),
+        ("Sewer and solid-waste services visible", "L6 / L7", "Only division categories 01, 02, 03, 91 are shown – response exit or S/4 determination if sewer / solid waste use other categories", "G13 (contingent)"),
+        ("Mailing-address logic", "L7", "Enhancement point EHP_ISU_C4C_ADDRESS_LOGIC_MI (spot ES_ISU_C4C_MOVE_EDIT)", "G14 (contingent)"),
+        ("Deposit rules (credit / bankruptcy / waiver approval)", "L7 + L4", "S/4 security-deposit determination; SCv2 approval for waiver", "D1, D9"),
      ],
      "Hydrant, bankruptcy and mass moves; owner allocation (landlord agreements) – S/4 back office via deep link."),
     ("Move-out", "Guided move-out for active customers: final readings (estimate, validate, override, reset), forwarding mailing address, move-out date change and reversal; transfer with automatic security-deposit transfer.",
      [
-        ("Turn-off / valve-close determination", "L7", "BRFplus Z_CS_MOVE_SO_DET move-out rules; AMI disconnect for Sentryx meters", "SC-E01"),
-        ("Final-account payment method and dunning procedure", "L7", "S/4 determination at move-out (replaces #373 and workflow #75)", "SC-E02"),
-        ("Forwarding-address logic", "L7", "Enhancement point EHP_ISU_C4C_ADDRESS_LOGIC_MO (spot ES_ISU_C4C_MOVEOUT_EDIT)", "SC-E07"),
+        ("Turn-off / valve-close determination", "L7", "BRFplus Z_CS_MOVE_SO_DET move-out rules; AMI disconnect for Sentryx meters", "D1"),
+        ("Final-account payment method and dunning procedure", "L7", "S/4 determination at move-out (replaces #373 and workflow #75)", "D1"),
+        ("Forwarding-address logic", "L7", "Enhancement point EHP_ISU_C4C_ADDRESS_LOGIC_MO (spot ES_ISU_C4C_MOVEOUT_EDIT)", "G14 (contingent)"),
         ("Landlord revert to owner", "—", "Standard S/4 owner allocation – no build", "Config"),
-        ("Deceased / bankruptcy move-out reasons", "L2 + L3", "Extension field move-out reason + validation", "SC-X03, SC-X04"),
+        ("Deceased / bankruptcy move-out reasons", "L2 + L3", "Extension field move-out reason + validation", "Extension + custom logic (config)"),
      ],
      "Mass move-out and force move-out administration in S/4 (force-out visibility via feature switch)."),
     ("Premise", "Header with alerts and service status per division; customers (active, moving in / out, inactive) and owner; moving in & out card with reversal; services card (billed consumption, next read, service-order count, implausible reads); 12-cycle consumption with GenAI summary; meter reading entry; AMI ping and remote reconnect; disconnection documents (view).",
      [
-        ("Hydrant flag, backflow device, LCRR service-line material, access notes, jurisdiction (HRSD / JCSA / York), critical customer", "L2 + L6 + L7", "Extension fields replicated with premise: proxy extension of Premise_ConnOBJ (namespace http://sap.com/xi/C4CS4/IS-UT), BAdI ISU_C4C_V2_TECH_OBJS_REPL, custom exit", "SC-X03"),
-        ("Sentryx AMI flag and device data", "L7", "Enhancement point EHP_ISU_C4C_DEVICE_AMI (spot ES_DEVICE_DATA); reconnect derivation EHP_ISU_C4C_AMI_RECONNECT_DER (spot ES_ISU_C4C_PREMISE)", "SC-E06"),
-        ("Additional meter-reading reasons", "L7", "Code list beyond 02 / 09 / 10", "SC-E05"),
-        ("Hourly usage and leak view", "L5", "Read-only Sentryx mashup on the Services tab", "SC-X02"),
-        ("Premise address format", "L7", "CL_ISU_C4C_V2_OBJECT_ADDRESS methods PREMISE_ADDRESS / CONNECTION_OBJECT_ADDRESS", "SC-I05"),
+        ("Hydrant flag, backflow device, LCRR service-line material, access notes, jurisdiction (HRSD / JCSA / York), critical customer", "L2 + L6 + L7", "Extension fields replicated with premise: proxy extension of Premise_ConnOBJ (namespace http://sap.com/xi/C4CS4/IS-UT), BAdI ISU_C4C_V2_TECH_OBJS_REPL, custom exit", "Extension (config)"),
+        ("Sentryx AMI flag and device data", "L7", "Enhancement point EHP_ISU_C4C_DEVICE_AMI (spot ES_DEVICE_DATA); reconnect derivation EHP_ISU_C4C_AMI_RECONNECT_DER (spot ES_ISU_C4C_PREMISE)", "Removed (AMI)"),
+        ("Additional meter-reading reasons", "L7", "Code list beyond 02 / 09 / 10", "Config (reason codes)"),
+        ("Hourly usage and leak view", "L5", "Read-only Sentryx mashup on the Services tab", "Mashup (config)"),
+        ("Premise address format", "L7", "CL_ISU_C4C_V2_OBJECT_ADDRESS methods PREMISE_ADDRESS / CONNECTION_OBJECT_ADDRESS", "G10"),
         ("Consumption comparison (optional)", "L7", "EHP_ISU_C4C_CONSUMPT_COMPARE, EHP_ISU_C4C_TEMPERATURE_GET, EHS_ISU_C4C_BILLED_CONSUMPTION", "Optional"),
      ],
      "Technical master data maintenance (connection object, device location, devices) stays in S/4; premise is read-only in SCv2 apart from extension fields."),
     ("Service Order", "SCv2 service orders (enabled by incident CEC-CRM-SRVO) are created from the worklist or agent desktop and replicate bidirectionally with S/4HANA Service: SCv2 → S/4 through API_SERVICE_ORDER_SRV, S/4 → SCv2 through ServiceOrderNotification_Out, with an extensibility iFlow and a 'Support for Utilities' application-extension hook. From S/4HANA 2023 onwards (so in the S/4HANA 2025 target), SAP's Maintenance Service for Utilities turns the replicated maintenance service order (MSO1 / MSI1) into a PM order by order-type mapping and bills chargeable items through FI-CA. Configuration: order types, priorities, user status, item categories, rejection reasons, party schema, value mappings; header extension fields; custom logic.",
      [
-        ("Premise, installation, device and connection object on the order", "L2 + L6", "Header extension fields mapped in the extensibility / application-extension iFlows to the S/4 reference objects", "SC-I03, SC-X03"),
+        ("Premise, installation, device and connection object on the order", "L2 + L6", "Header extension fields mapped in the extensibility / application-extension iFlows to the S/4 reference objects", "Standard integration + extension (config)"),
         ("Order type → S/4 item category → PM order type", "L7 (configuration)", "Value mapping in SCv2; MSO1 / MSI1 item categories and order-type mapping to NNWW PM order types in S/4", "Config"),
-        ("Validations: premise mandatory, no duplicate open order per premise and type", "L3", "Custom logic on the Service Order entity", "SC-X04"),
+        ("Validations: premise mandatory, no duplicate open order per premise and type", "L3", "Custom logic on the Service Order entity", "Custom logic (config)"),
         ("Order status to the case and customer", "L4", "Autoflow on service-order status updates the originating case (Z2 / Z5) and e-mails the customer", "Config"),
         ("Chargeable work (new connection, meter test fee, hydrant meter)", "L7", "Service products replicated from S/4; billing from the maintenance service order to FI-CA", "Config"),
-        ("S/4-generated orders for a premise", "L5", "Service-order count on premise card (standard) + deep link to the S/4 order list", "SC-X02"),
+        ("S/4-generated orders for a premise", "L5", "Service-order count on premise card (standard) + deep link to the S/4 order list", "Mashup (config)"),
      ],
      "System-generated orders (move determination, AMI disconnect / reconnect, dunning, periodic meter replacement), PM order execution, scheduling and completion stay in S/4 and Clevest. Items cannot be changed after replication (delete and re-add); pricing and warranty webhook values are recalculated in S/4."),
     ("Contract Account", "Header (alerts, amount due, credit worthiness, collective CA, deposit, invoice delivery and fixed address editable); central cards (open items, budget billing, disconnection documents, payment / instalment plans, promise to pay, dunning, invoices, cases, contracts, correspondence); Financials, Locks, Payment Arrangements, Bank Data and Exceptions tabs; new CA inside moves; stand-alone creation via CAA1 GUI mashup.",
      [
-        ("Bankruptcy status, collection strategy, PromisePay enrolled, third-party flag, deposit-waiver reason", "L2 + L6 + L7", "Extension fields replicated from S/4 contract account (DRF_0036 outbound + custom exit)", "SC-X03"),
-        ("NNWW alerts with priority (critical need, bankruptcy, PromisePay, returned payment)", "L7 + L6", "S/4 alert function module from ISU_C4C_V2_ALERTS_GET + iFlow", "SC-E03"),
-        ("Charge / credit approval", "L4 + L7", "SCv2 approval or S/4 flexible workflow before manual posting", "SC-W01"),
-        ("Validations on CA edits (paperless needs e-mail)", "L3", "Validation on Contract Account entity", "SC-X04"),
+        ("Bankruptcy status, collection strategy, PromisePay enrolled, third-party flag, deposit-waiver reason", "L2 + L6 + L7", "Extension fields replicated from S/4 contract account (DRF_0036 outbound + custom exit)", "Extension (config)"),
+        ("NNWW alerts with priority (critical need, bankruptcy, PromisePay, returned payment)", "L7 + L6", "S/4 alert function module from ISU_C4C_V2_ALERTS_GET + iFlow", "G12"),
+        ("Charge / credit approval", "L4 + L7", "SCv2 approval or S/4 flexible workflow before manual posting", "D9"),
+        ("Validations on CA edits (paperless needs e-mail)", "L3", "Validation on Contract Account entity", "Custom logic (config)"),
         ("Stand-alone CA creation UX", "L5", "Keep CAA1 mashup or create CA only in move / transfer wizard (recommended)", "Decision"),
      ],
      "Mass contract-account changes, dunning procedure maintenance and interest keys stay in S/4."),
     ("Business Partner", "Accounts and individual customers with contacts, addresses, relationships and identification replicated both ways with S/4 (DRF 986_3); utilities entities on accounts and individual customers (ISU_C4C_V2_BP_UTIL_DATA, Note 3683175); consent and communication permissions.",
      [
-        ("USPS-validated addresses", "L6 / L7", "Address validation on create / change (Integration Suite service)", "SC-I05"),
-        ("Language, critical-need contact, authorised party, landlord–tenant relationship", "L2 + L6", "Extension fields and relationship types replicated in BP integration", "SC-X03"),
-        ("Identification without sensitive data", "L1 + L3", "Masked identification fields; validation blocks full SSN entry", "SC-X04"),
-        ("Duplicate check before create", "L3", "Validation / external hook against S/4 BP search", "SC-X04"),
+        ("USPS-validated addresses", "L6 / L7", "Address validation on create / change (Integration Suite service)", "G10"),
+        ("Language, critical-need contact, authorised party, landlord–tenant relationship", "L2 + L6", "Extension fields and relationship types replicated in BP integration", "Extension (config)"),
+        ("Identification without sensitive data", "L1 + L3", "Masked identification fields; validation blocks full SSN entry", "Custom logic (config)"),
+        ("Duplicate check before create", "L3", "Validation / external hook against S/4 BP search", "Custom logic (config)"),
      ],
      "CVI conversion of 357,078 customers is a prerequisite; BP roles, tax jurisdiction and mass maintenance stay in S/4."),
 ]
@@ -274,14 +274,15 @@ NEW_DEVS = [
 ]
 
 # ================================================================= document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Case Management and Extensibility Design", "v1.1  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Case Management and Extensibility Design", "v1.2  |  11 December 2026")
 D.title("Case Management and Extensibility Design", "SAP Service Cloud Version 2 – case types, resolution techniques, configuration and extensions; extensibility for Move-in, Move-out, Premise, Service Order, Contract Account and Business Partner",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Case Management and Extensibility Design"],
-    ["Version / date", "v1.1 – 26 September 2026 – draft for fit-to-standard workshops"],
+    ["Version / date", "v1.2 – 11 December 2026 – draft for fit-to-standard workshops"],
+    ["Change in v1.2", "Development references restated on the master list D1–D9, G10–G12 (Inventory and Disposition v2.1, Development Register v1.0): S/4 alert logic G12, letters D3 / D7, S/4 events to cases D4, move defaults D1, approvals D9, address validation G10; extension fields, custom logic and mashups are configuration (no development ID); divisions in moves and move address logic are contingent (G13 / G14); Sentryx AMI determination removed (AMI outside the SvC scope). Case types, service levels and priorities per Configuration Guide v1.4"],
     ["Change in v1.1", "Field dispatch (R5) now uses an SCv2 service order created from the case and replicated to an S/4HANA maintenance service order that generates the PM order executed in Clevest; Service Order extensibility (§3) rewritten; aligned with Functional Scope by Model v1.1 and Solution Design v1.1"],
-    ["Parent document", "NNWW SCv2 Solution Design – Processes, Developments, Integration v1.1 (development IDs SC-… are shared)"],
+    ["Parent document", "NNWW SCv2 Solution Design – Processes, Developments, Integration v1.2; Development Register v1.0 (master list D1–D9, G10–G12)"],
     ["SAP sources", "Solution Guide for SAP Service Cloud Version 2 (Jan 2026) – Cases, Extensibility, Service Orders, Autoflow; SAP Service Cloud Version 2, Add-On for Utilities (Jan 2026); SAP SCv2 Utilities Integration with S/4HANA (Jan 2026); SAP SCv2 Integration Guide for SAP S/4HANA (Sep 2026); SAP S/4HANA Maintenance Service for Utilities cookbook (S/4HANA 2023 reference edition, applied to the S/4HANA 2025 target)"],
     ["NNWW sources", "RFP and Attachment A (volumes, processes, custom objects); RICEFW Disposition Register v1.0"],
     ["Status of values", "Case types, statuses, service levels and teams are proposals for workshop confirmation; SAP limits and object names are from the SAP guides"],
@@ -294,7 +295,7 @@ D.table(["Topic", "Scope"], [
     ["Configuration", f"{len(CONFIG)} configuration areas: case types and flows, catalogs, 7 custom statuses in 3 schemas, 5 service levels with determination rules, routing, channels, autoflow, approvals, e-mail templates, surveys, knowledge, AI"],
     ["Case extensions", f"{len(CASE_EXT)} extension items: ≈15 case extension fields, validations, determinations, one external hook, S/4 order creation and event updates, letter request, history migration"],
     ["Object extensibility", "Seven layers (configuration, extension fields, custom logic, autoflow, UI extensions, integration exits, S/4 enhancements) mapped to Move-in, Move-out, Premise, Service Order, Contract Account and Business Partner, with the NNWW extensions each object needs"],
-    ["New development IDs", "SC-X04 case and object custom logic, SC-E06 Sentryx AMI determination, SC-E07 move address logic – added to the 19 objects in the parent design"],
+    ["Development IDs", "Builds referenced from the master list (D1, D3 / D7, D4, D9, G10, G12); case and object custom logic is configuration; move address logic contingent (G14); Sentryx AMI determination removed"],
 ], [1.6, 5.4], size=8.5)
 D.body("A case is created only when the request cannot be completed at first contact with a Customer Hub action, or when it needs back-office work, field work, an approval, a third party or regulatory tracking. Everything else is an interaction on the timeline. This keeps case volume meaningful: of about 9,600 calls a month, most balance, payment, arrangement and move requests are standard first-contact actions.", bold_lead="Case principle.")
 
@@ -359,9 +360,11 @@ for i, (obj, std, exts, stays) in enumerate(OBJECTS, start=3):
     D.table(["NNWW requirement", "Layer", "How", "ID"], [list(e) for e in exts], [2.0, 0.75, 3.55, 0.7], size=7.6)
     D.body(stays, bold_lead="Stays in S/4:")
 
-D.h("4. New Development IDs", 1)
-D.body("These add to the 19 developments in the parent Solution Design. SC-X03 (extension fields and mappings) now includes the case extension fields and the object fields listed in §3.")
-D.table(["ID", "Type", "Development", "Scope", "Cmplx"], [list(n) for n in NEW_DEVS], [0.6, 0.5, 1.7, 3.5, 0.7], size=8)
+import nnww_scv2_alignment as A_
+D.h("4. Development IDs in this Design", 1)
+D.body("v1.1 added three IDs (custom logic, Sentryx AMI determination, move address logic). On the master list (Development Register v1.0) they are dispositioned as below; extension fields and mappings are key-user configuration.")
+D.table(["Earlier ID", "Now", "Development", "Scope"], [[n[0], {"SC-X04": "Configuration", "SC-E06": "Removed", "SC-E07": "G14 (contingent)"}[n[0]], n[2], n[3]] for n in NEW_DEVS], [0.8, 1.0, 1.7, 3.5], size=8)
+D.table(["Master ID", "Development", "Used in this design"], [[k, A_.DEVS[k][0], u] for k, u in [("D1", "Move-in / move-out defaults (§3.1, §3.2)"), ("D3", "S/4 letters (R2, case extensions)"), ("D7", "Letter request from the case"), ("D4", "S/4 events to ZBPM (R4, R8)"), ("D9", "Approval for credits / waivers (R3)"), ("G10", "Address validation (§3.1, §3.6)"), ("G12", "S/4 external alerts (§3.5)")]], [0.8, 2.6, 3.6], size=8)
 
 D.h("5. Open Decisions", 1)
 D.table(["#", "Decision", "Owner"], [
@@ -370,7 +373,7 @@ D.table(["#", "Decision", "Owner"], [
     ["3", "Approval thresholds for adjustments, write-offs and deposit waivers", "NNWW Finance"],
     ["4", "Team structure for routing and supervisor escalation", "NNWW Customer Service"],
     ["5", "Request SAP enablement of custom logic (support ticket) for Case, Move Integration Service, Contract Account, Individual Customer / Account", "Integrator"],
-    ["6", "Division categories for sewer and solid waste in the move wizard (SC-E04)", "SAP + NNWW Billing"],
+    ["6", "Division categories for sewer and solid waste in the move wizard (G13 (contingent))", "SAP + NNWW Billing"],
     ["7", "Which order types start as SCv2 service orders and which stay S/4-generated; S/4HANA Service licence coverage", "NNWW + Integrator"],
     ["8", "Contract-account creation only inside move / transfer (recommended) vs. CAA1 mashup", "NNWW Customer Service"],
 ], [0.3, 5.0, 1.7], size=8)

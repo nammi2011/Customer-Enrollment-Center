@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_1" name="4.1 Move-in (security deposit, rate category, new contract account)" isExecutable="false">
     <documentation>Guided move-in with dry-run (isu_c4c_v2_move, bp_security_dep, rate_category, ca_details); NNWW rules via request exit and S/4 BRFplus
-Fit to standard: Standard. Development / extension: SC-E01, SC-E02, SC-X03. Replaces legacy objects: #219, #213, #72.
+Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #219, #213, #72.
 SAP standard object / process: Move-in (Move Integration Service)
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Customer Move-In · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_1">

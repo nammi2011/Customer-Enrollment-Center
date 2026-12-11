@@ -331,12 +331,36 @@ DOD_STORY = ["Acceptance criteria met and demonstrated in the iteration review",
 DOD_FEATURE = ["All stories done", "End-to-end test SCv2 ↔ Integration Suite ↔ S/4 ↔ partner passed", "NFRs verified (performance, security, audit)",
                "Training material and knowledge articles updated", "Released to the test tenant and accepted by the NNWW process owner"]
 
-# ---------------------------------------------------------------- developments added after Solution Design v1.1
-EXTRA_DEVS = {
+# ---------------------------------------------------------------- enabler stories for the master development list (alignment 11 Dec 2026)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import nnww_scv2_alignment as _A
+ENABLERS_SC = ENABLERS
+ENABLERS = {
+    "D1": [("a move-in at a premise with an installed meter", "the S/4 move runs the D1 rule", "a turn-on order is created; without a meter an install-meter order"),
+           ("a move-out with a credit balance", "the final account is created", "the outgoing payment method and dunning procedure follow the decision table")],
+    "D2": [("a mass move-out file from SEW", "the remediated program runs in S/4", "moves are created without any CRM call and the D1 rule applies")],
+    "D3": [("a contract account and the letter type High Bill follow-up", "the correspondence is requested in S/4", "the Adobe form is printed via Datamatx and shown in the correspondence history")],
+    "D4": [("an instalment plan deactivated by the dunning run", "the S/4 event reaches Integration Suite", "a timeline entry is created on the account and contract account"),
+           ("a mapped BPEM category", "the event is processed", "one ZBPM case is created and routed to Billing; a re-sent event creates no duplicate")],
+    "D5": [("a Cityworks work order linked to a case", "Cityworks sends the work-order number", "the number is stored on the case and visible to the agent")],
+    "D6": [("a PromisePay plan", "the contract account is opened", "the plan status is shown on the contract account")],
+    "D7": [("a ZHBL case", "the agent runs Request Letter", "the S/4 correspondence is triggered and the request is logged on the case timeline")],
+    "D8": [("an inbound Zoom call with ANI", "the call is offered", "the agent desktop screen-pops the account and logs the phone-call interaction")],
+    "D9": [("a refund above the approval threshold", "it is submitted from the case", "the Build Process Automation flow routes it to the approver and posts only after approval")],
+    "G10": [("a new mailing address", "it is saved on the account", "S/4 validates it against the USPS postal reference data and rejects an invalid ZIP+4")],
+    "G11": [("an agent taking a card payment", "the hosted payment page opens", "no card data enters SvC and the payment is posted in S/4")],
+    "G12": [("a customer with a critical-need indicator in S/4", "the alert service is called", "alert A01 is returned in group HIGH (red) with the agreed message"),
+            ("an open disconnection document", "the contract account panel loads", "alert A02 is shown")],
+}
+
+# ---------------------------------------------------------------- developments added after Solution Design v1.1 (superseded by the master list)
+EXTRA_DEVS_SC = {
     "SC-X04": ("SC-X04", "X", "Case and object custom logic", "Validations, determinations and one external hook (Integration Suite endpoint) on Case, Move Integration Service, Contract Account, Individual Customer / Account, Service Order", "SCv2 custom logic", "Medium", "—"),
     "SC-E06": ("SC-E06", "E", "Sentryx AMI determination", "EHP_ISU_C4C_DEVICE_AMI and EHP_ISU_C4C_AMI_RECONNECT_DER so AMI features and remote reconnect work for Sentryx meters", "S/4 enhancement points", "Low", "—"),
     "SC-E07": ("SC-E07", "E", "Move mailing / forwarding address logic", "EHP_ISU_C4C_ADDRESS_LOGIC_MI / _MO for NNWW address rules (if standard defaults don't fit)", "S/4 enhancement points", "Low", "—"),
 }
+EXTRA_DEVS = {}
 
 
 def hyp_text(h):
@@ -351,7 +375,7 @@ def _devs_for(chapters):
     out = []
     for c in chapters:
         for d in [x.strip() for x in c[7].split(",")]:
-            if d.startswith("SC-") and d not in out:
+            if _A.is_master(d) and d not in out:
                 out.append(d)
     return out
 
@@ -362,6 +386,7 @@ def build_backlog(cons, bpds, dev, proc):
     for x in cons:
         for d in _devs_for([bpds[c] for c in x[2]]):
             dev_owner.setdefault(d, x[0])
+    dev_owner.update({d: o for d, o in _A.OWNER.items() if d in dev_owner})
     for bi, x in enumerate(cons, start=1):
         feats, stories = [], []
         for fi, c in enumerate(x[2], start=1):
@@ -382,9 +407,9 @@ def build_backlog(cons, bpds, dev, proc):
                               hyp=f"Building {', '.join(own)} closes the gaps in this BPD with clean-core extensions, so the business features work end to end.",
                               ac=["Each enabler story accepted", "Clean-core rules met (released APIs, no SAP object modification)", "Monitoring and error handling in place"]))
             for d in own:
-                scope = dev[d][3]
+                scope = _A.PURPOSE.get(d) or dev[d][3]
                 stories.append(dict(id=f"ST-{bi:02d}.{len(stories) + 1:03d}", feature=fid, type="Enabler story", ref=d,
-                                    text=f"As the solution team, we need {dev[d][2].lower()} ({d}) so that {scope[0].lower() + scope[1:].rstrip('.')}.", ac=ENABLERS[d]))
+                                    text=f"As the solution team, we need {_A.title_lc(dev[d][2])} ({d}) so that {_A.title_lc(scope).rstrip('.')}.", ac=ENABLERS[d]))
         backlog[x[0]] = dict(epic_id=f"EP-{bi:02d}", epic=EPICS[x[0]], features=feats, stories=stories)
     assert all_procs == set(proc), set(proc) - all_procs
     assert set(dev_owner) <= set(ENABLERS), set(dev_owner) - set(ENABLERS)

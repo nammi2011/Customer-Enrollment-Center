@@ -17,6 +17,7 @@ from docx.text.paragraph import Paragraph
 from docx.table import Table
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nnww_scv2_safe_backlog as BL
+import nnww_scv2_alignment as A
 import nnww_enrich as EN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +26,8 @@ TEMPLATE = r"C:\Users\jnamm\OneDrive\Documents\SAP Standard Material\Nammiai Tem
 OUTDIR = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "BPD Drafts")
 FIG = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "figures_scv2")
 os.makedirs(OUTDIR, exist_ok=True)
-DATE = "26 September 2026"
+DATE = "11 December 2026"
+VER = "v0.2"
 
 
 def load(fname, stop):
@@ -40,6 +42,11 @@ CAT = load("build_nnww_scv2_bpd_catalogue.py", "# ------------------------------
 WP = load("build_nnww_scv2_bpd_workshop_pack.py", "# ------------------------------------------------------------------ legacy objects per BPD")
 CM = load("build_nnww_scv2_case_mgmt_extensibility.py", "# ================================================================= document")
 SEC = load("build_nnww_scv2_security_roles_design.py", "# ================================================================== document")
+# alignment of 11 Dec 2026: service levels from Configuration Guide v1.4; AMI alert channels out of SvC scope; Z8 Cancelled (5.0.0N)
+_CH = {"ZHBL": "Phone, e-mail", "ZMTR": "Phone, e-mail", "ZBPM": "S/4 event (D4)"}
+CM["CASE_TYPES"] = [tuple(A.realign(v) for v in (c[:3] + (_CH.get(c[0], c[3]),) + c[4:6] + (A.CASE_TYPES[c[0]][2],) + c[7:])) for c in CM["CASE_TYPES"]]
+if not any(st[0] == "Z8" for st in CM["STATUS"]):
+    CM["STATUS"] = list(CM["STATUS"]) + [("Z8", "Cancelled", "Completed", "Not assigned", "Optional in every schema – created in error or wrong case type (Configuration Guide 5.0.0N, 5.0.0Q)")]
 DEV = {d[0]: d for d in SD["DEVS"]}
 DEV.update(BL.EXTRA_DEVS)
 PROC = {p[0]: p for _, _, pl in SD["PROCESSES"] for p in pl}
@@ -131,8 +138,10 @@ def ref_tables(bpd):
         out.append(("Relationship and document types (proposed)", [("Z-REL", "Landlord–Tenant, Property Manager of, Authorised Party for, Critical-Need Contact for"),
                                                                    ("ZOWN / ZDTH / ZBNK", "Ownership or lease proof, death certificate, bankruptcy order (attachment types)")]))
     if bpd == "BPD-02":
-        out.append(("Move order determination – actions (BRFplus Z_CS_MOVE_SO_DET)", [("AMI", "Connection-status change: valve open / close + read order (Sentryx)"),
-                    ("TURN_ON / TURN_OFF", "Field order for non-AMI meters"), ("INSTALL", "Install-meter order when no meter"), ("HYDRANT", "Hydrant install / remove"), ("NONE", "No order needed")]))
+        out.append(("Move order determination – actions (D1, BRFplus Z_CS_MOVE_SO_DET)", [
+                    ("TURN_ON / TURN_OFF", "Field order when a meter is installed at the device location"), ("INSTALL", "Install-meter order when no meter is installed"),
+                    ("NONE", "No order needed"), ("Hydrant", "Hydrant install / remove handled by the remediated S/4 hydrant program (D2)"),
+                    ("AMI", "AMI connection-status logic removed – AMI / MDM integration is outside the SvC scope (Inventory v2.0)")]))
     if bpd == "BPD-06":
         out.append(("Service order types (proposed)", [("ZLK", "Leak investigation"), ("ZMT", "Meter test"), ("ZTO", "Turn-on / off on request"), ("ZPF", "Pressure / flow check"),
                     ("ZWQ", "Water-quality visit"), ("ZNC", "New connection (chargeable)"), ("ZMS", "Meter size change"), ("ZHY", "Hydrant meter")]))
@@ -146,6 +155,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
 def set_par_text(p, text, italic=False):
+    text = A.realign(text)
     runs = p.runs
     if runs:
         runs[0].text = text
@@ -250,7 +260,7 @@ for x in CONS:
     used = []
     for c in chs:
         for d in [t.strip() for t in c[7].split(",")]:
-            if d.startswith("SC-") and d not in used:
+            if A.is_master(d) and d not in used:
                 used.append(d)
     dr = Draft()
     doc = dr.doc
@@ -262,7 +272,7 @@ for x in CONS:
         for k, v in cover.items():
             replace_in_par(par, k, v)
     ft = doc.tables[0]
-    fname = f"BPD {bid[-2:]} {title} v0.1"
+    fname = f"BPD {bid[-2:]} {title} {VER}"
     for r, v in zip(ft.rows, [fname, DATE, DATE, "Nammiai Solution Team [author name]"]):
         set_cell(r.cells[1], v)
     for par in doc.sections[0].header.paragraphs:
@@ -298,8 +308,9 @@ for x in CONS:
     dr.table("resp", [("NNWW Business Process Owner", f"[Name] – {x[3]}"), ("NNWW Lead", f"[Name] – co-approver: {x[4]}"), ("Nammiai Functional Lead", "[Name]"),
                       ("Subject Matter Experts", "[NNWW and Nammiai SMEs]"), ("Key User Group", ", ".join(sorted({w[4] for w in WS[bid]})))])
     dr.h("Document Control", 2)
-    dr.table("ctrl", [("0.1", "Draft for NNWW review – BPD Catalogue v1.4, design package and reference-adapted process detail", DATE, "Nammiai"),
-                      ("0.2", "[NNWW review comments incorporated]", "[Date]", "[Author]"), ("1.0", "[Final – approved]", "[Date]", "[Author]")])
+    dr.table("ctrl", [("0.1", "Draft for NNWW review – BPD Catalogue v1.4, design package and reference-adapted process detail", "26 September 2026", "Nammiai"),
+                      ("0.2", "Aligned with Configuration Guide v1.4 (16 case types, routing, statuses, priorities, approvals, alerts) and the development master list D1–D9, G10–G12 (BPD Catalogue v1.5, Solution Design v1.2)", DATE, "Nammiai"),
+                      ("0.3", "[NNWW review comments incorporated]", "[Date]", "[Author]"), ("1.0", "[Final – approved]", "[Date]", "[Author]")])
     dr.h("Terminology", 2)
     terms = [("NNWW", "Newport News Waterworks")] + [tuple(r) for r in term_proto_rows if r[0] in KEEP_TERMS] + [t for t in TERMS_EXTRA if t[0] != "NNWW"]
     dr.table("term", sorted(set(terms), key=lambda t: t[0]))
@@ -315,6 +326,9 @@ for x in CONS:
             dr.p(f"{pr[3]}. Fit to standard: {fit(pr)}" + (f"; development {pr[4]}." if pr[4] not in ("—", "") else ".")
                  + (f" Replaces legacy objects {pr[5]}." if pr[5] not in ("—", "New", "") else ""))
         dr.p(f"Key design decisions to confirm: {c[8]}.", italic=True)
+    dr.h("Configuration Decisions (Configuration Guide v1.4)", 2)
+    dr.p("Decisions already taken in the Configuration Guide v1.4 that this BPD confirms. Case types follow the Configuration Guide 5.0.0H / 5.0.0Q build sheet.")
+    dr.table("code", [(t, f"{d_} ({w})") for t, d_, w in A.BPD_DECISIONS[bid]], header=["Topic", "Decision (Configuration Guide section)"])
     for name, rows in ref_tables(bid):
         dr.h(name, 2)
         dr.table("code", rows)

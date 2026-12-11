@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P5_2" name="5.2 Consumption and usage inquiry" isExecutable="false">
     <documentation>Billed consumption 12 cycles (isu_c4c_v2_consumption), downloadable; hourly AMI usage from Sentryx as read-only mashup
-Fit to standard: Standard. Development / extension: SC-X02. Replaces legacy objects: #225.
+Fit to standard: Standard. Replaces legacy objects: #225.
 SAP standard object / process: Premise – Services / consumption
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P5_2">

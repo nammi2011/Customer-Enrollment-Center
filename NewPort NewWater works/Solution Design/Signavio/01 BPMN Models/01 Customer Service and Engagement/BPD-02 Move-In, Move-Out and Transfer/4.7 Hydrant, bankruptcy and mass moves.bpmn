@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_7" name="4.7 Hydrant, bankruptcy and mass moves" isExecutable="false">
     <documentation>S/4 back office: mass move via standard move APIs from staging file; SCv2 case tracks the request
-Fit to standard: S4. Development / extension: SC-X02. Replaces legacy objects: #217, #218, #367, #369.
+Fit to standard: S4. Replaces legacy objects: #217, #218, #367, #369.
 SAP standard object / process: S/4 move-in / move-out (back office)
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_7">

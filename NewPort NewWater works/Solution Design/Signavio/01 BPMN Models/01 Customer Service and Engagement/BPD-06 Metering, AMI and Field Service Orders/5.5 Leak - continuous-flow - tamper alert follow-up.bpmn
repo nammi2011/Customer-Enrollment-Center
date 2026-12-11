@@ -4,8 +4,8 @@
     <participant id="pool_P5_5" name="Newport News Waterworks – 5.5 Leak / continuous-flow / tamper alert follow-up" processRef="proc_P5_5"/>
   </collaboration>
   <process id="proc_P5_5" name="5.5 Leak / continuous-flow / tamper alert follow-up" isExecutable="false">
-    <documentation>Sentryx event → S/4 AMI event → BPEM → SCv2 case and customer notification
-Fit to standard: Extension. Development / extension: SC-I04. Replaces legacy objects: #13 (meter alerts).
+    <documentation>AMI alarms are handled in S/4HANA / Sentryx back office (AMI / MDM integration outside the SvC scope); the agent sees the resulting BPEM case on the Exceptions tab and opens a ZMTR case if the customer must be contacted
+Fit to standard: S4. Replaces legacy objects: #13 (meter alerts).
 SAP standard object / process: S/4 AMI events → BPEM → case
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P5_5">

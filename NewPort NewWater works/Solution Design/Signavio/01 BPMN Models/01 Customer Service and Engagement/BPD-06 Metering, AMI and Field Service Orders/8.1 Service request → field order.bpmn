@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P8_1" name="8.1 Service request → field order (leak check, meter test, pressure, turn-on / off on request)" isExecutable="false">
     <documentation>SCv2 service order created from the case / customer, replicated by SAP's service-order integration (API_SERVICE_ORDER_SRV) to an S/4 maintenance service order that generates the PM order; NNWW utilities extension maps premise, installation and device
-Fit to standard: Standard. Development / extension: SC-I03. Replaces legacy objects: #212, #390–#397.
+Fit to standard: Standard. Replaces legacy objects: #212, #390–#397.
 SAP standard object / process: Service order → S/4HANA Service MSO → PM order
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-11 Manage Field Service Requests and Service Orders · Owner: Field Services / Metering</documentation>
     <laneSet id="ls_P8_1">

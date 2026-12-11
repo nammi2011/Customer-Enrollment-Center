@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P3_1" name="3.1 Create / change business partner and contacts" isExecutable="false">
     <documentation>Bidirectional BP replication (DRF 986_3); utilities data on accounts (ISU_C4C_V2_BP_UTIL_DATA, Note 3683175); NNWW extension fields
-Fit to standard: Standard. Development / extension: SC-X03. Replaces legacy objects: #238, #182, #199.
+Fit to standard: Standard. Replaces legacy objects: #238, #182, #199.
 SAP standard object / process: Account, Individual Customer, Contact (BP replication)
 BPD: BPD-01 Customer and Account Master Data · Process area: CS-01 Manage Customer Master (Business Partner) · Owner: Customer Service</documentation>
     <laneSet id="ls_P3_1">

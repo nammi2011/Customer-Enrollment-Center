@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P2_5" name="2.5 System-generated cases and interactions (instalment plan deactivated, AMI leak alert, bankruptcy, Cityworks repair)" isExecutable="false">
     <documentation>S/4 events → Integration Suite → SCv2 case / interaction APIs
-Fit to standard: Extension. Development / extension: SC-I04. Replaces legacy objects: #211, #222.
+Fit to standard: Extension. Development / extension: D4, D5. Replaces legacy objects: #211, #222.
 SAP standard object / process: Case / interaction API from S/4 events
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
     <laneSet id="ls_P2_5">

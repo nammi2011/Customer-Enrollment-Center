@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_5" name="4.5 Sewer and solid-waste services in moves (Newport News, Hampton, HRSD)" isExecutable="false">
     <documentation>Move wizard shows installations of division categories 01, 02, 03, 91 only – sewer / solid-waste handling to be confirmed with SAP
-Fit to standard: Extension. Development / extension: SC-E04.
+Fit to standard: Extension. Development / extension: Contingent (G13 if SAP confirms a build).
 SAP standard object / process: Move-in services per division
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Customer Move-In · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_5">

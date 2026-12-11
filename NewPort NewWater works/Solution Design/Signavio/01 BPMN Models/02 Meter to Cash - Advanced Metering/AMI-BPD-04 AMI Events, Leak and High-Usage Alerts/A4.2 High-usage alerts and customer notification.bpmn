@@ -52,7 +52,7 @@ BPD: AMI-BPD-04 AMI Events, Leak and High-Usage Alerts · Process area: A4 Event
       <incoming>PA4_2_f4</incoming><outgoing>PA4_2_f5</outgoing>
     </serviceTask>
     <userTask id="PA4_2_t5" name="50 CSR uses SCv2 usage mashup to discuss usage when customer calls">
-      <documentation>CSR uses SCv2 usage mashup to discuss usage when customer calls.; System: SCv2; SAP object: Usage mashup (SC-X02); Hourly usage.</documentation>
+      <documentation>CSR uses SCv2 usage mashup to discuss usage when customer calls.; System: SCv2; SAP object: Usage mashup (configuration); Hourly usage.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>PA4_2_f5</incoming><outgoing>PA4_2_f6</outgoing>
     </userTask>

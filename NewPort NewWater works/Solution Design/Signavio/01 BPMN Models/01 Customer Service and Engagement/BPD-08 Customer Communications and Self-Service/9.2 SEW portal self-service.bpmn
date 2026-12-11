@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P9_2" name="9.2 SEW portal self-service (moves, budget billing, payments, bills)" isExecutable="false">
     <documentation>SEW → API Management → S/4 standard APIs; exceptions raise an SCv2 case
-Fit to standard: 3P. Development / extension: SC-I06. Replaces legacy objects: #56–#59, #380.
+Fit to standard: 3P. Replaces legacy objects: #56–#59, #380.
 SAP standard object / process: S/4 APIs (SEW) + case
 BPD: BPD-08 Customer Communications and Self-Service · Process area: CS-18 Manage Customer Self-Service Integration (SEW Portal and IVR) · Owner: Customer Service</documentation>
     <laneSet id="ls_P9_2">

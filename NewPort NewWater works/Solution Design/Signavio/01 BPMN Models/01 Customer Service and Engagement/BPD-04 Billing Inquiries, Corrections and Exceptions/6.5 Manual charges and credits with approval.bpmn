@@ -4,8 +4,8 @@
     <participant id="pool_P6_5" name="Newport News Waterworks – 6.5 Manual charges and credits with approval" processRef="proc_P6_5"/>
   </collaboration>
   <process id="proc_P6_5" name="6.5 Manual charges and credits with approval" isExecutable="false">
-    <documentation>Manual posting (isu_c4c_v2_manual_posting); approval in S/4 flexible workflow or SAP Build Process Automation
-Fit to standard: Extension. Development / extension: SC-W01. Replaces legacy objects: #70, #71, #216.
+    <documentation>Manual posting (isu_c4c_v2_manual_posting) from a ZADJ case; approval by amount bands in the SvC case approval step (Configuration Guide 5.0.0D, 5.0.0QA) and FI-CA dual control; a Build Process Automation flow (D9) only if still wanted
+Fit to standard: Extension. Development / extension: D9. Replaces legacy objects: #70, #71, #216.
 SAP standard object / process: Financials – manual posting + approval
 BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08 Handle Billing Inquiries and Bill Corrections · Owner: Billing</documentation>
     <laneSet id="ls_P6_5">

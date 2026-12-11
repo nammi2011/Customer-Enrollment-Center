@@ -9,9 +9,10 @@ Usage: python build_nnww_scv2_bpd_catalogue.py
 import os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nnww_docx_style import BrandedDoc
+import nnww_scv2_alignment as A
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_Catalogue_v1.4.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_BPD_Catalogue_v1.5.docx")
 
 ALL_L3 = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7",
           "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "6.1", "6.2", "6.3", "6.4", "6.5",
@@ -104,9 +105,14 @@ BPDS = [
      ["11.1", "11.2"], "All", "SCv2 analytics; S/4 CDS", "SC-R01",
      "KPI set and targets; reporting ownership", "Customer Service", 3),
 ]
+# alignment of 11 Dec 2026: FRICE-W column holds master development IDs; texts realigned
+BPDS = [tuple(A.dev_ids(v) if i == 7 else (A.realign(v) if isinstance(v, str) else v) for i, v in enumerate(b)) for b in BPDS]
+# master items without an earlier SC ID (D2, D5, D6) and v2.0 corrections (AMI leak alert out of D4; Cityworks D5 with field chapters)
+FRICE_FIX = {"CS-05": "D1, D2", "CS-07": "D4", "CS-09": "G11, G12, D6", "CS-10": "—", "CS-14": "D5", "CS-15": "D5", "CS-20": "D4"}
+BPDS = [tuple(FRICE_FIX.get(b[0], v) if i == 7 else v for i, v in enumerate(b)) for b in BPDS]
 COMPANION = [
-    ("SDD-01", "SCv2 Solution Design and Integration Architecture", "Architecture, system of record, integration catalogue (existing: Solution Design v1.1)"),
-    ("SDD-02", "SCv2 Configuration Guide", "Tenant, org, users, channels, case, utilities add-on, integration configuration (NNWW SCv2 Configuration Guide v1.3)"),
+    ("SDD-01", "SCv2 Solution Design and Integration Architecture", "Architecture, system of record, integration catalogue (existing: Solution Design v1.2)"),
+    ("SDD-02", "SCv2 Configuration Guide", "Tenant, org, users, channels, case, utilities add-on, integration configuration (NNWW SCv2 Configuration Guide v1.4)"),
     ("SDD-03", "Security, Roles and Identity Design", "Business roles, restrictions, IAS / City directory, SoD, audit log (ISU_C4C_V2_AUDIT)"),
     ("SDD-04", "Data Migration Design (CRM 7.0 → SCv2)", "Initial load sequence, interaction history (24 months), notes, archive"),
     ("SDD-05", "Extensibility and Custom Logic Design", "Extension fields, custom logic, iFlow exits, S/4 enhancements (existing: Case Management and Extensibility Design v1.1)"),
@@ -118,7 +124,7 @@ TEMPLATE = [
     ("Business Process Design", "Design areas per BPD – e.g., case type and flow, SCv2 standard screens used, S/4 processing, rules (BRFplus), channels"),
     ("Business Process Flows", "Flow diagram and step table per scenario (SCv2 ↔ Integration Suite ↔ S/4 ↔ third party)"),
     ("Business Process Controls", "Business rules, legal / regulatory requirements (e.g., LCRR, PCI), audit control points (completeness, validity, accuracy, restricted access)"),
-    ("Business Process Impacts", "FRICE-W inventory (SC-… IDs and legacy objects replaced), exception management, design decisions and assumptions"),
+    ("Business Process Impacts", "FRICE-W inventory (master development IDs D1–D9, G10–G12 and legacy objects replaced), exception management, design decisions and assumptions"),
 ]
 
 # ================================================================= consolidation (v1.1)
@@ -150,14 +156,14 @@ MINIMUM = [
 ]
 COMPANION_V11 = [
     # id, document (version), content, approval
-    ("SDD-01", "SCv2 Solution Design – Processes, Developments, Integration v1.1", "Architecture, process catalogue, developments, code reuse, integration – lead document of the design package", "NNWW IT + Customer Service – one package sign-off"),
+    ("SDD-01", "SCv2 Solution Design – Processes, Developments, Integration v1.2", "Architecture, process catalogue, developments, code reuse, integration – lead document of the design package", "NNWW IT + Customer Service – one package sign-off"),
     ("SDD-01a", "SCv2 Functional Scope by Model v1.1", "Scope of the 16 SCv2 areas incl. service orders", "Within SDD-01 package"),
     ("SDD-01b", "SCv2 Case Management and Extensibility Design v1.1", "Case types, resolution techniques, extensibility by object", "Within SDD-01 package"),
-    ("SDD-01c", "SCv2 Development Specifications v1.0", "Functional specification summaries of the 22 developments", "Within SDD-01 package"),
+    ("SDD-01c", "SCv2 Development Register v1.0 and Gap Designs FDD-TDD pack", "Master development list D1–D9, G10–G12 with functional and technical designs; earlier SC-ID specifications superseded", "Within SDD-01 package"),
     ("SDD-01d", "SCv2 Security, Roles and Identity Design v1.0", "Identity, business roles, authorisation matrix, SoD, integration security, audit", "Within SDD-01 package – co-approver NNWW IT Security"),
     ("SDD-01e", "SCv2 Data Migration Design v1.0", "CRM 7.0 history and S/4 initial load, cleansing, mocks, cutover, archive", "Within SDD-01 package – co-approver NNWW data owner"),
     ("SDD-01f", "SCv2 AI Configuration Design v1.0", "Generative AI and intelligent services, prompts, governance", "Within SDD-01 package"),
-    ("SDD-02", "SCv2 Configuration Guide v1.3", "Step-by-step build configuration", "None (integrator-owned, shared for information)"),
+    ("SDD-02", "SCv2 Configuration Guide v1.4", "Step-by-step build configuration", "None (integrator-owned, shared for information)"),
     ("SDD-03", "SCv2 Test Strategy v1.0 (+ Test Cases workbook v1.0)", "Test phases, E2E scenarios, acceptance tests, NFR and security testing", "NNWW test lead"),
     ("WRK-01", "BPD Workshop Pack v1.1", "Processes, fit-to-standard, FRICE-W, workshops, SAFe backlog per BPD", "None (working document)"),
     ("WRK-02", "Pre-Workshop Questionnaires v1.0 (xlsx)", "Questions per BPD for NNWW to answer", "None (completed by NNWW)"),
@@ -182,6 +188,7 @@ FORMS_DOCS = [
     ("SCv2 Output Management (SCv2 PDF print forms)", "Output Management", "Not used", "BPD-08", "CS-17 – design decision: letters produced by S/4", "Decision only"),
     ("57 S/4 Adobe forms – bills, dunning, letters printed by Datamatx (Attachment A §1.11)", "S/4 output", "Outside SCv2", "S/4 billing and print BPDs", "Referenced from BPD-08 only", "Not in this catalogue"),
 ]
+FORMS_DOCS = [tuple(A.realign(v) for v in f) for f in FORMS_DOCS]
 FD_BPD = collections.defaultdict(list)
 for f in FORMS_DOCS:
     label = f[0].split(" – ")[0].split(" (")[0]
@@ -226,16 +233,17 @@ _DEV.update(BL.EXTRA_DEVS)
 _PROC = {q[0]: q for _, _, pl in _ns["PROCESSES"] for q in pl}
 BACKLOG = BL.build_backlog(CONSOLIDATED, BYID, _DEV, _PROC)
 
-D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Catalogue", "v1.4  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Catalogue", "v1.5  |  11 December 2026")
 D.title("Business Process Design (BPD) Catalogue", "Consolidated BPDs for the SAP Service Cloud V2 front office at Newport News Waterworks",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Document", "NNWW SCv2 BPD Catalogue v1.4 – proposal"],
+    ["Document", "NNWW SCv2 BPD Catalogue v1.5 – proposal"],
     ["Change in v1.1", f"The {len(BPDS)} process-area BPDs of v1.0 are consolidated into {len(CONSOLIDATED)} BPDs – one per NNWW approving owner – with the former BPDs kept as chapters; companion design documents for approval reduced from 7 to 3"],
     ["Change in v1.2", "Forms and Documents placed in the BPD set: shared design area 'Forms, Notes, Attachments and Library' in BPD-03; each intake form, document type and letter mapped to the BPD that owns its process (§5); S/4 print forms kept out of the SCv2 BPDs"],
     ["Change in v1.3", "SAFe 6 epics, features and stories with acceptance criteria added to every BPD (§1 summary and §4 BPD details); same content as the BPD Workshop Pack v1.1 and the SAFe backlog workbook"],
     ["Change in v1.4", f"Companion documents list updated to the delivered documents ({len(COMPANION_V11)} documents): design package SDD-01 with annexes (scope, case / extensibility, development specifications, security, data migration, AI) approved with one sign-off; configuration guide and working documents need no client approval; total client sign-offs unchanged"],
-    ["Basis", "Process catalogue (59 processes) and developments in NNWW SCv2 Solution Design v1.1; Case Management and Extensibility Design v1.1; Functional Scope by Model v1.1"],
+    ["Change in v1.5", A.ALIGN_NOTE + " FRICE-W column uses D1–D9 / G10–G12 (earlier SC IDs reconciled in Solution Design v1.2 §6.0); new §10 lists the 16 case types and the Configuration Guide v1.4 decisions per BPD; enabler stories rewritten for the master list."],
+    ["Basis", "Process catalogue (59 processes) and developments in NNWW SCv2 Solution Design v1.2; Case Management and Extensibility Design v1.1; Functional Scope by Model v1.1"],
     ["Template", "Nammiai BPD Template v1.0 – each chapter becomes a design area in 'Business Process Design' and a flow in 'Business Process Flows'"],
 ], [1.5, 5.5], size=8.5)
 
@@ -330,5 +338,19 @@ D.table(["Wave", "BPDs", "Workshops", "Sign-off"], [
     ["1", ", ".join(x[0] for x in CONSOLIDATED if x[5] == 1), "One workshop series per chapter (as in v1.0)", "One sign-off per BPD after its last chapter workshop"],
     ["2", ", ".join(x[0] for x in CONSOLIDATED if x[5] == 2), "One workshop series per chapter", "One sign-off per BPD"],
 ], [0.6, 2.2, 2.1, 2.1], size=8)
+D.h("10. Alignment with Configuration Guide v1.4 and the Development Master List", 1)
+D.body(A.ALIGN_NOTE)
+D.h("10.1 Case types per BPD", 2)
+D.table(["Case type", "Name", "Schema", "Service level", "Team", "Catalog", "Form", "Approval", "BPD"],
+        [[k] + list(v) for k, v in A.CASE_TYPES.items()], [0.5, 1.1, 0.45, 0.95, 1.0, 0.95, 0.55, 0.75, 0.55], size=6.6)
+D.body("Codes such as ZCST, ZINT, ZRES, ZREG, ZMIG are note types and ZOWN, ZDTH, ZBNK, ZPHO, ZWQR, ZINV, ZLEG, ZLAB are attachment types (Configuration Guide 4.4 / 4.7) – they are not case types.")
+D.h("10.2 Development master list per BPD", 2)
+D.table(["ID", "Development", "Platform", "Status", "Effort (days)", "BPDs"],
+        [[k, v[0], v[1], v[2], v[3], ", ".join(x[0] for x in CONSOLIDATED if k in uniq([BYID[c][7] for c in x[2]]).split(", ")) or "—"] for k, v in A.DEVS.items()],
+        [0.4, 1.9, 1.7, 1.4, 0.7, 0.9], size=6.8)
+D.h("10.3 Configuration Guide v1.4 decisions per BPD", 2)
+for b, rows in A.BPD_DECISIONS.items():
+    D.h(f"{b} {next(x[1] for x in CONSOLIDATED if x[0] == b)}", 3)
+    D.table(["Topic", "Decision", "Where"], [list(r) for r in rows], [1.2, 4.6, 1.2], size=7)
 D.save(OUT)
 print(OUT, "signoffs", signoffs_before, "->", signoffs_after)

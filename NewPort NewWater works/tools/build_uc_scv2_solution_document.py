@@ -5,7 +5,7 @@
 The SOW sets the contractual scope (chapter 2 and the traceability in 2.3); the solution content is taken
 from the approved SCv2 design set (Solution Design v1.1, Functional Scope by Model v1.1, Case Management and
 Extensibility Design v1.1, Security Roles Design v1.0, Data Migration Design v1.0, AI Configuration Design v1.0,
-BPD Catalogue v1.4) and renumbered. The client name is shown as "Utility Client" (name only), as for the
+BPD Catalogue v1.5) and renumbered. The client name is shown as "Utility Client" (name only), as for the
 other SCv2 deliverables.
 
 Usage: python build_uc_scv2_solution_document.py
@@ -18,15 +18,16 @@ import nnww_doc_copy as C
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
 FIG = os.path.join(SC, "figures_scv2")
-OUT = os.path.join(SC, "Utility_Client_SCv2_Solution_Document_v1.1.docx")
-SD = os.path.join(SC, "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.1.docx")
+OUT = os.path.join(SC, "Utility_Client_SCv2_Solution_Document_v1.2.docx")
+SD = os.path.join(SC, "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.2.docx")
 FS = os.path.join(SC, "NNWW_SCv2_Functional_Scope_by_Model_v1.1.docx")
 CM = os.path.join(SC, "NNWW_SCv2_Case_Management_and_Extensibility_Design_v1.1.docx")
 SEC = os.path.join(SC, "NNWW_SCv2_Security_Roles_Design_v1.0.docx")
 DM = os.path.join(SC, "NNWW_SCv2_Data_Migration_Design_v1.0.docx")
 AI = os.path.join(SC, "NNWW_SCv2_AI_Configuration_Design_v1.0.docx")
 BPD = os.path.join(SC, "NNWW_SCv2_BPD_Catalogue_v1.4.docx")
-VER, DATE = "v1.1", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.2", datetime.date.today().strftime("%d %B %Y")
+import nnww_scv2_alignment as AL
 SOW = "Contract 26-2778-1108 – Consulting Services for SAP System Integration and Application Management Services (Statement of Work)"
 
 D = BrandedDoc("Newport News Waterworks  |  SCv2 Solution Document", f"{VER}  |  {DATE}")
@@ -45,7 +46,8 @@ D.table(["Item", "Detail"], [
     ["Document", f"SCv2 Solution Document {VER}, {DATE}"],
     ["Contract basis", SOW + "; expected project start 19 October 2026; 16-month plan: Preparation M1, Discover M2–M3, Design M4–M5, Deliver M6–M12, Deploy M13 (go-live), Hypercare M14–M16; payment milestones per SOW section 7.1"],
     ["Purpose", "Describe the SAP Service Cloud V2 (SvC) solution that delivers the customer-service scope of the SOW: what is in and out of scope, the target architecture, the business processes, configuration, integration with SAP S/4HANA 2025, security, data migration, AI, delivery approach and open decisions"],
-    ["Design basis", "SCv2 Solution Design v1.1; Functional Scope by Model v1.1; Case Management and Extensibility Design v1.1; Security Roles Design v1.0; Data Migration Design v1.0; AI Configuration Design v1.0; BPD Catalogue v1.4; SCv2 Configuration Guide v1.3 and CDD-01 … CDD-09"],
+    ["Design basis", "SCv2 Solution Design v1.2; Configuration Guide v1.4; Development Register v1.0; Functional Scope by Model v1.1; Case Management and Extensibility Design v1.1; Security Roles Design v1.0; Data Migration Design v1.0; AI Configuration Design v1.0; BPD Catalogue v1.5; SCv2 Configuration Guide v1.3 and CDD-01 … CDD-09"],
+    ["Change in v1.2", "Developments restated on the master list D1–D9, G10–G12 (Inventory and Disposition v2.1, Development Register v1.0); earlier SC IDs mapped in the Development Register §4; case types, priorities and alerts per Configuration Guide v1.4; BPD Catalogue v1.5 and BPD drafts v0.2"],
     ["Change in v1.1", "Aligned with the updated SOW: SvC integration scope under Track 3 with the exclusion of custom integrations beyond SAP-delivered content unless agreed (2.2, 2.4, 8); application management scope for SvC (2.6); SOW phase deliverables mapped to SvC (2.7); SOW phases and 16-month timeline with an agile build in 2-week sprints, sprint reviews and business playbacks PB1–PB4 (2.8, 12); new SOW-driven risks (13.1). Scope restricted to Service Cloud V2: AMI / MDM integration (SAP MDUS, S/4HANA AMI framework, Sentryx) removed from this document; former chapter 9 deleted and chapters renumbered"],
     ["Status", "For review in the Discover / Explore phase; values marked as proposals are confirmed in the BPD workshops and the fit-to-standard sessions"],
 ], [1.4, 5.6], size=8.2)
@@ -194,7 +196,7 @@ C.copy_section(D, SD, "4. ", "4", drop_figures=True)
 # ================================================================ 5
 D.h("5. Business Process Solution", 1)
 D.body("The customer-service processes in scope, by process area, with the SvC and S/4HANA responsibilities. The eight consolidated Business Process Designs (BPD-01 … BPD-08) "
-       "of the BPD Catalogue v1.4 document each process in detail for workshop sign-off.")
+       "of the BPD Catalogue v1.5 document each process in detail for workshop sign-off.")
 rows = C.find_table(BPD, "BPD")
 if rows:
     D.table(rows[0], rows[1:], C.auto_widths(rows), size=7.0)
@@ -374,8 +376,25 @@ def strip_ami(path):
                 for c in cells:
                     if c.text.strip() == "14":
                         c.paragraphs[0].runs[0].text = "11"
+    for p in doc.paragraphs:
+        _realign_para(p)
+    for t in doc.tables:
+        for row in t.rows:
+            for c in dict.fromkeys(row.cells):
+                for p in c.paragraphs:
+                    _realign_para(p)
     doc.save(path)
     return dropped
+
+
+def _realign_para(p):
+    if "SC-" not in p.text:
+        return
+    new = AL.realign(p.text)
+    if new != p.text and p.runs:
+        p.runs[0].text = new
+        for r in p.runs[1:]:
+            r.text = ""
 
 
 print('AMI rows removed:', strip_ami(OUT))

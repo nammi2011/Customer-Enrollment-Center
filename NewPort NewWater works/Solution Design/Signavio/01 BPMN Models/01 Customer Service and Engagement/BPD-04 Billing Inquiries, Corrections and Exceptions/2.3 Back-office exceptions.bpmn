@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P2_3" name="2.3 Back-office exceptions (BPEM)" isExecutable="false">
     <documentation>Exceptions tab shows S/4 BPEM cases and lets agents add notes (isu_c4c_v2_bpem); processing stays in S/4 Fiori 'Manage BPEM cases' via deep link
-Fit to standard: Standard. Development / extension: SC-X02. Replaces legacy objects: #323.
+Fit to standard: Standard. Replaces legacy objects: #323.
 SAP standard object / process: Contract account – Exceptions (BPEM)
 BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-20 Manage Back-Office Exceptions (BPEM) from the Front Office · Owner: Billing</documentation>
     <laneSet id="ls_P2_3">

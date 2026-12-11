@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P2_4" name="2.4 Complaints, claims and compliments" isExecutable="false">
     <documentation>Complaint case type with approval step; follow-up letter requested from the case
-Fit to standard: Configuration. Development / extension: SC-X01. Replaces legacy objects: #315, #318.
+Fit to standard: Configuration. Development / extension: D3, D7. Replaces legacy objects: #315, #318.
 SAP standard object / process: Case (complaint) + approval
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-13 Handle Complaints, Claims and Compliments · Owner: Customer Service</documentation>
     <laneSet id="ls_P2_4">

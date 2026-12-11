@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_2" name="4.2 Move-out (final bill, final-account payment method and dunning)" isExecutable="false">
     <documentation>Guided move-out with reading estimate/validate; S/4 sets final-account attributes by determination
-Fit to standard: Standard. Development / extension: SC-E01, SC-E02. Replaces legacy objects: #220, #373, #75.
+Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #220, #373, #75.
 SAP standard object / process: Move-out
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-04 Handle Customer Move-Out and Final Account · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_2">

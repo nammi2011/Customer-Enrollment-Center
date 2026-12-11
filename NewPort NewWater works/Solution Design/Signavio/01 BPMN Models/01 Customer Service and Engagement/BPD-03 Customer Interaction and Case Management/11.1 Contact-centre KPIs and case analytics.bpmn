@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P11_1" name="11.1 Contact-centre KPIs and case analytics" isExecutable="false">
     <documentation>SCv2 embedded analytics and dashboards
-Fit to standard: Standard. Development / extension: SC-R01.
+Fit to standard: Standard.
 SAP standard object / process: SCv2 analytics (SAC stories)
 BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-21 Front-Office Supervision, Quality and Analytics · Owner: Customer Service</documentation>
     <laneSet id="ls_P11_1">

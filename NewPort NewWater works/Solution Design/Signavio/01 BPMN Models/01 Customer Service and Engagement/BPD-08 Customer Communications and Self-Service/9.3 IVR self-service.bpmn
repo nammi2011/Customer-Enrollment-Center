@@ -4,8 +4,8 @@
     <participant id="pool_P9_3" name="Newport News Waterworks – 9.3 IVR self-service (balance, last payment, arrangement, payment)" processRef="proc_P9_3"/>
   </collaboration>
   <process id="proc_P9_3" name="9.3 IVR self-service (balance, last payment, arrangement, payment)" isExecutable="false">
-    <documentation>New IVR → API Management → S/4 APIs
-Fit to standard: Extension. Development / extension: SC-I02. Replaces legacy objects: #52.
+    <documentation>New Zoom IVR → S/4HANA APIs (outside SvC); exceptions reach SvC as ZBPM cases via D4
+Fit to standard: 3P. Replaces legacy objects: #52.
 SAP standard object / process: S/4 APIs (IVR)
 BPD: BPD-08 Customer Communications and Self-Service · Process area: CS-18 Manage Customer Self-Service Integration (SEW Portal and IVR) · Owner: Customer Service</documentation>
     <laneSet id="ls_P9_3">

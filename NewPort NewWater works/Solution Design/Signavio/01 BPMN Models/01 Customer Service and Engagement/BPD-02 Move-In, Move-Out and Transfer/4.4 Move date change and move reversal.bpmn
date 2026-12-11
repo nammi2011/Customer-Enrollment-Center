@@ -5,7 +5,7 @@
   </collaboration>
   <process id="proc_P4_4" name="4.4 Move date change and move reversal" isExecutable="false">
     <documentation>Move-in / move-out date change and reversal from the Moving In &amp; Out card; validations in S/4
-Fit to standard: Standard. Development / extension: SC-E02. Replaces legacy objects: #73, #74, #76, #77, #210.
+Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #73, #74, #76, #77, #210.
 SAP standard object / process: Premise – Moving In &amp; Out (date change, reversal)
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
     <laneSet id="ls_P4_4">
