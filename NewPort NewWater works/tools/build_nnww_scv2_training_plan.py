@@ -257,7 +257,7 @@ D.table(["Item", "Value"], [
     ["Approach", "Train-the-trainer: NNWW super-users certified in Sprints 20–21 deliver end-user classes with integrator trainer support"],
     ["Schedule", f"Admins S20 · validators S21 · end users S22–S23 (W44–W47) · {len(SESS)} half-day sessions in 2 rooms"],
     ["Readiness target", "≥ [95] % of users trained and assessed before the go-live go / no-go (Deploy plan)"],
-    ["Sources", "BPD Catalogue v1.5, Configuration Guide v1.4, Development Register v1.0, Security & Roles Design v1.1, Workshop Plan by Sprint v1.3, Test Strategy v1.1, Project Plan v1.2"],
+    ["Sources", "BPD Catalogue v1.5, Configuration Guide v1.4, Development Register v1.0, Security & Roles Design v1.1, Workshop Plan by Sprint v1.3, Test Strategy v1.2, Project Plan v1.2"],
 ], [1.6, 5.4], size=8)
 
 D.h("2. Training Approach", 1)

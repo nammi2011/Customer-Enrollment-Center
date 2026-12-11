@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nnww_scv2_process_flows as PF
 DATE = "26 September 2026"
+DATE11 = "11 December 2026"
 
 
 def load(fname, stop):
@@ -30,6 +31,7 @@ SR = load("build_nnww_scv2_security_roles_design.py", "\n# =====================
 SP, TS = W["SP"], W["TS"]
 BrandedDoc, SC = SP["BrandedDoc"], SP["SC"]
 AT, E2E, PHASES, SEV = TS["AT"], TS["E2E"], TS["PHASES"], TS["SEV"]
+AL, DEC_TEST = TS["_AL"], TS["DEC_TEST"]
 PROC, CONS, WS, ROWS, WSH = W["PROC"], W["CONS"], W["WS"], W["ROWS"], W["WSH"]
 BACKLOG = SP["BACKLOG"]
 STORY = {s["id"]: s for v in BACKLOG.values() for s in v["stories"]}
@@ -37,7 +39,7 @@ ROLE = {r[0]: r[1] for r in SR["ROLES"]}
 CH = {str(n): t for n, t, _ in W["WP"]["SD"]["PROCESSES"]}
 OUTDIR = os.path.join(SC, "UAT Test Scripts")
 os.makedirs(OUTDIR, exist_ok=True)
-OUT_X = os.path.join(OUTDIR, "NNWW_SCv2_UAT_Execution_Workbook_v1.0.xlsx")
+OUT_X = os.path.join(OUTDIR, "NNWW_SCv2_UAT_Execution_Workbook_v1.1.xlsx")
 
 ROLE_RULES = [("CSR", "Z_CSR"), ("supervisor", "Z_SUPERVISOR"), ("Service manager", "Z_SUPERVISOR"), ("billing specialist", "Z_BILLING"), ("back-office", "Z_BILLING"),
               ("collections", "Z_COLLECTIONS"), ("metering", "Z_METERING"), ("dispatcher", "Z_FIELD"), ("water-quality", "Z_FIELD"), ("cross-connection", "Z_FIELD"),
@@ -45,11 +47,19 @@ ROLE_RULES = [("CSR", "Z_CSR"), ("supervisor", "Z_SUPERVISOR"), ("Service manage
 OWNER_ROLE = {"BPD-01": "Z_CSR", "BPD-02": "Z_CSR", "BPD-03": "Z_CSR", "BPD-04": "Z_BILLING", "BPD-05": "Z_COLLECTIONS", "BPD-06": "Z_METERING", "BPD-07": "Z_FIELD", "BPD-08": "Z_CSR"}
 DATA = {
     "1": "Customer with active contract account and phone number [BP / CA]", "2": "Customer with an open case of the relevant type [BP / case]",
-    "3": "New customer data; existing customer [BP]; valid and invalid US addresses", "4": "Vacant premise with AMI meter [premise]; vacant premise with non-AMI meter [premise]; occupied premise [CA]",
-    "5": "Premise with Sentryx AMI meter [device]; non-AMI meter [device]; AMI event test data", "6": "Contract account with recent invoices [CA]; high-bill account with AMI hourly data [CA]",
-    "7": "Contract account with open items [CA]; eligible and ineligible accounts [CA]; SEW test card", "8": "Premise with installed device and open case [premise / case]; Clevest test order",
+    "3": "New customer data; existing customer [BP]; valid and invalid US addresses", "4": "Vacant premise with installed meter [premise]; vacant premise without meter [premise]; hydrant premise [premise]; occupied premise [CA]",
+    "5": "Premise with Sentryx AMI meter (Sentryx link) [device]; non-AMI meter [device]; S/4 leak / implausible-read exception test data", "6": "Contract account with recent invoices [CA]; high-bill account with reading history [CA]",
+    "7": "Contract account with open items [CA]; eligible and ineligible accounts [CA]; PCI payment page test card; customer with critical need / medical hold [CA]", "8": "Premise with installed device and open case [premise / case]; Clevest test order",
     "9": "Case needing a letter [case]; SEW / IVR test access", "10": "Account with third-party (HRSD) document [CA]; new-service intake data", "11": "Supervisor with team cases in several statuses",
 }
+
+
+# v1.1: AMI operations run in S/4HANA and Sentryx, outside SvC – these processes are tested as link / status checks only
+AMI_OUT = {"5.3": "AMI meter status via the Sentryx link", "5.4": "Reconnection status after payment (S/4)"}
+
+
+def pn(r):
+    return AMI_OUT.get(r) or PROC[r][1]
 
 
 def role_of(text, bpd):
@@ -71,14 +81,14 @@ def steps_for(at, role):
     rn = ROLE.get(role, role)
     st = [(f"Log on to the UAT system as {role} ({rn})" if role.startswith("Z_") else f"Open the {role}", "Home page / agent desktop is displayed")]
     st.append((f"Prepare test data: {g} – use {DATA[pr.split('.')[0]] if pr else 'the prepared test data'}", "Precondition is met"))
-    if pr:
+    if pr and pr not in AMI_OUT:
         fl = PF.FLOWS[pr]
         first_s = next((i for i, (l, _) in enumerate(fl) if l == "S"), len(fl))
         lead = [x for l, x in fl[:first_s] if l == "A"][:2] or [x for l, x in fl if l == "A"][:1]
         for s in lead:
             st.append((f"Open / perform: {s}", "Screen and data shown as expected"))
     st.append((f"Execute: {w[0].upper() + w[1:]}", f"{t[0].upper() + t[1:]}"))
-    if pr:
+    if pr and pr not in AMI_OUT:
         s4 = [s for l, s in PF.FLOWS[pr] if l == "S"][:1]
         if s4:
             st.append((f"Verify the S/4HANA result: {s4[0]}", "Document / data present and consistent with SCv2"))
@@ -111,15 +121,16 @@ for b, c in CONS.items():
         role = role_of(s["text"], b)
         st, pr = steps_for(a, role)
         scripts.append(dict(id=f"UAT-{b[-2:]}-{i:03d}", at=a, story=s, role=role, steps=st, proc=pr,
-                            title=(PROC[pr][1] if pr else a[4]) + (" (development acceptance)" if a[3] == "Enabler story" else ""),
+                            title=(AMI_OUT.get(pr) or PROC[pr][1] if pr else a[4]) + (" (development acceptance)" if a[3] == "Enabler story" else ""),
                             e2e=[e[0] for e in E2E if pr and pr in PF.FLOWS and b in e[2]][:0]))
     procs = list(dict.fromkeys([r.strip() for w_ in WS[b] for r in w_[2].split(",") if r.strip() in PROC] + [s["proc"] for s in scripts if s["proc"]]))
     procs.sort(key=lambda r: [int(x) for x in r.split(".")])
-    D = BrandedDoc(f"Newport News Waterworks  |  UAT Test Scripts {b}", f"v1.0  |  {DATE}")
+    D = BrandedDoc(f"Newport News Waterworks  |  UAT Test Scripts {b}", f"v1.1  |  {DATE11}")
     D.title(f"UAT Test Scripts – {b} {c[1]}", "SAP Service Cloud V2 and SAP S/4HANA Utilities – user acceptance test",
             "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
     D.table(["Version", "Description", "Date", "Author"], [["1.0", "UAT scripts from story acceptance criteria, process flows and E2E scenarios", DATE, "Nammiai"],
-                                                          ["1.1", "[Updated after UAT walkthrough]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
+                                                          ["1.1", "Scripts on the latest BPD details: Test Strategy v1.2 acceptance criteria and E2E scenarios (AMI outside SvC – Sentryx by link), decisions to verify (Configuration Guide v1.4), case types and master-list developments per BPD", DATE11, "Nammiai"],
+                                                          ["1.2", "[Updated after UAT walkthrough]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
     D.h("1. Introduction", 1)
     D.body(f"This document holds the user acceptance test scripts for {b} {c[1]}. NNWW testers execute them in UAT to confirm that SAP Service Cloud V2 and SAP S/4HANA Utilities support the signed BPD. Passing all scripts, with no open P1 / P2 defects, is the basis for the {b} acceptance sign-off.")
     D.table(["Item", "Value"], [
@@ -130,7 +141,20 @@ for b, c in CONS.items():
         ["Data", "Mock 2 data in QAS (reconciled); test data IDs per script filled in by NNWW before execution"],
     ], [1.6, 5.4], size=8)
     D.h("1.1 Processes in scope", 2)
-    D.table(["Process", "Name", "Scripts"], [[r, PROC[r][1], sum(1 for s in scripts if s["proc"] == r)] for r in procs], [0.9, 5.2, 0.9], size=7.8)
+    D.table(["Process", "Name", "Scripts"], [[r, pn(r), sum(1 for s in scripts if s["proc"] == r)] for r in procs], [0.9, 5.2, 0.9], size=7.8)
+
+    D.h("1.2 Decisions to verify", 2)
+    D.body("The BPD's proposed decisions (Configuration Guide v1.4) that UAT confirms; each is proven by the scenario or story acceptance test named.")
+    D.table(["Decision", "Proposed decision", "Verified in", "OK?"], [[t, AL.relabel(d), ", ".join(DEC_TEST[b][t]), ""] for t, d, _s in AL.BPD_DECISIONS[b]], [1.3, 3.8, 1.4, 0.5], size=7.4)
+    cts = [(k, v) for k, v in AL.CASE_TYPES.items() if v[7] == b]
+    if cts:
+        D.h("1.3 Case types", 2)
+        D.table(["Case type", "Name", "Service level", "Routing", "Service unit"], [[k, v[0], v[2], v[3], v[4]] for k, v in cts], [0.9, 2.0, 1.4, 1.5, 1.2], size=7.6)
+    devs = [d for d in AL.DEVS if AL.OWNER[d] == b]
+    if devs:
+        D.h("1.4 Developments (master list)", 2)
+        D.table(["ID", "Development", "Need", "Tested in"], [[d, AL.DEVS[d][0], AL.DEVS[d][2], ", ".join(TS["DEV_TEST"][d])] for d in devs], [0.5, 3.0, 2.0, 1.5], size=7.6)
+        D.body("Optional and contingent developments are tested only once agreed under the SOW; otherwise the no-development fallback is accepted in UAT.")
 
     D.h("2. Entry and Exit Criteria", 1)
     D.table(["Criteria", "Definition"], [["Entry", uat_phase[5]], ["Exit", uat_phase[6]], ["Scope", uat_phase[1]]], [1.2, 5.8], size=8)
@@ -144,7 +168,7 @@ for b, c in CONS.items():
 
     D.h("4. Script Overview", 1)
     D.table(["Script", "Process", "Story", "Title", "Role", "Priority"],
-            [[s["id"], s["proc"] or "—", s["story"]["id"], (PROC[s["proc"]][1].split(" (")[0] if s["proc"] else s["at"][4]) + (" (dev.)" if s["at"][3] != "User story" else ""), s["role"], "High" if s["at"][3] == "User story" else "Medium"] for s in scripts],
+            [[s["id"], s["proc"] or "—", s["story"]["id"], (pn(s["proc"]).split(" (")[0] if s["proc"] else s["at"][4]) + (" (dev.)" if s["at"][3] != "User story" else ""), s["role"], "High" if s["at"][3] == "User story" else "Medium"] for s in scripts],
             [1.0, 0.6, 0.9, 2.8, 1.1, 0.6], size=7.0)
 
     D.h("5. Test Scripts", 1)
@@ -153,7 +177,7 @@ for b, c in CONS.items():
         D.h(f"{s['id']} {s['title']}", 3)
         D.table(["Item", "Detail"], [
             ["Story / criterion", f"{s['story']['id']} – {s['story']['text']}  ({a[0]})"],
-            ["Role / process", f"{s['role']} · {s['proc'] + ' ' + PROC[s['proc']][1] if s['proc'] else a[4]}"],
+            ["Role / process", f"{s['role']} · {s['proc'] + ' ' + pn(s['proc']) if s['proc'] else a[4]}"],
             ["Precondition (Given)", a[5]], ["Test data", DATA[s["proc"].split(".")[0]] if s["proc"] else "[ ]"],
             ["Expected outcome (Then)", a[7]]], [1.5, 5.5], size=7.4)
         D.table(["Step", "Action", "Expected result", "Actual result", "P / F"], [[i + 1, x, y, "", ""] for i, (x, y) in enumerate(s["steps"])],
@@ -174,7 +198,7 @@ for b, c in CONS.items():
     D.h("8. Acceptance Sign-off", 1)
     D.table(["Role", "Name", "Decision", "Signature", "Date"], [[f"Approver – {c[3]}", "", "Accept / conditional / reject", "", ""]] +
             ([[f"Co-approver – {c[4]}", "", "", "", ""]] if c[4] != "—" else []) + [["NNWW test lead", "", "", "", ""], ["Nammiai test lead", "", "", "", ""]], [2.0, 1.4, 1.6, 1.2, 0.8], size=8)
-    fname = f"UAT Test Scripts {b} {c[1].replace('/', '-')} v1.0.docx"
+    fname = f"UAT Test Scripts {b} {c[1].replace('/', '-')} v1.1.docx"
     D.save(os.path.join(OUTDIR, fname))
     summary.append([b, c[1], f"S{k}", len(procs), len(scripts), len(e2es), sum(len(s["steps"]) for s in scripts) + sum(len(e2e_steps(e)) for e in e2es), fname])
 
