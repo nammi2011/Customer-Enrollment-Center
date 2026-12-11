@@ -24,8 +24,8 @@ BrandedDoc = SR.BrandedDoc
 SD = os.path.dirname(SR.SC)
 OUTDIR = os.path.join(SD, "Combined Cutover")
 os.makedirs(OUTDIR, exist_ok=True)
-OUT_D = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Checklist_v1.1.docx")
-OUT_X = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Workbook_v1.1.xlsx")
+OUT_D = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Checklist_v1.2.docx")
+OUT_X = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Workbook_v1.2.xlsx")
 DATE = "26 September 2026"
 DAY = {-56: "T-8w", -49: "T-7w", -42: "T-6w", -35: "T-5w", -28: "T-4w", -21: "T-3w", -14: "T-2w", -10: "T-10", -9: "T-9", -7: "T-7", -5: "T-5", -4: "T-4",
        -3: "Fri", -2: "Sat", -1: "Sun", 0: "Mon (go-live)", 1: "Tue", 5: "T+5", 14: "T+14", 28: "T+28", 60: "T+60"}
@@ -62,14 +62,14 @@ JOINT = [  # phase, check, owner, mocks, evidence, pass criterion, time box, day
     ("P1", "Joint command centre roster (S/4, SCv2, AMI, partners) and one bridge line; status every 2 h; joint defect log", "Programme cutover manager", "M2 M3", "Roster; bridge test", "All roles staffed", "", -4, "—"),
     ("P1", "Combined go / no-go criteria agreed: CP3 and CP4 include SCv2 and AMI criteria (A-CP3 / A-CP4)", "Steering committee", "M2 M3", "Checkpoint sheet", "Agreed", "", -28, "—"),
     ("P2", "Freezes aligned: configuration / transport freeze T-14, crosswalk freeze T-7, CRM master-data freeze T-4, dunning / disconnection freeze Fri–Mon", "Programme cutover manager", "M3", "Freeze calendar", "One calendar, all freezes notified", "", -7, "—"),
-    ("P3", "Joint stop gate before S/4 conversion starts: CRM read-only and SEW / IVR maintenance (SCv2) + emergency stop set and ECC AMI jobs stopped (AMI)", "Programme cutover manager", "M3", "Gate record", "Both tracks confirm stop", "0.5", -3, "18:00"),
+    ("P3", "Joint stop gate before S/4 conversion starts: CRM read-only (SCv2), SEW / IVR maintenance (S/4 programme) + emergency stop set and ECC AMI jobs stopped (AMI)", "Programme cutover manager", "M3", "Gate record", "Both tracks confirm stop", "0.5", -3, "18:00"),
     ("P4", "Single S/4 hand-over message to both tracks; SCv2 loads and AMI checks start in parallel from the hand-over time", "S/4 programme / programme cutover manager", "M2 M3", "Hand-over record", "Hand-over time met", "", -3, "—"),
     ("P5", "Integration Suite capacity: SCv2 initial-load replication and AMI EAMISYNC replication scheduled so their peaks do not overlap; message volume tracked", "Integration lead + AMI integration lead", "M2 M3", "Message monitor / usage", "No throttling; volume within plan", "", -2, "—"),
     ("P6", "Joint CP3: SCv2 reconciliation (counts, ID mapping, history) and AMI reconciliation (crosswalk, valve state, open documents, sync) signed together", "Data migration lead + AMI lead", "M2 M3", "Signed CP3 report", "Both tracks 100 % or explained", "0.5", -2, "20:00"),
-    ("P8", "Cross-track scenario: on-demand read requested from SCv2 returns a posted read (SC-X02 / AM-I04, AE2E-04)", "Test lead", "M3", "Scenario log", "Read shown within the target", "0.5", -1, "11:00"),
-    ("P8", "Cross-track scenario: move-in in SCv2 on a disconnected AMI premise triggers remote reconnect and move-in read (SC-E01 / SC-E06 / AM-I05, AE2E-08)", "Test lead", "M3", "Scenario log", "Valve open; read posted; order complete", "1", -1, "11:30"),
-    ("P8", "Cross-track scenario: Sentryx leak event creates an S/4 event and a case visible in SCv2 (AM-I06 / AM-E08 / SC-I04, AE2E-11)", "Test lead", "M3", "Scenario log", "Case visible in SCv2 with AMI context", "0.5", -1, "12:00"),
-    ("P8", "Cross-track scenario: remote-failure fallback creates a Clevest order visible from SCv2 (AM-W01 / SC-I03, AE2E-09)", "Test lead", "M3", "Scenario log", "Order visible end to end", "0.5", -1, "12:30"),
+    ("P8", "Cross-track scenario: on-demand read requested in S/4 / Sentryx by the AMI track (AM-I04, AE2E-04); the SvC agent sees the posted read from S/4 and opens the meter in Sentryx by link (BPD-06, E2E-08)", "Test lead", "M3", "Scenario log", "Read visible in SvC from S/4; Sentryx link opens", "0.5", -1, "11:00"),
+    ("P8", "Cross-track scenario: move-in in SvC (standard move wizard) on a disconnected AMI premise – S/4 creates the order by the D1 rule; the reconnect and move-in read run in S/4 / Sentryx (AM-I05, AE2E-08), no AMI command from SvC (BPD-02 / BPD-06, E2E-01)", "Test lead", "M3", "Scenario log", "Order per D1 rule; read posted in S/4; status visible in SvC", "1", -1, "11:30"),
+    ("P8", "Cross-track scenario: Sentryx leak event processed in S/4 (AM-I06 / AM-E08, AE2E-11) → BPEM → D4 flow creates one ZBPM case in SvC (BPD-03 / BPD-06, E2E-12)", "Test lead", "M3", "Scenario log", "One ZBPM case on the customer; agent opens Sentryx by link", "0.5", -1, "12:00"),
+    ("P8", "Cross-track scenario: remote-failure fallback creates a Clevest order (AM-W01, AE2E-09) through the SAP-delivered service-order content, visible on the SvC case (BPD-06, E2E-13)", "Test lead", "M3", "Scenario log", "Order visible end to end", "0.5", -1, "12:30"),
     ("P9", "Joint CP4: AMI go decision (A-CP4, 15:00) feeds the programme CP4 (16:00); one decision minute for S/4, SCv2 and AMI", "Steering committee", "M3", "Decision minutes", "Single go / no-go recorded", "0.5", -1, "16:00"),
     ("P10", "Monday sequence rehearsed: 06:00 first midnight-read upload (AMI), 07:00 command centre open, 08:00 go-live SCv2 and AMI jobs released", "Programme cutover manager", "M3", "Timeline log", "All three on time", "", 0, "06:00"),
     ("P11", "Rollback matrix walked through for each case (see section 6): S/4 rollback, SCv2 no-go, AMI no-go", "Programme cutover manager + track leads", "M3", "Walk-through record", "Every case has owner, steps and time", "1", -1, "18:00"),
@@ -100,7 +100,7 @@ MOCKS = [
     ("M1", "S15 (IP sprint)", "S/4 QAS (converted copy); SCv2 test tenant; Integration Suite QAS; Sentryx sandbox",
      "Data rehearsals of both tracks in the same S/4 client: SCv2 initial loads and history sample; AMI attribute fill, endpoint / PoD ids, crosswalk reconciliation", "Both tracks: loads run end to end; all steps timed"),
     ("M2", "S19 (before UAT)", "S/4 PRE; SCv2 test tenant; Integration Suite QAS; Sentryx sandbox",
-     "Full loads and history (SCv2), sync and open documents (AMI), joint CP3, partner and AMI interface switch tests, smoke tests, partial rollback drill", "SCv2 counts 100 % and ID mapping 100 %; AMI crosswalk and sync ≥ 99.9 %; joint CP3 signed"),
+     "Full loads and history and BPD configuration check (SCv2), sync and open documents (AMI), joint CP3, partner and AMI interface switch tests, smoke tests, partial rollback drill", "SCv2 counts 100 % and ID mapping 100 %; AMI crosswalk and sync ≥ 99.9 %; joint CP3 signed"),
     ("M3", "S24 (dress rehearsal)", "Production-like: S/4 PRE; SCv2 pre-production; Integration Suite PRD-like; Sentryx sandbox with test meters",
      "Full combined weekend in sequence: joint stop gate, S/4 hand-over, parallel track work, joint CP3, switch-over, command authority, cross-track scenarios, joint CP4, channel switch, Monday sequence, rollback matrix drill",
      "Critical path within the S/4 window; both tracks 100 % reconciled; cross-track scenarios passed; no open P1 / P2"),
@@ -110,7 +110,7 @@ ROLLBACK_MATRIX = [
      "Rolls back: iFlows to ECC, built-in Sentryx–ECC integration re-enabled, command authority stays in ECC, emergency stop released after ECC check", "S/4 programme decides; both tracks follow"),
     ("S/4 live, SCv2 no-go at CP4", "No stand-alone SCv2 rollback: CRM 7.0 is not planned to run against S/4 – a SCv2 no-go means a programme no-go and S/4 rollback [confirm with S/4 programme]",
      "Follows the programme decision", "Steering committee at CP4"),
-    ("S/4 live, AMI no-go at A-CP4", "Unaffected; on-demand read and usage mashup in SCv2 disabled until AMI is live",
+    ("S/4 live, AMI no-go at A-CP4", "Unaffected – AMI is outside SvC; agents use S/4 read data, and the Sentryx link shows the AMI status notice until AMI is live",
      "Degraded mode, fix forward: emergency stop stays on (no remote commands; disconnections / reconnections by Clevest field orders), reads loaded from the Sentryx file fallback [confirm], "
      "target fix within [x] days – ECC rollback is not possible once S/4 is live", "Steering committee at CP4; AMI lead owns the fix-forward plan"),
     ("After CP4 (point of no return)", "Fix forward in hypercare", "Fix forward; emergency stop available at all times", "Hypercare leads"),
@@ -118,9 +118,9 @@ ROLLBACK_MATRIX = [
 DEPENDENCIES = [
     ("S/4 hand-over", "Both tracks", "SCv2 loads and AMI technical checks start only after the S/4 conversion hand-over"),
     ("Integration Suite", "Both tracks", "Shared tenant: SCv2 initial-load replication and AMI initial synchronisation must not peak together"),
-    ("AMI → SCv2", "SCv2 BPD-02 / BPD-06", "Move determination with AMI (SC-E01 / SC-E06), on-demand read and usage mashup (SC-X02) need the AMI services live"),
-    ("AMI → SCv2", "SCv2 BPD-03 / BPD-06", "AMI events and leak cases reach SCv2 through S/4 events (SC-I04)"),
-    ("Clevest", "Both tracks", "SCv2 service orders (SC-I03) and AMI fallback orders (AM-W01) share the S/4 → Clevest order flow"),
+    ("AMI → SCv2", "SCv2 BPD-02 / BPD-06", "No AMI service is called from SvC (BPD-06 decision): move orders follow the D1 rule in S/4; AMI operations and reads run in S/4 / Sentryx; agents open Sentryx by link"),
+    ("AMI → SCv2", "SCv2 BPD-03 / BPD-06", "AMI events and leak exceptions reach SvC only as S/4 events through the D4 flow (ZBPM cases)"),
+    ("Clevest", "Both tracks", "SvC service orders (SAP-delivered service-order content) and AMI fallback orders (AM-W01) share the S/4 → Clevest order flow"),
     ("Dunning freeze", "AMI BPD-03 / SCv2 BPD-05", "No non-payment disconnections Fri–Mon noon; collections work in SCv2 starts Monday"),
 ]
 SEVERITY = [("P1", "Blocks the combined cutover, loses or corrupts data, breaks a channel or risks a wrong valve action", "Fix and re-rehearse before the next mock"),
@@ -132,16 +132,17 @@ def fmt_when(x):
 
 
 def word():
-    D = BrandedDoc("Newport News Waterworks  |  Combined Cutover Rehearsal Checklist", f"v1.1  |  11 December 2026")
+    D = BrandedDoc("Newport News Waterworks  |  Combined Cutover Rehearsal Checklist", f"v1.2  |  11 December 2026")
     D.title("NNWW Combined Cutover Rehearsal Checklist", "SAP Service Cloud V2 and Sentryx AMI tracks inside the S/4HANA conversion weekend",
-            f"Newport News Waterworks  |  v1.1  |  11 December 2026  |  Mock 1, mock 2 and dress rehearsal")
+            f"Newport News Waterworks  |  v1.2  |  11 December 2026  |  Mock 1, mock 2 and dress rehearsal")
     D.h("Document control", 2)
-    D.table(["Version", "Date", "Change", "Author"], [("1.0", DATE, "First issue – merges the SCv2 and AMI rehearsal checklists and adds the joint checks", "Nammiai Solution Team"), ("1.1", "11 December 2026", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
-    D.body("Sources: NNWW SCv2 Cutover Rehearsal Checklist v1.0, NNWW AMI Cutover Rehearsal Checklist v1.0, SCv2 and AMI cutover plans and runbooks. The track checklists remain the detailed reference; this document is the single sequence used on the rehearsal weekend.")
+    D.table(["Version", "Date", "Change", "Author"], [("1.0", DATE, "First issue – merges the SCv2 and AMI rehearsal checklists and adds the joint checks", "Nammiai Solution Team"), ("1.1", "11 December 2026", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", "Nammiai Solution Team"),
+                                                ("1.2", "11 December 2026", "Aligned with the latest BPD details: SCv2 checks from Cutover Rehearsal Checklist v1.2 (BPD configuration and build checks, smoke tests per BPD, day-1 BPD checks); cross-track scenarios, dependencies and rollback matrix restated on the BPD-06 decision – AMI / MDM integrates with S/4, outside SvC; no AMI command or AMI service is called from SvC; AMI events reach SvC only as S/4 events (D4); Sentryx by link", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+    D.body("Sources: NNWW SCv2 Cutover Rehearsal Checklist v1.2, NNWW AMI Cutover Rehearsal Checklist v1.0, SCv2 Cutover Plan v1.4 and the AMI cutover plan and runbooks. The track checklists remain the detailed reference; this document is the single sequence used on the rehearsal weekend.")
     D.h("1. Purpose")
     D.body("SCv2 and AMI go live in the same S/4HANA conversion weekend and share the S/4 client, the Integration Suite tenant, Clevest and the command centre. This checklist runs both tracks as one "
            f"rehearsal in weekend order: {sum(1 for x in ITEMS if x['track'] == 'SCv2')} SCv2 checks, {sum(1 for x in ITEMS if x['track'] == 'AMI')} AMI checks and "
-           f"{sum(1 for x in ITEMS if x['track'] == 'Joint')} joint checks. Results go into NNWW_Combined_Cutover_Rehearsal_Workbook_v1.1.xlsx. Only test customers and Sentryx sandbox test meters are used.")
+           f"{sum(1 for x in ITEMS if x['track'] == 'Joint')} joint checks. Results go into NNWW_Combined_Cutover_Rehearsal_Workbook_v1.2.xlsx. Only test customers and Sentryx sandbox test meters are used.")
     D.h("2. Rehearsal plan")
     D.table(["Mock", "When", "Environment", "Combined scope", "Exit criteria"], MOCKS, [0.5, 0.9, 1.5, 2.5, 1.6], size=7.5)
     D.h("3. Cross-track dependencies")
