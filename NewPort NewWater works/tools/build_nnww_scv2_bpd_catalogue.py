@@ -106,10 +106,10 @@ BPDS = [
      "KPI set and targets; reporting ownership", "Customer Service", 3),
 ]
 # alignment of 11 Dec 2026: FRICE-W column holds master development IDs; texts realigned
-BPDS = [tuple(A.dev_ids(v) if i == 7 else (A.realign(v) if isinstance(v, str) else v) for i, v in enumerate(b)) for b in BPDS]
+BPDS = BPDS if A.legacy() else [tuple(A.dev_ids(v) if i == 7 else (A.realign(v) if isinstance(v, str) else v) for i, v in enumerate(b)) for b in BPDS]
 # master items without an earlier SC ID (D2, D5, D6) and v2.0 corrections (AMI leak alert out of D4; Cityworks D5 with field chapters)
 FRICE_FIX = {"CS-05": "D1, D2", "CS-07": "D4", "CS-09": "G11, G12, D6", "CS-10": "—", "CS-14": "D5", "CS-15": "D5", "CS-20": "D4"}
-BPDS = [tuple(FRICE_FIX.get(b[0], v) if i == 7 else v for i, v in enumerate(b)) for b in BPDS]
+BPDS = BPDS if A.legacy() else [tuple(FRICE_FIX.get(b[0], v) if i == 7 else v for i, v in enumerate(b)) for b in BPDS]
 COMPANION = [
     ("SDD-01", "SCv2 Solution Design and Integration Architecture", "Architecture, system of record, integration catalogue (existing: Solution Design v1.2)"),
     ("SDD-02", "SCv2 Configuration Guide", "Tenant, org, users, channels, case, utilities add-on, integration configuration (NNWW SCv2 Configuration Guide v1.4)"),
@@ -188,7 +188,7 @@ FORMS_DOCS = [
     ("SCv2 Output Management (SCv2 PDF print forms)", "Output Management", "Not used", "BPD-08", "CS-17 – design decision: letters produced by S/4", "Decision only"),
     ("57 S/4 Adobe forms – bills, dunning, letters printed by Datamatx (Attachment A §1.11)", "S/4 output", "Outside SCv2", "S/4 billing and print BPDs", "Referenced from BPD-08 only", "Not in this catalogue"),
 ]
-FORMS_DOCS = [tuple(A.realign(v) for v in f) for f in FORMS_DOCS]
+FORMS_DOCS = FORMS_DOCS if A.legacy() else [tuple(A.realign(v) for v in f) for f in FORMS_DOCS]
 FD_BPD = collections.defaultdict(list)
 for f in FORMS_DOCS:
     label = f[0].split(" – ")[0].split(" (")[0]

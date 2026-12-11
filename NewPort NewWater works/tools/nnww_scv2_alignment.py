@@ -270,3 +270,159 @@ def title_lc(t):
 # owning BPD per build (enabler stories and FRICE-W 'owned here')
 OWNER = {"D1": "BPD-02", "D2": "BPD-02", "D3": "BPD-08", "D4": "BPD-03", "D5": "BPD-06", "D6": "BPD-05", "D7": "BPD-08",
          "D8": "BPD-03", "D9": "BPD-04", "G10": "BPD-01", "G11": "BPD-05", "G12": "BPD-03"}
+
+
+# ---------------------------------------------------------------- context labels (downstream documents)
+# Readable replacement for each earlier SC ID in running text: the master build, or what the item is now.
+RELABEL = {
+    "SC-E01": "D1", "SC-E02": "D1", "SC-E03": "G12", "SC-E04": "G13 (contingent)", "SC-E05": "reason-code configuration",
+    "SC-E06": "AMI indicator – removed, AMI outside SvC", "SC-E07": "G14 (contingent)", "SC-F01": "G11", "SC-I01": "D8",
+    "SC-I02": "IVR APIs (outside SvC)", "SC-I03": "standard service-order integration", "SC-I04": "D4", "SC-I05": "G10",
+    "SC-I06": "SEW portal interface (outside SvC)", "SC-R01": "standard analytics", "SC-W01": "D9", "SC-X01": "D3 / D7",
+    "SC-X02": "mashups (configuration)", "SC-X03": "extension fields (configuration)", "SC-X04": "custom logic (configuration)",
+    "SC-C01": "interaction-history migration", "SC-C02": "initial load (data migration)",
+}
+
+
+def relabel(text):
+    """Context-readable replacement of SC IDs (incl. 'SC-E01/E02', 'SC-X01…X04' shorthands); collapses repeats."""
+    if not isinstance(text, str) or "SC-" not in text:
+        return text
+    t = _re.sub(r"SC-[A-Z]\d\d\s*(?:…|\.\.\.)(?:\s*(?:SC-)?[A-Z]?\d\d)?", "D1–D9, G10–G12", text)
+    t = _re.sub(r"(D1–D9, G10–G12)(?:\s*,\s*D1–D9, G10–G12)+", r"\1", t)
+    t = _re.sub(r"SC-([A-Z]\d\d)((?:\s*[,/]\s*(?:SC-)?[A-Z]\d\d)+)",
+                lambda m: " / ".join(dict.fromkeys(RELABEL.get("SC-" + x, "SC-" + x)
+                                                   for x in [m.group(1)] + _re.findall(r"[A-Z]\d\d", m.group(2)))), t)
+    t = _re.sub(r"SC-[A-Z]\d\d", lambda m: RELABEL.get(m.group(0), m.group(0)), t)
+    t = _re.sub(r"\b([DG]\d{1,2})(?:\s*[,/]\s*\1\b)+", r"\1", t)
+    return t
+
+
+def _relabel_par(p):
+    if "SC-" not in p.text:
+        return 0
+    new = relabel(p.text)
+    if new == p.text:
+        return 0
+    hit = None
+    for r in p.runs:  # keep formatting when the ID sits inside one run
+        if "SC-" in r.text and relabel(r.text) != r.text:
+            hit = r
+    if hit is not None and relabel("".join(r.text for r in p.runs)) == "".join(relabel(r.text) for r in p.runs):
+        for r in p.runs:
+            r.text = relabel(r.text)
+    elif p.runs:
+        p.runs[0].text = new
+        for r in p.runs[1:]:
+            r.text = ""
+    return 1
+
+
+def relabel_docx(path):
+    import docx as _docx
+    doc = _docx.Document(path)
+    n = 0
+    def walk(container):
+        nonlocal n
+        for p in container.paragraphs:
+            n += _relabel_par(p)
+        for t in container.tables:
+            for row in t.rows:
+                for c in dict.fromkeys(row.cells):
+                    walk(c)
+    walk(doc)
+    for s in doc.sections:
+        walk(s.header); walk(s.footer)
+    doc.save(path)
+    return n
+
+
+def relabel_xlsx(path):
+    import openpyxl
+    wb = openpyxl.load_workbook(path)
+    n = 0
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for c in row:
+                if isinstance(c.value, str) and "SC-" in c.value and not c.value.startswith("="):
+                    v = relabel(c.value)
+                    if v != c.value:
+                        c.value = v; n += 1
+    wb.save(path)
+    return n
+
+
+def relabel_pptx(path):
+    from pptx import Presentation
+    pr = Presentation(path)
+    n = 0
+    def frames(shapes):
+        for sh in shapes:
+            if sh.shape_type == 6:  # group
+                yield from frames(sh.shapes)
+            if getattr(sh, "has_text_frame", False) and sh.has_text_frame:
+                yield sh.text_frame
+            if getattr(sh, "has_table", False) and sh.has_table:
+                for r in sh.table.rows:
+                    for c in r.cells:
+                        yield c.text_frame
+    for sl in pr.slides:
+        for tf in frames(sl.shapes):
+            for p in tf.paragraphs:
+                n += _relabel_par(p)
+        if sl.has_notes_slide:
+            for p in sl.notes_slide.notes_text_frame.paragraphs:
+                n += _relabel_par(p)
+    pr.save(path)
+    return n
+
+
+def relabel_file(path):
+    ext = path.lower().rsplit(".", 1)[-1]
+    return {"docx": relabel_docx, "xlsx": relabel_xlsx, "pptx": relabel_pptx}[ext](path)
+
+
+_HOOKED = {"on": False, "busy": False, "files": []}
+
+
+def legacy():
+    """True inside the SC-era planning chain (development specs, TDD index, build / sprint / workshop / cutover plans):
+    their effort and sprint data are kept per earlier work item; output text is relabelled on save."""
+    import os as _os
+    return _os.environ.get("NNWW_SC_LEGACY") == "1"
+
+
+def hook_saves(legacy_data=False):
+    if legacy_data:
+        import os as _os
+        _os.environ["NNWW_SC_LEGACY"] = "1"
+    """Call at the top of a builder: every .docx / .xlsx / .pptx it saves is relabelled (SC IDs → master list) after saving."""
+    if _HOOKED["on"]:
+        return
+    _HOOKED["on"] = True
+    targets = []
+    try:
+        import docx.document as _dd; targets.append((_dd.Document, "save"))
+    except ImportError:
+        pass
+    try:
+        import openpyxl.workbook.workbook as _ow; targets.append((_ow.Workbook, "save"))
+    except ImportError:
+        pass
+    try:
+        import pptx.presentation as _pp; targets.append((_pp.Presentation, "save"))
+    except ImportError:
+        pass
+    for cls, name in targets:
+        orig = getattr(cls, name)
+        def patched(self, path, *a, _orig=orig, **k):
+            r = _orig(self, path, *a, **k)
+            if isinstance(path, str) and not _HOOKED["busy"]:
+                _HOOKED["busy"] = True
+                try:
+                    if relabel_file(path):
+                        _HOOKED["files"].append(path)
+                finally:
+                    _HOOKED["busy"] = False
+            return r
+        setattr(cls, name, patched)

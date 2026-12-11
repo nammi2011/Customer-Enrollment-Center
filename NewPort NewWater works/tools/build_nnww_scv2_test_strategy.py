@@ -10,13 +10,14 @@ import os, sys, collections
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as _AL; _AL.hook_saves(legacy_data=True)  # planning data per earlier work item; SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 import nnww_scv2_safe_backlog as BL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Test_Strategy_v1.0.docx")
-OUT_X = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Test_Cases_v1.0.xlsx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Test_Strategy_v1.1.docx")
+OUT_X = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Test_Cases_v1.1.xlsx")
 
 
 def load(fname, stop):
@@ -123,13 +124,13 @@ RACI = [
 ]
 
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Test Strategy", "v1.0  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Test Strategy", "v1.1  |  11 December 2026")
 D.title("Front-Office Test Strategy", "Test strategy and scenarios for the SAP Service Cloud V2 BPDs (companion document SDD-03)",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Test Strategy v1.0 – for approval by the NNWW test lead"],
     ["Basis", "RFP §2.2.4 (test stages), §2.2.7 (security testing), §2.2.8 (hypercare); BPD Catalogue v1.3; BPD Workshop Pack v1.1; Development Specifications v1.0; Solution Design v1.1"],
-    ["Companion file", "NNWW_SCv2_Test_Cases_v1.0.xlsx – acceptance tests, development tests and end-to-end scenarios for import into the test-management tool"],
+    ["Companion file", "NNWW_SCv2_Test_Cases_v1.1.xlsx – acceptance tests, development tests and end-to-end scenarios for import into the test-management tool"],
 ], [1.5, 5.5], size=8.5)
 
 D.h("1. Scope and Objectives", 1)

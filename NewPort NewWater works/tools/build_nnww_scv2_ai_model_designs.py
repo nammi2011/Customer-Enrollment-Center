@@ -164,7 +164,7 @@ ISLM_BUILD = [
 # ------------------------------------------------------------------ models
 MODELS = [
  dict(
-  id="ZNN_CASE_CAT_01", slug="01_Case_Categorization", title="Case Categorization", sg="SG 35.1.1 (pp. 669–674), 35.1.8 (pp. 687–689)",
+  id="ZNN_CASE_CAT_01", ver="v1.2", date="11 December 2026", note12="development reference restated on the master list (move order-type rule = D1, Development Register v1.0)", slug="01_Case_Categorization", title="Case Categorization", sg="SG 35.1.1 (pp. 669–674), 35.1.8 (pp. 687–689)",
   wave="Wave 2 – about 6 months after go-live, when the readiness report is green",
   purpose="Predict the case category (levels 1–2) from subject, case type and description so that cases arrive pre-categorised, are routed to the right team and agents spend less time on wrap-up.",
   outcome=[("Auto-categorised cases", "≥ [60] % of new e-mail cases with level 1 pre-filled"), ("Accuracy level 1 / level 2", "≥ [85] % / ≥ [75] % on the Performance tab before automation is enabled"), ("Override rate", "< [25] % per month"), ("Wrap-up time", "−[x] seconds per case")],
@@ -199,7 +199,7 @@ MODELS = [
     ("Catalog change", "Download Mapping (or Prepare Mapping) › edit › upload › Save › Train again", "Administrator"),
   ],
   view="Prediction runs at case creation for all channels (manual, e-mail, chat, messaging); predictions appear only for cases created after activation. Multi-level prediction is bottom-up: with threshold 70 and level confidences 90 / 80 / 65, levels 1 and 2 are filled (SG 35.1.1.5).",
-  s4=[("Follow-up in S/4", "Categories that lead to field work keep the existing case → S/4 service-order integration (Solution Design §8); the category is passed so S/4 BRFplus can determine the order type (SC-E01 pattern)", "Integrator"),
+  s4=[("Follow-up in S/4", "Categories that lead to field work keep the existing case → S/4 service-order integration (Solution Design §8); the category is passed so S/4 BRFplus can determine the order type (D1 pattern)", "Integrator"),
       ("BTP exit endpoint (optional)", "Integration Suite iFlow with two HTTPS endpoints: training selection returns e.g. [{\"entity\":\"sap.crm.caseservice.entity.case\",\"filter\":\"adminData/createdOn ge <date>\"}]; eligibility returns {\"eligible\":true|false} (exclude ZCMP legal and internal cases)", "Integrator"),
       ("No S/4 build for the model", "Training data is SCv2 case text; S/4 holds no case subject / description", "—")],
   islm=dict(verdict="Not recommended", why="S/4 holds no case text; you would have to replicate SCv2 case subject and description into a custom S/4 table, convert free text into numeric features before PAL can classify it, and write predictions back to SCv2 by API – duplicating a standard SCv2 feature against the clean-core principle (RFP Att. A §2).",
@@ -418,7 +418,7 @@ def write_model(m):
     D.title(f"{m['title']} – Model Design", f"Model {m['id']} · how to build it in SAP Service Cloud V2, what S/4HANA and BTP provide, and the S/4HANA (ISLM) option",
             "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
     D.table(["Item", "Detail"], [["Document", f"NNWW SCv2 AI Model Design – {m['title']} {MV}"], ["Model", m["id"]], ["SAP source", m["sg"]],
-                                 ["Wave", m["wave"]], ["Version history", "v1.0 (8 Dec 2026): first issue. v1.1 (8 Dec 2026): aligned with AI Configuration Design v1.5 and the Architecture and Build Guide v1.1 (AI layers and agents, section 11); phase-2 alternative via Business Information Extraction where relevant; Text Prompting and Search Design v1.0 (model 08) added to the folder." + (" v1.2 (11 Dec 2026): priority rule corrected from High to Urgent – SCv2 case priorities are Immediate, Urgent, Normal, Low." if m.get("ver") == "v1.2" else "")], ["Companion documents", "SCv2 Predictive AI Architecture and Build Guide v1.1 (this folder); AI Configuration Design v1.5; Business Role Matrix v1.13 (5.12)"]], [1.5, 5.5], size=8.3)
+                                 ["Wave", m["wave"]], ["Version history", "v1.0 (8 Dec 2026): first issue. v1.1 (8 Dec 2026): aligned with AI Configuration Design v1.5 and the Architecture and Build Guide v1.1 (AI layers and agents, section 11); phase-2 alternative via Business Information Extraction where relevant; Text Prompting and Search Design v1.0 (model 08) added to the folder." + ((" v1.2 (11 Dec 2026): " + m["note12"] + ".") if m.get("note12") else (" v1.2 (11 Dec 2026): priority rule corrected from High to Urgent – SCv2 case priorities are Immediate, Urgent, Normal, Low." if m.get("ver") == "v1.2" else ""))], ["Companion documents", "SCv2 Predictive AI Architecture and Build Guide v1.1 (this folder); AI Configuration Design v1.5; Business Role Matrix v1.13 (5.12)"]], [1.5, 5.5], size=8.3)
     D.h("1. Purpose and Business Outcome", 1); D.body(m["purpose"])
     D.table(["KPI", "Target (proposal)"], [list(k) for k in m["outcome"]], [3.5, 3.5], size=8)
     D.h("2. Where It Is Built and Why", 1)

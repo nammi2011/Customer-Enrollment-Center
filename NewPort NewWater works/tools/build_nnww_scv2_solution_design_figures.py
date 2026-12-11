@@ -198,8 +198,8 @@ for NOAMI, SUF in ((False, ""), (True, "_svc")):      # _svc = Service Cloud V2 
         arrow(ax, x1, y1, x2, y2)
     x6, y6, w6 = s6
     arrow(ax, x6 + w6 / 2, y6 + lh - 0.36, x6 + w6 / 2, 4.39, "#3D4A42", label=T("confirmation via AMI services\n/ order status", "order status"), lfs=6.6, lx=x6 + w6 / 2, ly=3.35)
-    ax.text(7.5, 0.18, "Standard: steps 1–3 (SCv2 add-on, SAP iFlow). NNWW development: request exit (Z fields), BRFplus determination and move enhancement in S/4 (SC-E01/E02), "
-            "status event back to the case (SC-I04)." + T(" AMI valve and read use the S/4 standard AMI framework.", ""), ha="center", fontsize=7.4, color=TXT, style="italic")
+    ax.text(7.5, 0.18, "Standard: steps 1–3 (SCv2 add-on, SAP iFlow). NNWW development: request exit (Z fields), BRFplus determination and move enhancement in S/4 (D1), "
+            "status event back to the case (D4)." + T(" AMI valve and read use the S/4 standard AMI framework.", ""), ha="center", fontsize=7.4, color=TXT, style="italic")
     fig.savefig(os.path.join(OUT, f"fig3_move_in{SUF}.png"), bbox_inches="tight", facecolor="white")
     plt.close(fig)
 print(OUT)

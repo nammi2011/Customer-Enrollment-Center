@@ -10,6 +10,7 @@ Usage: python build_nnww_combined_rehearsal.py
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import nnww_scv2_alignment as _AL; _AL.hook_saves(legacy_data=True)  # planning data per earlier work item; SC IDs → master list D1–D9, G10–G12 in every saved file
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -23,8 +24,8 @@ BrandedDoc = SR.BrandedDoc
 SD = os.path.dirname(SR.SC)
 OUTDIR = os.path.join(SD, "Combined Cutover")
 os.makedirs(OUTDIR, exist_ok=True)
-OUT_D = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Checklist_v1.0.docx")
-OUT_X = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Workbook_v1.0.xlsx")
+OUT_D = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Checklist_v1.1.docx")
+OUT_X = os.path.join(OUTDIR, "NNWW_Combined_Cutover_Rehearsal_Workbook_v1.1.xlsx")
 DATE = "26 September 2026"
 DAY = {-56: "T-8w", -49: "T-7w", -42: "T-6w", -35: "T-5w", -28: "T-4w", -21: "T-3w", -14: "T-2w", -10: "T-10", -9: "T-9", -7: "T-7", -5: "T-5", -4: "T-4",
        -3: "Fri", -2: "Sat", -1: "Sun", 0: "Mon (go-live)", 1: "Tue", 5: "T+5", 14: "T+14", 28: "T+28", 60: "T+60"}
@@ -131,16 +132,16 @@ def fmt_when(x):
 
 
 def word():
-    D = BrandedDoc("Newport News Waterworks  |  Combined Cutover Rehearsal Checklist", f"v1.0  |  {DATE}")
+    D = BrandedDoc("Newport News Waterworks  |  Combined Cutover Rehearsal Checklist", f"v1.1  |  11 December 2026")
     D.title("NNWW Combined Cutover Rehearsal Checklist", "SAP Service Cloud V2 and Sentryx AMI tracks inside the S/4HANA conversion weekend",
-            f"Newport News Waterworks  |  v1.0  |  {DATE}  |  Mock 1, mock 2 and dress rehearsal")
+            f"Newport News Waterworks  |  v1.1  |  11 December 2026  |  Mock 1, mock 2 and dress rehearsal")
     D.h("Document control", 2)
-    D.table(["Version", "Date", "Change", "Author"], [("1.0", DATE, "First issue – merges the SCv2 and AMI rehearsal checklists and adds the joint checks", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+    D.table(["Version", "Date", "Change", "Author"], [("1.0", DATE, "First issue – merges the SCv2 and AMI rehearsal checklists and adds the joint checks", "Nammiai Solution Team"), ("1.1", "11 December 2026", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
     D.body("Sources: NNWW SCv2 Cutover Rehearsal Checklist v1.0, NNWW AMI Cutover Rehearsal Checklist v1.0, SCv2 and AMI cutover plans and runbooks. The track checklists remain the detailed reference; this document is the single sequence used on the rehearsal weekend.")
     D.h("1. Purpose")
     D.body("SCv2 and AMI go live in the same S/4HANA conversion weekend and share the S/4 client, the Integration Suite tenant, Clevest and the command centre. This checklist runs both tracks as one "
            f"rehearsal in weekend order: {sum(1 for x in ITEMS if x['track'] == 'SCv2')} SCv2 checks, {sum(1 for x in ITEMS if x['track'] == 'AMI')} AMI checks and "
-           f"{sum(1 for x in ITEMS if x['track'] == 'Joint')} joint checks. Results go into NNWW_Combined_Cutover_Rehearsal_Workbook_v1.0.xlsx. Only test customers and Sentryx sandbox test meters are used.")
+           f"{sum(1 for x in ITEMS if x['track'] == 'Joint')} joint checks. Results go into NNWW_Combined_Cutover_Rehearsal_Workbook_v1.1.xlsx. Only test customers and Sentryx sandbox test meters are used.")
     D.h("2. Rehearsal plan")
     D.table(["Mock", "When", "Environment", "Combined scope", "Exit criteria"], MOCKS, [0.5, 0.9, 1.5, 2.5, 1.6], size=7.5)
     D.h("3. Cross-track dependencies")

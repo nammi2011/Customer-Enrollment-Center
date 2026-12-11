@@ -361,6 +361,8 @@ EXTRA_DEVS_SC = {
     "SC-E07": ("SC-E07", "E", "Move mailing / forwarding address logic", "EHP_ISU_C4C_ADDRESS_LOGIC_MI / _MO for NNWW address rules (if standard defaults don't fit)", "S/4 enhancement points", "Low", "—"),
 }
 EXTRA_DEVS = {}
+if _A.legacy():  # SC-era planning chain keeps its own work items
+    ENABLERS, EXTRA_DEVS = ENABLERS_SC, EXTRA_DEVS_SC
 
 
 def hyp_text(h):
@@ -375,7 +377,7 @@ def _devs_for(chapters):
     out = []
     for c in chapters:
         for d in [x.strip() for x in c[7].split(",")]:
-            if _A.is_master(d) and d not in out:
+            if (_A.is_master(d) or (_A.legacy() and d.startswith("SC-"))) and d not in out:
                 out.append(d)
     return out
 
@@ -386,7 +388,8 @@ def build_backlog(cons, bpds, dev, proc):
     for x in cons:
         for d in _devs_for([bpds[c] for c in x[2]]):
             dev_owner.setdefault(d, x[0])
-    dev_owner.update({d: o for d, o in _A.OWNER.items() if d in dev_owner})
+    if not _A.legacy():
+        dev_owner.update({d: o for d, o in _A.OWNER.items() if d in dev_owner})
     for bi, x in enumerate(cons, start=1):
         feats, stories = [], []
         for fi, c in enumerate(x[2], start=1):

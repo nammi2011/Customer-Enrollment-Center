@@ -3,7 +3,7 @@
 workshops for the current scope: Service Cloud V2 only (no AMI / MDUS, no Sentryx), standard first, developments
 D1–D9 / G10 / G11, agile build with four business playbacks.
 
-Output: Utility_Client_SCv2_Compressed_Workshop_Plan_v1.0.docx / .xlsx (old-to-new traceability for all 132).
+Output: Utility_Client_SCv2_Compressed_Workshop_Plan_v1.1.docx / .xlsx (old-to-new traceability for all 132).
 Usage: python build_uc_scv2_workshop_compression.py [path to NNWW_SCv2_Workshop_Materials_Index.xlsx]
 """
 import os, sys, datetime
@@ -11,6 +11,7 @@ from collections import Counter, OrderedDict
 import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 from nnww_ami_common import xlsx
 import nnww_client_alias as CA
@@ -150,7 +151,7 @@ sessions = sum(2 if n[0] == "DM2" else 1 for n in NEW)
 hours = sum(HRS[n[3]] * (2 if n[0] == "DM2" else 1) for n in NEW)
 
 # ------------------------------------------------------------ document
-D = BrandedDoc("Utility Client  |  SCv2 Compressed Workshop Plan", f"v1.0  |  {DATE}")
+D = BrandedDoc("Utility Client  |  SCv2 Compressed Workshop Plan", f"v1.1  |  {DATE}")
 D.title("Service Cloud V2 – Compressed Workshop Plan", f"From {len(OLD)} workshops to {len(NEW)} business workshops for the Service Cloud V2 scope",
         "Utility Client – S/4HANA Migration Project, Service Cloud V2 scope")
 D.h("1. Summary", 1)
@@ -201,11 +202,11 @@ for t in ["Process owners take pre-reads (questionnaires, demo recordings) befor
           "Sprint numbers follow the v1.1 plan (2-week sprints, S2 = W4–W5, go-live in Sprint 26); dates move with the plan.",
           "If D8 is not needed (Zoom delivers an adapter), DW2 is shorter; optional items deferred at DW3 need no further sessions."]:
     D.bullet(t)
-p = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.0.docx")
+p = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.1.docx")
 D.save(p); CA.alias_docx(p)
 
 T = lambda s: CA._sub(s) if isinstance(s, str) else s
-xp = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.0.xlsx")
+xp = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.1.xlsx")
 xlsx(xp, [
     ("Compressed plan", ["ID", "Phase", "Sprint", "Length", "Workshop", "BPDs", "Covers and decides", "Developments", "Client attendees", "Replaces (old IDs)", "# old"],
      [[*n, ", ".join(per_new[n[0]]), len(per_new[n[0]])] for n in NEW]),

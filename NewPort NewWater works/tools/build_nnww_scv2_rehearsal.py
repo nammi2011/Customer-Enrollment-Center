@@ -9,6 +9,7 @@ Usage: python build_nnww_scv2_rehearsal.py
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import nnww_scv2_alignment as _AL; _AL.hook_saves(legacy_data=True)  # planning data per earlier work item; SC IDs → master list D1–D9, G10–G12 in every saved file
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -27,8 +28,8 @@ CP = load("build_nnww_scv2_cutover_plan.py", "\n# ------------------------------
 BrandedDoc, SC, DM = CP["BrandedDoc"], CP["SC"], CP["DM"]
 T, CHECKPOINTS, SWITCH, FREEZE, ROLLBACK = CP["T"], CP["CHECKPOINTS"], CP["SWITCH"], CP["FREEZE"], CP["ROLLBACK"]
 DATE = "26 September 2026"
-OUT_D = os.path.join(SC, "NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.0.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.0.xlsx")
+OUT_D = os.path.join(SC, "NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.1.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.1.xlsx")
 
 
 def task(fragment):
@@ -124,15 +125,15 @@ SEVERITY = [("P1", "Blocks the cutover, loses or corrupts customer data, or brea
 
 
 def word():
-    D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Rehearsal Checklist", f"v1.0  |  {DATE}")
+    D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Rehearsal Checklist", f"v1.1  |  11 December 2026")
     D.title("NNWW SCv2 Cutover Rehearsal Checklist", "Mock 1, mock 2 and dress rehearsal (mock 3) for the Service Cloud V2 track",
-            f"Newport News Waterworks  |  v1.0  |  {DATE}  |  Combined S/4HANA, SCv2 and AMI cutover")
+            f"Newport News Waterworks  |  v1.1  |  11 December 2026  |  Combined S/4HANA, SCv2 and AMI cutover")
     D.h("Document control", 2)
-    D.table(["Version", "Date", "Change", "Author"], [("1.0", DATE, "First issue for NNWW review", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+    D.table(["Version", "Date", "Change", "Author"], [("1.0", DATE, "First issue for NNWW review", "Nammiai Solution Team"), ("1.1", "11 December 2026", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
     D.body("Sources: NNWW SCv2 Cutover Plan v1.0 (tasks, checkpoints, freezes, partner switch-over, rollback) and NNWW SCv2 Data Migration Design v1.0 (objects M01–M19, mocks, reconciliation).")
     D.h("1. Purpose and use")
     D.body("The SCv2 track rehearses its cutover three times inside the programme mock cycles, together with the S/4HANA conversion and the AMI track. Each rehearsal runs the applicable checks in "
-           "runbook order, records actual start / end times and evidence, and logs defects in the execution workbook (NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.0.xlsx). "
+           "runbook order, records actual start / end times and evidence, and logs defects in the execution workbook (NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.1.xlsx). "
            "After every mock the runbook's [x] h durations are replaced with measured times. Rehearsals use test customers only – no customer, partner production system or live channel is touched.")
     D.h("2. Rehearsal plan")
     D.table(["Mock", "When", "Environment", "SCv2 scope", "Exit criteria"], MOCKS, [0.5, 0.9, 1.5, 2.4, 1.7], size=7.5)

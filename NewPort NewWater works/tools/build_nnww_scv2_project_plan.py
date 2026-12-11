@@ -12,12 +12,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as _AL; _AL.hook_saves(legacy_data=True)  # planning data per earlier work item; SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 import nnww_scv2_safe_backlog as BL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Project_Plan_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Project_Plan_v1.2.docx")
 FIG = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "figures_scv2", "fig_project_gantt.png")
 
 
@@ -232,11 +233,12 @@ plt.close(fig)
 
 # ================================================================== document
 DATE = datetime.date.today().strftime("%d %B %Y")
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Project Plan", f"v1.1  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Project Plan", f"v1.2  |  {DATE}")
 D.title("SAP Service Cloud V2 – Implementation Project Plan", "SOW phases, deliverables, workshops, build sprints, test cycles, cutover and hypercare",
         "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), customer service and Service Cloud integration")
 D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Project Plan v1.1 – baseline for the steering committee"],
+    ["Change in v1.2", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)"],
     ["Change in v1.1", "Re-planned to the SOW: hybrid approach with gated phases (Preparation, Discover, Design, Deliver, Deploy, Hypercare) and named deliverables; agile build in 2-week sprints (foundation sprints F1–F4 in Design, SOW build sprints 1–3 as sprints 1a–3b in Deliver) with a sprint review after every sprint and four business playbacks; SIT1, SIT2, UAT aligned to the conversion dry runs; go-live in M13; hypercare M14–M16. Replaces the SAFe Program Increments of v1.0"],
     ["Basis", "SOW 26-2778-1108: phase deliverables and RACI, project timeline (16 months), Track 2 / Track 3 scope; BPD Catalogue v1.4; Workshop Pack v1.1; Development Specifications v1.0; Test Strategy v1.0; Data Migration Design v1.0"],
     ["Assumptions", f"Month 1 starts {START.strftime('%d %B %Y')} (expected project start in the SOW); SvC goes live with the S/4HANA 2025 production conversion; agile build: 2-week sprints, each SOW build sprint = two 2-week sprints ending with a business playback"],

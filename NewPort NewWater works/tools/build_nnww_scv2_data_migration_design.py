@@ -9,10 +9,11 @@ Usage: python build_nnww_scv2_data_migration_design.py
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Data_Migration_Design_v1.0.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Data_Migration_Design_v1.1.docx")
 
 REPL, IMP, CFG, NOT, ARC = "Replication from S/4", "SCv2 Data Import", "Configuration load", "Not migrated", "Archive (read-only)"
 OBJECTS = [
@@ -116,7 +117,7 @@ RISKS = [
 ]
 
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Data Migration Design", "v1.0  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Data Migration Design", "v1.1  |  11 December 2026")
 D.title("Data Migration Design", "CRM 7.0 to SAP Service Cloud V2 and S/4HANA initial load (companion document SDD-04)",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [

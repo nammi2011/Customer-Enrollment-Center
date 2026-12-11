@@ -9,10 +9,11 @@ Usage: python build_nnww_scv2_security_roles_design.py
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Security_Roles_Design_v1.0.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Security_Roles_Design_v1.1.docx")
 
 ROLES = [
     # id, name, who, restriction, est. users
@@ -96,7 +97,7 @@ LIFECYCLE = [
 ]
 
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Security and Roles Design", "v1.0  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Security and Roles Design", "v1.1  |  11 December 2026")
 D.title("Security, Roles and Identity Design", "SAP Service Cloud V2 front office – identity, business roles, authorisations, segregation of duties, integration security, data protection and audit",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [

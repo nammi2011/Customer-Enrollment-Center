@@ -10,12 +10,13 @@ Usage: python build_nnww_scv2_data_migration_step_guide.py
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"),
-                   "Service Cloud", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.1.docx")
-VER, DATE = "v1.1", "10 December 2026"
+                   "Service Cloud", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.2.docx")
+VER, DATE = "v1.2", "11 December 2026"
 IMP_PATH = "User Menu › System Settings › All Settings › Data Import and Export › Import and Export Data"
 IDM_PATH = "User Menu › System Settings › All Settings › Data Import and Export › ID Mapping"
 
@@ -181,6 +182,7 @@ D.table(["Item", "Detail"], [
     ["Purpose", "The run book a migration consultant follows in each mock and at cutover: what to do, where, in which order, and how to check it"],
     ["Basis", "Data Migration Design v1.0 (objects M01–M19, mocks, reconciliation); Conversion Technical Design v1.0 (SC-C01 interaction history, SC-C02 initial load and cleansing); Cutover Plan v1.0; SAP Solution Guide for SCv2 ch.45 Data Import and Export; SCv2 Utilities Integration with SAP S/4HANA (initial load)"],
     ["Values in [brackets]", "Measured in mock 1 and updated before mock 2"],
+    ["Change in v1.2", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)"],
     ["Change in v1.1", "Step R3a External ID Mapping reconciliation (unmapped, duplicate and orphan checks per entity; fix-and-reprocess rule); step A4a note types for migrated notes (ZMIG assignment and read-only rules, CRM text type mapping table ZMIG_NOTETYPE, rule T06)"],
 ], [1.5, 5.5], size=8.5)
 

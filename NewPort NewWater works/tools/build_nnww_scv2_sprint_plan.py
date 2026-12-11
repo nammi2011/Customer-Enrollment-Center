@@ -17,6 +17,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import nnww_scv2_alignment as _AL; _AL.hook_saves(legacy_data=True)  # planning data per earlier work item; SC IDs → master list D1–D9, G10–G12 in every saved file
 DATE = "26 September 2026"
 
 
@@ -36,8 +37,8 @@ PLAN = BP["PLAN"]
 PROC = {p[0]: p for _, _, pl in SD["PROCESSES"] for p in pl}
 BACKLOG = BL.build_backlog(CAT["CONSOLIDATED"], CAT["BYID"], PP["DEV"], PROC)
 CONS = {c[0]: c for c in CAT["CONSOLIDATED"]}
-OUT = os.path.join(SC, "NNWW_SCv2_Sprint_Plan_v1.1.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Sprint_Backlog_v1.1.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Sprint_Plan_v1.2.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Sprint_Backlog_v1.2.xlsx")
 FIGDIR = os.path.join(SC, "figures_scv2")
 
 # ------------------------------------------------------------------ sprint calendar
@@ -291,10 +292,10 @@ FIG_LOAD = os.path.join(FIGDIR, "fig_sprint_load.png")
 fig.savefig(FIG_LOAD, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Sprint Plan", f"v1.1  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Sprint Plan", f"v1.2  |  11 December 2026")
 D.title("Sprint Plan – SAP Service Cloud V2", "2-week sprints with the logical business-process flow, epics, features and user stories",
         "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
-D.table(["Version", "Description", "Date", "Author"], [["1.0", "Sprint plan from SAFe backlog, BPD catalogue, Project Plan and Build Plan", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases: Sprint 0 = Preparation, 1–5 Discover, 6–9 = foundation sprints F1–F4, 10–15 = SOW build sprints 1–3 as 1a–3b with sprint reviews and business playbacks PB1–PB4, 16–25 SIT / UAT / readiness, 26 go-live", DATE, "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
+D.table(["Version", "Description", "Date", "Author"], [["1.0", "Sprint plan from SAFe backlog, BPD catalogue, Project Plan and Build Plan", "26 September 2026", "Nammiai"], ["1.1", "Re-planned to the SOW phases: Sprint 0 = Preparation, 1–5 Discover, 6–9 = foundation sprints F1–F4, 10–15 = SOW build sprints 1–3 as 1a–3b with sprint reviews and business playbacks PB1–PB4, 16–25 SIT / UAT / readiness, 26 go-live", DATE, "Nammiai"], ["1.2", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", "11 December 2026", "Nammiai"]], [0.8, 3.6, 1.3, 1.3], size=8)
 
 D.h("1. Purpose and Approach", 1)
 D.body("This plan breaks the NNWW Service Cloud V2 programme into 2-week sprints. It shows the logical business flow the 8 BPDs follow, how each flow step maps to an epic, feature and user story, and in which sprint each story is delivered. Enabler stories (developments) are sliced across the sprints of the Development Build Plan; user stories follow the BPD wave and the logical process order and are scheduled once the enablers they need are done.")

@@ -10,10 +10,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1–D9, G10–G12 in every saved file
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Functional_Scope_by_Model_v1.1.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "NNWW_SCv2_Functional_Scope_by_Model_v1.2.docx")
 
 IN, LIM, P2, OUT_ = "In scope", "In scope – limited", "Phase 2 option", "Out of scope"
 
@@ -108,7 +109,7 @@ MODELS = [
          sap="Adaptation (fields, sections, tabs, buttons), extension fields (≤150 per root, ≤30 per child entity), custom logic (validations ≤20, determinations ≤10 per entity, external pre / post hooks – restricted availability), dynamic property rules, page layouts, custom code lists, mashups, custom services (≤30), custom timeline events (≤30), integration exits on SAP iFlows (SG pp.75–160, 293–295).",
          nnww="RFP §1.1 and §2.2.2 require clean core and minimal customisation; BTP is limited to Integration Suite in the NNWW design.",
          why="Needed for NNWW-specific data and rules, kept to no-code layers where possible.",
-         scope=["Seven-layer model L1–L7 applied to Case, Move-in, Move-out, Premise, Contract Account, Business Partner", "Developments SC-X01…X04, SC-E01…E07, SC-I01…I06 (see Solution Design and Case / Extensibility Design)"],
+         scope=["Seven-layer model L1–L7 applied to Case, Move-in, Move-out, Premise, Contract Account, Business Partner", "Developments on the master list D1–D9, G10–G12 (see Development Register v1.0 and Case / Extensibility Design v1.2)"],
          cfg=["Page layouts per role; dynamic property rules; custom code lists"],
          ext=["Extension fields and mappings (SC-X03), custom logic (SC-X04), mashups (SC-X02), letter service (SC-X01)"],
          lim=["Custom logic needs SAP enablement by support ticket", "SAP Build Apps not included under 100 SCv2 users"],
@@ -237,7 +238,7 @@ fig.savefig(FIG_SO, bbox_inches="tight", facecolor="white")
 plt.close(fig)
 
 # ================================================================= document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Functional Scope by Model", "v1.1  |  26 September 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Functional Scope by Model", "v1.2  |  11 December 2026")
 D.title("Service Cloud V2 – Functional Scope by Model", "Scope of 16 SAP Service Cloud Version 2 areas for Newport News Waterworks, based on SAP standard capability and the RFP",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
@@ -248,6 +249,7 @@ D.table(["Item", "Detail"], [
 ], [1.5, 5.5], size=8.5)
 D.table(["Version", "Change"], [
     ["v1.0", "Initial scope of 16 areas"],
+    ["v1.2", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)"],
     ["v1.1", "Service Orders moved to In scope: front-office field work is created in SCv2 and replicated to an S/4HANA maintenance service order that generates the PM order executed in Clevest (§2.15, Figure 1). Products moved to In scope – limited (service products for order items). Sales, Registered Products, Business Flow and licensing checklist updated accordingly."],
 ], [0.8, 6.2], size=8)
 

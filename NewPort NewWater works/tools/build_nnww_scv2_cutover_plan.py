@@ -19,6 +19,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import nnww_scv2_alignment as _AL; _AL.hook_saves(legacy_data=True)  # planning data per earlier work item; SC IDs → master list D1–D9, G10–G12 in every saved file
 DATE, DATE11, DATE12 = "26 September 2026", "9 December 2026", "10 December 2026"
 
 
@@ -33,8 +34,8 @@ SP = load("build_nnww_scv2_sprint_plan.py", "# ---------------------------------
 DM = load("build_nnww_scv2_data_migration_design.py", "\n# ================================================================== document")
 GD = load("build_nnww_scv2_data_migration_step_guide.py", "# ---------------------------------------------------------------- document")
 BrandedDoc, SC = SP["BrandedDoc"], SP["SC"]
-OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.2.docx")
-OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.2.xlsx")
+OUT = os.path.join(SC, "NNWW_SCv2_Cutover_Plan_v1.3.docx")
+OUT_X = os.path.join(SC, "NNWW_SCv2_Cutover_Runbook_v1.3.xlsx")
 FIG = os.path.join(SC, "figures_scv2", "fig_cutover_timeline.png")
 
 # ------------------------------------------------------------------ runbook
@@ -187,13 +188,14 @@ def dlabel(d):
 
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Plan", f"v1.2  |  {DATE12}")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Cutover Plan", f"v1.3  |  11 December 2026")
 D.title("Cutover Plan – SAP Service Cloud V2 Go-Live", "Timeline, runbook, checkpoints, switch-over, communications and rollback",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Version", "Description", "Date", "Author"], [["1.0", "Cutover plan aligned with Data Migration Design, Conversion TDD and Deploy plan", DATE, "Nammiai"],
                                                       ["1.1", "Migration steps from the Data Migration Step-by-Step Guide v1.0 and Run Sheet v1.0: guide step IDs on every migration task; migration users, org / employee import, bulk transformation and reject decisions, split weekend loads (B1–B7), history / open-case imports, live S/4 checks, evidence filing; section 5 rewritten", DATE11, "Nammiai"],
                                                       ["1.2", "External ID Mapping reconciliation per entity on the cutover weekend (guide step R3a, part of CP3) and in hypercare (repair procedure, restricted edit rights, weekly duplicate check); references to Data Migration Step-by-Step Guide and Run Sheet v1.1; freeze task to verify Communication System Determination (no active rules) and Standard Events (agreed events only, Event Hub off) and External Link hosts (production S/4) in PRD", DATE12, "Nammiai"],
-                                                      ["1.3", "[Timings from mock 3]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
+                                                      ["1.3", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)", "11 December 2026", "Nammiai"],
+                                                      ["1.4", "[Timings from mock 3]", "[Date]", "[Author]"]], [0.8, 3.6, 1.3, 1.3], size=8)
 D.h("1. Purpose and Strategy", 1)
 D.body("This plan moves NNWW's front office from CRM 7.0 to SAP Service Cloud V2 on the S/4HANA conversion weekend. It lists every task from eight weeks before go-live to CRM decommission, with owners, predecessors, checks and the go / no-go checkpoints, and is the basis for mock 3 (dress rehearsal) and the production cutover.")
 D.table(["Item", "Approach"], [

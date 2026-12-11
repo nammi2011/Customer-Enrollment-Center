@@ -63,7 +63,7 @@ ALERTS = [
 
 # ------------------------------------------------------------------ 4.12A Standard Events for NNWW
 EV_ROWS = [
- ("sap.ssc.caseService.caseCreated.v1 / caseUpdated.v1", "Likely yes", "Case status back to the SEW portal for portal-raised cases (SC-I06 exceptions); letter trigger to Datamatx at case closure (claims, complaint responses); regulatory log for water-quality cases; near-real-time case feed for reporting. Filter on case type and status in the iFlow – every update fires the event. Confirm in the SEW, letters and reporting workshops."),
+ ("sap.ssc.caseService.caseCreated.v1 / caseUpdated.v1", "Likely yes", "Case status back to the SEW portal for portal-raised cases (SEW portal exceptions, outside SvC); letter trigger to Datamatx at case closure (claims, complaint responses); regulatory log for water-quality cases; near-real-time case feed for reporting. Filter on case type and status in the iFlow – every update fires the event. Confirm in the SEW, letters and reporting workshops."),
  ("accountservice / individual customer / contact events", "No", "Customers created in SC V2 reach S/4 through the standard business partner replication; S/4 stays the master. Only if a third system needs SC V2 customer changes."),
  ("accounthierarchyservice events", "No", "NNWW does not use account hierarchies."),
  ("chat / phone call / e-mail interaction events", "Not in scope", "Only if contact-centre analytics or quality monitoring needs SC V2 interactions pushed."),
@@ -157,7 +157,7 @@ for k, st in enumerate([
 ], 1):
     para(f"{k}. {st}")
 para("", bold_lead="Utilities notes – NNWW")
-para("Rule: if someone must act on the event, create a case (interface SC-I04, S/4 events → SC V2 cases and interactions). If the agent only needs to see it, use an inbound custom event on the timeline. Each event type is a small development (custom service + iFlow + timeline event) and goes through the RICEFW list and SOW change control.")
+para("Rule: if someone must act on the event, create a case (D4, S/4 events → SC V2 cases and interactions). If the agent only needs to see it, use an inbound custom event on the timeline. Each event type is a small development (custom service + iFlow + timeline event) and goes through the RICEFW list and SOW change control.")
 table(["Candidate event", "Source", "Why on the timeline", "Decide in"], [
     ("AMI leak / high-usage alert sent to the customer", "Sentryx → S/4 → Integration Suite", "Agent sees the alert before the customer calls", "AMI workshop"),
     ("Field order completed (turn-on, meter exchange)", "Clevest → S/4", "'When was my water turned on?' answered at a glance", "Field work workshop"),

@@ -8,6 +8,7 @@ Usage: python build_nnww_scv2_development_specs.py
 """
 import os, sys, re, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("NNWW_SC_LEGACY", "1")  # superseded SC-era document: keeps its SC data (Development Register v1.0)
 from nnww_docx_style import BrandedDoc
 import nnww_scv2_safe_backlog as BL
 

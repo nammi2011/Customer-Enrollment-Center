@@ -8,6 +8,7 @@ import os, sys, json, html, datetime, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1–D9, G10–G12 in every saved file
 PI = int(sys.argv[1])
 ROOT_OUT = sys.argv[2]
 
@@ -181,7 +182,7 @@ exec(compile(open(os.path.join(HERE, _mod), encoding="utf-8").read(), _mod, "exe
 # ------------------------------------------------------------------ write files
 os.makedirs(os.path.join(ROOT_OUT, "project", "slides"), exist_ok=True)
 for sid, h in SLIDES:
-    open(os.path.join(ROOT_OUT, "project", "slides", f"{sid}.html"), "w", encoding="utf-8").write(h)
+    open(os.path.join(ROOT_OUT, "project", "slides", f"{sid}.html"), "w", encoding="utf-8").write(_AL.relabel(h))
 order = [s for s, _ in SLIDES]
 secs = globals().get("SECS") or {"s1": {"description": f"Context: where PI {PI} sits and what it delivers", "start": "cover"},
         "s2": {"description": f"PI {PI} objectives, features and developments", "start": "objectives"},

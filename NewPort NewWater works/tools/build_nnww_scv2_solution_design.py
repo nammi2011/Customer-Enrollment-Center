@@ -156,8 +156,8 @@ DEVS = [
 
 # ---- alignment of 11 Dec 2026: D1–D9, G10–G12 are the development master list (nnww_scv2_alignment)
 DEVS_SC = DEVS
-DEVS = A.sd_tuples(DEVS_SC)
-PROCESSES = [(gid, gname, [tuple(A.dev_ids(v) if i == 4 else A.realign(v) for i, v in enumerate(p)) for p in plist])
+DEVS = DEVS_SC if A.legacy() else A.sd_tuples(DEVS_SC)
+PROCESSES = PROCESSES if A.legacy() else [(gid, gname, [tuple(A.dev_ids(v) if i == 4 else A.realign(v) for i, v in enumerate(p)) for p in plist])
              for gid, gname, plist in PROCESSES]
 # process-level corrections from the v2.0 disposition and Configuration Guide v1.4 (id -> {field index: value})
 PROC_FIX = {
@@ -167,7 +167,7 @@ PROC_FIX = {
     "6.5": {3: "Manual posting (isu_c4c_v2_manual_posting) from a ZADJ case; approval by amount bands in the SvC case approval step (Configuration Guide 5.0.0D, 5.0.0QA) and FI-CA dual control; a Build Process Automation flow (D9) only if still wanted"},
     "9.3": {2: "3P", 3: "New Zoom IVR → S/4HANA APIs (outside SvC); exceptions reach SvC as ZBPM cases via D4", 4: "—"},
 }
-PROCESSES = [(gid, gname, [tuple(PROC_FIX.get(p[0], {}).get(i, v) for i, v in enumerate(p)) for p in plist]) for gid, gname, plist in PROCESSES]
+PROCESSES = PROCESSES if A.legacy() else [(gid, gname, [tuple(PROC_FIX.get(p[0], {}).get(i, v) for i, v in enumerate(p)) for p in plist]) for gid, gname, plist in PROCESSES]
 
 # ============================================================== helpers
 doc = Document()

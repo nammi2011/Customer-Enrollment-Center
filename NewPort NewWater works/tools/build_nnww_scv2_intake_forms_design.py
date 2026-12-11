@@ -63,7 +63,7 @@ dict(
            ("WQ-04", "Water Quality variant", "Section 4 visible; root cause required before closure")]),
 dict(
     id="ZNN_FRM_ADJ", name="Leak Adjustment Request Intake", ct="ZADJ – Bill adjustment and credit request (leak adjustment)", cat="Billing › Adjustments",
-    owner="Billing supervisor (approver)", why="Leak adjustments follow NNWW policy (one adjustment per period, repair proof, consumption above normal). The form collects the policy facts so the Billing supervisor can approve in the SC-W01 workflow without returning the case, and pre-fills the consumption history from S/4.",
+    owner="Billing supervisor (approver)", why="Leak adjustments follow NNWW policy (one adjustment per period, repair proof, consumption above normal). The form collects the policy facts so the Billing supervisor can approve in the case approval step (D9 optional) without returning the case, and pre-fills the consumption history from S/4.",
     variants=[("Agent (default)", "CSR – sections 1–3"), ("Billing review", "Billing roles – section 4 visible and editable")],
     sections=[
         ("1. Leak details", [
@@ -87,12 +87,12 @@ dict(
         ]),
         ("4. Billing review (variant 2)", [
             ("Adjusted consumption per period", "Table", "Columns: Period (text), Billed (number), Normal (number), Excess (number), Adjust (checkbox)", "Required for approval", ""),
-            ("Credit amount", "Number", "2 decimals (Amount type needs feature request CEC-CRM-FORM – decision IF-D03)", "Required for approval", "Goes to SC-W01 approval threshold"),
+            ("Credit amount", "Number", "2 decimals (Amount type needs feature request CEC-CRM-FORM – decision IF-D03)", "Required for approval", "Goes to the approval threshold (D9 optional)"),
             ("Decision", "Radio Buttons", "Approve, Partially approve, Reject", "Required", ""),
-            ("Reject reason", "Dropdown", "Repair proof missing, Outside window, Previous adjustment in 12 months, Not customer-side leak, Other", "Required if Reject", "Drives the S/4 letter (SC-X01)"),
+            ("Reject reason", "Dropdown", "Repair proof missing, Outside window, Previous adjustment in 12 months, Not customer-side leak, Other", "Required if Reject", "Drives the S/4 letter (D3 / D7)"),
         ]),
     ],
-    buttons=[("Submit for approval", "Sets the case to status Z3 Pending Approval → SC-W01 approval workflow; no external call", "Agent variant; disabled until sections 1–3 are valid"),
+    buttons=[("Submit for approval", "Sets the case to status Z3 Pending Approval → case approval step (D9 optional); no external call", "Agent variant; disabled until sections 1–3 are valid"),
              ("Post adjustment to S/4", "Calls iFlow ZNN_FRM_ADJ_POST (FI-CA credit / adjustment request); Is Post Action on → form read-only after success", "Billing variant; Decision = Approve or Partially approve")],
     rules=["Form read-only after a successful post action or when the case is Completed.", "Validation: repaired date ≥ discovered date; at least one period selected.", "Self-service edit rule: none (agent-only form)."],
     tests=[("ADJ-01", "Toilet leak, plumber, proof yes, 2 periods", "History pre-filled; eligible; submit enabled"),
@@ -190,7 +190,7 @@ dict(
         ]),
         ("3. Landlord, hydrant and special accounts", [
             ("Owner allocation agreement on premise", "Text", "Auto-filled from S/4 owner allocation (yes / no, agreement number)", "Read only", "Shown for Landlord / owner allocation"),
-            ("Landlord action", "Radio Buttons", "Bill to owner between tenants, Remove owner allocation, New agreement needed", "Required if category = Landlord / owner allocation", "S/4 Fiori deep link to owner allocation (SC-X02)"),
+            ("Landlord action", "Radio Buttons", "Bill to owner between tenants, Remove owner allocation, New agreement needed", "Required if category = Landlord / owner allocation", "S/4 Fiori deep link to owner allocation (configuration)"),
             ("Hydrant meter / permit number", "Text", "—", "Required if category = Hydrant account", ""),
             ("Hydrant use period", "Date", "Only future dates", "Required if category = Hydrant account", "End date of the permit"),
             ("Bankruptcy case reference", "Text", "Court case number only", "Required if category = Bankruptcy move-in", "Bankruptcy Z-field set in S/4 by back office"),
@@ -230,7 +230,7 @@ dict(
         ]),
         ("3. Agreement", [
             ("Terms read to customer", "Checkbox", "—", "Required", "Script paragraph above the checkbox"),
-            ("Confirmation channel", "Radio Buttons", "Letter (S/4), E-mail from case", "Required", "Letter via SC-X01"),
+            ("Confirmation channel", "Radio Buttons", "Letter (S/4), E-mail from case", "Required", "Letter via D3 / D7"),
         ]),
         ("4. Collections review (variant 2)", [
             ("Decision", "Radio Buttons", "Approve, Approve with changes, Reject", "Required", ""),
@@ -330,7 +330,7 @@ D.title("Case Intake Forms Design", "SAP Service Cloud V2 forms for water qualit
         "Newport News Waterworks – CRM 7.0 replacement")
 D.table(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Case Intake Forms Design {VER} ({DATE}) – draft for the forms workshop"],
-    ["Scope", "Seven SCv2 Forms on case types ZWQL, ZADJ, ZBKF, ZINC (Functional Scope by Model – Forms and Documents) and ZMOV, ZPAY, ZCOL (added in v1.1, decision IF-D09). Customer letters stay S/4 Adobe forms (SC-X01); SCv2 Output Management form templates not used"],
+    ["Scope", "Seven SCv2 Forms on case types ZWQL, ZADJ, ZBKF, ZINC (Functional Scope by Model – Forms and Documents) and ZMOV, ZPAY, ZCOL (added in v1.1, decision IF-D09). Customer letters stay S/4 Adobe forms (D3); SCv2 Output Management form templates not used"],
     ["Version history", "v1.2 (11 Dec 2026): ZPAY disconnection-pending rule sets priority Urgent (SCv2 has no High code – Immediate, Urgent, Normal, Low). v1.0 (9 Dec 2026): four forms ZWQL, ZADJ, ZBKF, ZINC. v1.1 (9 Dec 2026): aligned with the reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' – three forms added (move-in exception ZMOV, payment arrangement ZPAY, critical-need / medical hold ZCOL); business services and settings S194–S196; restricted features (Currency Amount, Auto-Fill Actions to confirm); Forms vs. Output Management form templates; when to use a form instead of a standard Utilities wizard; decisions IF-D08 to IF-D11. Where the note proposes personal data in a form (forwarding address, hardship notes, physician details) this design keeps it out of the form"],
     ["Basis", "Functional Scope by Model v1.1; Case Management and Extensibility Design v1.1 (case types, statuses, service levels, R7 parent-child); SAP Solution Guide for SCv2 ch.27 Forms and ch.56.5.13 Change Project – Forms; reference note 'Forms in SAP Service Cloud Version 2 – Capabilities, Setup, and Utilities Use Cases' (Forms.pdf)"],
     ["Values in [brackets]", "NNWW policy values to confirm (decision IF-D04)"],
@@ -352,7 +352,7 @@ D.table(["Dimension", "Forms (case intake – this document)", "Form templates (
     ["Purpose", "Interactive, rule-driven data capture on cases with optional API validation and submission", "Read-only PDF print forms generated from stored data for printing, e-mail attachment or fax"],
     ["Path", "User Menu › System Settings › Forms; All Settings › Forms › Form Integration", "User Menu › System Settings › All Settings › Output Management › Maintain Form Template"],
     ["Tooling", "Browser drag-and-drop Form Designer; up to 5 variants per version", "Adobe LiveCycle Designer (.xdp upload); language and country / region variants"],
-    ["NNWW use", "Seven intake forms (sections 3–9)", "None – customer letters, bills and dunning stay S/4 Adobe forms printed by Datamatx (SC-X01, decision CS-17)"],
+    ["NNWW use", "Seven intake forms (sections 3–9)", "None – customer letters, bills and dunning stay S/4 Adobe forms printed by Datamatx (D3, decision CS-17)"],
 ], [1.1, 2.9, 3.0], size=7.4)
 
 for n, f in enumerate(FORMS, 3):

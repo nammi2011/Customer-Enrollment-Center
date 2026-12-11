@@ -17,6 +17,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ.setdefault("NNWW_SC_LEGACY", "1")  # superseded SC-era document: keeps its SC data (Development Register v1.0)
 DATE = "26 September 2026"
 
 
