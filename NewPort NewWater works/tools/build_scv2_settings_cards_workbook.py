@@ -166,7 +166,7 @@ CARDS = [
   "–", "Not configured; not in Global Search; CRM IBase references mapped to premise / installation.", "4.9, 5.0.0AC"),
  ("D. Master data", "Functional Locations", "Functional Locations", NO,
   "Premises, connection objects and devices stay in S/4 IS-U.",
-  "–", "Not configured.", "4.9"),
+  "–", "Not configured; ZINC uses location / asset ID extension fields instead.", "4.9, 5.0.0AD"),
  ("D. Master data", "Product Installation Points", "Product Installation Points", NO,
   "Installation points belong to IS-U in S/4.",
   "–", "Not configured.", "4.9"),
