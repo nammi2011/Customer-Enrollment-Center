@@ -59,7 +59,7 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-08)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
-    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.0O party roles and schemas (SAP rules, case roles incl. Z01–Z04, service-order schema, review points, use cases PS01–PS10, tests PST-1 to PST-10, decisions); 5.1 party schema line points to 5.0.0O; 5.0.0N status dictionary and schemas (SAP rules, 11–12 entries, ZA / ZF / ZR with Z2 / Z5 in ZR, optional Z8 Cancelled, review points, use cases SS01–SS11, tests SST-1 to SST-11, decisions); 5.1 schema line updated; 5.0.0M case routing end-to-end (sources, party consistency, rule versions, operations, use cases CR01–CR12, tests CRT-1 to CRT-12, decisions); party schema line points to 5.0.0M; 5.0.0L service levels full design (milestones, SL-STD-H variant, status behaviour, alerts, use cases SV01–SV12, tests ST-1 to ST-12, decisions); 5.0.0 rule table to 9 rows; 5.0.0K worked example calendars (settings and SAP rules, 5 calendars, review points, use cases CA01–CA09, setup, tests CT-1 to CT-8, decisions); 4.14 Global Search (entities and limits, scope, field budget, use cases GS01–GS10, setup, tests GT-1 to GT-10, decisions); 3.1 duplicate check (flavours, SAP rules, scope, field proposal, use cases DC01–DC09, setup, tests DT-1 to DT-9, decisions); 5.0.0J worked example business alerts (external / internal, SAP rules, 15 alerts, review points, use cases BA01–BA12, setup, tests BT-1 to BT-10, decisions); 5.1 internal alerts line points to 5.0.0J; 5.0.0I worked example forms (SAP rules, 7 forms, review points, use cases FM01–FM12, setup, tests FT-1 to FT-10, decisions); 13.0 settings cards applicability (55 cards, reasons for not-relevant cards; detail in Add-On workbook v1.2); 4.13 notifications (types, related channels, scope and notification list, use cases NT01–NT12, setup, tests NF-1 to NF-9, decisions); 4.12 Library (features and limits, scope, access model, use cases LB01–LB10, setup, folder structure, tests LT-1 to LT-9, decisions); 4.11 knowledge base (options, restrictions, scope, use cases KB01–KB10, setup A/B/C, tests KT-1 to KT-7, decisions); 4.4 knowledge provider per 4.11 decision; 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
+    ["Change in v1.4", "§4.4 notes: note type ZMIG added for migrated CRM history; note type assignment as its own step with the rule per type (internal, update / delete rights, max count); note templates with Feature Activation Hub, apps and a template per case type; 4.4.1 note type assignment per business service (steps, standard types, assignment matrix); 4.4.2 UAT scenarios N01–N14 for notes; 4.4.2A where note templates are 'assigned' (object / channel type, business restrictions, roles, Feature Activation Hub; team restriction, naming convention, case-flow pointer); 4.4.3 end-to-end test (case creation, assignment, notes, templates, troubleshooting); 10.12 analytics: roles, custom stories, per-tenant rebuild, scope and limits, go-live story set, KPIs sourced outside SC V2; 10.12.1 analytics use cases AN01–AN28 (data, measures, users, decision, priority, prerequisites); 5.0.0 worked example service levels and service level determination (setup steps, proposed service levels, rules table, tests SLD-1 to SLD-9); 5.0.0A worked example case routing to team (setup, rules table, front / back-office decision, tests RT-1 to RT-6); 5.0.0B worked example case routing to employee (team vs employee, setup, example rules, risks, tests RE-1 to RE-4); 5.0.0P priorities (4 fixed codes, definitions, review points, use cases PR01–PR10, tests PRT-1 to PRT-9, decisions); 'High' corrected to 'Urgent' in 5.0.0 / 5.0.0L; 5.0.0O party roles and schemas (SAP rules, case roles incl. Z01–Z04, service-order schema, review points, use cases PS01–PS10, tests PST-1 to PST-10, decisions); 5.1 party schema line points to 5.0.0O; 5.0.0N status dictionary and schemas (SAP rules, 11–12 entries, ZA / ZF / ZR with Z2 / Z5 in ZR, optional Z8 Cancelled, review points, use cases SS01–SS11, tests SST-1 to SST-11, decisions); 5.1 schema line updated; 5.0.0M case routing end-to-end (sources, party consistency, rule versions, operations, use cases CR01–CR12, tests CRT-1 to CRT-12, decisions); party schema line points to 5.0.0M; 5.0.0L service levels full design (milestones, SL-STD-H variant, status behaviour, alerts, use cases SV01–SV12, tests ST-1 to ST-12, decisions); 5.0.0 rule table to 9 rows; 5.0.0K worked example calendars (settings and SAP rules, 5 calendars, review points, use cases CA01–CA09, setup, tests CT-1 to CT-8, decisions); 4.14 Global Search (entities and limits, scope, field budget, use cases GS01–GS10, setup, tests GT-1 to GT-10, decisions); 3.1 duplicate check (flavours, SAP rules, scope, field proposal, use cases DC01–DC09, setup, tests DT-1 to DT-9, decisions); 5.0.0J worked example business alerts (external / internal, SAP rules, 15 alerts, review points, use cases BA01–BA12, setup, tests BT-1 to BT-10, decisions); 5.1 internal alerts line points to 5.0.0J; 5.0.0I worked example forms (SAP rules, 7 forms, review points, use cases FM01–FM12, setup, tests FT-1 to FT-10, decisions); 13.0 settings cards applicability (55 cards, reasons for not-relevant cards; detail in Add-On workbook v1.2); 4.13 notifications (types, related channels, scope and notification list, use cases NT01–NT12, setup, tests NF-1 to NF-9, decisions); 4.12 Library (features and limits, scope, access model, use cases LB01–LB10, setup, folder structure, tests LT-1 to LT-9, decisions); 4.11 knowledge base (options, restrictions, scope, use cases KB01–KB10, setup A/B/C, tests KT-1 to KT-7, decisions); 4.4 knowledge provider per 4.11 decision; 4.10 interactions (building blocks, scope per type, use cases IN01–IN12, 13-step setup, tests IT-1 to IT-8, decisions); 4.1 in-person types aligned; 4.9 interaction channels, calendars and service objects (phone calls, chat, in-person, calendars, visits, functional locations, installation points; use cases IC01–IC10; setup; tests CH-1 to CH-6); 5.0.0H worked example case types (rules, when to create, step types, phases, 16-type flow table, review points, use cases TY01–TY10, setup, tests TT-1 to TT-9, decisions); 4.5.2A S/4 correspondence and SC-X01; 4.6 mobile settings catalog; 4.4 notes touchpoints; 7.2 CPI package deployment; 7.3 value mapping and code lists; 10.12 analytics troubleshooting; ZFLD status note; letter count reconciled; 5.0.0G worked example service catalogs (SAP rules, scope, proposed structure, design rules, use cases SC01–SC09, setup, governance, tests CT-1 to CT-7, decisions); ZINC notification via outage tool / portal; 4.3.1 e-mail limits, deliverability, use cases EM01–EM08, tests ET-1 to ET-4; 4.8 tasks (TK01–TK06), Customer Insights (CI01–CI07), Business Documents (phase 2), Surveys (out of scope), tests TI-1 to TI-4; 5.0.0F Feedback step for per-case-type control; 2.4.1 worked example users, roles and access (areas, transport, case access rule, use cases UC01–UC12, setup, tests UR-1 to UR-10, decisions; Z_CSR case access aligned); 4.7 Data Administration (areas, attachment types ZPHO–ZLNK, settings, MIME allow / block, sensitive documents, use cases DA01–DA09, setup, tests DT-1 to DT-8, decisions); 6.1 worked example extensibility (tools and limits, transport rules, use cases EX01–EX12, configuration order, risks, tests EXT-1 to EXT-8); Feedback line aligned with 5.0.0F; 4.6 mobile app for supervisors only (scope by user group, setup, decisions, tests MO-1 to MO-5); 4.5 output management (scope by output type, use cases OM01–OM13, e-mail templates, S/4 letters via SC-X01, main / form templates, decisions, tests OT-1 to OT-6); 5.0.0C worked example case auto creation monitoring (steps, typical causes, daily / cutover / hypercare routine, tests AC-1 to AC-4); 5.0.0D worked example approvals (features, setup, approval processes incl. ZADJ amount bands with Run All Steps, risks, tests AP-1 to AP-8); 5.0.0F Business Flow overview and feedback flow (use cases FB01–FB05, rules, setup, tests FF-1 to FF-5, decisions); 5.0.0E worked example autoflow (rule types, actions, limits, rule logs, proposed rules, tests AF-1 to AF-6); corrections: 5.0.0A re-routing is tested instead of an autoflow (no re-route action), 5.0.0D Z3 via Assignment step, 5.1 autoflow line; 5.0.1 worked example case type ZADJ with catalog categories, flow and determination rules"],
     ["Change in v1.3", "New chapter 14 – detailed AI configuration from the AI repository: every Predictive AI entry and Generative AI scenario with a utility model example and its configuration screens, the proposed utility models (Model Build Workbook), the AI configuration worksheet, e-mail drafter prompts, BIE catalogue, AI roles and services, and the proposed AI agents; AI and analytics screens placed under the chapter 10 steps. "
      "Screenshot of every captured configuration screen added below its configuration step (chapters 2–10) or below its settings table (chapter 13); screens come from an SAP training tenant and show where to configure, not the client's values"],
     ["Change in v1.2", f"Aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: new chapter 13 lists every in-scope system setting and the detailed utilities, case, integration and AI guidance per configuration area, adapted to the NNWW codes"],
@@ -1089,7 +1089,7 @@ steps([
     ("Service catalogs", f"{AS} Service Catalogs › Catalog Definition", "Four catalogs (Billing & Payments, Customer & Account, Metering & Field, Regulatory), ≤4 levels; import from workshop workbook – IDs permanent, deactivation irreversible", "SG 388–391"),
     ("Status dictionary", f"{AS} Cases › Status Dictionary Entries", "Z1 Pending Back Office, Z2 Field Order Created, Z3 Pending Approval, Z5 Field Work Completed, Z6 Regulatory Review (In process / Processor); Z7 Awaiting Third Party (In process / Requestor)", "SG 368–369"),
     ("Status schemas", f"{AS} Cases › Status Schemas", "ZA Standard, ZF Field, ZR Regulatory (statuses per Case Design §2.4; ZR incl. Z2 / Z5 for water-quality visits; optional Z8 Cancelled) – detail in 5.0.0N", "SG 369–370"),
-    ("Priorities", f"{AS} Cases › Priorities", "Colours for Immediate / Urgent / Normal / Low", "SG 371"),
+    ("Priorities", f"{AS} Cases › Priorities", "Colours for Immediate / Urgent / Normal / Low (4 fixed codes; definitions and rules in 5.0.0P)", "SG 371"),
     ("Party schema", f"{AS} Cases › Party Schema", "Processor (40) and Service & Support Team (28) consistent with routing – Enforce consistency on both (5.0.0M); custom roles Z01–Z04 and code-list restrictions in 5.0.0O", "SG 370–371"),
     ("Case types", f"{AS} Cases › Case Types › copy Sample", "16 types (next table); phases and steps; number range; catalog assigned while draft; relationship settings for ZINC (subcases complete with parent)", "SG 365–367"),
     ("Service levels", f"{AS} Cases › Service Levels", "SL-STD, SL-FIN, SL-FLD, SL-URG (24×7 calendar), SL-REG; one definition per priority variant", "SG 372–373"),
@@ -1130,7 +1130,7 @@ D.table(["#", "Where", "What to do", "Note"], [
 D.body("Durations are proposals until the BPD-03 workshop (question 03.10, response and resolution targets) confirms them:", "Service levels:")
 D.table(["Service level", "Calendar", "Milestones (proposal)", "Used for"], [
     ["SL-STD", "Business hours Mon–Fri, City holidays", "Response 1 day; Resolution 5 days", "General inquiries – ZBIL, ZPAY, ZMOV, ZACC, ZHBL, ZTPJ, ZBPM"],
-    ["SL-STD-H", "Business hours", "Response 4 h; Resolution 2 days", "Same types as SL-STD with priority High (5.0.0L)"],
+    ["SL-STD-H", "Business hours", "Response 4 h; Resolution 2 days", "Same types as SL-STD with priority Urgent (5.0.0L)"],
     ["SL-FIN", "Business hours", "Response 1 day; Resolution 10 days (approval included)", "Adjustments – ZADJ"],
     ["SL-FLD", "Business hours", "Response 1 day; Completion per field order type", "Field and meter – ZFLD, ZMTR, ZNSV"],
     ["SL-URG", "24×7", "Response 2 h; Resolution 24 h", "No water, main break (ZINC), urgent water quality, after-hours reconnection"],
@@ -1145,14 +1145,14 @@ D.table(["#", "Case type", "Category", "Priority", "Service level"], [
     ["5", "ZADJ", "*", "*", "SL-FIN"],
     ["6", "ZFLD, ZMTR, ZNSV", "*", "Immediate", "SL-URG"],
     ["7", "ZFLD, ZMTR, ZNSV", "*", "*", "SL-FLD"],
-    ["8", "*", "*", "High", "SL-STD-H (5.0.0L)"],
+    ["8", "*", "*", "Urgent", "SL-STD-H (5.0.0L)"],
     ["9", "*", "*", "*", "SL-STD"],
 ], [0.3, 1.6, 2.0, 1.0, 2.1], size=6.6)
 D.table(["Test", "Case to create", "Expected"], [
     ["SLD-1", "ZINC main break, any priority", "SL-URG; due dates run through nights and weekends"],
     ["SLD-2", "ZWQL with category 'Health / illness reported'", "SL-URG (row 2 before row 3)"],
     ["SLD-3", "ZWQL other category; ZCMP; ZBKF", "SL-REG"],
-    ["SLD-4", "ZCOL Reconnection, priority Immediate vs Normal", "Immediate → SL-URG; Normal → SL-STD (catch-all); High → SL-STD-H"],
+    ["SLD-4", "ZCOL Reconnection, priority Immediate vs Normal", "Immediate → SL-URG; Normal → SL-STD (catch-all); Urgent → SL-STD-H"],
     ["SLD-5", "ZADJ", "SL-FIN"],
     ["SLD-6", "ZFLD / ZMTR / ZNSV", "SL-FLD"],
     ["SLD-7", "ZBIL created Friday 15:00", "SL-STD; Response due Monday 15:00 (1 day = working day)"],
@@ -1785,13 +1785,13 @@ D.table(["Element", "Rule"], [
 D.body("Proposals – confirmed in BPD-03 (03.10); regulatory deadlines by Water Quality / Compliance:", "Service levels:")
 D.table(["Service level", "Calendar", "Initial Review", "Response", "Resolution", "Completion", "Case types"], [
     ["SL-STD", "ZCC_STD", "4 h", "1 day", "5 days", "10 days", "ZBIL, ZPAY, ZMOV, ZACC, ZHBL, ZTPJ, ZBPM, ZCOL normal"],
-    ["SL-STD-H", "ZCC_STD", "2 h", "4 h", "2 days", "5 days", "Same, priority High"],
+    ["SL-STD-H", "ZCC_STD", "2 h", "4 h", "2 days", "5 days", "Same, priority Urgent"],
     ["SL-FIN", "ZBO_STD", "4 h", "1 day", "10 days (approval incl.)", "15 days", "ZADJ"],
     ["SL-FLD", "ZBO_STD", "4 h", "1 day", "Per field order type (e.g. 5 days)", "10 days", "ZFLD, ZMTR, ZNSV"],
     ["SL-URG", "Z24X7", "30 min", "2 h", "24 h", "3 days", "ZINC, ZWQL health, ZCOL reconnect Immediate, no water"],
     ["SL-REG", "ZREG or 24×7 (5.0.0K)", "4 h", "1 day", "Per regulation", "= regulatory deadline", "ZWQL other, ZCMP formal, ZBKF"],
 ], [0.8, 0.9, 0.7, 0.6, 1.1, 1.0, 1.9], size=6.0)
-D.body("Determination table: 9 rows as in 5.0.0 (URG rows first, REG, FIN, FLD Immediate → URG, FLD, any High → SL-STD-H, catch-all SL-STD).")
+D.body("Determination table: 9 rows as in 5.0.0 (URG rows first, REG, FIN, FLD Immediate → URG, FLD, any Urgent → SL-STD-H, catch-all SL-STD).")
 D.body("1) Customer wait time: if Customer Action / Z7 does not pause the clock, measure Response and Initial Review as agent-controlled targets and report Resolution / Completion separately for cases with Customer Action – or reset via category change only if that re-runs determination. "
        "2) Priority changes recalculate due dates – decide who may raise / lower priority. "
        "3) SL-REG must match each deadline – split into SL-REG-WQ / SL-REG-BKF if deadlines differ. "
@@ -1800,12 +1800,12 @@ D.body("1) Customer wait time: if Customer Action / Z7 does not pause the clock,
        "6) Escalation Status is manual or set by autoflow – not by the service level.", "Review points:")
 D.table(["ID", "Use case", "Behaviour"], [
     ["SV01", "Billing inquiry Monday 10:00", "SL-STD: review 14:00, response Tuesday 10:00, resolution next Monday 10:00"],
-    ["SV02", "Same, priority High", "SL-STD-H – shorter targets"],
+    ["SV02", "Same, priority Urgent", "SL-STD-H – shorter targets"],
     ["SV03", "Main break Saturday 02:00", "SL-URG: response 04:00 Saturday"],
     ["SV04", "ZWQL health concern", "SL-URG (row 2 before row 4)"],
     ["SV05", "Formal complaint", "SL-REG completion = regulatory deadline"],
     ["SV06", "Adjustment waiting for approval", "SL-FIN 10-day resolution includes approval"],
-    ["SV07", "Priority Normal → High", "Due dates recalculated"],
+    ["SV07", "Priority Normal → Urgent", "Due dates recalculated"],
     ["SV08", "Customer Action for documents", "Pause or not (verify); reporting handles it"],
     ["SV09", "Resolution due in 2 h, open", "Scheduled autoflow warns processor and supervisor"],
     ["SV10", "Resolution due passed", "Autoflow sets Escalated, notifies team lead"],
@@ -1824,7 +1824,7 @@ D.table(["#", "Step", "Where"], [
 ], [0.3, 4.5, 2.2], size=6.2)
 D.table(["Test", "Steps", "Expected"], [
     ["ST-1", "ZBIL Monday 10:00, Normal", "SL-STD; 4 due dates correct"],
-    ["ST-2", "ZBIL, High", "SL-STD-H"],
+    ["ST-2", "ZBIL, Urgent", "SL-STD-H"],
     ["ST-3", "ZINC Saturday night", "SL-URG 24×7"],
     ["ST-4", "ZWQL health", "SL-URG"],
     ["ST-5", "ZCMP formal", "SL-REG; Completion = deadline"],
@@ -2075,6 +2075,73 @@ D.table(["Decision", "Where decided"], [
     ["Code-list restrictions per case type", "BPD-03"],
     ["Service-order roles and value mapping", "Integration"],
     ["Authorised-party privacy rules", "BPD-01"],
+], [4.6, 2.4], size=6.6)
+
+D.h("5.0.0P Worked example – priorities", 3)
+D.body("Case priority is a fixed list of four codes – Immediate, Urgent, Normal, Low (Solution Guide §19.1.5). There is no 'High': 5.0.0 / 5.0.0L use Urgent for the SL-STD-H variant.")
+D.table(["Item", "Rule"], [
+    ["Values", "4 fixed codes – no add / delete / rename; only the colour is configurable (Settings › Cases › Priorities)"],
+    ["Used in", "Service Level Determination (5.0.0 / 5.0.0L), routing rules (5.0.0A / B), autoflow conditions, work lists / filters, analytics, ML eligibility filter, data import (Priority Code)"],
+    ["Set by", "Agent; Form validation / determination (5.0.0I); autoflow Update Field (verify on immediate rules, 5.0.0E); e-mail / API / portal mapping; data migration"],
+    ["Default", "Not documented – check in the tenant (expected Normal)"],
+    ["Change", "Re-runs service level determination – due dates change (5.0.0L ST-7)"],
+    ["Not available", "Priority per case type, impact × urgency matrix, automatic escalation by priority"],
+], [1.3, 5.7], size=6.4)
+D.table(["Priority", "Definition (proposal)", "Examples", "Service level", "Set by"], [
+    ["Immediate", "Risk to health, safety or property; no water", "Main break, no water, illness concern, sewage backup, same-day reconnection", "SL-URG", "Form validation (illness); agent per checklist; ZINC always (autoflow / default)"],
+    ["Urgent", "Within 1–2 business days; financial or regulatory impact", "Disconnection pending, critical-need customer, high bill with suspected leak, council complaint", "SL-STD-H", "Agent; autoflow on critical-need flag (if possible)"],
+    ["Normal", "Standard request", "Billing questions, moves, account changes", "SL-STD / FIN / FLD / REG", "Default"],
+    ["Low", "No customer impact or deadline", "Information requests, compliments, internal follow-ups", "SL-STD", "Agent"],
+], [0.8, 1.6, 2.2, 1.0, 1.4], size=6.2)
+D.body("Immediate red, Urgent orange, Normal blue / neutral, Low grey (aligned with alert colours, 5.0.0J).", "Colours:")
+D.body("1) 'High' replaced by 'Urgent' in 5.0.0 / 5.0.0L. "
+       "2) Priority sets targets – raising it to get attention distorts SLA reports; checklist and weekly supervisor review of Immediate / Urgent. "
+       "3) Agents may raise; only supervisors lower Immediate / Urgent – no field permission per value, so training or a Case Validation extension. "
+       "4) Regulatory types get SL-REG regardless of priority (except health category). "
+       "5) Escalation Status is a separate field – Immediate does not mean escalated. "
+       "6) Map CRM 7.0 priorities to the four codes in data migration. "
+       "7) Default by case type is not a setting – ZINC = Immediate via autoflow on create or intake form (verify).", "Review points:")
+D.table(["ID", "Use case", "Priority", "Effect"], [
+    ["PR01", "Main break reported", "Immediate (auto)", "SL-URG; Field Dispatch"],
+    ["PR02", "Illness concern on water-quality form", "Immediate (form)", "SL-URG"],
+    ["PR03", "Reconnection after payment", "Immediate", "SL-URG; same-day order"],
+    ["PR04", "Disconnection notice, critical-need customer", "Urgent", "SL-STD-H; alert shown"],
+    ["PR05", "Billing question", "Normal (default)", "SL-STD"],
+    ["PR06", "Compliment", "Low", "SL-STD; low in queue"],
+    ["PR07", "Agent raises Normal → Urgent", "Urgent", "Due dates shorter"],
+    ["PR08", "Agent lowers Immediate → Normal", "—", "Blocked or supervisor review"],
+    ["PR09", "Supervisor reviews Immediate cases", "—", "Work list by priority"],
+    ["PR10", "Migrated CRM case 'Very high'", "Immediate", "SL per rules"],
+], [0.5, 2.6, 1.3, 2.6], size=6.4)
+D.table(["#", "Step", "Where"], [
+    ["1", "Colours for the four codes", f"{AS} Cases › Priorities"],
+    ["2", "Row 8 priority Urgent → SL-STD-H; rows 3 and 6 Immediate", f"{AS} Cases › Service Level Determination (5.0.0)"],
+    ["3", "Use priority in routing only if a team differs (not in current proposal)", "5.0.0A / B"],
+    ["4", "Illness → Immediate validation / determination", "Forms (5.0.0I)"],
+    ["5", "ZINC on create → Immediate (verify Update Field); optional critical-need → Urgent", "Autoflow (5.0.0E)"],
+    ["6", "Optional: block lowering Immediate / Urgent except supervisors", "Case Validation extension"],
+    ["7", "Work lists 'Immediate / Urgent open', 'Priority changed last 7 days' (if reportable)", "Work lists"],
+    ["8", "Case Insights and SLA compliance by priority", "Analytics (10.x)"],
+    ["9", "CRM priority mapping", "Data migration"],
+    ["10", "One-page priority checklist", "Training"],
+], [0.3, 4.5, 2.2], size=6.2)
+D.table(["Test", "Steps", "Expected"], [
+    ["PRT-1", "New case without priority", "Default recorded (expected Normal)"],
+    ["PRT-2", "ZINC created", "Immediate"],
+    ["PRT-3", "Illness concern form", "Immediate"],
+    ["PRT-4", "Urgent ZBIL", "SL-STD-H"],
+    ["PRT-5", "Normal → Urgent on open case", "Due dates recalculated"],
+    ["PRT-6", "Agent lowers Immediate", "Blocked (validation) or visible in review"],
+    ["PRT-7", "Colours", "Shown in lists and on the case"],
+    ["PRT-8", "Data import with Priority Code", "Mapped value"],
+    ["PRT-9", "Analytics by priority", "Counts match"],
+], [0.6, 3.0, 3.4], size=6.6)
+D.table(["Decision", "Where decided"], [
+    ["Priority definitions and examples", "BPD-03"],
+    ["Who may lower priority; training or validation", "BPD-03"],
+    ["Automatic Immediate for ZINC; Urgent for critical-need", "BPD-03 / BPD-04"],
+    ["CRM priority mapping", "Data migration"],
+    ["Colours", "BPD-03"],
 ], [4.6, 2.4], size=6.6)
 
 D.h("5.0.1 Worked example – case type ZADJ Adjustment / credit and its categories", 3)
