@@ -13,7 +13,7 @@ import nnww_scv2_alignment as _AL; _AL.hook_saves()  # SC IDs → master list D1
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "NNWW_SCv2_Data_Migration_Design_v1.2.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "Data Migration", "NNWW_SCv2_Data_Migration_Design_v1.3.docx")
 
 REPL, IMP, CFG, NOT, ARC = "Replication from S/4", "SCv2 Data Import", "Configuration load", "Not migrated", "Archive (read-only)"
 OBJECTS = [
@@ -74,7 +74,7 @@ SEQ = [
     ("7", "Initial load 3: business partners and relationships (M01, M02) incl. extension fields (M13)", "Integrator", "6"),
     ("8", "Products (M06)", "Integrator", "3"),
     ("9", "Verify External ID mapping and message monitoring; activate deltas (FQEVENTS, SWE2, DRF)", "Integrator", "5–8"),
-    ("10", "Import interaction history (M09) with notes (M11) in chunks", "Integrator", "9"),
+    ("10", "Import interaction history (M09) with notes (M11) in chunks: bulk staged at T-28, then the delta; only after the ID mapping is complete", "Integrator", "9"),
     ("11", "Import open cases (M10)", "Integrator", "9"),
     ("12", "Reconcile and business validation; sign-off", "NNWW data owner", "10, 11"),
 ]
@@ -93,13 +93,20 @@ RECON = [
     ("Business validation", "NNWW users open 50 customers and compare CRM vs. SCv2 history", "Signed by data owner"),
     ("Integration messages", "Message Monitoring free of failed initial-load messages", "0 unresolved"),
 ]
-CUTOVER = [
-    ("T-4 weeks", "Mock 3 sign-off; history extract up to cut-off date D1 loaded to PRD (bulk)"),
-    ("T-1 week", "Close open CRM activities; final code-list and value-mapping check"),
-    ("T-0 (conversion weekend)", "S/4 go-live; SCv2 initial loads M03 → M04/M05 → M01/M02 → M06; ID-mapping check"),
-    ("T-0", "Delta history extract (D1 → freeze) and open cases imported; CRM set to read-only"),
-    ("T+0", "Smoke tests; e-mail forwarding and CTI switched to SCv2; go-live"),
-    ("T+60 days", "CRM read-only period ends; archive extract (M17) completed; CRM decommissioned"),
+CUTOVER = [  # offsets count back from go-live Monday, as in the Cutover Plan v1.4
+    ("T-28 (C007, C008)", "Mock 3 signed off (CP1). Bulk history (24 months up to cut-off date D1) extracted, loaded to staging and transformed. Nothing is imported into SCv2 production yet"),
+    ("T-21 (C009)", "Every rejected record decided: link to another BP or archive only"),
+    ("T-9 (C017)", "Final check of code lists, value mappings, catalogs and the 16 case types in production"),
+    ("T-7 (C022)", "Open CRM activities closed or flagged for migration as open cases (M10)"),
+    ("Fri 18:00 (C026, C027)", "CRM set to read-only; S/4HANA conversion completed and handed over"),
+    ("Sat (C029–C034)", "Initial loads M03 → M04 → M05 → M01 / M02 / M13 → M06; ID-mapping check 100 %; deltas activated"),
+    ("Sat (C035)", "Interaction history imported: bulk (already transformed) and delta extract (D1 → freeze)"),
+    ("Sat (C036)", "Open cases (M10) imported with notes and archive links"),
+    ("Sat 20:00 (CP3)", "Technical reconciliation complete and signed"),
+    ("Sun (C041–C043)", "Smoke tests; 50 customers compared; go-live decision CP4 (point of no return)"),
+    ("Sun 17:00 (C044)", "Zoom routing and shared-mailbox forwarding switched to SCv2"),
+    ("Mon 08:00 (C047)", "Go-live"),
+    ("T+60 (C056)", "CRM read-only period ends; archive extract (M12, M17) completed; CRM decommissioned"),
 ]
 RACI = [
     ("Migration design and mapping rules", "A / R", "C", "I"),
@@ -118,6 +125,7 @@ RISKS = [
     ("CVI delays", "SCv2 loads depend on CVI and S/4 cleansing", "Track CVI as a critical-path milestone"),
     ("Category mapping quality", "CRM class / action codes may not map 1:1 to new categories", "Mapping workshop in BPD-03; default 'Migrated – other' category"),
     ("Import volume limits", "SCv2 recommends ≤25,000 records per XLSX / ≤50,000 per CSV file", "Chunk files; parallel import tasks; test throughput in mock 1"),
+    ("History import on the cutover weekend", "Bulk and delta history are imported on Saturday; a slow import puts checkpoint CP3 at risk", "Transform before the weekend; measure the import in mocks 2 and 3; fallback is decision C-D1 (customers replicated early, bulk import before the weekend)"),
 ]
 
 # ------------------------------------------------------------------ v1.2: BPD alignment (Configuration Guide v1.4 decisions)
@@ -182,13 +190,14 @@ MIG_BPD = [  # BPD, what the migration delivers, decisions that shape it
 assert len(CASE_MAP) == 16 and {r[0] for r in MIG_BPD} == set(_AL.BPD_DECISIONS)
 
 # ================================================================== document
-D = BrandedDoc("Newport News Waterworks  |  SCv2 Data Migration Design", "v1.2  |  11 December 2026")
+D = BrandedDoc("Newport News Waterworks  |  SCv2 Data Migration Design", "v1.3  |  12 December 2026")
 D.title("Data Migration Design", "CRM 7.0 to SAP Service Cloud V2 and S/4HANA initial load (companion document SDD-04)",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Document", "NNWW SCv2 Data Migration Design v1.2 – for approval with the Solution Design"],
-    ["Basis", "Solution Design v1.2 (decision S-3: 24 months of interaction history); BPD Catalogue v1.5; Configuration Guide v1.4 (BPD decisions); Development Register v1.0 (master list D1–D9, G10–G12); Test Strategy v1.2 (mocks, E2E-25 migrated history); SAP SCv2 Solution Guide ch.41 Data Import; SCv2 Utilities Integration guide (initial load); SAP Readiness Check"],
+    ["Document", "NNWW SCv2 Data Migration Design v1.3 – for approval with the Solution Design"],
+    ["Basis", "Solution Design v1.2 (decision S-3: 24 months of interaction history); BPD Catalogue v1.5; Configuration Guide v1.4 (BPD decisions); Development Register v1.0 (master list D1–D9, G10–G12); Test Strategy v1.2 (mocks, E2E-25 migrated history); Cutover Plan v1.4; SAP SCv2 Solution Guide ch.41 Data Import; SCv2 Utilities Integration guide (initial load); SAP Readiness Check"],
     ["Related work", "Data migration (interaction history; initial load and cleansing) – not a master-list development. Builds that touch the migration: G10 (USPS addresses, option A in S/4), G12 (alerts from S/4 values), D4 (back-office exceptions as ZBPM cases after go-live)"],
+    ["Change in v1.3", "Section 10 aligned with the Cutover Plan v1.4: the bulk history is staged four weeks before go-live and imported on the cutover weekend, after the customers exist in SCv2 (v1.2 showed the import at T-4 weeks). Load sequence (§7), risks (§14) and open decision C-D1 (§15) follow"],
     ["Change in v1.2", "Aligned with the latest BPD details: migration by BPD (§2A); open CRM items mapped to the 16 case types with status and priority rules (§5A); relationships Z01 landlord / Z02 authorised party (role codes corrected 11 December 2026), evidence attachment types ZDTH / ZBNK and alert-driving S/4 values (§5B); org units and queues, catalogs; cleansing, reconciliation and open decisions extended; AMI sizing removed (AMI / MDM outside SvC)"],
 ], [1.5, 5.5], size=8.5)
 
@@ -264,6 +273,7 @@ D.h("9. Reconciliation and Validation", 1)
 D.table(["Check", "Method", "Target"], [list(r) for r in RECON], [1.5, 3.7, 1.8], size=7.8)
 
 D.h("10. Cutover Plan (Migration View)", 1)
+D.body("T-days count back from go-live Monday. C- and CP-numbers refer to the Cutover Plan v1.4, which leads if the two differ. An interaction needs its customer in SCv2, so no history is imported before the ID mapping is complete.")
 D.table(["When", "Activity"], [list(c) for c in CUTOVER], [1.4, 5.6], size=7.8)
 
 D.h("11. Archiving and Retention", 1)
@@ -299,6 +309,7 @@ D.table(["#", "Decision", "Owner"], [
     ["6", "CRM priority High → Urgent or Normal (SvC has no High)", "NNWW Customer Service (BPD-03)"],
     ["7", "CRM / S/4 relationship categories that map to Z01 property manager / landlord and Z02 authorised party", "NNWW Customer Service (BPD-01)"],
     ["8", "Customer-wait status for migrated open cases (no such status in the agreed schemas)", "NNWW Customer Service (BPD-03)"],
+    ["9", "C-D1: import the bulk history on the cutover weekend (plan), or replicate customers about T-5 weeks and import it at T-4 weeks. Decide before mock 3", "Data migration lead + S/4HANA programme"],
 ], [0.3, 4.9, 1.8], size=8)
 
 D.h("Appendix A – Category Mapping Template", 1)

@@ -3,7 +3,7 @@
 workshops for the current scope: Service Cloud V2 only (no AMI / MDUS, no Sentryx), standard first, developments
 D1–D9 / G10 / G11, agile build with four business playbacks.
 
-Output: Utility_Client_SCv2_Compressed_Workshop_Plan_v1.1.docx / .xlsx (old-to-new traceability for all 132).
+Output: Utility_Client_SCv2_Compressed_Workshop_Plan_v1.2.docx / .xlsx (old-to-new traceability for all 132).
 Usage: python build_uc_scv2_workshop_compression.py [path to NNWW_SCv2_Workshop_Materials_Index.xlsx]
 """
 import os, sys, datetime
@@ -35,7 +35,7 @@ NEW = [
     ("FD2", "Discover", "S2–S3", "1 day", "Move-in, move-out and transfer end to end", "BPD-02",
      "Guided move with dry run, deposit, final account; transfers, date changes, reversals; sewer and solid-waste services; order-type, refund and dunning rules; mass and portal moves; links to S/4HANA", "D1, D2", "Move / account services owner, billing lead"),
     ("FD3", "Discover", "S3", "1 day", "Contact centre and case management", "BPD-03",
-     "Channels and Zoom hand-off; identification, timeline, knowledge and AI; case types, statuses, service levels, routing, escalation; complaints and business alerts; notes and attachments; supervision and analytics", "D8 (if needed)", "Contact-centre manager, supervisors, CSR leads"),
+     "Channels and Zoom hand-off; identification, timeline, knowledge and AI; case types, statuses, service levels, routing, escalation; complaints and business alerts; notes and attachments; supervision and analytics", "D8 (if needed), G12", "Contact-centre manager, supervisors, CSR leads"),
     ("FD4", "Discover", "S4", "½ day", "Billing inquiries, corrections and back-office exceptions", "BPD-04",
      "Bill inquiry and high-bill investigation by link to S/4HANA; corrections and adjustments; BPEM follow-up; which back-office events reach the agent", "D4, D9 (option)", "Billing lead, back-office lead"),
     ("FD5", "Discover", "S4", "½ day", "Payments, collections, deposits and refunds", "BPD-05",
@@ -46,8 +46,8 @@ NEW = [
      "Letter catalogue and output (Datamatx, e-mail); notifications; SEW portal and IVR self-service via standard APIs", "D3, D7 (option)", "Communications owner, web / IVR owner"),
     ("DM1", "Discover", "S5", "3 h", "Data migration scope, cleansing and interaction-history mapping", "BPD-01, BPD-03",
      "Objects to load, cleansing rules, what history moves vs read-only CRM, CRM category to Service Cloud mapping sign-off", "—", "Data owner, master-data owner, contact-centre manager"),
-    ("DW1", "Design", "S6", "3 h", "Development design review – S/4HANA-side builds", "BPD-01, BPD-02",
-     "Walk through and accept the FDD / TDD for D1 move rules, D2 mass / portal programs, G10 address validation", "D1, D2, G10", "Process owners BPD-01 / 02, City IT"),
+    ("DW1", "Design", "S6", "3 h", "Development design review – S/4HANA-side builds", "BPD-01, BPD-02, BPD-03",
+     "Walk through and accept the FDD / TDD for D1 move rules, D2 mass / portal programs, G10 address validation, G12 customer alerts", "D1, D2, G10, G12", "Process owners BPD-01 / 02 / 03, City IT"),
     ("DW2", "Design", "S7", "3 h", "Development design review – integrations", "BPD-03, BPD-04, BPD-06",
      "Accept FDD / TDD for D4 S/4HANA events to timeline, D5 Cityworks; decide D8 Zoom adapter from the vendor answer", "D4, D5, D8", "Process owners, City IT, integration owners"),
     ("DW3", "Design", "S7", "2 h", "Development design review – letters and optional items", "BPD-04, BPD-05, BPD-08",
@@ -55,7 +55,7 @@ NEW = [
     ("SO1", "Design", "S9", "1 day", "Design sign-off day (all BPDs and the solution design)", "All",
      "45-minute slot per BPD to confirm the design and open points; solution design and WRICEF inventory accepted – input to the Design gate (G4)", "All", "All process owners, sponsor"),
     ("PB1", "Design", "S9", "3 h", "Playback 1 – foundation increment", "BPD-01, 02, 03, 05",
-     "Customer and account model, move wizard with City rules, contact-centre and case framework, core payments", "D1", "Process owners, key users"),
+     "Customer and account model, move wizard with City rules, contact-centre and case framework, core payments", "D1, G12", "Process owners, key users"),
     ("PB2", "Deliver", "S11", "3 h", "Playback 2 – SOW sprint 1 increment", "All",
      "Wave-1 features end to end with S/4HANA; billing inquiries and corrections; first integrations on stubs", "D2, D4", "All process owners, key users"),
     ("PB3", "Deliver", "S13", "3 h", "Playback 3 – SOW sprint 2 increment", "All",
@@ -151,12 +151,12 @@ sessions = sum(2 if n[0] == "DM2" else 1 for n in NEW)
 hours = sum(HRS[n[3]] * (2 if n[0] == "DM2" else 1) for n in NEW)
 
 # ------------------------------------------------------------ document
-D = BrandedDoc("Utility Client  |  SCv2 Compressed Workshop Plan", f"v1.1  |  {DATE}")
+D = BrandedDoc("Utility Client  |  SCv2 Compressed Workshop Plan", f"v1.2  |  {DATE}")
 D.title("Service Cloud V2 – Compressed Workshop Plan", f"From {len(OLD)} workshops to {len(NEW)} business workshops for the Service Cloud V2 scope",
         "Utility Client – S/4HANA Migration Project, Service Cloud V2 scope")
 D.h("1. Summary", 1)
 D.body(f"The current workshop materials hold {len(OLD)} sessions planned under a SAFe programme with AMI in scope and 20 developments. "
-       f"For the agreed scope – Service Cloud V2 only, standard first, eleven remaining developments and an agile build with four business playbacks – "
+       f"For the agreed scope – Service Cloud V2 only, standard first, twelve remaining developments and an agile build with four business playbacks – "
        f"{len(NEW)} business workshops ({sessions} sessions, about {hours} hours per core attendee group in total) cover every decision and sign-off.")
 D.table([f"What happened to the {len(OLD)}", "Count"], [
     ["Merged into one of the compressed workshops", disp["Merged"]],
@@ -164,7 +164,7 @@ D.table([f"What happened to the {len(OLD)}", "Count"], [
 D.h("How the compression works", 2)
 for lead, t in [
     ("Fit-to-standard and design in one session per process area. ", "Most processes are standard, so each session demos the system and records decisions in the same sitting (7 sessions instead of 14 fit-to-standard and 16 design)."),
-    ("Development reviews only for real gaps. ", "Three reviews accept the FDD / TDD for D1–D9, G10, G11 instead of 22 walkthroughs of the old SC-xxx register."),
+    ("Development reviews only for real gaps. ", "Three reviews accept the FDD / TDD for D1–D9 and G10–G12 instead of 22 walkthroughs of the old SC-xxx register."),
     ("One design sign-off day. ", "Eight BPD playbacks and the solution-design walkthrough become one day with a slot per BPD before the Design gate."),
     ("Playbacks replace sprint reviews and PI events. ", "Four playbacks (PB1–PB4) replace eight sprint reviews, two system demos and four PI planning events; sprint planning and backlog refinement stay inside the team with the product owners."),
     ("Consolidated test, training and deploy sessions. ", "UAT preparation and sign-off per BPD become one session each with slots; six train-the-trainer sessions become two; cutover decisions become three meetings."),
@@ -202,11 +202,11 @@ for t in ["Process owners take pre-reads (questionnaires, demo recordings) befor
           "Sprint numbers follow the v1.1 plan (2-week sprints, S2 = W4–W5, go-live in Sprint 26); dates move with the plan.",
           "If D8 is not needed (Zoom delivers an adapter), DW2 is shorter; optional items deferred at DW3 need no further sessions."]:
     D.bullet(t)
-p = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.1.docx")
+p = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.2.docx")
 D.save(p); CA.alias_docx(p)
 
 T = lambda s: CA._sub(s) if isinstance(s, str) else s
-xp = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.1.xlsx")
+xp = os.path.join(OUTDIR, "Utility_Client_SCv2_Compressed_Workshop_Plan_v1.2.xlsx")
 xlsx(xp, [
     ("Compressed plan", ["ID", "Phase", "Sprint", "Length", "Workshop", "BPDs", "Covers and decides", "Developments", "Client attendees", "Replaces (old IDs)", "# old"],
      [[*n, ", ".join(per_new[n[0]]), len(per_new[n[0]])] for n in NEW]),

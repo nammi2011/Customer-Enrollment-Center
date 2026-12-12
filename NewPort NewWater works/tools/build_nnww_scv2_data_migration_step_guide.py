@@ -15,8 +15,8 @@ from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"),
-                   "Service Cloud", "Latest Docs", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.3.docx")
-VER, DATE = "v1.3", "11 December 2026"
+                   "Service Cloud", "Latest Docs", "Data Migration", "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.4.docx")
+VER, DATE = "v1.4", "12 December 2026"
 
 
 def _load(fname, stop):
@@ -137,7 +137,7 @@ CRM_TX = [
      "Open-case count per case type = agreed open-item list; cases appear in the right queues"),
     ("D12", "Link attachments and old history", "Attachment-link file (MIG_IR_ATT) → archive / Laserfiche; link type ZLFC on the SCv2 record points to the archive document; deceased and bankruptcy evidence carry attachment types ZDTH / ZBNK (BPD-01). History older than 24 months is extracted to the archive only",
      "Archive link opens from a sample record"),
-    ("D13", "Delta at cutover", "ZSC_MIG_IR_EXTRACT with P_DELTA = X (D1 → freeze) › repeat D4–D11 for the delta only; then set CRM to read-only",
+    ("D13", "Delta at cutover", "ZSC_MIG_IR_EXTRACT with P_DELTA = X (D1 → freeze) › repeat D4–D11 for the delta only. CRM is already read-only (Friday 18:00), so no record can be missed",
      "Delta counts reconcile; no CRM activity after freeze"),
 ]
 
@@ -163,16 +163,22 @@ RECON = [
     ("R6", "Evidence", "Import logs, error files, recon reports and sign-offs stored in the migration folder", "Complete per mock and go-live"),
 ]
 
-CUTOVER = [
-    ("T-4 weeks", "Mock 3 signed off. Bulk CRM history (24 months → D1) extracted, transformed and imported into SCv2 production (D1–D12)", "Integrator"),
-    ("T-1 week", "Final cleansing-check runs (B0); open CRM follow-ups closed; code lists and value mappings re-checked (A6)", "NNWW + integrator"),
-    ("T-0, step 1", "S/4 go-live confirmed; CRM set to read-only for users", "Cutover manager"),
-    ("T-0, step 2", "S/4 initial loads B1 → B2 → B3 → B4 → B5", "Integrator"),
-    ("T-0, step 3", "B6 reconcile + ID-mapping export; B7 deltas on", "Integrator"),
-    ("T-0, step 4", "Delta CRM history and open cases (D13, D11)", "Integrator"),
-    ("T-0, step 5", "Reconciliation R1–R5 incl. R3a External ID Mapping; go / no-go", "NNWW data owner"),
-    ("T+0", "Smoke tests; e-mail channels and CTI switched to SCv2; go-live", "Cutover manager"),
-    ("T+60 days", "CRM read-only period ends; archive extract (history > 24 months, attachments) verified; CRM decommissioned; staging data deleted (≤90 days)", "Integrator + City IT"),
+CUTOVER = [  # offsets count back from go-live Monday; task numbers of the Cutover Plan v1.4
+    ("T-28 (C007, C008)", "Mock 3 signed off. Bulk CRM history (24 months → D1) extracted, loaded to staging and transformed (D1, D2, D4, D5). Nothing is imported into SCv2 production yet", "Integrator"),
+    ("T-21 (C009)", "Rejected rows decided (D6)", "NNWW Customer Service"),
+    ("T-9 (C017)", "Code lists, value mappings, catalogs and case types re-checked in production (A6, C5)", "Integrator"),
+    ("T-7 (C022)", "Open CRM follow-ups closed or flagged for migration (D3)", "NNWW supervisors"),
+    ("T-5 (C023)", "Final cleansing-check runs (B0.1–B0.6)", "NNWW + integrator"),
+    ("Fri 18:00 (C026)", "CRM set to read-only for users; S/4HANA conversion runs", "Cutover manager"),
+    ("Sat (C029–C033)", "S/4 initial loads B1 → B2 → B3 → B4 → B5", "Integrator"),
+    ("Sat (C034)", "B6 reconcile + ID-mapping export; B7 deltas on. No history import before the mapping is complete", "Integrator"),
+    ("Sat (C035)", "Delta extract D1 → freeze (D13). Run rule T01 again for the bulk history with the production ID mapping. Then import bulk and delta: D7 → D8 → D9 → D10", "Integrator"),
+    ("Sat (C036)", "Open cases with notes and archive links (D11, D12)", "Integrator"),
+    ("Sat 20:00 (CP3)", "Reconciliation R1–R4 incl. R3a External ID Mapping, R3b and R3c", "Integrator"),
+    ("Sun (C042, CP4)", "Business validation R5; go-live decision", "NNWW data owner, steering committee"),
+    ("Sun 17:00 (C044)", "E-mail channels and Zoom switched to SCv2", "Integrator + City IT"),
+    ("Mon 08:00 (C047)", "Go-live", "Cutover manager"),
+    ("T+60 (C056)", "CRM read-only period ends; archive extract (history > 24 months, attachments) verified; CRM decommissioned; staging data deleted (≤90 days)", "Integrator + City IT"),
 ]
 
 ISSUES = [
@@ -193,8 +199,9 @@ D.title("Data Migration – Step-by-Step Guide", "Moving master data and transac
 D.table(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Data Migration Step-by-Step Guide {VER} ({DATE})"],
     ["Purpose", "The run book a migration consultant follows in each mock and at cutover: what to do, where, in which order, and how to check it"],
-    ["Basis", "Data Migration Design v1.2 (objects M01–M19, BPD mapping §2A / §5A / §5B, mocks, reconciliation); Conversion Technical Design v1.1; Cutover Plan v1.4; Configuration Guide v1.4 (BPD decisions); SAP Solution Guide for SCv2 ch.45 Data Import and Export; SCv2 Utilities Integration with SAP S/4HANA (initial load)"],
+    ["Basis", "Data Migration Design v1.3 (objects M01–M19, BPD mapping §2A / §5A / §5B, mocks, reconciliation); Conversion Technical Design v1.1; Cutover Plan v1.4; Configuration Guide v1.4 (BPD decisions); SAP Solution Guide for SCv2 ch.45 Data Import and Export; SCv2 Utilities Integration with SAP S/4HANA (initial load)"],
     ["Values in [brackets]", "Measured in mock 1 and updated before mock 2"],
+    ["Change in v1.4", "Part G aligned with the Cutover Plan v1.4: the bulk history is staged four weeks before go-live and imported on the cutover Saturday, after the ID mapping (v1.3 showed the import at T-4 weeks). CRM becomes read-only before the delta extract, not after it (D13). Rule T01 runs again with the production ID mapping"],
     ["Change in v1.3", "Aligned with the latest BPD details (Data Migration Design v1.2, Configuration Guide v1.4): BPD rules in the migration (§1A); open items mapped to the 16 case types with status and priority tables (A7, rules T12–T14, D11); nine service-unit queues and secondary org units (C2, C3); four catalogs (C5); Z01 landlord / Z02 authorised party relationships (B4; role codes corrected 11 December 2026); alert values A01–A08 (B0.5, E5); evidence attachment types ZDTH / ZBNK (D12); checks R3b and R3c"],
     ["Change in v1.2", "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4); earlier SC IDs replaced by the build or by what the item now is (configuration, standard integration, outside SvC, data migration)"],
     ["Change in v1.1", "Step R3a External ID Mapping reconciliation (unmapped, duplicate and orphan checks per entity; fix-and-reprocess rule); step A4a note types for migrated notes (ZMIG assignment and read-only rules, CRM text type mapping table ZMIG_NOTETYPE, rule T06)"],
@@ -213,7 +220,7 @@ for t in ["Part A – prepare users, staging, configuration, integration, code l
     D.bullet(t)
 
 D.h("1A. BPD Rules in the Migration", 1)
-D.body("The Configuration Guide v1.4 decisions that change what is loaded or how. Mapping detail is in the Data Migration Design v1.2, §5A (case types, statuses, priorities) and §5B (relationships, evidence, alert values).")
+D.body("The Configuration Guide v1.4 decisions that change what is loaded or how. Mapping detail is in the Data Migration Design v1.3, §5A (case types, statuses, priorities) and §5B (relationships, evidence, alert values).")
 D.table(["BPD", "What the migration delivers", "Decisions that shape it"], [list(r) for r in DMD["MIG_BPD"]], [0.7, 2.8, 3.5], size=7.2)
 
 D.h("2. Part A – Preparation", 1)

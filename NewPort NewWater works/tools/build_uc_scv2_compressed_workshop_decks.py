@@ -25,7 +25,14 @@ from nnww_ami_common import xlsx
 
 SRC_ROOT = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "NewPort NewWater works", "Solution Design", "Service Cloud", "Workshop Materials")
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Workshop Plan Compressed", "Decks")
+OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Workshop Decks v1.1")
+
+
+def design_doc(g):
+    """Latest FDD / TDD of a development in the Gap Designs pack (D1, D2, D9 v1.0; the others v1.1)."""
+    return sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, "Solution Design", "Service Cloud", "Gap Designs FDD-TDD", f"Utility_Client_SCv2_{g}_FDD_TDD_v*.docx")))[-1]
+
+
 LOGO = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "SAP Standard Material", "Nammiai Templates", "Logo", "logo_banner.png")
 
 
@@ -311,15 +318,19 @@ def s_method(D):
     for i, (t, d) in enumerate([("1 · Show", "SAP standard demo, process by process"), ("2 · Compare", "Your questionnaire answers against the standard"),
                                 ("3 · Decide", "Fit, configuration value or justified delta"), ("4 · Record", "Decision log, open points, configuration values")]):
         D.card(s, 0.6 + i * 3.05, 1.7, 2.85, 2.2, t, [d])
-    D.text(s, 0.6, 4.3, 12.1, 1.6, [("Rule of thumb", 14, True, GREEN), ("Standard first. A delta needs a business reason, an owner and a benefit. Only the eleven agreed developments (D1–D9, G10, G11) are built; anything new goes through change control.", 13, False, BODY)])
+    D.text(s, 0.6, 4.3, 12.1, 1.6, [("Rule of thumb", 14, True, GREEN), ("Standard first. A delta needs a business reason, an owner and a benefit. Only the twelve agreed developments (D1–D9, G10–G12) are built; anything new goes through change control.", 13, False, BODY)])
 
 
 def s_gaps(D, gs, title="Remaining developments in this area"):
     if not gs:
         return
+    if len(gs) > 6:
+        for i, ch in enumerate((gs[:6], gs[6:]), 1):
+            s_gaps(D, ch, f"{title} ({i}/2)")
+        return
     s = D.slide(title, "Developments", notes="Everything else in this area is SAP standard or configuration. Designs: Gap Designs FDD-TDD pack.")
     D.table(s, 0.6, 1.6, 12.1, ["ID", "Development", "Where", "Needed?", "Effort (d)", "Design document"],
-            [[g, gap_row(g)[1], gap_row(g)[3], gap_row(g)[4], gap_row(g)[5], f"Utility_Client_SCv2_{g}_FDD_TDD_v1.0"] for g in gs], [0.6, 3.6, 2.2, 1.7, 0.9, 3.1], size=11, row_h=0.45)
+            [[g, gap_row(g)[1], gap_row(g)[3], gap_row(g)[4], gap_row(g)[5], design_doc(g)] for g in gs], [0.6, 3.6, 2.2, 1.7, 0.9, 3.1], size=11, row_h=0.45)
 
 
 def s_decisions(D, topics):
@@ -335,20 +346,32 @@ def s_actions(D, nxt):
     D.text(s, 0.6, 5.2, 12.1, 1.2, [("Next", 14, True, GREEN), (nxt, 13, False, BODY)])
 
 
+def cut(t, n):
+    """Shorten at a full step ('. ' or '; '), never inside a sentence."""
+    if len(t) <= n:
+        return t
+    k = max(t[:n].rfind(". ") + 1, t[:n].rfind("; "))
+    return t[:k] if k > 0 else t[:n].rsplit(" ", 1)[0] + " …"
+
+
 def s_gap_detail(D, g):
     d, r = G[g], gap_row(g)
-    s = D.slide(f"{g} {r[1]} – requirements and rules", "Functional design", notes=dict(DETAIL[g]["fun"])["Business need"])
+    s = D.slide(f"{g} {r[1]} – requirements{'' if len(d["rules"]) > 5 else ' and rules'}", "Functional design", notes=dict(DETAIL[g]["fun"])["Business need"])
     D.text(s, 0.6, 1.45, 12.1, 0.5, [(f"Where: {r[3]}  ·  Needed: {r[4]}  ·  {gap_sow(g)}  ·  Effort {r[5]} person-days", 11, False, MUTED)])
     D.table(s, 0.6, 1.95, 12.1, ["ID", "Requirement", "Priority"], [list(x) for x in d["req"]][:5], [1.0, 9.6, 1.5], size=10, row_h=0.36)
-    D.table(s, 0.6, 4.3, 12.1, ["ID", "Business rule", "Source / owner"], [list(x) for x in d["rules"]][:5], [0.8, 8.8, 2.5], size=10, row_h=0.36)
+    if len(d["rules"]) > 5:  # long rule lists get their own slide; nothing is cut off
+        s = D.slide(f"{g} – business rules", "Functional design")
+        D.table(s, 0.6, 1.6, 12.1, ["ID", "Business rule", "Source / owner"], [list(x) for x in d["rules"]], [0.8, 8.8, 2.5], size=10.5, row_h=0.42)
+    else:
+        D.table(s, 0.6, 4.3, 12.1, ["ID", "Business rule", "Source / owner"], [list(x) for x in d["rules"]], [0.8, 8.8, 2.5], size=10, row_h=0.36)
     s = D.slide(f"{g} – future process and solution", "Functional and technical design", notes=d["arch"])
     D.table(s, 0.6, 1.6, 6.4, ["#", "Actor", "Step", "System"], [[i + 1, a, st, sy] for i, (a, st, sy) in enumerate(d["steps"])][:6], [0.3, 1.0, 3.8, 1.3], size=9.5, row_h=0.5)
-    D.table(s, 7.2, 1.6, 5.5, ["Object (proposed)", "Name", "Purpose"], [list(x) for x in d["objects"]][:6], [1.5, 2.0, 2.0], size=9, row_h=0.5)
-    D.text(s, 0.6, 5.4, 12.1, 1.4, [("Architecture", 12, True, GREEN), (d["arch"][:330], 10.5, False, BODY)])
+    D.table(s, 7.2, 1.6, 5.5, ["Object (proposed)", "Name", "Purpose"], [list(x) for x in d["objects"]], [1.5, 2.0, 2.0], size=9, row_h=0.5 if len(d["objects"]) < 7 else 0.42)
+    D.text(s, 0.6, 5.4, 12.1, 1.4, [("Architecture", 12, True, GREEN), (cut(d["arch"], 360), 10.5, False, BODY)])
     s = D.slide(f"{g} – acceptance tests and open points", "Decisions")
     D.table(s, 0.6, 1.6, 12.1, ["ID", "Scenario", "Expected result", "Agreed?"], [[*x, ""] for x in d["accept"]][:6], [0.9, 4.6, 5.0, 1.6], size=10, row_h=0.42)
-    D.text(s, 0.6, 4.9, 12.1, 1.8, [("Open points", 13, True, GREEN), (dict(DETAIL[g]["tec"]).get("Effort / open points", "—")[:420], 11, False, BODY),
-                                    ("Exceptions: " + "; ".join(f"{a} → {b}" for a, b in d["exc"])[:300], 10, False, MUTED)])
+    D.text(s, 0.6, 4.9, 12.1, 1.8, [("Open points", 13, True, GREEN), (dict(DETAIL[g]["tec"]).get("Effort / open points", "—"), 11, False, BODY),
+                                    ("Exceptions: " + cut("; ".join(f"{a} → {b}" for a, b in d["exc"]), 420), 10, False, MUTED)])
 
 
 def s_signoff(D, title, rows):
@@ -386,7 +409,7 @@ for n in NEW:
                "C": ["Go / no-go decision", "Actions to readiness"]}[kind]
     decisions = []
     if kind == "DW":
-        s_agenda(D, n, [f"{g} {gap_row(g)[1]}" for g in gs][:4]); s_objectives(D, n, [f"Accept {g} design" for g in gs], outputs)
+        s_agenda(D, n, [f"{g} {gap_row(g)[1]}" for g in gs][:5]); s_objectives(D, n, [f"Accept {g} design" for g in gs], outputs)
         s_gaps(D, gs, "Developments reviewed in this session")
         for g in gs:
             s_gap_detail(D, g)
@@ -406,7 +429,7 @@ for n in NEW:
         s_agenda(D, n); s_objectives(D, n, decisions, outputs)
         if kind == "K":
             s_text(D, "Scope of the Service Cloud V2 implementation", "Scope", [
-                ("In scope", ["SAP Service Cloud V2 with the Utilities add-on", "Integration with S/4HANA Utilities (SAP-delivered)", "Contact centre, cases, moves, inquiries, self-service APIs", "Eleven agreed developments (D1–D9, G10, G11)"]),
+                ("In scope", ["SAP Service Cloud V2 with the Utilities add-on", "Integration with S/4HANA Utilities (SAP-delivered)", "Contact centre, cases, moves, inquiries, self-service APIs", "Twelve agreed developments (D1–D9, G10–G12)"]),
                 ("Out of scope", ["AMI / meter-data (MDUS) integration", "Sentryx", "S/4HANA back-office redesign (separate workstream)", "Anything new – via change control"]),
                 ("How we deliver", ["Discover: 7 fit-to-standard and design workshops", "Design: 3 development reviews, sign-off day", "Build: sprints with 4 business playbacks", "Test, train, cutover"])])
             for i, ch in enumerate(chunks(NEW, 14)):
@@ -424,7 +447,7 @@ for n in NEW:
             s_gaps(D, gs)
         if kind == "SO":
             s_gaps(D, list(G), "Developments in the agreed design")
-            s_signoff(D, "Solution design acceptance (Design gate input)", ["Solution design document", "WRICEF inventory (D1–D9, G10, G11)", "Configuration design (CDDs)"])
+            s_signoff(D, "Solution design acceptance (Design gate input)", ["Solution design document", "WRICEF inventory (D1–D9, G10–G12)", "Configuration design (CDDs)"])
         if kind == "PB":
             s = D.slide("Stories for acceptance", "Playback")
             D.table(s, 0.6, 1.6, 12.1, ["Story", "BPD", "Description", "Accepted?", "Comment"], [["", "", "", "", ""] for _ in range(8)], [1.2, 1.0, 5.5, 1.4, 3.0], size=11, row_h=0.45)
@@ -461,10 +484,10 @@ for n in NEW:
                 sh.text_frame.paragraphs[0].runs[0].text = str(k)
         for t in s._element.iter(qn("a:t")):
             if t.text:
-                t.text = CA._sub(t.text).replace("NEWPORT NEWS WATERWORKS", "UTILITY CLIENT")
+                t.text = CA._sub(t.text).replace("NEWPORT NEWS WATERWORKS", "UTILITY CLIENT").replace("Newport News, Hampton", "partner cities")
         if s.has_notes_slide:
             nt = s.notes_slide.notes_text_frame
-            nt.text = CA._sub(nt.text)
+            nt.text = CA._sub(nt.text).replace("Newport News, Hampton", "partner cities")
     folder = os.path.join(OUT, {"Discover": "1 Discover", "Design": "2 Design", "Deliver": "3 Deliver", "Deploy": "4 Deploy"}[n[1]])
     os.makedirs(folder, exist_ok=True)
     fn = f"{nid} {re.sub(r'[\\/:*?\"<>|]', '-', n[4])[:90]}.pptx"
