@@ -1,163 +1,502 @@
 {
-  "id": "CDD-08",
-  "overview_additions": [
-    "SAP Integration Suite (Cloud Integration + API Management) is NNWW's single integration layer between S/4HANA Utilities (on-premise / private cloud behind the SAP Cloud Connector), SCv2, Sentryx, Clevest, Cityworks, the SEW portal, the new IVR, the payment gateway, USPS validation and the print / notification services. SAP-delivered content packages are used wherever they exist (BP / contract account / technical object replication, service-order integration). NNWW-specific flows are built as copies or extensions with externalised parameters and value mappings. They are never built by editing standard iFlows.",
-    "Operating principles: each iFlow has one owner; configuration is externalised (host, credentials alias, value mapping) so the same artifact moves from DEV to QA to PRD unchanged; every asynchronous flow uses JMS persistence with automatic retry and an escalation alert; and every business failure is also shown to the business user (SCv2 error status, S/4 BPEM or FEH / PPO entry), not only in the integration monitor."
-  ],
-  "blocks": [
-    {"title": "Cloud Connector", "area": "Integration Suite", "path": "SAP Cloud Connector admin UI › Subaccount › Cloud To On-Premise", "transaction": "SCC admin", "purpose": "Secure tunnel from Integration Suite and SCv2 to S/4HANA.",
-     "values": [
-       ["Subaccount", "NNWW integration subaccount per landscape (DEV / QA / PRD)", "Separate Cloud Connector instance or location ID per landscape"],
-       ["Virtual host", "s4-dev.nnww.virtual:443 → S/4 DEV host:port (HTTPS)", "Virtual names hide internal hosts [confirm naming]"],
-       ["Protocol", "HTTPS (OData / SOAP); RFC only if required", ""],
-       ["Resources", "Path prefixes: /sap/opu/odata/, /sap/bc/srt/, /sap/opu/odata4/", "Whitelist only what is needed"],
-       ["Principal propagation", "Off for system-to-system; technical user per scenario", "Consider for user-context mashups"],
-       ["High availability", "Master / shadow instance", "Production only"],
-       ["Audit log", "Level: security + access, retained per IT policy", ""]
-     ],
-     "notes": "Test with a simple request-reply iFlow calling /sap/public/ping through the virtual host before building business flows. Cloud Connector Admin role on the subaccount can be removed after setup."},
-    {"title": "Certificate trust", "area": "Integration Suite", "path": "Integration Suite › Monitor › Manage Security › Keystore; S/4: STRUST", "transaction": "STRUST", "purpose": "Mutual trust for certificate-based authentication.",
-     "values": [
-       ["S/4 SSL client / server PSE", "Import Integration Suite and SCv2 root / intermediate CAs", ""],
-       ["Integration Suite keystore", "Import S/4, Sentryx, Clevest, Cityworks, SEW, IVR certificates", ""],
-       ["Client certificate for SCv2 → Integration Suite", "X.509 per landscape", ""],
-       ["Expiry monitoring", "Alert 30 days before expiry", "Owner: integration team"]
-     ],
-     "notes": "Prefer certificate authentication over basic authentication for all production system-to-system connections."},
-    {"title": "Integration admin role", "area": "Integration Suite", "path": "BTP cockpit › Security › Role Collections", "transaction": "BTP cockpit", "purpose": "Separate design, deploy and monitoring authorisations.",
-     "values": [
-       ["NNWW_INT_DEVELOPER", "Design and deploy in DEV", ""],
-       ["NNWW_INT_OPERATOR", "Monitor, retry, cancel messages in QA / PRD", "No design access in PRD"],
-       ["NNWW_INT_TRACE", "Payload trace (time-boxed)", "PII: grant only on request, with approval"],
-       ["NNWW_API_ADMIN", "API Management proxies and policies", ""]
-     ],
-     "notes": "Payload viewing exposes customer PII. Access is logged and reviewed quarterly."},
-    {"title": "Communication systems", "area": "SCv2", "path": "SCv2: Settings › Integration › Communication Systems / Communication Arrangements", "transaction": "SCv2 admin", "purpose": "Register S/4 (via Integration Suite) and other back ends for outbound calls from SCv2.",
-     "values": [
-       ["NNWW_S4_UTIL", "S/4HANA Utilities through Integration Suite", "Utilities add-on services, service order"],
-       ["NNWW_CPI", "Integration Suite runtime endpoint", "Inbound to SCv2 from iFlows"],
-       ["NNWW_SENTRYX_MASHUP", "Sentryx usage mashup", "SSO / token"],
-       ["Technical users", "One per inbound scenario", "Password / certificate rotation per IT policy"]
-     ],
-     "notes": "S/4-side equivalents are maintained as communication arrangements / SOA Manager logical ports."},
-    {"title": "Service order iFlows", "area": "Integration Suite", "path": "Integration Suite › Design › Package 'SCv2 - S/4HANA Service Order' (copy of SAP standard)", "transaction": "Integration Suite", "purpose": "Replicate service orders SCv2 → S/4 and status / completion S/4 → SCv2.",
-     "values": [
-       ["Create / change service order", "SCv2 → S/4 API_SERVICE_ORDER_SRV", "Synchronous create returns S/4 ID; change asynchronous"],
-       ["Service order notification", "S/4 ServiceOrderNotification_Out → SCv2", "Status, dates, completion notes"],
-       ["NNWW extension mapping", "Premise, installation, device, order code, note types", "Custom exit / script step"],
-       ["PM order → Clevest", "Released PM orders to Clevest", "Asynchronous, JMS"],
-       ["Clevest → S/4 status / completion", "Status, reads, device changes, codes", "Asynchronous, sequence per order"],
-       ["PM order ↔ Cityworks", "Trouble / new-service orders and completion", "Asynchronous"]
-     ],
-     "notes": "Status messages for the same order must be processed in sequence (JMS with order-ID grouping or sequence check in S/4)."},
-    {"title": "NNWW iFlows", "area": "Integration Suite", "path": "Integration Suite › Design › Package 'NNWW Custom'", "transaction": "Integration Suite", "purpose": "Inventory of NNWW-specific flows around the SCv2 / S/4 core.",
-     "values": [
-       ["NNWW_LetterRequest", "SCv2 letter request → S/4 output management; preview PDF back", "Synchronous"],
-       ["NNWW_AMIEvent_Case", "S/4 AMI event / BPEM → SCv2 case", "Asynchronous"],
-       ["NNWW_InterruptionEvent", "Cityworks event + affected premises → S/4 / SCv2 alerts + notification trigger", "Asynchronous, bulk"],
-       ["NNWW_SysCase", "S/4 events (instalment plan deactivated, bankruptcy) → SCv2 case / interaction", "Asynchronous"],
-       ["NNWW_USPS_Validate", "Address validation service", "Synchronous"],
-       ["NNWW_Alerts_Get", "External business alerts from S/4 (reference sample)", "Synchronous"],
-       ["NNWW_PaymentPost", "Payment gateway real-time postings → S/4", "Synchronous with fallback file"],
-       ["NNWW_PortalCase", "SEW exception → SCv2 case", "Synchronous"]
-     ],
-     "notes": "Naming: NNWW_<Object>_<Direction>. Every flow has an exception subprocess writing a standard error payload and raising an alert."},
-    {"title": "Custom exits", "area": "Integration Suite", "path": "Standard iFlow extension points (pre / post exit) in SCv2 - S/4 packages", "transaction": "Integration Suite", "purpose": "Add NNWW mapping without changing SAP standard artifacts.",
-     "values": [
-       ["Pre-exit create service order", "Enrich with premise → device location / functional location", ""],
-       ["Post-exit notification", "Map user status and completion codes to SCv2 values", ""],
-       ["BP replication exit", "NNWW extension fields (e.g. critical-need flag, preferred language)", ""]
-     ],
-     "notes": "Exits are separate iFlows called by process direct, so SAP content updates do not overwrite them."},
-    {"title": "Value mapping", "area": "Integration Suite", "path": "Integration Suite › Design › Value Mapping artifact 'NNWW_CodeLists'", "transaction": "Integration Suite", "purpose": "Central code translation across systems.",
-     "values": [
-       ["SCv2 ↔ S/4 service order type / priority / status", "See CDD-07", ""],
-       ["S/4 ↔ Clevest completion and not-completed codes", "See CDD-07 catalogs", ""],
-       ["S/4 AMI event ↔ Sentryx event codes", "Leak, continuous flow, reverse flow, tamper, no-flow", ""],
-       ["Default handling", "Unmapped value → 'UNKNOWN' + alert", "Never drop the message"]
-     ],
-     "notes": "Value mappings are transported with the package. Changes follow the change process."},
-    {"title": "Externalised parameters", "area": "Integration Suite", "path": "iFlow › Configure › Externalized Parameters", "transaction": "Integration Suite", "purpose": "Keep artifacts identical across landscapes.",
-     "values": [
-       ["Receiver address", "Virtual host / URL per landscape", ""],
-       ["Credential alias", "Security material name per landscape", ""],
-       ["Timer / schedule", "Polling intervals (e.g. Clevest every 5 min)", ""],
-       ["Feature toggles", "Enable / disable customer notifications in test landscapes", "Prevents test messages to real customers"]
-     ],
-     "notes": ""},
-    {"title": "Security material", "area": "Integration Suite", "path": "Integration Suite › Monitor › Manage Security › Security Material", "transaction": "Integration Suite", "purpose": "Credentials, OAuth clients and keys used by iFlows.",
-     "values": [
-       ["NNWW_S4_<scenario>", "Technical user or certificate per scenario", ""],
-       ["NNWW_SCV2_OAUTH", "OAuth client credentials for SCv2 APIs", ""],
-       ["NNWW_SENTRYX / CLEVEST / CITYWORKS", "Vendor API keys / OAuth", "Rotation per vendor policy"],
-       ["PGP keys", "For file-based exchanges (print vendor, payment files)", ""]
-     ],
-     "notes": ""},
-    {"title": "API Management - portal and IVR APIs", "area": "Integration Suite", "path": "Integration Suite › API Management › Develop › API Proxies / Products", "transaction": "API Management", "purpose": "Expose S/4 standard utilities APIs safely to SEW and the IVR.",
-     "values": [
-       ["Product NNWW_SelfService_Portal", "Account, BP, premise, invoice / PDF, balance, consumption, budget billing, payment, instalment plan, moves, order / event status", "S/4 standard utilities multichannel OData services"],
-       ["Product NNWW_SelfService_IVR", "Account search / authentication, balance, bank accounts (masked), payment, instalment plan, order / event status", "Subset of portal APIs"],
-       ["Policies", "OAuth 2.0 client credentials, quota per app, spike arrest, JSON threat protection, response caching for code lists", ""],
-       ["Masking", "Bank account and phone numbers masked in responses", "Last 4 digits only"],
-       ["Analytics", "Calls, errors and latency per API and app", "Feeds CDD-09 KPIs"]
-     ],
-     "notes": "SEW and IVR never call S/4 directly. Version APIs (v1) so the portal and IVR can upgrade independently."},
-    {"title": "Replication iFlows", "area": "Integration Suite", "path": "SAP standard packages: S/4HANA Utilities integration with Service Cloud V2", "transaction": "Integration Suite", "purpose": "Master-data replication required by SCv2.",
-     "values": [
-       ["Business partners", "S/4 ↔ SCv2 bidirectional (DRF replication model)", "Initial load first"],
-       ["Contract accounts", "S/4 → SCv2", ""],
-       ["Technical objects (premise, connection object, installation, device)", "S/4 → SCv2", "Needed for service order reference"],
-       ["Products", "S/4 → SCv2", "Service products for orders"]
-     ],
-     "notes": ""},
-    {"title": "Initial load order", "area": "Integration Suite", "path": "S/4: DRFOUT / MDG replication; SCv2 initial load monitor", "transaction": "DRFOUT", "purpose": "Sequence of initial loads before go-live.",
-     "values": [
-       ["1", "Code lists / org data", ""],
-       ["2", "Products", ""],
-       ["3", "Business partners (~130,000 customers + contacts)", "Run in parallel packages; monitor throughput"],
-       ["4", "Contract accounts", ""],
-       ["5", "Technical objects: connection objects, premises, installations, devices (~133,500 meters)", ""],
-       ["6", "Open service orders (converted)", "After technical objects"]
-     ],
-     "notes": "Delta replication is switched on only after the initial-load reconciliation counts match."},
-    {"title": "External ID mapping", "area": "Integration Suite", "path": "SCv2: ID mapping for integration; S/4 key mapping", "transaction": "SCv2 admin / S/4", "purpose": "Keep cross-system IDs consistent.",
-     "values": [
-       ["SCv2 service order ID ↔ S/4 service order / PM order / notification", "Stored on both sides", ""],
-       ["S/4 PM order ↔ Clevest order ID ↔ Cityworks work order ID", "Stored as external reference on the PM order", ""],
-       ["Sentryx endpoint ID ↔ S/4 device", "From AMI device master", ""],
-       ["SEW web user ↔ BP", "Portal account linking", ""]
-     ],
-     "notes": ""},
-    {"title": "Error handling and FEH / PPO", "area": "S/4HANA", "path": "S/4: Forward Error Handling / Post Processing Office; Integration Suite JMS retry", "transaction": "/n/SAPPO/PPO2", "purpose": "Make failed messages visible and restartable for business users.",
-     "values": [
-       ["Inbound SOAP services to S/4", "FEH active; business errors to PPO with responsible team", "Service order notification, AMI messages"],
-       ["Integration Suite retry", "Exponential retry up to 24 h, then dead-letter queue + alert", ""],
-       ["Business error from SCv2", "Error status on the SCv2 object + e-mail to owning team", ""],
-       ["Resolution", "Correct data in PPO / S/4 and restart; never re-send manually from the sender", ""]
-     ],
-     "notes": "PPO work items are routed by business area: Field Services, Metering, Customer Service."},
-    {"title": "Monitoring", "area": "Integration Suite", "path": "Integration Suite › Monitor › Message Processing; SAP Cloud ALM integration monitoring", "transaction": "Integration Suite / Cloud ALM", "purpose": "Operational monitoring and alerting.",
-     "values": [
-       ["Statuses", "Completed, Processing, Retry, Escalated, Failed, Cancelled", "Alert on Escalated and Failed"],
-       ["Alert routing", "Integration support mailbox / ITSM ticket", ""],
-       ["Log level", "Info in PRD; Trace only on request, time-boxed", "PII"],
-       ["Daily reconciliation", "Counts per interface (sent vs received) for service orders, payments, AMI events", "Report to business owners"],
-       ["Business monitoring", "Queue depth for Clevest / Cityworks during main-break events", ""]
-     ],
-     "notes": ""},
-    {"title": "Back-office visibility of SCv2 work", "area": "S/4HANA", "path": "S/4 OData consumer / Fiori tile calling SCv2 case API (read-only)", "transaction": "Fiori", "purpose": "Let S/4 back-office users see open SCv2 cases and activities for a BP next to BPEM cases.",
-     "values": [
-       ["Input", "Business partner, date from / to", ""],
-       ["Output", "Case ID, type, status, created on, owner, subject", "Read-only"],
-       ["Placement", "BP / contract account overview or BPEM case view", "[confirm need]"]
-     ],
-     "notes": "Optional. Agents already see BPEM in SCv2 (Exceptions tab). This is the reverse view for back-office users who do not use SCv2."}
-  ],
-  "sources_used": [
-    "SCE CPI (HCI) Strategy for C4C.docx",
-    "C4C Integration with BDEx_Nov2019.docx",
-    "BPD - CIM-CS-13 - Manage Inbound Telephone Call - IVR v 2.1 FINAL 1-23-2020.docx",
-    "Contract Management - Service Order Integration Design Spec V2.docx",
-    "BPD CIM-CS-05-Handle Request-Process Field Work Request v2.1.docx"
-  ]
+ "id": "CDD-08",
+ "overview_additions": [
+  "SAP Integration Suite (Cloud Integration) connects SCv2 with S/4HANA Utilities through the SAP Cloud Connector. SAP-delivered content packages are used wherever they exist: master-data replication, the utilities services and the service-order integration. They are configured, never edited. SCv2 has its own connection only to S/4HANA and, if the Zoom adapter (D8) is built, to Zoom. The SEW portal, Zoom IVR self-service, Sentryx / AMI, Clevest, PromisePay, Datamatx, the banks and the partner utilities integrate with S/4HANA and are outside this document. Cityworks sends only its work-order number to the case (D5).",
+  "Operating principles: each iFlow has one owner; configuration is externalised (host, credentials alias, value mapping) so the same artifact moves from DEV to QA to PRD unchanged; every asynchronous flow uses JMS persistence with automatic retry and an escalation alert; and every business failure is also shown to the business user (SCv2 error status, S/4 BPEM or FEH / PPO entry), not only in the integration monitor.",
+  "Builds needed beyond the SAP content: D4 (S/4HANA events to the timeline and to ZBPM / ZMOV cases), D5 (Cityworks work-order number), D7 (letter request, optional), D6 (PromisePay status, optional), D8 (Zoom adapter, only if none is delivered) and G12 (alert logic in S/4HANA with the delivered iFlow). D4 to D8 need agreement under the SOW before the build. Designs: Gap Designs FDD / TDD v1.1."
+ ],
+ "blocks": [
+  {
+   "title": "Cloud Connector",
+   "area": "Integration Suite",
+   "path": "SAP Cloud Connector admin UI › Subaccount › Cloud To On-Premise",
+   "transaction": "SCC admin",
+   "purpose": "Secure tunnel from Integration Suite and SCv2 to S/4HANA.",
+   "values": [
+    [
+     "Subaccount",
+     "NNWW integration subaccount per landscape (DEV / QA / PRD)",
+     "Separate Cloud Connector instance or location ID per landscape"
+    ],
+    [
+     "Virtual host",
+     "s4-dev.utility.virtual:443 → S/4 DEV host:port (HTTPS)",
+     "Virtual names hide internal hosts [confirm naming]"
+    ],
+    [
+     "Protocol",
+     "HTTPS (OData / SOAP); RFC only if required",
+     ""
+    ],
+    [
+     "Resources",
+     "Path prefixes /sap/bc/srt/ (utilities services) and /sap/opu/odata/ (service orders, business partner)",
+     "Allow only what is needed"
+    ],
+    [
+     "Principal propagation",
+     "Off; technical user per scenario",
+     "The SCv2 user is recorded in the S/4HANA audit log ISU_C4C_V2_AUDIT"
+    ],
+    [
+     "High availability",
+     "Master / shadow instance",
+     "Production only"
+    ],
+    [
+     "Audit log",
+     "Level: security + access, retained per IT policy",
+     ""
+    ]
+   ],
+   "notes": "Test with a simple request-reply iFlow calling /sap/public/ping through the virtual host before building business flows. Cloud Connector Admin role on the subaccount can be removed after setup."
+  },
+  {
+   "title": "Certificate trust",
+   "area": "Integration Suite",
+   "path": "Integration Suite › Monitor › Manage Security › Keystore; S/4: STRUST",
+   "transaction": "STRUST",
+   "purpose": "Mutual trust for certificate-based authentication.",
+   "values": [
+    [
+     "S/4 SSL client / server PSE",
+     "Import Integration Suite and SCv2 root / intermediate CAs",
+     ""
+    ],
+    [
+     "Integration Suite keystore",
+     "Import S/4HANA and Cityworks certificates; Zoom if D8 is built",
+     "SEW, IVR, Sentryx and bank certificates belong to the S/4HANA programme"
+    ],
+    [
+     "Client certificate for SCv2 → Integration Suite",
+     "X.509 per landscape",
+     ""
+    ],
+    [
+     "Expiry monitoring",
+     "Alert 30 days before expiry",
+     "Owner: integration team"
+    ]
+   ],
+   "notes": "Prefer certificate authentication over basic authentication for all production system-to-system connections."
+  },
+  {
+   "title": "Integration admin role",
+   "area": "Integration Suite",
+   "path": "BTP cockpit › Security › Role Collections",
+   "transaction": "BTP cockpit",
+   "purpose": "Separate design, deploy and monitoring authorisations.",
+   "values": [
+    [
+     "NNWW_INT_DEVELOPER",
+     "Design and deploy in DEV",
+     ""
+    ],
+    [
+     "NNWW_INT_OPERATOR",
+     "Monitor, retry, cancel messages in QA / PRD",
+     "No design access in PRD"
+    ],
+    [
+     "NNWW_INT_TRACE",
+     "Payload trace (time-boxed)",
+     "PII: grant only on request, with approval"
+    ]
+   ],
+   "notes": "Payload viewing exposes customer PII. Access is logged and reviewed quarterly."
+  },
+  {
+   "title": "Communication systems",
+   "area": "SCv2",
+   "path": "SCv2: Settings › Integration › Communication Systems / Communication Arrangements",
+   "transaction": "SCv2 admin",
+   "purpose": "Register S/4 (via Integration Suite) and other back ends for outbound calls from SCv2.",
+   "values": [
+    [
+     "NNWW_S4_UTIL",
+     "S/4HANA Utilities through Integration Suite",
+     "Utilities add-on services, service order"
+    ],
+    [
+     "NNWW_CPI",
+     "Integration Suite runtime endpoint",
+     "Inbound to SCv2 from iFlows"
+    ],
+    [
+     "Sentryx",
+     "No communication system: opened by link (URL mashup)",
+     "Content security policy entry only"
+    ],
+    [
+     "Technical users",
+     "One per inbound scenario: replication, service orders, D4, D5",
+     "D4 may create ZBPM and ZMOV only; D5 may only update cases"
+    ]
+   ],
+   "notes": "S/4-side equivalents are maintained as communication arrangements / SOA Manager logical ports."
+  },
+  {
+   "title": "Service order iFlows",
+   "area": "Integration Suite",
+   "path": "Integration Suite › Design › Package 'SCv2 - S/4HANA Service Order' (copy of SAP standard)",
+   "transaction": "Integration Suite",
+   "purpose": "Replicate service orders SCv2 → S/4 and status / completion S/4 → SCv2.",
+   "values": [
+    [
+     "Replicate service order",
+     "SCv2 → S/4HANA API_SERVICE_ORDER_SRV",
+     "Asynchronous; the S/4HANA number comes back. Items cannot be changed after replication"
+    ],
+    [
+     "Service order notification",
+     "S/4 ServiceOrderNotification_Out → SCv2",
+     "Status, dates, completion notes"
+    ],
+    [
+     "NNWW extension mapping",
+     "Premise, installation, device, order code, note types",
+     "Custom exit / script step"
+    ]
+   ],
+   "notes": "Clevest and Cityworks exchange orders with S/4HANA, not with SCv2. Case status follows the service order by autoflow: Z2 Field Order Created, Z5 Field Work Completed. Status messages for the same order are processed in sequence."
+  },
+  {
+   "title": "NNWW iFlows",
+   "area": "Integration Suite",
+   "path": "Integration Suite › Design › Package 'NNWW SCv2 Extensions'",
+   "transaction": "Integration Suite",
+   "purpose": "NNWW-specific flows around the SAP-delivered integration.",
+   "values": [
+    [
+     "ZCS_S4_EVENTS_TO_SVC (D4)",
+     "S/4HANA events → timeline entry, ZBPM or ZMOV case",
+     "Asynchronous"
+    ],
+    [
+     "ZCS_CITYWORKS_TO_CASE (D5)",
+     "Cityworks work-order number and closure → case",
+     "Asynchronous"
+    ],
+    [
+     "ZCS_CASE_LETTER_REQUEST (D7, optional)",
+     "Letter request from the case → S/4HANA correspondence",
+     "Synchronous"
+    ],
+    [
+     "Response exit for PromisePay (D6, optional)",
+     "Plan status added to the contract account read",
+     "Synchronous"
+    ],
+    [
+     "ZCS_ZOOM_TRANSCRIPT (D8, only if built and licensed)",
+     "Call transcript → phone-call activity",
+     "Asynchronous"
+    ],
+    [
+     "Get Alerts (G12)",
+     "SAP-delivered iFlow with the S/4HANA function module for alerts A01–A08",
+     "Synchronous; configured, not copied"
+    ]
+   ],
+   "notes": "Not in this package: portal, IVR, AMI, payment posting and service interruption flows – they run between those systems and S/4HANA. Every flow has an error path that raises an alert to integration support."
+  },
+  {
+   "title": "Custom exits",
+   "area": "Integration Suite",
+   "path": "Standard iFlow extension points (pre / post exit) in SCv2 - S/4 packages",
+   "transaction": "Integration Suite",
+   "purpose": "Add NNWW mapping without changing SAP standard artifacts.",
+   "values": [
+    [
+     "Service-order extension iFlow",
+     "Premise, installation and device from the order to the S/4HANA reference objects",
+     "Parameter Extension_Enabled = true"
+    ],
+    [
+     "'Support for Utilities' extension",
+     "S/4HANA status and dates back to the order",
+     "Parameter 'Is application extension enabled' = true"
+    ],
+    [
+     "BP replication exit",
+     "NNWW extension fields (e.g. critical-need flag, preferred language)",
+     ""
+    ]
+   ],
+   "notes": "Exits are separate iFlows called by process direct, so SAP content updates do not overwrite them."
+  },
+  {
+   "title": "Value mapping",
+   "area": "Integration Suite",
+   "path": "Integration Suite › Design › Value Mapping artifact 'NNWW_CodeLists'",
+   "transaction": "Integration Suite",
+   "purpose": "Central code translation across systems.",
+   "values": [
+    [
+     "ZCS_EVENT_ACTION",
+     "S/4HANA event → timeline event or case type, priority (D4)",
+     "Unknown event: no case, alert"
+    ],
+    [
+     "UC_SCV2_S4_LETTER",
+     "Letter code L01–L13 → S/4HANA correspondence type (D3 / D7)",
+     "Final letter list from BPD-08"
+    ],
+    [
+     "Service-order type, priority, status, rejection reason",
+     "See CDD-07",
+     "Priorities Immediate / Urgent / Normal / Low → PM 1–4"
+    ],
+    [
+     "Party roles",
+     "Z01 property manager / landlord, Z02 authorised party, Z03 third-party agency, Z04 contractor / plumber",
+     "SCv2 value mapping, Raise Error if missing"
+    ],
+    [
+     "Default handling",
+     "Missing mapping: message in error and alert",
+     "Retry after the code is added"
+    ]
+   ],
+   "notes": "Value mappings are transported with the package. Changes follow the change process."
+  },
+  {
+   "title": "Externalised parameters",
+   "area": "Integration Suite",
+   "path": "iFlow › Configure › Externalized Parameters",
+   "transaction": "Integration Suite",
+   "purpose": "Keep artifacts identical across landscapes.",
+   "values": [
+    [
+     "Receiver address",
+     "Virtual host / URL per landscape",
+     ""
+    ],
+    [
+     "Credential alias",
+     "Security material name per landscape",
+     ""
+    ],
+    [
+     "Feature toggles",
+     "Enable / disable customer notifications in test landscapes",
+     "Prevents test messages to real customers"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Security material",
+   "area": "Integration Suite",
+   "path": "Integration Suite › Monitor › Manage Security › Security Material",
+   "transaction": "Integration Suite",
+   "purpose": "Credentials, OAuth clients and keys used by iFlows.",
+   "values": [
+    [
+     "NNWW_S4_<scenario>",
+     "Technical user or certificate per scenario",
+     ""
+    ],
+    [
+     "NNWW_SCV2_OAUTH",
+     "OAuth client credentials for SCv2 APIs",
+     ""
+    ],
+    [
+     "NNWW_CITYWORKS",
+     "OAuth client or certificate for the D5 endpoint",
+     "Rotation per City IT policy"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Replication iFlows",
+   "area": "Integration Suite",
+   "path": "SAP standard packages: S/4HANA Utilities integration with Service Cloud V2",
+   "transaction": "Integration Suite",
+   "purpose": "Master-data replication required by SCv2.",
+   "values": [
+    [
+     "Business partners",
+     "S/4 ↔ SCv2 bidirectional (DRF replication model)",
+     "Initial load first"
+    ],
+    [
+     "Contract accounts",
+     "S/4 → SCv2",
+     ""
+    ],
+    [
+     "Technical objects (premise, connection object, installation, device)",
+     "S/4 → SCv2",
+     "Needed for service order reference"
+    ],
+    [
+     "Products",
+     "S/4 → SCv2",
+     "Service products for orders"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Initial load order",
+   "area": "Integration Suite",
+   "path": "S/4: DRFOUT / MDG replication; SCv2 initial load monitor",
+   "transaction": "DRFOUT",
+   "purpose": "Sequence of initial loads before go-live.",
+   "values": [
+    [
+     "1",
+     "Contract accounts",
+     "Small packages; check message monitoring after each"
+    ],
+    [
+     "2",
+     "Technical objects: connection objects, premises, points of delivery and their links",
+     ""
+    ],
+    [
+     "3",
+     "Business partners and relationships (after the S/4HANA customer / business-partner conversion)",
+     "About 130,000 customers"
+    ],
+    [
+     "4",
+     "Service products",
+     ""
+    ],
+    [
+     "5",
+     "Open service orders",
+     "After technical objects and products"
+    ]
+   ],
+   "notes": "Order as in Configuration Guide 9.5. Delta replication is switched on only after the initial-load counts match. Case routing is not run again for imported cases."
+  },
+  {
+   "title": "External ID mapping",
+   "area": "Integration Suite",
+   "path": "SCv2: ID mapping for integration; S/4 key mapping",
+   "transaction": "SCv2 admin / S/4",
+   "purpose": "Keep cross-system IDs consistent.",
+   "values": [
+    [
+     "SCv2 service order ID ↔ S/4 service order / PM order / notification",
+     "Stored on both sides",
+     ""
+    ],
+    [
+     "Cityworks work order ↔ SCv2 case",
+     "Work-order number on the case (D5)",
+     "The Clevest order ID stays in S/4HANA"
+    ],
+    [
+     "S/4HANA exception ↔ SCv2 case",
+     "Exception number stored on the ZBPM / ZMOV case (D4)",
+     "Prevents duplicate cases"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Error handling and FEH / PPO",
+   "area": "S/4HANA",
+   "path": "S/4: Forward Error Handling / Post Processing Office; Integration Suite JMS retry",
+   "transaction": "/n/SAPPO/PPO2",
+   "purpose": "Make failed messages visible and restartable for business users.",
+   "values": [
+    [
+     "Inbound service-order messages to S/4HANA",
+     "Errors visible to the responsible team in S/4HANA",
+     ""
+    ],
+    [
+     "Integration Suite retry",
+     "Exponential retry up to 24 h, then dead-letter queue + alert",
+     ""
+    ],
+    [
+     "Business error from SCv2",
+     "Error status on the SCv2 object + e-mail to owning team",
+     ""
+    ],
+    [
+     "Resolution",
+     "Correct data in PPO / S/4 and restart; never re-send manually from the sender",
+     ""
+    ]
+   ],
+   "notes": "PPO work items are routed by business area: Field Services, Metering, Customer Service."
+  },
+  {
+   "title": "Monitoring",
+   "area": "Integration Suite",
+   "path": "Integration Suite › Monitor › Message Processing; SAP Cloud ALM integration monitoring",
+   "transaction": "Integration Suite / Cloud ALM",
+   "purpose": "Operational monitoring and alerting.",
+   "values": [
+    [
+     "Statuses",
+     "Completed, Processing, Retry, Escalated, Failed, Cancelled",
+     "Alert on Escalated and Failed"
+    ],
+    [
+     "Alert routing",
+     "Integration support mailbox / ITSM ticket",
+     ""
+    ],
+    [
+     "Log level",
+     "Info in PRD; Trace only on request, time-boxed",
+     "PII"
+    ],
+    [
+     "Daily reconciliation",
+     "Counts sent and received for business partners, contract accounts, service orders and D4 events",
+     "Report to the BPD owners"
+    ],
+    [
+     "Business monitoring",
+     "Number of ZBPM and ZMOV cases per event type; service orders without an S/4HANA number",
+     "Daily in hypercare"
+    ]
+   ],
+   "notes": ""
+  },
+  {
+   "title": "Back-office visibility of SCv2 work",
+   "area": "S/4HANA",
+   "path": "S/4 OData consumer / Fiori tile calling SCv2 case API (read-only)",
+   "transaction": "Fiori",
+   "purpose": "Let S/4 back-office users see open SCv2 cases and activities for a BP next to BPEM cases.",
+   "values": [
+    [
+     "Input",
+     "Business partner, date from / to",
+     ""
+    ],
+    [
+     "Output",
+     "Case ID, type, status, created on, owner, subject",
+     "Read-only"
+    ],
+    [
+     "Placement",
+     "BP / contract account overview or BPEM case view",
+     "[confirm need]"
+    ]
+   ],
+   "notes": "Optional. Agents already see BPEM in SCv2 (Exceptions tab). This is the reverse view for back-office users who do not use SCv2."
+  }
+ ],
+ "sources_used": [
+  "SCE CPI (HCI) Strategy for C4C.docx",
+  "C4C Integration with BDEx_Nov2019.docx",
+  "BPD - CIM-CS-13 - Manage Inbound Telephone Call - IVR v 2.1 FINAL 1-23-2020.docx",
+  "Contract Management - Service Order Integration Design Spec V2.docx",
+  "BPD CIM-CS-05-Handle Request-Process Field Work Request v2.1.docx"
+ ]
 }

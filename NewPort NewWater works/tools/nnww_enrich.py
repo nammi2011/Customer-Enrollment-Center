@@ -27,6 +27,11 @@ ALLOWED_Z = {"Z_ADMIN", "Z_INTEGRATION_ADMIN",
 _cache = {}
 
 
+import nnww_scv2_alignment as _AL
+ALLOWED_Z = set(ALLOWED_Z) | set(_AL.CASE_TYPES) | {  # this project's own integration objects (nnww_scv2_integration.py)
+    "ZCS_S4_EVENTS_TO_SVC", "ZCS_CITYWORKS_TO_CASE", "ZCS_CASE_LETTER_REQUEST", "ZCS_ZOOM_TRANSCRIPT", "ZCS_EVENT_ACTION"}
+
+
 def _walk(o):
     if isinstance(o, str):
         yield o

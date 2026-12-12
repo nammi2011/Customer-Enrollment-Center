@@ -97,7 +97,7 @@ SC_TO_DG = OrderedDict([
     ("SC-I03", ("No development", "SAP-delivered service-order content; mapping by configuration (Configuration Guide 8.1, 5.0.0AH)")),
     ("SC-I04", ("D4 + D5", "S/4 events to timeline / ZBPM; Cityworks split out as D5")),
     ("SC-I05", ("G10", "Postal reference data in the S/4HANA regional structure (A) or DQM (B)")),
-    ("SC-I06", ("Outside SvC", "SEW portal integrates with S/4HANA; exceptions reach SvC via D4 (ZBPM)")),
+    ("SC-I06", ("Outside SvC", "SEW portal integrates with S/4HANA; exceptions reach SvC via D4 (failed moves as ZMOV, others as ZBPM)")),
     ("SC-R01", ("No development", "SvC standard analytics; SAP Analytics Cloud not on the Bill of Materials")),
     ("SC-W01", ("D9", "Optional – Configuration Guide uses the SvC case approval step for ZADJ / ZCOL / ZCMP (5.0.0D, 5.0.0QA)")),
     ("SC-X01", ("D3 + D7", "Forms are S/4 scope (D3); request from the case optional (D7)")),

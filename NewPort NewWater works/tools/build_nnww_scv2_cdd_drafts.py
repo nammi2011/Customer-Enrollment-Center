@@ -5,7 +5,7 @@ The content is recorded from the Configuration Guide generator (build_nnww_scv2_
 time – its sections, configuration steps and reference tables – so the CDDs always match the guide.
 One CDD per configuration area (guide sections 2–10).
 
-Usage: python build_nnww_scv2_cdd_drafts.py
+Usage: python build_nnww_scv2_cdd_drafts.py [CDD-08 …]   (no argument = all; issued versions are in VER)
 """
 import os, re, sys, copy
 from docx import Document
@@ -47,6 +47,17 @@ ns = {"__file__": os.path.join(HERE, "build_nnww_scv2_config_guide.py"), "Brande
 exec(compile(src, "config_guide", "exec"), ns)
 EV = ns["D"].ev
 GUIDE_VER = "v1.3"
+ONLY = sys.argv[1:]
+VER = {"CDD-08": ("v0.2", "v1.4", "11 December 2026")}  # CDD id -> (version, Configuration Guide version, date); others stay v0.1
+import nnww_scv2_alignment as AL
+import nnww_scv2_integration as IN
+IN_CDD08 = [  # integration details on the latest BPDs, from the shared integration module
+    dict(title="Interfaces by BPD", purpose="Interfaces in the SCv2 scope with owner, delivery and the case types they touch.",
+         values=[[f"{r[0]} {r[1]}", f"{r[2]}; {r[3]}; {r[4]}", f"{r[5]}; case types: {r[6]}"] for r in IN.REGISTER], path="NNWW SCv2 Integration Register v1.0", notes=""),
+    dict(title="S/4HANA events to SCv2 (D4)", purpose="What each S/4HANA event creates in SCv2.",
+         values=[[f"{e[0]} {e[1]}", e[3] + ("" if e[4] == "–" else f": {e[4]}, priority {e[5]}, {e[6]}"), e[7]] for e in IN.EVENTS], path="Integration Suite › Value Mapping ZCS_EVENT_ACTION", notes="Immediate is never set by an interface."),
+    dict(title="Open integration decisions", purpose="Decisions needed before the build.", values=[[d[0], d[1], f"{d[2]}; {d[3]}"] for d in IN.DECISIONS], path="Integration Design v1.0, section 10", notes=""),
+]
 
 # split events into H1 sections
 sections, cur = [], None
@@ -221,6 +232,11 @@ for sec in sections:
     if num not in CDDS:
         continue
     cid, title, areas, team = CDDS[num]
+    if ONLY and cid not in ONLY:
+        continue
+    cver, gver, cdate = VER.get(cid, ("v0.1", GUIDE_VER, DATE))
+    if cid in VER:  # earlier SC development IDs -> current development list
+        sec = dict(sec, ev=[tuple(AL.relabel(x) if isinstance(x, str) else ([[AL.relabel(c) for c in r] for r in x] if isinstance(x, list) and x and isinstance(x[0], list) else x) for x in e) for e in sec["ev"]])
     dr = Draft()
     doc = dr.doc
     cover = {"[Insert Client Name]": "Newport News Waterworks", "[Insert Project Description]": "SAP S/4HANA Utilities and SAP Service Cloud V2 Implementation",
@@ -230,8 +246,8 @@ for sec in sections:
         for k, v in cover.items():
             if k in par.text:
                 set_par_text(par, par.text.replace(k, v))
-    fname = f"CDD {cid[-2:]} {title} v0.1"
-    for r, v in zip(doc.tables[0].rows, [fname, DATE, DATE, "Nammiai Solution Team [author name]"]):
+    fname = f"CDD {cid[-2:]} {title} {cver}"
+    for r, v in zip(doc.tables[0].rows, [fname, DATE, cdate, "Nammiai Solution Team [author name]"]):
         set_cell(r.cells[1], v)
     for par in doc.sections[0].header.paragraphs:
         if "[Insert Document Title]" in par.text:
@@ -242,7 +258,7 @@ for sec in sections:
     subs = [e[1] for e in sec["ev"] if e[0] == "h" and e[2] == 2]
     n_steps = sum(len(e[2]) for e in sec["ev"] if e[0] == "t" and e[1][:2] == ["#", "Activity"])
     dr.h("Configuration Overview", 1)
-    dr.p(f"This CDD documents the SAP Service Cloud V2 configuration for {title.lower()} at Newport News Waterworks (NNWW). It contains {n_steps} configuration activities from the NNWW SCv2 Configuration Guide {GUIDE_VER}, section {sec['title']}"
+    dr.p(f"This CDD documents the SAP Service Cloud V2 configuration for {title.lower()} at Newport News Waterworks (NNWW). It contains {n_steps} configuration activities from the NNWW SCv2 Configuration Guide {gver}, section {sec['title']}"
          + (f", covering: {'; '.join(s.split(' ', 1)[1] for s in subs)}." if subs else ".") + " NNWW values are proposals until confirmed in the BPD workshops."
          + f" It is aligned with the SAP Service Cloud V2 System Settings Configuration Workbook {SR.WB_VER} and Configuration Reference {SR.REF_VER}: every system setting and guide topic for this area is listed in the 'System Settings' sections at the end, adapted to the NNWW codes in this CDD.")
     ENR = EN.get(cid)
@@ -263,7 +279,7 @@ for sec in sections:
     for d in DEPS[cid]:
         dr.p(d, key="bullet")
     dr.h("Change Log(s)", 2)
-    dr.table("change", [("Change Date", "[MM/DD/YYYY]"), ("Change Made By", "[Name]"), ("Change Authorized", "[Name]"), ("Change Details", f"Initial configuration per CDD v0.1; {DATE}: aligned with SCv2 System Settings Configuration Workbook {SR.WB_VER} / Reference {SR.REF_VER}")])
+    dr.table("change", [("Change Date", "[MM/DD/YYYY]"), ("Change Made By", "[Name]"), ("Change Authorized", "[Name]"), ("Change Details", f"Initial configuration per CDD v0.1; {DATE}: aligned with SCv2 System Settings Configuration Workbook {SR.WB_VER} / Reference {SR.REF_VER}" + (f"; {cdate}: {cver} – integration scope, events, value mappings and flows on the latest BPD details (BPD drafts v0.2, Configuration Guide v1.4)" if cid in VER else ""))])
 
     # configuration details: one H1 per guide subsection (or the section itself)
     blocks, curb = [], {"title": sec["title"].split(" ", 1)[1], "ev": []}
@@ -303,6 +319,11 @@ for sec in sections:
             elif e[0] in ("p", "b"):
                 dr.p(e[1], key="bullet" if e[0] == "b" else "normal")
 
+    if cid == "CDD-08":
+        dr.h("Configuration Details – Integration by BPD", 1)
+        dr.p("Integration details from the latest BPD drafts (v0.2) and the development list D1–D9, G10–G12.")
+        for b in IN_CDD08:
+            render_block(dr, b)
     extra = [b for i, b in enumerate(ENR.get("blocks", [])) if i not in used]
     for area in dict.fromkeys(b.get("area", "SCv2") for b in extra):
         dr.h(f"Configuration Details – Detailed {area} Configuration", 1)
@@ -339,6 +360,8 @@ for sec in sections:
         dr.h(f"Configuration Details – System Settings: {sheet}", 1)
         dr.p(f"Detailed configuration guidance from the Configuration Workbook {SR.WB_VER} (sheet {sheet}; same content as the matching chapter of the Configuration Reference {SR.REF_VER}), "
              "adapted to the NNWW codes in this CDD. Recommended values are the starting point for the BPD workshop decision.")
+        if cid == "CDD-08":
+            dr.p("AMI Ping, AMI Reconnect and AMI Ping History are delivered services that work only when the S/4HANA programme provides the AMI services. Do not activate them before decision IN-08 (BPD-06).", italic=True)
         for g, hdr, rows in groups:
             dr.h(g, 2)
             dr.table("code", rows, header=list(hdr))

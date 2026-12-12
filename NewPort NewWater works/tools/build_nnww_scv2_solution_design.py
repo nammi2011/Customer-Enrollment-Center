@@ -578,8 +578,8 @@ for lead, txt in [
     ("Platform:", "SAP Integration Suite, three tenants (DEV, QA, PRD) with Cloud Integration and API Management; Cloud Connector to S/4 (resource path /sap/bc/srt/ for the utilities services); tenants and messages consumed from the SAP BTP Enterprise Agreement cloud credits (latest Bill of Materials)."),
     ("SAP content first:", "the three SCv2 Utilities packages (Master Data, Premise, Contract Account) and the SCv2–S/4 master-data integration are copied and configured, never edited (SAP Note 3531297); NNWW logic is added only through the Custom Exit (asynchronous) and Request / Response Exit (synchronous) extension points calling local iFlows via ProcessDirect."),
     ("Protocols:", "SCv2 exchanges JSON with Cloud Integration; Cloud Integration calls S/4 through SOAP web services (isu_c4c_v2_*); the utilities integration does not use OData. External partners use REST (API Management) or SFTP where the partner requires files."),
-    ("Events:", "Advanced Event Mesh is not in the Bill of Materials and the Event Mesh capability of Integration Suite is still to be confirmed under the BTP Enterprise Agreement, so S/4 → SCv2 events (SC-I04) use S/4 outbound messages to Cloud Integration; Event Mesh can be added later without changing SCv2."),
-    ("Security:", "X.509 client certificates between Cloud Integration and S/4 and partners; OAuth 2.0 for API Management consumers (IVR, SEW, Sentryx); no principal propagation in the utilities integration – every S/4 change from SCv2 is logged in ISU_C4C_V2_AUDIT with the agent's identity."),
+    ("Events:", "Advanced Event Mesh is not in the Bill of Materials and the Event Mesh capability of Integration Suite is still to be confirmed under the BTP Enterprise Agreement, so S/4 → SCv2 events (D4) use S/4 outbound messages to Cloud Integration; Event Mesh can be added later without changing SCv2."),
+    ("Security:", "X.509 client certificates between Cloud Integration and S/4 and partners; OAuth 2.0 for API Management consumers (IVR and SEW, both outside the SvC scope); no principal propagation in the utilities integration – every S/4 change from SCv2 is logged in ISU_C4C_V2_AUDIT with the agent's identity."),
 ]:
     bullet(txt, lead)
 doc.add_heading("8.2 SCv2 ↔ S/4HANA Utilities – SAP-delivered integration", 2)
@@ -595,7 +595,7 @@ table(["Object", "S/4 outbound interface", "Trigger / initial load", "iFlow"], [
 doc.add_heading("Synchronous services (SCv2 → S/4, read and write in real time)", 3)
 cc_desc = {
     "Financials": "Amounts, open items, invoices (PDF, create, reverse), budget billing, manual posting, promise to pay, instalment and payment plans, one-time payment, payments, bill documents",
-    "Premise": "Meter reads (get, estimate, validate, create), services, consumption, contracts, device, AMI ping and reconnect, disconnection documents",
+    "Premise": "Meter reads (get, estimate, validate, create), services, consumption, contracts, device, disconnection documents; AMI ping and reconnect only if the S/4 programme delivers the AMI services",
     "Move": "Create / simulate / get / edit move, move-in and move-out edit, rate category, object search and address, transfer, deposit calculation, default CA",
     "Common": "BPEM get and notes, bank master and bank data, CA overview and details, create / update CA, CA payment data",
     "Contract Account": "Locks (create, get, change, delete), billing blocks, contract locks, BP utilities data",
@@ -627,9 +627,11 @@ table(["ID", "Flow", "Direction", "Pattern", "Trigger"], [
     ["SC-E03", "Get alerts with priority", "SCv2 → S/4", "Synchronous iFlow from SAP sample → S/4 FM", "Customer Hub load"],
     ["SC-X01", "Request letter", "SCv2 → S/4", "SCv2 custom service → iFlow → S/4 correspondence / output", "Agent action"],
     ["SC-I03", "Service order utilities extension", "Both", "Extensibility and application-extension iFlows on SAP's service-order integration (premise, installation, device)", "Service order create / status"],
-    ["SC-I04", "BPEM escalation, leak alert, plan deactivation, portal move exception → case / interaction", "S/4 → SCv2", "S/4 outbound message → iFlow → SCv2 case / interaction APIs", "S/4 event"],
-    ["SC-E01/E02", "Move rules and service-order determination", "Inside S/4", "BRFplus called in move processing used by isu_c4c_v2_move", "Move create / change"],
-    ["SC-I05", "USPS address validation", "SCv2 / S/4 → service", "iFlow to address service", "Address change"],
+    ["D4", "Plan deactivation, move change, bankruptcy and postings → timeline; BPEM exception → ZBPM; failed portal, mass or hydrant move → ZMOV", "S/4 → SCv2", "S/4 outbound message → iFlow → SCv2 timeline event / case API", "S/4 event"],
+    ["D5", "Cityworks work-order number and closure → case", "Cityworks → SCv2", "REST endpoint → iFlow → SCv2 case API", "Work order created / closed"],
+    ["D6", "PromisePay plan status on the contract account (optional)", "S/4 → SCv2", "Response exit on the contract account read", "Contract account opened"],
+    ["D1", "Move rules and service-order determination", "Inside S/4", "BRFplus called in move processing used by isu_c4c_v2_move", "Move create / change"],
+    ["G10", "USPS postal reference data (option A)", "USPS → S/4", "Monthly load into the S/4 regional structure; check when the address change reaches S/4", "Monthly job; address change"],
 ], [0.75, 2.1, 0.85, 2.3, 1.0], size=7.6)
 
 doc.add_heading("8.4 SCv2 ↔ other systems", 2)
@@ -638,12 +640,12 @@ table(["System", "Integration", "Purpose", "Dev."], [
     ["SAP Identity Authentication + City directory (AD / Entra ID)", "SAML / OIDC federation", "Single sign-on for SCv2, Work Zone and S/4 Fiori; least privilege", "Config"],
     ["SAP Build Work Zone (SAP Build users)", "Launchpad tiles and deep links", "One entry point for SCv2 and S/4 apps", "Config"],
     ["Microsoft 365 / City e-mail", "SCv2 e-mail channel (shared mailboxes)", "E-mail cases, outbound e-mail", "Config"],
-    ["Mueller Sentryx", "Read-only mashup / API proxy via API Management", "Hourly usage and leak view on premise", "SC-X02"],
+    ["Mueller Sentryx", "Link from the premise (URL mashup); no interface to SCv2", "Hourly usage and leak view", "Config"],
     ["SEW payment gateway", "Hosted payment page opened from SCv2", "Agent-assisted card payment without card data in SCv2", "SC-F01"],
     ["WalkMe for SAP CX", "In-app guidance overlay", "CSR onboarding and adoption", "Config"],
     ["SAP AI Units (Joule, generative AI)", "SCv2 embedded AI", "Case summaries, e-mail drafts, consumption summary", "Config"],
 ], [2.0, 2.1, 2.2, 0.7], size=7.6)
-body("SCv2 does not call SEW, IVR, Clevest, Cityworks or the other back-end partners directly. They integrate with S/4HANA, and SCv2 sees their effect through the S/4 data it federates and through case updates (SC-I04).")
+body("SCv2 does not call SEW, IVR, Clevest, Cityworks or the other back-end partners. They integrate with S/4HANA, and SCv2 sees their effect through the S/4 data it reads and through D4. One exception: Cityworks sends its work-order number to the case (D5). The consolidated interface list, event list and open decisions are in the Integration Design v1.0.")
 body("Zoom IVR, the SEW portal and payments, and Sentryx are interfaces named in the SOW. The SCv2-side parts (CTI widget SC-I01, Sentryx usage view SC-X02, SEW hosted payment page SC-F01) are extensions and follow the same rule as 8.3: listed in the WRICEF inventory and built after explicit agreement.")
 
 doc.add_heading("8.5 S/4HANA ↔ external systems – complete interface inventory", 2)
@@ -694,19 +696,19 @@ body("Systems with no Attachment A interface but in scope: the new phone system 
 doc.add_heading("8.6 End-to-end scenarios", 2)
 figure(os.path.join(FIG, "fig3_move_in.png"), "Figure 3 – Move-in with automatic service order", 7.0)
 table(["Scenario", "Flow across systems"], [
-    ["Move-in / move-out / transfer (agent)", "CTI screen-pop → SCv2 guided move (dry-run) → isu_c4c_v2_move → S/4 move-in document, contract, deposit → BRFplus (SC-E01) → AMI connection-status change to Sentryx (valve open / close + start read) or field order to Clevest → status back to case (SC-I04)"],
-    ["Move via SEW portal", "SEW → API Management → S/4 move service (same BRFplus rules) → exceptions create SCv2 case (SC-I06, SC-I04)"],
-    ["High bill with AMI data", "Case (high bill) → Customer Hub consumption + Sentryx hourly usage mashup → optional on-demand read (S/4 AMI service) → bill reversal / rebill in Financials → follow-up letter (SC-X01)"],
-    ["Payment arrangement by IVR", "New IVR authenticates → API Management → S/4 promise to pay / instalment plan (SC-I02) → locks updated → visible in SCv2 Payment Arrangements"],
-    ["Non-pay disconnection and remote reconnect", "S/4 dunning → disconnection document → Sentryx valve close (standard AMI) → customer pays (SEW, IVR or agent) → agent Remote Reconnect (isu_c4c_v2_ami) or automatic reconnect → Sentryx valve open"],
-    ["Leak alert", "Sentryx continuous-flow event → S/4 AMI event → BPEM case → SCv2 case and customer e-mail (SC-I04) → SCv2 service order to Clevest if a field visit is needed"],
+    ["Move-in / move-out / transfer (agent)", "CTI screen-pop → SCv2 guided move (dry-run) → isu_c4c_v2_move → S/4 move-in document, contract, deposit → BRFplus (D1) → field order to Clevest, or AMI operation in S/4 (outside SvC) → move and order status read from S/4; no case for a normal move"],
+    ["Move via SEW portal", "SEW → API Management → S/4 move service (same BRFplus rules) (outside SvC) → failed request raises a BPEM exception → ZMOV case in the Customer Service Center (D4)"],
+    ["High bill with AMI data", "Case (high bill) → Customer Hub consumption; Sentryx opened by link → meter test order if needed → ZADJ approval → bill reversal / rebill in Financials → follow-up letter (D3 / D7)"],
+    ["Payment arrangement by IVR", "Zoom IVR authenticates → API Management → S/4 promise to pay / instalment plan (outside SvC) → locks updated → visible in SCv2 Payment Arrangements"],
+    ["Non-pay disconnection and remote reconnect", "S/4 dunning → disconnection document → Sentryx valve close (standard AMI) → customer pays (SEW, IVR or agent) → automatic reconnect in S/4 (AMI operations are outside SvC); the agent sees the disconnection document and its status"],
+    ["Leak alert", "Sentryx continuous-flow event → S/4 AMI event → handled in S/4 (outside SvC) → BPEM exception only if the customer must be contacted → ZBPM case (D4) → SCv2 service order to Clevest if a field visit is needed"],
     ["Field service request", "SCv2 case → SCv2 service order → S/4 maintenance service order → PM order → Clevest → completion to S/4 → status to SCv2 service order → autoflow updates case and customer; chargeable work billed to FI-CA"],
     ["Third-party cut-off (HRSD)", "HRSD request → S/4 third-party disconnection document → Sentryx valve → status to HRSD; agent sees the document in SCv2 Disconnection Documents"],
 ], [1.7, 5.3], size=7.8)
 
 doc.add_heading("8.7 Monitoring, volumes and support", 2)
 for txt in [
-    "Cloud Integration message monitoring with alerting on failed messages to the 24/7 support team (RFP §2.2.8); certificate-expiry alerts for Sentryx, SEW and partner certificates.",
+    "Cloud Integration message monitoring with alerting on failed messages to the 24/7 support team (RFP §2.2.8); certificate-expiry alerts for S/4HANA, SCv2 and Cityworks certificates (Sentryx, SEW and IVR certificates belong to the S/4 programme).",
     "SCv2 integration monitor for inbound replication; S/4 SOAMANAGER / SRT logs for service calls; ISU_C4C_V2_AUDIT for SCv2-initiated changes.",
     "Message budget: at roughly 9,600 calls a month and about 15 federated calls per interaction, the SCv2 front office uses about 150,000 messages a month before AMI and partner flows – plus the Zoom IVR self-service calls – to be turned into a BTP Enterprise Agreement credit estimate in Design and validated in the first performance test (unmodified SAP-delivered flows are not counted).",
     "Performance and load testing of Customer Hub load times on accounts with many contract accounts (SAP notes a possible time-out).",

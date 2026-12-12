@@ -383,31 +383,43 @@ G["G12"] = dict(
     unit=[("UT-01", "Each rule with and without condition data", "Alert returned / not returned"), ("UT-02", "Inactive switch in ZCS_ALERT_CAT", "Alert not returned"), ("UT-03", "Entity with all eight conditions", "Eight alerts, sorted by group")],
     transport="S/4HANA transport (function module, class, table); customizing entries by customizing transport; iFlow configuration per tenant.")
 assert set(G) == set(use)
+import nnww_scv2_integration as IN  # v1.1: integration builds on the latest BPD details
+from nnww_scv2_gap_v11 import CTX, OPEN, apply as _v11
+_v11(G)
 
 
 # =============================================================== writer
 def doc_for(g):
     r = gap_row(g)
     d = G[g]
-    name = f"Utility_Client_SCv2_{g}_FDD_TDD_v1.0.docx"
-    D = BrandedDoc(f"Utility Client  |  {g} {r[1]}", f"FDD / TDD v1.0  |  {DATE}")
+    name, ver = IN.fdd_name(g), IN.fdd_ver(g)
+    D = BrandedDoc(f"Utility Client  |  {g} {r[1]}", f"FDD / TDD {ver}  |  {DATE}")
     D.title(f"{g} – {r[1]}", "Functional Design (Part A) and Technical Design (Part B)",
             "Utility Client – S/4HANA Migration Project, Service Cloud V2 scope")
     D.table(["Item", "Detail"], [
-        ["Development ID", g], ["Register ID", r[2]], ["Where", r[3]], ["Needed?", r[4]], ["SOW classification", gap_sow(g)],
+        ["Development ID", g], ["Register ID", r[2]] if ver == "v1.0" else ["Owning BPD", f"{AL.OWNER[g]} (earlier ID: {AL.DEVS[g][5]})"], ["Where", r[3]], ["Needed?", r[4]], ["SOW classification", gap_sow(g)],
         ["Indicative effort", f"{r[5]} person-days (±30 %, build and unit test)"], ["Used by", "; ".join(use[g])], ["Status", "Draft for review in the Design phase"],
     ], [1.5, 5.5], size=7.6)
-    D.table(["Version", "Description", "Date", "Author"], [["1.0", "Initial FDD / TDD from the SOP and CRM Inventory Fit-Gap v1.1", DATE, "Integrator"]], [0.8, 3.6, 1.3, 1.3], size=7.6)
+    D.table(["Version", "Description", "Date", "Author"], [["1.0", "Initial FDD / TDD from the SOP and CRM Inventory Fit-Gap v1.1", DATE if ver == "v1.0" else "December 2026", "Integrator"]] + ([["1.1", "Integration content on the latest BPD details: BPD drafts v0.2, Configuration Guide v1.4, development list D1–D9 and G10–G12", DATE, "Integrator"]] if ver == "v1.1" else []), [0.8, 3.6, 1.3, 1.3], size=7.6)
 
     D.h("Part A – Functional Design", 1)
     D.h("A1. Purpose and scope", 2)
     D.body(dict(DETAIL[g]["fun"])["Business need"])
+    if g in CTX:
+        c = CTX[g]
+        D.table(["BPD detail", "Value"], [["Owning BPD", AL.OWNER[g]], ["Case types", c[0]], ["Status and priority", c[1]], ["Alerts", c[2]], ["Configuration Guide v1.4", c[3]]], [1.8, 5.2], size=7.4)
     D.h("A2. Current process (CRM / ECC)", 2)
     D.body(d["current"])
     D.h("A3. Business requirements", 2)
     D.table(["ID", "Requirement", "Priority"], [list(x) for x in d["req"]], [0.8, 5.2, 1.0], size=7.4)
     D.h("A4. Future process", 2)
     D.table(["#", "Actor", "Step", "System"], [[str(i + 1), a, s, sy] for i, (a, s, sy) in enumerate(d["steps"])], [0.3, 1.0, 4.4, 1.3], size=7.4)
+    if g == "D4":
+        D.h("A4a. Event list", 2)
+        D.table(["ID", "Event", "Result", "Case", "Priority", "Team", "BPD"], [[r[0], r[1], r[3], r[4], r[5], r[6], r[7]] for r in IN.EVENTS], [0.5, 2.1, 1.1, 0.6, 0.7, 1.35, 0.65], size=7)
+        D.body("Not part of this build:")
+        for a, b in IN.NOT_D4:
+            D.bullet(b, a + ":")
     D.h("A5. Business rules", 2)
     D.table(["ID", "Rule", "Source / owner"], [list(x) for x in d["rules"]], [0.6, 4.9, 1.5], size=7.4)
     D.h("A6. User interface and fields", 2)
@@ -450,6 +462,12 @@ def doc_for(g):
     D.body(d["transport"])
     D.h("B11. Open points", 2)
     D.body(dict(DETAIL[g]["tec"]).get("Effort / open points", "—"))
+    for did, txt, own, when in IN.DECISIONS:
+        if did in OPEN.get(g, ()):
+            D.bullet(f"{txt} Owner: {own}. Needed: {when}.", did)
+    if ver == "v1.1":
+        D.h("B12. Interface tests", 2)
+        D.table(["Test case", "Title", "Expected result", "E2E"], [[t[0], t[2], t[6], t[7]] for t in IN.TESTS if t[1] == g], [1.0, 1.7, 3.5, 0.8], size=7.2)
     D.h("Sign-off", 1)
     D.table(["Role", "Name", "Date"], [["BPD owner (City)", "[Name]", "[Date]"], ["City IT lead", "[Name]", "[Date]"], ["Integrator solution architect", "[Name]", "[Date]"]], [2.5, 2.5, 2.0], size=8)
     path = os.path.join(OUTDIR, name)
@@ -459,10 +477,10 @@ def doc_for(g):
 
 
 ONLY = sys.argv[1:]  # e.g. "G12" – rebuild only these; the other v1.0 documents are kept as issued
-names = {g: (doc_for(g) if (not ONLY or g in ONLY) else f"Utility_Client_SCv2_{g}_FDD_TDD_v1.0.docx") for g in G}
+names = {g: (doc_for(g) if (not ONLY or g in ONLY) else IN.fdd_name(g)) for g in G}
 
 # index
-D = BrandedDoc("Utility Client  |  SCv2 Gap Designs – FDD / TDD Index", f"v1.1  |  {DATE}")
+D = BrandedDoc("Utility Client  |  SCv2 Gap Designs – FDD / TDD Index", f"v1.2  |  {DATE}")
 D.title("Gap Designs – Functional and Technical Design Index", "Developments still required after the standard-feature replacement, with their FDD / TDD documents",
         "Utility Client – S/4HANA Migration Project, Service Cloud V2 scope")
 D.body("Standard replacements are in the Standard Feature Replacement Guide v1.0. This pack covers only what standard cannot: D1–D3 and G10 option A are S/4HANA work "
@@ -471,10 +489,11 @@ D.table(["ID", "Development", "Where", "Needed?", "Effort (d)", "Document"], [[g
         [0.45, 1.8, 1.4, 1.1, 0.6, 1.65], size=6.8)
 D.body("Object names are proposals in the customer namespace; confirm released SAP APIs and enhancement spots for S/4HANA 2025 and the Service Cloud V2 release in Discover.")
 D.body("v1.1 (11 December 2026): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide 5.0.0J / 5.0.0JA), replacing the earlier SC-E03. D1–D9, G10–G12 are the master development list; earlier SC IDs are reconciled in the Development Register v1.0.")
-ipath = os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Index_v1.1.docx")
+D.body("v1.2 (11 December 2026): the integration builds D3–D8 and G10–G12 are issued as v1.1 on the latest BPD details. D1, D2 and D9 are unchanged (v1.0).")
+ipath = os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Index_v1.2.docx")
 D.save(ipath); CA.alias_docx(ipath)
 
-xlsx(os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Objects_v1.1.xlsx"), [
+xlsx(os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Objects_v1.2.xlsx"), [
     ("Requirements", ["Gap", "ID", "Requirement", "Priority"], [[g, *x] for g in G for x in G[g]["req"]]),
     ("Objects", ["Gap", "Object type", "Name", "Purpose"], [[g, *x] for g in G for x in G[g]["objects"]]),
     ("Acceptance tests", ["Gap", "ID", "Scenario", "Expected"], [[g, *x] for g in G for x in G[g]["accept"]]),

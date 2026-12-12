@@ -78,7 +78,7 @@ TECH = [
     ("Service orders", "Technical role on serviceOrderService (read), API user; S/4 technical user for API_SERVICE_ORDER_SRV / API_BUSINESS_PARTNER", "Per SAP integration guide"),
     ("SEW portal and Zoom IVR", "Integrate with S/4, outside SvC – secured by the S/4 programme", "No SvC API is exposed to SEW or the IVR"),
     ("Zoom Contact Center (delivered adapter; D8 only if none)", "Provider domain in Content Security Policy; tokens from the vendor", "No card or sensitive data in CAD fields"),
-    ("S/4 events to SvC (D4) and Cityworks (D5)", "Integration Suite flows with certificate / OAuth; SvC communication user per flow", "Create / update ZBPM cases and the work-order field only"),
+    ("S/4 events to SvC (D4) and Cityworks (D5)", "Integration Suite flows with certificate / OAuth; SvC communication user per flow", "D4: create ZBPM and ZMOV cases, update the cases it created, timeline events. D5: work-order field, status and timeline of existing cases"),
     ("S/4 alert logic (G12)", "Read through the utilities integration", "Read-only; alerts show codes, never medical detail"),
     ("PCI payment page (G11 optional)", "Link (or embedded page if G11 is agreed) to the SEW hosted page", "No card data passes through SvC"),
     ("Knowledge base (Work Zone)", "OAuth 2.0 SAML bearer assertion; CA-signed certificate", "User name / e-mail identical in both systems"),
@@ -98,7 +98,7 @@ AUDIT = [
     ("ISU_C4C_V2_AUDIT (view ISU_C4C_V2_ADT_V)", "SCv2-initiated changes in S/4 with the SCv2 user (no principal propagation – S/4 change documents show the technical user)", "AO audit log"),
     ("S/4 change documents", "Changes to BP, contract account, locks, documents", "Standard"),
     ("Cloud Integration message monitoring", "Integration payload and status (retention per tenant settings)", "Integration Suite"),
-    ("Integration Suite monitoring of D4 / D5 flows", "S/4 events to ZBPM cases; Cityworks work-order numbers", "Integration Suite"),
+    ("Integration Suite monitoring of D4 / D5 flows", "S/4 events to the timeline and to ZBPM / ZMOV cases; Cityworks work-order numbers", "Integration Suite"),
     ("IAS logs", "Logons, failed logons", "SAP Cloud Identity Services"),
 ]
 LIFECYCLE = [

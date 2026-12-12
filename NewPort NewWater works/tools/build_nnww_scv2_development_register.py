@@ -29,7 +29,8 @@ CG = {
     "G11": "Mashups (6), BPD-05", "G12": "Business alerts 5.0.0J, 5.0.0JA (catalogue A01–A08)",
 }
 # design document per build
-FDD = {k: f"Utility_Client_SCv2_{k}_FDD_TDD_v1.0.docx" for k in A.DEVS}
+import nnww_scv2_integration as IN
+FDD = {k: IN.fdd_name(k) for k in A.DEVS}
 # proposed build slot (Development Build Plan v1.1 iteration names: F1–F4 foundation build, sprints 1–3)
 SLOT = {"D1": "F1–F2", "G12": "F2–F3", "G10": "F1", "D2": "F2–F4", "D3": "F2–F4", "D4": "Sprint 1", "D5": "Sprint 1",
         "D8": "Sprint 1 (stub until Zoom adapter confirmed)", "D6": "Sprint 2 (if agreed)", "D7": "Sprint 2 (if agreed)",
@@ -42,7 +43,7 @@ STAGES = ["Design (FDD / TDD approved)", "Build", "Unit test", "Code review / AT
 SUPERSEDED = [
     ("FS SC-* v0.1 (22 functional specifications)", "Gap Designs FDD-TDD pack (D1–D9, G10–G12) – Part A"),
     ("TDD SC-* v1.0 (20 technical designs)", "Gap Designs FDD-TDD pack – Part B"),
-    ("NNWW_SCv2_*_Test_Scripts_v1.0.xlsx (5 workbooks)", "Gap Designs Objects v1.1 – acceptance and unit tests per build"),
+    ("NNWW_SCv2_*_Test_Scripts_v1.0.xlsx (5 workbooks)", "Gap Designs Objects v1.2 (acceptance and unit tests per build); Interface Test Scripts v1.1"),
     ("NNWW_SCv2_Development_Build_Plan_v1.1 / Tracker v1.1", "This register and Development Build Tracker v1.2"),
     ("NNWW SCv2 Development Specifications v1.0 (22 summaries)", "This register §2 and the FDD-TDD pack"),
 ]
@@ -54,7 +55,7 @@ D.table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Development Register v1.0"],
     ["Basis", A.ALIGN_NOTE],
     ["Purpose", "Single register of what is built, where, by whom and when – used by the BPDs (FRICE-W), the Signavio models, the Solution Design (§6) and the build tracker"],
-    ["Companion", "Development Build Tracker v1.2 (xlsx); Gap Designs FDD-TDD pack and Index v1.1; Solution Design v1.2 §6; BPD Catalogue v1.5 §10.2"],
+    ["Companion", "Development Build Tracker v1.2 (xlsx); Gap Designs FDD-TDD pack and Index v1.2; Integration Design v1.0; Solution Design v1.2 §6; BPD Catalogue v1.5 §10.2"],
 ], [1.4, 5.6], size=8)
 
 D.h("1. Summary", 1)
