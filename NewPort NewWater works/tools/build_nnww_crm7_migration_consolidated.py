@@ -3,14 +3,14 @@
 
 Consolidates the CRM 7 Functional Guide and the CRM 7 Migration Assessment (two versions) with the current project
 documents: Data Migration Design v1.2, Step-by-Step Guide v1.3, Cutover Plan v1.4.
-Output: Latest Docs/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.0.docx
+Output: Latest Docs/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.2.docx
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Pt, Inches
 from nnww_docx_style import BrandedDoc
 import matplotlib
 matplotlib.use("Agg")
@@ -19,7 +19,7 @@ from matplotlib.patches import FancyBboxPatch
 
 ROOT = os.path.dirname(HERE)
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
-OUT = os.path.join(SC, "Latest Docs", "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.0.docx")
+OUT = os.path.join(SC, "Latest Docs", "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.2.docx")
 DATE = "11 December 2026"
 
 # ---------------------------------------------------------------- figure
@@ -57,9 +57,63 @@ def figure():
     f.savefig(FIG, bbox_inches="tight", pad_inches=0.05); plt.close(f)
 
 
-figure()
+import textwrap
+import nnww_crm7_use_cases as U
+FD = os.path.dirname(FIG)
+KIND = {"": ("#EEF6F0", "#0F5132", "black"), "*": ("#FFF4DC", "#B7791F", "black"), "~": ("#EDEDED", "#6B7280", "black")}
 
-D = BrandedDoc("Newport News Waterworks  |  CRM 7.0 to SCv2 Migration", f"v1.0  |  {DATE}")
+
+def lanes(path, rows, n=6):
+    """Two-lane flow: rows = [(lane title, colour, steps)]"""
+    f, ax = plt.subplots(figsize=(9.6, 0.98 * len(rows)), dpi=170)
+    ax.set_xlim(0, 120); ax.set_ylim(0, 12 * len(rows)); ax.axis("off")
+    for k, (title, col, steps) in enumerate(rows):
+        y = 12 * (len(rows) - 1 - k)
+        ax.add_patch(FancyBboxPatch((0.4, y + 0.9), 11.2, 10.2, boxstyle="round,pad=0,rounding_size=0.7", fc=col, ec=col))
+        ax.text(6, y + 6, title, ha="center", va="center", fontsize=7.6, fontweight="bold", color="white")
+        w = min(21.5, (106 - 3 * (len(steps) - 1)) / len(steps))
+        for i, st in enumerate(steps):
+            kind = st[0] if st[0] in "*~" else ""
+            fc, ec, tc = KIND[kind]
+            x = 13.6 + i * (w + 3)
+            ax.add_patch(FancyBboxPatch((x, y + 0.9), w, 10.2, boxstyle="round,pad=0,rounding_size=0.7", fc=fc, ec=ec, lw=1))
+            txt = textwrap.fill(st.lstrip("*~").replace(", ~", ", ").replace("*", ""), int(w * 0.98), break_long_words=False)
+            ax.text(x + w / 2, y + 6, txt, ha="center", va="center", fontsize=7.0, color=tc, linespacing=1.15)
+            if i:
+                ax.annotate("", (x - 0.1, y + 6), (x - 3, y + 6), arrowprops=dict(arrowstyle="-|>", color="#0F5132", lw=1.2, shrinkA=0, shrinkB=0))
+    f.savefig(path, bbox_inches="tight", pad_inches=0.03); plt.close(f)
+
+
+figure()
+for u in U.UC:
+    lanes(os.path.join(FD, f"fig_crm7_{u['id'].lower()}.png"), [("CRM 7.0\ntoday", "#4B5563", u["crm"]), ("Service\nCloud V2", "#0F5132", u["svc"])])
+lanes(os.path.join(FD, "fig_crm7_screens.png"), [
+    ("CRM 7.0\ntoday", "#4B5563", ["Screens: WebClient views, business role, navigation bar", "Business objects: BOL and GenIL", "CRM database with Z fields", "Actions (PPF) and workflow", "*Launcher to ECC and web"]),
+    ("Service\nCloud V2", "#0F5132", ["Screens: standard views, adapted by role", "Cases, accounts, extension fields", "*S/4HANA data read live", "Routing, autoflow, approval", "~Links and embedded pages"])])
+lanes(os.path.join(FD, "fig_crm7_contract_model.png"), [
+    ("CRM 7.0\ntoday", "#4B5563", ["Business partner", "Business agreement", "CRM contract with product", "Point of delivery", "Installed base: premise, device"]),
+    ("IS-U /\nS/4HANA", "#B7791F", ["*Business partner", "*Contract account (FI-CA)", "*Supply contract (or supply and distribution)", "*Point of delivery and installation", "*Premise, connection object, device"]),
+    ("Service\nCloud V2", "#0F5132", ["Account or Individual Customer (copy)", "Contract Account (copy)", "*Contract read live", "Point of delivery (copy)", "Premise (copy); *device read live"])])
+
+D = BrandedDoc("Newport News Waterworks  |  CRM 7.0 to SCv2 Migration", f"v1.2  |  {DATE}")
+
+
+FIGN = 0
+
+
+def pic(path, caption, width=5.6):
+    D.doc.add_picture(path, width=Inches(width))
+    D.doc.paragraphs[-1].paragraph_format.keep_with_next = True
+    D.doc.paragraphs[-1].paragraph_format.space_after = Pt(2)
+    global FIGN
+    FIGN += 1
+    caption = f"Figure {FIGN} – " + caption.split(" – ", 1)[1]
+    r = D.doc.add_paragraph().add_run(caption)
+    r.italic = True; r.font.size = Pt(8.5)
+
+
+def guide(name, caption):
+    pic(os.path.join(os.path.dirname(FIG), f"fig_crm7_guide_{name}.png"), caption)
 
 
 def link(text, url):
@@ -76,10 +130,11 @@ def link(text, url):
 D.title("CRM 7.0 to Service Cloud V2 – Consolidated Migration Document",
         "What CRM holds, where each item goes, how it is moved, checked and cut over", "Newport News Waterworks – CRM 7.0 Replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Version / date", f"v1.0 – {DATE} – draft for review"],
+    ["Version / date", f"v1.2 – {DATE} – draft for review"],
     ["Readers", "NNWW data owner, Customer Service, records management, S/4HANA programme, migration and integration teams"],
-    ["Consolidates", "SAP CRM 7.0 Functional Guide; CRM Migration Assessment (two versions, see section 2)"],
-    ["Aligned with", "Data Migration Design v1.2, Data Migration Step-by-Step Guide v1.3, Cutover Plan v1.4"],
+    ["Change in v1.2", "Adds the CRM Extensibility Overview: 28 use cases with diagrams (annex B), technical inventory (7.2), screen architecture (3.4) and contract model (3.3). v1.1 used the updated Functional Guide: six process diagrams; CRM functions with their SvC replacement (sections 3.1–3.5); workshop questions (15.1)"],
+    ["Consolidates", "SAP CRM 7.0 Functional Guide (updated 11 December 2026); SAP CRM Service, Utilities Sales and WebClient Extensibility Overview; CRM Migration Assessment (two versions, see section 2)"],
+    ["Aligned with", "Data Migration Design v1.2, Data Migration Step-by-Step Guide v1.3, Cutover Plan v1.4, CRM Developments Inventory v2.1"],
     ["Detailed steps", "Programs, rules and run sheets stay in the Step-by-Step Guide and the Run Sheet v1.3"],
 ], [1.4, 5.6], size=8)
 
@@ -93,8 +148,7 @@ D.table(["Destination", "What goes there"], [
     ["Archive (Laserfiche)", "Interaction history older than 24 months; all attachments, opened by link"],
     ["Rebuild or retire", "Screens, launcher links, Z fields, actions, workflows, alerts, middleware"],
 ], [1.9, 5.1], size=8)
-D.doc.add_picture(FIG, width=__import__("docx").shared.Inches(6.6))
-D.body("Figure 1 – Migration routes from CRM 7.0")
+pic(FIG, "Figure 1 – Migration routes from CRM 7.0", 5.5)
 D.body("Points that need attention now:")
 for lead, t in (
     ("Customer ID check.", "No interaction or case is imported until its CRM customer resolves to one S/4HANA business partner and one SvC customer."),
@@ -106,8 +160,8 @@ for lead, t in (
 
 # ---------------------------------------------------------------- 2
 D.h("2. Sources and differences resolved")
-D.body("Four files were supplied. Files “-1” and “-2” of the assessment are identical. The third assessment file is a shorter version without the cutover checklist and recovery steps. "
-       "All of them refer to the Data Migration Design v1.0; the current version is v1.2.")
+D.body("Five files were supplied. Files “-1” and “-2” of the assessment are identical. The third assessment file is a shorter version without the cutover checklist and recovery steps. "
+       "The assessments and the Functional Guide use the Data Migration Design v1.0; the current version is v1.2. The Extensibility Overview describes SAP CRM in general, not the NNWW system.")
 D.table(["Topic", "What the documents say", "Used in this document"], [
     ["Bulk history, T-4 weeks", "Design v1.2 §10: load to production at T-4. Short assessment: only if the ID mappings are available by then. Longer assessment, Functional Guide and Cutover Plan v1.4: stage at T-4, import after the ID check", "Stage at T-4 weeks, import on the cutover weekend (Cutover Plan C008, C035). Decision C-D1 stays open"],
     ["Load order of master data", "Assessment body: reconcile business partners first. Design and assessment project section: contract accounts, premises and points of delivery, then business partners", "Contract accounts → premises → points of delivery → business partners → products"],
@@ -115,6 +169,9 @@ D.table(["Topic", "What the documents say", "Used in this document"], [
     ["Open requests", "Assessment and guide: to cases, no case types named", "One of 15 case types by mapping (section 6.2)"],
     ["Back-office exceptions", "Assessment: keep in the responsible system", "Open BPEM cases stay in S/4HANA. New ones reach SvC through the event interface D4 after go-live, if D4 is agreed"],
     ["AMI meters (133,500)", "Used for sizing in the assessment", "Not used: AMI is outside SvC"],
+    ["CRM sales functions", "Overview: quotations, proposals, commercial contracts. Project documents: only Interaction Center use is visible; Marketing and Sales are outside phase 1 (S-2)", "Treated as not used until a count in CRM shows otherwise"],
+    ["Move process", "Overview: guided procedures in CRM. NNWW: CRM workflows and own programs (developments 22–41)", "The NNWW way is described (UC-11, UC-12)"],
+    ["Attachments in CRM", "Overview: technical details not covered", "Storage location is checked in discovery (7.2)"],
     ["T-0", "Assessment: cutover weekend. Cutover Plan: offsets count back from go-live Monday", "Cutover Plan convention"],
 ], [1.3, 3.2, 2.5], size=7.6)
 
@@ -132,6 +189,79 @@ D.table(["CRM object", "Question it answers", "Target after go-live"], [
     ["WebClient screens and launcher", "Where does the agent act?", "SvC customer view, live S/4HANA data, links"],
     ["Z fields, actions, workflows", "What guides the next step?", "S/4HANA fields, SvC extension fields, routing, autoflow, approvals"],
 ], [1.9, 2.2, 2.9], size=7.8)
+
+D.h("3.1 From contact to resolution", 2)
+guide("contact_to_resolution", "Figure 2 – From customer contact to resolution in CRM (source: Functional Guide)")
+D.body("The process stays the same in SvC. Only the records and the tools change.")
+D.table(["Step in CRM", "In SvC after go-live"], [
+    ["Record the contact", "Phone Call with the customer already identified by the Zoom screen-pop. A routine question ends here: no case"],
+    ["Find or create the service request", "Check the open cases of the customer first. Then create a case with case type and category"],
+    ["Assign team and investigate", "Routing by case type and category to the team queue"],
+    ["Site visit: create order, review findings", "Service order from the case. Status changes to Z2 Field Order Created, then Z5 Field Work Completed"],
+    ["Record the resolution", "Resolution note on the case. No interface completes a case; the agent does"],
+    ["Notify the customer, close", "E-mail from the case or letter from S/4HANA, then complete the case"],
+], [2.5, 4.5], size=7.8)
+D.body("What a migrated open request must carry: customer, contract account, premise, billing period, category, priority, responsible team, opening date, the date promised to the customer, and the result so far. "
+       "Keep the date promised to the customer separate from the system deadline.")
+
+D.h("3.2 Notes and evidence", 2)
+D.table(["Type in CRM", "What to preserve", "Target"], [
+    ["Internal note", "Parent record, text type, author, time, internal visibility", "Note ZMIG; must stay internal"],
+    ["Message sent to the customer", "Exact text, recipient, channel, time", "Email on the timeline, or note if CRM kept only the text"],
+    ["File", "Content, name, type, version, source key", "Laserfiche with link ZLFC"],
+    ["Link between records", "Both object types, both numbers, direction", "Reference on the case; S/4HANA order number in the note"],
+    ["External web link", "Document number, access rights, target", "New link after a test; old addresses may stop working"],
+], [1.7, 2.9, 2.4], size=7.8)
+
+D.h("3.3 Products, quotes and contracts", 2)
+guide("offer_to_contract", "Figure 3 – From offer to supply contract in CRM (source: Functional Guide)")
+D.body("A regulated water move-in normally goes straight to the supply contract. The quote steps apply only if NNWW uses them today.")
+D.table(["Object", "What to check in CRM", "After go-live"], [
+    ["Product", "ID, division, validity, allowed customer types", "Service products replicate from S/4HANA (M06)"],
+    ["Product configuration", "Options, rules, source of each value. A meter size may be a fact of the device, not a customer choice", "S/4HANA device and installation data"],
+    ["Quotation", "Items, price basis, expiry, acceptance, follow-on document", "No agreed target (section 7)"],
+    ["CRM sales contract", "Parties, items, effective dates, linked supply contract", "No agreed target (section 7)"],
+    ["IS-U supply contract", "Supply dates, division, installation", "S/4HANA; read live. Created by the move process"],
+    ["Contract account", "Account holder, payment arrangements, contracts", "Replicated from S/4HANA (M03)"],
+], [1.4, 3.2, 2.4], size=7.8)
+
+pic(os.path.join(FD, "fig_crm7_contract_model.png"), "x – The same object in CRM, S/4HANA and SvC", 6.9)
+D.body("Compare the CRM business agreement with the FI-CA contract account one by one. Check whether CRM uses the model with one contract or with two (supply and distribution); a water utility normally needs only one.")
+
+D.h("3.4 Agent screens and launcher links", 2)
+pic(os.path.join(FD, "fig_crm7_screens.png"), "x – Screen architecture: what replaces each CRM layer", 6.9)
+D.body("CRM screens, components and own classes cannot be moved. Only the function behind them is rebuilt, if agents still need it.")
+D.table(["CRM screen", "SvC replacement", "Test"], [
+    ["Identification", "Screen-pop and customer search", "Search by name, account and address; two customers with similar names"],
+    ["Account overview", "Customer view with contract accounts and premises", "Change between two premises: every panel must refresh"],
+    ["History", "Timeline", "Right order, original agent and date, archive link opens"],
+    ["Service request", "Case", "Mandatory fields, status changes, owner"],
+    ["Agent inbox", "Case queues of the nine teams", "Queue access, reassignment, overdue cases"],
+    ["Billing details", "Live S/4HANA data", "Right account opens; amounts agree with S/4HANA"],
+], [1.5, 2.6, 2.9], size=7.8)
+guide("transaction_launcher", "Figure 4 – How the Transaction Launcher passes the customer context (source: Functional Guide)")
+D.table(["Launcher target (example)", "Passed value", "Replacement"], [
+    ["Account balance, transaction FPL9", "Contract account", "Live balance in SvC; link to S/4HANA only if more detail is needed"],
+    ["GIS property view", "Premise reference", "External link from the premise. Keep leading zeros"],
+    ["Document archive", "Document ID", "Archive link ZLFC"],
+], [2.4, 1.5, 3.1], size=7.8)
+D.body("Record for every launcher link: button, business role, system, target, passed values, sign-on and what happens on return.")
+D.body("Required test: open account A, start the link, change to account B, start it again. The second view must show B. With an account that has no mapping, the agent gets a clear message and never the previous balance. "
+       "The target system must check the user's rights itself.")
+
+D.h("3.5 Approval example: leak adjustment", 2)
+guide("leak_adjustment", "Figure 5 – Leak adjustment in CRM (source: Functional Guide; the $250 limit is an example, not NNWW policy)")
+D.table(["Step in CRM", "In SvC after go-live"], [
+    ["Collect the invoice, check eligibility", "High-bill case ZHBL with an adjustment sub-case ZADJ; invoice as evidence"],
+    ["Calculate the credit, approval above a limit", "Approval step on ZADJ with the amount bands of BPD-04. The case is locked in Z3 Awaiting approval"],
+    ["Post the credit once, save the reference", "Posting in S/4HANA after approval; keep the document number on the case. If the result is unclear, look for the posting in S/4HANA before trying again"],
+    ["Rejection", "Reason on the case; inform the customer; no posting"],
+], [2.5, 4.5], size=7.8)
+D.body("An action in CRM has a schedule condition (is it planned?) and a start condition (may it run?). Record both for every active action, otherwise the new rule may run at the wrong time.")
+
+D.h("3.6 Use cases", 2)
+D.body(f"Annex B describes {len(U.UC)} use cases, each with a diagram, what is migrated and what is tested. Together they cover all 97 CRM-dependent developments of the inventory and all 16 case types.")
+D.table(["ID", "Use case", "BPD", "Case type", "Developments", "Build"], [[u["id"], u["title"], u["bpd"], u["types"], U.devs(u), u["builds"]] for u in U.UC], [0.55, 2.2, 0.85, 1.35, 1.1, 0.95], size=7)
 
 # ---------------------------------------------------------------- 4
 D.h("4. Migration approach")
@@ -241,6 +371,9 @@ D.table(["Item", "Why it matters", "Recommendation", "Decide in"], [
     ["Work waiting for approval", "A credit could be posted twice or lost", "List at freeze and compare with S/4HANA postings. Already posted: close in CRM. Not posted: ZADJ in Z3, approval runs again in SvC", "BPD-04"],
     ["Future-dated and incomplete moves", "The move may be in S/4HANA, in CRM, or half in each", "Finish or cancel before the freeze. The rest is entered again in S/4HANA after go-live; failed ones become ZMOV", "BPD-02"],
     ["Z fields that exist only in CRM", "The value is lost or has two owners", "Decide per field (see 7.1)", "BPD-01 / BPD-04"],
+    ["Sewer and solid waste in moves", "They are on the same contract account as water and must start and stop with it. The SvC move wizard does not show all divisions", "Ask SAP to confirm. If it is not supported, decide between a build (G13) and a step in S/4HANA. Test before mock 2", "BPD-02"],
+    ["Customer contacts kept in ECC", "ECC holds its own contacts, some already archived. The 24 months of CRM history may not show them", "Compare a sample of customers. If ECC contacts are needed, archive them with the CRM history", "BPD-03"],
+    ["Service notifications still open", "They belong to the back office, but a customer may be waiting", "They stay in S/4HANA. If the customer expects an answer, create one case with the notification number", "BPD-06"],
     ["Launcher links", "Agents lose a daily function", "List by role with target, parameters and sign-on, then replace by live data, a link or a guided step", "All BPDs"],
 ], [1.35, 1.7, 3.1, 0.85], size=7.4)
 D.h("7.1 Z fields, actions and workflows", 2)
@@ -254,6 +387,22 @@ D.table(["CRM element", "Example", "Treatment"], [
     ["CRM alert", "Cash only, critical need", "Not migrated: calculated from S/4HANA values. The values must be complete before the load"],
 ], [2.0, 2.0, 3.0], size=7.8)
 D.body("Field names in the Functional Guide (for example Z_LEAK_IND) are examples. The real list comes from the CRM system.")
+
+D.h("7.2 Where to find the settings in CRM", 2)
+D.body("Use this list for the discovery extract. The technical names come from the Extensibility Overview and describe SAP standard. They have not been checked in the NNWW system.")
+D.table(["Subject", "Look in", "Record", "Afterwards"], [
+    ["Screens and roles", "BSP_WD_CMPWB; UI configuration with role keys", "Views in use per role, mandatory fields, own views", "Adapt the SvC views by role"],
+    ["Navigation and links", "CRMC_UI_NBLINKS", "Logical links and direct link groups used", "SvC links, or drop"],
+    ["Launcher: web addresses", "SM30, view CRMV_IC_LTX_URL", "URL and passed values", "Section 3.4"],
+    ["Launcher: transactions", "CRMC_UI_ACTIONWZ; CRMS_IC_CROSS_SYS; own classes from CL_CRM_IC_ABOX_ABSTRACT", "Transaction, system, own logic in the class", "Live view, link or retire"],
+    ["Z fields", "Easy Enhancement Workbench (EEWB); Application Enhancement Tool (AET)", "Object, type, length, value list, filled in how many records", "Section 7.1"],
+    ["Actions (PPF)", "Action profiles and definitions", "Schedule and start condition, result, last run", "Autoflow, template or retire"],
+    ["Workflows", "Workflows started by actions; move, Post Credit and Post Refund workflows", "Open items at the freeze, approvers, limits", "UC-07, UC-11"],
+    ["Products", "Master data templates; BRFplus rules; ISU_PROD_COND_GEN", "Products linked to water, sewer and solid waste", "Maintained in S/4HANA"],
+    ["Product functions", "Business function CRM_UT_ER_1", "Active or not. Project documents name only ISU_CRM_1 and ISU_CRM_2", "If not active, simplified products are not used"],
+    ["Transactions", "CRMD_ORDERADM_H by PROCESS_TYPE", "Count by type, age, status; quotes, contracts, requests, tasks", "Fills the [x] values"],
+], [1.15, 2.35, 2.2, 1.3], size=7.2)
+D.body("The CRM custom code has not been scanned: the Readiness Check covered ECC only. The 97 developments are therefore the known list, not a proven complete one. Run a custom-code scan on CRM before the mapping is signed.")
 
 # ---------------------------------------------------------------- 8
 D.h("8. Data cleansing and loads")
@@ -293,6 +442,7 @@ D.table(["Mock", "When", "Scope", "Passed when"], [
 
 # ---------------------------------------------------------------- 10
 D.h("10. Cutover")
+guide("history_load", "Figure 6 – When the 24 months of history are loaded (source: Functional Guide)")
 D.body("Offsets count back from go-live Monday. C-numbers are tasks of the Cutover Plan v1.4. The 24 months count back from the CRM freeze on Friday 18:00.")
 D.table(["When", "Activity", "Owner", "Done when"], [
     ["T-28 (C007, C008)", "Mock 3 signed off. Extract history up to cut-off D1, load to staging, transform. Nothing goes to SvC yet", "Data migration lead", "Extracted = transformed + rejected"],
@@ -340,6 +490,7 @@ D.table(["Check", "Target"], [
     ["Same file loaded twice", "No duplicates, no messages, no postings"],
 ], [5.0, 2.0], size=7.8)
 D.h("12.1 Worked example: disputed water bill", 2)
+guide("sr4102_records", "Figure 7 – Contacts, tasks and evidence of request SR-4102 (source: Functional Guide)")
 D.body("Test data is fictitious. The customer has two premises; the dispute concerns only premise P-19. The example is run in mock 1 as Billing specialist and as a user with restricted archive access.")
 D.table(["CRM record", "Expected in SvC"], [
     ["Call C-01: agent opens request SR-4102 for the November bill", "Phone Call on the timeline with the original date and agent; one open ZHBL case with CRM reference SR-4102, contract account and premise P-19"],
@@ -385,9 +536,21 @@ D.table(["#", "Decision", "Owner", "Needed"], [
     ["10", "Relationship categories that map to Z01 and Z02", "Customer Service (BPD-01)", "Before mock 1"],
     ["11", "One-off message volume for the first replication", "Integrator, SAP", "Before mock 2"],
     ["12", "Z fields, launcher links and workflows still in use, with one real example each", "Customer Service, CRM lead", "Discovery"],
+    ["13", "Sewer and solid waste in the SvC move wizard: SAP confirmation, build G13 or step in S/4HANA", "S/4HANA programme, SAP (BPD-02)", "Before mock 2"],
+    ["14", "Contacts kept in ECC: archive with the CRM history or leave out", "Customer Service, Records", "Design"],
+    ["15", "Custom-code scan of the CRM system", "CRM lead", "Discovery"],
 ], [0.35, 3.75, 1.8, 1.1], size=7.6)
+D.h("15.1 Questions for the discovery workshop", 2)
+D.table(["Team", "Question"], [
+    ["Customer Service", "Which details of closed requests must be visible next to recent contacts?"],
+    ["Customer Service", "Which older cases still need work, and which team takes each one?"],
+    ["Records management", "Which history period, archive format and access rights are approved?"],
+    ["Records management", "How do agents find a file when its parent record is only in the archive?"],
+    ["Application owners", "Which quotes, Z fields, launcher links and approval workflows are used today? Show one real transaction for each and name the future owner."],
+    ["Application owners", "Does NNWW use separate quotations or CRM sales contracts at all? Bring counts and one complete example per type."],
+], [1.5, 5.5], size=7.8)
 D.h("16. Next steps")
-for t in ("Count CRM transactions by type, status, age and channel, and fill the [x] values.", "Settle decisions 3, 4 and 12 in the BPD workshops.",
+for t in ("Count CRM transactions by type, status, age and channel, and fill the [x] values.", "Settle decisions 3, 4, 12, 13 and 14 in the BPD workshops.", "Walk through the use cases of annex B with the agents of each team.",
           "Build the first proof with the billing example of section 12.1.", "Correct section 10 of the Data Migration Design v1.2, which still shows the bulk load to production at T-4 weeks."):
     D.doc.add_paragraph(t, style="List Number").paragraph_format.space_after = Pt(2)
 
@@ -420,6 +583,23 @@ for t, u in (("Service request", H + "SUPPORT_CONTENT/crm/3354675499.html"),
              ("Application Enhancement Tool", CRM + "14e6b555810a47a0a4d0284e048cb3e0/a4ec5f5be99246b49c0655ee7971c465.html"),
              ("Actions in SAP CRM", CRM + "cb77bf16eae9401fb7c569c5ac3b4bb6/65bacdcb2e164428adde4137a39685cf.html")):
     link(t, u)
+D.page_break()
+D.h("Annex B. Use cases with diagrams")
+D.body("Each diagram shows the process in CRM today and in SvC after go-live. Green = front office, yellow = ECC or S/4HANA, grey = another system. "
+       "The CRM steps come from the source documents and the developments inventory. Confirm them with the agents in the BPD workshops.")
+for g, name in enumerate(U.GROUPS):
+    D.h(f"B.{g + 1} {name}", 2)
+    for u in [x for x in U.UC if x["group"] == g]:
+        h = D.h(f"{u['id']} {u['title']}", 3); h.paragraph_format.keep_with_next = True
+        D.doc.add_picture(os.path.join(FD, f"fig_crm7_{u['id'].lower()}.png"), width=Inches(6.85))
+        D.doc.paragraphs[-1].paragraph_format.space_after = Pt(3); D.doc.paragraphs[-1].paragraph_format.keep_with_next = True
+        rows = [["Migration", u["moves"]], ["Test", u["test"]]] + ([["Note", u["note"]]] if u["note"] else [])
+        rows.append(["Reference", f"{u['bpd']} · case type: {u['types']} · developments: {U.devs(u)} · build: {u['builds']}"])
+        D.table(["Item", "Detail"], rows, [0.9, 6.1], size=7.6)
+        for r_ in D.doc.tables[-1].rows[:-1]:
+            for c_ in r_.cells:
+                for p_ in c_.paragraphs:
+                    p_.paragraph_format.keep_with_next = True
 for t in D.doc.tables:  # keep table rows on one page
     for r in t.rows:
         r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
