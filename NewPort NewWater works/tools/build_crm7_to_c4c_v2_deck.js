@@ -60,7 +60,7 @@ section("Opening");
   s.addText("From SAP CRM 7.0 to C4C V2", { placeholder: "title" });
   s.addText("Why customers move, what makes it hard, and how to migrate", { placeholder: "sub" });
   T(s, "14 December 2026", 0.7, 6.6, 5, 0.35, { color: C.accent5 });
-  s.addNotes("C4C V1 is SAP Cloud for Customer. V2 is SAP Sales Cloud and SAP Service Cloud Version 2. Slides 15 and 16 have yellow fields that the presenter must complete or remove before the meeting.");
+  s.addNotes("C4C V1 is SAP Cloud for Customer. V2 is SAP Sales Cloud and SAP Service Cloud Version 2. Slides 16 and 17 have yellow fields that the presenter must complete or remove before the meeting.");
 }
 {
   const s = slide("The short answer: go straight to V2, and plan a new implementation", "This slide answers the main questions in one view. The other slides give the detail.");
@@ -204,6 +204,20 @@ section("Migration experience");
   });
 }
 {
+  const s = slide("If a load fails: stop, correct, then continue", "These steps are rehearsed in the mock loads. The fallback includes how contacts are recorded while neither system is complete. Contacts taken in that time are added and checked afterwards.");
+  [["Customer numbers do not match", ["Set the affected records aside", "Correct the mapping in the leading system", "Validate again, then load them"], "Other records can go on"],
+   ["Only part of the history is loaded", ["Compare the record keys", "Find the missing records", "Load only those, without duplicates"], "Never repeat the full load blindly"],
+   ["Open work or required history is missing", ["Hold the cutover", "Use the rehearsed fallback", "Agents go on recording contacts"], "Business owner approves any limited start"]]
+  .forEach(([h, l, f], i) => {
+    const x = 0.6 + i * 4.1, last = i === 2;
+    box(s, x, 1.65, 3.9, 4.75);
+    T(s, h, x + 0.25, 1.85, 3.4, 0.75, { fontSize: 18, bold: true, color: C.text2 });
+    l.forEach((t, j) => { disc(s, j + 1, x + 0.25, 2.85 + j * 0.8, 0.45); T(s, t, x + 0.85, 2.85 + j * 0.8, 2.85, 0.5, { fontSize: 15, valign: "middle" }); });
+    box(s, x + 0.2, 5.35, 3.5, 0.85, last ? C.text2 : C.accent5);
+    T(s, f, x + 0.35, 5.35, 3.2, 0.85, { fontSize: 14, bold: true, valign: "middle", color: last ? C.background1 : C.text2 });
+  });
+}
+{
   const s = slide("What the project has taught us so far", "Design-phase lessons. 97 known CRM-dependent developments were reviewed one by one; 12 developments remain in the agreed design, some of them optional. The CRM custom code has not been scanned yet, so 97 is the known list and not a proven complete one.");
   box(s, 0.6, 1.65, 4.1, 4.83, C.text2);
   T(s, "97", 0.9, 1.95, 3.5, 1.1, { fontSize: 66, bold: true, color: C.accent2, valign: "middle" });
@@ -265,7 +279,7 @@ section("Migration experience");
     ["Responsible for", OPEN("[your responsibilities]"), OPEN("[your responsibilities]")],
     ["Approach", "Replicate, import, read live, archive", OPEN("[how data and functions moved]")],
     ["Upgrade or reimplementation", "Reimplementation with selective migration", OPEN("[name used in the contract]")],
-    ["Challenges", "See slide 11", OPEN("[two or three real examples]")],
+    ["Challenges", "See slide 12", OPEN("[two or three real examples]")],
     ["Scope and volume", "Service; figures on slide 9", OPEN("[Sales / Service, objects, records]")],
     ["Result", "Design complete, not live", OPEN("[one result you can prove]")]], [3.3, 4.4, 4.4], { rowH: 0.49, fs: 14 });
 }
@@ -283,6 +297,21 @@ section("Migration experience");
 
 // ------------------------------------------------------------ close
 section("Next steps");
+{
+  const s = slide("Plan 9 to 15 months; build and integration take longest", "Planning assumption for a mid-sized utility with much WebIC customization. It is not a measured value and not the plan of the current project. Work packages overlap, so the weeks must not be added up. Confirm the estimate after discovery, above all if S/4HANA is introduced at the same time.");
+  const w = [["Discovery and assessment", 4, 6], ["Fit-to-standard and design", 6, 8], ["Configuration and extensions", 12, 20], ["Integration development", 12, 20], ["Migration preparation", 10, 16], ["Integration testing", 6, 8], ["User acceptance testing", 4, 6], ["Training and readiness", 4, 6], ["Cutover preparation", 2, 4], ["Support after go-live", 4, 8]];
+  const cat = w.map(([n, a, b]) => `${n}: ${a}–${b}`);
+  s.addChart(P.charts.BAR, [{ name: "Minimum", labels: cat, values: w.map(x => x[1]) }, { name: "Up to maximum", labels: cat, values: w.map(x => x[2] - x[1]) }], {
+    x: 0.5, y: 1.5, w: 8.3, h: 5.1, barDir: "bar", barGrouping: "stacked", barGapWidthPct: 45, chartColors: [C.accent1, C.accent2], altText: "Weeks per work package, minimum and maximum",
+    catAxisOrientation: "maxMin", catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: C.text1, catGridLine: { style: "none" },
+    valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 20, valGridLine: { style: "none" },
+    showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "+mn-lt", legendColor: C.text1, showTitle: true, title: "Weeks per work package", titleFontSize: 14, titleFontFace: "+mn-lt", titleColor: C.text2 });
+  box(s, 9.1, 1.65, 3.6, 4.85, C.text2);
+  T(s, "9–15", 9.4, 1.85, 3.1, 0.95, { fontSize: 54, bold: true, color: C.accent2, valign: "middle" });
+  T(s, "months for a mid-sized utility with much WebIC customization", 9.4, 2.85, 3.05, 1.0, { fontSize: 16, color: C.background1 });
+  T(s, bullets(["Work packages overlap; do not add up the weeks", "Confirm after discovery", "An S/4HANA programme at the same time can change it"], 8), 9.4, 4.05, 3.1, 2.3, { fontSize: 14, color: C.background1 });
+  src(s, "Planning assumption from the CRM 7.0 to C4C V2 utilities assessment, not a measured value.");
+}
 {
   const s = slide("Five things a CRM 7.0 customer can start now", "A six-to-eight-week assessment with a proof of concept can cover steps 1 to 4. These steps stay useful whichever product is chosen.");
   [["Inventory", "Transaction types, custom code, launcher links, interfaces and reports, with usage and owner"], ["Clean the customer data", "Duplicates, addresses and numbers, before S/4HANA and V2 need them"], ["Decide on history", "How many months move, what is archived and who may see it"], ["Prove the hard calls", "Prototype the most frequent and the most difficult calls with agents"], ["Align with S/4HANA", "Which system goes live first, and when customer numbers become stable"]]
