@@ -18,6 +18,9 @@ from nnww_docx_style import BrandedDoc
 import nnww_client_alias as CA
 import nnww_enrich as EN
 import nnww_zoom_questions as ZQ
+import uc_application_architecture_figures as AF
+from docx.enum.section import WD_ORIENT, WD_SECTION
+from docx.shared import Inches
 
 ROOT = os.path.dirname(HERE)
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
@@ -25,8 +28,8 @@ AMI = os.path.join(ROOT, "Solution Design", "AMi Solution", "AMI Delivery")
 RFP = os.path.join(ROOT, "RFP")
 OUTDIR = os.path.join(ROOT, "Solution Design", "Application Architecture")
 FIG = os.path.join(OUTDIR, "figures")
-OUT = os.path.join(OUTDIR, "Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.0.docx")
-VER, DATE = "v1.0", datetime.date.today().strftime("%d %B %Y")
+OUT = os.path.join(OUTDIR, "Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.1.docx")
+VER, DATE = "v1.1", datetime.date.today().strftime("%d %B %Y")
 os.makedirs(FIG, exist_ok=True)
 
 
@@ -105,73 +108,26 @@ for k, i in enumerate(IFACE, start=1):
                    t[4] if t else "–", t[5] if t else "–"))
 
 
-# ---------------------------------------------------------------- figures
-def figure_landscape(path, title, top, middle, bottom, notes, colours):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyBboxPatch
-    fig, ax = plt.subplots(figsize=(13, 7.6), dpi=170)
-    ax.set_xlim(0, 130); ax.set_ylim(0, 78); ax.axis("off")
-
-    def box(x, y, w, h, t, lines, col, fill="white", fs=8.4):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", lw=1.6, ec=col, fc=fill))
-        ax.text(x + 1.2, y + h - 1.8, t, fontsize=fs + 1.4, fontweight="bold", color="#1C1F1D", va="top")
-        for i, l in enumerate(lines):
-            ax.text(x + 1.2, y + h - 5.2 - i * 2.7, l, fontsize=fs, color="#1C1F1D", va="top")
-
-    def link(x1, y1, x2, y2, label="", lx=0, ly=0, col="#555555", style="<|-|>"):
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle=style, color=col, lw=1.3, shrinkA=0, shrinkB=0, mutation_scale=12))
-        if label:
-            ax.text(lx, ly, label, fontsize=7.8, color=col, ha="center")
-
-    ax.text(1, 77.5, title, fontsize=14, fontweight="bold", color="#1C1F1D", va="top")
-    for (x, w, t, lines, ci) in top:
-        box(x, 58, w, 14, t, lines, colours[ci])
-    for (x, w, t, lines, ci, fill) in middle:
-        box(x, 24, w, 28, t, lines, colours[ci], fill=fill)
-    box(1, 2, 128, 15, bottom[0], bottom[1], colours[0])
-    for n in notes:
-        link(*n)
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+# ---------------------------------------------------------------- figures (RFP based, see uc_application_architecture_figures.py)
+ASIS_PNG, ENV_PNG, TOBE_PNG = (os.path.join(FIG, f) for f in ("asis_application_architecture.png", "asis_environments.png", "tobe_application_architecture.png"))
+AF.asis(ASIS_PNG); AF.environments(ENV_PNG); AF.tobe(TOBE_PNG)
 
 
-K, G, B_, O, R, GR = "#555555", "#1F8A4C", "#2F5F8F", "#B7791F", "#B03A2E", "#F3F7F2"
-ASIS_PNG, TOBE_PNG = os.path.join(FIG, "asis_landscape.png"), os.path.join(FIG, "tobe_landscape.png")
-figure_landscape(
-    ASIS_PNG, "Utility Client – AS-IS application landscape (on-premise)",
-    [(1, 30, "Customer channels", ["Phone and IVR (being replaced)", "Customer portal and app (SEW)", "Walk-in counter"], 0),
-     (34, 30, "SAP CRM 7.0 EHP7", ["Interaction Center (agents)", "Marketing, sales, service"], 4),
-     (91, 38, "SAP NetWeaver tools", ["BW 7.4 (reporting)", "Solution Manager 7.2", "Windows Server, SQL Server 2012"], 0)],
-    [(1, 38, "SAP PI 7.5", ["Process Integration middleware", "Interfaces to partners and", "third parties", "SFTP drops"], 2, "white"),
-     (46, 38, "SAP ERP 6.0 EHP7 (ECC)", ["IS-U / CCS, FI-CA, billing", "EDM, device management", "PM / CS, MM, FI / CO, QM", "3,782 custom objects,", "491 modifications"], 1, GR),
-     (91, 38, "Point-to-point and custom", ["Direct RFC (field mobility, fleet)", "Scheduled files / SFTP", "Built-in AMI API and file links", "≈ 37 custom AMI programs"], 0, "white")],
-    ("External systems (69 interfaces)", ["AMI head-end · Field mobility · CMMS · GIS · Fleet · Portal, IVR and payments · Payment plans · Bank · City finance",
-                                          "Print provider · Address service · Weather service · Third-party jurisdictions · KPI reporting"]),
-    [(39.6, 36, 45.4, 36, "RFC", 42.5, 37.6), (84.6, 36, 90.4, 36, "RFC", 87.5, 37.6), (20, 23.4, 20, 17.6, "SFTP / API", 26, 20.2), (110, 23.4, 110, 17.6, "RFC / files", 116.5, 20.2),
-     (31.4, 65, 33.6, 65, "", 0, 0), (55, 57.4, 55, 52.6, "replication (BDocs)", 63, 54.6)],
-    [K, G, O, B_, R])
-figure_landscape(
-    TOBE_PNG, "Utility Client – TO-BE application landscape (SAP cloud, Clean Core)",
-    [(1, 30, "Customer channels", ["New IVR and contact centre", "Customer portal and app (SEW)", "E-mail, chat, walk-in"], 0),
-     (34, 30, "SAP BTP services", ["Cloud Identity Services", "SAP Build (Work Zone, process automation)", "AI Units (Joule)"], 2),
-     (91, 38, "Analytics and ALM", ["S/4 embedded analytics (CDS)", "Enterprise reporting: decision open", "ALM tool: decision open"], 0)],
-    [(1, 38, "SAP Service Cloud V2", ["+ Add-On for Utilities", "Agent desktop, cases, routing", "Knowledge, e-mail, chat", "Guided moves, financials", "Collections, deposits"], 1, GR),
-     (46, 38, "SAP Integration Suite", ["Cloud Integration (3 tenants, BTP credits)", "SAP-delivered packages", "API Management, JMS queues", "Cloud Connector", "Monitoring and alerting"], 2, "white"),
-     (91, 38, "SAP S/4HANA Utilities", ["Private cloud, converted from ECC", "Billing, FI-CA, collections", "Device mgmt, meter reading", "AMI integration (standard)", "S/4HANA Service, PM, MM, FI"], 3, "white")],
-    ("External and retained systems – all through SAP Integration Suite", ["AMI head-end (operational tier) · Field mobility · CMMS · GIS · Fleet · Portal, IVR and payments · Payment plans · Bank",
-                                                                           "City finance · Print provider · Address service · Third-party jurisdictions · KPI reporting"]),
-    [(39.6, 36, 45.4, 36, "JSON", 42.5, 37.6), (84.6, 36, 90.4, 36, "SOAP", 87.5, 37.6), (65, 23.4, 65, 17.6, "REST / SFTP / RFC", 72, 20.2),
-     (16, 57.4, 16, 52.6, "", 0, 0), (36.5, 57.4, 36.5, 52.6, "SSO", 39, 54.6, "#B7791F", "-|>")],
-    [K, G, O, B_, R])
+def turn(landscape):
+    """Start a new page in the given orientation."""
+    sec = D.doc.add_section(WD_SECTION.NEW_PAGE)
+    sec.orientation = WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
+    sec.page_width, sec.page_height = (Inches(11), Inches(8.5)) if landscape else (Inches(8.5), Inches(11))
+
 
 # ---------------------------------------------------------------- document
 D = BrandedDoc("Utility Client  |  Application Architecture – AS-IS and TO-BE", f"Nammiai  |  Application Architecture {VER}")
 D.title("Application Architecture – AS-IS and TO-BE", "Utility Client application landscape and integrations: from SAP ECC 6.0 and CRM 7.0 on-premise to SAP S/4HANA Utilities, SAP Service Cloud V2 and SAP Integration Suite",
         f"Utility Client  |  {VER}  |  {DATE}")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [(VER, DATE, "First issue for Utility Client review", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "08 December 2026", "First issue for Utility Client review", "Nammiai Solution Team"),
+        (VER, DATE, "AS-IS and TO-BE application architecture diagrams redrawn from the RFP (Attachment A); SAP environments figure and RFP requirement trace added; "
+         "application lifecycle management set to SAP Cloud ALM and open decision L5 (meter data management) added, both from the statement of work", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 
 # 1 Introduction
 D.h("1. Introduction")
@@ -188,6 +144,7 @@ D.table(["In scope", "Out of scope"], [
 D.h("1.3 References", 2)
 D.table(["Document", "Use in this architecture"], [
     ("RFP – Current System Landscape and Projected Future Landscape (Attachment A)", "AS-IS landscape, SAP modules, interfaces, RICEFW inventory"),
+    ("RFP – Consulting Services, SAP System Integration (Addendum 3); Statement of Work; latest Bill of Materials", "TO-BE components, scope and licences"),
     ("RFP – SAP Readiness Check for S/4HANA Conversion (Attachment B)", "Custom code and simplification items"),
     ("Solution Design – Processes, Developments and Integration v1.1", "TO-BE customer service architecture, interface dispositions and targets"),
     ("AMI Solution Design v1.0; Sentryx Integration Flows – Current State and Standard Mapping v1.0", "AMI AS-IS vs TO-BE, architecture decisions"),
@@ -224,9 +181,11 @@ h, rows = tab(SD_T, "11. Risks")
 D.table(h, rows, [0.3, 1.6, 1.6, 2.5, 1.0], size=7.2)
 D.table(["#", "Open landscape decision", "Options"], [
     ("L1", "Enterprise reporting after BW 7.4", "Retain BW, move to BW/4HANA, or adopt SAP Datasphere / Analytics Cloud (25 Analytics Cloud users and HANA Cloud are on the latest Bill of Materials) – deferred in the current scope"),
-    ("L2", "Application lifecycle management after Solution Manager 7.2", "SAP Cloud ALM or Solution Manager – to confirm"),
+    ("L2", "Application lifecycle management after Solution Manager 7.2", "The statement of work includes the implementation of SAP Cloud ALM. Still to confirm: the date Solution Manager is switched off and who monitors ECC until then"),
     ("L3", "Event-driven integration", "The Event Mesh capability comes with Integration Suite (entitlement to confirm under the BTP Enterprise Agreement); Advanced Event Mesh is not licensed. Asynchronous flows use Cloud Integration JMS queues and can move to Event Mesh later"),
     ("L4", "Zoom Contact Center / IVR", "Named in the SOW. Zoom-delivered adapter (none found), Synqed connector from the Zoom Marketplace (A′) or the D8 build (Smart Embed + Integration Suite) – decided by ZQ01, ZQ17 and ZQ18; all open questions in section 4.4"),
+    ("L5", "SAP Meter Data Management (MDM / MDUS)", "The RFP asks for SAP Meter Data Management and the statement of work includes its enablement, but keeps validation of reads (VEE) in Sentryx. "
+     "Decision B-1 in section 1.5 makes Sentryx the operational MDUS tier. To confirm: which functions run in SAP (for example hourly data for the portal, monitoring of silent meters) and which licence covers them"),
 ], [0.4, 2.6, 4.0], size=7.6)
 D.h("2.2 Assumptions", 2)
 for t in ["S/4HANA Utilities is reached by conversion from the current ECC system and runs in SAP's private cloud.",
@@ -260,7 +219,17 @@ for t in ["Clean Core: no modifications to SAP code or SAP-delivered integration
 # 3 AS-IS
 D.h("3. AS-IS Application Architecture")
 D.h("3.1 Landscape overview", 2)
-D.figure(ASIS_PNG, "Figure 1 – AS-IS application landscape", width=7.0)
+D.body("Figure 1 shows the applications and data flows that run today. It is redrawn from the interface diagram in the RFP (Attachment A, page 2), in the same layout, "
+       "so that it can be compared with the TO-BE diagram in Figure 3. Figure 2 shows the SAP environments from pages 1 and 2 of the same attachment.")
+D.bullet("SAP ERP 6.0 holds customer, device, billing and contract accounting data. CRM, BW and Solution Manager connect to it directly.", "Centre.")
+D.bullet("All external systems connect through SAP PI 7.5, file transfer or direct RFC.", "Middleware.")
+D.bullet("16 external systems exchange data through the 69 interfaces listed in the RFP: the 15 on the RFP diagram and Confluence. "
+         "The RFP text names three more without listing an interface: the phone system and IVR, the USPS address tool and the US Weather Service.", "Outside.")
+D.body("The figure counts each interface under the system named in the RFP. Section 3.4 groups them by work area, so one GIS and one AME interface appear there under Cityworks / Public Works.")
+turn(True)
+D.figure(ASIS_PNG, "Figure 1 – AS-IS application architecture (source: RFP Attachment A, page 2 and sections 1.1 to 1.7)", width=9.3)
+turn(False)
+D.figure(ENV_PNG, "Figure 2 – AS-IS SAP environments (source: RFP Attachment A, pages 1 and 2)", width=7.0)
 D.table(["Item", "AS-IS"], [
     ("SAP releases", "SAP ERP 6.0 EHP7 SP10; CRM 7.0 EHP7 SP10; BW (NetWeaver 7.4 SP14); PI (NetWeaver 7.5 SP18); Solution Manager 7.2 SP19"),
     ("Hosting", "On-premise; Windows Server 2012 R2 (moving to 2016); Microsoft SQL Server 2012 Enterprise SP4 (moving to 2016)"),
@@ -315,7 +284,23 @@ for t in ["CRM 7.0 and ECC replicate customer data in both directions, which nee
 # 4 TO-BE
 D.h("4. TO-BE Application Architecture")
 D.h("4.1 Landscape overview", 2)
-D.figure(TOBE_PNG, "Figure 2 – TO-BE application landscape", width=7.0)
+D.body("The RFP describes the future system in words only (Attachment A, section 2) and contains no TO-BE diagram. Figure 3 is therefore our proposal. It uses the layout of the AS-IS figure and marks the source of every box: "
+       "RFP, statement of work, Bill of Materials or design proposal. The table shows how the RFP requirements lead to the architecture.")
+D.table(["RFP requirement", "RFP source", "TO-BE architecture"], [
+    ("Modern, standardised S/4HANA based on Clean Core", "Attachment A, section 2", "SAP S/4HANA 2025 Utilities in the private cloud (RISE), converted from ECC; no modifications"),
+    ("Retire, replace with standard or re-platform every RICEFW object", "Attachment A, section 2, item 1", "Each of the 69 interfaces has a disposition in Appendix 1; custom AMI programs are replaced by the standard AMI framework"),
+    ("SAP BTP for necessary extensions", "Attachment A, section 2, item 2", "SAP Integration Suite, Identity Services and SAP Build; extensions outside the core"),
+    ("Use of the granular AMI data", "Attachment A, section 2", "Standard AMI services with Sentryx; meter data management split to confirm (L5)"),
+    ("Implement SAP Meter Data Management", "RFP, Migration Services", "SAP MDM / MDUS, marked as open decision (L5)"),
+    ("Integration of IVR technology", "Attachment A, sections 1.5 and 2", "Zoom Contact Center and IVR on S/4HANA APIs"),
+    ("Customer portal with SEW; API-based integration to portals", "RFP, Migration Services", "SEW connected through API Management"),
+    ("Integration with GIS, payment, meter data and financial systems", "RFP, Migration Services", "All external systems connected through one hub, SAP Integration Suite"),
+    ("Materials management, storeroom, procurement, backflow prevention", "RFP, Migration Services", "S/4HANA materials, quality and finance functions with the Fiori user interface"),
+], [2.5, 1.6, 2.9], size=7.6)
+D.body("The RFP does not name a successor for CRM 7.0 or PI 7.5. SAP Service Cloud V2, SAP Integration Suite, SAP Cloud ALM and Zoom come from the statement of work.")
+turn(True)
+D.figure(TOBE_PNG, "Figure 3 – TO-BE application architecture (proposal; R = RFP, S = statement of work, B = Bill of Materials, D = design proposal)", width=9.3)
+turn(False)
 D.h("4.2 SAP applications and components", 2)
 D.table(["Application", "TO-BE role", "Replaces"], [
     ("SAP S/4HANA Utilities (private cloud)", "Utilities core: customer, contract, device, meter reading, billing, FI-CA, collections, AMI integration framework, BRFplus rules, BPEM", "SAP ERP 6.0 IS-U / CCS, EDM"),
@@ -326,7 +311,7 @@ D.table(["Application", "TO-BE role", "Replaces"], [
     ("SAP Build (process automation)", "Approval workflows where S/4 flexible workflow does not cover the need (SAP Build users and runtime)", "Custom workflows"),
     ("SAP AI Units (Joule, generative AI)", "Case summaries, e-mail drafts, consumption summaries (50 AI Units on the latest Bill of Materials)", "–"),
     ("Analytics", "S/4 embedded analytics (CDS) and SCv2 analytics; enterprise reporting platform is an open decision (L1)", "SAP BW 7.4 (to be decided)"),
-    ("Application lifecycle management", "Open decision (L2): SAP Cloud ALM or Solution Manager", "Solution Manager 7.2 (to be decided)"),
+    ("SAP Cloud ALM", "Application lifecycle management: technical monitoring (statement of work); switch-off date of Solution Manager open (L2)", "Solution Manager 7.2"),
 ], [2.0, 3.4, 1.6], size=7.4)
 D.h("4.3 Retained and retired applications", 2)
 D.table(["Application", "TO-BE status"], [
