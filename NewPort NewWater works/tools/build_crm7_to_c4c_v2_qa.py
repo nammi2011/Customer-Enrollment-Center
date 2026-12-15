@@ -10,8 +10,8 @@ from docx.enum.text import WD_COLOR_INDEX
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "CRM7_to_C4C_V2_Questions_and_Answers_v1.1.docx")
-D = BrandedDoc("SAP CRM 7.0 to SAP Sales and Service Cloud V2  |  Questions and Answers", "v1.1  |  14 December 2026")
+OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "CRM7_to_C4C_V2_Questions_and_Answers_v1.2.docx")
+D = BrandedDoc("SAP CRM 7.0 to SAP Sales and Service Cloud V2  |  Questions and Answers", "v1.2  |  15 December 2026")
 D.title("From SAP CRM 7.0 to C4C V2", "Questions and answers", "Why customers move, what makes it hard, and migration experience")
 
 D.h("Terms used")
@@ -114,7 +114,7 @@ D.table(["Challenge", "Decision or lesson (V2 project)"], [
     ("One issue exists as several CRM tasks", "Merge them into one case with the follow-ups inside"),
     ("Old open tasks nobody works on", "Close them before cutover; move only real work"),
     ("Dependency on the S/4HANA conversion", "One common cutover plan with go / no-go points"),
-    ("97 known CRM-dependent developments", "Reviewed one by one; 12 developments remain in the agreed design, some of them optional"),
+    ("101 known CRM-dependent developments", "Reviewed one by one; 12 developments remain in the agreed design, some of them optional"),
 ], (2.9, 4.1), size=8.5)
 D.h("If a load fails", 3)
 for x in ("Wrong customer numbers: set the affected records aside, correct the mapping and validate again.",
@@ -169,7 +169,7 @@ D.table(["Measure", "V2 project (planning figures)", "V1 project"], [
     ("Interaction history", "24 months, in the order of 230,000 records", "[number, period]"),
     ("Open requests", "To be measured; kept low by closing old ones first", "[number]"),
     ("Service Cloud users", "Up to 50", "[number]"),
-    ("CRM-dependent developments", "97 reviewed, 12 remaining", "[number]"),
+    ("CRM-dependent developments", "101 reviewed, 12 remaining", "[number]"),
     ("Duration and effort", "[months, person-days]", "[months, person-days]"),
 ], (2.0, 3.0, 2.0), size=8.5)
 

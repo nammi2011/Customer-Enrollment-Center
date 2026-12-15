@@ -25,7 +25,7 @@ SERVICE_LIST = r"C:\Users\jnamm\OneDrive\Documents\Service Cloud for Utilities\S
 if not os.path.exists(SERVICE_LIST):  # file moved: fall back to the copy in the NNWW documents folder
     SERVICE_LIST = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "NewPort NewWater works", "SAP Utilities_V2_ServiceList_April_2026 (1).xlsx")
 FIG = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "figures_scv2")
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.2.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v1.3.docx")
 LOGO = r"C:\Users\jnamm\OneDrive\Documents\SAP Standard Material\Nammiai Templates\Logo\logo_banner.png"
 
 GREEN_DARK = RGBColor(0x0F, 0x51, 0x32)
@@ -287,7 +287,7 @@ hp = sec.header.paragraphs[0]
 hp.text = "Newport News Waterworks  |  SAP Service Cloud V2 Solution Design"
 hp.runs[0].font.size = Pt(8); rule(hp, size=6)
 fp = sec.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-fr = fp.add_run("v1.2  |  11 December 2026  |  Page "); fr.font.size = Pt(8)
+fr = fp.add_run("v1.3  |  15 December 2026  |  Page "); fr.font.size = Pt(8)
 for tag, txt in (("begin", None), (None, "PAGE"), ("end", None)):
     run = fp.add_run(); run.font.size = Pt(8)
     if tag:
@@ -339,7 +339,8 @@ s = doc.add_paragraph(); s.add_run("Newport News Waterworks – CRM 7.0 replacem
 rule(s)
 table(["Item", "Detail"], [
     ["Document", "NNWW SCv2 Solution Design – Processes, Developments, Integration"],
-    ["Version / date", "v1.2 – 11 December 2026 – draft for fit-to-standard workshops"],
+    ["Version / date", "v1.3 – 15 December 2026 – draft for fit-to-standard workshops"],
+    ["Change in v1.3", "Figures of the CRM Developments Inventory and Disposition v2.2: 101 CRM-dependent objects, 69 (68 %) need no code (§6.3). The list of builds D1–D9 and G10–G12 does not change."],
     ["Change in v1.2", A.ALIGN_NOTE + " Development IDs SC-C01…SC-X04 are replaced by D1–D9 and G10–G12 (reconciliation in §6.0); process development references and step texts realigned; G12 added for the S/4 logic of the external alert catalogue (Configuration Guide 5.0.0JA)."],
     ["Change in v1.1", "Service orders: customer-requested field work is created as an SCv2 service order and replicated to an S/4HANA maintenance service order that generates the PM order executed in Clevest (SAP Maintenance Service for Utilities). SC-I03 re-scoped to the utilities extension of SAP's service-order integration (Medium); SC-I04 no longer carries order status. Aligned with NNWW SCv2 Functional Scope by Model v1.1"],
     ["Purpose", "Define the Service Cloud Version 2 business process scope for NNWW, the developments needed to meet the RFP, how much existing code is reused or retired, and the complete integration of Service Cloud V2 with S/4HANA Utilities and every connected NNWW system"],
@@ -447,7 +448,7 @@ for pid, pname, plist in PROCESSES:
 # ============================================================== 6 developments
 page_break()
 doc.add_heading("6. Required Developments", 1)
-body("These are the only builds the SCv2 scope needs. Everything else is SAP standard or configuration. IDs are referenced from the process catalogue. The list is the master development list of the CRM Developments Inventory and Disposition v2.0 (D1–D9, G10, G11) plus G12 for the S/4 logic of the external alert catalogue (Configuration Guide 5.0.0JA).")
+body("These are the only builds the SCv2 scope needs. Everything else is SAP standard or configuration. IDs are referenced from the process catalogue. The list is the master development list of the CRM Developments Inventory and Disposition v2.2 (D1–D9, G10–G12); G12 is the S/4 logic of the external alert catalogue (Configuration Guide 5.0.0JA).")
 doc.add_heading("6.0 Reconciliation of earlier development IDs", 2)
 table(["Earlier ID", "Now", "Note"], [[k, v[0], v[1]] for k, v in A.SC_TO_DG.items()], [0.8, 1.1, 5.1], size=7.3, raw=True)
 table(["ID", "Status", "Effort (days)", "SOW position"], [[k, v[2], v[3], v[4]] for k, v in A.DEVS.items()], [0.5, 2.0, 0.9, 3.6], size=7.2)
@@ -482,7 +483,7 @@ body("The RFP does not list SCv2 extensions; it sets the rules for them. Waterwo
 doc.add_heading("RFP requirements that shape extensibility", 3)
 table(["Source", "Requirement", "Consequence for SCv2 extensibility"], [
     ["RFP §1.1; Att. A §2", "Clean core; minimise customisation; SAP BTP for necessary extensions; standardisation over replicating ECC customisations", "In-app key-user tools only (fields, code lists, layouts, light custom logic, mashups, custom services); code on BTP; rules in S/4 (BRFplus)"],
-    ["RFP §2.2.2", "Custom Code Rationalisation Plan – a disposition for every custom object", "97 CRM objects dispositioned (CRM Developments Inventory v2.0): 65 (67%) need no code; only the remainder becomes extensions"],
+    ["RFP §2.2.2", "Custom Code Rationalisation Plan – a disposition for every custom object", "101 CRM-dependent objects dispositioned (CRM Developments Inventory v2.2): 69 (68%) need no code; only the remainder becomes extensions"],
     ["RFP §2.2.3", "Continuity of customer service, billing and collections", "Standard SCv2 Utilities processes (§4–5); extensions only close gaps"],
     ["RFP §2.2.3", "SEW portal via APIs; review all integrations (GIS, payment processors, MDM, finance)", "Side-by-side on Integration Suite / API Management – not inside SCv2 (SC-I06, §8)"],
     ["Att. A §1.5", "New interface between the new phone system / IVR and SAP; IVR payment arrangements; PromisePay", "CTI widget (SC-I01), IVR self-service APIs (SC-I02), PromisePay flows (§8.5)"],
@@ -571,6 +572,10 @@ table(["CRM object group", "Objects", "Successor in the target"], [
 ], [3.0, 0.7, 3.3], size=8)
 
 # ============================================================== 8 integration
+_sp = doc.paragraphs[-1]  # spacer after the table: keep it tiny, or it can fill a page of its own
+if not _sp.text.strip():
+    _sp.paragraph_format.space_before = _sp.paragraph_format.space_after = Pt(0)
+    _sp.paragraph_format.line_spacing = Pt(1)
 page_break()
 doc.add_heading("8. Integration Architecture", 1)
 doc.add_heading("8.1 Integration principles and platform", 2)

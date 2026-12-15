@@ -3,7 +3,7 @@
 
 Consolidates the CRM 7 Functional Guide and the CRM 7 Migration Assessment (two versions) with the current project
 documents: Data Migration Design v1.2, Step-by-Step Guide v1.3, Cutover Plan v1.4.
-Output: Latest Docs/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.2.docx
+Output: Latest Docs/Data Migration/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.3.docx
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,8 +19,8 @@ from matplotlib.patches import FancyBboxPatch
 
 ROOT = os.path.dirname(HERE)
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
-OUT = os.path.join(SC, "Latest Docs", "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.2.docx")
-DATE = "11 December 2026"
+OUT = os.path.join(SC, "Latest Docs", "Data Migration", "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.3.docx")
+DATE = "15 December 2026"
 
 # ---------------------------------------------------------------- figure
 FIG = os.path.join(ROOT, "Solution Design", "Service Cloud", "figures_scv2", "fig_crm7_migration_routes.png")
@@ -95,7 +95,7 @@ lanes(os.path.join(FD, "fig_crm7_contract_model.png"), [
     ("IS-U /\nS/4HANA", "#B7791F", ["*Business partner", "*Contract account (FI-CA)", "*Supply contract (or supply and distribution)", "*Point of delivery and installation", "*Premise, connection object, device"]),
     ("Service\nCloud V2", "#0F5132", ["Account or Individual Customer (copy)", "Contract Account (copy)", "*Contract read live", "Point of delivery (copy)", "Premise (copy); *device read live"])])
 
-D = BrandedDoc("Newport News Waterworks  |  CRM 7.0 to SCv2 Migration", f"v1.2  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  CRM 7.0 to SCv2 Migration", f"v1.3  |  {DATE}")
 
 
 FIGN = 0
@@ -130,11 +130,12 @@ def link(text, url):
 D.title("CRM 7.0 to Service Cloud V2 – Consolidated Migration Document",
         "What CRM holds, where each item goes, how it is moved, checked and cut over", "Newport News Waterworks – CRM 7.0 Replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Version / date", f"v1.2 – {DATE} – draft for review"],
+    ["Version / date", f"v1.3 – {DATE} – draft for review"],
     ["Readers", "NNWW data owner, Customer Service, records management, S/4HANA programme, migration and integration teams"],
+    ["Change in v1.3", "Development numbers follow the CRM Developments Inventory v2.2: 101 developments instead of 97. UC-11 adds numbers 98 and 99, UC-26 adds 100, 101 and 102. Number 61 was a duplicate and is not used. Migration scope, rules and dates do not change"],
     ["Change in v1.2", "Adds the CRM Extensibility Overview: 28 use cases with diagrams (annex B), technical inventory (7.2), screen architecture (3.4) and contract model (3.3). v1.1 used the updated Functional Guide: six process diagrams; CRM functions with their SvC replacement (sections 3.1–3.5); workshop questions (15.1)"],
     ["Consolidates", "SAP CRM 7.0 Functional Guide (updated 11 December 2026); SAP CRM Service, Utilities Sales and WebClient Extensibility Overview; CRM Migration Assessment (two versions, see section 2)"],
-    ["Aligned with", "Data Migration Design v1.2, Data Migration Step-by-Step Guide v1.3, Cutover Plan v1.4, CRM Developments Inventory v2.1"],
+    ["Aligned with", "Data Migration Design v1.2, Data Migration Step-by-Step Guide v1.3, Cutover Plan v1.4, CRM Developments Inventory v2.2"],
     ["Detailed steps", "Programs, rules and run sheets stay in the Step-by-Step Guide and the Run Sheet v1.3"],
 ], [1.4, 5.6], size=8)
 
@@ -260,7 +261,7 @@ D.table(["Step in CRM", "In SvC after go-live"], [
 D.body("An action in CRM has a schedule condition (is it planned?) and a start condition (may it run?). Record both for every active action, otherwise the new rule may run at the wrong time.")
 
 D.h("3.6 Use cases", 2)
-D.body(f"Annex B describes {len(U.UC)} use cases, each with a diagram, what is migrated and what is tested. Together they cover all 97 CRM-dependent developments of the inventory and all 16 case types.")
+D.body(f"Annex B describes {len(U.UC)} use cases, each with a diagram, what is migrated and what is tested. Together they cover all {len(U.DEVS)} CRM-dependent developments of the inventory v2.2 and all 16 case types.")
 D.table(["ID", "Use case", "BPD", "Case type", "Developments", "Build"], [[u["id"], u["title"], u["bpd"], u["types"], U.devs(u), u["builds"]] for u in U.UC], [0.55, 2.2, 0.85, 1.35, 1.1, 0.95], size=7)
 
 # ---------------------------------------------------------------- 4
@@ -402,7 +403,7 @@ D.table(["Subject", "Look in", "Record", "Afterwards"], [
     ["Product functions", "Business function CRM_UT_ER_1", "Active or not. Project documents name only ISU_CRM_1 and ISU_CRM_2", "If not active, simplified products are not used"],
     ["Transactions", "CRMD_ORDERADM_H by PROCESS_TYPE", "Count by type, age, status; quotes, contracts, requests, tasks", "Fills the [x] values"],
 ], [1.15, 2.35, 2.2, 1.3], size=7.2)
-D.body("The CRM custom code has not been scanned: the Readiness Check covered ECC only. The 97 developments are therefore the known list, not a proven complete one. Run a custom-code scan on CRM before the mapping is signed.")
+D.body(f"The CRM custom code has not been scanned: the Readiness Check covered ECC only. The {len(U.DEVS)} developments are therefore the known list, not a proven complete one. Run a custom-code scan on CRM before the mapping is signed.")
 
 # ---------------------------------------------------------------- 8
 D.h("8. Data cleansing and loads")

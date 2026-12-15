@@ -218,9 +218,9 @@ section("Migration experience");
   });
 }
 {
-  const s = slide("What the project has taught us so far", "Design-phase lessons. 97 known CRM-dependent developments were reviewed one by one; 12 developments remain in the agreed design, some of them optional. The CRM custom code has not been scanned yet, so 97 is the known list and not a proven complete one.");
+  const s = slide("What the project has taught us so far", "Design-phase lessons. 101 known CRM-dependent developments were reviewed one by one; 12 developments remain in the agreed design, some of them optional. The CRM custom code has not been scanned yet, so 101 is the known list and not a proven complete one.");
   box(s, 0.6, 1.65, 4.1, 4.83, C.text2);
-  T(s, "97", 0.9, 1.95, 3.5, 1.1, { fontSize: 66, bold: true, color: C.accent2, valign: "middle" });
+  T(s, "101", 0.9, 1.95, 3.5, 1.1, { fontSize: 66, bold: true, color: C.accent2, valign: "middle" });
   T(s, "known CRM-dependent developments reviewed", 0.9, 3.1, 3.5, 0.7, { fontSize: 16, color: C.background1 });
   T(s, "12", 0.9, 4.05, 3.5, 1.1, { fontSize: 66, bold: true, color: C.accent2, valign: "middle" });
   T(s, "developments remain in the agreed design, some of them optional", 0.9, 5.2, 3.5, 1.0, { fontSize: 16, color: C.background1 });

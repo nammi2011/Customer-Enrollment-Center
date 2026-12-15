@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Use-case catalogue CRM 7.0 -> Service Cloud V2 for the consolidated migration document.
 
-Each use case: id, title, BPD, case types, development numbers (CRM Developments Inventory v2.1), builds,
-steps in CRM, steps in SvC, what moves, what to test, remark. Every one of the 97 developments and all 16 case types
+Each use case: id, title, BPD, case types, development numbers (CRM Developments Inventory v2.2), builds,
+steps in CRM, steps in SvC, what moves, what to test, remark. Every one of the 101 developments (1-102 without 61) and all 16 case types
 must be covered (asserted below). Steps prefixed with '*' run in S/4HANA, with '~' in another system.
 """
 import nnww_scv2_alignment as AL
@@ -63,7 +63,7 @@ UC = [
   ["Case ZTPJ", "*Document visible on the contract account", "Status Z7 Awaiting third party", "Contact details of the agency given", "Complete"],
   "Open requests as ZTPJ in Z7.", "Open HRSD request with a later answer.", "Team to be confirmed (section 6.2)."),
  # ---------------------------------------------------------------- 2
- ("UC-11", 2, "Move-in, move-out and transfer", "BPD-02", "ZMOV for exceptions only", R(22, 25) + R(33, 38), "D1",
+ ("UC-11", 2, "Move-in, move-out and transfer", "BPD-02", "ZMOV for exceptions only", R(22, 25) + R(33, 38) + [98, 99], "D1",
   ["Guided procedure in CRM", "Choose product and dates", "CRM workflow starts", "*Move document in IS-U", "Separate program creates the service order"],
   ["Move wizard with simulation", "*S/4HANA checks and creates the move", "*Rule sets order type and defaults (D1)", "Order visible on the premise", "Exception only: case ZMOV"],
   "Moves are not migrated. Finish or cancel future-dated and incomplete CRM moves before the freeze.",
@@ -142,10 +142,10 @@ UC = [
   ["~SEW portal", "*Interfaces with S/4HANA", "Agent sees plans, bills and payments live"],
   "Nothing in SvC. The interfaces are converted with S/4HANA.",
   "Budget billing request in the portal is visible in SvC.", ""),
- ("UC-26", 6, "Replication and middleware", "BPD-01", "None", R(51, 66), "–",
+ ("UC-26", 6, "Replication and middleware", "BPD-01", "None", R(51, 60) + R(62, 66) + [100, 101, 102], "–",
   ["*Change in ECC", "CRM middleware (BDoc queues)", "Repair reports for stuck data", "CRM copy of the customer"],
   ["*Change in S/4HANA", "Integration Suite (SAP content)", "SvC customer, account, premise", "Message monitoring"],
-  "16 repair and monitoring programs are retired. The errors they repair (address usage, locks, technical data) must be corrected in S/4HANA before the load.",
+  "18 repair and monitoring programs are retired. The errors they repair (address usage, locks, technical data) must be corrected in S/4HANA before the load.",
   "Change an address and a lock; compare S/4HANA and SvC.", ""),
  ("UC-27", 6, "Mass records and file uploads", "BPD-03", "Depends on the list", [45, 46, 50], "–",
   ["List of customers", "Upload the file to the server", "Report creates interaction records", "Check errors"],
@@ -161,7 +161,8 @@ UC = [
 KEYS = ("id", "group", "title", "bpd", "types", "devs", "builds", "crm", "svc", "moves", "test", "note")
 UC = [dict(zip(KEYS, u)) for u in UC]
 _all = [n for u in UC for n in u["devs"]]
-assert sorted(_all) == R(1, 97), (sorted(set(R(1, 97)) - set(_all)), [n for n in set(_all) if _all.count(n) > 1])
+DEVS = R(1, 60) + R(62, 102)  # inventory v2.2: number 61 was a duplicate of 60 and is not used
+assert sorted(_all) == DEVS, (sorted(set(DEVS) - set(_all)), [n for n in set(_all) if _all.count(n) > 1])
 _t = " ".join(u["types"] for u in UC)
 assert not [c for c in AL.CASE_TYPES if c not in _t], [c for c in AL.CASE_TYPES if c not in _t]
 
