@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CRM Developments Inventory and Service Cloud V2 Disposition - v2.0 (rebuild).
+"""CRM Developments Inventory and Service Cloud V2 Disposition - v2.2 (rebuild of 9 Nov 2026; corrected against the RFP).
 
 Rebuilds the 9 Nov 2026 inventory / disposition on the current basis:
   * object-level recount of the CRM-dependent RICEFW objects in the RFP attachment
@@ -9,6 +9,8 @@ Rebuilds the 9 Nov 2026 inventory / disposition on the current basis:
     (SOP and CRM Inventory Fit-Gap v1.1) - loaded from build_uc_scv2_sop_inventory_fit_gap.py
   * SOW scope: Service Cloud V2 only; AMI / MDM integration with S/4HANA excluded; custom (Track 3)
     integrations need explicit agreement
+  * v2.2: five lines added, one duplicate removed, one complexity corrected, checked against
+    nnww_crm_developments_rfp_data.py (51 CRM developments). Line numbers of v2.1 are kept.
   * the latest SAP Bill of Materials (term 31 Mar 2026 - 31 Mar 2027)
 
 Usage: python build_uc_scv2_crm_inventory_disposition_v2.py
@@ -22,7 +24,7 @@ from nnww_ami_common import xlsx
 import nnww_client_alias as CA
 
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.1.docx")
+OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.2.docx")
 DATE = datetime.date.today().strftime("%d %B %Y")
 
 # builds, gaps and SOP fit from the fit-gap builder, so every document tells the same story
@@ -49,7 +51,7 @@ DISP_TXT = {
 
 # ------------------------------------------------------------------ object-level inventory
 # group, object (as named in the attachment), section, page, complexity, disposition, target in the new landscape, gap
-INV = [
+INV = [  # 97 lines of v2.1 in their v2.1 order; corrected below
     # A - agent dashboards and tools launched from the CRM Web UI / Transaction Launcher
     ("A", "Billing dashboard report from CRM", "1.9", 19, "Medium", STD, "Premise > Meter Reading (enter, correct, reverse); contract-account invoice reversal; meter-read monitoring and invoice creation in S/4HANA by link", ""),
     ("A", "FI Dashboard", "1.9", 19, "High", STD, "Contract Account: balances, financials, payments, locks, bank data, security deposits, all payment arrangements", ""),
@@ -106,14 +108,14 @@ INV = [
     # D - middleware and replication plumbing
     ("D", "Replication of Business Partner from ECC to CRM", "1.9", 34, "Medium", RET, "The add-on reads S/4HANA live; no replication", ""),
     ("D", "Tool to restart ECRMREPLM replication error entries", "1.9", 18, "Medium", RET, "No replication layer", ""),
-    ("D", "Queue Monitoring tool (ECC and CRM queues)", "1.9", 18, "Low", RET, "No CRM middleware queues", ""),
+    ("D", "Queue Monitoring tool – alert on stuck queues in ECC and CRM", "1.9 / 1.10", 18, "Low", RET, "No CRM middleware queues", ""),
     ("D", "BDoc Processing Tool – request load for stuck BDocs", "1.10", 54, "Medium", RET, "No BDocs", ""),
     ("D", "BDoc Processing Tool – continuous middleware monitor", "1.10", 55, "Medium", RET, "No BDocs", ""),
     ("D", "Report for Monitoring Replication Log for Contracts", "1.9", 32, "Low", RET, "No replication", ""),
     ("D", "Update CA lock flag comparing with ECC data (DFKKLOCKS vs CRMM_BUAG_H)", "1.9", 32, "Low", RET, "Locks read live from S/4HANA", ""),
     ("D", "Report to sync Technical Master Data between ECC and CRM", "1.9", 32, "Medium", RET, "No technical master data in SvC", ""),
     ("D", "Report to sync customer / BP address usage between ECC and CRM", "1.9 / 1.10", 17, "Low", RET, "S/4HANA is system of record for addresses", ""),
-    ("D", "Report to remove the 'To be distributed' status", "1.9", 35, "Low", RET, "No CRM contract distribution", ""),
+    ("D", "Report to remove the 'To be distributed' status (I1054)", "1.9 / 1.10", 35, "Low", RET, "No CRM contract distribution", ""),
     ("D", "Report to remove I1054 status", "1.10", 56, "Low", RET, "No CRM contract distribution", ""),
     ("D", "Remove the error status for replicated contracts (CRMD_ORDER / JEST)", "1.10", 54, "Low", RET, "No CRM orders", ""),
     ("D", "Deletion of CRMMLSGUID after client copy", "1.10", 56, "Medium", RET, "No CRM middleware", ""),
@@ -123,7 +125,7 @@ INV = [
     ("D", "Create Products in CRM Mass (from rate categories)", "1.10", 55, "Medium", RET, "No CRM products", ""),
     ("D", "Assign multiple CRM Products to the given Master Data Template", "1.9", 20, "Medium", RET, "No CRM products", ""),
     # E - address and USPS data held in CRM tables
-    ("E", "Business Partner Mailing address validation check (CRM UI)", "1.9", 32, "Medium", STD, "Standard account address maintenance; S/4HANA checks the address", "G10"),
+    ("E", "Business Partner Mailing address validation check (CRM UI)", "1.9 / 1.10", 32, "Low", STD, "Standard account address maintenance; S/4HANA checks the address", "G10"),
     ("E", "USPS Address Files load into zcrm_city_state / zcrm_zip_plus_4 – initial load", "1.9", 33, "Medium", S4, "CRM tables retired; USPS data in the S/4HANA regional structure", "G10"),
     ("E", "USPS Address Files load into zcrm tables – monthly delta", "1.9", 33, "Low", S4, "As above (monthly delta)", "G10"),
     ("E", "Remove leading space from Street Name (ZCRM_ZIP_PLUS_4)", "1.10", 54, "Low", RET, "CRM table retired", "G10"),
@@ -155,6 +157,34 @@ INV = [
     ("G", "PromisePay – Program to process payment file", "1.9", 27, "High", S4, "Stays in S/4HANA", "D6 (optional)"),
     ("G", "SAP to Confluence (Customer Metrics Reports, 22 KPIs)", "1.7 / 1.10", 10, "High", S4, "Billing / collection KPIs from S/4HANA reporting; case and interaction KPIs from SvC analytics", ""),
 ]
+# v2.2: line numbers of v2.1 stay valid (the use-case catalogue refers to them); number 61 is not used again
+DROPPED = 61
+assert INV[DROPPED - 1][1] == "Report to remove I1054 status" and len(INV) == 97
+ADDED = [  # number, line, reason
+    (98, ("B", "Move-In Service Order Create from CRM (third program: BP contacts, vacant premises)", "1.10", 44, "Medium", STD, "Guided move-in with the Work Orders card, as for number 22; work orders for vacant premises to be checked in the BPD-02 workshop", "D1")),
+    (99, ("B", "Move-Out Service creation from CRM (third program: all contracts of a contract account / BP)", "1.10", 44, "Medium", STD, "Guided move-out, as for number 23", "D1")),
+    (100, ("D", "Queue Monitoring tool – reprocessing of stuck middleware queues", "1.9 / 1.10", 34, "Medium", RET, "No CRM middleware queues", "")),
+    (101, ("D", "Report for generating request loads", "1.9 / 1.10", 34, "Medium", RET, "No CRM middleware", "")),
+    (102, ("D", "Report to create request objects for data download", "1.9 / 1.10", 34, "Low", RET, "Retired with the middleware; purpose to be confirmed", "")),
+]
+CHANGE = {60: "Number 61 merged into this line", 69: "Complexity Medium → Low", 53: "Split: second tool is number 100"}
+CHANGE.update({n: "New" for n, _ in ADDED})
+# cross-reference to 'CRM 7.0 Developments in Detail from the RFP' v1.0
+XREF = {1: "A01", 2: "A02", 3: "A03", 12: "A04", 13: "A05", 14: "A06", 15: "A07", 16: "A08", 69: "A09", 21: "A10", 20: "A11",
+        22: "B01", 98: "B02", 26: "B03", 23: "B04", 99: "B05", 27: "B06", 24: "B07", 43: "B08", 32: "B09",
+        42: "C01", 45: "C02", 46: "C03", 47: "C04", 49: "C05", 48: "C06", 50: "C07", 44: "C08",
+        51: "D01", 58: "D02", 59: "D03", 57: "D04", 56: "D05", 52: "D06", 62: "D07", 60: "D08", 53: "D09", 100: "D10",
+        54: "D11", 55: "D12", 101: "D13", 102: "D14", 63: "D15", 64: "D16", 65: "D17", 66: "D18", 67: "D19", 68: "D20",
+        70: "E01", 71: "E02", 72: "E03"}
+_num = [(n, i) for n, i in enumerate(INV, 1) if n != DROPPED] + ADDED
+INV = [i + (n, XREF.get(n, ""), CHANGE.get(n, "")) for n, i in sorted(_num, key=lambda x: (x[1][0], x[0]))]
+from nnww_crm_developments_rfp_data import DEV as _DEV
+_dev = {d["id"]: d for d in _DEV}
+assert sorted(XREF.values()) == sorted(_dev), "every CRM development of the RFP must be in the inventory exactly once"
+for _i in INV:  # complexity and page must equal the RFP extract
+    if _i[9]:
+        _d = _dev[_i[9]]
+        assert _i[4] == _d["cx"] and _i[3] in (_d["p9"], _d["p10"]), (_i, _d["cx"], _d["p9"], _d["p10"])
 
 # agent-launched letter forms (section 1.11) - part of D3
 FORMS = [
@@ -174,6 +204,9 @@ RELATED = [
      "Not CRM-dependent and outside the Service Cloud V2 scope (AMI / MDM integration)."),
     ("Backflow master-data, inspection and notification programs (about 10 objects)", "S/4HANA plant-maintenance back office; only the cockpit was launched by agents."),
     ("Archived BP / contract / contract-account contact reports (section 1.9, p. 13)", "ECC contact archive; relevant to the interaction-history decision (section 7), not to CRM."),
+    ("Six more customer-letter programs: Adjustment Letter – No Basis (p. 18), Customer Credit Reference Letter (p. 19), Thank you letter (p. 21), "
+     "Adjustment Letter – Manually Triggered, six variations, High (p. 26), Adjustment Letter – Frozen Pipes and Change Out Meter (both p. 41)",
+     "To decide. They are the same kind of program as group F, but v2.0 and v2.1 did not count them. If agents start them today, they join group F as S/4HANA by link and D3 grows. See section 10."),
     ("Dunning, billing, invoice and statement forms (section 1.11)", "Mass print output, not agent-launched; S/4HANA conversion scope."),
 ]
 
@@ -206,13 +239,14 @@ opt = [g for g in GAPS if g not in req]
 pct = lambda a, b: f"{round(100 * a / b)} %"
 
 # ------------------------------------------------------------------ document
-D = BrandedDoc("Utility Client  |  CRM Developments Inventory and Service Cloud V2 Disposition", f"v2.1  |  {DATE}")
+D = BrandedDoc("Utility Client  |  CRM Developments Inventory and Service Cloud V2 Disposition", f"v2.2  |  {DATE}")
 D.title("CRM Developments Inventory & Service Cloud V2 Disposition",
         "Every CRM-dependent development, where it goes on Service Cloud V2, and what is left to build",
         "Utility Client – S/4HANA Migration Project · Rebuild of the 9 November 2026 disposition on the SOW, SOP and latest Bill of Materials basis")
 
-D.body("v2.1 (" + AL.ALIGN_DATE + "): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide v1.4, 5.0.0J / 5.0.0JA); the two CRM alert objects now point to G12. "
-       "The builds D1–D9, G10–G12 are the master development list for the BPDs, Signavio models, Solution Design v1.2 and the Development Register v1.0.")
+D.body(f"v2.2 ({DATE}): the list was checked line by line against the CRM developments in the RFP. Five lines were added, one duplicate was removed and one complexity rating was corrected: "
+       f"97 lines become {N}. The number and scope of the builds (D1–D9, G10–G12) do not change. Section 1 shows every change.")
+D.body("v2.1 (" + AL.ALIGN_DATE + "): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide v1.4).")
 D.h("1. Summary", 1)
 D.body(f"A recount of the RFP attachment 'Current System Landscape and Projected Future Landscape' finds {N} CRM-dependent objects plus {len(FORMS)} agent-launched letter forms. "
        f"{no_code} of the {N} objects ({pct(no_code, N)}) need no code on either side: {by_disp[RET]} are retired with CRM, {by_disp[STD]} are covered by the standard utilities add-on, "
@@ -222,6 +256,26 @@ D.body(f"What is left to build collapses into {len(GAPS)} items: {len(req)} requ
        "each optional item with a no-development fallback. Four required items (D1, D2, D3, G10) sit in S/4HANA and are needed whichever front office the City runs.", bold_lead="Builds.")
 D.table(["Disposition", "Objects", "Share", "What it means"],
         [[d, str(by_disp[d]), pct(by_disp[d], N), DISP_TXT[d]] for d in DISP_ORDER], [1.35, 0.6, 0.55, 4.5], size=7.6)
+D.h("What changed from v2.1", 2)
+D.table(["No.", "Change", "RFP reference", "Effect"], [
+    ["98", "Added: Move-In Service Order Create from CRM, third program", "1.10 p44", "Standard add-on, build D1. The RFP lists three programs with this name; v2.1 had two."],
+    ["99", "Added: Move-Out Service creation from CRM, third program", "1.10 p44", "Standard add-on, build D1. The RFP lists three programs with this name; v2.1 had two."],
+    ["100", "Added: Queue Monitoring tool, reprocessing", "1.9 p34, 1.10 p55", "Retire. v2.1 had both queue tools on line 53. They are two programs: number 53 sends an alert (Low), number 100 processes stuck entries again (Medium)."],
+    ["101", "Added: Report for generating request loads", "1.9 p34, 1.10 p56", "Retire."],
+    ["102", "Added: Report to create request objects for data download", "1.9 p34, 1.10 p56", "Retire. The description in the RFP does not match the name (section 10)."],
+    ["61", "Removed: Report to remove I1054 status", "1.10 p56", "Same program as number 60: I1054 is the status 'To be distributed'. Number 61 is not used again."],
+    ["69", "Complexity corrected: mailing address validation check", "1.9 p32, 1.10 p54", "Low, not Medium."],
+], [0.4, 2.4, 1.2, 3.0], size=7.6)
+D.table(["Figure", "v2.1", "v2.2"], [
+    ["CRM-dependent objects", "97", str(N)],
+    ["Retire", "23", str(by_disp[RET])],
+    ["Standard add-on", "20", str(by_disp[STD])],
+    ["SvC configuration / S/4HANA by link / S/4HANA back office / out of scope", "8 / 14 / 31 / 1", " / ".join(str(by_disp[d]) for d in (CFG, LNK, S4, OUT_))],
+    ["Objects that need no new code", "65 of 97 (67 %)", f"{no_code} of {N} ({pct(no_code, N)})"],
+    ["Objects linked to build D1", "10", str(gap_objs["D1"])],
+    ["Builds / of which required", "12 / 7", f"{len(GAPS)} / {len(req)}"],
+], [4.0, 1.5, 1.5], size=7.6)
+D.body("Numbers of v2.1 stay valid, so documents that refer to them do not need new numbers. The effort estimates of the builds were not changed.", bold_lead="Numbering. ")
 D.h("What changed from the 9 November version", 2)
 D.table(["Topic", "9 November 2026", "This version"], [
     ["Inventory", "About 75 objects, estimated from groupings", f"{N} objects and {len(FORMS)} letter forms, listed one by one with section and page of the attachment (appendix A)"],
@@ -264,9 +318,11 @@ D.bullet("Read every row of sections 1.7 (interfaces), 1.8 (workflows), 1.9 (enh
 D.bullet("An object is CRM-dependent if it runs in or is launched from the CRM Web UI or Transaction Launcher, creates or maintains CRM interaction records, "
          "exists only to keep CRM and ECC in sync, holds data in CRM tables, or is a channel whose result the agent must see.", "Rule. ")
 D.bullet("Sections 1.9 and 1.10 list many programs twice under different names; each object is counted once and both references are shown.", "Duplicates. ")
+D.bullet("All CRM developments of the document 'CRM 7.0 Developments in Detail from the RFP' v1.0 (A01 to E03) are in this list exactly once. Appendix A shows the reference. "
+         f"The other {N - len(XREF)} lines are in the list because this inventory has a wider rule: they are close to the agent or bring data to the agent, but they do not run in CRM.", "Cross-check. ")
 D.bullet("Related back-office objects that never touched CRM (USPS address programs, AMI tools, backflow master data) are listed in section 5.8, not counted.", "Exclusions. ")
 D.table(["Group", "Objects"] + DISP_ORDER, [[g + " – " + GROUP_NAME[g], str(sum(c.values()))] + [str(c[d] or "–") for d in DISP_ORDER] for g, c in by_grp.items()]
-        + [["Total", str(N)] + [str(by_disp[d]) for d in DISP_ORDER]], [2.3, 0.55] + [0.69] * 6, size=7)
+        + [["Total", str(N)] + [str(by_disp[d]) for d in DISP_ORDER]], [1.95, 0.6, 0.55, 0.7, 0.95, 0.75, 0.8, 0.7], size=7)
 
 D.h("4. Disposition framework", 1)
 D.body("Try each lever in order and stop at the first that covers the requirement. Levers 1–4 add no custom code and count in full toward the clean-core metric.")
@@ -286,8 +342,8 @@ sec = 1
 for g, name in GROUP_NAME.items():
     rows = [i for i in INV if i[0] == g]
     D.h(f"5.{sec} {g}. {name} – {len(rows)} objects", 2); sec += 1
-    D.table(["CRM development", "Ref.", "Cplx", "Disposition", "Target in Service Cloud V2 / S/4HANA", "Gap"],
-            [[i[1], f"{i[2]} p{i[3]}", i[4][0], i[5], i[6], i[7] or "—"] for i in rows], [2.0, 0.6, 0.35, 1.0, 2.45, 0.6], size=6.8)
+    D.table(["No.", "CRM development", "Ref.", "Cplx", "Disposition", "Target in Service Cloud V2 / S/4HANA", "Gap"],
+            [[str(i[8]), i[1], f"{i[2]} p{i[3]}", i[4][0], i[5], i[6], i[7] or "—"] for i in rows], [0.38, 1.87, 0.6, 0.4, 0.95, 2.2, 0.6], size=6.8)
     if g == "F":
         D.body(f"Agent-launched letter forms in section 1.11 ({len(FORMS)}) – rebuilt as S/4HANA Adobe forms under D3:", bold_lead="Forms.")
         D.table(["Form", "Type", "Page"], [[f[0], f[1], str(f[2])] for f in FORMS], [4.4, 1.4, 0.6], size=7)
@@ -316,7 +372,7 @@ D.body("SOPs that depend on a build: " + "; ".join(f"{g} – {sop_gaps[g]}" for 
 
 D.h("9. Clean-core metric", 1)
 D.bullet("No ABAP survives in the front office – Service Cloud V2 has no ABAP stack; every CRM Web UI component, BSP enhancement, middleware report and IC workflow is removed.", "100 % of CRM-side custom code retired. ")
-D.bullet(f"{no_code} of {N} CRM-dependent objects ({pct(no_code, N)}) are replaced by retirement, standard or configuration with no custom code.", "No-code share. ")
+D.bullet(f"{no_code} of {N} CRM-dependent objects ({pct(no_code, N)}) are covered by retirement, standard, configuration or an S/4HANA link with no new code.", "No-code share. ")
 D.bullet(f"{by_disp[S4]} objects remain S/4HANA back-office code or interfaces, remediated to clean-core rules and serving agent, portal and batch alike.", "Remaining S/4HANA code. ")
 D.bullet(f"{len(GAPS)} builds ({len(req)} required) replace the automation of about {sum(1 for i in INV if i[7])} objects; "
          "Integration Suite and SAP Build items run side by side on BTP and leave S/4HANA standard.", "New extensions. ")
@@ -331,6 +387,9 @@ for x in [
     "Agree the Track 3 items (D4–D9, G11) through change control, or accept the no-development fallbacks.",
     "Re-check the D3 letter catalogue against the 14 forms found in the recount.",
     "Decide the interaction-history approach and confirm marketing / sales data is unused.",
+    "Number 98 and 99: confirm that the third move-in and move-out programs are still used, and are not earlier versions of number 22 and 23. Check the work orders for vacant premises in the BPD-02 workshop.",
+    "Number 102: the RFP says only that the report makes fields longer, which does not match its name. Confirm what it does before it is retired.",
+    "Decide whether the six customer-letter programs in section 5.8 are started by agents. If yes, add them to group F and to the D3 estimate.",
     "Confirm customer service handles backflow and test-order calls (decides the two links).",
 ]:
     D.bullet(x)
@@ -340,7 +399,8 @@ for x in [
     "RFP attachment – Current System Landscape and Projected Future Landscape (61 pages; sections 1.1–1.11 and 2)",
     "Statement of Work (Service Cloud V2 scope, tracks and change control)",
     "SOP register (55 SOPs) – NNWW SOP document",
-    "CRM Developments Inventory and Service Cloud V2 Disposition, 9 November 2026 (superseded by this version)",
+    "CRM 7.0 Developments in Detail from the RFP v1.0 (51 developments, 15 December 2026)",
+    "CRM Developments Inventory and Service Cloud V2 Disposition, 9 November 2026, and v2.1 of 11 December 2026 (both superseded by this version)",
     "CRM Processes on Service Cloud V2 – No-Development Fit and Required Developments, 3 December 2026 (v1.1)",
     "Service Cloud V2 Development Register v1.0 and Build Tracker v1.2; SOP and CRM Inventory Fit-Gap v1.1; Gap Designs FDD-TDD pack (Index v1.1)",
     "SAP Bill of Materials – latest extract (term 31 March 2026 – 31 March 2027) and the Bill of Materials Analysis v1.1",
@@ -348,16 +408,26 @@ for x in [
     D.bullet(x)
 
 D.h("Appendix A. Object list", 1)
-D.body("Full list with group, section and page of the attachment, complexity, disposition, target and gap – also in the companion workbook.")
-D.table(["#", "Grp", "CRM development", "Ref.", "Disposition", "Gap"],
-        [[str(n), i[0], i[1], f"{i[2]} p{i[3]}", i[5], i[7] or "—"] for n, i in enumerate(INV, 1)], [0.35, 0.35, 3.3, 0.8, 1.3, 0.9], size=6.6)
+D.body("Full list with group, section and page of the attachment, complexity, disposition, target and gap – also in the companion workbook. Detail ref. is the number in 'CRM 7.0 Developments in Detail from the RFP' v1.0.")
+D.table(["No.", "Grp", "CRM development", "Ref.", "Cplx", "Disposition", "Gap", "Detail ref."],
+        [[str(i[8]), i[0], i[1], f"{i[2]} p{i[3]}", i[4][0], i[5], i[7] or "—", i[9] or "—"] for i in INV], [0.4, 0.35, 2.8, 0.8, 0.4, 1.05, 0.7, 0.5], size=6.6)
+
+# rows stay on one page, and a header row stays with the row below it
+from docx.oxml import OxmlElement
+for _t in D.doc.tables:
+    for _r in _t.rows:
+        _r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+    for _c in _t.rows[0].cells:
+        for _p2 in _c.paragraphs:
+            _p2.paragraph_format.keep_with_next = True
 
 D.save(OUT); CA.alias_docx(OUT)
 
 xlsx(OUT.replace(".docx", ".xlsx"), [
-    ("Inventory", ["#", "Group", "CRM development", "Section", "Page", "Complexity", "Disposition", "Target", "Gap"],
-     [[n, i[0], i[1], i[2], i[3], i[4], i[5], i[6], i[7]] for n, i in enumerate(INV, 1)]),
-    ("Summary", ["Group", "Objects"] + DISP_ORDER, [[g, sum(c.values())] + [c[d] for d in DISP_ORDER] for g, c in by_grp.items()]),
+    ("Inventory", ["No.", "Group", "CRM development", "Section", "Page", "Complexity", "Disposition", "Target", "Gap", "Detail ref.", "Change in v2.2"],
+     [[i[8]] + list(i[:8]) + [i[9], i[10]] for i in INV]),
+    ("Changes from v2.1", ["No.", "Change"], [[i[8], i[10] + ": " + i[1]] for i in INV if i[10]] + [[61, "Removed: Report to remove I1054 status is the same program as number 60"]]),
+    ("Summary", ["Group", "Objects"] + DISP_ORDER, [[g, sum(c.values())] + [c[d] for d in DISP_ORDER] for g, c in by_grp.items()] + [["Total", N] + [by_disp[d] for d in DISP_ORDER]]),
     ("Letter forms", ["Form", "Type", "Page"], [list(f) for f in FORMS]),
     ("Builds", ["ID", "Build", "Platform", "Needed?", "SOW position", "Effort (person-days)", "Objects", "SOPs"],
      [[gid, d[1], d[3], d[4], d[5], d[6], gap_objs[gid], sop_gaps[gid]] for gid, d in GAPS.items()]),
