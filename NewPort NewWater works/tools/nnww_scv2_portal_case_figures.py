@@ -11,8 +11,15 @@ from matplotlib.patches import Rectangle
 C.update({"p1": ("#1B8A4C", "#E3F3E9"), "p2": ("#C77700", "#FFF1D9"), "p3": ("#B03A2E", "#FBE9E7"), "lane": ("#B8C4BD", "#F6F9F7")})
 
 
-def paths(path):
-    c = Canvas(7.0, 4.3)
+def rect(c, x, y, w, h, fill, z):
+    """Plain rectangle; the PowerPoint canvas brings its own method."""
+    if hasattr(c, "rect"):
+        return c.rect(x, y, w, h, C["lane"][0], fill)
+    c.ax.add_patch(Rectangle((x, y), w, h, lw=.8, ec=C["lane"][0], fc=fill, zorder=z))
+
+
+def paths(path, c=None):
+    c = c or Canvas(7.0, 4.3)
     c.box(0, 17, 12.5, 10.5, "Portal", ["SEW or other", "Customer sends", "a request"], "ext")
     c.box(16, 17, 13.5, 10.5, "Integration Suite", ["Checks login and", "format, stops", "duplicates"], "hub", tfs=8)
     c.box(33, 17, 13.5, 10.5, "S/4HANA check", ["Dry run with the", "same rules as for", "agents (D1)"], "sap")
@@ -29,15 +36,14 @@ def paths(path):
     c.save(path)
 
 
-def swim(path):
+def swim(path, c=None):
     W, H = 7.0, 4.2
-    c = Canvas(W, H)
+    c = c or Canvas(W, H)
     lanes = ["Customer\nand portal", "Integration\nSuite", "S/4HANA", "Service Cloud\nV2"]
     lh = 9.9
     Y = [H * 10 - 1 - lh * (i + 1) for i in range(4)]
     for y, n in zip(Y, lanes):
-        c.ax.add_patch(Rectangle((-0.6, y), 71.2, lh, lw=.8, ec=C["lane"][0], fc=C["lane"][1], zorder=0))
-        c.ax.add_patch(Rectangle((-0.6, y), 8.6, lh, lw=.8, ec=C["lane"][0], fc="#DCEBE1", zorder=1))
+        rect(c, -0.6, y, 71.2, lh, C["lane"][1], 0); rect(c, -0.6, y, 8.6, lh, "#DCEBE1", 1)
         c.text(3.7, y + lh / 2, n, 7.2, True, ha="center", va="center", box=(-0.6, y, 8.6, lh))
     X = [9.2, 21.7, 34.2, 46.7, 59.2]; w, h = 11, 6.8
 
@@ -74,8 +80,8 @@ def swim(path):
     c.save(path)
 
 
-def status(path):
-    c = Canvas(7.0, 1.75)
+def status(path, c=None):
+    c = c or Canvas(7.0, 1.75)
     top = [(0, "Received", "01 Open", "ext"), (18.8, "In review", "02, Z1, Z2, Z3", "sap"), (37.6, "Completed", "05, result Approved", "p1"), (56.4, "Not approved", "05, result Declined", "p3")]
     for x, t, l, k in top:
         c.box(x, 10.6, 14.2, 5.6, t, [l], k, fs=6.9)
