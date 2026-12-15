@@ -18,7 +18,6 @@ from nnww_docx_style import BrandedDoc
 import nnww_client_alias as CA
 import nnww_enrich as EN
 import nnww_zoom_questions as ZQ
-import uc_application_architecture_figures as AF
 from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.shared import Inches
 
@@ -28,8 +27,8 @@ AMI = os.path.join(ROOT, "Solution Design", "AMi Solution", "AMI Delivery")
 RFP = os.path.join(ROOT, "RFP")
 OUTDIR = os.path.join(ROOT, "Solution Design", "Application Architecture")
 FIG = os.path.join(OUTDIR, "figures")
-OUT = os.path.join(OUTDIR, "Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.1.docx")
-VER, DATE = "v1.1", datetime.date.today().strftime("%d %B %Y")
+OUT = os.path.join(OUTDIR, "Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.3.docx")
+VER, DATE = "v1.3", datetime.date.today().strftime("%d %B %Y")
 os.makedirs(FIG, exist_ok=True)
 
 
@@ -109,8 +108,17 @@ for k, i in enumerate(IFACE, start=1):
 
 
 # ---------------------------------------------------------------- figures (RFP based, see uc_application_architecture_figures.py)
-ASIS_PNG, ENV_PNG, TOBE_PNG = (os.path.join(FIG, f) for f in ("asis_application_architecture.png", "asis_environments.png", "tobe_application_architecture.png"))
-AF.asis(ASIS_PNG); AF.environments(ENV_PNG); AF.tobe(TOBE_PNG)
+# The diagrams are PowerPoint slides made by build_uc_application_architecture_pptx.py (run it first). The document shows the
+# pictures exported from PowerPoint; the editable slides are in the deck.
+PPT = os.path.join(FIG, "ppt")
+for n in ("asis", "environments", "tobe"):
+    if not os.path.exists(os.path.join(PPT, n + ".png")):
+        sys.exit("Run build_uc_application_architecture_pptx.py first: missing " + os.path.join(PPT, n + ".png"))
+
+
+def slide_figure(name, caption, width):
+    """Picture of a deck slide. (Slide objects embedded in Word were tried: Word printed them blank.)"""
+    D.figure(os.path.join(PPT, name + ".png"), caption, width)
 
 
 def turn(landscape):
@@ -126,8 +134,11 @@ D.title("Application Architecture – AS-IS and TO-BE", "Utility Client applicat
         f"Utility Client  |  {VER}  |  {DATE}")
 D.h("Document control", 2)
 D.table(["Version", "Date", "Change", "Author"], [("v1.0", "08 December 2026", "First issue for Utility Client review", "Nammiai Solution Team"),
-        (VER, DATE, "AS-IS and TO-BE application architecture diagrams redrawn from the RFP (Attachment A); SAP environments figure and RFP requirement trace added; "
-         "application lifecycle management set to SAP Cloud ALM and open decision L5 (meter data management) added, both from the statement of work", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+        ("v1.1", "14 December 2026", "AS-IS and TO-BE application architecture diagrams redrawn from the RFP (Attachment A); SAP environments figure and RFP requirement trace added; "
+         "application lifecycle management set to SAP Cloud ALM and open decision L5 (meter data management) added, both from the statement of work", "Nammiai Solution Team"),
+        ("v1.2", "14 December 2026", "Not issued (diagrams embedded as objects could print blank)", "Nammiai Solution Team"),
+        (VER, DATE, "Diagrams replaced by the PowerPoint versions; same content as v1.1, S/4HANA modules regrouped; "
+         "the editable slides are in the deck 'Application Architecture Diagrams AS-IS TO-BE v1.0'", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 
 # 1 Introduction
 D.h("1. Introduction")
@@ -145,6 +156,7 @@ D.h("1.3 References", 2)
 D.table(["Document", "Use in this architecture"], [
     ("RFP – Current System Landscape and Projected Future Landscape (Attachment A)", "AS-IS landscape, SAP modules, interfaces, RICEFW inventory"),
     ("RFP – Consulting Services, SAP System Integration (Addendum 3); Statement of Work; latest Bill of Materials", "TO-BE components, scope and licences"),
+    ("Application Architecture Diagrams – AS-IS and TO-BE v1.0 (PowerPoint)", "Editable versions of Figures 1 to 3, with the main changes and open decisions"),
     ("RFP – SAP Readiness Check for S/4HANA Conversion (Attachment B)", "Custom code and simplification items"),
     ("Solution Design – Processes, Developments and Integration v1.1", "TO-BE customer service architecture, interface dispositions and targets"),
     ("AMI Solution Design v1.0; Sentryx Integration Flows – Current State and Standard Mapping v1.0", "AMI AS-IS vs TO-BE, architecture decisions"),
@@ -227,9 +239,9 @@ D.bullet("16 external systems exchange data through the 69 interfaces listed in 
          "The RFP text names three more without listing an interface: the phone system and IVR, the USPS address tool and the US Weather Service.", "Outside.")
 D.body("The figure counts each interface under the system named in the RFP. Section 3.4 groups them by work area, so one GIS and one AME interface appear there under Cityworks / Public Works.")
 turn(True)
-D.figure(ASIS_PNG, "Figure 1 – AS-IS application architecture (source: RFP Attachment A, page 2 and sections 1.1 to 1.7)", width=9.3)
+slide_figure("asis", "Figure 1 – AS-IS application architecture (source: RFP Attachment A, page 2 and sections 1.1 to 1.7). Editable in the PowerPoint deck", 9.3)
 turn(False)
-D.figure(ENV_PNG, "Figure 2 – AS-IS SAP environments (source: RFP Attachment A, pages 1 and 2)", width=7.0)
+slide_figure("environments", "Figure 2 – AS-IS SAP environments (source: RFP Attachment A, pages 1 and 2). Editable in the PowerPoint deck", 7.0)
 D.table(["Item", "AS-IS"], [
     ("SAP releases", "SAP ERP 6.0 EHP7 SP10; CRM 7.0 EHP7 SP10; BW (NetWeaver 7.4 SP14); PI (NetWeaver 7.5 SP18); Solution Manager 7.2 SP19"),
     ("Hosting", "On-premise; Windows Server 2012 R2 (moving to 2016); Microsoft SQL Server 2012 Enterprise SP4 (moving to 2016)"),
@@ -299,7 +311,7 @@ D.table(["RFP requirement", "RFP source", "TO-BE architecture"], [
 ], [2.5, 1.6, 2.9], size=7.6)
 D.body("The RFP does not name a successor for CRM 7.0 or PI 7.5. SAP Service Cloud V2, SAP Integration Suite, SAP Cloud ALM and Zoom come from the statement of work.")
 turn(True)
-D.figure(TOBE_PNG, "Figure 3 – TO-BE application architecture (proposal; R = RFP, S = statement of work, B = Bill of Materials, D = design proposal)", width=9.3)
+slide_figure("tobe", "Figure 3 – TO-BE application architecture (proposal; R = RFP, S = statement of work, B = Bill of Materials, D = design proposal). Editable in the PowerPoint deck", 9.3)
 turn(False)
 D.h("4.2 SAP applications and components", 2)
 D.table(["Application", "TO-BE role", "Replaces"], [

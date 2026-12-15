@@ -14,7 +14,7 @@ from matplotlib.patches import FancyBboxPatch
 
 INK, GREY, LINE = "#1C1F1D", "#5A5F5C", "#555555"
 C = {"sap": ("#2F5F8F", "#EAF1F8"), "ring": ("#6F93B5", "#D5E3F0"), "core": ("#2F5F8F", "#C9DCEE"), "ext": ("#777777", "#F6F6F6"),
-     "new": ("#1B8A4C", "#E3F3E9"), "keep": ("#2F5F8F", "#EEF4FA"), "open": ("#C77700", "#FFF1D9"), "end": ("#B03A2E", "#FBE9E7")}
+     "new": ("#1B8A4C", "#E3F3E9"), "hub": ("#1B8A4C", "#F1F8F3"), "keep": ("#2F5F8F", "#EEF4FA"), "open": ("#C77700", "#FFF1D9"), "end": ("#B03A2E", "#FBE9E7")}
 plt.rcParams["font.family"] = ["Segoe UI", "DejaVu Sans"]
 
 
@@ -44,6 +44,20 @@ class Canvas:
     def link(self, x1, y1, x2, y2, style="<|-|>", col=LINE):
         self.ax.annotate("", xy=(x2, y2), xytext=(x1, y1), zorder=4, arrowprops=dict(arrowstyle=style, color=col, lw=1.2, shrinkA=0, shrinkB=0, mutation_scale=8))
 
+    def elbow(self, pts, start=False, end=True):
+        """Line through several points with optional arrow heads."""
+        self.ax.plot([p[0] for p in pts], [p[1] for p in pts], color=LINE, lw=1.2, zorder=2)
+        if start:
+            self.link(*pts[1], *pts[0], "-|>")
+        if end:
+            self.link(*pts[-2], *pts[-1], "-|>")
+
+    def legend_line(self, x, dashed=False):
+        self.ax.plot([x, x + 4], [1.6, 1.6], color=LINE, lw=1.1, ls=(0, (4, 2)) if dashed else "-")
+
+    def swatch(self, x, kind):
+        self.ax.add_patch(FancyBboxPatch((x, 1.1), 2, 1.1, boxstyle="round,pad=0,rounding_size=0.2", lw=1, ec=C[kind][0], fc=C[kind][1]))
+
     def save(self, path):
         self.fig.canvas.draw()
         r, inv, bad = self.fig.canvas.get_renderer(), self.ax.transData.inverted(), []
@@ -63,6 +77,8 @@ assert sum(COUNT.values()) == 69
 
 
 def frame(c, title, sub):
+    if hasattr(c, "heading"):
+        return c.heading(title, sub)
     c.text(0.5, 65.6, title, 12, True); c.text(0.5, 63.0, sub, 7.2, col=GREY)
 
 
@@ -75,8 +91,8 @@ RX, RW, RY, RH = 26, 44, 15.5, 33.5  # ring (middleware)
 TX = [(0, 17.5), (18.4, 25.2), (44.5, 14.2), (59.6, 19.2), (79.7, 16.3)]  # top row: x, width
 
 
-def asis(path):
-    c = Canvas()
+def asis(path, c=None):
+    c = c or Canvas()
     frame(c, "AS-IS application architecture", "Redrawn from the RFP interface diagram (Attachment A, page 2) and completed from sections 1.1 to 1.7. Number in brackets: interfaces listed in section 1.7 (69 in total).")
     n = COUNT
     top = [(f"Datamatx ({n['Datamatx']})", ["Out: invoice print file,", "dunning notices, letters"], "-|>"),
@@ -88,8 +104,7 @@ def asis(path):
         c.box(x, 52, w, 8.6, t, l); m = x + w / 2
         if x + w / 2 < RX or x + w / 2 > RX + RW:  # outside the ring: step down, then across
             m = RX + 2 if x < RX else RX + RW - 2
-            c.ax.plot([x + w / 2, x + w / 2, m], [52, 50.6, 50.6], color=LINE, lw=1.2, zorder=2); c.link(m, RY + RH, m, 50.6, "<|-" if s == "<|-|>" else "-")
-            c.link(x + w / 2, 50.6, x + w / 2, 52, "-|>")
+            c.elbow([(m, RY + RH), (m, 50.6), (x + w / 2, 50.6), (x + w / 2, 52)], start=s == "<|-|>")
         else:
             c.link(m, RY + RH, m, 52, s)
     left = [(f"HRSD ({n['HRSD']})", ["Out: business partner, demographics,", "submeter, consumption adjustment", "Both: disconnections, reconnections"], "<|-|>"),
@@ -110,29 +125,33 @@ def asis(path):
     for x, w, t, l, d, s in bottom:
         c.box(x, 4, w, 8.3, t, l, dashed=d); m = min(max(x + w / 2, RX + 2), RX + RW - 2)
         if x == 0:
-            c.ax.plot([x + w / 2, x + w / 2, RX + 2], [12.3, 13.9, 13.9], color=LINE, lw=1.2, zorder=2); c.link(RX + 2, 13.9, RX + 2, RY, "-|>"); c.link(x + w / 2, 13.9, x + w / 2, 12.3, "-|>")
+            c.elbow([(x + w / 2, 12.3), (x + w / 2, 13.9), (RX + 2, 13.9), (RX + 2, RY)], start=True)
         else:
             m = RX + RW - 2 if x > 60 else m; c.link(m, RY, m, 12.3, s)
     # middleware ring with the SAP systems
     c.box(RX, RY, RW, RH, "", kind="ring", z=1)
-    c.text(RX + RW / 2, RY + RH - 0.7, "SAP PI 7.5 (NetWeaver), FTP / RFC", 8, True, ha="center")
+    c.text(RX + RW / 2, RY + RH - 0.7, "SAP PI 7.5 (NetWeaver), FTP / RFC", 8, True, ha="center", box=(RX, RY, RW, RH))
     for x, t, l in ((28, "SAP CRM 7.0", ["EHP7 SP10", "Interaction Center"]), (41.7, "SAP BW 7.4", ["NetWeaver SP14", "Reporting"]), (55.4, "Solution Manager", ["7.2 SP19", "Change, monitoring"])):
         c.box(x, 39, 12.7, 6.6, t, l, "sap"); c.link(x + 6.3, 39, x + 6.3, 36.8)
     c.box(28, 17.5, 40.1, 19.3, "SAP ERP 6.0 EHP7 SP10 (ECC)", kind="core", tfs=8.6)
-    for y, t, l in ((28.6, "Device Management / PM", "Meters, reading, energy data (EDM), maintenance, service orders"), (23.2, "Billing / Invoicing", "IS-U / CCS contract billing, non-energy billing"),
+    for y, t, l in ((28.6, "Device Management / PM", "Meters, readings, energy data (EDM), service orders"), (23.2, "Billing / Invoicing", "IS-U / CCS contract billing, non-energy billing"),
                     (17.9, "Contract Accounting", "FI-CA, credit and collections")):
         c.box(29.2, y, 25.6 if y else 0, 4.9, "", kind="sap", z=4); c.text(30, y + 4.5, t, 7.6, True, box=(29.2, y, 25.6, 4.9), z=8)
         c.text(30, y + 2.9, "\n".join(textwrap.wrap(l, 40)), 6.7, box=(29.2, y, 25.6, 4.9), z=8)
     c.box(55.6, 17.9, 11.7, 15.6, "Also in ECC", ["Materials (MM)", "Quality (QM)", "Finance and", "controlling", "Project and", "order mgmt."], "sap", z=4)
-    c.ax.plot([0.5, 4.5], [1.6, 1.6], color=LINE, lw=1.1); c.text(5.2, 2.2, "shown on the RFP diagram", 6.4, col=GREY)
-    c.ax.plot([25, 29], [1.6, 1.6], color=LINE, lw=1.1, ls=(0, (4, 2))); c.text(29.7, 2.2, "named in the RFP text only", 6.4, col=GREY)
+    c.legend_line(0.5); c.text(5.2, 2.2, "shown on the RFP diagram", 6.4, col=GREY)
+    c.legend_line(25, True); c.text(29.7, 2.2, "named in the RFP text only", 6.4, col=GREY)
     c.text(52, 2.2, "Out: from SAP    In: to SAP    On-premise, Windows Server 2012 R2, SQL Server 2012", 6.4, col=GREY)
     c.save(path)
 
 
-def environments(path):
-    c = Canvas(7.0, 3.5)
-    c.text(0.3, 34.6, "AS-IS SAP environments", 10.5, True); c.text(0.3, 32.2, "Redrawn from the RFP system landscape (Attachment A, page 1) and client strategy (page 2)", 6.8, col=GREY)
+def environments(path, c=None):
+    c = c or Canvas(7.0, 3.5)
+    title, sub = "AS-IS SAP environments", "Redrawn from the RFP system landscape (Attachment A, page 1) and client strategy (page 2)"
+    if hasattr(c, "heading"):
+        c.heading(title, sub)
+    else:
+        c.text(0.3, 34.6, title, 10.5, True); c.text(0.3, 32.2, sub, 6.8, col=GREY)
     cols = [("Training", 13), ("Development", 27.5), ("Quality", 42), ("Production", 56.5)]
     for t, x in cols:
         c.text(x + 6, 29.6, t, 7.6, True, ha="center")
@@ -150,8 +169,8 @@ def environments(path):
     c.save(path)
 
 
-def tobe(path):
-    c = Canvas()
+def tobe(path, c=None):
+    c = c or Canvas()
     frame(c, "TO-BE application architecture", "Same layout as the AS-IS figure. The RFP has no TO-BE diagram; letters show the source of each box: R = RFP, S = statement of work, B = Bill of Materials, D = design proposal.")
     top = [("Datamatx", ["Bills, notices and letters", "from S/4HANA, managed files"], "keep", "S", "-|>"),
            ("SEW portal, app, payment IVR", ["APIs on S/4HANA standard services:", "payments, moves, budget billing, bills", "Hourly usage shown in the portal"], "keep", "R S", "<|-|>"),
@@ -162,7 +181,7 @@ def tobe(path):
         c.box(x, 52, w, 8.6, t, l, k, tag=g); m = x + w / 2
         if m < RX or m > RX + RW:
             e = RX + 2 if x < RX else RX + RW - 2
-            c.ax.plot([m, m, e], [52, 50.6, 50.6], color=LINE, lw=1.2, zorder=2); c.link(e, RY + RH, e, 50.6, "<|-" if s == "<|-|>" else "-"); c.link(m, 50.6, m, 52, "-|>")
+            c.elbow([(e, RY + RH), (e, 50.6), (m, 50.6), (m, 52)], start=s == "<|-|>")
         else:
             c.link(m, RY + RH, m, 52, s)
     left = [("HRSD", ["Customer, meter and usage data", "Disconnection and reconnection requests"], "keep", "S"), ("Public Works, PWC", ["Customer and billing info"], "keep", "D"),
@@ -180,27 +199,26 @@ def tobe(path):
     for x, w, t, l, k, g in bottom:
         c.box(x, 4, w, 8.3, t, l, k, tag=g)
         if x == 0:
-            c.ax.plot([11, 11, RX + 2], [12.3, 13.9, 13.9], color=LINE, lw=1.2, zorder=2); c.link(RX + 2, 13.9, RX + 2, RY, "-|>"); c.link(11, 13.9, 11, 12.3, "-|>")
+            c.elbow([(11, 12.3), (11, 13.9), (RX + 2, 13.9), (RX + 2, RY)], start=True)
         else:
             m = RX + RW - 2 if x > 60 else min(max(x + w / 2, RX + 2), RX + RW - 2); c.link(m, RY, m, 12.3)
-    c.ax.add_patch(FancyBboxPatch((RX, RY), RW, RH, boxstyle="round,pad=0,rounding_size=0.6", lw=1.3, ec=C["new"][0], fc="#F1F8F3", zorder=1))
-    c.text(RX + 1, RY + RH - 0.6, "SAP Integration Suite: one hub for all interfaces", 8, True); c.text(RX + RW - 0.8, RY + RH - 0.7, "S B", 6, True, GREY, ha="right")
-    c.text(RX + 1, RY + RH - 2.2, "Cloud Integration, API Management, Cloud Connector, central monitoring", 6.2, col=GREY)
+    c.box(RX, RY, RW, RH, "SAP Integration Suite: one hub for all interfaces", kind="hub", tag="S B", z=1)
+    c.text(RX + 0.8, RY + RH - 2.4, "Cloud Integration, API Management, Cloud Connector, central monitoring", 6.2, col=GREY, box=(RX, RY, RW, RH))
     c.box(27.2, 36.2, 20.3, 8.6, "SAP Service Cloud V2", ["with Add-On for Utilities", "Agent desktop, cases, guided moves,", "billing and payment view, e-mail"], "new", tag="S B")
     c.box(48.5, 36.2, 20.3, 8.6, "SAP BTP services", ["Single sign-on (Identity Services)", "SAP Build for extensions, approvals", "AI Units"], "new", tag="R B")
     c.link(37.3, 36.2, 37.3, 34.0); c.text(38.2, 35.7, "SAP-delivered flows", 6, col=GREY); c.link(52, 36.2, 52, 34.0)
     c.box(27.2, 16.5, 27.8, 17.5, "SAP S/4HANA 2025 Utilities", kind="new", tag="R S B", tfs=8.4)
-    c.text(28, 31.9, "RISE, private cloud; converted from ECC", 6.2, col=GREY, box=(27.2, 16.5, 27.8, 17.5))
-    for y, t, l in ((27.0, "Device Management and AMI", "Standard AMI framework, service orders (PM)"), (23.6, "Billing / Invoicing", "IS-U contract billing"), (20.2, "Contract Accounting", "FI-CA, credit and collections"),
-                    (16.9, "Materials, quality, finance, backflow", "Fiori user interface, embedded analytics")):
-        b = (28, y, 26.2, 3.1)
-        c.box(*b, "", kind="sap", z=4); c.text(28.6, y + 2.95, t, 7.1, True, box=b, z=8); c.text(28.6, y + 1.5, l, 6.4, box=b, z=8)
-    c.box(56, 27.0, 12.8, 7.0, "SAP MDM / MDUS", ["Meter data mgmt.", "Split with Sentryx", "to confirm (L5)"], "open", tag="", tfs=7.2); c.text(68.2, 28.2, "R S", 6, True, GREY, ha="right", z=8)
+    c.text(28, 31.9, "RISE private cloud, converted from ECC, Fiori, embedded analytics", 6, col=GREY, box=(27.2, 16.5, 27.8, 17.5))
+    for x, y, t, l in ((28, 23.8, "Devices and AMI", "Standard AMI framework,\nservice orders (PM)"), (41.4, 23.8, "Billing / Invoicing", "IS-U contract billing"),
+                       (28, 17.1, "Contract Accounting", "FI-CA, credit and\ncollections"), (41.4, 17.1, "Supply and finance", "Materials, quality,\nbackflow, finance")):
+        b = (x, y, 12.8, 6.2)
+        c.box(*b, "", kind="sap", z=4); c.text(x + 0.6, y + 5.7, t, 7.3, True, box=b, z=8); c.text(x + 0.6, y + 3.9, l, 6.5, box=b, z=8)
+    c.box(56, 27.0, 12.8, 7.0, "SAP MDM / MDUS", ["Split with Sentryx", "to confirm (L5)"], "open", tfs=7.2); c.text(68.2, 28.2, "R S", 6, True, GREY, ha="right", z=8, box=(56, 27.0, 12.8, 7.0))
     c.link(55, 30.5, 56, 30.5, "-")
-    c.box(56, 21.6, 12.8, 4.8, "SAP Cloud ALM", ["Monitoring"], "new", tfs=7.2); c.text(68.2, 22.8, "S", 6, True, GREY, ha="right", z=8)
+    c.box(56, 21.6, 12.8, 4.8, "SAP Cloud ALM", ["Monitoring"], "new", tfs=7.2); c.text(68.2, 22.8, "S", 6, True, GREY, ha="right", z=8, box=(56, 21.6, 12.8, 4.8))
     c.box(56, 16.5, 12.8, 4.5, "Reporting platform", ["After BW: open (L1)"], "open", tfs=7.2)
     for x, k, t in ((0.5, "new", "new"), (9.5, "keep", "kept, connection rebuilt"), (30, "open", "decision open"), (44.5, "end", "ends: CRM 7.0, PI 7.5, Solution Manager 7.2, custom AMI programs, point-to-point links")):
-        c.ax.add_patch(FancyBboxPatch((x, 1.1), 2, 1.1, boxstyle="round,pad=0,rounding_size=0.2", lw=1, ec=C[k][0], fc=C[k][1])); c.text(x + 2.7, 2.25, t, 6.4, col=GREY)
+        c.swatch(x, k); c.text(x + 2.7, 2.25, t, 6.4, col=GREY)
     c.save(path)
 
 
