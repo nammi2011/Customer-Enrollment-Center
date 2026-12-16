@@ -2,8 +2,8 @@
 """NNWW – consolidated CRM 7.0 to SAP Service Cloud V2 migration document (11 December 2026).
 
 Consolidates the CRM 7 Functional Guide and the CRM 7 Migration Assessment (two versions) with the current project
-documents: Data Migration Design v1.2, Step-by-Step Guide v1.3, Cutover Plan v1.4.
-Output: Latest Docs/Data Migration/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.3.docx
+documents: Data Migration Design v1.3, Step-by-Step Guide v1.4, Cutover Plan v1.4.
+Output: Latest Docs/Data Migration/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.4.docx
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,7 +19,7 @@ from matplotlib.patches import FancyBboxPatch
 
 ROOT = os.path.dirname(HERE)
 SC = os.path.join(ROOT, "Solution Design", "Service Cloud")
-OUT = os.path.join(SC, "Latest Docs", "Data Migration", "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.3.docx")
+OUT = os.path.join(SC, "Latest Docs", "Data Migration", "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.4.docx")
 DATE = "15 December 2026"
 
 # ---------------------------------------------------------------- figure
@@ -95,7 +95,7 @@ lanes(os.path.join(FD, "fig_crm7_contract_model.png"), [
     ("IS-U /\nS/4HANA", "#B7791F", ["*Business partner", "*Contract account (FI-CA)", "*Supply contract (or supply and distribution)", "*Point of delivery and installation", "*Premise, connection object, device"]),
     ("Service\nCloud V2", "#0F5132", ["Account or Individual Customer (copy)", "Contract Account (copy)", "*Contract read live", "Point of delivery (copy)", "Premise (copy); *device read live"])])
 
-D = BrandedDoc("Newport News Waterworks  |  CRM 7.0 to SCv2 Migration", f"v1.3  |  {DATE}")
+D = BrandedDoc("Newport News Waterworks  |  CRM 7.0 to SCv2 Migration", f"v1.4  |  {DATE}")
 
 
 FIGN = 0
@@ -130,13 +130,14 @@ def link(text, url):
 D.title("CRM 7.0 to Service Cloud V2 – Consolidated Migration Document",
         "What CRM holds, where each item goes, how it is moved, checked and cut over", "Newport News Waterworks – CRM 7.0 Replacement (RFP #26-2778-1108)")
 D.table(["Item", "Detail"], [
-    ["Version / date", f"v1.3 – {DATE} – draft for review"],
+    ["Version / date", f"v1.4 – {DATE} – draft for review"],
     ["Readers", "NNWW data owner, Customer Service, records management, S/4HANA programme, migration and integration teams"],
+    ["Change in v1.4", "Compared with the Data Migration Design v1.3 and the Step-by-Step Guide v1.4. The cutover table (section 10) has the missing preparation and check steps, and the delta extract moves from Friday to Saturday. Customer links are resolved again with the production ID mapping (8.2). Repeated e-mail files need a check (8.3). New risk for the import on Saturday (9, 11). New limits for the rehearsal in production (9) and for decision C-D1 (15). Three other documents still show the old timing (section 2)"],
     ["Change in v1.3", "Development numbers follow the CRM Developments Inventory v2.2: 101 developments instead of 97. UC-11 adds numbers 98 and 99, UC-26 adds 100, 101 and 102. Number 61 was a duplicate and is not used. Migration scope, rules and dates do not change"],
     ["Change in v1.2", "Adds the CRM Extensibility Overview: 28 use cases with diagrams (annex B), technical inventory (7.2), screen architecture (3.4) and contract model (3.3). v1.1 used the updated Functional Guide: six process diagrams; CRM functions with their SvC replacement (sections 3.1–3.5); workshop questions (15.1)"],
     ["Consolidates", "SAP CRM 7.0 Functional Guide (updated 11 December 2026); SAP CRM Service, Utilities Sales and WebClient Extensibility Overview; CRM Migration Assessment (two versions, see section 2)"],
-    ["Aligned with", "Data Migration Design v1.2, Data Migration Step-by-Step Guide v1.3, Cutover Plan v1.4, CRM Developments Inventory v2.2"],
-    ["Detailed steps", "Programs, rules and run sheets stay in the Step-by-Step Guide and the Run Sheet v1.3"],
+    ["Aligned with", "Data Migration Design v1.3, Data Migration Step-by-Step Guide v1.4, Cutover Plan v1.4, CRM Developments Inventory v2.2"],
+    ["Detailed steps", "Programs, rules and run sheets stay in the Step-by-Step Guide and the Run Sheet v1.4"],
 ], [1.4, 5.6], size=8)
 
 # ---------------------------------------------------------------- 1
@@ -153,7 +154,7 @@ pic(FIG, "Figure 1 – Migration routes from CRM 7.0", 5.5)
 D.body("Points that need attention now:")
 for lead, t in (
     ("Customer ID check.", "No interaction or case is imported until its CRM customer resolves to one S/4HANA business partner and one SvC customer."),
-    ("Timing of the bulk history.", "The plan is to stage it four weeks before go-live and import it on the cutover weekend. Importing it earlier is possible only if customers are replicated early (decision C-D1)."),
+    ("Timing of the bulk history.", "The plan is to stage it four weeks before go-live and import it on the cutover weekend. Importing it earlier is possible only if customers are replicated early (decision C-D1), and S/4HANA production does not exist before the cutover Friday. A slow import on Saturday puts checkpoint CP3 at risk, so mocks 2 and 3 must measure it."),
     ("Gaps.", "Closed service requests and CRM quotes and sales contracts have no agreed target. Work waiting for approval needs a check against double posting (section 7)."),
     ("History on the timeline.", "SvC production keeps timeline events for 2 years. With a 24-month load, the oldest records may disappear soon after go-live. Confirm this with SAP."),
 ):
@@ -162,9 +163,10 @@ for lead, t in (
 # ---------------------------------------------------------------- 2
 D.h("2. Sources and differences resolved")
 D.body("Five files were supplied. Files “-1” and “-2” of the assessment are identical. The third assessment file is a shorter version without the cutover checklist and recovery steps. "
-       "The assessments and the Functional Guide use the Data Migration Design v1.0; the current version is v1.2. The Extensibility Overview describes SAP CRM in general, not the NNWW system.")
+       "The assessments and the Functional Guide use the Data Migration Design v1.0; the current version is v1.3. The Extensibility Overview describes SAP CRM in general, not the NNWW system.")
 D.table(["Topic", "What the documents say", "Used in this document"], [
-    ["Bulk history, T-4 weeks", "Design v1.2 §10: load to production at T-4. Short assessment: only if the ID mappings are available by then. Longer assessment, Functional Guide and Cutover Plan v1.4: stage at T-4, import after the ID check", "Stage at T-4 weeks, import on the cutover weekend (Cutover Plan C008, C035). Decision C-D1 stays open"],
+    ["Bulk history, T-4 weeks", "Design v1.3 §10, Step-by-Step Guide v1.4 part G, Cutover Plan v1.4, longer assessment and Functional Guide: stage at T-4, import after the ID check. Short assessment: import at T-4 only if the ID mappings are available by then", "Stage at T-4 weeks, import on the cutover weekend (Cutover Plan C008, C035). Decision C-D1 stays open"],
+    ["Old timing still shown", "Conversion Technical Design v1.1: import into production at T-4 weeks. Step-by-Step Guide v1.4, part D: bulk history “is loaded four weeks before go-live”, against its own part G. Cutover Plan v1.4, section 5: names the Guide and Run Sheet v1.3 and calls the early import the guide's preferred timing", "Not used. These texts need a correction (section 16)"],
     ["Load order of master data", "Assessment body: reconcile business partners first. Design and assessment project section: contract accounts, premises and points of delivery, then business partners", "Contract accounts → premises → points of delivery → business partners → products"],
     ["Attachments", "Assessment general section: SvC Document Service as an option. Design: SvC Data Import cannot load attachments", "Archive in Laserfiche and link (link type ZLFC)"],
     ["Open requests", "Assessment and guide: to cases, no case types named", "One of 15 case types by mapping (section 6.2)"],
@@ -284,7 +286,7 @@ D.body("The delivered utilities integration connects SvC to S/4HANA. If ECC IS-U
 
 # ---------------------------------------------------------------- 5
 D.h("5. Migration objects")
-D.body("IDs M01–M19 are those of the Data Migration Design v1.2.")
+D.body("IDs M01–M19 are those of the Data Migration Design v1.3.")
 D.table(["ID", "Object", "Target", "Method", "Volume known today"], [
     ["M01–M02", "Customers, contacts and relationships", "Account, Individual Customer, Contact", "Replication, after CVI", "357,078 customers to convert, including inactive"],
     ["M03", "Contract accounts", "Contract Account", "Replication", "[x]"],
@@ -365,7 +367,7 @@ D.body("Landlord or property owner → Z01 property manager / landlord. Authoris
 
 # ---------------------------------------------------------------- 7
 D.h("7. CRM content without an agreed target")
-D.body("The Functional Guide and the assessment describe these items, but the Data Migration Design v1.2 does not assign a full target. The recommendation is a proposal for the workshops.")
+D.body("The Functional Guide and the assessment describe these items, but the Data Migration Design v1.3 does not assign a full target. The recommendation is a proposal for the workshops.")
 D.table(["Item", "Why it matters", "Recommendation", "Decide in"], [
     ["Closed service requests", "The contact is migrated, but the final result sits on the request. A later caller asks “what was decided?”", "Add the resolution and closing date to the note of the linked interaction; archive the full request. Import closed requests as cases only if Customer Service shows a need", "BPD-03"],
     ["CRM quotes and sales contracts", "Active agreements may exist only in CRM", "Count by type and sort into open, active and expired. Give every active one an owner in S/4HANA or archive it with the signed terms", "BPD-02 / BPD-06"],
@@ -422,14 +424,15 @@ D.table(["#", "Step", "Needs"], [
     ["2", "SvC configuration, code lists, catalogs, organisation and users", "–"],
     ["3", "Contract accounts → premises and connection objects → points of delivery → customers and relationships → products", "1, 2"],
     ["4", "Export the SvC External ID Mapping, check it, switch on delta replication", "3"],
-    ["5", "Phone calls → tasks → e-mails → notes, one file per month", "4"],
-    ["6", "Open cases with notes and archive links", "4, 5"],
-    ["7", "Reconcile and sign off", "5, 6"],
+    ["5", "Resolve the customer links of the staged history again with the production ID mapping (rule T01). Rows without a match are held (10.1)", "4"],
+    ["6", "Phone calls → tasks → e-mails → notes, one file per month", "5"],
+    ["7", "Open cases with notes and archive links", "4, 6"],
+    ["8", "Reconcile and sign off", "6, 7"],
 ], [0.4, 5.4, 1.2], size=7.8)
 D.h("8.3 Limits of SvC Data Import", 2)
-for t in ("Up to 50,000 records per CSV file or 25,000 per XLSX file, UTF-8.", "Created-by and created-on cannot be set. Attachments cannot be imported. E-mails can be created but not updated.",
+for t in ("Up to 50,000 records per CSV file or 25,000 per XLSX file, UTF-8.", "Created-by and created-on cannot be set. Attachments cannot be imported.", "E-mails can be created but not updated. A repeated e-mail file creates duplicates, so check first which rows already exist. For all other records the CRM ID prevents duplicates.",
           "Task logs are kept for 30 days: export them after every load.",
-          "Initial Load switch: Design v1.2 lists it for Chat and Phone Call only; the Impex mapping workbook also shows it for Email, to keep the sent date. Check in the tenant in mock 1.",
+          "Initial Load switch: Design v1.3 lists it for Chat and Phone Call only. The Step-by-Step Guide v1.4 switches it on for all migration files, and the Impex mapping workbook also shows it for Email, to keep the sent date. Check in the tenant in mock 1.",
           "The first replication uses a large number of Integration Suite messages. Agree the one-off volume with SAP."):
     D.bullet(t)
 
@@ -437,22 +440,27 @@ for t in ("Up to 50,000 records per CSV file or 25,000 per XLSX file, UTF-8.", "
 D.h("9. Rehearsals")
 D.table(["Mock", "When", "Scope", "Passed when"], [
     ["1", "Build phase", "Master data loads; one month of history; the billing example of section 12", "Loads run end to end; mapping rules work"],
-    ["2", "Before UAT", "Full initial load, 24 months of history, open cases by case type", "Counts reconcile 100 %; field sample at least [99] %"],
-    ["3", "T-4 weeks", "Dress rehearsal with production volumes and the runbook", "Fits the cutover window; timings recorded; go / no-go CP1"],
+    ["2", "Before UAT", "Full initial load, 24 months of history, open cases by case type", "Counts reconcile 100 %; field sample at least [99] %; import time of the history measured"],
+    ["3", "T-4 weeks", "Timed dress rehearsal in SvC production with a rehearsal copy of S/4HANA, production volumes and the runbook; SvC production is reset afterwards. The reset must keep, or load again, the organisation and users of T-38 and T-35 (C005, C006)", "Fits the cutover window; timings recorded; go / no-go CP1"],
 ], [0.5, 1.0, 3.2, 2.3], size=7.8)
 
 # ---------------------------------------------------------------- 10
 D.h("10. Cutover")
 guide("history_load", "Figure 6 – When the 24 months of history are loaded (source: Functional Guide)")
-D.body("Offsets count back from go-live Monday. C-numbers are tasks of the Cutover Plan v1.4. The 24 months count back from the CRM freeze on Friday 18:00.")
+D.body("The figure shows the final changes before replication. In the Cutover Plan the delta is extracted on Saturday, after replication (C035). Offsets count back from go-live Monday. C-numbers are tasks of the Cutover Plan v1.4, which leads if two documents differ. The 24 months count back from the CRM freeze on Friday 18:00.")
 D.table(["When", "Activity", "Owner", "Done when"], [
     ["T-28 (C007, C008)", "Mock 3 signed off. Extract history up to cut-off D1, load to staging, transform. Nothing goes to SvC yet", "Data migration lead", "Extracted = transformed + rejected"],
     ["T-21 (C009)", "Decide every rejected row: link to a customer or archive only", "Customer Service", "No row without a decision"],
-    ["T-1 week (CP2)", "UAT signed, mappings verified in production, archive access tested, owners and latest decision time confirmed", "Steering committee", "CP2 approved"],
+    ["T-9 (C017)", "Check code lists, value mappings, catalogs, the 16 case types and the migration fields in production", "SvC functional lead", "Checklist complete"],
+    ["T-7 (C021, CP2)", "UAT signed, mappings verified in production, archive access tested, owners and latest decision time confirmed", "Steering committee", "CP2 approved"],
+    ["T-7 (C022)", "Close open CRM activities, or mark them for migration with a case type", "Supervisors", "Open-item list agreed"],
+    ["T-5 (C023)", "Last run of the cleansing checks in S/4HANA", "Data migration lead", "No open mandatory findings"],
     ["T-4 17:00 (C025)", "No new customers or moves in CRM; urgent ones are logged by hand", "Customer Service", "Freeze notice sent"],
-    ["Fri 18:00 (C026)", "CRM read-only. S/4HANA conversion runs. Delta from D1 to the freeze, including changed records; merge by CRM ID", "Cutover manager, CRM lead", "Final counts by month and channel agreed"],
-    ["Sat (C029–C034)", "Replicate master data; check ID mapping", "Data migration lead", "100 % mapped, no duplicates"],
-    ["Sat (C035, C036)", "Pilot batch, then all history, then open cases", "Data migration lead", "Every batch finished; every open case in the right queue"],
+    ["Fri 18:00 (C026)", "CRM read-only. After that no record can be added or missed. S/4HANA conversion runs", "Cutover manager", "Read-only confirmed"],
+    ["Sat (C029–C034)", "Replicate master data in the order of 8.2; export and check the ID mapping; switch on delta replication", "Data migration lead", "100 % mapped, no duplicates"],
+    ["Sat (C035)", "Extract the delta from D1 to the freeze, including changed records; merge by CRM ID. Resolve the customer links again with the production ID mapping. Then a pilot batch, then bulk and delta history", "Data migration lead, CRM lead", "Final counts by month and channel agreed; every batch finished"],
+    ["Sat (C036)", "Open cases with notes and archive links", "Data migration lead", "Every open case in the right queue"],
+    ["Sat (C037, C038)", "Compare live S/4HANA data for 10 customers; reconcile the ID mapping per object", "Test lead, data migration lead", "Data agrees; nothing unmapped, double or without S/4HANA record"],
     ["Sat 20:00 (CP3)", "Technical reconciliation", "Cutover manager", "Report signed"],
     ["Sun (C041, C042)", "Smoke tests; 50 customers compared between CRM and SvC", "Test lead, data owner", "Signed verification"],
     ["Sun 16:00 (CP4)", "Go-live decision: point of no return", "Steering committee", "Decision recorded"],
@@ -474,6 +482,7 @@ D.table(["Failure", "First action", "Recovery"], [
     ["Import batch fails or times out", "Stop dependent loads; save job ID, log and counts. Check what SvC already contains", "Correct the data or setting. Load only the missing rows, using the CRM ID. If only notes failed, repeat only the notes"],
     ["Record linked to the wrong customer", "Stop related loads", "Correct through the approved SvC process before release"],
     ["Archive link does not open", "Log document ID and parent record", "Repair the link. CRM stays available until access is proven"],
+    ["History import slower than planned", "Compare with the times of mock 3; run more import tasks in parallel. If time runs short, load open cases before the rest of the history", "If CP3 is at risk, use the rule for a later history load (10.1). Decision C-D1 is the way to avoid the risk"],
     ["Window at risk", "Cutover manager calls the data owner, Customer Service, S/4HANA and integration leads before the latest decision time", "No-go for the channel switch if customer links or open work are not reliable. Zoom and e-mail stay on the old route"],
     ["Rollback before CP4", "Steering committee decides together with the S/4HANA programme", "Cutover Plan section 10. CRM writes are reopened only by decision, so that no transaction is entered twice"],
 ], [1.6, 2.5, 2.9], size=7.6)
@@ -488,7 +497,7 @@ D.table(["Check", "Target"], [
     ["Z01 and Z02 relationships; alerts on 20 sample customers", "100 % of the sample"],
     ["Failed replication messages", "0"],
     ["50 customers compared by NNWW users", "Signed by the data owner"],
-    ["Same file loaded twice", "No duplicates, no messages, no postings"],
+    ["Same file loaded twice", "No duplicates, no messages, no postings. E-mails: only new rows are loaded (8.3)"],
 ], [5.0, 2.0], size=7.8)
 D.h("12.1 Worked example: disputed water bill", 2)
 guide("sr4102_records", "Figure 7 – Contacts, tasks and evidence of request SR-4102 (source: Functional Guide)")
@@ -526,7 +535,7 @@ D.table(["Work", "Responsible", "Accountable"], [
 D.h("15. Open decisions")
 D.table(["#", "Decision", "Owner", "Needed"], [
     ["1", "Confirm 24 months of history and the archive format (S-3), considering that SvC production keeps timeline events for 2 years", "Customer Service, Records, SAP", "Design"],
-    ["2", "Import the bulk history on the weekend, or replicate customers about T-5 weeks and import at T-4 (C-D1)", "Data migration lead, S/4HANA programme", "Before mock 3"],
+    ["2", "Import the bulk history on the weekend, or replicate customers about T-5 weeks and import at T-4 (C-D1). S/4HANA production is converted only on the cutover Friday, so the early option needs a confirmed source system with the same customer numbers", "Data migration lead, S/4HANA programme", "Before mock 3"],
     ["3", "Closed service requests: resolution in a note, or import as closed cases", "Customer Service (BPD-03)", "Before mapping sign-off"],
     ["4", "Active CRM quotes and sales contracts: future owner", "Customer Service, Engineering", "Discovery"],
     ["5", "Which attachments agents need by link, and which stay in the archive only", "Customer Service", "Design"],
@@ -552,7 +561,7 @@ D.table(["Team", "Question"], [
 ], [1.5, 5.5], size=7.8)
 D.h("16. Next steps")
 for t in ("Count CRM transactions by type, status, age and channel, and fill the [x] values.", "Settle decisions 3, 4, 12, 13 and 14 in the BPD workshops.", "Walk through the use cases of annex B with the agents of each team.",
-          "Build the first proof with the billing example of section 12.1.", "Correct section 10 of the Data Migration Design v1.2, which still shows the bulk load to production at T-4 weeks."):
+          "Build the first proof with the billing example of section 12.1.", "Correct the old timing in the Conversion Technical Design v1.1, in part D of the Step-by-Step Guide v1.4 and in section 5 of the Cutover Plan v1.4 (section 2)."):
     D.doc.add_paragraph(t, style="List Number").paragraph_format.space_after = Pt(2)
 
 D.h("Annex A. SAP references")
