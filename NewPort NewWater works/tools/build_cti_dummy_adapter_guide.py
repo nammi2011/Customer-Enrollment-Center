@@ -55,7 +55,7 @@ steps("B", [
     ("Write down https://<route>/index.html. This is the provider address.", "Address is ready for part C"),
 ])
 d.body("Service Cloud V2 does not accept a localhost address. For a quick test, double-click start-test.cmd. It starts the adapter and a Cloudflare tunnel, and shows a temporary https address. The address can need 10 to 20 minutes before it works. It is public while the window is open. It changes after each start, so enter the new address in SAP (C2).", "Short cut.")
-d.body("On 17 December 2026 test T01 worked in a demo tenant through such a tunnel: the customer was found by phone number, and the call was on the timeline with number, duration and recording. Chat: the customer was found by email, but the chat was not saved. A missing right is the most likely reason (section 9). Email: no reaction in the tenant. The other channels were tested only in the simulator.", "Tested.")
+d.body("On 17 December 2026 test T01 worked in a demo tenant through such a tunnel: the customer was found by phone number, and the call was on the timeline with number, duration and recording. Chat: the customer was found by email, but the chat was not saved. A missing right is the most likely reason (section 9). SMS: the same result as chat, the customer was found by phone number. Email: no reaction in the tenant. The other channels were tested only in the simulator.", "Tested.")
 d.body("The adapter only works inside pages of cloud.sap. If your tenant has another address, change FRAME_ANCESTORS in server.js and the function 'trusted' in events.js.", "Tenant address.")
 
 d.h("4. Connect it to the test tenant")
@@ -135,7 +135,7 @@ steps("E", [
     ("Close the window when you finish. Close the test cases in SAP.", "Page does not work any more"),
 ])
 d.body("This page works only on your computer, on port 8090. Never open this port with a tunnel: everybody with the address could create cases. After a restart the service does not remember older cases.", "Important.")
-d.body("The case part uses the interface that SAP publishes. It passed the automatic tests with a pretend SAP system, but it has not run in a tenant yet. Two values are assumptions: the channel 'SMS' and the object type 2886 for a case. If they are wrong, the case is still created, and the page says that the interaction was not saved or the link is missing in SAP.", "Not tested yet.")
+d.body("The case part uses the interface that SAP publishes. It passed the automatic tests with a pretend SAP system, but it has not run in a tenant yet. The channel value 'SMS' is an assumption. If it is wrong, the case is still created, and the page says that the interaction was not saved.", "Not tested yet.")
 
 d.h("8. Things SAP does not describe")
 for x in ("SAP's guide gives no example for Transfer, for a customer who leaves before the agent answers, or for a contact that the agent starts. The adapter sends a sensible message: TRANSFER, END, and ACCEPT with EventType OUTBOUND. A different result in the tenant is a finding, not always an error.",

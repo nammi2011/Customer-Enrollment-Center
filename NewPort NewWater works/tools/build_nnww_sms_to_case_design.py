@@ -170,7 +170,7 @@ table(["Object", "Field", "Value"], [
     ("Interaction", "direction, phoneNumber, startDateTime, transcript", "INBOUND, number of the customer, time, text"),
     ("Interaction", "channel", "Channel ID for SMS. Check in the tenant"),
     ("Interaction", "externalId.displayId", "Message ID of the provider, at most 35 characters"),
-    ("Interaction", "relatedObjects (objectId, type)", "ID of the case. Type of a case is probably 2886. Check in the tenant"),
+    ("Interaction", "relatedObjects (objectId, type)", "ID of the case. The type of a case is 2886 (Solution Guide, catalog import)"),
 ], [0.9, 2.6, 3.5], size=8.5)
 d.body("The interface does not ask for the SMS channel in the widget. So this design works without the contact centre widget and without its licence.", "Good to know.")
 
@@ -235,7 +235,7 @@ table(["No.", "Question", "For"], [
     ("4", "Who is informed at night, and how fast?", "NNWW operations"),
     ("5", "Which customers agreed to get SMS? Is a reply to their own SMS allowed without more consent?", "NNWW Legal"),
     ("6", "Case type for other questions: ZACC, or a new type?", "BPD-03"),
-    ("7", "Values in the tenant: source code for SMS, channel ID, object type of the case", "Nammiai"),
+    ("7", "Values in the tenant: source code for SMS, channel ID", "Nammiai"),
     ("8", "Does the edition of Integration Suite contain queues?", "Nammiai"),
 ], [0.4, 5.1, 1.5], size=8.5)
 

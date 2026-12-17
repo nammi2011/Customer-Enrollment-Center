@@ -2,7 +2,7 @@
 // Paths and fields: SAP Business Accelerator Hub, Case, Interaction Chat, Hyper Notes, Individual Customer and Account Service (17 December 2026).
 const { createService } = require("./public/sms-service.js");
 
-const CASE_OBJECT = "2886"; // SAP object type of a case. Check in the tenant: the specification lists the code, but not its name
+const CASE_OBJECT = "2886"; // SAP object type of a case (Solution Guide, catalog import template)
 const escapeHtml = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const last10 = (t) => String(t || "").replace(/\D/g, "").slice(-10);
 
