@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator for the dummy phone adapter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sim">
+<main>
+  <h1>Agent screen simulator</h1>
+  <p class="note">This page is not SAP. It shows what we expect from Service Cloud V2, so that you can learn the adapter before you use a tenant. All customers are fictitious.</p>
+  <label>Call Attached Data <select id="cad"><option value="">None</option><option value="Custom_1">Custom 1 (contract account)</option><option value="CustomerID">CustomerID (business partner)</option></select></label>
+  <section id="notice" class="panel" hidden aria-live="polite"><h2>Incoming call</h2><p id="n-text"></p><p id="n-ivr" class="note"></p></section>
+  <section id="desk" class="panel" aria-live="polite"><h2>Agent Desktop</h2><div id="desk-body"><p class="note">No customer is open. Select Ring in the test phone.</p></div></section>
+  <section><h2>Phone calls on the timeline</h2>
+    <table><thead><tr><th>Start</th><th>End</th><th>Direction</th><th>Number</th><th>Customer</th><th>Recording</th></tr></thead><tbody id="timeline"></tbody></table></section>
+  <section><h2>Test customers</h2>
+    <table><thead><tr><th>Customer</th><th>Business partner</th><th>Contract account</th><th>Phone (select to call)</th></tr></thead><tbody id="customers"></tbody></table></section>
+</main>
+<iframe id="adapter" src="index.html" title="Dummy phone adapter" allow="autoplay; clipboard-write"></iframe>
+<script src="simulator.js"></script>
+</body>
+</html>

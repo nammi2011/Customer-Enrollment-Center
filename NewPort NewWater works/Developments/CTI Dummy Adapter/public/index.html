@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy phone adapter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="adapter">
+<header>
+  <h1>Test phone</h1>
+  <label class="status">Agent <select id="agent"><option>Available</option><option>Away</option></select></label>
+</header>
+<p id="link" class="note" role="status"></p>
+
+<section id="callbox" aria-live="polite">
+  <p id="state">No call</p>
+  <p id="who"></p>
+  <p id="timer"></p>
+  <div class="buttons">
+    <button id="ring" class="go">Ring</button>
+    <button id="answer" class="go">Answer</button>
+    <button id="transfer">Transfer</button>
+    <button id="hangup" class="stop">Hang up</button>
+  </div>
+  <p id="warn" role="alert"></p>
+</section>
+
+<section>
+  <label>Test case <select id="scenario"></select></label>
+  <p id="expect" class="note"></p>
+  <label>Caller number <input id="number" autocomplete="off" inputmode="tel"></label>
+  <label class="check"><input type="checkbox" id="fix" checked> Send number with + and country code</label>
+  <label class="check"><input type="checkbox" id="record" checked> Send a recording ID at the end</label>
+</section>
+
+<details id="ivrbox">
+  <summary>IVR data</summary>
+  <label>Business partner (CustomerID) <input id="CustomerID" autocomplete="off"></label>
+  <label>Contract account (Custom_1) <input id="Custom_1" autocomplete="off"></label>
+  <label>Reason (Custom_2) <select id="Custom_2"><option value="">None</option><option>BILLING</option><option>PAYMENT</option><option>MOVE</option><option>OUTAGE</option><option>LEAK</option><option>OTHER</option></select></label>
+  <label>Identity checked (Custom_3) <select id="Custom_3"><option value="">Not sent</option><option>Y</option><option>N</option></select></label>
+  <label>Language (Custom_4) <select id="Custom_4"><option value="">Not sent</option><option>EN</option><option>ES</option></select></label>
+</details>
+
+<details>
+  <summary>Settings</summary>
+  <label>Message format <select id="format">
+    <option value="xml">XML</option>
+    <option value="xml-action">XML with tag ACTION</option>
+    <option value="json">JSON text</option>
+    <option value="json-payload">JSON text inside "payload"</option>
+    <option value="object">JavaScript object</option>
+  </select></label>
+  <p class="note">Numbers of your test customers. They are saved in this browser only.</p>
+  <label>One customer has it <input id="n-known" inputmode="tel"></label>
+  <label>Several customers have it <input id="n-shared" inputmode="tel"></label>
+  <label>No customer has it <input id="n-unknown" inputmode="tel"></label>
+  <label>Contract account for IVR tests <input id="n-account"></label>
+</details>
+
+<details open>
+  <summary>Messages (<span id="count">0</span>)</summary>
+  <div class="buttons small"><button id="copy">Copy</button><button id="clear">Clear</button></div>
+  <ol id="log"></ol>
+</details>
+<footer>For test tenants only. No real calls are made.</footer>
+<script src="events.js"></script>
+<script src="adapter.js"></script>
+</body>
+</html>

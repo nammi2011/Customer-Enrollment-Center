@@ -1,0 +1,9 @@
+# SAP BTP, Cloud Foundry: run "cf push" in this folder
+applications:
+  - name: cti-dummy-adapter
+    memory: 128M
+    disk_quota: 256M
+    instances: 1
+    random-route: true
+    buildpacks: [nodejs_buildpack]
+    command: node server.js
