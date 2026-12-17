@@ -14,10 +14,10 @@ from docxcompose.composer import Composer
 
 SCR = sys.argv[1]; OUTDIR = sys.argv[2] if len(sys.argv) > 2 else "1-solution-design"
 os.makedirs(SCR, exist_ok=True); os.makedirs(OUTDIR, exist_ok=True)
-OUT = os.path.join(OUTDIR, "NNWW_Discovery_Walkthrough_Questionnaire_Pack_v1.0.docx")
+OUT = os.path.join(OUTDIR, "NNWW_Discovery_Walkthrough_Questionnaire_Pack_v1.1.docx")
 PARTS = [
     ("I", "build_nnww_incumbent_walkthrough_questionnaire.py", "NNWW_Incumbent_Integrator_Walkthrough_Questionnaire_Sentryx_AMI_v1.0.docx", "Part 1 – Incumbent integrator walkthrough (SAP ECC / PI / AMI-BR3 layer)"),
-    ("M", "build_nnww_mueller_walkthrough_questionnaire.py", "NNWW_Mueller_Sentryx_Walkthrough_Questionnaire_v1.0.docx", "Part 2 – Mueller Sentryx / Mi.Net walkthrough"),
+    ("M", "build_nnww_mueller_walkthrough_questionnaire.py", "NNWW_Mueller_Sentryx_Walkthrough_Questionnaire_v1.1.docx", "Part 2 – Mueller Sentryx / Mi.Net walkthrough"),
     ("S", "build_nnww_sew_walkthrough_questionnaire.py", "NNWW_SEW_Portal_Payments_Walkthrough_Questionnaire_v1.0.docx", "Part 3 – Smart Energy Water (SEW) walkthrough"),
     ("C", "build_nnww_clevest_walkthrough_questionnaire.py", "NNWW_Clevest_Field_Mobile_Walkthrough_Questionnaire_v1.0.docx", "Part 4 – Clevest field mobile walkthrough"),
 ]
@@ -68,14 +68,14 @@ p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run(
 doc.add_paragraph()
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run("Companion to: Solution Document v1.0 · AMI Two-Tier BoM Rework v1.0 · RICEFW Disposition Register v1.0 · Sentryx Integration Flows Current State v1.0"); r.font.size = Pt(10); r.font.color.rgb = GREY
 for _ in range(5): doc.add_paragraph()
-p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run("Version 1.0  |  14 September 2026  |  Draft for program use"); r.font.size = Pt(10.5); r.font.color.rgb = GREY
+p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = p.add_run("Version 1.1  |  17 December 2026  |  Draft for program use"); r.font.size = Pt(10.5); r.font.color.rgb = GREY
 doc.add_page_break()
 
 hdr("Pack overview")
 body("This pack combines the four discovery walkthroughs needed before design freeze. Together they turn the one-line descriptions in RFP Attachment A into program-level facts: technical names and schedules from the incumbent, the Sentryx API contract from Mueller, the portal/payments/IVR integration from SEW, and the field-order interfaces from Clevest. Question IDs are unique across the pack (I- incumbent, M- Mueller, S- SEW, C- Clevest) so answers can be referenced from the flow cards, the RICEFW register and the design documents.")
 table(["Part", "Walkthrough", "Sessions", "Questions", "Primary decisions informed"], [
     ["1", "Incumbent integrator – SAP ECC, PI, AMI-BR3 layer, operations", "3 (11 h)", "66", "Current-state flow cards CF-1…CF-6 to program level; RICEFW dispositions marked Review; transition plan (RFP §5); certificate handling; job chains"],
-    ["2", "Mueller Sentryx / Mi.Net", "3 (9 h)", "64", "API contract for flows F1, F4–F8; authentication and daily certificate; MNRR availability; command lifecycle; event catalogue; EN-01 decision; sandbox"],
+    ["2", "Mueller Sentryx / Mi.Net", "4 (10.5 h)", "79", "Move to ZENNER; API contract for flows F1, F4–F8; authentication and daily certificate; MNRR availability; command lifecycle; event catalogue; EN-01 decision; sandbox"],
     ["3", "Smart Energy Water – portal, payments, IVR", "3 (9 h)", "53", "PCI boundary; customer sync after CVI; payment lot and reconciliation design; self-service APIs; leak alerts; IVR replacement; Service Cloud case creation"],
     ["4", "Clevest field mobile", "2 (6.5 h)", "48", "Order dispatch/completion on standard APIs; AMI fallback and manual valve reporting; meter-exchange data; scheduling API for Service Cloud; Cityworks boundaries"],
 ], [1.2, 7.5, 2.2, 2.0, 13.0], fs=8.5)
@@ -140,6 +140,6 @@ for s in m.sections:
     f = s.footer.paragraphs[0] if s.footer.paragraphs else s.footer.add_paragraph()
     for r in list(f.runs): r._r.getparent().remove(r._r)
     f.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = f.add_run("NNWW Discovery Walkthrough Questionnaire Pack v1.0  |  Page "); r.font.size = Pt(8); r.font.color.rgb = GREY
+    r = f.add_run("NNWW Discovery Walkthrough Questionnaire Pack v1.1  |  Page "); r.font.size = Pt(8); r.font.color.rgb = GREY
     fld = OxmlElement("w:fldSimple"); fld.set(qn("w:instr"), "PAGE"); rr = OxmlElement("w:r"); tt = OxmlElement("w:t"); tt.text = "1"; rr.append(tt); fld.append(rr); f._p.append(fld)
 m.save(OUT); print("written", OUT)

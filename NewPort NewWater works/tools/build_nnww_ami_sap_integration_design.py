@@ -1,7 +1,9 @@
 """
 Generate: Newport News Waterworks – Mueller Sentryx AMI to SAP End-to-End Integration Design
-Output: NNWW_Sentryx_SAP_E2E_Integration_Design_v1.0.docx
+Output: NNWW_Sentryx_SAP_E2E_Integration_Design_v1.5.docx
+Usage: python tools/build_nnww_ami_sap_integration_design.py [out_dir]
 """
+import os, sys
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -89,13 +91,48 @@ def flow(doc, pid, title, trigger, steps, outcomes):
     table(doc, ["#", "System", "Step", "Interface / object"], [[str(i + 1), s[0], s[1], s[2]] for i, s in enumerate(steps)], widths=[0.3, 1.1, 3.4, 1.7], size=8)
     table(doc, ["Outcome", "Handling"], outcomes, widths=[1.6, 4.9], size=8)
 
+def landscape():
+    """Draw Figure 1 and return the path of the picture."""
+    import tempfile
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+    plt.rcParams["font.family"] = "Calibri"
+    fig, ax = plt.subplots(figsize=(10, 5.6), dpi=200); ax.set_xlim(-2.5, 100); ax.set_ylim(0, 56); ax.axis("off")
+
+    def box(x, y, w, h, head, text, fill, ink="white", ls="-"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1", fc=fill, ec="#1F497D", lw=1.2, ls=ls))
+        ax.text(x + w / 2, y + h - 2.6, head, ha="center", va="center", fontsize=12, fontweight="bold", color=ink)
+        ax.text(x + w / 2, y + (h - 4) / 2, text, ha="center", va="center", fontsize=10, color=ink, linespacing=1.35)
+
+    def arrow(a, b, style="<|-|>", ls="-"):
+        ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle=style, color="#1F497D", lw=1.5, mutation_scale=13, ls=ls))
+
+    box(-2, 25, 19.5, 25, "Field", "133,500 meters\n>120,000 remote valves\n\n34 collectors\n~100 repeaters\nCellular nodes", "#EBF3FB", "black")
+    box(24, 38, 18, 13, "Sentryx (today)", "Hourly data, alerts,\nvalve commands", "#2E75B6")
+    box(24, 20, 18, 13, "ZENNER platform", "After the move.\nAPI not known yet", "#EBF3FB", "black", "--")
+    box(49, 16, 23, 37, "SAP BTP", "", "#D6E4F0", "black")
+    box(50.5, 39, 20, 8, "Sentryx adapter", "API and files", "#2E75B6")
+    box(50.5, 29, 20, 8, "ZENNER adapter", "Later", "#EBF3FB", "black", "--")
+    ax.text(60.5, 22.5, "Canonical AMI model\nCorrelation ids, checks, retry\nAPI Management, Event Mesh", ha="center", va="center", fontsize=10, linespacing=1.35)
+    box(79, 16, 20.5, 37, "SAP S/4HANA Utilities", "AMI framework\nDevices\nMeter reading\nDisconnection\nEvents\nBilling", "#1F497D")
+    box(24, 1, 18, 10, "SEW portal", "Usage, alerts, requests", "#EBF3FB", "black")
+    box(49, 1, 23, 10, "Datasphere / BDC", "Analytics", "#EBF3FB", "black")
+    box(79, 1, 20.5, 10, "Clevest", "Field work, existing link", "#EBF3FB", "black")
+    arrow((17.8, 44), (23.7, 44)); arrow((17.8, 28), (23.7, 28), ls="--")
+    arrow((42.3, 43.5), (50.2, 43)); arrow((42.3, 29), (50.2, 32.5), ls="--")
+    arrow((72.3, 34), (78.7, 34)); arrow((89, 15.7), (89, 11.3)); arrow((60.5, 15.7), (60.5, 11.3), "-|>"); arrow((48.7, 17.5), (40, 11.3), "-|>")
+    path = os.path.join(tempfile.gettempdir(), "ami_landscape.png"); fig.savefig(path, bbox_inches="tight", pad_inches=0.05); plt.close(fig); return path
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 doc = Document()
 for s in doc.sections:
     s.top_margin = Inches(0.9); s.bottom_margin = Inches(0.9); s.left_margin = Inches(1.0); s.right_margin = Inches(1.0)
 doc.styles['Normal'].font.name = 'Calibri'; doc.styles['Normal'].font.size = Pt(10)
 
-for _ in range(4): doc.add_paragraph()
+for _ in range(2): doc.add_paragraph()
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run("Newport News Waterworks\nMueller Sentryx AMI – SAP Utilities\nEnd-to-End Integration Design"); r.bold = True; r.font.size = Pt(24); r.font.color.rgb = NAVY
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -105,25 +142,25 @@ r.font.size = Pt(11.5); r.font.color.rgb = BLUE
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run("SAP S/4HANA Utilities AMI framework  |  SAP BTP Integration Suite, API Management, Event Mesh  |  Mueller Sentryx APIs  |  Clevest  |  SEW")
 r.font.size = Pt(10); r.italic = True; r.font.color.rgb = GREYTX
-for _ in range(3): doc.add_paragraph()
+doc.add_paragraph()
 table(doc, ["Attribute", "Value"], [
     ["Document", "Sentryx AMI – SAP End-to-End Integration Design (build level)"],
-    ["Version", "1.4 – master-data decision tree added to section 16.1 (SMDS settled; activity stamp EN-01 gated on Mueller upsert-capability). 1.3 – section 16.1 added: complete enhancement inventory with per-BAdI details (zero standard-code modifications). 1.2 – master data synchronization moved to SAP Simplified Master Data Synchronization (SMDS): trigger table TEAMI_SMDSTRIGG + scheduled REAMI_SIMPLEMDSYNC emitting UtilitiesDeviceERPSmartMeterReplicationBulkRequest; interfaces AMI-01/02 consolidated; see the SMDS Design Addendum v1.0. v1.1 – standard SAP AMI disconnection objects verified and applied to P4/P5"], ["Date", "13 September 2026"],
+    ["Version", "1.5 – move of the Mueller metering business to ZENNER added (sections 3.1 and 14.1, open items 11 to 17); Sentryx functions named and webhooks replaced by queries (sections 6.1, 6.2, 7 and 8); API key instead of OAuth. 1.4 – master-data decision tree added to section 16.1 (SMDS settled; activity stamp EN-01 gated on Mueller upsert-capability). 1.3 – section 16.1 added: complete enhancement inventory with per-BAdI details (zero standard-code modifications). 1.2 – master data synchronization moved to SAP Simplified Master Data Synchronization (SMDS): trigger table TEAMI_SMDSTRIGG + scheduled REAMI_SIMPLEMDSYNC emitting UtilitiesDeviceERPSmartMeterReplicationBulkRequest; interfaces AMI-01/02 consolidated; see the SMDS Design Addendum v1.0. v1.1 – standard SAP AMI disconnection objects verified and applied to P4/P5"], ["Date", "17 December 2026"],
     ["Client", "Newport News Waterworks, Virginia – 133,500 AMI meters, 24 hourly reads per meter per day, >120,000 remote disconnect valves, 900 MHz LoRaWAN, 34 collectors, ~100 repeaters"],
     ["Landscape", "Mueller Sentryx Water Intelligence Platform (AWS-hosted) and Mi.Net; SAP ECC IS-U today → SAP S/4HANA Utilities; SAP BTP; Clevest field mobile; SEW MyServices customer portal"],
-    ["Inputs used", "Sentryx Integration API Details; Sentryx Application Details (two versions); Newport News AMI Technical Architecture; Mueller network diagram and brochures; SAP standard material: AMI Integration for Utilities – Disconnection and Reconnection Process (AMI 2.0 ramp-up), AMI Use Cases S/4HANA, AMI enterprise service and BAdI inventories, Disconnect Documents and Workflow deep dive; connection-status confirmation XML samples and FDDs INT_MDM_2.6_009/010/012/015/021"],
-    ["Status", "Design assumes SAP's standard AMI enterprise services; Mueller endpoint paths, schemas and security are marked MUELLER and must be obtained from Mueller's developer documentation before build"],
+    ["Inputs used", "NNWW Sentryx API Research for the CIS Integration v1.0 (16 December 2026); Sentryx Integration API Details; Sentryx Application Details (two versions); Newport News AMI Technical Architecture; Mueller network diagram and brochures; SAP standard material: AMI Integration for Utilities – Disconnection and Reconnection Process (AMI 2.0 ramp-up), AMI Use Cases S/4HANA, AMI enterprise service and BAdI inventories, Disconnect Documents and Workflow deep dive; connection-status confirmation XML samples and FDDs INT_MDM_2.6_009/010/012/015/021"],
+    ["Status", "Design assumes SAP's standard AMI enterprise services; Mueller endpoint paths, schemas and security are marked MUELLER. The public API pages are offline, so Mueller must supply its guide before build. The platform after the move to ZENNER is open (section 3.1)"],
 ], widths=[1.4, 5.1])
 doc.add_page_break()
 
 hdr(doc, "Contents", 1)
-for t_ in ["1. Executive Summary", "2. Scope, Objectives and Principles", "3. Target Architecture", "4. System of Record and Identifier Model",
-           "5. SAP AMI Framework Configuration", "6. BTP Integration Layer Design", "7. End-to-End Process Designs",
+for t_ in ["1. Executive Summary", "2. Scope, Objectives and Principles", "3. Target Architecture", "  3.1 Move from Mueller Sentryx to ZENNER", "4. System of Record and Identifier Model",
+           "5. SAP AMI Framework Configuration", "6. BTP Integration Layer Design", "  6.1 Sentryx connectivity", "  6.2 Sentryx functions used", "7. End-to-End Process Designs",
            "  P1 Meter creation, installation, replacement and removal", "  P2 Scheduled meter reads (daily MNRR and bill-cycle)", "  P3 On-demand read",
            "  P4 Remote disconnect (non-payment)", "  P5 Remote reconnect (payment and clearance)", "  P6 Move-in and move-out", "  P7 Leak detection and high-usage alerts",
            "  P8 Meter and network events", "  P9 Field-work fallback to Clevest", "  P10 Master data reconciliation", "  P11 Analytics and customer usage",
            "8. Interface Catalogue", "9. Canonical AMI Model and Event Topics", "10. Error Handling, Retry and Idempotency", "11. Security and Audit",
-           "12. Volumes, Performance and Retention", "13. Monitoring and KPIs", "14. ECC IS-U Today and S/4HANA Transition", "15. Testing", "16. Object Inventory",
+           "12. Volumes, Performance and Retention", "13. Monitoring and KPIs", "14. ECC IS-U Today and S/4HANA Transition", "  14.1 Change of the AMI platform", "15. Testing", "16. Object Inventory",
            "17. Open Items for Mueller and Newport News", "Appendix A – Connection Status Message Samples", "Appendix B – BAdI Implementations", "Appendix C – Glossary"]:
     bullet(doc, t_)
 doc.add_page_break()
@@ -133,24 +170,26 @@ hdr(doc, "1. Executive Summary", 1)
 body(doc, "Newport News Waterworks already operates one of the largest remote-disconnect water AMI deployments in the United States. Sentryx collects "
      "about 3.2 million hourly readings a day and executes valve commands on more than 120,000 meters. SAP ECC IS-U is integrated today through a mix "
      "of built-in Mueller integrations, scheduled files and API calls; the S/4HANA modernisation is the moment to replace that mix with one governed "
-     "design. This document specifies that design at build level: which SAP AMI enterprise service carries each message, which Sentryx API domain it "
+     "design. This document specifies that design at build level: which SAP AMI enterprise service carries each message, which Sentryx function it "
      "maps to, how SAP BTP mediates it, what happens on every failure, and which SAP configuration and enhancements are needed.")
 body(doc, "Design in one paragraph: SAP stays the commercial system of record and drives every business process through its standard AMI framework; "
      "Sentryx stays the operational system of record for endpoints, interval history, analytics and command execution; SAP BTP Integration Suite maps the "
-     "SAP enterprise services to Sentryx's API domains behind API Management, Event Mesh carries asynchronous results and events, and Clevest receives "
+     "SAP enterprise services to the Sentryx functions behind API Management, Event Mesh carries asynchronous results and events, and Clevest receives "
      "field work whenever a remote action cannot complete. No hourly interval data is loaded into SAP; SAP receives daily midnight reads, billing reads, "
      "on-demand reads, command results and business-relevant events.")
+note(doc, "Mueller announced on 4 November 2026 that its metering business, including Sentryx customers, moves to ZENNER USA. SAP and the canonical model "
+     "stay as designed. Only the adapter towards the AMI platform changes. Do not start the Sentryx adapter before the move date is known (sections 3.1 and 14.1).", "IMPORTANT")
 table(doc, ["Process", "SAP driver", "Sentryx domain", "Pattern"], [
-    ["P1 Meter creation and installation", "Device management (EG01, EG31/EG30) and AMI master data exchange", "Installation API", "Async request / confirmation"],
-    ["P2 Scheduled reads", "Meter reading orders and result upload", "Billing and Consumption APIs", "Daily batch (06:00 MNRR) + bill-cycle API"],
-    ["P3 On-demand read", "Customer service / meter reading order with priority", "Consumption API (on-demand)", "Sync request, async result"],
-    ["P4/P5 Disconnect and reconnect", "Disconnection document and connection status change", "Device Control API", "Command + async result + reconciliation"],
-    ["P6 Move-in / move-out", "Move-in/out processing orchestrating P3 and P4/P5", "Consumption + Device Control", "Orchestrated"],
+    ["P1 Meter creation and installation", "Device management (EG01, EG31/EG30) and AMI master data exchange", "Install Generic Water Meters, Decommission Device", "Async request / confirmation"],
+    ["P2 Scheduled reads", "Meter reading orders and result upload", "Site reading query, billing files", "Daily batch (06:00 MNRR) + bill-cycle API"],
+    ["P3 On-demand read", "Customer service / meter reading order with priority", "On Demand Read Task", "Sync request, async result"],
+    ["P4/P5 Disconnect and reconnect", "Disconnection document and connection status change", "Disconnect Task, Reconnect Task", "Command + async result + reconciliation"],
+    ["P6 Move-in / move-out", "Move-in/out processing orchestrating P3 and P4/P5", "On Demand Read Task, Disconnect Task, Reconnect Task", "Orchestrated"],
     ["P7 Leak and high usage", "BPEM case, customer notification", "Consumption analytics events", "Event"],
-    ["P8 Meter and network events", "AMI Event Management, BPEM", "Networking API / webhooks", "Event, daily batch"],
+    ["P8 Meter and network events", "AMI Event Management, BPEM", "Alert functions, queried", "Event, daily batch"],
     ["P9 Field-work fallback", "Service order to Clevest", "–", "Existing real-time Clevest integration"],
-    ["P10 Reconciliation", "Device / installation master", "Installation and Networking APIs", "Daily control report"],
-    ["P11 Analytics", "Datasphere / BDC, SEW portal", "Consumption, DMA, Pressure APIs", "Extraction, portal feed"],
+    ["P10 Reconciliation", "Device / installation master", "Meter and status functions", "Daily control report"],
+    ["P11 Analytics", "Datasphere / BDC, SEW portal", "Consumption, DMA and pressure functions", "Extraction, portal feed"],
 ], widths=[1.9, 2.0, 1.4, 1.2])
 
 # ── 2 ──────────────────────────────────────────────────────────────────────
@@ -178,31 +217,39 @@ for t_ in ["One system of record per data domain (section 4); the other systems 
            "Command acceptance is not completion: every disconnect, reconnect and on-demand read has an explicit device-level outcome or an explicit unknown state.",
            "Every message carries an enterprise correlation id from the SAP business transaction to the Sentryx command id and, when needed, the Clevest order.",
            "Idempotency at the boundary: duplicate files, redelivered events or repeated user clicks never produce a second physical action.",
+           "One adapter per AMI platform: names, codes, ids and sign-in of Sentryx exist only in the Sentryx adapter in BTP, so that another platform can replace it without a change in SAP.",
            "Standard before custom: SAP AMI enterprise services and BAdIs first, BTP mapping second, ABAP enhancement last."]:
     bullet(doc, t_)
 
 # ── 3 ──────────────────────────────────────────────────────────────────────
 hdr(doc, "3. Target Architecture", 1)
-code(doc,
-"""FIELD                     AMI PLATFORM (Mueller, AWS)           SAP BTP                                   SAP S/4HANA UTILITIES          FIELD WORK / CUSTOMER
-Mueller meters ──LoRa──► Mi.Net collectors ──► Sentryx        ┌─ API Management (Sentryx-facing APIs) ─┐   AMI framework (ISU_AMI_1–4)   Clevest (service orders,
- (>120k with valve)      (34) / repeaters (~100) │ head end   │  Cloud Integration iFlows              │   Device mgmt · MR · Disconnect  real-time, existing)
-                                                 │ interval   │   master data · reads · commands ·     │   Event Mgmt · BPEM · Billing
- Cellular nodes ──LTE──────────────────────────► │ store      │   events · reconciliation              │   Enterprise services _In/_Out   SEW MyServices portal
-                                                 │ analytics  │  Event Mesh (results, alerts, events)  │   BAdIs ISU_AMI_*                 (usage, alerts, requests)
-                                                 │ commands ◄─┤  Canonical AMI model · correlation ids │◄──► OData / SOAP
-                                                 └────────────┴─ Cloud Connector · Alert Notification ─┘   Datasphere / BDC (analytics)""")
-caption(doc, "Figure 1 – Target landscape. Sentryx is the head end and operational store; SAP BTP is the only path between Sentryx and SAP; SAP drives the business processes.")
+doc.add_picture(landscape(), width=Inches(6.5)); doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+caption(doc, "Figure 1 – Target landscape. Sentryx is the head end and operational store until the move to ZENNER; SAP BTP is the only path between Sentryx and SAP; SAP drives the business processes.")
 table(doc, ["Layer", "Component", "Role in this design"], [
     ["Field", "Mueller smart meters and remote disconnect meters, Mi.Net nodes, cellular nodes", "Measure hourly, store locally on outage, execute valve and read commands"],
     ["Network", "900 MHz LoRaWAN, 34 collectors, ~100 repeaters, Mueller NOC", "Two-way transport; NOC monitors network health"],
-    ["AMI platform", "Sentryx (Consumption, Billing, Device Control, Installation, Networking, Groups/DMA, Pressure API domains)", "Head end, interval store, analytics, command execution, event source"],
+    ["AMI platform", "Sentryx today; the ZENNER platform after the move (section 3.1)", "Head end, interval store, analytics, command execution, event source"],
     ["Integration", "SAP BTP: API Management, Cloud Integration, Event Mesh, Cloud Connector, Alert Notification, Integration Advisor for the canonical model", "Mapping, orchestration, security, retry, correlation, monitoring"],
     ["Core", "SAP S/4HANA Utilities with AMI business functions; today ECC IS-U EhP with the same services", "Customer, contract, device, meter reading, disconnection, billing, BPEM, event management"],
     ["Field work", "Clevest, integrated with SAP in real time (existing)", "Service orders for anything a remote action cannot complete"],
     ["Customer", "SEW MyServices", "Usage views, leak and high-usage notifications, start/stop requests"],
     ["Analytics", "SAP Datasphere or Business Data Cloud; Sentryx exports", "Interval history, DMA and pressure analytics, KPI reporting"],
 ], widths=[0.9, 2.9, 2.7])
+hdr(doc, "3.1 Move from Mueller Sentryx to ZENNER", 2)
+table(doc, ["Topic", "What Mueller has published", "Effect on this design"], [
+    ["Timing", "Mostly complete in Mueller's fiscal year 2027, read here as October 2026 to September 2027. Some work can take longer", "SAP goes live around October or November 2027. The platform can change shortly before or after that date"],
+    ["Sentryx", "Supported until customers are moved. No end date. The login is not disabled for now", "Ask for the end date in writing (open item 11)"],
+    ["Billing interface", "Mueller makes every effort not to affect the billing / CIS file. It says nothing about the API", "The daily read file is the safer option during the move. Valve commands depend on the API"],
+    ["Data", "Customer data can be downloaded and is to be moved to ZENNER", "Export the hourly, alert and command history before the move"],
+    ["Hardware", "Mueller keeps the hardware contracts and warranties. Both companies develop equipment that reads Mueller's radios", "Confirm that the remote valve works on the new platform (open item 12)"],
+], widths=[1.0, 2.9, 2.6], size=8)
+body(doc, "Not published: the ZENNER API, its CIS interface, and its support for the valve of the Mueller 420 meter.")
+table(doc, ["If the move takes place", "Then build", "Remark"], [
+    ["Before SAP go-live", "The ZENNER adapter only", "The current interface of SAP ECC to Sentryx must change too. Agree this with the current integrator"],
+    ["After SAP go-live", "The Sentryx adapter first, the ZENNER adapter later", "Two adapters and one platform change in operation (section 14.1)"],
+    ["At the same time as SAP go-live", "Avoid", "Ask for a period without platform change: from the last SAP test cycle until two bill cycles after go-live"],
+], widths=[1.6, 2.0, 2.9], size=8)
+note(doc, "The City should decide which case applies before the AMI build starts. Until then, build SAP, the canonical model and the checks in BTP, and test them with simulated responses.", "DESIGN DECISION")
 
 # ── 4 ──────────────────────────────────────────────────────────────────────
 hdr(doc, "4. System of Record and Identifier Model", 1)
@@ -236,7 +283,7 @@ body(doc, "SAP Utilities ships a complete AMI framework once business functions 
      "device category attributes, AMI capability groups, Simplified Master Data Synchronization (business function ISU_AMI_5, transaction EAMISMDS), enterprise services for meter reading, connection status, events and profiles, and "
      "BAdIs for every outbound and inbound step. The design uses that framework; the table lists what to configure.")
 table(doc, ["IMG area (SAP Utilities → Advanced Metering Infrastructure)", "Setting", "Value for Newport News"], [
-    ["Basic settings → Define advanced metering systems", "AMS id, description, communication channel", "SENTRYX – Mueller Sentryx via BTP; logical port to Integration Suite"],
+    ["Basic settings → Define advanced metering systems", "AMS id, description, communication channel", "SENTRYX – Mueller Sentryx via BTP; logical port to Integration Suite. A second entry for the ZENNER platform follows when its interface is known. BTP selects the adapter from the AMS id"],
     ["Define AMI capability groups", "Capabilities per group", "AMICAG WATER_RDM: remote read, remote disconnect/reconnect, on-demand read, interval (hourly) profile, events. AMICAG WATER_RD: same without valve. AMICAG WATER_CELL: cellular node"],
     ["Device category / device attributes", "AMI-capable flag, AMS default, capability group default", "Mueller RDM meter categories → WATER_RDM; encoded meters with node → WATER_RD; cellular → WATER_CELL (BAdI ISU_AMI_DM CHG_DEFAULT_AMICAG_* sets defaults on creation and replacement)"],
     ["Meter reading → AMI meter reading", "MR order sending, result upload settings, on-demand read reasons, timeout", "Send MR orders for AMI devices; result upload through the bulk create/change services; on-demand reason 'CSR request' and 'move-out final read'; timeout 5 minutes then asynchronous"],
@@ -282,8 +329,8 @@ note(doc, "Newport News runs SAP CRM today alongside ECC IS-U; the notification 
 # ── 6 ──────────────────────────────────────────────────────────────────────
 hdr(doc, "6. BTP Integration Layer Design", 1)
 table(doc, ["Component", "Design"], [
-    ["API Management", "API proxies for the Sentryx-facing APIs (on-demand read, device control, installation, status query) and for SAP-facing inbound APIs; policies: OAuth 2.0 client credentials or mutual TLS as Mueller specifies, quota per client, spike arrest, JSON threat protection, correlation id injection, audit logging to Cloud Logging"],
-    ["Cloud Integration", "One integration package NNWW-AMI with iFlows per process (section 8); XSLT/Groovy mappings SAP service ↔ canonical ↔ Sentryx; JMS queues for asynchronous legs; dead-letter handling; message-level idempotency store (Data Store keyed by correlation id)"],
+    ["API Management", "API proxies for the Sentryx-facing APIs (on-demand read, device control, installation, status query) and for SAP-facing inbound APIs; policies: the Sentryx API key is added here and never passed to SAP, quota per client, spike arrest, JSON threat protection, correlation id injection, audit logging to Cloud Logging"],
+    ["Cloud Integration", "One integration package NNWW-AMI with iFlows per process (section 8); XSLT/Groovy mappings SAP service ↔ canonical ↔ AMI platform, with the platform part in separate adapter iFlows; JMS queues for asynchronous legs; dead-letter handling; message-level idempotency store (Data Store keyed by correlation id)"],
     ["Event Mesh", "Topics for command results, reads available, leak and usage alerts, communication and device events, master data changes (section 9); queues per consumer (SAP inbound iFlow, BPEM publisher, portal notifier, analytics)"],
     ["Cloud Connector", "Exposes SAP inbound SOAP endpoints and OData services to Cloud Integration; no direct internet exposure of SAP"],
     ["Alert Notification", "Integration failures, dead-letter growth, command timeout clusters, mass communication loss → AMI operations and SAP support"],
@@ -292,12 +339,38 @@ table(doc, ["Component", "Design"], [
 ], widths=[1.4, 5.1])
 hdr(doc, "6.1 Sentryx connectivity", 2)
 table(doc, ["Item", "Design", "Status"], [
-    ["Protocol", "HTTPS REST/JSON to Sentryx API domains; webhooks or polling for asynchronous results and events", "MUELLER: confirm push (webhook) support and retry semantics"],
-    ["Authentication", "OAuth 2.0 client credentials with separate clients for read-only and device-control scopes; certificates rotated through Credential Store", "MUELLER: confirm mechanism, scopes, token lifetime"],
+    ["Protocol", "HTTPS REST to https://api.sentryx.io. Water meter functions use /v1-wm/sites/{siteName}/…. BTP queries results and events, because no webhook was found", "MUELLER: confirm whether webhooks exist"],
+    ["Authentication", "API key, created in the profile of a Sentryx user. The key has the roles of that user. Two technical users: one for reading, one for valve commands. Never use the user of today's interface, because a new key switches the old one off", "Seen in the public API pages. MUELLER: confirm, and confirm how the key is sent"],
+    ["Key change", "One user has only one active key, so every change interrupts the interface for a short time. Stop the queue, create the key, store it, test, start the queue", "MUELLER: confirm if two keys can overlap"],
     ["Network", "Allow-listed egress IPs of the BTP subaccount; Mueller allow-list on their gateway", "MUELLER: confirm"],
     ["Rate limits", "Design assumes 20 commands/s and 200 reads/s sustained; bulk batches of 500", "MUELLER: confirm quotas"],
-    ["File fallback", "SFTP for daily MNRR extract if the Billing API cannot deliver 133,500 reads in the 06:00 window; control totals and acknowledgement file", "Decision at API discovery"],
+    ["File fallback", "SFTP for daily MNRR extract if the API cannot deliver 133,500 reads in the 06:00 window; control totals and acknowledgement file", "Decision at API discovery"],
 ], widths=[1.1, 3.6, 1.8])
+hdr(doc, "6.2 Sentryx functions used", 2)
+body(doc, "The names come from the public API reference, as a search engine still holds it. The pages themselves are offline. Request fields, response fields and status codes are not known. "
+     "This table belongs to the Sentryx adapter only.")
+table(doc, ["Interface", "Sentryx function", "Open"], [
+    ["AMI-01, AMI-02", "Install Generic Water Meters (POST); Update Billing Meter Information (PUT); Decommission Device (DELETE)", "Create and update in one call?"],
+    ["AMI-03, AMI-15", "Get Meters; Get Meter Details by Device ID; Get Meter CIS Details (GET)", "Field for the first communication"],
+    ["AMI-04, AMI-06", "Get Site Meters Consumption and Reading Data (GET), or the Billing Response file", "Capacity for 133,500 reads, midnight value"],
+    ["AMI-05", "Billing Request file; Get Meter Billing Information (GET)", "API function for a read order"],
+    ["AMI-07", "Schedules an On Demand Read Task for a Meter(s) (POST)", "How the result is returned"],
+    ["AMI-08", "Check by serial number whether the meter has a remote valve (GET); Schedules a Disconnect Task; Schedule a Reconnect Task (POST)", "Task id, immediate answer"],
+    ["AMI-09, AMI-14", "Schedule a Get Disconnected Status Task (POST); Get Meter Status (GET)", "Is the valve position live or stored? End states"],
+    ["AMI-10", "No function found that cancels a task", "Is there one?"],
+    ["AMI-12, AMI-13", "Get All Meter Device Alerts; Get Meter's Alerts; Get All Meter Alert Types (GET)", "Query by time, cleared alerts"],
+    ["AMI-17", "Get Site Devices Consumption Data; Get DMA Consumption (GET)", "Export of the full history"],
+], widths=[1.1, 3.6, 1.8], size=8)
+table(doc, ["Alert type seen in Sentryx", "Canonical category"], [
+    ["SmallLeak, LargeLeak", "LEAK"],
+    ["HighFlowRate, ProvisionedConsumptionThreshold", "HIGHUSE"],
+    ["Tamper", "TAMPER"],
+    ["UnableToReadDevice, DeviceReadFailure", "COMM"],
+    ["BatteryHealthAlert, WheelLocationError, NoFlow", "HEALTH"],
+    ["ReverseFlow", "HEALTH, with high severity: possible backflow"],
+    ["Flow after disconnect; high flow after a reconnect (named in a 2019 Mueller paper)", "VALVE. Confirm the names in Sentryx"],
+], widths=[3.9, 2.6], size=8)
+note(doc, "Sentryx also has a 'soft disconnect' setting. Its meaning is not described. Do not use it before Mueller explains it.", "MUELLER")
 
 # ── 7 PROCESSES ────────────────────────────────────────────────────────────
 doc.add_page_break()
@@ -309,12 +382,12 @@ hdr(doc, "P1 Meter creation, installation, replacement and removal", 2)
 flow(doc, "P1a", "New meter creation and installation (new service or planned replacement)",
      "Meter received into stock, or Clevest completes an installation work order with meter serial, endpoint id, install reading and GPS",
      [["SAP", "Device created (EG01 or mass upload from Mueller shipment file) with device category AMI-capable; BAdI ISU_AMI_DM sets AMS SENTRYX and capability group WATER_RDM / WATER_RD by category", "Device master, AMI attributes"],
-      ["SAP → BTP → Sentryx", "Device creation sent; iFlow maps to Sentryx Installation API (meter id, serial, size, type, endpoint id if already paired at the factory)", "UtilitiesDeviceERPSmartMeterCreateRequest_Out → Sentryx Installation API"],
+      ["SAP → BTP → Sentryx", "Device creation sent; iFlow maps to the Sentryx installation function (meter id, serial, size, type, endpoint id if already paired at the factory)", "UtilitiesDeviceERPSmartMeterCreateRequest_Out → Install Generic Water Meters"],
       ["Sentryx → BTP → SAP", "Creation confirmed with Sentryx meter reference", "…CreateConfirmation_In"],
       ["SAP", "Service order for installation (new connection) or replacement to Clevest through the existing integration; technician installs meter and node, records install reading, endpoint id, valve state and photos", "Service order → Clevest work order"],
       ["Clevest → SAP", "Completion posts device installation EG31 (or replacement EG30) with installation reading and endpoint id; AMI attributes updated", "Existing Clevest–SAP completion interface"],
       ["SAP → BTP → Sentryx", "Location, measurement task (register, unit, dials, billing relevance) and POD external id notified so Sentryx links the endpoint to the service location", "…LocationNotification_Out, …MeasurementTaskERPPointOfDeliveryAssignedNotification_Out, …PointOfDeliveryERPExternalIDNotification_Out"],
-      ["Sentryx → BTP → SAP", "Endpoint joins the LoRaWAN network and reports; Sentryx sends registered notification with network id and first read; BAdI ISU_AMI_DEVICE_MDE processes it and sets device status 'AMI active'", "UtilitiesDeviceERPSmartMeterRegisteredNotification_In"],
+      ["Sentryx → BTP → SAP", "Endpoint joins the LoRaWAN network and reports; BTP finds it in its query of new meters and creates the registered notification with network id and first read; BAdI ISU_AMI_DEVICE_MDE processes it and sets device status 'AMI active'", "UtilitiesDeviceERPSmartMeterRegisteredNotification_In"],
       ["SAP", "Installation reading validated as the opening read (P2 layer); meter reading orders now go to Sentryx for this device", "MR result, device status"]],
      [["Success", "Device AMI-active in SAP; Sentryx meter record linked to endpoint and service location; first hourly reads flowing"],
       ["Sentryx rejects creation (unknown model, duplicate serial)", "Confirmation error → BPEM case MD_AMI_CREATE to master data team; device stays 'AMI pending'; MR orders default to manual until resolved"],
@@ -329,12 +402,12 @@ body(doc, "Two schedules coexist. The daily midnight register read (MNRR) for ev
      "scheduled read date; SAP selects it through meter reading orders so that standard billing, estimation and monitoring behave as they always have.")
 flow(doc, "P2a", "Daily midnight register reads (MNRR)",
      "Sentryx daily export at 05:30 for all 133,500 meters (midnight register value per channel); BTP job 06:00",
-     [["Sentryx → BTP", "Billing API bulk query or SFTP file: meter id, endpoint id, channel, register value at 00:00 local, unit, quality flags (estimated, backfilled, corrupt), last-communication time", "Sentryx Billing API / file"],
+     [["Sentryx → BTP", "Site reading query or Billing Response file (SFTP): meter id, endpoint id, channel, register value at 00:00 local, unit, quality flags (estimated, backfilled, corrupt), last-communication time", "Get Site Meters Consumption and Reading Data / file"],
       ["BTP", "Validate crosswalk (endpoint ↔ SAP device/register) against the mapping cache; quarantine unmatched rows; split into batches of 500", "iFlow AMI_MNRR_IN"],
       ["BTP → SAP", "Bulk result upload; reason code 'periodic AMI read'; MDUS status and flags in extension fields", "MeterReadingDocumentERPResultBulkCreateRequest_In"],
       ["SAP", "Standard meter reading validation plus the VEE hook (register rules R01–R16 from the EDM VEE design); plausible results posted, implausible to monitoring and BPEM", "MR document, validation, BPEM"],
       ["SAP → BTP → Sentryx", "Item-level confirmation (created / implausible / rejected)", "…BulkCreateConfirmation_Out"],
-      ["SAP", "06:35 cross-source run: register consumption versus Sentryx daily interval total (requested through the Consumption API for flagged meters only), estimation streaks, conflicts", "ZEDM_VEE_MR_DAILY"]],
+      ["SAP", "06:35 cross-source run: register consumption versus Sentryx daily interval total (requested through Get Meter Consumption Data for flagged meters only), estimation streaks, conflicts", "ZEDM_VEE_MR_DAILY"]],
      [["Success", "133,500 daily reads posted by 06:30; billing reads available for the day's bill cycles"],
       ["Missing meters in the export", "Reconciliation lists meters without a read; if the endpoint has not communicated for 3 days → event COMM_LOST (P8); billing uses standard estimation only after policy days"],
       ["Sentryx quality flag estimated / backfilled", "Posted as estimated result; rule R10 counts the streak; on-demand read requested on the third consecutive estimate"],
@@ -342,7 +415,7 @@ flow(doc, "P2a", "Daily midnight register reads (MNRR)",
 flow(doc, "P2b", "Bill-cycle and final reads through meter reading orders",
      "Meter reading order creation for the portion (EL06 / EL09) or move-out",
      [["SAP", "MR orders created for AMI devices with the scheduled read date; BAdI ISU_AMI_MR MRD_CREATE_REQUEST_OUT collects them", "MR orders"],
-      ["SAP → BTP → Sentryx", "Bulk order sent with due date; Sentryx registers the request (or BTP resolves it from the MNRR already received for that date)", "SmartMeterMeterReadingDocumentERPBulkCreateRequest_Out → Sentryx Billing API"],
+      ["SAP → BTP → Sentryx", "Bulk order sent with due date; Sentryx registers the request (or BTP resolves it from the MNRR already received for that date)", "SmartMeterMeterReadingDocumentERPBulkCreateRequest_Out → Billing Request file or API"],
       ["Sentryx → BTP → SAP", "Result on the due date from the midnight read for that date (no new field read needed); if the midnight read is missing Sentryx performs an on-demand read", "MeterReadingDocumentERPResultBulkCreateRequest_In"],
       ["SAP", "Result posted against the order; billing proceeds", "MR document → billing"]],
      [["Success", "Order fulfilled with the midnight read of the due date; no truck roll"],
@@ -354,7 +427,7 @@ hdr(doc, "P3 On-demand read", 2)
 flow(doc, "P3", "On-demand read from customer service, billing or a process",
      "CSR action in the customer interaction centre or Fiori, move-out final read, disconnect pre-read, exception resolution",
      [["SAP", "User or process creates an MR order with reason 'on-demand' and priority; BAdI ISU_AMI_ATTR_MR controls the on-demand button and authorisation", "MR order, ISU_AMI_ATTR_MR"],
-      ["SAP → BTP → Sentryx", "Single-item order sent synchronously; BTP calls the Sentryx on-demand read endpoint with correlation id; waits up to 60 s", "…MeterReadingDocumentERPCreateRequest_Out → Sentryx Consumption API (on-demand)"],
+      ["SAP → BTP → Sentryx", "Single-item order sent synchronously; BTP schedules one On Demand Read Task, stores its id with the correlation id, and queries the result for up to 60 s", "…MeterReadingDocumentERPCreateRequest_Out → On Demand Read Task"],
       ["Sentryx", "Sends the read command over LoRaWAN; endpoint responds with the current register value", "Mi.Net"],
       ["Sentryx → BTP → SAP", "Result returned; BTP maps to the result create; SAP posts the reading with reason on-demand and shows it to the user", "MeterReadingDocumentERPResultCreateRequest_In"],
       ["SAP", "If no result within 60 s the order stays open and the user is told 'requested, result will follow'; result arrives asynchronously within the device timeout (up to 15 min)", "MR order status"]],
@@ -370,16 +443,16 @@ flow(doc, "P4", "Remote disconnect for non-payment",
       ["SAP (CRM IC / worklist)", "Notification specialist processes the work item: customer informed of date and time, agreement recorded; order released. Orders needing a date change go through EAMIDISCRESCH01", "Notification work item, worklist"],
       ["SAP", "Pre-read requested (P3) to record the disconnect read on the disconnection entry", "MR order on-demand"],
       ["SAP", "EAMIDISCSEND01 sends released orders for the day in packages sized to the Mueller command quota; order status → 26 Remote Disconnection Requested", "EAMIDISCSEND01, order status 26"],
-      ["SAP → BTP → Sentryx", "Connection status change request DISCONNECT with correlation id = disconnection document and order; BTP stores it in the idempotency store, calls Sentryx Device Control (close valve)", "SmartMeterUtilitiesConnectionStatusChangeRequestERPCreateRequest_Out → Sentryx Device Control API"],
-      ["Sentryx", "Command queued, sent, acknowledged by the meter, valve closed; state machine REQUESTED → QUEUED → SENT → DEVICE ACK → COMPLETED / FAILED / TIMEOUT", "Sentryx command lifecycle"],
-      ["Sentryx → BTP", "Result by webhook or by BTP status polling every 60 s for up to 30 min", "Device Control status"],
+      ["SAP → BTP → Sentryx", "Connection status change request DISCONNECT with correlation id = disconnection document and order; BTP stores it in the idempotency store, checks that the meter has a remote valve, and schedules one Disconnect Task", "SmartMeterUtilitiesConnectionStatusChangeRequestERPCreateRequest_Out → Disconnect Task"],
+      ["Sentryx", "Command queued, sent, acknowledged by the meter, valve closed; canonical states REQUESTED → QUEUED → SENT → DEVICE ACK → COMPLETED / FAILED / TIMEOUT. The adapter maps the Sentryx states to them when Mueller supplies its list", "Sentryx task"],
+      ["Sentryx → BTP", "BTP queries the result every 60 s for up to 30 min. If it is not clear, BTP schedules one Get Disconnected Status Task and reads the valve position", "Get Meter Status, Get Disconnected Status Task"],
       ["BTP → SAP", "Confirmation with actual valve state; order status 26 → 27 Remote Disconnection Executed; disconnection entry created with confirmation timestamp and the pre-read; document status 21; device AMI status DISC; customer notification through SEW", "…CreateConfirmation_In (samples in Appendix A)"],
       ["SAP", "Collections process continues; document stays open for the reconnection order", "Contract account, disconnection document"]],
      [["Completed, valve closed", "Order 27, document 21; audit record with user, reason, command id, timestamps, valve state"],
       ["Failed (device rejected, valve blocked)", "Confirmation unsuccessful (Appendix A sample 'Disc UnSuc'); order stays 26 with error entry visible in EAMIDISCMON01; one automatic retry after 15 min through EAMIDISCSEND01 reselection; then service order to Clevest (P9) with reason 'remote disconnect failed'"],
       ["Timeout, state unknown", "Never assumed closed; order stays 26; BTP queries device status; if still unknown after 30 min → BPEM case, hourly reconciliation for 24 h before Clevest"],
       ["Valve state mismatch (Sentryx reports open after completed)", "Reconciliation (P10) flags it; document reopened; case to AMI operations"],
-      ["Cancellation (payment received before execution)", "Cancellation request sent; if Sentryx already executed, an immediate reconnect (P5) is issued under the same correlation id family"]])
+      ["Cancellation (payment received before execution)", "If BTP has not sent the task yet, it stops it. If the task was sent, BTP waits for the result, because no cancel function was found in Sentryx. If the valve closed, an immediate reconnect (P5) is issued under the same correlation id family"]])
 note(doc, "Newport News performed about 58,000 truck-rolled cut-offs and reconnects in 2018. Every one of these that is now remote must leave the same audit trail a field visit would: who authorised, why, when, what the meter reported. The disconnection document plus the BTP audit log plus Sentryx command history is that trail.", "IMPORTANT")
 
 hdr(doc, "P5 Remote reconnect (payment and clearance)", 2)
@@ -387,8 +460,8 @@ flow(doc, "P5", "Remote reconnect",
      "Payment or payment arrangement clears the disconnection, or move-in requires service",
      [["SAP", "Reconnection order created on the same disconnection document (document status 22); safety checks in the BAdI: premise flagged safe for unattended restoration (customer acknowledgement recorded), no open work order at the premise, business hours policy; payment clearance verified", "Disconnection document, reconnection order"],
       ["SAP", "Individual reconnect sent immediately ('Trigger Remote Reconnection'); batch reconnects (payment file runs) sent by EAMIDISCSEND01 with priority over disconnects", "Order status 26 (requested)"],
-      ["SAP → BTP → Sentryx", "Connection status change request RECONNECT with correlation id", "…ChangeRequestERPCreateRequest_Out → Device Control (open valve)"],
-      ["Sentryx → BTP → SAP", "Result; order 27, reconnection entry with confirmation timestamp and reconnect read (P3), reconnection charge from the charge tab configuration, document status 99; customer notified", "…CreateConfirmation_In (sample 'Rec Succ')"],
+      ["SAP → BTP → Sentryx", "Connection status change request RECONNECT with correlation id", "…ChangeRequestERPCreateRequest_Out → Reconnect Task"],
+      ["Sentryx → BTP → SAP", "Result, queried as in P4; order 27, reconnection entry with confirmation timestamp and reconnect read (P3), reconnection charge from the charge tab configuration, document status 99; customer notified", "…CreateConfirmation_In (sample 'Rec Succ')"],
       ["SAP", "Account status updated; device AMI status connected", "Contract account, device"]],
      [["Completed, valve open", "Service restored; document completed; median completion time tracked as KPI"],
       ["Failed / timeout", "Same handling as P4 but with priority 1 service order to Clevest, because a customer who has paid is without water"],
@@ -410,7 +483,7 @@ body(doc, "Sentryx runs the continuous-flow and high-usage analytics on the hour
      "whether it is a customer notification only, a customer-service case, or both.")
 flow(doc, "P7", "Leak and high-usage alert handling",
      "Sentryx analytics raises a continuous-flow (leak) or high-usage alert for a meter",
-     [["Sentryx → BTP", "Alert event (meter id, endpoint id, type LEAK_CONTINUOUS / HIGH_USAGE, start time, flow rate, duration, severity) via webhook or hourly pull", "Sentryx events / Consumption analytics"],
+     [["Sentryx → BTP", "Alert event (meter id, endpoint id, type LEAK_CONTINUOUS / HIGH_USAGE, start time, flow rate, duration, severity) by hourly query", "Get All Meter Device Alerts"],
       ["BTP", "Enrich with SAP contract account and customer contact preferences (OData lookup); classify: customer-notify, case, both, suppress (vacant premise, known irrigation account, storm)", "iFlow AMI_ALERT_IN, Event Mesh topic ami.alert.usage"],
       ["BTP → SEW", "Customer notification (opt-in) with usage chart link", "Portal notification API"],
       ["BTP → SAP", "Event created in AMI Event Management; for severity high or duration > 72 h a BPEM case LEAK_FOLLOWUP to customer service; interaction record for the CSR", "UtilitiesSmartMeterEventERPBulkCreateRequest_In; BPEM"],
@@ -418,12 +491,12 @@ flow(doc, "P7", "Leak and high-usage alert handling",
      [["Customer fixes leak", "Clear event closes the case automatically"],
       ["Continuous flow > 7 days with no customer response", "Case escalates; optional field inspection order"],
       ["Utility-side leak (service line)", "Case category changes to SERVICE_LEAK and routes to distribution operations with Clevest order"],
-      ["Bill dispute later", "Alert history and interval chart available to the CSR from the cockpit through the Consumption API"]])
+      ["Bill dispute later", "Alert history and interval chart available to the CSR from the cockpit through Get Meter Consumption Data"]])
 
 hdr(doc, "P8 Meter and network events", 2)
 flow(doc, "P8", "Meter, endpoint and network events into SAP",
      "Sentryx raises device or network events; daily batch 06:00 with continuous option for tamper and valve events",
-     [["Sentryx → BTP", "Events: no communication, communication restored, tamper / magnet / removal, reverse flow, battery low, valve state change unsolicited, clock, firmware, collector outage", "Networking API / event webhooks"],
+     [["Sentryx → BTP", "Events: no communication, communication restored, tamper / magnet / removal, reverse flow, battery low, valve state change unsolicited, clock, firmware, collector outage", "Alert functions, queried"],
       ["BTP", "Normalise to SAP event categories; suppress operational-only noise (collector telemetry stays in Sentryx / NOC); storm-mode suppression for mass communication loss", "iFlow AMI_EVENT_IN, ZEDM_VEE_EVTCFG mapping"],
       ["BTP → SAP", "Bulk event create; AMI Event Management rules decide action: BPEM case, on-demand read, hold on remote commands, service order", "UtilitiesSmartMeterEventERPBulkCreateRequest_In"],
       ["SAP", "Tamper: revenue protection case and command hold on the device; no-comm > 3 days: AMI operations case, Clevest after 7 days; valve state change without SAP command: reconciliation case", "BPEM categories per the Meter Events cookbook"]],
@@ -444,7 +517,7 @@ flow(doc, "P9", "Remote action fails → field work",
 hdr(doc, "P10 Master data reconciliation", 2)
 flow(doc, "P10", "Daily reconciliation SAP ↔ Sentryx",
      "Job 04:00 daily",
-     [["BTP", "Pull Sentryx inventory (Installation and Networking APIs): meter, endpoint, service location, status, valve state, last communication", "Sentryx APIs"],
+     [["BTP", "Pull Sentryx inventory (Meter and status functions): meter, endpoint, service location, status, valve state, last communication", "Sentryx APIs"],
       ["BTP", "Pull SAP inventory: devices with AMI attributes, installations, POD external ids, disconnection status (OData ZAMI_RECON_SRV)", "SAP OData"],
       ["BTP", "Compare: unmatched endpoints, devices without endpoint, status disagreement (SAP disconnected / Sentryx valve open and vice versa), location mismatch, retired-but-active", "iFlow AMI_RECON"],
       ["BTP → SAP", "Discrepancy list posted as events → BPEM cases by category; summary report to AMI operations", "Event create, BPEM"]],
@@ -454,10 +527,10 @@ flow(doc, "P10", "Daily reconciliation SAP ↔ Sentryx",
 
 hdr(doc, "P11 Analytics and customer usage", 2)
 table(doc, ["Consumer", "Data", "Source and path", "Notes"], [
-    ["SEW MyServices portal", "Hourly, daily, monthly usage; leak and high-usage alerts; account link", "Sentryx Consumption API → portal (existing pattern) with account crosswalk from SAP", "SAP is not in the hourly path"],
+    ["SEW MyServices portal", "Hourly, daily, monthly usage; leak and high-usage alerts; account link", "Sentryx consumption functions → portal (existing pattern) with account crosswalk from SAP", "SAP is not in the hourly path"],
     ["SAP Datasphere / Business Data Cloud", "Daily reads with VEE status, events, alerts, command results, service orders (from SAP CDS extraction); hourly interval history and DMA/pressure data (from Sentryx export)", "CDS delta extraction; Sentryx scheduled export to object store", "One analytics model for water balance, non-revenue water, service KPIs"],
-    ["Non-revenue water / DMA", "DMA aggregated consumption versus district meters", "Sentryx Groups/DMA API → Datasphere", "Operations analytics, not SAP"],
-    ["Pressure and water quality", "Sensor time series", "Sentryx Pressure API → Datasphere / SCADA", "Not SAP"],
+    ["Non-revenue water / DMA", "DMA aggregated consumption versus district meters", "Get DMA Consumption → Datasphere", "Operations analytics, not SAP"],
+    ["Pressure and water quality", "Sensor time series", "Sentryx pressure function → Datasphere / SCADA", "Not SAP"],
     ["SAP embedded analytics", "Read success, command success, exceptions, field work generated", "CDS views over MR documents, disconnection documents, AMI events, BPEM", "KPIs in section 13"],
 ], widths=[1.4, 1.9, 2.0, 1.2])
 
@@ -465,34 +538,34 @@ table(doc, ["Consumer", "Data", "Source and path", "Notes"], [
 doc.add_page_break()
 hdr(doc, "8. Interface Catalogue", 1)
 table(doc, ["ID", "Interface", "Direction", "Pattern", "Frequency / volume", "Timeout · retry"], [
-    ["AMI-01", "Device master data replication (SMDS): device + allocations + measurement tasks + installation points + POD external ids in ONE message", "SAP → Sentryx", "UtilitiesDeviceERPSmartMeterReplicationBulkRequest_Out (EAMISMDS delta / EAMISYNC initial load) → REST Installation API upsert; ReplicationBulkConfirmation_In", "delta job every 15 min; bulk on rollout", "Async; FEH UDEV002; EAMIMON01; BPEM on final failure"],
+    ["AMI-01", "Device master data replication (SMDS): device + allocations + measurement tasks + installation points + POD external ids in ONE message", "SAP → Sentryx", "UtilitiesDeviceERPSmartMeterReplicationBulkRequest_Out (EAMISMDS delta / EAMISYNC initial load) → REST installation function; ReplicationBulkConfirmation_In", "delta job every 15 min; bulk on rollout", "Async; FEH UDEV002; EAMIMON01; BPEM on final failure"],
     ["AMI-02", "— folded into AMI-01 by SMDS (v1.2). Retire/cancellation stays separate: CancellationBulkRequest_Out (apply Note 2470694)", "SAP → Sentryx", "see AMI-01", "—", "—"],
-    ["AMI-03", "Endpoint registered", "Sentryx → SAP", "Webhook → SOAP _In", "~150/day", "Idempotent on endpoint id"],
-    ["AMI-04", "Daily midnight reads", "Sentryx → SAP", "Billing API bulk or SFTP → result bulk create", "133,500/day at 06:00", "3 × 10 min; replay with duplicate check"],
-    ["AMI-05", "Meter reading orders and cancellations", "SAP → Sentryx", "SOAP bulk _Out → Billing API", "~6,000/day (bill cycles)", "Retry 3 ×"],
+    ["AMI-03", "Endpoint registered", "Sentryx → SAP", "Daily and after each installation: query of new meters → SOAP _In", "~150/day", "Idempotent on endpoint id"],
+    ["AMI-04", "Daily midnight reads", "Sentryx → SAP", "Site reading query or SFTP file → result bulk create", "133,500/day at 06:00", "3 × 10 min; replay with duplicate check"],
+    ["AMI-05", "Meter reading orders and cancellations", "SAP → Sentryx", "SOAP bulk _Out → Billing Request file or API", "~6,000/day (bill cycles)", "Retry 3 ×"],
     ["AMI-06", "Bill-cycle / order results", "Sentryx → SAP", "Result bulk create _In", "~6,000/day", "As AMI-04"],
     ["AMI-07", "On-demand read", "SAP ↔ Sentryx", "Sync request (60 s) + async result", "~500/day; peak 50/h", "Device timeout 15 min; idempotent per open order"],
-    ["AMI-08", "Connection status change (disconnect / reconnect)", "SAP → Sentryx", "SOAP _Out → Device Control API", "~250/day; peak 1,000 on cycle days", "Acceptance 30 s; completion 30 min; one auto retry"],
-    ["AMI-09", "Command result", "Sentryx → SAP", "Webhook or poll → confirmation _In; Event Mesh ami.command.result", "= AMI-08", "Poll every 60 s for 30 min"],
-    ["AMI-10", "Command cancellation", "SAP → Sentryx", "SOAP _Out → Device Control", "Rare", "Sync"],
-    ["AMI-11", "Corrected reads to Sentryx", "SAP → Sentryx", "Result create/change (SAP → MDUS) → Billing API", "~50/day", "Retry 3 ×"],
-    ["AMI-12", "Leak / high-usage alerts", "Sentryx → BTP → SAP, SEW", "Event → Event Mesh ami.alert.usage → event create _In; portal API", "~500/day", "At-least-once with dedupe"],
-    ["AMI-13", "Meter and network events", "Sentryx → SAP", "Events → event bulk create _In", "~2,000/day; storm 100k", "Storm mode suppression"],
+    ["AMI-08", "Connection status change (disconnect / reconnect)", "SAP → Sentryx", "SOAP _Out → Disconnect / Reconnect Task", "~250/day; peak 1,000 on cycle days", "Acceptance 30 s; completion 30 min; one auto retry"],
+    ["AMI-09", "Command result", "Sentryx → SAP", "Query → confirmation _In; Event Mesh ami.command.result", "= AMI-08", "Poll every 60 s for 30 min"],
+    ["AMI-10", "Command cancellation", "SAP → Sentryx", "Stops the command in BTP if it was not sent. No cancel function found in Sentryx", "Rare", "Sync"],
+    ["AMI-11", "Corrected reads to Sentryx", "SAP → Sentryx", "Result create/change (SAP → MDUS) → Sentryx; no function found, MUELLER to confirm", "~50/day", "Retry 3 ×"],
+    ["AMI-12", "Leak / high-usage alerts", "Sentryx → BTP → SAP, SEW", "Hourly query → Event Mesh ami.alert.usage → event create _In; portal API", "~500/day", "At-least-once with dedupe"],
+    ["AMI-13", "Meter and network events", "Sentryx → SAP", "Query → event bulk create _In", "~2,000/day; storm 100k", "Storm mode suppression"],
     ["AMI-14", "Status query / operational ping", "SAP → Sentryx", "Sync REST", "~200/day", "10 s"],
     ["AMI-15", "Reconciliation extract", "Sentryx → BTP; SAP → BTP", "REST pulls + OData", "Daily 04:00", "Report"],
-    ["AMI-16", "Valve state manual update", "SAP → Sentryx", "Notification → Installation/Device Control", "~20/day", "Retry 3 ×"],
+    ["AMI-16", "Valve state manual update", "SAP → Sentryx", "Notification → no function found in Sentryx; MUELLER to confirm", "~20/day", "Retry 3 ×"],
     ["AMI-17", "Analytics extraction", "SAP → Datasphere; Sentryx → Datasphere", "CDS delta; scheduled export", "Hourly / nightly", "Standard"],
     ["AMI-18", "Service order / completion", "SAP ↔ Clevest", "Existing real-time", "~150/day", "Existing"],
 ], widths=[0.55, 1.6, 0.95, 1.6, 0.95, 0.85], size=7.5)
 
 # ── 9 ──────────────────────────────────────────────────────────────────────
 hdr(doc, "9. Canonical AMI Model and Event Topics", 1)
-body(doc, "Five canonical message types insulate SAP from Sentryx schema changes. Mappings on both sides are maintained in Integration Advisor.")
+body(doc, "Five canonical message types insulate SAP from the AMI platform and its changes. Each message also carries the field amsId (SENTRYX today), which selects the adapter. Mappings on both sides are maintained in Integration Advisor.")
 table(doc, ["Message type", "Key fields", "Maps from / to"], [
-    ["MeterMasterData", "meterSerial, sapDeviceNo, endpointId, podExternalId, servicePointRef, meterModel, size, unit, dials, capabilities[], status, effectiveFrom, valveCapable", "SAP device services ↔ Installation API"],
-    ["MeterReadResult", "meterSerial, endpointId, channel, readTs, readingValue, unit, readType (MIDNIGHT/BILLING/ONDEMAND/FINAL/INSTALL), quality (VALID/ESTIMATED/BACKFILLED/STALE/CORRUPT), sourceFlags[], lastCommTs, correlationId", "Billing/Consumption API → MR result services"],
-    ["ServiceCommand", "correlationId (SAP document), commandType (DISCONNECT/RECONNECT/READ/PING), meterSerial, endpointId, reasonCode, requestedBy, requestedAt, expiresAt, priority", "Connection status change / MR order → Device Control"],
-    ["ServiceCommandResult", "correlationId, sentryxCommandId, state (QUEUED/SENT/ACK/COMPLETED/FAILED/TIMEOUT/UNKNOWN), actualValveState, reading, deviceTs, failureCode, failureText", "Device Control status → confirmation _In"],
+    ["MeterMasterData", "meterSerial, sapDeviceNo, endpointId, podExternalId, servicePointRef, meterModel, size, unit, dials, capabilities[], status, effectiveFrom, valveCapable", "SAP device services ↔ meter functions"],
+    ["MeterReadResult", "meterSerial, endpointId, channel, readTs, readingValue, unit, readType (MIDNIGHT/BILLING/ONDEMAND/FINAL/INSTALL), quality (VALID/ESTIMATED/BACKFILLED/STALE/CORRUPT), sourceFlags[], lastCommTs, correlationId", "Site reading query, billing files → MR result services"],
+    ["ServiceCommand", "correlationId (SAP document), commandType (DISCONNECT/RECONNECT/READ/PING), meterSerial, endpointId, reasonCode, requestedBy, requestedAt, expiresAt, priority", "Connection status change / MR order → task functions"],
+    ["ServiceCommandResult", "correlationId, platformCommandId, state (QUEUED/SENT/ACK/COMPLETED/FAILED/TIMEOUT/UNKNOWN), actualValveState, reading, deviceTs, failureCode, failureText", "Task result and meter status → confirmation _In"],
     ["MeterEvent", "eventId, meterSerial, endpointId, category (LEAK/HIGHUSE/COMM/TAMPER/HEALTH/VALVE/NETWORK/DATAQ), vendorCode, severity, eventTs, clearedTs, attributes{}", "Sentryx events → event bulk create _In"],
 ], widths=[1.3, 3.6, 1.6])
 table(doc, ["Event Mesh topic", "Producer", "Consumers"], [
@@ -522,7 +595,7 @@ hdr(doc, "11. Security and Audit", 1)
 table(doc, ["Area", "Design"], [
     ["Identity", "SAP users: roles separating read (CSR), on-demand read (CSR, billing), remote disconnect (collections, within workflow), remote reconnect (collections, customer service on payment), emergency (supervisor), AMI operations. Technical users: BTP ↔ SAP per iFlow, least privilege"],
     ["Segregation of duties", "Collections eligibility (dunning) is separate from command release; dual approval configurable per reason code through SAP workflow on the disconnection document"],
-    ["Sentryx credentials", "Separate OAuth clients for read and for device control; secrets in BTP Credential Store; rotation quarterly; MUELLER to confirm mechanism"],
+    ["Sentryx credentials", "Two technical Sentryx users with their own API key: one for reading, one for valve commands, each with the smallest role. Keys in the BTP Credential Store. Quarterly key change in a planned window, because the old key stops at once"],
     ["Transport", "TLS 1.2+ everywhere; mutual TLS to Sentryx if offered; Cloud Connector to SAP; no PII on the AMI path (identifiers only), consistent with Newport News' public statement that meters carry no names or addresses"],
     ["Audit", "Disconnection document history + BTP audit store (correlation id, command id, requester, reason, timestamps, states, valve state, failures) + Sentryx command history; retained 7 years; exported to SIEM for command events"],
     ["Monitoring for abuse", "Alerts on unusual command volume per user or per hour, commands outside business windows, repeated failures on one device"],
@@ -532,7 +605,7 @@ table(doc, ["Area", "Design"], [
 # ── 12 ─────────────────────────────────────────────────────────────────────
 hdr(doc, "12. Volumes, Performance and Retention", 1)
 table(doc, ["Item", "Value", "Design response"], [
-    ["Hourly readings", "3.2 M/day, 1.17 B/year", "Stay in Sentryx; analytics export; never SAP"],
+    ["Hourly readings", "3.2 M/day, 1.17 B/year", "Stay in the AMI platform; analytics export; never SAP. Export the history before the platform change (section 14.1)"],
     ["Daily midnight reads into SAP", "133,500/day", "Bulk upload in 500-item batches, 8 parallel iFlow instances; SAP upload in parallel jobs; target complete by 06:30"],
     ["Commands", "~250/day average; up to 1,000 on collection cycle days", "Rate-limited to Mueller quota; queued by priority (reconnect > move-in > disconnect)"],
     ["Events", "~2,000/day; storm up to 100,000", "Storm mode in BTP and SAP; NOC keeps network telemetry"],
@@ -544,7 +617,7 @@ table(doc, ["Item", "Value", "Design response"], [
 hdr(doc, "13. Monitoring and KPIs", 1)
 table(doc, ["KPI", "Source", "Target"], [
     ["Daily read completeness by 06:30", "AMI-04 confirmations", "≥ 98.5 %"],
-    ["Endpoints communicating in last 24 h", "Sentryx Networking API / P10", "≥ 99 %"],
+    ["Endpoints communicating in last 24 h", "Sentryx meter status / P10", "≥ 99 %"],
     ["Billing-read first-pass success", "MR validation", "≥ 97 %"],
     ["Remote disconnect / reconnect success", "Command results", "≥ 95 % within 30 min"],
     ["Median / P95 command completion", "Command results", "< 5 min / < 20 min"],
@@ -566,6 +639,21 @@ for t_ in ["Inventory the current interfaces: which are Mueller built-in, which 
            "Historical data: billing history migrates with SAP; interval and command history stays in Sentryx; analytics platform receives both."]:
     numbered(doc, t_, restart=(t_.startswith("Inventory")))
 
+hdr(doc, "14.1 Change of the AMI platform", 2)
+body(doc, "This plan applies when the meters move from Sentryx to the ZENNER platform. It can be used for all meters at once or group by group.")
+for t_ in ["Agree the date, the meter groups and the period without platform change around SAP go-live with Mueller and ZENNER. Include SEW, because the portal reads usage directly from Sentryx.",
+           "Build and test the ZENNER adapter against the canonical model. SAP and its interfaces do not change.",
+           "Export the hourly, alert and command history from Sentryx. Check the number of meters and the totals. Keep the files under the City's control.",
+           "Load the meters into the new platform through AMI-01 and compare all meters, node ids and valve positions (P10).",
+           "Compare the daily reads of both platforms for two bill cycles. Billing uses Sentryx during this time.",
+           "Before a group moves, finish its open commands. Set a command hold for the group.",
+           "Change the AMS id of the group in SAP. From then on, only the new platform may send valve commands to these meters. Release the hold after one successful status check.",
+           "After the last group, switch off the Sentryx API keys and remove the Sentryx adapter."]:
+    numbered(doc, t_, restart=t_.startswith("Agree the date"))
+note(doc, "Way back: until step 7 the group stays on Sentryx and nothing is lost. After step 7, set the hold again and change the AMS id back. This works only while Sentryx can still reach the meters. "
+     "Ask Mueller and ZENNER if one meter can be reached by both platforms at the same time. If not, step 5 needs another method.", "IMPORTANT")
+note(doc, "A mass change of the AMS id for installed devices must be tested in the project system. It is not confirmed from SAP documentation.", "VERIFY")
+
 # ── 15 ─────────────────────────────────────────────────────────────────────
 hdr(doc, "15. Testing", 1)
 table(doc, ["Level", "Scope", "Method"], [
@@ -574,6 +662,7 @@ table(doc, ["Level", "Scope", "Method"], [
     ["Command safety", "Duplicate command, timeout, cancellation race, valve mismatch, emergency stop", "Fault injection in BTP; simulated Sentryx responses"],
     ["Volume", "133,500 reads in the 06:00 window; 1,000 commands in an hour; 100,000 events storm", "Generated data in QA"],
     ["Security", "Role matrix, API policies, credential rotation, PII scan of payloads", "Penetration test of API Management proxies"],
+    ["Platform change", "The same test cases through a second, simulated platform adapter. No change in SAP allowed", "Simulated adapter now; ZENNER test system later"],
     ["Cutover rehearsal", "ECC → S/4HANA endpoint switch with command authority hand-over", "Two rehearsals"],
 ], widths=[1.2, 2.7, 2.6])
 
@@ -585,6 +674,7 @@ table(doc, ["ID", "Type", "Object", "Effort"], [
     ["E-AMI-02", "SAP enhancement", "Disconnection document workflow for dual approval; service order auto-creation on remote failure; command hold check", "M"],
     ["D-AMI-01", "SAP development", "OData ZAMI_RECON_SRV; audit and command-status CDS views; Fiori AMI cockpit tile set (reads, commands, events per device)", "M"],
     ["I-AMI-01…18", "BTP", "Interface catalogue per section 8 — master-data mappings reduced from five to two by SMDS (v1.2); Event Mesh topics; Data Store; audit store", "XL"],
+    ["I-AMI-ADP", "BTP", "Adapter for the AMI platform, separate from the process iFlows. The Sentryx adapter is part of I-AMI-01…18. The ZENNER adapter is additional work, not estimated and not in the current scope", "Open"],
     ["I-AMI-CAN", "BTP", "Canonical model and mappings in Integration Advisor", "M"],
     ["A-AMI-01", "Analytics", "Datasphere model for reads, events, commands, DMA and pressure", "M"],
     ["P-AMI-01", "Portal", "SEW notification and usage feed alignment with the account crosswalk", "S"],
@@ -596,7 +686,7 @@ table(doc, ["ID", "Type", "Object", "Effort"], [
 hdr(doc, "16.1 Enhancement Inventory - Complete Details", 2)
 note(doc, "DECISION STATE (master data): Decision 1 - SMDS as the transport - is SETTLED and unconditional. "
            "Decision 2 - the activity stamp (EN-01) - is DESIGNED with final scope gated on one Mueller fact: "
-           "if the Sentryx Installation API is upsert-capable, activity details are not needed and EN-01 shrinks "
+           "if the Sentryx installation function is upsert-capable, activity details are not needed and EN-01 shrinks "
            "to plumbing or is dropped; if it is endpoint-per-activity, EN-01 stamps at source and BTP verifies and "
            "routes; while unknown, build the skeleton and hold final scope (SMDS Addendum section 4d). In every "
            "branch BTP independently verifies the activity from the state diff - the stamp is never the only "
@@ -678,13 +768,13 @@ for eid, name, spot, mand, purpose, impl, eff in ENH:
     ], widths=[1.3, 5.3])
 body(doc, "Totals: 2 mandatory (EN-01; EN-07 where corrected reads are in scope), 8 recommended/optional. "
           "S/4 enhancement effort 12-20 days across the full solution; the master-data share is EN-01 alone. "
-          "If Mueller confirms an upsert-capable Installation API, EN-01 shrinks to the watermark + stamp "
+          "If Mueller confirms an upsert-capable installation function, EN-01 shrinks to the watermark + stamp "
           "plumbing or is dropped (SMDS Addendum 4b.7).", italic=True)
 
 # ── 17 ─────────────────────────────────────────────────────────────────────
 hdr(doc, "17. Open Items for Mueller and Newport News", 1)
 table(doc, ["#", "Item", "Owner"], [
-    ["1", "Sentryx API guide, OpenAPI specs, base URLs, authentication, scopes, rate limits, webhook support and retry semantics for Consumption, Billing, Device Control, Installation, Networking, DMA and Pressure domains", "Mueller"],
+    ["1", "Sentryx API guide, OpenAPI specs, base URLs, authentication, scopes, rate limits, webhook support and retry semantics for the functions in section 6.2. The public pages are offline", "Mueller"],
     ["2", "Exact command state model and failure codes for RDM valve operations; retry rules Mueller recommends; behaviour on cancellation after dispatch", "Mueller"],
     ["3", "Daily midnight read export: API capacity for 133,500 reads in 30 minutes, or file layout, schedule and acknowledgement", "Mueller"],
     ["4", "Event catalogue for Mueller water meters and nodes (codes, severities, clear pairing) to seed the mapping table", "Mueller"],
@@ -694,6 +784,13 @@ table(doc, ["#", "Item", "Owner"], [
     ["8", "Which S/4HANA service order APIs Clevest will use after migration", "Newport News / Clevest"],
     ["9", "Analytics platform decision (Datasphere or Business Data Cloud) and retention of interval history", "Newport News"],
     ["10", "Portal (SEW) notification and usage APIs for the leak alert path", "Newport News / SEW"],
+    ["11", "Move to ZENNER: date for Newport News, and end date of Sentryx for Newport News, in writing", "Mueller / ZENNER"],
+    ["12", "Support of the Mueller 420 remote valve on the ZENNER platform: disconnect, reconnect, status, on-demand read", "ZENNER"],
+    ["13", "ZENNER API guide, file formats and test system, with dates", "ZENNER"],
+    ["14", "Decision on the case in section 3.1, and on budget for the ZENNER adapter", "Newport News"],
+    ["15", "Export of the hourly, alert and command history before the move: format, effort, date", "Mueller"],
+    ["16", "How the result of a task is returned, which end states exist, and if a task can be cancelled", "Mueller"],
+    ["17", "Effect of the move on the current interface between SAP ECC and Sentryx, and on the portal, which reads usage from Sentryx", "Newport News / current integrator / SEW"],
 ], widths=[0.3, 5.2, 1.0])
 
 # ── APPENDIX A ─────────────────────────────────────────────────────────────
@@ -750,7 +847,9 @@ table(doc, ["Term", "Meaning"], [
     ["POD", "Point of delivery"],
     ["RDM", "Mueller Remote Disconnect Meter"],
     ["SEW", "Smart Energy Water, provider of the MyServices customer portal"],
+    ["ZENNER", "ZENNER USA, the company that takes over the metering business of Mueller Systems"],
 ], widths=[1.3, 5.2])
 
-out = r"C:\Users\jnamm\Downloads\NewPort NewWater works\Solution Design\AMi Solution\AMI Delivery\NNWW_Sentryx_SAP_E2E_Integration_Design_v1.4.docx"
+D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Solution Design", "AMi Solution", "AMI Delivery")
+out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else D, "NNWW_Sentryx_SAP_E2E_Integration_Design_v1.5.docx")
 doc.save(out); print("saved", out)
