@@ -154,10 +154,94 @@ INTERACTION_CREATION = [
     ("S/4 contacts (BP contacts, events)", "Automatic: replicated to the customer timeline (read-only); not counted as agent contacts"),
 ]
 INTERACTION_LOG_STEPS = [
-    "Open the customer in the Customer Hub, then open the Interaction Log.",
-    "Choose the channel (phone, in person) and direction (inbound, outbound).",
-    "Select the contact reason (CR_*) and write a short note; the save is blocked without a reason [confirm mandatory].",
-    "Save: the interaction appears on the customer timeline and in the contact reports; create or link a case if follow-up is needed.",
+    "Search the customer (search bar or caller identification) and choose Accept; the Customer Hub opens and the interaction is linked to this customer.",
+    "Open the Interaction Log tab on the right. 'No Interaction' means no interaction is open (no call or chat was accepted).",
+    "Choose the channel: Call or Chat (In-Person appears only when the in-person service is in the role and the form is adapted, Configuration Guide 4.2.4; Letter only with the letter service).",
+    "Enter Subject, Phone Number (calls), Direction (Inbound / Outbound) and End Date and Time; Start Date and Time defaults to now.",
+    "Select the contact reason (CR_*) and write a short note [mandatory reason to be tested, K05].",
+    "Save: the interaction is on the customer timeline and in the contact reports. Create a case from Create > Case; it is linked to the interaction.",
+]
+
+# ------------------------------------------------------------------ Agent Desktop front office (screens checked in the test tenant 17 Dec 2026; Solution Guide 7, 11.4-11.7, 13.2, 19, 34.7, 34.9)
+AD_INTRO = ("The Agent Desktop is the CSR's single screen. On the left the agent searches and confirms the customer (Search tab) and then works in the "
+            "Customer Hub (overview, timeline, entities, utilities cards for contract account and premise). The Create button opens new records. "
+            "On the right are the Interaction Log, the knowledge base and the Live Activity Center (CTI widget). What an agent can search and create "
+            "is not set on the Agent Desktop itself; it follows the agent's business role and the page layout assigned to that role.")
+AD_ACTIVITIES = [
+    ("Identify the customer", "Automatic by caller number (CTI) or e-mail address; manual search otherwise; Accept opens the Customer Hub"),
+    ("Verify the caller", "Verification questions from the NNWW procedure; alerts (critical-need customer, open complaint) in the overview"),
+    ("View the account", "Customer Hub: contract accounts with amount due, premises and services, cases, timeline of calls, e-mails, chats and S/4 contacts"),
+    ("Record the contact", "Interaction (automatic or Interaction Log) with contact reason and note"),
+    ("Create or change master data", "Individual customer, account, contact; address with USPS validation; replicated to S/4 (BPD-01)"),
+    ("Start a utilities process", "Move-in, move-out, transfer (BPD-02); payment, payment plan, promise to pay (BPD-05); meter read, budget billing (BPD-04 / BPD-06)"),
+    ("Create a case", "Create > Case for follow-up work (BPD-03); linked to the open interaction"),
+    ("Order field work", "Service order to S/4 Service for field visits (BPD-06)"),
+    ("Find an answer", "Knowledge base panel on the right; send the article by e-mail"),
+]
+AD_SEARCH = [
+    ("Agent Desktop search bar (Search tab)", "Entities offered in the tenant: Accounts, Contacts, Individual Customers, Registered Products, Cases, Contract Accounts, Employees, Suppliers, Supplier Contacts (and more in the list). Search by name, ID, phone, e-mail or address; Accept opens the Customer Hub",
+     "Adaptation: Agent Desktop > User Menu > Start Adaptation > hover the search bar > Edit > Section Items (Show Hidden Items) to hide or show entities. Save it in a page layout assigned to a business role to differ by role. NNWW: hide Registered Products, Employees, Suppliers, Supplier Contacts for Z_CSR"),
+    ("Contract account and premise (Utilities add-on)", "Enter the contract account ID or premise ID; the agent confirms the customer of that account or premise (Solution Guide 34.9)",
+     "Standard with the Utilities add-on; no setting. Main search for NNWW, because customers quote the account number"),
+    ("Automatic caller identification", "On accepting a call: one match opens the Customer Hub, several matches show a list, no match opens the search",
+     "Agent Desktop > Caller Identification Configuration: switch record types on or off. NNWW: Individual Customer, Account, Contact on; Employee, Supplier, Supplier Contact, Lead off"),
+    ("Utilities objects (meter, installation, device)", "Find the premise or contract account from a meter serial number or installation through the S/4 finder; one object per search (Solution Guide 34.7)",
+     "Communication configuration 'Get Utilities Object IDs' active, iFlow deployed, SOAP binding isu_c4c_v2_object_search in S/4; custom work center with a mashup. NNWW: decide if meter search is needed (question)"),
+    ("Global Search (top bar 'Search All')", "All entities the user may read, with basic, syntax, fuzzy and advanced search and saved searches (Solution Guide 7)",
+     "All Settings > Search Admin Settings (display on hover), Filter Configuration (advanced-search filters); result card fields by adaptation. NNWW: remove Installed Bases (Configuration Guide)"),
+    ("Custom services", "Records of an entity-based custom service shown as an Agent Desktop search card (up to 10 cards)",
+     "Extensibility > Custom Services > UI View > Embedded Component > Agent Desktop, then add by adaptation. NNWW: none planned"),
+    ("Which records are found", "Search shows only entities and records the user is allowed to read",
+     "Business role: business service present, Read Access 'Restricted' with a restriction rule (Myself, My Organizational Unit, Specific Organizational Unit, territory, sales data). NNWW: Z_CSR reads all customers"),
+]
+AD_CREATE = [
+    ("Account", "Business (non-residential) customer; replicated to S/4 as business partner (BPD-01)", "Z_CSR, Z_SUPERVISOR"),
+    ("Contact", "Contact person of an account (BPD-01)", "Z_CSR, Z_SUPERVISOR"),
+    ("Individual Customer", "Residential customer; duplicate check and USPS address check; replicated to S/4 (BPD-01)", "Z_CSR, Z_SUPERVISOR, Z_NEW_SERVICE"),
+    ("Case", "Follow-up work; linked to the open interaction; case type by role (BPD-03)", "All business roles"),
+    ("Service Order", "One-off field service order, replicated to S/4 Service (BPD-06)", "Z_FIELD_DISPATCH, Z_METERING [confirm Z_CSR]"),
+    ("Registered Product", "Not used at NNWW: meters and devices stay in S/4", "Hide for all roles"),
+    ("Functional Locations", "Not used at NNWW", "Hide for all roles"),
+    ("Installed Base", "Not used at NNWW (also removed from Global Search)", "Hide for all roles"),
+    ("Move-in / move-out / transfer", "Guided wizard from Create or from the customer, contract account or premise; customer filled in, premise entered (BPD-02, Solution Guide 34.9)", "Z_CSR, Z_SUPERVISOR; not in the menu of the tested role – add the utilities move service to the role"),
+    ("Payment", "One-time payment from Create or the contract account (BPD-05)", "Z_CSR, Z_COLLECTIONS; same check as move-in"),
+    ("Utilities Sales Contract", "Wizard for product plans sold through S/4 (Solution Guide 34.10)", "Not planned for NNWW (regulated water tariffs) [confirm]"),
+]
+AD_ROLE_CONTROL = [
+    ("Business services in the business role", "Whether the user has the entity at all: without the service the entity is not in search, not in Create and not in the navigation",
+     "Users and Control > Roles > business role > Details > Business Services (add or delete)"),
+    ("Read Access / Write Access", "Restricted read limits which records are found; restricted or no write gives view only (no Create, no Edit). If two roles differ, the more permissive one wins",
+     "Same screen: Read Access / Write Access column, then Restriction Rule"),
+    ("Apps list", "UI access: the apps of a service give the left navigation and work centers; switch an app off to remove the screen while keeping the service",
+     "Same role > App List (switch per app)"),
+    ("Page layouts and assignment rules", "A different Agent Desktop for a group: hidden search entities, Create entries, sections, fields. The page layout wins over the main layout",
+     "All Settings > Extensibility > Page Layouts; assignment rule by business role; changes made in adaptation with the page layout selected"),
+    ("Role-based field attributes", "Fields hidden, read-only or mandatory per role (for example the contact reason mandatory for Z_CSR)",
+     "Extensibility > dynamic property rules > Role-Based Attributes"),
+    ("Role-based code list restrictions", "Which values a role may choose (for example case types or contact reasons per team)",
+     "Extensibility > Code List Restrictions > Role-Based"),
+    ("Mandatory services", "Search, Recent Items and Language cannot be removed, so the search bar is always there; limit its entities instead",
+     "—"),
+]
+AD_ROLE_MATRIX = [
+    ("Z_CSR", "Individual customers, accounts, contacts, contract accounts, premises, cases", "Individual Customer, Account, Contact, Case, move-in/out, payment", "Automatic for calls and chats; manual for walk-ins and widget-down"),
+    ("Z_SUPERVISOR", "As Z_CSR plus team cases", "As Z_CSR", "As Z_CSR; reports R1–R4"),
+    ("Z_BILLING / Z_COLLECTIONS", "Customers, contract accounts, cases", "Case; payment (Z_COLLECTIONS)", "Outbound calls automatic; manual for call-backs from a desk phone"),
+    ("Z_METERING / Z_FIELD_DISPATCH", "Customers, premises, cases, service orders", "Case, Service Order", "Outbound calls automatic"),
+    ("Z_WATER_QUALITY / Z_CROSS_CONNECTION / Z_NEW_SERVICE", "Customers, premises, cases", "Case (own case types); Individual Customer for Z_NEW_SERVICE", "Manual when a contact is not through the CTI widget"),
+]
+AD_AUTO_PREREQ = [
+    "System Settings > Agent Desktop > General Settings: Create Activity from Interaction – Inbound and – Outbound, and Open Agent Desktop.",
+    "Agent Desktop > Live Interaction Widget Settings: provider (Zoom) and channels (phone, chat, SMS) with unique IDs, Active on.",
+    "Business role: phone, chat (apps chatInteraction and messageInteraction) and e-mail services with write access; in-person and letter services if used.",
+    "The widget sends the accept event; SCv2 creates the interaction at accept, links the identified customer and closes it when the call or chat ends.",
+    "Not automatic: opening a customer and working on it without a call, chat or e-mail creates no interaction. These contacts are logged in the Interaction Log, or covered by proposal SC-I08.",
+]
+AD_QUESTIONS = [
+    "Agent Desktop search: which entities do CSRs need besides customers, contract accounts, premises and cases? May Employees, Suppliers and Registered Products be hidden?",
+    "Is a meter-number search (S/4 utilities object finder) needed on the Agent Desktop?",
+    "Which roles may create service orders from the Agent Desktop – CSRs or only dispatch and metering?",
+    "Should the Agent Desktop differ by team (page layouts per business role) or be the same for all roles?",
 ]
 
 # ------------------------------------------------------------------ CTI chapter (business rules to agree; technical design in D8 / CTI guide)

@@ -121,7 +121,7 @@ def org_png(path):
         rs = [r for r, uu in ROLE_UNIT.items() if uu == u]
         for k, r in enumerate(rs):
             box(x + 0.08, 3.5 - k * 0.55, w - 0.31, 0.45, "\n".join(textwrap.wrap(r, 17)), "#FFFFFF", "#B7C9BD", 6.8)
-    ax.text(0.3, 0.25, "Roles are the BPMN lanes in the 89 models; link lanes to these dictionary entries. Unit assignments marked [confirm] in the kit.", fontsize=8, color="#4A5550")
+    ax.text(0.3, 0.25, "Roles are the BPMN lanes in the 91 models; link lanes to these dictionary entries. Unit assignments marked [confirm] in the kit.", fontsize=8, color="#4A5550")
     fig.savefig(path, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 
@@ -180,8 +180,8 @@ org_png(ORG_PNG); nav_png(NAV_PNG); journey_png(JM_PNG, T.JOURNEYS[0])
 # ================================================================== workbooks
 BUILD_ORDER = [
     ("1", "Organisation Chart", "ORG-01", "1", "Creates the organisational units and roles the BPMN lanes link to", "00 Process Landscape / Organisation"),
-    ("2", "BPMN (import)", "89 models", "89", "Imports the generated process models", "BPD folders"),
-    ("3", "QuickModel", "per process as needed", "0–89", "Edits and new processes as a table; generates BPMN", "BPD folders"),
+    ("2", "BPMN (import)", "91 models (89 + 2 proposals)", "91", "Imports the generated process models", "BPD folders"),
+    ("3", "QuickModel", "per process as needed", "0–91", "Edits and new processes as a table; generates BPMN", "BPD folders"),
     ("4", "Value Chain", "VC-00, VC-01, VC-02", "3", "Top-down navigation L1 → BPD → process area", "00 Process Landscape"),
     ("5", "Journey Model", "JM-1 … JM-6", "6", "Customer view linked to the processes", "06 Customer Journeys"),
     ("6", "Navigation Map", "NAV-00, NAV-01, NAV-02", "3", "Landing pages for the Collaboration Hub", "00 Process Landscape"),
@@ -258,7 +258,7 @@ STEPS = {  # click-by-click steps per diagram type – shared by the Word guide 
           "Link each stage to the BPMN models in 'Linked processes' [verify link option].",
           "Repeat for JM-2 to JM-6; review with Customer Service before approval."],
     'nav': ["Home › Create › Navigation Map; create NAV-00 NNWW Process Home with the groups and tiles in sheet '4 Navigation maps'.",
-          "Create NAV-01 Customer Service and Engagement (9 BPD groups, 59 process tiles) and NAV-02 Meter to Cash – AMI (5 groups, 30 tiles).",
+          "Create NAV-01 Customer Service and Engagement (9 BPD groups, 59 process tiles + 2 proposal tiles) and NAV-02 Meter to Cash – AMI (5 groups, 30 tiles).",
           "Link each tile to its target diagram (value chain, navigation map, journey, organisation chart, DMN decision or BPMN model) [verify link types].",
           "Set NAV-00 as the Collaboration Hub entry page [verify setting]; publish all three after approval."],
     'checks': ["Every BPMN lane links to an ORG-01 role or an IT system entry",
@@ -272,7 +272,7 @@ D = BrandedDoc("NNWW | SAP Signavio Build Guide", f"Nammiai | SAP Signavio Build
 D.title("SAP Signavio Build Guide", "Creating the NNWW diagrams in the Signavio workspace: BPMN, QuickModel, Value Chain, Navigation Map, Organisation Chart and Journey Model",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  workspace SVGBS")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue", "Nammiai Solution Team"), (VER, DATE, "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue", "Nammiai Solution Team"), (VER, DATE, "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2; QuickModel sheets for proposals 1.8 and 1.9", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("Every diagram in this guide is created from the Create menu on the SAP Signavio home page (Create › BPMN, QuickModel, Value Chain, Navigation Map, Organisation Chart, "
        "Journey Model). Labels can differ slightly by release; where a step depends on the release it is marked [verify]. Content comes from the build kit workbooks in this folder.")
 D.h("1. What to build and in which order")
@@ -298,8 +298,8 @@ for t in STEPS['org']:
     D.bullet(t)
 D.table(["Role", "Department", "Tasks in models", "Processes"], [(o[0], o[2], o[4], o[5]) for o in ORG if o[1] == "Role"], [2.0, 2.4, 1.2, 1.2], size=7.5)
 
-D.h("3. BPMN (89 models)")
-D.body("The 89 generated models are imported, not redrawn. Use Create › BPMN only for new processes or when a model is rebuilt from scratch.")
+D.h("3. BPMN (91 models)")
+D.body("The 91 generated models (89 processes and the proposals 1.8 and 1.9) are imported, not redrawn. Use Create › BPMN only for new processes or when a model is rebuilt from scratch.")
 D.h("Import steps", 2)
 for t in STEPS['bpmn_import']:
     D.bullet(t)

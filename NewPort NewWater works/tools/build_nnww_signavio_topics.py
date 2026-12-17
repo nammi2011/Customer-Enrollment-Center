@@ -67,7 +67,7 @@ D.h("How to read this guide", 2)
 D.table(["Topic", "Main question it answers for NNWW"], [
     ("Business Process Management", "Who owns each process and how does it improve after go-live?"),
     ("Process Collaboration Hub", "Where do employees find and comment on the approved processes?"),
-    ("Process Manager", "Where are the 89 models built, linked and versioned?"),
+    ("Process Manager", "Where are the 91 models built, linked and versioned?"),
     ("Process Modeling and Design", "How do the generated models become complete, readable designs?"),
     ("Process Governance", "How are models reviewed, approved, changed and re-reviewed?"),
     ("Administration", "How are users, access, single sign-on and settings run?"),

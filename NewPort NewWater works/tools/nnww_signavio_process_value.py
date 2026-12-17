@@ -105,6 +105,8 @@ PROC_VALUE = {
     "1.4": ("E-mail and chat received, queued and routed", "Written channels handled with the same standards as calls", "Routing rules visible; queues can be compared with process mining"),
     "1.5": ("Agent calls back or contacts the customer", "Closing the loop prevents repeat calls", "Callback standards documented; follow-up rate measurable"),
     "1.7": ("Knowledge articles and AI assist help the agent answer", "Consistent answers and faster onboarding of new CSRs", "Process models link to work instructions in the hub"),
+    "1.8": ("Proposal SC-I07: customer texts NNWW; interaction and case created without an agent", "Customers report leaks without calling; fewer calls at peak times", "Shows the SMS path and the hand-off to the case queue; adopted only if NNWW agrees (IN-16)"),
+    "1.9": ("Conditional SC-I08: agent cases without a contact get an interaction automatically", "Contact counts are complete for staffing and reports", "Shows when the flow runs and how the gap is measured (IN-18)"),
     "2.1": ("Case created with the right NNWW case type and category", "Correct category drives routing, SLA and reporting", "Case catalogue and routing rule (D05) owned and approved"),
     "2.2": ("Case routed to a team, SLA tracked, escalated when late", "Customers get answers within committed times", "SLA rules (D04) transparent; breaches found with process mining"),
     "2.5": ("Cases created automatically from system events (leak alert, bankruptcy, plan cancelled)", "No event is lost between systems", "Shows which events create cases and who works them"),

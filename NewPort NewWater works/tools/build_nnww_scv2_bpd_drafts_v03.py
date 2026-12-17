@@ -137,6 +137,23 @@ PROPOSAL_DEVS = [("I", "SC-I07 – Inbound SMS to interaction and case (proposal
                  ("I", "SC-I08 – Automatic interaction from case (conditional, IN-18)", "L", "SC-I08 (owned here)")]
 
 
+def set_widths(dr, fracs):
+    """Set column widths of the table appended last (fractions of the table width)."""
+    q = G["qn"]
+    tbl = [e for e in dr.body if e.tag == q("w:tbl")][-1]
+    cols = tbl.find(q("w:tblGrid")).findall(q("w:gridCol"))
+    total = sum(int(c.get(q("w:w"))) for c in cols)
+    ws = [int(total * f) for f in fracs]
+    for c, w in zip(cols, ws):
+        c.set(q("w:w"), str(w))
+    for tr in tbl.findall(q("w:tr")):
+        for tc, w in zip(tr.findall(q("w:tc")), ws):
+            pr = tc.find(q("w:tcPr"))
+            tw = pr.find(q("w:tcW")) if pr is not None else None
+            if tw is not None:
+                tw.set(q("w:w"), str(w)); tw.set(q("w:type"), "dxa")
+
+
 def build(bid):
     sp = SPEC[bid]
     title = sp["title"]
@@ -228,12 +245,36 @@ def build(bid):
                  "the adapter and its configuration are in the D8 design and the CTI configuration guide. Ringing and accepting a call were tested with "
                  "the dummy adapter; chat and SMS tests are still open.")
             dr.table("code", B9.CTI, header=["Topic", "Business rule to agree in workshop 3"])
+            dr.h("Agent Desktop – front-office activities", 2)
+            dr.p(B9.AD_INTRO)
+            dr.table("code", B9.AD_ACTIVITIES, header=["Activity", "How the agent does it in SCv2"])
+            dr.h("Search options and how to limit them", 3)
+            dr.table("exc", B9.AD_SEARCH, header=["Search option", "What the agent finds", "Where to configure or limit (NNWW proposal)"])
+            set_widths(dr, (0.22, 0.40, 0.38))
+            dr.h("Create menu", 3)
+            dr.p("The Create button on the Agent Desktop lists the entities the agent may create. The list in the test tenant (17 December 2026) is "
+                 "Account, Contact, Individual Customer, Case, Registered Product, Service Order, Functional Locations and Installed Base. The utilities "
+                 "processes (move-in, move-out, payment) are also started from Create or from the contract account and premise cards when the role has their services.")
+            dr.table("exc", B9.AD_CREATE, header=["Create entry", "What the agent does (BPD)", "Roles (NNWW proposal)"])
+            set_widths(dr, (0.22, 0.48, 0.30))
+            dr.h("How roles control search and Create", 3)
+            dr.p("Search and Create are controlled by the same role settings: no service means no entity, restricted access means fewer records "
+                 "or view only, and page layouts hide what a group does not need. Settings are tested per role with a test user before go-live (K-tests).")
+            dr.table("exc", B9.AD_ROLE_CONTROL, header=["Control", "What it controls", "Where (User Menu > System Settings)"])
+            set_widths(dr, (0.22, 0.40, 0.38))
+            dr.p("Proposed role set-up (roles from the Security, Roles and Identity Design; to confirm in workshop 3):", italic=True).paragraph_format.keep_with_next = True
+            dr.table("frice", B9.AD_ROLE_MATRIX, header=["Business role", "Search entities", "Create entries", "Interactions"])
             dr.h("Interaction Log and automatic interaction creation", 2)
             dr.p("An interaction is the record of one contact with the customer: channel, direction, customer, contact reason, notes and links to "
                  "cases. Supervisors count contacts from interactions, so every contact must have one. Most interactions are created "
                  "automatically by the channel; the Interaction Log is the agent's screen for the contacts that no channel records.")
             dr.table("code", B9.INTERACTION_CREATION, header=["Contact", "How the interaction is created"])
-            dr.p("Interaction Log – what the agent does:", italic=False)
+            dr.h("Automatic creation – what is needed", 3)
+            for t in B9.AD_AUTO_PREREQ:
+                dr.bullet(t)
+            dr.h("Manual creation in the Interaction Log", 3)
+            dr.p("The Interaction Log tab is on the right side of the Agent Desktop. It shows the open interaction, or 'No Interaction' with a form "
+                 "to create one. Fields on the form: Call / Chat, Subject, Phone Number, Direction, Start Date and Time, End Date and Time, then Save.")
             for t in B9.INTERACTION_LOG_STEPS:
                 dr.bullet(t)
             dr.p("Configuration: Configuration Guide v1.6 sections 4.2.0 (phone), 4.2.1 (chat), 4.2.2 (SMS), 4.2.4 (in-person), 4.2.5 (SC-I08) "
@@ -247,6 +288,13 @@ def build(bid):
     for name, rows in refs:
         dr.h(name, 2)
         dr.table("code", rows)
+        if name.startswith("Contact reasons"):
+            dr.p("Where to configure (User Menu > System Settings; test tenant first): Agent Desktop > General Settings – select Create Activity "
+                 "from Interaction for inbound and outbound; All Settings > Service Catalogs > Catalog Definition – create the catalog 'Contact "
+                 "Reasons' with the 15 IDs (one level), assign the entities phone call, chat and e-mail (and in-person if offered) and activate it; "
+                 "All Settings > In-Person Interaction > In-Person Interaction Types – ZWLK walk-in; adapt the Interaction Log form. The agent selects "
+                 "the reason in the interaction on the right side of the Agent Desktop. A mandatory reason for widget calls must be tested (K05, "
+                 "KBA 3573613); otherwise report R4 'Contacts without a reason' is used.", italic=True)
 
     # 3 flows
     dr.h("Business Process Flows", 1)
@@ -351,7 +399,7 @@ def build(bid):
     dr.p("Questions with an ID from the Pre-Workshop Questionnaires v1.4 are answered there; the others are raised in the workshops.", italic=True)
     q = questions(bid)
     nxt = max(int(x[0].split(".")[1]) for x in q) + 1
-    extra = ENR.get("open_questions", []) + [f"SOP {x[0]} '{x[2]}': {x[6]}" for x in sops if x[5] == "CONFIRM"]
+    extra = ENR.get("open_questions", []) + (B9.AD_QUESTIONS if bid == "BPD-09" else []) + [f"SOP {x[0]} '{x[2]}': {x[6]}" for x in sops if x[5] == "CONFIRM"]
     dr.table("code", q + [(f"{bid[-2:]}.{nxt + i}", t) for i, t in enumerate(extra)], header=["Q", "Question"])
 
     n_ver = 0                                 # template text 'Version 0.1' on the cover and in the footer

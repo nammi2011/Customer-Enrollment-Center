@@ -2,7 +2,7 @@
 """NNWW – SAP Signavio implementation package (both tracks: SCv2 and AMI).
 
 Outputs (Solution Design\\Signavio):
-  01 BPMN Models\\<L1>\\<BPD>\\<process>.bpmn   – one importable BPMN 2.0 model per business process (89)
+  01 BPMN Models\\<L1>\\<BPD>\\<process>.bpmn   – one importable BPMN 2.0 model per business process (89 + 2 proposals)
   02 Model Previews\\...png                      – picture of every model (same layout as the BPMN file)
   NNWW_Signavio_Process_Architecture_v1.0.xlsx    – hierarchy L1–L4, dictionary, attributes, conventions, RACI, plan, KPIs
   NNWW_SAP_Signavio_Implementation_Guide_v1.0.docx – step-by-step implementation guide
@@ -90,10 +90,11 @@ def value_chain(path):
             if i > 0:
                 pts.append((x + 0.18, y + 0.45))
             ax.add_patch(Polygon(pts, closed=True, facecolor="#E8F4EC" if i % 2 == 0 else "#D7EBDD", edgecolor="#1B8A4C", lw=1))
-            n = sum(len(a["procs"]) for a in g["areas"])
+            n = sum(1 for a in g["areas"] for p in a["procs"] if not p.get("proposal"))
+            npr = sum(1 for a in g["areas"] for p in a["procs"] if p.get("proposal"))
             import textwrap
-            ax.text(x + w / 2 + 0.05, y + 0.45, f"{g['bpd']}\n" + "\n".join(textwrap.wrap(g["title"], (17 if len(gs) > 8 else 22) if tr == "SCv2" else 30)) + f"\n{n} processes", ha="center", va="center", fontsize=6.3 if len(gs) > 8 else 6.6, color="#1C1F1D")
-    ax.text(0.2, 0.55, "L3 = process area (e.g. CS-01, A1) · L4 = one BPMN model per process (89) · L5 (optional) = work instructions / SAP transaction steps linked from tasks",
+            ax.text(x + w / 2 + 0.05, y + 0.45, f"{g['bpd']}\n" + "\n".join(textwrap.wrap(g["title"], (17 if len(gs) > 8 else 22) if tr == "SCv2" else 30)) + f"\n{n} processes" + (f" + {npr} proposals" if npr else ""), ha="center", va="center", fontsize=6.3 if len(gs) > 8 else 6.6, color="#1C1F1D")
+    ax.text(0.2, 0.55, "L3 = process area (e.g. CS-01, A1) · L4 = one BPMN model per process (89 + 2 proposals: 1.8, 1.9) · L5 (optional) = work instructions / SAP transaction steps linked from tasks",
             fontsize=8, color="#4A5550")
     fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -132,7 +133,7 @@ ATTRS = [  # name, applies to, type, values / source, purpose
     ("Developments (FRICE-W)", "Diagram", "Text", "D1 … G12 (SCv2), AM-E01 … (AMI)", "Links the model to the build backlog"),
     ("Legacy reference", "Diagram", "Text", "CRM / ECC object numbers replaced", "Decommissioning traceability"),
     ("Release / PI", "Diagram", "List", "PI 1, PI 2, PI 3, Deploy", "When the process goes live in build"),
-    ("Model status", "Diagram", "List", "Draft, In review, Approved, Published, Retired", "Driven by the governance workflow"),
+    ("Model status", "Diagram", "List", "Proposal, Draft, In review, Approved, Published, Retired", "Driven by the governance workflow"),
     ("Last review date", "Diagram", "Date", "Set at approval", "Annual review cycle"),
     ("Regulatory relevance", "Diagram", "Yes / No + text", "e.g. shut-off rules, water quality, backflow", "Audit focus"),
     ("KPI", "Diagram", "Text", "See KPI sheet", "Process Intelligence / Insights measures"),
@@ -181,7 +182,7 @@ PLAN = [
     ("3 Configure workspace", "3.3", "Load the dictionary: roles (organisational units), IT systems and SAP objects from the dictionary sheets", "Dictionary › Import (Excel) [verify template]", "Modeler lead", "S2 (W5)", "Dictionary entries"),
     ("3 Configure workspace", "3.4", "Configure modeling conventions checks matching the 'Conventions' sheet (naming, mandatory attributes, lanes, size)", "Setup › Modeling conventions [verify label]", "Process architect", "S2 (W5)", "Convention checks active"),
     ("3 Configure workspace", "3.5", "Load SAP reference content for S/4HANA Utilities / customer service (e.g. from SAP Signavio Process Navigator) into 90 SAP Reference for fit-to-standard comparison", "Process Navigator › open in Process Manager [verify entitlement]", "Process architect", "S2 (W5)", "Reference models"),
-    ("4 Import and complete models", "4.1", "Import the 89 BPMN files, one BPD folder at a time; check that pools, lanes and flows render", "Explorer › target folder › Import › BPMN 2.0 XML", "Modelers", "S2 (W5)", "89 L4 models in Signavio"),
+    ("4 Import and complete models", "4.1", "Import the 91 BPMN files (89 processes + proposals 1.8, 1.9), one BPD folder at a time; check that pools, lanes and flows render", "Explorer › target folder › Import › BPMN 2.0 XML", "Modelers", "S2 (W5)", "89 L4 models in Signavio"),
     ("4 Import and complete models", "4.2", "Link lanes to dictionary roles and systems; link tasks to dictionary SAP objects", "Editor › element › Attributes › dictionary link", "Modelers", "S2–S3", "Linked models"),
     ("4 Import and complete models", "4.3", "Fill diagram attributes (process ID, BPD, owner, fit, developments, legacy, release) – values in the 'Hierarchy' sheet", "Editor › diagram attributes", "Modelers", "S2–S3", "Attributes complete"),
     ("4 Import and complete models", "4.4", "Add decisions and exception paths agreed in the BPD workshops (gateways, BPEM / case tasks); generated models are the happy path", "Editor", "Modelers with BPD leads", "S2–S5 (BPD workshops)", "Workshop-confirmed models"),
@@ -309,7 +310,7 @@ PM_TIMING = ("Design steps PM1–PM2 during PI 3 (test) so the event logs are re
 
 # ================================================================== 4 workbook
 hier = [(i["g"]["l1"], i["g"]["bpd"], i["g"]["title"], i["a"]["id"], i["a"]["name"], i["p"]["id"], i["p"]["name"], B.FIT.get(i["p"]["fit"], i["p"]["fit"]), i["p"]["dev"], i["p"]["legacy"],
-         i["g"]["owner"], i["g"]["coowner"], f"PI {i['g']['wave']}", i["steps"], i["hum"], i["sys"], " | ".join(i["lanes"]), i["file"], i["path"].replace("\\", " / "), "Draft") for i in INV]
+         i["g"]["owner"], i["g"]["coowner"], f"PI {i['g']['wave']}", i["steps"], i["hum"], i["sys"], " | ".join(i["lanes"]), i["file"], i["path"].replace("\\", " / "), "Proposal" if i["p"].get("proposal") else "Draft") for i in INV]
 xlsx(os.path.join(OUT, f"NNWW_Signavio_Process_Architecture_{VER}.xlsx"), [
     ("Hierarchy L1-L4", ["L1 value chain", "L2 BPD", "L2 title", "L3 area", "L3 name", "L4 process ID", "L4 process", "Fit to standard", "Developments", "Legacy reference",
                          "Process owner", "Co-owner", "Release", "Steps", "User tasks", "System tasks", "Lanes", "BPMN file", "Signavio folder", "Model status"], hier),
@@ -330,7 +331,7 @@ D = BrandedDoc("NNWW | SAP Signavio Implementation Guide", f"Nammiai | SAP Signa
 D.title("SAP Signavio Implementation Guide", "Process models for every NNWW business process and step-by-step rollout of SAP Signavio",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  SAP Service Cloud V2 and AMI tracks")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), ("v1.1", "11 December 2026", "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team"), ("v1.2", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints (2.1, 2.2, 2.4, 2.5) and the new BPD-09 Agent Desktop, Channels and Contact Center (1.1–1.7, 11.1, 11.2); models moved to the two BPD folders; proposals 1.8 and 1.9 are modelled only after NNWW agrees", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), ("v1.1", "11 December 2026", "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team"), ("v1.2", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints (2.1, 2.2, 2.4, 2.5) and the new BPD-09 Agent Desktop, Channels and Contact Center (1.1–1.7, 11.1, 11.2); models moved to the two BPD folders; proposals 1.8 SMS intake (SC-I07) and 1.9 contact count completeness (SC-I08) added as models with status Proposal (91 models)", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("Sources: NNWW BPD drafts v0.1 (SCv2 BPD-01 to BPD-09, AMI-BPD-01 to AMI-BPD-05), CDD drafts v0.1, BPD catalogues, sprint and workshop plans. "
        "SAP Signavio menu names are given as orientation and marked [verify label] where they depend on the tenant release or edition; NNWW decisions are marked [confirm].")
 
@@ -344,7 +345,7 @@ D.bullet("Generated models describe the main ('happy') path; decisions and excep
 
 D.h("2. SAP Signavio components for NNWW")
 D.table(["Component", "What it does", "NNWW use", "Phase"], [
-    ("SAP Signavio Process Manager", "Web modeler for BPMN 2.0, value chains, dictionary, attributes, revisions", "Model and maintain the 89 L4 processes and the L1–L3 landscape", "1"),
+    ("SAP Signavio Process Manager", "Web modeler for BPMN 2.0, value chains, dictionary, attributes, revisions", "Model and maintain the 89 L4 processes (+ 2 proposals) and the L1–L3 landscape", "1"),
     ("SAP Signavio Collaboration Hub", "Read-only portal for published models with search and comments", "Every NNWW employee finds 'how we work' and comments on models", "1"),
     ("SAP Signavio Process Governance", "Workflows for review, approval and publication", "Process-owner approval aligned with BPD sign-off", "1"),
     ("SAP Signavio Process Intelligence", "Process mining on event logs from SAP and other systems", "Measure move-in, collections, meter-to-bill and AMI command KPIs", "2"),
@@ -453,7 +454,7 @@ K.title_slide("SAP Signavio for NNWW", f"{len(INV)} process models and a step-by
 K.cards("Why SAP Signavio", [("One process truth", ["Every BPD process as a BPMN model", "Same steps, roles and SAP objects as the signed BPDs"]),
                               ("Governed change", ["Review and approval by process owners", "Only approved versions published"]),
                               ("Measured", ["Process mining on S/4HANA data after go-live", "KPIs per process"])], "Purpose")
-K.table_slides("SAP Signavio components", ["Component", "NNWW use", "Phase"], [("Process Manager", "Model and maintain 89 L4 processes and the landscape", "1"),
+K.table_slides("SAP Signavio components", ["Component", "NNWW use", "Phase"], [("Process Manager", "Model and maintain 89 L4 processes (+ 2 proposals) and the landscape", "1"),
               ("Collaboration Hub", "Publish 'how we work' to every employee; comments", "1"), ("Process Governance", "Review and approval workflow aligned with BPD sign-off", "1"),
               ("Process Navigator", "SAP reference content for fit-to-standard [verify]", "1"), ("Process Intelligence", "Process mining on S/4HANA / SCv2 data", "2"),
               ("Process Insights", "S/4HANA performance indicators [verify]", "2")], [2.4, 7.5, 0.8], eyebrow="Scope", size=13, row_h=0.55)

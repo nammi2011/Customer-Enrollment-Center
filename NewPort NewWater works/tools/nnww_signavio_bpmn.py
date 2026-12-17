@@ -41,6 +41,10 @@ def architecture():
             for pid in ch[4]:
                 pr = S["PROC"][pid]
                 procs.append(dict(id=pid, name=pr[1], fit=pr[2], desc=pr[3], dev=pr[4], legacy=pr[5], sap=S["SAP_OBJ"].get(pid, ""), steps=EN.steps(x[0], pid)))
+            if x[0] == "BPD-09" and c == "CS-06":   # proposals 1.8 (SC-I07) and 1.9 (SC-I08) – model status Proposal
+                for pid, pr in B9.PROC_PROPOSALS.items():
+                    procs.append(dict(id=pid, name=pr[1], fit=pr[2], desc=pr[3], dev=pr[4], legacy=pr[5], sap=B9.SAP_OBJ_PROPOSALS[pid],
+                                      steps=EN.steps(x[0], pid), proposal=True))
             areas.append(dict(id=c, name=ch[1], desc=ch[3], procs=procs))
         out.append(dict(l1="Customer Service and Engagement", track="SCv2", bpd=x[0], title=x[1], owner=x[3], coowner=x[4], wave=x[5], areas=areas))
     import nnww_ami_master as M
