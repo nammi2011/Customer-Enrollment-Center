@@ -12,7 +12,7 @@ FDD_V11 = ("D3", "D4", "D5", "D6", "D7", "D8", "G10", "G11", "G12")
 
 
 def fdd_ver(g):
-    return "v1.1" if g in FDD_V11 else "v1.0"
+    return "v1.2" if g == "G10" else "v1.1" if g in FDD_V11 else "v1.0"
 
 
 def fdd_name(g):
@@ -73,7 +73,7 @@ REGISTER = [
     ("D6", "PromisePay plan status on the contract account", "S/4HANA → SvC", "Synchronous (response exit)", "Optional build", "BPD-05", "ZPAY", "Contract account opened", "Credit & Collections"),
     ("D7", "Letter request from the case", "SvC → S/4HANA", "Synchronous", "Optional build", "BPD-08", "ZADJ, ZHBL, ZCMP, ZBKF, ZPAY, ZMOV, ZWQL", "Request Letter", "Integration support"),
     ("D8", "Zoom Contact Center adapter", "Zoom ↔ SvC", "Browser events + API", "Build only if Zoom has no delivered adapter", "BPD-03", "all agent-created types", "Call events", "Contact-center administrator"),
-    ("G10", "USPS postal reference data", "USPS → S/4HANA", "Monthly file", "Option A: S/4HANA data task; option B: SAP Data Quality Management", "BPD-01", "ZACC", "Monthly job; address change", "Master data"),
+    ("G10", "USPS postal reference data", "USPS → S/4HANA", "Monthly file", "Option A: S/4HANA data task; option B: SAP standard integration with SAP Data Quality Management; option C: HERE Maps, no integration", "BPD-01", "ZACC", "Monthly job; address change", "Master data"),
     ("G11", "Secure card-payment page", "SvC → gateway → S/4HANA", "Hosted page", "Optional build", "BPD-05", "ZPAY", "Take card payment", "Finance"),
     ("G12", "External business alerts A01–A08", "SvC → S/4HANA", "Synchronous", "S/4HANA function module + delivered iFlow", "BPD-03", "–", "Agent Desktop, premise, contract account, move wizard", "Integration support"),
 ]
@@ -100,8 +100,8 @@ DECISIONS = [
     ("IN-06", "How Cityworks receives the SvC case ID (through the S/4HANA order reference or entered by the agent).", "BPD-06", "Before the D5 build"),
     ("IN-07", "Target system for main-break work orders: Cityworks or S/4HANA.", "BPD-06", "BPD-06 workshop"),
     ("IN-08", "AMI ping and reconnect: BPD-06 describes them as standard functions, but they work only when the S/4HANA programme delivers the AMI services. Switch on or leave out at go-live.", "BPD-06", "BPD-06 workshop"),
-    ("IN-09", "Address check: BPD-01 process 3.2 describes a live USPS call with suggestions (option B); the decision on file is option A (postal data in S/4HANA, no suggestions).", "BPD-01", "BPD-01 workshop"),
-    ("IN-10", "An address rejected by S/4HANA after replication is not shown to the agent at once. Agree who corrects it and how the agent is told.", "BPD-01", "BPD-01 workshop"),
+    ("IN-09", "Address check: choose the option. The decision on file is option A (postal data in S/4HANA, no suggestions); BPD-01 process 3.2 describes a live check with suggestions (option B). Option B is now an SAP standard integration with DQM, and option C (HERE Maps) is new. See the G10 design v1.2.", "BPD-01", "BPD-01 workshop"),
+    ("IN-10", "An address rejected by S/4HANA after replication is not shown to the agent at once. Agree who corrects it and how the agent is told. Options B and C reduce these cases for addresses typed by agents.", "BPD-01", "BPD-01 workshop"),
     ("IN-11", "Letter list: 13 or 16 letters, and which correspondence type each one uses.", "BPD-08", "Before the D3 / D7 build"),
     ("IN-12", "Letter request: the inventory names an external hook, the Configuration Guide a custom service. This design uses the custom service.", "BPD-08", "Design"),
     ("IN-13", "Zoom connector option and whether recording and transcript are licensed.", "City IT / BPD-03", "Before the D8 decision"),

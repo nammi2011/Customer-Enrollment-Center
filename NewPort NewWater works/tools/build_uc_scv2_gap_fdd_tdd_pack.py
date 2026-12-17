@@ -310,8 +310,8 @@ G["G10"] = dict(
     exc=[("Rejected address", "Message to the agent"), ("Load failure", "Job log; previous data kept")],
     accept=[("AT-01", "Valid address", "Accepted"), ("AT-02", "Invalid ZIP", "Rejected with message"), ("AT-03", "Monthly delta load", "New ZIPs available")],
     assume=["Option A chosen unless DQM is licensed"],
-    arch="Option A: USPS files → S/4HANA regional-structure load (initial + monthly delta) → postal check in business-partner address maintenance. Option B: S/4HANA / Integration Suite → SAP Data Quality Management address cleansing on BTP",
-    objects=[("Load program (option A)", "ZCS_USPS_REGIO_LOAD", "Loads cities and postal codes into the regional structure"), ("Job", "ZCS_USPS_MONTHLY", "Monthly delta"), ("DQM configuration (option B)", "Address cleanse profile", "BTP")],
+    arch="Option A: USPS files → S/4HANA regional-structure load (initial + monthly delta) → postal check in business-partner address maintenance. Option B: Service Cloud V2 → Integration Suite (SAP standard package) → SAP Data Quality Management on BTP. Option C: HERE Maps in Service Cloud V2",
+    objects=[("Load program (option A)", "ZCS_USPS_REGIO_LOAD", "Loads cities and postal codes into the regional structure"), ("Job", "ZCS_USPS_MONTHLY", "Monthly delta"), ("Integration package (option B)", "SAP Sales Cloud and SAP Service Cloud Version 2 Integration with SAP DQM", "SAP standard; two integration flows")],
     logic=["Read USPS file", "Insert / update cities, postal codes and streets in the regional structure", "Activate postal-code check for the US"],
     mapping=[("USPS city / state / ZIP", "Regional structure city / region / postal code", "—")],
     config=["Country-specific checks for US addresses", "Regional-structure activation"],
@@ -477,10 +477,11 @@ def doc_for(g):
 
 
 ONLY = sys.argv[1:]  # e.g. "G12" – rebuild only these; the other v1.0 documents are kept as issued
-names = {g: (doc_for(g) if (not ONLY or g in ONLY) else IN.fdd_name(g)) for g in G}
+# G10 v1.2 has its own script: build_uc_scv2_g10_design_v12.py
+names = {g: (doc_for(g) if g != "G10" and (not ONLY or g in ONLY) else IN.fdd_name(g)) for g in G}
 
 # index
-D = BrandedDoc("Utility Client  |  SCv2 Gap Designs – FDD / TDD Index", f"v1.2  |  {DATE}")
+D = BrandedDoc("Utility Client  |  SCv2 Gap Designs – FDD / TDD Index", f"v1.3  |  {DATE}")
 D.title("Gap Designs – Functional and Technical Design Index", "Developments still required after the standard-feature replacement, with their FDD / TDD documents",
         "Utility Client – S/4HANA Migration Project, Service Cloud V2 scope")
 D.body("Standard replacements are in the Standard Feature Replacement Guide v1.0. This pack covers only what standard cannot: D1–D3 and G10 option A are S/4HANA work "
@@ -490,10 +491,11 @@ D.table(["ID", "Development", "Where", "Needed?", "Effort (d)", "Document"], [[g
 D.body("Object names are proposals in the customer namespace; confirm released SAP APIs and enhancement spots for S/4HANA 2025 and the Service Cloud V2 release in Discover.")
 D.body("v1.1 (11 December 2026): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide 5.0.0J / 5.0.0JA), replacing the earlier SC-E03. D1–D9, G10–G12 are the master development list; earlier SC IDs are reconciled in the Development Register v1.0.")
 D.body("v1.2 (11 December 2026): the integration builds D3–D8 and G10–G12 are issued as v1.1 on the latest BPD details. D1, D2 and D9 are unchanged (v1.0).")
-ipath = os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Index_v1.2.docx")
+D.body("v1.3 (16 December 2026): G10 is issued as v1.2. Option B uses SAP's standard integration with SAP Data Quality Management (5–7 instead of 8–12 person-days), and option C (HERE Maps) is new. The other designs are unchanged.")
+ipath = os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Index_v1.3.docx")
 D.save(ipath); CA.alias_docx(ipath)
 
-xlsx(os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Objects_v1.2.xlsx"), [
+xlsx(os.path.join(OUTDIR, "Utility_Client_SCv2_Gap_Designs_Objects_v1.3.xlsx"), [
     ("Requirements", ["Gap", "ID", "Requirement", "Priority"], [[g, *x] for g in G for x in G[g]["req"]]),
     ("Objects", ["Gap", "Object type", "Name", "Purpose"], [[g, *x] for g in G for x in G[g]["objects"]]),
     ("Acceptance tests", ["Gap", "ID", "Scenario", "Expected"], [[g, *x] for g in G for x in G[g]["accept"]]),

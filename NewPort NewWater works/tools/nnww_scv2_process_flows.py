@@ -22,7 +22,7 @@ FLOWS = {
     "2.4": [("C", "Complains or compliments"), ("A", "Complaint case type with category"), ("A", "Investigation steps; response drafted"), ("A", "Approval of formal response"), ("A", "Letter requested (S/4 correspondence D3; from case D7 optional)")],
     "2.5": [("S", "Event: BPEM, AMI alert, instalment deactivated"), ("I", "Event flow maps to timeline / ZBPM case (D4)"), ("A", "Case created once, routed to queue"), ("A", "Agent follows up with customer")],
     "3.1": [("A", "Creates / changes customer, contacts, relationships"), ("I", "BP replication (DRF 986_3)"), ("S", "Business partner updated (CVI)"), ("S", "Utilities data on account (ISU_C4C_V2_BP_UTIL_DATA)"), ("A", "Customer Hub shows S/4 data")],
-    "3.2": [("A", "Enters or changes address"), ("I", "S/4 checks USPS postal data (G10)"), ("A", "Standardised address confirmed"), ("S", "Address replicated to BP / premise")],
+    "3.2": [("A", "Enters or changes address"), ("I", "Option B: SAP DQM checks the address"), ("A", "Option B: confirms the proposal"), ("S", "Replicated; option A: S/4 checks USPS data")],
     "3.3": [("A", "Opens contract account"), ("A", "Changes invoice delivery / fixed address"), ("S", "Contract account updated (isu_c4c_v2 CA services)"), ("A", "New CA created inside move / transfer wizard")],
     "3.4": [("C", "Requests ACH / direct debit"), ("A", "Bank Data tab: add bank details (masked)"), ("S", "Bank data and incoming payment method on CA"), ("A", "Confirmation to customer")],
     "3.5": [("A", "Locks tab on contract account"), ("S", "isu_c4c_v2_locks reads CA / contract locks"), ("A", "Authorised role sets / removes lock with reason"), ("S", "Lock active for dunning / billing")],

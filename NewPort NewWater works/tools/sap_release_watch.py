@@ -14,7 +14,7 @@ from release_watch_content import BUILDS, COMING, KEYS, NOTES, REVIEWED
 
 ROOT = os.path.dirname(HERE)
 LATEST = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs")
-XLSX = os.path.join(LATEST, "NNWW_SCv2_Release_Watch_v1.0.xlsx")
+XLSX = os.path.join(LATEST, "NNWW_SCv2_Release_Watch_v1.1.xlsx")
 SNAP = os.path.join(HERE, "data", "sap_release_watch_snapshot.json")
 TODAY = dt.date.today().isoformat()
 LO = "23ec04ee830846958605622f27ff5c3d"

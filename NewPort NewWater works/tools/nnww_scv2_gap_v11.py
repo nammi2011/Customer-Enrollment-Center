@@ -215,7 +215,8 @@ def apply(G):
 
     G["G10"].update(
         req=[("G10-R01", "Addresses changed in SvC are checked against USPS postal data before they are used in S/4HANA", "Must"), ("G10-R02", "CRM USPS tables retired", "Must"),
-             ("G10-R03", "The agent sees a corrected address to accept", "Could (option B only)")],
+             ("G10-R03", "The agent sees a corrected address to accept", "Could (option B)"),
+             ("G10-R04", "Addresses from the portal, other interfaces and the migration are checked (new, to confirm in BPD-01)", "To confirm (option A only)")],
         steps=[("CSR", "Changes the address on the customer", "SvC"), ("System", "Change replicated to the S/4HANA business partner; postal check against the reference data", "S/4HANA"),
                ("System", "Rejected change: message in error; S/4HANA keeps the old address", "Integration monitoring"), ("Agreed owner", "Corrects the address with the customer", "SvC")],
         rules=[("BR-01", "City, ZIP and ZIP+4 must exist in the reference data", "BPD-01"), ("BR-02", "PO-box and floor / unit rules as today", "BPD-01"),
@@ -223,7 +224,8 @@ def apply(G):
         ui=[("Customer address", "Standard SvC maintenance. Option A: no suggestion and no immediate message. Option B: suggested address")],
         exc=[("Rejected address", "Message in error in message monitoring; correction by the agreed owner"), ("Load failure", "Job log; previous data kept")],
         accept=[("AT-01", "Valid address", "Accepted; same address in both systems"), ("AT-02", "Invalid ZIP", "Rejected in S/4HANA; visible in monitoring; corrected by the agreed owner"),
-                ("AT-03", "Monthly update", "New ZIP codes available")],
+                ("AT-03", "Monthly update", "New ZIP codes available"), ("AT-04", "Wrong ZIP or misspelled street on a customer (option B)", "Corrected address offered before saving"),
+                ("AT-05", "New mailing address in move-in (option B)", "Validation screen opens after Next"), ("AT-06", "Address accepted by DQM, then replicated (options A and B)", "S/4HANA does not reject it")],
         assume=["Option A (postal data in S/4HANA) is the decision on file. BPD-01 process 3.2 still describes a live USPS check with suggestions, which is option B (decision IN-09)",
                 "Option B needs the SAP Data Quality Management licence, which is not on the Bill of Materials"])
 

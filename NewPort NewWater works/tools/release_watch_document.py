@@ -6,7 +6,7 @@ from nnww_docx_style import BrandedDoc
 from release_watch_content import BUILDS, NOTES, REVIEWED
 from sap_release_watch import LATEST, VIEWER, coming, evidence, find, status
 
-DOCX = os.path.join(LATEST, "NNWW_SCv2_Release_Watch_v1.0.docx")
+DOCX = os.path.join(LATEST, "NNWW_SCv2_Release_Watch_v1.1.docx")
 ROADMAP = "https://roadmaps.sap.com/board?PRODUCT=73554900100800003962"
 GUIDE = "https://help.sap.com/doc/d9de5d759fb64bd1b4820c800d444233/CSS_SHIP/en-US/1d694609610047e7ab1109f062f4c27a.pdf"
 SCOPE = "https://help.sap.com/doc/3e63f0f4a521411a9b926b0ce5abc7b1/CSS_SHIP/en-US/CX_NG_CSS_FSD_SHIP_1.pdf"
@@ -23,15 +23,16 @@ def document(s):
         raise SystemExit("The Word document exists already and was not changed. Raise the version in DOCX first.")
     n, cm = len(s["entries"]), coming(s)
     auto = [c for c in cm if c[1] == "Switched on by SAP"]
-    d = BrandedDoc("NNWW – SAP Service Cloud V2 Release Watch", "Version 1.0  |  15 December 2026")
+    d = BrandedDoc("NNWW – SAP Service Cloud V2 Release Watch", "Version 1.1  |  16 December 2026")
     d.title("SAP Service Cloud V2 Release Watch", "What SAP is changing, and what to check before each development",
-            "Newport News Waterworks  |  Version 1.0  |  15 December 2026")
+            "Newport News Waterworks  |  Version 1.1  |  16 December 2026")
     d.body("Before a development, follow section 2 and read the line of your build in section 3. "
-           "The full SAP list is in the workbook NNWW_SCv2_Release_Watch_v1.0.xlsx.")
+           "The full SAP list is in the workbook NNWW_SCv2_Release_Watch_v1.1.xlsx. "
+           "Version 1.1 (16 December 2026) updates the result for G10; the SAP list is the one of 15 December 2026.")
 
     d.h("1. In short")
     for a, b in (
-            ("G10 (address check) needs a new decision.", "SAP now delivers an integration with SAP Data Quality Management, and an address check with HERE Maps. Our option B was planned as a custom integration."),
+            ("G10 (address check) needs a new decision.", "SAP now delivers an integration with SAP Data Quality Management, and an address check with HERE Maps. The G10 design v1.2 compares the options. The BPD-01 workshop decides."),
             ("D9 and G14 may not be needed.", "Standard approval and the standard mailing address step now cover much of what we planned. Test them first."),
             ("D6, D7 and G11 can be simpler.", "SAP added mashup buttons on the contract account and custom action buttons."),
             ("Two open points are answered.", "Custom timeline events work on standard entities (D4). Imported e-mails can keep their original date (migration)."),

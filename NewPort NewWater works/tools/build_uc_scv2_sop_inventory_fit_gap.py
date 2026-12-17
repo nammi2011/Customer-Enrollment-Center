@@ -127,8 +127,8 @@ INV = [
 
 # ---------------------------------------------------------------- gaps: two SOP-driven gaps added to D1–D9
 EXTRA = {
-    "G10": ("G10", "USPS address validation and postal reference data", "SC-I05", "S/4HANA regional structure or SAP Data Quality Management (BTP)", "Required (option A) / optional (option B)",
-            "Option A is an S/4HANA data task; option B (DQM) is a licence not on the Bill of Materials and a Track 3 integration needing agreement", "3–5 (A) / 8–12 (B)"),
+    "G10": ("G10", "USPS address validation and postal reference data", "SC-I05", "S/4HANA regional structure (A), SAP Data Quality Management on BTP (B) or HERE Maps (C)", "Required (option A) / optional (options B, C)",
+            "Option A is an S/4HANA data task; option B (DQM) is an SAP standard integration; its licence is not on the Bill of Materials and it needs agreement (Track 3); option C (HERE Maps) is configuration", "3–5 (A) / 5–7 (B) / 1–2 (C)"),
     "G11": ("G11", "Embedded secure card-payment page for agents", "SC-F01", "Payment-gateway hosted page as SvC mashup + gateway → S/4HANA payment interface", "Optional",
             SOW_T3, "8–12"),
 }
@@ -267,7 +267,7 @@ DETAIL = {
        ("Option B – SAP Data Quality Management", "DQM address-cleansing service on BTP called from S/4HANA address checks or from Integration Suite; full USPS validation with suggestions. Needs a licence (not on the Bill of Materials) and agreement as a Track 3 integration"),
        ("Error handling", "Rejected address returns an error to the agent; nightly report of addresses failing the check"),
        ("Test", "Valid, invalid and PO-box addresses; monthly delta load"),
-       ("Effort / open points", "Option A 3–5, option B 8–12 person-days. Open: DQM licence decision")]),
+       ("Effort / open points", "Option A 3–5, option B 5–7, option C 1–2 person-days. Open: choice of the option (IN-09), DQM licence")]),
  "G11": dict(
   fun=[("Business need", "Agents take a card payment on the phone without card data entering SvC or S/4HANA (PCI DSS)."),
        ("Future process", "Agent opens the secure payment page from the contract account → customer details pre-filled (no card data) → card entered in the gateway page (or by IVR DTMF) → gateway posts the payment to S/4HANA → payment visible in SvC."),

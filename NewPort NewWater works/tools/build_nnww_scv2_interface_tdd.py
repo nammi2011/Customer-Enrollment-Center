@@ -334,7 +334,7 @@ TD = {
                ("Extension field Address Validated", "SCv2", "Flag"), ("BAS external check set-up + ZSC_I05_ADDR_CHECK", "S/4", "Call to iFlow"),
                ("ZSC_I05_REVALIDATE", "S/4 report", "Nightly re-validation of unvalidated addresses")],
     unit=[("UT-I05-01", "Valid / corrected / invalid samples", "Correct status mapping"), ("UT-I05-02", "Provider timeout", "UNAVAILABLE within [3] s"), ("UT-I05-03", "S/4 BAS call", "Result shown in address dialog")],
-    open=["Validation provider and licence", "Whether monthly USPS table loads (#176–#205) are retired completely", "SCv2 external-hook timeout confirmed"],
+    open=["Which address check: S/4HANA postal data (A), SAP DQM with licence (B) or HERE Maps (C)", "Whether monthly USPS table loads (#176–#205) are retired completely", "What the agent does when DQM is not available or does not know the address (option B)"],
 ),
 "SC-I06": dict(
     pattern="API-led synchronous integration for the SEW portal: API Management exposes the SEW API; Cloud Integration calls the same S/4 move and budget-billing services (and NNWW rules SC-E01 / SC-E02) as SCv2; business errors additionally raise an SCv2 case asynchronously using the SC-I04 pattern.",
