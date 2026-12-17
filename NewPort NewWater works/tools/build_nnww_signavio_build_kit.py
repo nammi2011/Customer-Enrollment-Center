@@ -23,7 +23,7 @@ SIG = os.path.join(os.path.dirname(HERE), "Solution Design", "Signavio")
 OUT = os.path.join(SIG, "04 Build Kit")
 FIG = os.path.join(OUT, "figures")
 os.makedirs(FIG, exist_ok=True)
-VER, DATE = "v1.0", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.1", datetime.date.today().strftime("%d %B %Y")
 A = T.A
 FOLDER = {"SCv2": "01 Customer Service and Engagement", "AMI": "02 Meter to Cash – AMI"}
 safe = lambda t, n=60: (lambda s: s[:s.rfind(" ", 0, n)] if len(s) > n else s)(re.sub(r'[\\/:*?"<>|]', "-", re.sub(r"\s*\(.*$", "", t)).strip()).rstrip(" ,;-–")
@@ -249,7 +249,7 @@ STEPS = {  # click-by-click steps per diagram type – shared by the Word guide 
           "Generate the diagram; QuickModel creates the BPMN with lanes per responsible role.",
           "Open the generated BPMN, add gateways and exception paths, link lanes to ORG-01, then save."],
     'value_chain': ["Home › Create › Value Chain; create VC-00 NNWW Process Landscape with the two chevrons and the supporting box (sheet '3 Value chains').",
-          "Create VC-01 with the eight BPD chevrons in order BPD-01 to BPD-08 and the process areas as functions below each chevron; VC-02 the same for the five AMI BPDs.",
+          "Create VC-01 with the nine BPD chevrons in order BPD-01 to BPD-09 and the process areas as functions below each chevron; VC-02 the same for the five AMI BPDs.",
           "Link each chevron: in VC-00 to VC-01 / VC-02; in VC-01 / VC-02 to the BPD group on the track navigation map or to the first BPMN model of the BPD [verify link types].",
           "Link each function to the first BPMN model of its process area; add the owner attribute; save and approve."],
     'journey': ["Home › Create › Journey Model; name it 'JM-1 Start water service'; save in 06 Customer Journeys.",
@@ -258,7 +258,7 @@ STEPS = {  # click-by-click steps per diagram type – shared by the Word guide 
           "Link each stage to the BPMN models in 'Linked processes' [verify link option].",
           "Repeat for JM-2 to JM-6; review with Customer Service before approval."],
     'nav': ["Home › Create › Navigation Map; create NAV-00 NNWW Process Home with the groups and tiles in sheet '4 Navigation maps'.",
-          "Create NAV-01 Customer Service and Engagement (8 BPD groups, 59 process tiles) and NAV-02 Meter to Cash – AMI (5 groups, 30 tiles).",
+          "Create NAV-01 Customer Service and Engagement (9 BPD groups, 59 process tiles) and NAV-02 Meter to Cash – AMI (5 groups, 30 tiles).",
           "Link each tile to its target diagram (value chain, navigation map, journey, organisation chart, DMN decision or BPMN model) [verify link types].",
           "Set NAV-00 as the Collaboration Hub entry page [verify setting]; publish all three after approval."],
     'checks': ["Every BPMN lane links to an ORG-01 role or an IT system entry",
@@ -272,7 +272,7 @@ D = BrandedDoc("NNWW | SAP Signavio Build Guide", f"Nammiai | SAP Signavio Build
 D.title("SAP Signavio Build Guide", "Creating the NNWW diagrams in the Signavio workspace: BPMN, QuickModel, Value Chain, Navigation Map, Organisation Chart and Journey Model",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  workspace SVGBS")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [(VER, DATE, "First issue", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue", "Nammiai Solution Team"), (VER, DATE, "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("Every diagram in this guide is created from the Create menu on the SAP Signavio home page (Create › BPMN, QuickModel, Value Chain, Navigation Map, Organisation Chart, "
        "Journey Model). Labels can differ slightly by release; where a step depends on the release it is marked [verify]. Content comes from the build kit workbooks in this folder.")
 D.h("1. What to build and in which order")

@@ -23,7 +23,7 @@ ROOT = os.path.dirname(HERE)
 OUT = os.environ.get("NNWW_SIGNAVIO_OUT") or os.path.join(ROOT, "Solution Design", "Signavio")  # env: build outside OneDrive, then copy
 MOD, PRE, FIG = os.path.join(OUT, "01 BPMN Models"), os.path.join(OUT, "02 Model Previews"), os.path.join(OUT, "figures")
 DATE = datetime.date.today().strftime("%d %B %Y")
-VER = "v1.1"
+VER = "v1.2"
 
 A = B.architecture()
 PROCS = [(g, a, p) for g in A for a in g["areas"] for p in a["procs"]]
@@ -92,7 +92,7 @@ def value_chain(path):
             ax.add_patch(Polygon(pts, closed=True, facecolor="#E8F4EC" if i % 2 == 0 else "#D7EBDD", edgecolor="#1B8A4C", lw=1))
             n = sum(len(a["procs"]) for a in g["areas"])
             import textwrap
-            ax.text(x + w / 2 + 0.05, y + 0.45, f"{g['bpd']}\n" + "\n".join(textwrap.wrap(g["title"], 22 if tr == "SCv2" else 30)) + f"\n{n} processes", ha="center", va="center", fontsize=6.6, color="#1C1F1D")
+            ax.text(x + w / 2 + 0.05, y + 0.45, f"{g['bpd']}\n" + "\n".join(textwrap.wrap(g["title"], (17 if len(gs) > 8 else 22) if tr == "SCv2" else 30)) + f"\n{n} processes", ha="center", va="center", fontsize=6.3 if len(gs) > 8 else 6.6, color="#1C1F1D")
     ax.text(0.2, 0.55, "L3 = process area (e.g. CS-01, A1) · L4 = one BPMN model per process (89) · L5 (optional) = work instructions / SAP transaction steps linked from tasks",
             fontsize=8, color="#4A5550")
     fig.savefig(path, bbox_inches="tight", facecolor="white")
@@ -124,7 +124,7 @@ SYS_DESC = {"SAP Service Cloud V2": "Front office: interactions, cases, guided p
 ATTRS = [  # name, applies to, type, values / source, purpose
     ("NNWW process ID", "Diagram", "Text", "e.g. 4.1, A3.2 (from BPD)", "Unique key; used by SAP Cloud ALM, test scripts and Process Intelligence"),
     ("Process level", "Diagram", "List", "L1 value chain, L2 BPD, L3 process area, L4 process, L5 work instruction", "Navigation in the landscape"),
-    ("BPD reference", "Diagram", "List", "BPD-01 … BPD-08, AMI-BPD-01 … AMI-BPD-05", "Traceability to the signed business process document"),
+    ("BPD reference", "Diagram", "List", "BPD-01 … BPD-09, AMI-BPD-01 … AMI-BPD-05", "Traceability to the signed business process document"),
     ("Process area", "Diagram", "Text", "CS-01 … / A1 … A5", "L3 grouping"),
     ("Process owner", "Diagram", "Dictionary (role / person)", "BPD approver, e.g. Customer Service, Metering & AMI", "Approver in the governance workflow"),
     ("Co-owner", "Diagram", "Dictionary (role / person)", "BPD co-approver", "Second approver where the BPD names one"),
@@ -330,15 +330,15 @@ D = BrandedDoc("NNWW | SAP Signavio Implementation Guide", f"Nammiai | SAP Signa
 D.title("SAP Signavio Implementation Guide", "Process models for every NNWW business process and step-by-step rollout of SAP Signavio",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  SAP Service Cloud V2 and AMI tracks")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), (VER, DATE, "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
-D.body("Sources: NNWW BPD drafts v0.1 (SCv2 BPD-01 to BPD-08, AMI-BPD-01 to AMI-BPD-05), CDD drafts v0.1, BPD catalogues, sprint and workshop plans. "
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), ("v1.1", "11 December 2026", "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team"), ("v1.2", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints (2.1, 2.2, 2.4, 2.5) and the new BPD-09 Agent Desktop, Channels and Contact Center (1.1–1.7, 11.1, 11.2); models moved to the two BPD folders; proposals 1.8 and 1.9 are modelled only after NNWW agrees", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.body("Sources: NNWW BPD drafts v0.1 (SCv2 BPD-01 to BPD-09, AMI-BPD-01 to AMI-BPD-05), CDD drafts v0.1, BPD catalogues, sprint and workshop plans. "
        "SAP Signavio menu names are given as orientation and marked [verify label] where they depend on the tenant release or edition; NNWW decisions are marked [confirm].")
 
 D.h("1. Purpose and scope")
 D.body(f"NNWW wants to document and govern its business processes in SAP Signavio. This guide delivers the starting content – {len(INV)} BPMN 2.0 process models, one for every "
        f"process in the {sum(1 for g in A if g['track'] == 'SCv2')} SCv2 and {sum(1 for g in A if g['track'] == 'AMI')} AMI business process documents (BPDs) – and a step-by-step plan to set up SAP Signavio, "
        "import and complete the models, run review and approval, publish them to the organisation and connect them to SAP Cloud ALM and process mining.")
-D.bullet("Scope: all L4 processes of BPD-01 to BPD-08 (customer service on SAP Service Cloud V2 with S/4HANA Utilities) and AMI-BPD-01 to AMI-BPD-05 (Sentryx AMI with S/4HANA Utilities)", "In scope")
+D.bullet("Scope: all L4 processes of BPD-01 to BPD-09 (customer service on SAP Service Cloud V2 with S/4HANA Utilities) and AMI-BPD-01 to AMI-BPD-05 (Sentryx AMI with S/4HANA Utilities)", "In scope")
 D.bullet("Models generated from the BPD process-step tables, so the swimlanes, steps and SAP objects match the signed documents", "Single source")
 D.bullet("Generated models describe the main ('happy') path; decisions and exception paths are added in Signavio during the BPD workshops (step 4.4)", "Limitation")
 

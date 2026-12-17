@@ -260,14 +260,14 @@ TOPICS = [
     T("T1", "Business Process Management",
       ["Business process management (BPM) is the discipline of designing, running, measuring and improving an organisation's processes as a managed asset, with named owners, "
        "agreed standards and a regular improvement cycle. SAP Signavio is the tool set; BPM is the way of working that makes the tool useful.",
-       "For NNWW, BPM turns the 13 business process documents into living processes: each has an owner, a model in Signavio, KPIs from process mining and a review cycle, "
+       "For NNWW, BPM turns the 14 business process documents into living processes: each has an owner, a model in Signavio, KPIs from process mining and a review cycle, "
        "so the design signed in PI 0 stays true after go-live."],
       ["Process architecture: value chain → BPD → process area → process (L1–L4)", "Process ownership and governance roles", "BPM lifecycle: design, implement, run, monitor, improve",
        "Standards: modeling conventions, attributes, dictionary", "Measurement: KPIs and process mining", "Continuous improvement backlog"],
-      ["The 13 BPD approvers become NNWW process owners for their L2 area", "A small BPM centre of excellence (process architect, Signavio admin, modelers) runs the standards",
+      ["The 14 BPD approvers become NNWW process owners for their L2 area", "A small BPM centre of excellence (process architect, Signavio admin, modelers) runs the standards",
        "Every change after go-live follows the model-first change process", "Monthly KPI review per BPD feeds the improvement backlog"],
       [("1.1", "Confirm the BPM operating model: process owners per BPD, process architect, Signavio admin, modelers, reviewers", "—", "NNWW PMO + Nammiai", "S1"),
-       ("1.2", "Approve the process architecture L1–L4 (13 BPDs, 26 areas, 89 processes)", "Process landscape in Process Manager", "Process architect + owners", "S1"),
+       ("1.2", "Approve the process architecture L1–L4 (14 BPDs, 26 areas, 89 processes)", "Process landscape in Process Manager", "Process architect + owners", "S1"),
        ("1.3", "Agree BPM standards: conventions, attributes, dictionary, review cycles", "Workspace setup", "Process architect", "S1–S2"),
        ("1.4", "Set up the BPM calendar: BPD workshops (PI 0), model approval at M2, monthly KPI review after go-live, annual model review", "Process Governance", "PMO", "S2"),
        ("1.5", "Define the improvement backlog and how findings become changes (configuration, development, training, model update)", "Process Governance / Cloud ALM", "Process owners", "S5"),

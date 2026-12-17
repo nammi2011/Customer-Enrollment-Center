@@ -7,7 +7,7 @@
     <documentation>Case types, categories, guided flows and autoflow for: billing inquiry, high bill, payment arrangement, move request, field service request, water quality, leak / high usage, meter issue, backflow / LCRR, complaint / compliment, third-party jurisdiction
 Fit to standard: Configuration.
 SAP standard object / process: Case – case types, service catalog
-BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
+BPD: BPD-03 Case Management and Complaints · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
     <laneSet id="ls_P2_1">
       <lane id="lane_P2_1_0" name="CSR">
         <flowNodeRef>P2_1_start</flowNodeRef>

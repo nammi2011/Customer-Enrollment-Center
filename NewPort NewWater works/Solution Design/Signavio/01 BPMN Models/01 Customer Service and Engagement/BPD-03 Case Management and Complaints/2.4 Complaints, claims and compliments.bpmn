@@ -7,7 +7,7 @@
     <documentation>Complaint case type with approval step; follow-up letter requested from the case
 Fit to standard: Configuration. Development / extension: D3, D7. Replaces legacy objects: #315, #318.
 SAP standard object / process: Case (complaint) + approval
-BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-13 Handle Complaints, Claims and Compliments · Owner: Customer Service</documentation>
+BPD: BPD-03 Case Management and Complaints · Process area: CS-13 Handle Complaints, Claims and Compliments · Owner: Customer Service</documentation>
     <laneSet id="ls_P2_4">
       <lane id="lane_P2_4_0" name="Customer">
         <flowNodeRef>P2_4_start</flowNodeRef>

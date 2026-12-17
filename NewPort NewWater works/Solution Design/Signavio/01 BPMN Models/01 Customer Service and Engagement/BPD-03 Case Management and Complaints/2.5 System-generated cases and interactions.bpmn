@@ -7,7 +7,7 @@
     <documentation>S/4 events → Integration Suite → SCv2 case / interaction APIs
 Fit to standard: Extension. Development / extension: D4, D5. Replaces legacy objects: #211, #222.
 SAP standard object / process: Case / interaction API from S/4 events
-BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
+BPD: BPD-03 Case Management and Complaints · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
     <laneSet id="ls_P2_5">
       <lane id="lane_P2_5_0" name="IT support">
         <flowNodeRef>P2_5_t5</flowNodeRef>

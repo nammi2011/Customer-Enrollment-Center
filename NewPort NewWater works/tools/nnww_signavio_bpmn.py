@@ -32,7 +32,8 @@ def architecture():
     """List of L2 groups: dict(l1, bpd, title, owner, coowner, wave, areas=[dict(id, name, desc, procs=[dict(...)])])."""
     S = _load_scv2()
     out = []
-    for x in S["CONS"]:
+    import nnww_bpd09 as B9  # BPD Catalogue v2.0: BPD-03 split into BPD-03 and BPD-09
+    for x in B9.cons9(S["CONS"]):
         areas = []
         for c in x[2]:
             ch = S["BYID"][c]

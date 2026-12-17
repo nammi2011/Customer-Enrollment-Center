@@ -7,7 +7,7 @@
     <documentation>Queues, SLA profiles, autoflow notifications, approvals
 Fit to standard: Configuration.
 SAP standard object / process: Case – service levels, routing, autoflow
-BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
+BPD: BPD-03 Case Management and Complaints · Process area: CS-07 Manage Cases (framework) · Owner: Customer Service</documentation>
     <laneSet id="ls_P2_2">
       <lane id="lane_P2_2_0" name="Back office">
         <flowNodeRef>P2_2_t3</flowNodeRef>

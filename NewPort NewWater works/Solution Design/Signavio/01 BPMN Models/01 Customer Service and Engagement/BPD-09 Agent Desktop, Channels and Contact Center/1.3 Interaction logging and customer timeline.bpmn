@@ -7,7 +7,7 @@
     <documentation>Interactions auto-logged from phone, e-mail and chat; unified timeline
 Fit to standard: Standard. Replaces legacy objects: #223, #224, #227, #228.
 SAP standard object / process: Interactions and timeline
-BPD: BPD-03 Customer Interaction and Case Management · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
+BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
     <laneSet id="ls_P1_3">
       <lane id="lane_P1_3_0" name="CSR">
         <flowNodeRef>P1_3_t2</flowNodeRef>
