@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS creates a case</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sms">
+<header>
+  <h1>SMS creates a case</h1>
+  <p class="note" id="mode">This page is not SAP, and no real SMS is sent. It shows how an SMS becomes a case without an agent. All customers are fictitious.</p>
+  <label id="typebox" hidden>Case type in SAP <select id="type"></select></label>
+</header>
+<section class="panel"><h2>1. Customer phone</h2>
+  <label>Test case <select id="test"></select></label>
+  <p class="note" id="expect"></p>
+  <label>Phone number <input id="from" inputmode="tel" autocomplete="off"></label>
+  <ul id="lines" aria-live="polite"></ul>
+  <label>Message <textarea id="body" rows="3" maxlength="1600"></textarea></label>
+  <div class="buttons"><button id="send" class="go">Send SMS</button><button id="again" disabled>Send the last SMS twice</button></div>
+  <label class="check"><input type="checkbox" id="down"> Service Cloud V2 does not answer</label>
+  <p id="warn" role="alert"></p>
+</section>
+<section class="panel"><h2>2. SMS service</h2>
+  <p class="note" id="idle">Send an SMS to see the steps.</p>
+  <ol id="steps" aria-live="polite"></ol>
+</section>
+<section class="panel"><h2>3. Service Cloud V2</h2>
+  <p class="note" id="nocase">No case yet.</p>
+  <div id="cases" aria-live="polite"></div>
+</section>
+<script src="events.js"></script>
+<script src="sms-service.js"></script>
+<script src="sms.js"></script>
+</body>
+</html>

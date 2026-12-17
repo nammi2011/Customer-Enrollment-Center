@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dummy phone adapter</title>
+<title>Dummy contact center adapter</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="adapter">
 <header>
-  <h1>Test phone</h1>
+  <h1>Test contact center</h1>
   <label class="status">Agent <select id="agent"><option>Available</option><option>Away</option></select></label>
 </header>
 <p id="link" class="note" role="status"></p>
+
+<label>Channel <select id="channel"></select></label>
 
 <section id="callbox" aria-live="polite">
   <p id="state">No call</p>
@@ -19,23 +21,36 @@
   <p id="timer"></p>
   <div class="buttons">
     <button id="ring" class="go">Ring</button>
+    <button id="outbound">Agent writes first</button>
     <button id="answer" class="go">Answer</button>
     <button id="transfer">Transfer</button>
     <button id="hangup" class="stop">Hang up</button>
   </div>
   <p id="warn" role="alert"></p>
+  <div id="talk" hidden>
+    <ol id="lines" aria-live="polite"></ol>
+    <label>Message <input id="text" autocomplete="off" placeholder="Empty: a sample text is used"></label>
+    <div class="buttons small">
+      <button id="say">Send as agent</button>
+      <button id="reply">Send as customer</button>
+      <button id="update">Update transcript</button>
+    </div>
+  </div>
 </section>
 
 <section>
   <label>Test case <select id="scenario"></select></label>
   <p id="expect" class="note"></p>
-  <label>Caller number <input id="number" autocomplete="off" inputmode="tel"></label>
-  <label class="check"><input type="checkbox" id="fix" checked> Send number with + and country code</label>
-  <label class="check"><input type="checkbox" id="record" checked> Send a recording ID at the end</label>
+  <label data-for="number">Customer number <input id="number" autocomplete="off" inputmode="tel"></label>
+  <label data-for="email">Customer email <input id="email" autocomplete="off" inputmode="email"></label>
+  <label data-for="subject">Subject <input id="subject" autocomplete="off"></label>
+  <label data-for="first">First message <input id="first" autocomplete="off"></label>
+  <label class="check" data-for="number"><input type="checkbox" id="fix" checked> Send number with + and country code</label>
+  <label class="check" data-for="phone"><input type="checkbox" id="record" checked> Send a recording ID at the end</label>
 </section>
 
 <details id="ivrbox">
-  <summary>IVR data</summary>
+  <summary>Data from IVR or bot</summary>
   <label>Business partner (CustomerID) <input id="CustomerID" autocomplete="off"></label>
   <label>Contract account (Custom_1) <input id="Custom_1" autocomplete="off"></label>
   <label>Reason (Custom_2) <select id="Custom_2"><option value="">None</option><option>BILLING</option><option>PAYMENT</option><option>MOVE</option><option>OUTAGE</option><option>LEAK</option><option>OTHER</option></select></label>
@@ -52,11 +67,15 @@
     <option value="json-payload">JSON text inside "payload"</option>
     <option value="object">JavaScript object</option>
   </select></label>
-  <p class="note">Numbers of your test customers. They are saved in this browser only.</p>
-  <label>One customer has it <input id="n-known" inputmode="tel"></label>
-  <label>Several customers have it <input id="n-shared" inputmode="tel"></label>
-  <label>No customer has it <input id="n-unknown" inputmode="tel"></label>
-  <label>Contract account for IVR tests <input id="n-account"></label>
+  <p class="note">Numbers and emails of your test customers. They are saved in this browser only.</p>
+  <label>Number: one customer has it <input id="n-known" inputmode="tel"></label>
+  <label>Number: several customers have it <input id="n-shared" inputmode="tel"></label>
+  <label>Number: no customer has it <input id="n-unknown" inputmode="tel"></label>
+  <label>Email: one customer has it <input id="m-known" inputmode="email"></label>
+  <label>Email: several customers have it <input id="m-shared" inputmode="email"></label>
+  <label>Email: no customer has it <input id="m-unknown" inputmode="email"></label>
+  <label>Email of the service team <input id="m-team" inputmode="email"></label>
+  <label>Contract account for IVR and bot tests <input id="n-account"></label>
 </details>
 
 <details open>
@@ -64,7 +83,7 @@
   <div class="buttons small"><button id="copy">Copy</button><button id="clear">Clear</button></div>
   <ol id="log"></ol>
 </details>
-<footer>For test tenants only. No real calls are made.</footer>
+<footer>For test tenants only. No real calls are made and no real messages are sent.</footer>
 <script src="events.js"></script>
 <script src="adapter.js"></script>
 </body>

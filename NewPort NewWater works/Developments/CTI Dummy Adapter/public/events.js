@@ -16,21 +16,40 @@
 
   const IVR = ["CustomerID", "Custom_1", "Custom_2", "Custom_3", "Custom_4"];
 
-  // step: NOTIFY, ACCEPT, TRANSFER or END
-  function buildEvent(step, call) {
-    const e = {
-      Type: "CALL",
-      EventType: step === "END" ? "UPDATEACTIVITY" : call.outbound ? "OUTBOUND" : "INBOUND",
-      Action: step,
-    };
-    if (call.number) e.ANI = call.number;
-    e.ExternalReferenceID = call.id;
-    if (step === "TRANSFER") e.ExternalOriginalReferenceID = call.id;
-    if (step === "END") {
-      if (call.recordingId) e.RecordingId = call.recordingId;
+  // Type and ChannelId as in the SAP guide. "by" is the value that identifies the customer.
+  const CHANNELS = {
+    phone: { name: "Phone", type: "CALL", by: "number" },
+    chat: { name: "Chat", type: "CHAT", by: "email" },
+    sms: { name: "SMS", type: "MESSAGE", by: "number" },
+    whatsapp: { name: "WhatsApp", type: "MESSAGE", by: "number", channelId: "whatsapp" },
+    messenger: { name: "Facebook Messenger", type: "MESSAGE", by: "number", channelId: "messenger" },
+    instagram: { name: "Instagram", type: "MESSAGE", by: "number", channelId: "instagram" },
+    email: { name: "Email", type: "EMAIL", by: "email" },
+  };
+
+  // SAP accepts plain text only: one line for each message, "sender : text".
+  const transcript = (lines) => (lines || []).map((l) => `${l.from} : ${l.text}`).join("\n");
+
+  // step: NOTIFY, ACCEPT, TRANSFER, END, or UPDATE (transcript during a chat, sent without Action)
+  function buildEvent(step, c) {
+    const ch = CHANNELS[c.channel || "phone"], closing = step === "END" || step === "UPDATE";
+    const e = { Type: ch.type, EventType: closing ? "UPDATEACTIVITY" : c.outbound ? "OUTBOUND" : "INBOUND" };
+    if (step !== "UPDATE") e.Action = step;
+    if (ch.by === "email") { if (c.email) e.Email = c.email; }
+    else if (c.number && !(closing && ch.type === "MESSAGE")) e.ANI = c.number;
+    if (!closing && ch.channelId) { e.Subject = c.subject; e.Transcript = c.text; }
+    else if (!closing && ch.type === "MESSAGE") e.Text = c.text;
+    if (ch.type === "EMAIL") e.Subject = c.subject;
+    e.ExternalReferenceID = c.id;
+    if (step === "TRANSFER") e.ExternalOriginalReferenceID = c.id;
+    if (ch.type === "EMAIL") e.ToAddress = encodeURIComponent(c.to || ""); // SAP sample: support%40...
+    if (closing) {
+      if (c.recordingId) e.RecordingId = c.recordingId;
+      if (c.lines && c.lines.length) e.Transcript = transcript(c.lines);
     } else {
-      for (const k of IVR) if (call.ivr && call.ivr[k]) e[k] = call.ivr[k];
+      for (const k of IVR) if (c.ivr && c.ivr[k]) e[k] = c.ivr[k];
     }
+    if (ch.channelId) e.ChannelId = ch.channelId;
     return e;
   }
 
@@ -59,6 +78,6 @@
 
   const trusted = (origin, own) => origin === own || /^https:\/\/([a-z0-9-]+\.)+cloud\.sap$/i.test(origin);
 
-  const api = { toE164, buildEvent, encode, readRequest, trusted };
+  const api = { CHANNELS, toE164, buildEvent, encode, readRequest, trusted };
   if (typeof module !== "undefined") module.exports = api; else root.CtiEvents = api;
 })(globalThis);

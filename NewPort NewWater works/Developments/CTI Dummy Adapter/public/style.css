@@ -24,6 +24,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 #state { font-weight: 600; } #who { font-size: 20px; font-variant-numeric: tabular-nums; }
 #who:empty, #timer:empty, #warn:empty { display: none; }
 .buttons { display: flex; flex-wrap: wrap; gap: 8px; } .buttons.small button { padding: 2px 10px; }
+button:disabled, select:disabled { opacity: .55; cursor: default; }
+#talk { display: grid; gap: 8px; }
+#lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 220px; overflow-y: auto; }
+#lines li { max-width: 85%; padding: 6px 10px; border-radius: 8px; overflow-wrap: anywhere; }
+#lines .customer { background: #fff; border: 1px solid #bfd8c8; justify-self: start; }
+#lines .agent { background: #0f5132; color: #fff; justify-self: end; }
+pre { margin: 4px 0 0; font: 13px/1.4 "Segoe UI", Arial, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 details > label, details > p, details > div { margin-top: 8px; }
 #log { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -40,3 +47,14 @@ footer { font-size: 12px; color: #42564b; }
 #notice { background: #fdf0d9; }
 .linkbtn { border: 0; padding: 0; background: none; color: #0f5132; text-decoration: underline; font-weight: 400; }
 @media (max-width: 760px) { .sim { grid-template-columns: 1fr; } .sim iframe { border-left: 0; border-top: 1px solid #bfd8c8; height: 620px; position: static; } }
+
+textarea { font: inherit; color: inherit; border: 1px solid #7d9488; border-radius: 6px; padding: 6px 10px; resize: vertical; }
+textarea:focus-visible { outline: 2px solid #1b8a4c; outline-offset: 2px; }
+.sms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 20px; align-items: start; }
+.sms header { grid-column: 1 / -1; display: grid; gap: 6px; }
+.sms label { display: grid; gap: 2px; } .sms .check { display: flex; gap: 8px; align-items: center; }
+#steps, #steps ul, .texts { margin: 0; padding: 0 0 0 18px; } #steps { list-style: none; padding: 0; display: grid; gap: 12px; }
+#cases { display: grid; gap: 12px; } #cases article { border-top: 1px solid #bfd8c8; padding-top: 10px; display: grid; gap: 6px; justify-items: start; }
+#cases h3 { margin: 0; font-size: 14px; } #cases dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; } #cases dt { color: #42564b; } #cases dd { margin: 0; overflow-wrap: anywhere; }
+.texts li { overflow-wrap: anywhere; }
+@media (max-width: 860px) { .sms { grid-template-columns: 1fr; } }

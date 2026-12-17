@@ -29,3 +29,26 @@ test("trusted addresses", () => {
   assert.ok(trusted("https://my1000001.us1.test.crm.cloud.sap", "http://localhost:8080"));
   for (const o of ["https://evil.com", "https://cloud.sap.evil.com", "http://a.cloud.sap", "https://evilcloud.sap"]) assert.ok(!trusted(o, "http://localhost:8080"), o);
 });
+test("chat", () => {
+  const c = { channel: "chat", id: "C1", email: "a@example.com", lines: [{ from: "a@example.com", text: "Hi" }, { from: "service@example.com", text: "Hello" }] };
+  assert.deepEqual(buildEvent("NOTIFY", c), { Type: "CHAT", EventType: "INBOUND", Action: "NOTIFY", Email: "a@example.com", ExternalReferenceID: "C1" });
+  const t = "a@example.com : Hi\nservice@example.com : Hello";
+  assert.deepEqual(buildEvent("END", c), { Type: "CHAT", EventType: "UPDATEACTIVITY", Action: "END", Email: "a@example.com", ExternalReferenceID: "C1", Transcript: t });
+  assert.deepEqual(buildEvent("UPDATE", c), { Type: "CHAT", EventType: "UPDATEACTIVITY", Email: "a@example.com", ExternalReferenceID: "C1", Transcript: t });
+});
+test("SMS", () => {
+  const c = { channel: "sms", id: "S1", number: "+17575550123", text: "Hi", lines: [{ from: "+17575550123", text: "Hi" }] };
+  assert.deepEqual(buildEvent("ACCEPT", c), { Type: "MESSAGE", EventType: "INBOUND", Action: "ACCEPT", ANI: "+17575550123", Text: "Hi", ExternalReferenceID: "S1" });
+  assert.deepEqual(buildEvent("END", c), { Type: "MESSAGE", EventType: "UPDATEACTIVITY", Action: "END", ExternalReferenceID: "S1", Transcript: "+17575550123 : Hi" });
+});
+test("messaging apps", () => {
+  for (const channel of ["whatsapp", "messenger", "instagram"]) {
+    const c = { channel, id: "W1", number: "+17575550123", subject: "Bill", text: "Hi", lines: [{ from: "+17575550123", text: "Hi" }] };
+    assert.deepEqual(buildEvent("NOTIFY", c), { Type: "MESSAGE", EventType: "INBOUND", Action: "NOTIFY", ANI: "+17575550123", Subject: "Bill", Transcript: "Hi", ExternalReferenceID: "W1", ChannelId: channel });
+    assert.deepEqual(buildEvent("END", c), { Type: "MESSAGE", EventType: "UPDATEACTIVITY", Action: "END", ExternalReferenceID: "W1", Transcript: "+17575550123 : Hi", ChannelId: channel });
+  }
+});
+test("email", () => {
+  const c = { channel: "email", id: "E1", email: "a@example.com", subject: "Bill", to: "service@example.com" };
+  assert.deepEqual(buildEvent("ACCEPT", c), { Type: "EMAIL", EventType: "INBOUND", Action: "ACCEPT", Email: "a@example.com", Subject: "Bill", ExternalReferenceID: "E1", ToAddress: "service%40example.com" });
+});

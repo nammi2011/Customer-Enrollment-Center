@@ -1,8 +1,8 @@
 {
   "name": "cti-dummy-adapter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Dummy phone adapter to test the caller screen in SAP Service Cloud V2. For test tenants only.",
+  "description": "Dummy contact center adapter for SAP Service Cloud V2, and SMS to case. For test tenants only.",
   "scripts": { "start": "node server.js", "test": "node --test" },
   "engines": { "node": ">=20" }
 }
