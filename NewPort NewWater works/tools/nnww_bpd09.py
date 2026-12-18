@@ -180,7 +180,7 @@ AD_ACTIVITIES = [
 ]
 AD_SEARCH = [
     ("Agent Desktop search bar (Search tab)", "Entities offered in the tenant: Accounts, Contacts, Individual Customers, Registered Products, Cases, Contract Accounts, Employees, Suppliers, Supplier Contacts (and more in the list). Search by name, ID, phone, e-mail or address; Accept opens the Customer Hub",
-     "Adaptation: Agent Desktop > User Menu > Start Adaptation > hover the search bar > Edit > Section Items (Show Hidden Items) to hide or show entities. Save it in a page layout assigned to a business role to differ by role. NNWW: hide Registered Products, Employees, Suppliers, Supplier Contacts for Z_CSR"),
+     "Adaptation: Agent Desktop > User Menu > Start Adaptation > hover the search bar > Edit > Section Items (Show Hidden Items). This changes the main layout, so it applies to all users (Solution Guide 9.1). NNWW: hide Registered Products, Employees, Suppliers, Supplier Contacts, Installed Bases for everyone. A different list per role is [to test] – see 'How to restrict the search items' below"),
     ("Contract account and premise (Utilities add-on)", "Enter the contract account ID or premise ID; the agent confirms the customer of that account or premise (Solution Guide 34.9)",
      "Standard with the Utilities add-on; no setting. Main search for NNWW, because customers quote the account number"),
     ("Automatic caller identification", "On accepting a call: one match opens the Customer Hub, several matches show a list, no match opens the search",
@@ -214,8 +214,8 @@ AD_ROLE_CONTROL = [
      "Same screen: Read Access / Write Access column, then Restriction Rule"),
     ("Apps list", "UI access: the apps of a service give the left navigation and work centers; switch an app off to remove the screen while keeping the service",
      "Same role > App List (switch per app)"),
-    ("Page layouts and assignment rules", "A different Agent Desktop for a group: hidden search entities, Create entries, sections, fields. The page layout wins over the main layout",
-     "All Settings > Extensibility > Page Layouts; assignment rule by business role; changes made in adaptation with the page layout selected"),
+    ("Page layouts and assignment rules", "A different screen for a group: hidden fields, sections, tabs and buttons, filters, mashups. Where a page layout and the main layout change the same control, the page layout wins. Search entities and Create entries per layout are [to test]",
+     "All Settings > Extensibility > Page Layouts; Extensibility > Assignment Rules (business role); see 'Page layouts by role' below"),
     ("Role-based field attributes", "Fields hidden, read-only or mandatory per role (for example the contact reason mandatory for Z_CSR)",
      "Extensibility > dynamic property rules > Role-Based Attributes"),
     ("Role-based code list restrictions", "Which values a role may choose (for example case types or contact reasons per team)",
@@ -242,6 +242,69 @@ AD_QUESTIONS = [
     "Is a meter-number search (S/4 utilities object finder) needed on the Agent Desktop?",
     "Which roles may create service orders from the Agent Desktop – CSRs or only dispatch and metering?",
     "Should the Agent Desktop differ by team (page layouts per business role) or be the same for all roles?",
+    "Page layouts: four team layouts (front office, billing and collections, field and metering, specialists) or one front-office and one back-office layout?",
+    "Do supervisors need Employees in the search to reassign work, or is the owner field enough?",
+    "Do billing, field and specialist teams need Contacts or Contract Accounts in the search (not in the current role proposal)?",
+]
+
+# ------------------------------------------------------------------ restricting search items and page layouts by role (verified against Solution Guide, 17 Dec 2026)
+AD_RESTRICT_INTRO = ("Search items can be limited at four levels. Start with the role (what the user may use at all), then the main layout (what nobody "
+                     "needs), and only then page layouts (what one team does not need). A page layout hides or shows screen elements only; it never "
+                     "grants or removes access.")
+AD_RESTRICT = [
+    ("1. Business services and apps of the role", "Without the service the user has no access to the entity; apps give the screens and the left navigation (SG 13.2.1). If a user has two roles, the more permissive one wins",
+     "Users and Control > Roles > business role > Business Services / App List. Whether a missing service also removes the entity from the Agent Desktop search and Create list is [to test] (AD-6, AD-7)"),
+    ("2. Read and write access, restriction rules", "Which records are found (Myself, My Org Unit, Specific Org Unit, territory, sales data) and whether the user may create or change them. Does not change which entities are listed",
+     "Same role > Business Services > Read Access / Write Access > Restriction Rule (SG 13.2.1)"),
+    ("3. Main layout adaptation", "Hides an entity in the search bar for ALL users. Start Adaptation changes only the main layout (SG 9.1)",
+     "Agent Desktop > User Menu > Start Adaptation > hover the search bar > Edit > Section Items > Show Hidden Items > untick > Apply > End Session (SG 11.13.2.4.1). SAP documents this dialog for adding custom services; hiding standard entities is [to test]"),
+    ("4. Page layout for a team", "A different search list or Create list for one team. Documented per layout: fields, sections, tabs, buttons (layout conditions), filters, mashups, pins (SG 11.3–11.5)",
+     "Extensibility > Page Layouts + Assignment Rules. How a specific layout is opened for adaptation, and whether search entities and Create entries can differ per layout, are not documented – [to test] before building team layouts"),
+]
+AD_RESTRICT_STEPS = [
+    "Remove what a role must not use: delete the business service or switch off its app in the business role (level 1). Sign out and in, then check the search list with a test user.",
+    "Hide what nobody uses: open Agent Desktop > User Menu > Start Adaptation. Hover over the search bar and select Edit. In Section Items select Show Hidden Items, untick Registered Products, Employees, Suppliers, Supplier Contacts and Installed Bases, change the order if needed (Contract Accounts and Individual Customers first), select Apply, then End Session.",
+    "Check the result with Sign In as Another User: the administrator sees the same layout and role behaviour as that user (SG 13.1.6.1).",
+    "Only if a team needs a different list: create the page layout, assign it by business role, and test whether the search list can be changed for that layout (see 'Page layouts by role').",
+    "Also align the other searches: Caller Identification Configuration (which entities the phone number is matched against) and Global Search (Search Admin Settings, Filter Configuration).",
+]
+AD_LAYOUTS = [
+    ("PL_FRONT_OFFICE", "Z_CSR, Z_CSR_SENIOR, Z_SUPERVISOR", "Individual Customers, Accounts, Contacts, Contract Accounts*, Premises*, Cases",
+     "Individual Customer, Account, Contact, Case, move-in / move-out / transfer, payment", "Customer Hub: contract accounts with amount due, premises, open cases, timeline. Side panel: Interaction Log, Knowledge, Live Activity Center"),
+    ("PL_BILLING_COLLECTIONS", "Z_BILLING, Z_COLLECTIONS", "Individual Customers, Accounts, Contract Accounts*, Cases",
+     "Case; payment (Z_COLLECTIONS, from its role)", "Customer Hub: balance, payments, payment plans, billing and collections cases; premise and sales sections hidden. Customer data read-only (write access)"),
+    ("PL_FIELD_METERING", "Z_METERING, Z_FIELD_DISPATCH", "Individual Customers, Accounts, Premises*, Cases, Service Orders",
+     "Case, Service Order", "Customer Hub: premise, meter and installation from S/4, service orders and field cases; financial and sales sections hidden"),
+    ("PL_SPECIALIST", "Z_WATER_QUALITY, Z_CROSS_CONNECTION, Z_NEW_SERVICE", "Individual Customers, Accounts, Premises*, Cases",
+     "Case; Individual Customer (Z_NEW_SERVICE, from its write access)", "Customer Hub: premise and the team's own cases (ZWQL, ZBKF, ZNSV); financial and sales sections hidden"),
+    ("Main layout (no page layout)", "Z_ADMIN, Z_INTEGRATION_ADMIN, any user without a rule", "Everything the role allows, minus the global hides",
+     "Everything the role allows, minus the global hides", "Standard. Holds the global hides for all users: Registered Products, Employees, Suppliers, Supplier Contacts, Installed Bases; Create without Registered Product, Functional Locations, Installed Base, Utilities Sales Contract"),
+]
+AD_LAYOUT_FIELDS = [
+    ("PL_FRONT_OFFICE", "Sales fields and tabs on accounts hidden; owner and reassignment fields shown (editing by write access)",
+     "Contact reason mandatory for Z_CSR, Z_CSR_SENIOR, Z_SUPERVISOR (role-based attributes; AD-12, KBA 3573613). Case types: all except ZBPM for Z_CSR / Z_CSR_SENIOR, all for Z_SUPERVISOR"),
+    ("PL_BILLING_COLLECTIONS", "Case form with adjustment (amount, reason) and disconnection-hold fields; premise and field-work fields hidden",
+     "Case types: Z_BILLING ZHBL, ZADJ, ZBIL; Z_COLLECTIONS ZPAY, ZCOL, ZTPJ. ZADJ amount and reason required (field attribute rule on case type)"),
+    ("PL_FIELD_METERING", "Case form with premise and field fields; service order form simplified",
+     "Case types: Z_METERING ZMTR, ZFLD; Z_FIELD_DISPATCH ZFLD, ZINC. Premise required for ZFLD, ZMTR, ZINC (field attribute rule on case type)"),
+    ("PL_SPECIALIST", "Case form with premise, regulatory flag and sample or test fields",
+     "Case types: Z_WATER_QUALITY ZWQL, Z_CROSS_CONNECTION ZBKF, Z_NEW_SERVICE ZNSV. Premise required for ZWQL, ZNSV"),
+]
+AD_LAYOUT_RULES = [
+    "One assignment rule per layout: condition business role = each role of the layout, one condition group per role (groups are OR, conditions in a group are AND). Assign with Assign Rules on the Page Layouts screen (SG 11.5).",
+    "A user gets exactly one page layout: the matching layout that is highest in the Page Layouts list (drag and drop to change the order). Layouts are never merged. Order: PL_FRONT_OFFICE, PL_BILLING_COLLECTIONS, PL_FIELD_METERING, PL_SPECIALIST (SG 11.5).",
+    "Access is different: with two roles the user gets the more permissive access of both (SG 13.2.1), but the screen of one layout only. Avoid two back-office roles for one user, or add a user-specific rule on a layout at the top of the list.",
+    "Field rules are not part of a layout: field attributes (required, read-only, hidden) apply to the entity in every layout; role-based attributes apply per role; case types per role come from one role-based code list restriction that lists all roles together (at most two restrictions per field; SG 11.3, 11.7.1).",
+    "Transport: page layouts and adaptations go with the Extensibility service, assignment rules with the Assignment Rules service. Business roles can be transported, but not their user assignments and not Specific Employee / Org Unit restriction rules. Roles must exist in the target with the same ID, name and description before the rules are imported. New page layouts cannot be created in the target after the initial load (SG 56).",
+    "Fallback if team-specific search or Create lists cannot be set per layout: global hides in the main layout plus access per role, and one PL_BACK_OFFICE for all back-office roles (Configuration Guide 2.4.2, decision AD-D3).",
+]
+AD_LAYOUT_TOTEST = [
+    "Can a specific page layout be opened in adaptation, and can its Agent Desktop search list and Create list differ from the main layout?",
+    "Can the Section Items dialog hide standard entities, not only add custom services?",
+    "Do business services, apps and write access remove entities from the Agent Desktop search and the Create list (AD-6, AD-7)?",
+    "Are Contract Accounts and Premises (Utilities add-on) offered as search entities, and does Accept open the Customer Hub from them? (* in the table)",
+    "Can Customer Hub sections, the 'What would you like to do?' buttons and the side-panel order differ per layout?",
+    "When do users see a changed layout or rule (sign out and in)? Which user gets which layout with two roles (AD-8)?",
 ]
 
 # ------------------------------------------------------------------ CTI chapter (business rules to agree; technical design in D8 / CTI guide)

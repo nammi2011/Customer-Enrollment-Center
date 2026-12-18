@@ -128,7 +128,7 @@ SPEC = {
                   ("0.2", "Aligned with Configuration Guide v1.4 and the development master list (inside BPD-03 v0.2)", "11 December 2026", "Nammiai"),
                   ("0.3", "Issued as a separate BPD (BPD Catalogue v2.0): chapters CS-06, CS-19 and CS-21 from BPD-03, new CTI chapter with 10 business rules, "
                           "proposals 1.8 (SC-I07) and 1.9 (SC-I08); backlog, workshops and questions as in Workshop Pack v1.5, SAFe Backlog v1.2 and "
-                          "Questionnaires v1.4; Configuration Guide v1.6", DATE, "Nammiai"),
+                          "Questionnaires v1.4; Configuration Guide v1.6; Agent Desktop front-office activities, how to restrict the search items and page layouts by role", DATE, "Nammiai"),
                   ("0.4", "[NNWW review comments incorporated]", "[Date]", "[Author]"), ("1.0", "[Final – approved]", "[Date]", "[Author]")],
         terms=[("ACD", "Automatic call distribution (Zoom queues and skills)"), ("ANI", "Automatic number identification – the caller's phone number"),
                ("CTI", "Computer telephony integration (Zoom Contact Center in the SCv2 Live Activity Center)")]),
@@ -264,6 +264,30 @@ def build(bid):
             set_widths(dr, (0.22, 0.40, 0.38))
             dr.p("Proposed role set-up (roles from the Security, Roles and Identity Design; to confirm in workshop 3):", italic=True).paragraph_format.keep_with_next = True
             dr.table("frice", B9.AD_ROLE_MATRIX, header=["Business role", "Search entities", "Create entries", "Interactions"])
+            dr.h("How to restrict the search items", 3)
+            dr.p(B9.AD_RESTRICT_INTRO)
+            dr.table("exc", B9.AD_RESTRICT, header=["Level", "What it does", "Where and how (Solution Guide)"])
+            set_widths(dr, (0.22, 0.36, 0.42))
+            dr.p("Steps for NNWW:", italic=True).paragraph_format.keep_with_next = True
+            for t in B9.AD_RESTRICT_STEPS:
+                dr.bullet(t)
+            dr.h("Page layouts by role", 3)
+            dr.p("A page layout gives a group of users its own screen. It is assigned by business role with an assignment rule; users without a rule "
+                 "see the main layout. The proposal below keeps the search and Create entries of Configuration Guide 2.4.2 and splits its "
+                 "PL_BACK_OFFICE into three team layouts, because each team needs other customer information first. Entries marked * are [to test].")
+            dr.p("Proposed page layouts (to confirm in workshop 2):", italic=True).paragraph_format.keep_with_next = True
+            dr.table("frice", [(f"{a} – roles {b}", c, d, e) for a, b, c, d, e in B9.AD_LAYOUTS],
+                     header=["Page layout and business roles", "Search entities", "Create entries", "Customer Hub and side panel"])
+            set_widths(dr, (0.22, 0.24, 0.24, 0.30))
+            dr.p("Fields and values per layout – what the layout hides, and what comes from role rules valid in every layout:", italic=True).paragraph_format.keep_with_next = True
+            dr.table("exc", B9.AD_LAYOUT_FIELDS, header=["Page layout", "Hidden or shown by the layout", "From role rules (not the layout)"])
+            set_widths(dr, (0.20, 0.36, 0.44))
+            dr.p("Assignment rules and precedence:", italic=True).paragraph_format.keep_with_next = True
+            for t in B9.AD_LAYOUT_RULES:
+                dr.bullet(t)
+            dr.p("To test in the tenant before the layouts are built (Solution Guide does not confirm these):", italic=True).paragraph_format.keep_with_next = True
+            for t in B9.AD_LAYOUT_TOTEST:
+                dr.bullet(t)
             dr.h("Interaction Log and automatic interaction creation", 2)
             dr.p("An interaction is the record of one contact with the customer: channel, direction, customer, contact reason, notes and links to "
                  "cases. Supervisors count contacts from interactions, so every contact must have one. Most interactions are created "
