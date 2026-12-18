@@ -1,0 +1,350 @@
+[
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G10_FDD_TDD_v1.3.docx",
+  "id": "S0FP0",
+  "old": "v1.3  |  16 December 2026",
+  "new": "v1.3  |  18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-I05 USPS Address Validation v0.2.docx",
+  "id": "T0R7C1P0",
+  "old": "Draft v0.1 for functional review",
+  "new": "Draft v0.2 for functional review"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G10_FDD_TDD_v1.3.docx",
+  "id": "P36",
+  "old": "Option C needs configuration only. Without any option, addresses are checked only by the agent.",
+  "new": "Option B is configuration only. If DQM is not available (for example, the licence is not agreed), addresses are checked only by the agent."
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G10_FDD_TDD_v1.3.docx",
+  "id": "P42",
+  "old": "Options B and C send customer addresses to an address service.",
+  "new": "Option B sends customer addresses to SAP DQM."
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G10_FDD_TDD_v1.3.docx",
+  "id": "T5R4C2P0",
+  "old": "Replicates the address as in the base process",
+  "new": "Replicates the address to the S/4HANA business partner (standard replication)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_Gap_Designs_Index_v1.4.docx",
+  "id": "P9",
+  "old": "v1.4 (18 December 2026): Address validation confirmed: SAP Data Quality Management (DQM) through SAP's standard integration (G10 option B, configuration only). USPS / postal-file option A, HERE Maps and the open decision IN-09 removed from the to-be text; DQM licence, privacy approval and the exception rule stay open.",
+  "new": "v1.3 (16 December 2026): G10 is issued as v1.2. Option B uses SAP's standard integration with SAP Data Quality Management (5–7 instead of 8–12 person-days), and option C (HERE Maps) is new. The other designs are unchanged."
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_Gap_Designs_Index_v1.4.docx",
+  "id": "P10",
+  "old": "v1.3 (16 December 2026): G10 is issued as v1.2. Option B uses SAP's standard integration with SAP Data Quality Management (5–7 instead of 8–12 person-days), and option C (HERE Maps) is new. The other designs are unchanged.",
+  "new": "v1.4 (18 December 2026): Address validation confirmed: SAP Data Quality Management (DQM) through SAP's standard integration (G10 option B, configuration only). USPS / postal-file option A, HERE Maps and the open decision IN-09 removed from the to-be text; DQM licence, privacy approval and the exception rule stay open."
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Technical Designs/TDD SC-E07 Move Mailing - Forwarding Address Logic v1.1.docx",
+  "id": "T1R3C3P0",
+  "old": "[Author]",
+  "new": "Nammiai"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Technical Designs/TDD SC-I05 USPS Address Validation v1.1.docx",
+  "id": "T1R3C3P0",
+  "old": "[Author]",
+  "new": "Nammiai"
+ },
+ {
+  "file": "Solution Design/Service Cloud/WS Materials v1.4/Sprint 21 (W44–W45)/WS-S21-05 Mock 2 reconciliation review.pptx",
+  "id": "slide4.S5R2C0P0",
+  "old": "Addresses not USPS-standard",
+  "new": "Addresses not postal-standard"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Workshop Decks v1.1/2 Design/DW1 Development design review – S-4HANA-side builds.pptx",
+  "id": "slide12.S5R3C1P0",
+  "old": "System",
+  "new": "CSR"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Workshop Decks v1.1/1 Discover/FD1 Customer and account- business partner, addresses, contract account, payment methods, exte.pptx",
+  "id": "slide15.S5R3C1P0",
+  "old": "Still open: DQM licence and the exception rule",
+  "new": "Still open: DQM licence, City privacy approval, the exception rule and whether an unchecked address can be saved [to test]"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Solution_Document_v1.4.docx",
+  "id": "T0R1C1P0",
+  "old": "v1.4, 17 December 2026",
+  "new": "v1.4, 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Application Architecture/Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.5.docx",
+  "id": "T35R2C1P0",
+  "old": "v1.3",
+  "new": "v1.5"
+ },
+ {
+  "file": "Solution Design/Application Architecture/Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.5.docx",
+  "id": "T35R3C1P0",
+  "old": "15 December 2026",
+  "new": "18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_Application_Architecture_v1.1.docx",
+  "id": "T40R2C1P0",
+  "old": "v1.0",
+  "new": "v1.1"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_Application_Architecture_v1.1.docx",
+  "id": "T40R3C1P0",
+  "old": "03 December 2026",
+  "new": "18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.4.docx",
+  "id": "P23",
+  "old": "Bill of Materials Analysis v1.1",
+  "new": "Bill of Materials Analysis v1.2"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.4.docx",
+  "id": "P94",
+  "old": "Bill of Materials Analysis v1.1",
+  "new": "Bill of Materials Analysis v1.2"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.docx",
+  "id": "P7",
+  "old": "36 of the 59 processes run on standard SvC, the Utilities add-on, configuration or S/4HANA standard with no development. 16 are covered by a workaround",
+  "new": "37 of the 59 processes run on standard SvC, the Utilities add-on, configuration or S/4HANA standard with no development. 15 are covered by a workaround"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.docx",
+  "id": "P8",
+  "old": "4 turn out to be configuration or standard tools, 10 can be replaced by a workaround",
+  "new": "5 turn out to be configuration or standard tools, 9 can be replaced by a workaround"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.docx",
+  "id": "T5R5C1P0",
+  "old": "(Newport News, Hampton, HRSD)",
+  "new": "(the City, neighbouring cities and the regional sewer authority)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.xlsx",
+  "id": "Process fit!C25",
+  "old": "(Newport News, Hampton, HRSD)",
+  "new": "(the City, neighbouring cities and the regional sewer authority)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.xlsx",
+  "id": "Process fit!G3",
+  "old": "NNWW extension fields",
+  "new": "Utility Client extension fields"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.xlsx",
+  "id": "Process fit!C9",
+  "old": "(NNWW case types)",
+  "new": "(Utility Client case types)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.xlsx",
+  "id": "Developments!H4",
+  "old": "returning NNWW alerts",
+  "new": "returning Utility Client alerts"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_CRM_Process_Fit_No_Development_v1.1.xlsx",
+  "id": "Developments!H9",
+  "old": "NNWW extensibility",
+  "new": "Utility Client extensibility"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_SOP_Fit_No_Development_v1.1.xlsx",
+  "id": "SOP fit!I7",
+  "old": "NNWW extension fields",
+  "new": "Utility Client extension fields"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_SOP_Fit_No_Development_v1.1.docx",
+  "id": "T4R3C3P0",
+  "old": "Covered by workaround",
+  "new": "Standard / configuration"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Utility_Client_SCv2_SOP_Fit_No_Development_v1.1.docx",
+  "id": "P24",
+  "old": "Development = build, subject to agreement under the SOW. Full details for all 19 developments are in the CRM Process Fit without Development v1.0.",
+  "new": "Configuration = no development needed; Development = build, subject to agreement under the SOW. Full details for all 19 developments are in the CRM Process Fit without Development v1.1."
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.1.docx",
+  "id": "T22R11C2P0",
+  "old": "City Esri address locator (risk 13)",
+  "new": "Not needed: address type-ahead comes from SAP DQM through SAP's standard integration (G10 option B) (risk 13)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.1.docx",
+  "id": "P95",
+  "old": "Esri locator and Data Quality Management licence (IR17 / IR23)",
+  "new": "SAP Data Quality Management licence and the City's privacy approval for address validation (IR17 / IR23)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Integration_Design_v1.2.docx",
+  "id": "T0R1C1P0",
+  "old": "v1.2 – 16 December 2026",
+  "new": "v1.2 – 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Integration_Design_v1.2.docx",
+  "id": "S0FP0",
+  "old": "16 December 2026",
+  "new": "18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/CDD Drafts/CDD 08 Integration v0.4.docx",
+  "id": "T4R3C1P0",
+  "old": "until IN-09 is decided.; 18 December 2026",
+  "new": "until IN-09 is decided; 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Register_v1.4.docx",
+  "id": "T0R8C1P0",
+  "old": "Development Build Tracker v1.5 (xlsx)",
+  "new": "Development Build Tracker v1.6 (xlsx)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Development_Build_Plan_v1.1.docx",
+  "id": "S0FP0",
+  "old": "v1.1  |  26 September 2026",
+  "new": "v1.1  |  18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Development_Specifications_v1.1.docx",
+  "id": "S0FP0",
+  "old": "v1.1  |  26 September 2026",
+  "new": "v1.1  |  18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Technical_Design_Index_v1.1.docx",
+  "id": "S0FP0",
+  "old": "v1.1  |  26 September 2026",
+  "new": "v1.1  |  18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/UAT Test Scripts/UAT Test Scripts BPD-01 Customer and Account Master Data v1.2.docx",
+  "id": "T0R4C0P0",
+  "old": "1.2",
+  "new": "1.3"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Development_Specifications_v1.1.docx",
+  "id": "T35R2C1P0",
+  "old": "Cloud Integration + address service",
+  "new": "SAP standard Cloud Integration package for SAP DQM (configuration only)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Development_Build_Plan_v1.1.docx",
+  "id": "T3R2C5P0",
+  "old": "14",
+  "new": "14 (to re-estimate: G10 option B is configuration only, 5–7 person-days)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Development_Design_Register_v1.1.xlsx",
+  "id": "Design Register!N13",
+  "old": "Superseded (not built)",
+  "new": "Superseded – replaced by SAP DQM configuration (G10 option B)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Development_Design_Register_v1.1.xlsx",
+  "id": "Design Register!O13",
+  "old": "Superseded (not built)",
+  "new": "Superseded – replaced by SAP DQM configuration (G10 option B)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Test_Strategy_v1.3.docx",
+  "id": "T0R5C1P0",
+  "old": "NNWW_SCv2_Test_Cases_v1.2.xlsx",
+  "new": "NNWW_SCv2_Test_Cases_v1.4.xlsx"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_SCv2_Technical_Design_Index_v1.1.docx",
+  "id": "P6",
+  "old": "NNWW_SCv2_Development_Design_Register_v1.0.xlsx",
+  "new": "NNWW_SCv2_Development_Design_Register_v1.1.xlsx"
+ },
+ {
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_Solution_Document_SCv2_CRM_Replacement_and_Standard_AMI_v1.1.docx",
+  "id": "T0R2C1P0",
+  "old": "v1.1 – 14 September 2026",
+  "new": "v1.1 – 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.5.docx",
+  "id": "T0R1C1P0",
+  "old": "v1.5 – 15 December 2026",
+  "new": "v1.5 – 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Conversion_Technical_Design_v1.2.docx",
+  "id": "T0R4C0P0",
+  "old": "1.2",
+  "new": "1.3"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.5.docx",
+  "id": "T0R1C1P0",
+  "old": "v1.5 (12 December 2026)",
+  "new": "v1.5 (18 December 2026)"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_CRM_7.0_Developments_in_Detail_from_RFP_v1.1.docx",
+  "id": "T0R1C1P0",
+  "old": "Draft v1.1 for review, 15 December 2026",
+  "new": "Draft v1.1 for review, 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Case_Management_and_Extensibility_Design_v1.3.docx",
+  "id": "T0R2C1P0",
+  "old": "v1.3 – 11 December 2026",
+  "new": "v1.3 – 18 December 2026"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Run_Sheet_v1.5.xlsx",
+  "id": "Run Sheet!A2",
+  "old": "Built from the Data Migration Step-by-Step Guide v1.4 (12 December 2026).",
+  "new": "Built from the Data Migration Step-by-Step Guide v1.5 (18 December 2026)."
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Plan_v1.5.docx",
+  "id": "T0R7C0P0",
+  "old": "1.5",
+  "new": "1.6"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Plan_v1.5.docx",
+  "id": "T6R1C2P0",
+  "old": "Cutover plan v1.4 approved",
+  "new": "Cutover plan v1.5 approved"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Runbook_v1.5.xlsx",
+  "id": "Runbook!F2",
+  "old": "Cutover plan v1.4 approved",
+  "new": "Cutover plan v1.5 approved"
+ },
+ {
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Release_Watch_v1.2.docx",
+  "id": "P4",
+  "old": "Version 1.2 (17 December 2026) records the G10 decision: SAP DQM",
+  "new": "Version 1.2 (18 December 2026) records the G10 decision of 17 December 2026: SAP DQM"
+ },
+ {
+  "file": "Solution Design/Service Cloud/NNWW_CRM_Developments_SCv2_Criticality_Assessment_v1.1.docx",
+  "id": "T0R2C1P0",
+  "old": "v1.1 – 17 December 2026",
+  "new": "v1.1 – 18 December 2026"
+ }
+]

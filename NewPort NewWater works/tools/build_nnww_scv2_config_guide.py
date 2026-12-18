@@ -16,10 +16,10 @@ import nnww_scv2_sysref as SR
 import nnww_scv2_shots as SS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "Utility_Client_SCv2_Configuration_Guide_v1.7.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "Utility_Client_SCv2_Configuration_Guide_v1.8.docx")
 AS = "Settings ›"          # User Menu › System Settings › All Settings ›
 
-VER, DATE = "v1.7", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.8", datetime.date.today().strftime("%d %B %Y")
 D = BrandedDoc("Newport News Waterworks  |  SCv2 Configuration Guide", f"{VER}  |  {DATE}")
 SHOWN = {}  # setting ID -> where its screenshot already appears
 W = [0.35, 1.55, 1.85, 2.55, 0.6]
@@ -59,6 +59,9 @@ D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configurat
 kv(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-09)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
+    ["Change in v1.8", "Address validation decided: SAP Data Quality Management (DQM) through SAP's standard integration (G10 option B) – Spatial Service, address checks, AI prerequisites and the integration package no longer offer HERE Maps or USPS as options; setup steps in the DQM Address Validation Setup Guide v1.0. "
+     "2.4.1 / 2.4.2 corrected: business roles can be transported (not user assignments or Specific Employee / Org Unit rules, SG 56.5.24); Start Adaptation changes the main layout only, a page layout's search and Create lists are to be tested; "
+     "Installed Bases hidden from search; PL_FRONT_OFFICE includes Z_CSR_SENIOR; four page layouts by role (PL_FRONT_OFFICE, PL_BILLING_COLLECTIONS, PL_FIELD_METERING, PL_SPECIALIST) with assignment rules and tests (BPD-09 v0.3)"],
     ["Change in v1.7", "New 2.4.2 Agent Desktop role settings (BPD-09 v0.3): what controls search and the Create menu (business services, read / write access, apps, page layouts by role, role-based attributes and code lists), search entities per role, Create entries per role (Registered Product, Functional Locations and Installed Base hidden), caller identification, interaction services and automatic interaction settings, Interaction Log form, 15 configuration steps, tests AD-1 to AD-14 and decisions; 2.4 Z_CSR row points to 2.4.2."],
     ["Change in v1.6", "Owner BPD updated to BPD Catalogue v2.0: phone and CTI, chat, SMS, social media, walk-in, automatic interaction (SC-I08), interactions, knowledge, search, Agent Inbox, tasks, Customer Insights, business alerts (G12), supervisor mobile app and analytics use cases now name the new BPD-09 Agent Desktop, Channels and Contact Center; surveys name BPD-08. Case types, routing, service levels, statuses, catalogs, notes and library stay with BPD-03."],
     ["Change in v1.5", "§4.2.2 SMS: option SC-I07 – an inbound SMS creates the interaction and the case without an agent (go-live or Phase 2 open, IN-16 / IN-17); new §4.2.5 automatic interaction from case (SC-I08): measure first, build only if needed (IN-18); §9.3 integration package lists SC-I07 and SC-I08; Integration Register v1.2"],
@@ -198,7 +201,7 @@ D.table(["Area", "What it does", "Key rules"], [
     ["IdP configuration", "SAML single sign-on", "Certificate warning 20 days ahead; 'Renew' stops SSO until the IdP is updated – plan as a change"],
     ["Settings", "CSRF mode; SCIM API for user provisioning", "Strict by default"],
 ], [1.4, 2.8, 2.8], size=6.4)
-D.body("Business roles are not transported by change project (SG §51.5) – create them in each tenant before transporting page layouts and assignment rules.", "Transport:")
+D.body("Business roles can be transported by change project, but not their user assignments and not Specific Employee / Org Unit restriction rules (SG 56.5.24). A role must exist in the target with the same ID, name and description before page layouts and assignment rules are imported. Maintain user assignments and PRD-specific restriction rules in each tenant.", "Transport:")
 D.table(["Topic", "Approach"], [
     ["Sign-on", "SSO via SAP Cloud Identity federated to the customer directory; password login only for a break-glass admin"],
     ["Provisioning", "Decide SCIM (automatic joiners / leavers) or manual before any local user is created"],
@@ -262,12 +265,12 @@ D.table(["Control", "What it controls on the Agent Desktop", "Where"], [
     ["Business services", "Without the service the entity is not in search, not in Create and not in the navigation", f"{AS} Users and Control › Roles › role › Details › Business Services"],
     ["Read / Write Access + restriction rule", "Restricted read: fewer records found. Restricted or no write: view only, no Create entry [test AD-6]. Two roles: the more permissive wins", "Same screen, Read Access / Write Access columns › Restriction Rule"],
     ["App list", "Screens and work centres of a service; switch an app off to remove the screen but keep the service", "Same role › App List"],
-    ["Page layout + assignment rule", "Hidden search entities, Create entries, sections and fields for a group of users; the page layout wins over the main layout", f"{AS} Extensibility › Page Layouts; changes made in adaptation with the layout selected"],
+    ["Page layout + assignment rule", "Hidden search entities, Create entries, sections and fields for a group of users; the page layout wins over the main layout", f"{AS} Extensibility › Page Layouts; Start Adaptation changes the main layout only (SG 9.1) – whether a page layout's search and Create lists can be changed is to be tested (AD-15)"],
     ["Role-based attributes", "Field hidden, read-only or mandatory per role (e.g. contact reason)", f"{AS} Extensibility › Dynamic Property Rules › Role-Based Attributes"],
     ["Role-based code list restriction", "Values a role may pick (case types, contact reasons)", f"{AS} Extensibility › Code List Restrictions"],
     ["Mandatory services", "Search, Recent Items and Language cannot be removed – the search bar is always shown; limit its entities instead", "—"],
 ], [1.6, 3.2, 2.2], size=6.6)
-D.body("Business roles are not transported (2.4.1); page layouts and assignment rules are, so create the roles in each tenant first.", "Order:")
+D.body("Transport the business roles first (or create them with the same ID, name and description), then page layouts (Extensibility service) and assignment rules (Assignment Rules service). User assignments and Specific Employee / Org Unit rules are set in each tenant (2.4.1).", "Order:")
 D.table(["Business role", "Search entities (Agent Desktop)", "Create entries", "Interaction services"], [
     ["Z_CSR", "Individual Customers, Accounts, Contacts, Contract Accounts, Premises, Cases", "Individual Customer, Account, Contact, Case, move-in / move-out / transfer, payment", "Phone, chat (+ messaging), e-mail, in-person"],
     ["Z_CSR_SENIOR / Z_SUPERVISOR", "As Z_CSR", "As Z_CSR", "As Z_CSR"],
@@ -278,16 +281,26 @@ D.table(["Business role", "Search entities (Agent Desktop)", "Create entries", "
     ["All roles – hidden", "Registered Products, Employees, Suppliers, Supplier Contacts, Installed Bases", "Registered Product, Functional Locations, Installed Base, Utilities Sales Contract", "—"],
 ], [1.6, 2.1, 2.0, 1.3], size=6.4)
 D.body("Proposal – confirm in the BPD-09 workshop. Service Order for Z_CSR is open (question in BPD-09). Hidden entries follow the 'not used' decisions in 5.0.0AB (registered products), 5.0.0AC (installed bases) and 5.0.0AD (functional locations).", "Note:")
+D.table(["Page layout – roles", "Search entities", "Create entries", "Customer Hub and side panel"], [
+    ["PL_FRONT_OFFICE – Z_CSR, Z_CSR_SENIOR, Z_SUPERVISOR", "Individual Customers, Accounts, Contacts, Contract Accounts*, Premises*, Cases", "Individual Customer, Account, Contact, Case, move-in / move-out / transfer, payment", "Contract accounts with amount due, premises, open cases, timeline; side panel: Interaction Log, Knowledge, Live Activity Center"],
+    ["PL_BILLING_COLLECTIONS – Z_BILLING, Z_COLLECTIONS", "Individual Customers, Accounts, Contract Accounts*, Cases", "Case; payment (Z_COLLECTIONS, from its role)", "Balance, payments, payment plans, billing and collections cases; premise and sales sections hidden; customer data read-only (write access)"],
+    ["PL_FIELD_METERING – Z_METERING, Z_FIELD_DISPATCH", "Individual Customers, Accounts, Premises*, Cases, Service Orders", "Case, Service Order", "Premise, meter and installation from S/4, service orders and field cases; financial and sales sections hidden"],
+    ["PL_SPECIALIST – Z_WATER_QUALITY, Z_CROSS_CONNECTION, Z_NEW_SERVICE", "Individual Customers, Accounts, Premises*, Cases", "Case; Individual Customer (Z_NEW_SERVICE, from its write access)", "Premise and the team's own cases (ZWQL, ZBKF, ZNSV); financial and sales sections hidden"],
+    ["Main layout – Z_ADMIN, Z_INTEGRATION_ADMIN, any user without a rule", "Everything the role allows, minus the global hides", "Everything the role allows, minus the global hides", "Standard; holds the global hides for all users"],
+], [1.7, 1.8, 1.7, 1.8], size=6.2)
+D.body("* Utilities add-on entities – confirm in the tenant that they are offered as search entities (AD-15). A user gets exactly one page layout: the matching layout that is highest in the Page Layouts list; layouts are never merged (SG 11.5). "
+       "Access is different: with two roles the more permissive access applies (SG 13.2.1). Field attributes apply to the entity in every layout; role-based attributes and code list restrictions (at most two per field) apply per role. "
+       "Fallback if search or Create lists cannot differ per layout: global hides in the main layout, access per role, and one PL_BACK_OFFICE (decision AD-D3).", "Page layouts:")
 steps([
     ("Business services per role", f"{AS} Users and Control › Roles › Business Roles", "Add services per the table above: account / individual customer / contact, case, contractAccountService, premiseService, moveIntegrationService, financialsService; service order only for Z_METERING / Z_FIELD_DISPATCH", "SG 13.2.2"),
     ("Interaction services", "Role › Business Services", "phoneService, chatService (apps chatInteraction and messageInteraction), emailService, in-person interaction service (Z_CSR); letter interaction service only if letters are logged (4.5.2B)", "SG 19.1.9–19.1.10"),
     ("Write access", "Role › Business Services › Write Access", "Unrestricted only where the role creates the entity; others Restricted or read-only", "SG 13.2.2"),
     ("Apps", "Role › App List", "Switch off apps of unused entities (registered products, installed bases, functional locations)", "SG 13.2.1"),
     ("Activate and assign", "Role › Assigned Business Users", "Activate the role; users sign out and in again", "SG 13.2.2"),
-    ("Page layouts", f"{AS} Extensibility › Page Layouts", "PL_FRONT_OFFICE (Z_CSR, Z_SUPERVISOR) and PL_BACK_OFFICE (other business roles) – only if the Agent Desktop must differ by team (decision AD-D3)", "SG 11.4"),
-    ("Assignment rules", "Page Layouts › Assignment Rules", "Rule by business role per layout", "SG 11.5"),
-    ("Search entities", "Agent Desktop › User Menu › Start Adaptation › search bar › Edit › Section Items (Show Hidden Items)", "Hide Registered Products, Employees, Suppliers, Supplier Contacts; layout selected first", "SG 11.13.2.4.1"),
-    ("Create menu", "Agent Desktop › Start Adaptation › Create", "Hide Registered Product, Functional Locations, Installed Base if still shown after steps 1–4 [test AD-7]", "Adaptation"),
+    ("Page layouts", f"{AS} Extensibility › Page Layouts", "PL_FRONT_OFFICE, PL_BILLING_COLLECTIONS, PL_FIELD_METERING, PL_SPECIALIST per the page layout table; fallback one PL_BACK_OFFICE (decision AD-D3)", "SG 11.4"),
+    ("Assignment rules", "Page Layouts › Assign Rules", "One rule per layout, one condition group per business role (groups OR, conditions AND); order the list PL_FRONT_OFFICE, PL_BILLING_COLLECTIONS, PL_FIELD_METERING, PL_SPECIALIST", "SG 11.5"),
+    ("Search entities", "Agent Desktop › User Menu › Start Adaptation › search bar › Edit › Section Items (Show Hidden Items)", "Hide Registered Products, Employees, Suppliers, Supplier Contacts, Installed Bases in the main layout (all users); per page layout only if AD-15 passes. Check with Sign In as Another User (SG 13.1.6.1)", "SG 11.13.2.4.1"),
+    ("Create menu", "Agent Desktop › Start Adaptation › Create", "Hide Registered Product, Functional Locations, Installed Base, Utilities Sales Contract in the main layout (all users) if still shown after steps 1–4 [test AD-7]", "Adaptation"),
     ("Caller identification", "Agent Desktop › Caller Identification Configuration", "Individual Customer, Account, Contact on; Employee, Supplier, Supplier Contact, Lead off", "CTI guide"),
     ("Automatic interactions", "Agent Desktop › General Settings", "Open Agent Desktop; Create Activity from Interaction – Inbound and – Outbound", "SG 19.1.1"),
     ("Channels", "Agent Desktop › Live Interaction Widget Settings", "Zoom provider; phone, chat, SMS channels with unique IDs, Active (4.2.0–4.2.2)", "SG 19.1.3"),
@@ -297,19 +310,20 @@ steps([
 ])
 D.table(["Test", "Steps (test user per role)", "Expected"], [
     ["AD-1", "Z_CSR: search a customer by name, phone, contract account ID and premise ID", "Found; Accept opens the Customer Hub"],
-    ["AD-2", "Z_CSR: open the search entity list", "No Registered Products, Employees, Suppliers, Supplier Contacts"],
+    ["AD-2", "Z_CSR: open the search entity list", "No Registered Products, Employees, Suppliers, Supplier Contacts, Installed Bases"],
     ["AD-3", "Z_BILLING: search a premise", "Not offered, or read only, as per the role table"],
     ["AD-4", "Z_CSR: open Create", "Individual Customer, Account, Contact, Case, move-in / out, payment; no Registered Product, Functional Locations, Installed Base"],
     ["AD-5", "Z_METERING: open Create", "Case and Service Order"],
     ["AD-6", "Role with read-only access to accounts: open Create", "Account not offered [records whether write access drives the menu]"],
     ["AD-7", "Role without the registered product service: open Create", "Registered Product not offered [records whether services drive the menu]"],
-    ["AD-8", "User with Z_CSR and Z_BILLING", "Union of both roles (more permissive)"],
+    ["AD-8", "User with Z_CSR and Z_BILLING", "Access: the more permissive of both roles; screen: one layout only – the highest matching layout in the Page Layouts list"],
     ["AD-9", "Inbound test call accepted", "Phone-call interaction created and linked to the identified customer"],
     ["AD-10", "Outbound click-to-dial", "Outbound interaction created"],
     ["AD-11", "No call: Interaction Log › In-Person, subject, reason, Save", "In-person interaction on the timeline with type ZWLK"],
     ["AD-12", "Save a widget interaction without a contact reason", "Blocked (if mandatory works) – else listed in report R4"],
     ["AD-13", "Open a customer, create a case without any interaction", "No interaction created (SC-I08 gap case)"],
-    ["AD-14", "Page layout PL_BACK_OFFICE for Z_BILLING (if used)", "Back-office layout shown; CSR layout unchanged"],
+    ["AD-14", "Z_BILLING user signs in (Sign In as Another User)", "PL_BILLING_COLLECTIONS shown; PL_FRONT_OFFICE unchanged for Z_CSR"],
+    ["AD-15", "Open PL_BILLING_COLLECTIONS in adaptation; change its search list and Create list; check Contract Accounts / Premises as search entities", "Records whether search and Create lists can differ per layout (else fallback AD-D3)"],
 ], [0.6, 3.2, 3.2], size=6.4)
 D.table(["Decision", "Where decided"], [
     ["AD-D1 Search entities per role (table above)", "BPD-09 workshop"],
@@ -5410,10 +5424,10 @@ D.table(["Tool", "What it does", "Key limits", "Scope"], [
     ["SAP Build Apps", "Low-code apps embedded in SC V2", "Included from 100 users, otherwise licence", "Out of scope for go-live"],
     ["Side-by-side (BTP / Kyma / CAP)", "Full custom applications", "Separate BTP licence", "Out of scope – only Integration Suite licensed"],
 ], [1.4, 2.0, 1.9, 1.7], size=6.2)
-D.table(["Transport rule (change project, SG §51.5)", "Consequence"], [
+D.table(["Transport rule (change project, SG §51.5, §56.5.24)", "Consequence"], [
     ["Transported: extension fields, field attributes, page layouts, assignment rules, data privacy; mashups", "Create once in DEV; edit mashup URLs in the target"],
     ["Not transported: custom logic (validations, determinations, dynamic properties, external hooks), custom logic administration, code-list restrictions, custom services, language adaptation", "Rebuild in TEST and PRD from a re-key checklist"],
-    ["Business roles not transported (guide also says to transport roles first – contradictory)", "Recreate roles per tenant before transporting layouts and assignment rules"],
+    ["Business roles are transported, but not their user assignments and not Specific Employee / Org Unit restriction rules (SG 56.5.24)", "Transport roles first (same ID, name and description), then layouts and assignment rules; set user assignments and PRD-specific rules per tenant"],
     ["Initial-load publishing deletes all custom logic in the target", "Rebuild custom logic after every initial load"],
     ["Field with same name but different type, or extra fields in the target, fail the initial load", "Create extension fields in DEV only"],
 ], [4.0, 3.0], size=6.4)
@@ -5450,7 +5464,7 @@ D.table(["Risk", "Mitigation"], [
     ["Slow external hook slows every save", "One hook only; short timeout; warn rather than block when S/4 is unavailable"],
     ["Custom logic lost on initial load / not transported", "Re-key checklist; retest after each transport"],
     ["Deleting a field loses its data", "Never delete after migration – hide instead"],
-    ["Roles not transported", "Recreate roles per tenant before layouts and assignment rules"],
+    ["Role user assignments and Specific Employee / Org Unit rules not transported", "Transport roles before layouts and assignment rules; set user assignments and PRD-specific rules per tenant"],
 ], [3.0, 4.0], size=6.6)
 D.table(["Test", "Steps", "Expected"], [
     ["EXT-1", "Open a case filled by integration / migration", "Each extension field on the right layout and populated"],
@@ -5568,7 +5582,8 @@ steps([
     ("Replication iFlows", "Configure › Receiver = SCv2 host:443", "Premise connection object, contract account, POD, premise-POD", "IL 18–19"),
     ("Service order iFlows", "Configure both directions", "Is application extension enabled = true → utilities extension iFlow (standard service-order integration); Extension_Enabled; ReceiverDisplayId; SAP client; currency USD; language EN", "SI 10–12"),
     ("Custom exits", "Externalized parameters", "Custom Exit / Request Exit / Response Exit = true where NNWW fields are mapped (key-user extension)", "IL 29–33"),
-    ("NNWW iFlows", "Own package 'NNWW SCv2 Extensions'", "Alerts (G12), letter request (D3 / D7), S/4 events → cases (D4), USPS (G10), SMS to case (SC-I07, if decided), automatic interaction from case (SC-I08, if decided), IVR / SEW APIs (outside SvC)", "Solution Design §8.3"),
+    ("NNWW iFlows", "Own package 'NNWW SCv2 Extensions'", "Alerts (G12), letter request (D3 / D7), S/4 events → cases (D4), SMS to case (SC-I07, if decided), automatic interaction from case (SC-I08, if decided), IVR / SEW APIs (outside SvC)", "Solution Design §8.3"),
+    ("Address validation (G10)", "SAP standard package 'SAP Sales Cloud and SAP Service Cloud Version 2 Integration with SAP DQM'", "Copy and deploy the SAP package; flows 'Cleanse Address in SAP DQM' and region; OAuth client credentials from the DQM service key; no custom code (G10 option B)", "DQM Address Validation Setup Guide v1.0"),
 ])
 D.h("9.4 SCv2 integration objects", 2)
 steps([
@@ -5815,6 +5830,53 @@ for _el in D.doc.element.body.iterchildren():
             if _t.text and ("03.2" in _t.text):
                 _t.text = _t.text.replace("03.20–03.23", "09.25–09.28").replace("Q 03.23", "Q 09.28")
 print("BPD-03 references moved:", _moved)
+
+# Address validation decided: SAP DQM (G10 option B). Texts from the settings workbook and the AI repository still offer HERE Maps / DQM as a choice.
+import re as _re
+_DQM = [
+    (r"address validation \(Spatial Services > Address Validation with HERE Maps\)", "address validation (SAP DQM, G10 option B)"),
+    (r"\(HERE Maps unless SAP DQM or another system is integrated\)", "(SAP DQM, G10 option B; once DQM is connected it replaces HERE Maps)"),
+    (r"align with the Spatial Service / address validation decision", "checked by SAP DQM (G10 option B) when entered in SCv2"),
+    (r"1\) Decide the address authority: HERE Maps.*?\(it validates instead of HERE\)\.",
+     "1) Address authority decided: SAP DQM through SAP's standard integration (G10 option B). 2) Connect DQM as in the DQM Address Validation Setup Guide v1.0; once connected, DQM validates instead of HERE Maps."),
+    (r"Values / Decision to Agree: HERE vs DQM vs none; override rule;", "Values / Decision to Agree: override rule;"),
+    (r"1\) Decide the single address authority with the S/4HANA team: HERE Maps.*?it validates in place of HERE\.",
+     "1) Address authority decided: SAP Data Quality Management (DQM) through SAP's standard integration (G10 option B). 2) Connect DQM as in the DQM Address Validation Setup Guide v1.0 (BTP service, Cloud Integration package, communication system, region value mapping); DQM validates in place of HERE Maps; test address entry on individual customer, account, contact and move mailing address. 3) Addresses from SEW and the migration are not checked by DQM – rule to agree."),
+    (r"Address validation switch \(HERE Maps\), Address authority decision, ", "SAP DQM connection (G10 option B), "),
+    (r"HERE Maps unless SAP DQM is integrated", "SAP DQM (G10 option B; replaces HERE Maps)"),
+    (r"Customer Service \(Newport News\)", "Customer Service (Main)"),
+    # review of v1.8: page layouts (2.4.2) and the open DQM points
+    (r"1\) Define layouts per role \(e\.g\., Billing Agent, Move Agent, Supervisor\)\.",
+     "1) Define the four page layouts by role from 2.4.2: PL_FRONT_OFFICE, PL_BILLING_COLLECTIONS, PL_FIELD_METERING, PL_SPECIALIST."),
+    (r"3\) Start adaptation, select the new layout and hide/show sections and fields, set mandatory/read-only\.",
+     "3) Start Adaptation changes the main layout only (SG 9.1). Test whether a page layout can be opened in adaptation and its sections, fields, search list and Create list changed (AD-15); if not, use the fallback in 2.4.2. Set mandatory / read-only with field attributes or role-based attributes."),
+    (r"4\) Agree an override for addresses not yet in the map data \(new construction\)\.",
+     "4) Agree the exception rule for addresses DQM does not know (for example new construction) and test whether an unchecked address can be saved."),
+    (r"Values / Decision to Agree: override rule; privacy approval",
+     "Values / Decision to Agree: DQM licence (not on the Bill of Materials); exception rule for addresses DQM does not know [rule to agree]; whether an unchecked address can be saved [to test]; how SEW, interface and migrated addresses are checked [rule to agree]; privacy approval"),
+    (r"5\) Define the override for valid addresses missing from map data \(new construction\)\.",
+     "5) Define the exception rule for valid addresses DQM does not know (for example new construction) [rule to agree] and test whether an unchecked address can be saved [to test]; confirm the DQM licence, which is not on the Bill of Materials."),
+    (r"3\) Addresses from SEW and the migration are not checked by DQM",
+     "3) Addresses from SEW, other interfaces and the migration are not checked by DQM"),
+]
+_hits = {a: 0 for a, _ in _DQM}
+def _paras(doc):
+    yield from doc.paragraphs
+    for t in doc.tables:
+        for r in t.rows:
+            for c in r.cells:
+                yield from c.paragraphs
+for _p in _paras(D.doc):
+    _t = _p.text
+    _n = _t
+    for _a, _b in _DQM:
+        _n, _k = _re.subn(_a, lambda m, b=_b: b, _n)
+        _hits[_a] += _k
+    if _n != _t and _p.runs:
+        _p.runs[0].text = _n
+        for _r in _p.runs[1:]:
+            _r.text = ""
+print("DQM decision applied:", sum(_hits.values()), "| patterns not found:", [a[:40] for a, k in _hits.items() if not k])
 D.save(OUT)
 if __name__ == "__main__":  # not when the CDD generator records this guide
     import nnww_client_alias as CA  # client name -> "Utility Client" (name only)
