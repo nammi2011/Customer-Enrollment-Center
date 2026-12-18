@@ -1,0 +1,2046 @@
+[
+ {
+  "k": "BPD-10",
+  "file": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 10 New Services and Development Requests v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T3R2C1P0",
+    "old": "user stories and open questions are updated to match.",
+    "new": "user stories and open questions are updated to match. The NSI process (10.2, 10.2.1 and 10.2.8), the FRICE-W list, the business rules, decisions, user stories and open questions are aligned with the mapping of the client's NSI Visio flows (Initiation 1.0–23.0, Closure 1.0–5.0) to the to-be steps T01–T20 in 'NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0', and an as-is to to-be traceability list is added after the 10.2.1 steps."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P18",
+    "old": "and D5 only automates the case update if NNWW agrees its scope [to confirm]. No SCv2 core change and no new BPD-10 development is proposed.",
+    "new": "and D5 automates the case update if NNWW agrees its scope [to confirm]. D5 is recommended for New Services, because it removes the daily report run. No SCv2 core change is proposed, and no new BPD-10 development is in the build count. One optional interface is proposed: SC-I10 'NSI fee cleared to the case'. It is not counted in the builds until agreed."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P56",
+    "old": "instead of waiting for a reply from Accounting.",
+    "new": "instead of waiting for a reply from Accounting. Online payments post through the processor payment lot (OS-P02), so Accounting no longer posts them by hand."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P56",
+    "text": "For NSI, the fee is an open item before the payment request goes out. One template e-mail with the contract account number and the amount due replaces the InvoiceCloud sheet PDF and its Word template."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P57",
+    "text": "The order release is tied to the payment: the case step 'Release NSI order' can be set done only in stage 'Paid'. Today nothing controls this order."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P58",
+    "old": "(fed by the S/4 NSI close-date report, or by D5 if agreed)",
+    "new": "(set by D5 at Cityworks closure, recommended; fallback: the S/4 NSI close-date report)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P58",
+    "text": "Distribution no longer waits 15 minutes and checks EC20 / IE03 after each closure. Interface #18 is monitored, and the check is done only on error or as a sample."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P61",
+    "old": "replaces the untracked e-mail to WWmtr.",
+    "new": "replaces the untracked e-mail to WWmtr. Autoflow sends it when the case stage changes."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P61",
+    "text": "The requestor gets the next-steps e-mail at order release and a 'Service active' e-mail at the end, both sent by autoflow. Neither as-is flow has a completion message."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P62",
+    "old": "D5 only if agreed.",
+    "new": "D5 recommended (Track 3, needs agreement); optional proposal SC-I10, not counted in the builds until agreed."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P62",
+    "old": "no new BPD-10 development:",
+    "new": "no new BPD-10 development in the build count:"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P73",
+    "old": "The S/4 order is created and released; interface #27 sends it to Cityworks.",
+    "new": "The S/4 order is created unreleased and is released after payment; interface #27 sends it to Cityworks."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P73",
+    "old": "New Services finds closed orders in the S/4 NSI close-date report (or D5 updates the case, if agreed).",
+    "new": "D5 (recommended) sets the case stage at closure; without D5, New Services finds closed orders in the S/4 NSI close-date report."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P73",
+    "old": "D5 optional (Track 3, if agreed)",
+    "new": "D5 recommended (Track 3, needs agreement); optional proposal SC-I10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P75",
+    "old": "The order goes to Cityworks through #27.",
+    "new": "The function runs before the payment request, so the fee is an open item when the requestor pays [to confirm that the function posts the fee]. The order is created unreleased [to confirm], is released after payment and goes to Cityworks through #27."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P75",
+    "old": "development — (D5 optional)",
+    "new": "development — (D5 recommended; SC-I10 optional proposal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P89",
+    "old": "New Services finds the closed order (S/4 NSI close-date report, or D5 if agreed), sets the case to 'Installed – ready for move-in', and moves in",
+    "new": "D5 (recommended) sets the case to 'Installed – ready for move-in'; without D5, New Services finds the closed order in the S/4 NSI close-date report and sets the stage. Autoflow notifies New Services (move-in due) and Metering & AMI (meter programming). New Services moves in"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P89",
+    "old": "D5 optional;",
+    "new": "D5 recommended (Track 3, needs agreement);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R2C1P0",
+    "old": "interface #27",
+    "new": "case step 'Release NSI order'; interface #27; autoflow e-mail"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R9C1P0",
+    "old": "D1 BRFplus rule",
+    "new": "D1 BRFplus rule; D5 (recommended); autoflow notifications"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T4R3C0P0",
+    "cells": [
+     "Autoflow",
+     "SCv2 standard rule that runs an action (for example an e-mail or a notification) when a case is created or updated"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R14C1P0",
+    "old": "(Track 3, only if agreed)",
+    "new": "(Track 3; recommended for BPD-10; needs agreement)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T4R34C0P0",
+    "cells": [
+     "SC-I10",
+     "Proposed optional interface 'NSI fee cleared to the case': sets the ZNSV stage 'Paid' when the fee item on the miscellaneous contract account is cleared. Not counted in the builds until agreed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R4C1P0",
+    "old": "needed on the InvoiceCloud sheet and the NSI order.",
+    "new": "needed on the NSI order (and on the processor payment sheet where one is still used)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R11C1P0",
+    "old": "NSV – Payment link (NSI, DEMO, hydrant field test variants)",
+    "new": "NSV – Payment link (NSI, DEMO, hydrant field test variants; the NSI variant carries the processor link, the contract account number and the amount due, with no InvoiceCloud sheet)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R11C1P0",
+    "old": "NSV – Payment confirmation to Accounting (until processor postings",
+    "new": "NSV – Payment confirmation to Accounting (interim only, until processor postings"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R11C1P0",
+    "old": "NSV – Payment received / next steps;",
+    "new": "NSV – Payment received / next steps (NSI guidelines as standard attachment; sent by autoflow);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R11C1P0",
+    "old": "fee-sheet templates, InvoiceCloud sheets.",
+    "new": "fee-sheet templates. No InvoiceCloud sheet for NSI; the DEMO and hydrant field test sheets stay until NNWW decides (question 10.35). Case extension fields as template placeholders [to confirm in the tenant]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R17C1P0",
+    "old": "[to confirm type];",
+    "new": "[to confirm type]; created unreleased and released after payment [to confirm with the S/4 programme];"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R18C1P0",
+    "old": "and fee lines;",
+    "new": "and fee lines (it posts the NSI fee documents [to confirm]);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R19C1P0",
+    "old": "closure → case through D5 only if D5 is agreed (Track 3).",
+    "new": "work-order number and closure → case through D5 (recommended; Track 3, needs agreement)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R22C0P0",
+    "old": "Case phases (optional)",
+    "new": "Case phases"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R22C1P0",
+    "old": "If NNWW confirms the payment gate, the step 'Release NSI order' gets a precondition on stage 'Paid', so the phase cannot be completed before payment. The release itself stays in S/4.",
+    "new": "Base design. The mandatory step 'Release NSI order' has a precondition on stage 'Paid'. The agent cannot set the step done before payment, and the phase cannot be completed. This is a procedure gate on the case: the release itself stays in S/4, and S/4 does not block it [payment gate to confirm with NNWW, question 10.01]."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T5R22C0P0",
+    "cells": [
+     "Autoflow rules (ZNSV)",
+     "Three standard rules on case update, no development. Stage 'In construction' sends 'NSV – Payment received / next steps'. Stage 'Installed – ready for move-in' notifies New Services (move-in due) and Metering & AMI ('NSV – Meter programming'). Case completion sends 'NSV – Service active'. E-mail recipients are role-based parties, or accounts, individual customers and contacts in master data. So the WWmtr mailbox must be a contact, or Metering & AMI users get an in-app notification or a task [to confirm]. Rules that react to a stage set through the API (D5, SC-I10) need 'Enable for Bulk Operations' on the action [to confirm in the tenant]. Manual send from the case is the fallback."
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R6C1P0",
+    "old": "(optional for BPD-10)",
+    "new": "(recommended for BPD-10; Track 3, needs agreement)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R1C1P1",
+    "old": "Staff forward e-mails sent to their own address to the channel.]",
+    "new": "Staff forward e-mails sent to their own address to the channel. MiPortal intake starts when G15 is agreed (SOW change); until then e-mail and phone are the base channels.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R2C1P0",
+    "old": "Link the premise if it exists.",
+    "new": "Search the applicant account and link it; create it if the request is not information-only. Link the premise if it exists."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R2C1P1",
+    "old": "file-name suffix.]",
+    "new": "file-name suffix. Standard duplicate check and DQM address check at creation. No business partner is created for an information-only request.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R2C2P0",
+    "old": "'Request purpose', 'Jurisdiction'",
+    "new": "'Request purpose', 'Jurisdiction'; customer search / create"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R6C1P0",
+    "old": "Find or create the applicant (payer) as Individual Customer or Account. Record",
+    "new": "Create the applicant (payer) as Individual Customer or Account if it was not created at triage (step 20). Record"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R7C1P0",
+    "old": "NSI / SPDE: fee lines from the S/4 New Service function.",
+    "new": "NSI / SPDE: the S/4 New Service function posts the fee documents [to confirm] in the same run that creates the technical master data and the unreleased NSI order."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R7C1P1",
+    "old": "[S/4HANA / SCv2; Needs",
+    "new": "[S/4HANA / SCv2; The fee is posted before the payment request is sent, so the payment clears an open item. Manual Posting or FPE1 is for single fees only. Needs"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R8C1P0",
+    "old": "Send the payment sheet of the selected processor (InvoiceCloud today, MP-D05) (installation, customer name, customer number = miscellaneous contract account, amount, address, jurisdiction) with the template 'NSV – Payment link'. Stage 'Awaiting payment'.",
+    "new": "After the fee is posted (step 70), send the template 'NSV – Payment link' with the link of the selected processor (InvoiceCloud today, MP-D05), the miscellaneous contract account number and the amount due. NSI: no payment sheet PDF. The other variants keep the processor payment sheet until NNWW decides (question 10.35). Stage 'Awaiting payment'."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R8C2P0",
+    "old": "InvoiceCloud PDF attachment",
+    "new": "no InvoiceCloud PDF attachment for NSI"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R9C1P0",
+    "old": "New Services confirms the payment in SCv2 Financials > Payments.",
+    "new": "Accounting works only clarification items. New Services checks in SCv2 Contract Account > Financials that the fee item is cleared and sets stage 'Paid'."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R9C1P1",
+    "old": "Until OS-P02 is live, New Services sends the payment confirmation to WWACTG@ from the case.]",
+    "new": "OS-P02 must cover payments on miscellaneous contract accounts [to confirm]. Interim only: until OS-P02 is live, New Services sends 'NSV – Payment confirmation to Accounting' to WWACTG@ from the case. Optional proposal SC-I10 sets stage 'Paid' when the fee item is cleared; it is not counted in the builds until agreed.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R9C3P0",
+    "old": "Accounting / Customer Service / Administrative Technician",
+    "new": "System (OS-P02) / Customer Service / Administrative Technician; Accounting for exceptions"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R10C1P0",
+    "old": "Create (if not yet created) and release the S/4 order with the ZNSV case ID. Interface #27 picks up the released order and creates the Cityworks work order. Record the order number on the case. Send 'NSV – Payment received / next steps' with the NNWW Guidelines for New Service Installation. Stage 'In construction'.",
+    "new": "The S/4 order is created unreleased, with the ZNSV case ID (NSI: by the New Service function in step 70). When the stage is 'Paid', release the order in S/4. Then set the mandatory case step 'Release NSI order' to done and the stage to 'In construction'. Interface #27 picks up the released order and creates the Cityworks work order. Record the order number on the case. Autoflow sends 'NSV – Payment received / next steps' with the NNWW Guidelines for New Service Installation."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R10C1P1",
+    "old": "Release only after full payment [to confirm]: the InvoiceCloud e-mail says so, but SOP B releases right after creation.]",
+    "new": "Base rule: release only after full payment [to confirm]: the InvoiceCloud e-mail says so, but SOP B releases right after creation. The case step has the precondition stage 'Paid'. It is a procedure gate on the case, not a block in S/4. If the autoflow e-mail is not sent, the technician sends the template by hand. D5, if agreed, writes the Cityworks work-order number to the case.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R10C2P0",
+    "old": "extension field 'S/4 order no.'",
+    "new": "extension field 'S/4 order no.'; case step 'Release NSI order'; autoflow Send Email"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R10C3P0",
+    "old": "Administrative Technician",
+    "new": "Administrative Technician / System"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R11C1P1",
+    "old": "alerts on failed messages.]",
+    "new": "alerts on failed messages. No fixed wait; Distribution checks EC20 / IE03 only on error or as a sample.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R12C1P0",
+    "old": "New Services finds the closed order (daily S/4 NSI close-date report; or D5 sets the case automatically, if agreed) and sets stage 'Installed – ready for move-in' or 'Work completed'. A notification goes to Metering & AMI to program the meter.",
+    "new": "D5 (recommended) sets stage 'Installed – ready for move-in' with the completion date when Cityworks closes the order. Fallback without D5: New Services finds the closed order in the daily S/4 NSI close-date report and sets the stage ('Installed – ready for move-in' or 'Work completed') by hand. Autoflow then notifies New Services that the move-in is due and Metering & AMI to program the meter."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R12C1P1",
+    "old": "[to confirm D5 scope].]",
+    "new": "[to confirm D5 scope; Track 3]. Meter notice: the recipient must be a contact in master data, or Metering & AMI gets an in-app notification or a task [to confirm]. A rule that reacts to a stage set through the API needs 'Enable for Bulk Operations' [to confirm in the tenant].]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R12C2P0",
+    "old": "NSI close-date report (Work Zone tile); case stage; autoflow notification or case e-mail to WWmtr",
+    "new": "D5 (recommended); NSI close-date report (Work Zone tile, fallback); case stage; autoflow notification / e-mail 'NSV – Meter programming'"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R12C3P0",
+    "old": "Administrative Technician / System",
+    "new": "System / Administrative Technician (fallback)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R14C1P0",
+    "old": "Complete the case.",
+    "new": "Complete the case. For NSI, autoflow sends 'NSV – Service active' to the applicant and the End Customer."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R1C1P0",
+    "old": "The channel creates a ZNSV case, category MF_NSV_NSI.",
+    "new": "The channel creates a ZNSV case. Or the requestor submits the request in MiPortal and G15 creates the case (when G15 is agreed). By phone, the agent creates the case. The Administrative Technician triages it: category MF_NSV_NSI, request purpose and jurisdiction. The technician searches the applicant account and links it, and creates it if the request is not information-only."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R1C1P1",
+    "old": "[SCv2; Request Form 06-2023.]",
+    "new": "[SCv2; T01–T02. Request Form 06-2023. Standard duplicate check and DQM address check at creation.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R1C2P0",
+    "old": "E-mail channel → ZNSV case",
+    "new": "E-mail channel or MiPortal (G15) → ZNSV case; customer search / create"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R1C3P0",
+    "old": "Requestor / System",
+    "new": "Requestor / System / Administrative Technician"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R2C1P0",
+    "old": "Write the current condition as a case note.",
+    "new": "Write the current condition as a case note. Fill the tap, device location, site plan and easement fields."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R2C1P1",
+    "old": "[SCv2 + S/4HANA; E.g.",
+    "new": "[SCv2 + S/4HANA; T03. E.g."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R3C1P0",
+    "old": "Complete the NSI fee sheet:",
+    "new": "Complete the NSI fee sheet from the Library template:"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R3C1P0",
+    "old": "Attach and send it with 'NSV – Fee sheet'.",
+    "new": "Attach and send it with 'NSV – Fee sheet'. Stage 'Fee sent'; the fee sheet date is stored."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R3C1P1",
+    "old": "[SCv2; NSI fee sheet",
+    "new": "[SCv2; T04. The 30-day validity starts from the fee sheet date. NSI fee sheet"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R4C1P0",
+    "old": "Receive the signed fee sheet in the case.",
+    "new": "The requestor signs the fee sheet and replies to the same e-mail. The reply attaches to the case."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R4C1P1",
+    "old": "[SCv2]",
+    "new": "[SCv2; T05.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R4C3P0",
+    "old": "Administrative Technician",
+    "new": "Requestor / Administrative Technician"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R5C1P0",
+    "old": "Find or create the applicant. Find or create the End Customer and record it on the case.",
+    "new": "The applicant is already linked from triage (step 10); create it now if it was not created then. Find or create the End Customer, if it is not the applicant, and record it on the case."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R5C1P1",
+    "old": "[SCv2; DQM",
+    "new": "[SCv2; T06. DQM"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R6C1P0",
+    "old": "Create the miscellaneous contract account for the applicant.",
+    "new": "Create the miscellaneous contract account for the applicant. Store the contract account number on the case."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R6C1P1",
+    "old": "[SCv2 → S/4HANA; Replaces",
+    "new": "[SCv2 → S/4HANA; T06. Created once per applicant. Replaces"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R7C1P0",
+    "old": "Send the InvoiceCloud sheet with 'NSV – Payment link'. Stage 'Awaiting payment'.",
+    "new": "Run the S/4 New Service function: End Customer, services (Yes / No), size, quantity, permit and street-repair quantity and total. Check the total against the signed fee sheet and confirm. One run creates connection object, premise, water / sewer / solid-waste installations, device location, tap (IS-U connection), the fee documents on the miscellaneous contract account [to confirm] and the NSI order. The order stays unreleased [to confirm with the S/4 programme]. Answer No to the cash desk pop-up until it is removed."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R7C1P1",
+    "old": "[SCv2; SOP step 13 sends the link before the TMD is created.]",
+    "new": "[S/4HANA; T07. Remediated legacy program, S/4 programme scope [to confirm]. Requests to the S/4 programme: carry the case ID, leave the order unreleased, no Cash Desk pop-up. Fallback transactions ES55 / ES60 / ES65 / ES30 / IE01 / IW31 + FPE1: to confirm with the S/4 programme; not found in the SAP material held.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R7C2P0",
+    "old": "E-mail template",
+    "new": "New Service function (Work Zone tile)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R8C1P0",
+    "old": "Run the S/4 New Service function: End Customer, services (Yes / No), size, quantity, permit and street-repair quantity and total; confirm the total. It creates connection object, premise, water / sewer / solid-waste installations, device location, tap (IS-U connection), fee documents and the NSI order. Answer No to the cash desk pop-up.",
+    "new": "Send 'NSV – Payment link' with the processor link, the miscellaneous contract account number and the amount due. No InvoiceCloud sheet PDF. Stage 'Awaiting payment'."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R8C1P1",
+    "old": "[S/4HANA; Remediated legacy program, S/4 programme scope [to confirm]; fallback ES55 / ES60 / ES65 / ES30 / IE01 / IW31 + FPE1.]",
+    "new": "[SCv2; T08. Sent after the fee is posted (step 70), so the payment clears an open item. The requestor is asked to pay within 14 days; the work list shows the stage and the fee sheet date. Contract account number and amount as template placeholders [to confirm in the tenant]; if not possible, the technician types the two values.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R8C2P0",
+    "old": "New Service function (Work Zone tile)",
+    "new": "E-mail template"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R9C1P1",
+    "old": "[SCv2]",
+    "new": "[SCv2; T07. Done right after the New Service run (step 70). Link the new premise to the case and check the open fee item in Contract Account > Financials.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R10C1P0",
+    "old": "Confirm the payment in Financials > Payments (posted from the processor through OS-P02, or by Customer Service for a check).",
+    "new": "The requestor pays online against the miscellaneous contract account, or by check at Customer Service. The processor payment lot (OS-P02) or the cash desk / check lot posting clears the fee item. Check Contract Account > Financials (open items, payments) and set stage 'Paid'."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R10C1P1",
+    "old": "[SCv2; Wrong contract account in the processor: Accounting transfers it (exception).]",
+    "new": "[S/4HANA FI-CA; SCv2; T09–T11. No e-mail to Accounting; Accounting works only clarification items. Wrong contract account in the processor: Accounting transfers it (exception). Interim only, until OS-P02 is live: 'NSV – Payment confirmation to Accounting' from the case. Optional proposal SC-I10 sets stage 'Paid' when the item is cleared.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R10C2P0",
+    "old": "Contract Account > Financials > Payments",
+    "new": "Payment lot (OS-P02) / cash desk or check lot; Contract Account > Financials"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R10C3P0",
+    "old": "Administrative Technician",
+    "new": "Requestor / System / Customer Service / Administrative Technician"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R11C1P0",
+    "old": "Release the NSI order with the case ID (if not released at creation). Interface #27 sends it to Cityworks. Send 'NSV – Payment received / next steps' with the NNWW Guidelines for New Service Installation. Stage 'In construction'.",
+    "new": "When the stage is 'Paid', release the NSI order (with the case ID) in S/4. Set the mandatory case step 'Release NSI order' to done and the stage to 'In construction'. Interface #27 creates the Cityworks work order. Autoflow sends 'NSV – Payment received / next steps' with the NNWW Guidelines for New Service Installation. The requestor replies to this e-mail to ask for the coordination meeting."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R11C1P1",
+    "old": "[S/4HANA → Cityworks; SCv2; Release after payment [to confirm].]",
+    "new": "[S/4HANA → Cityworks; SCv2; T12–T14. Base rule: release after payment [to confirm]. The case step has the precondition stage 'Paid': the agent cannot set it done before, and the phase cannot be completed. It is a procedure gate, not a block in S/4. D5, if agreed, writes the Cityworks work-order number to the case. Fallback for the e-mail: the technician sends the template.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R11C2P0",
+    "old": "NSI order; interface #27",
+    "new": "NSI order; case step 'Release NSI order'; interface #27; autoflow Send Email"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R11C3P0",
+    "old": "Administrative Technician",
+    "new": "Administrative Technician / System"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R12C1P1",
+    "old": "[—]",
+    "new": "[T15–T20.]"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P116",
+    "text": "As-is to To-be Traceability (NSI Visio Flows)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P115",
+    "text": "The list maps every step of the client's Visio flows 'NSI New Service Install Work Orders' (Initiation 1.0–23.0) and 'NSI Work Order Closure' (Closure 1.0–5.0) to the to-be steps T01–T20. The notes in the 10.2.1 and 10.2.8 steps tables show the T number of each step. The full mapping with roles, systems and objects is in 'NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0'. NNWW can validate the design against the two flows with this list."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 1.0–2.0 (get the form; e-mail it to the New Services mailbox) → T01 (10.2.1 step 10): the request creates a ZNSV case by e-mail, by phone through an agent, or in MiPortal when G15 is agreed."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 7.0–9.0 and decision 'Does requestor exist?' (search and create the business partner) → T02 (10.2.1 step 10): done once, at triage, with the duplicate check and DQM. No business partner for an information-only request."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 3.0 (research; notes on the form) → T03 (10.2.1 step 20): the research is a case note and case fields."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 4.0, 4.1, 5.0, 5.1–5.2 and 6.0 (determine the fees; choose the NSI or SDF sheet; complete and e-mail the fee sheet) → T02 / T04 (10.2.1 steps 10 and 30): the case category gives the fee sheet; the template comes from the Library and is sent from the case."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 5.3 (save the fee sheet in the year / jurisdiction folder with a file-name code) → removed: the fee sheet is a case attachment; request purpose and jurisdiction are case fields."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 5.1 in the Requestor lane and the wait timer (receive the fee sheet; wait) → T05 and T08 (10.2.1 steps 40 and 80): the signed sheet comes back on the case; status Customer Action; the work list shows the stage and the fee sheet date."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 10.0–12.0 (create the business agreement 'Miscellaneous Billing Account') → T06 (10.2.1 steps 50–60): the miscellaneous contract account is created once with the CAA1 mashup; the number is stored on the case."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 14.0–17.1 and 20.0 (Tech Master Data Dashboard; Create New Service; End Customer; services and fees) → T06 / T07 (10.2.1 steps 50 and 70): End Customer on the case; one run of the S/4 New Service function, moved before the payment request."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 18.0 (screen print of the new service details) → T07 (10.2.1 step 90): the numbers are case fields; the print is removed. Initiation 19.0 (Cash Desk pop-up, click No) → removed if the S/4 programme agrees."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 13.0 (create the InvoiceCloud sheet PDF) → removed. Initiation 13.1 (e-mail the sheet) → T08 (10.2.1 step 80): one template e-mail 'NSV – Payment link' with the contract account number and the amount due."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 6.1, the link to step 21.0 and the decision 'Payment method' (the requestor pays online or by check) → T09 / T10 (10.2.1 step 100): online payment against the miscellaneous contract account, or check at Customer Service."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 21.0, 21.1 and 21.2 (forward the confirmation to Accounting; Accounting posts online payments; Customer Service posts checks) → T10 / T11 (10.2.1 step 100): the processor payment lot (OS-P02) posts online payments; Customer Service posts checks at receipt; the technician checks Financials and sets stage 'Paid'. No e-mail to Accounting (interim template until OS-P02 is live)."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 23.0 and its annotation (the SAP NSI work order creates the Cityworks work order) → T12 / T13 (10.2.1 step 110): release after payment with the case step 'Release NSI order'; interface #27 creates the Cityworks work order."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Initiation 22.0 and 22.1 (e-mail the next steps with the guidelines) → T14 (10.2.1 step 110): sent by autoflow when the stage is 'In construction'."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Closure 1.0–3.0 (verify work and parts; add pick ticket and truck location; close the work order) → T15 (10.2.8 step 10): no change; the work stays in Cityworks."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Closure wait of 15 minutes → removed. Closure 4.0 (verify that the data interfaced) → T16 (10.2.8 steps 20–30): interface #18 with monitoring; EC20 / IE03 check only on error or as a sample."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Closure annotation on 4.0 (closure creates a move-in work order in SAP) → T17 (10.2.8 step 40): the case stage 'Installed – ready for move-in' is the trigger, set by D5 (recommended) or from the close-date report; the as-is item is [to confirm]."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "Closure 5.0 (e-mail the meter information to the meter group) → T18 (10.2.8 step 50): autoflow notice to Metering & AMI; recipient set-up [to confirm]."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P117",
+    "style_from": "P24",
+    "text": "SOP section H, not on the Visio (close-date report to a spreadsheet; copy BP and premise; check device and reading; CRM move-in) → T17, T19 and T20 (10.2.8 steps 40 and 60–90): case list by stage; move-in wizard with the D1 rule (no turn-on order); 'NSV – Service active' e-mail; case completed."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P113",
+    "text": "US-10.15 (10.2.1) – FE-10.6: As a New Services supervisor, I want the case step 'Release NSI order' to be possible only when the stage is 'Paid' so that no NSI order goes to the field before the fee is paid."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P113",
+    "text": "US-10.16 (10.2.1) – FE-10.2: As a requestor, I want to get the next-steps e-mail with the installation guidelines when my order is released so that I know what happens next."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P113",
+    "text": "US-10.18 (10.2.1) – FE-10.5: As a requestor, I want one payment e-mail with the link, my contract account number and the amount due so that I can pay without a separate payment sheet."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P154",
+    "text": "US-10.17 (10.2.8) – FE-10.7: As a New Services technician, I want the case to move to 'Installed – ready for move-in' and Metering & AMI to be notified when Cityworks closes the work order so that I do not run a daily report."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R1C1P1",
+    "old": "[Cityworks]",
+    "new": "[Cityworks; T15.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R2C1P1",
+    "old": "Today closure also creates a move-in work item in SAP.]",
+    "new": "Today closure also creates a move-in work item in SAP. To-be: the case stage 'Installed – ready for move-in' is the move-in trigger; whether the S/4 programme keeps this item is [to confirm].]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R2C1P1",
+    "old": "[Cityworks → S/4HANA; Integration",
+    "new": "[Cityworks → S/4HANA; T16. Integration"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R3C1P1",
+    "old": "[S/4HANA; Replaces",
+    "new": "[S/4HANA; T16. Replaces"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R4C1P0",
+    "old": "Each day, run the S/4 NSI close-date report ('NSI Order Close date in CW'). For each closed order, open the ZNSV case and set stage 'Installed – ready for move-in'. If D5 is agreed, D5 sets the stage and this step becomes a check.",
+    "new": "D5 (recommended) sets the case stage 'Installed – ready for move-in' and the completion date when the Cityworks work order closes. Fallback without D5: each day, run the S/4 NSI close-date report ('NSI Order Close date in CW'); for each closed order, open the ZNSV case and set the stage by hand."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R4C1P1",
+    "old": "[S/4HANA; SCv2; Replaces the Excel export. D5 needs the case ID on the S/4 order and in #27.]",
+    "new": "[SCv2; S/4HANA; T17. Replaces the Excel export and the copy of BP and premise from the order. D5 needs the case ID on the S/4 order and in #27. D5 is Track 3 and needs agreement [to confirm]. With D5 the report is only the weekly reconciliation.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R4C2P0",
+    "old": "NSI close-date report (Work Zone tile); case stage; D5 (optional)",
+    "new": "D5 (recommended); case stage; NSI close-date report (Work Zone tile, fallback)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R4C3P0",
+    "old": "Administrative Technician / System",
+    "new": "System / Administrative Technician (fallback)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R5C1P0",
+    "old": "Notify Metering & AMI with premise and device to program the AMI meter (autoflow notification on the stage, or case e-mail to WWmtr). Metering confirms on the case.",
+    "new": "On the stage change, autoflow notifies New Services that the move-in is due. It also notifies Metering & AMI with premise and device to program the AMI meter ('NSV – Meter programming'). Metering confirms on the case."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R5C1P1",
+    "old": "[SCv2; Replaces the untracked e-mail to WWmtr.]",
+    "new": "[SCv2; T18. Replaces the untracked e-mail from Distribution to WWmtr. Autoflow e-mail recipients are role-based parties, or accounts, individual customers and contacts in master data. So the WWmtr mailbox must be a contact, or Metering & AMI users get an in-app notification or a task [to confirm]. If the stage is set through the API (D5), the rule actions need 'Enable for Bulk Operations' [to confirm in the tenant]. Fallback: case e-mail to WWmtr.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R5C3P0",
+    "old": "Administrative Technician / System / Metering & AMI",
+    "new": "System / Metering & AMI"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R6C1P1",
+    "old": "[SCv2; Replaces the order",
+    "new": "[SCv2; T19. Replaces the order"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R7C1P1",
+    "old": "[SCv2 → S/4HANA; UNAS_MON",
+    "new": "[SCv2 → S/4HANA; T19. UNAS_MON"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R8C1P1",
+    "old": "[S/4HANA; Replaces the CRM NSI pop-up.",
+    "new": "[S/4HANA; T19. Replaces the CRM NSI pop-up."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R9C1P0",
+    "old": "Add the SWC note on the case (and in S/4 if billing needs it). Send 'NSV – Service active' and complete the case.",
+    "new": "Add the SWC note on the case if it is still needed (and in S/4 if billing needs it). Complete the case. Autoflow sends 'NSV – Service active' to the applicant and the End Customer."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R9C1P1",
+    "old": "[SCv2; Meaning of the SWC note [to confirm].]",
+    "new": "[SCv2; T20. Meaning of the SWC note [to confirm]. Fallback for the e-mail: the technician sends the template. The close-date report is compared with open cases each week (10.2 step 140).]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R9C2P0",
+    "old": "Case note; e-mail template",
+    "new": "Case note; autoflow Send Email"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R9C3P0",
+    "old": "Administrative Technician",
+    "new": "Administrative Technician / System"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P173",
+    "text": "For NSI, the fee is posted before the payment request is sent. The S/4 New Service function posts it [to confirm], so the payment clears an open item on the miscellaneous contract account."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P175",
+    "text": "The NSI order is created unreleased. It is released only when the case stage is 'Paid'. The mandatory case step 'Release NSI order' has the precondition stage 'Paid'. This is a procedure gate on the case; S/4 does not block the release [to confirm with NNWW]."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P180",
+    "text": "NSI closure: the case stage 'Installed – ready for move-in' is the trigger for the move-in. D5 sets it if agreed; otherwise New Services sets it from the close-date report. The move-in is never automatic, because rate category, mailing address and deposit need a person."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P186",
+    "text": "New Services does not e-mail Accounting for online payments once processor postings reach FI-CA through OS-P02. The template 'NSV – Payment confirmation to Accounting' is interim only."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R3C1P0",
+    "old": "Accounting and Customer Service post payments in FI-CA.",
+    "new": "Payments post in FI-CA through the processor payment lot (OS-P02) or by Customer Service (checks); Accounting clears exceptions."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R4C1P0",
+    "old": "has no open fee item [to confirm].",
+    "new": "has no open fee item [to confirm]. For NSI, the mandatory case step 'Release NSI order' has the precondition stage 'Paid'. It is a procedure gate on the case, not a block in S/4."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R12C1P0",
+    "old": "any open fee item is reversed.",
+    "new": "any open fee item is reversed. For NSI, the unreleased order and the new technical master data are also cleaned up [to confirm, question 10.27]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R5C1P0",
+    "old": "Daily worklist for move-ins and revenue assurance",
+    "new": "Move-in worklist when D5 is not used (fallback), weekly reconciliation and revenue assurance"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P212",
+    "old": "because FI-CA needs a contract partner.",
+    "new": "because FI-CA needs a contract partner. No BP is created for an information-only request."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P224",
+    "text": "Each row gives the status of the object for the NSI design: existing in design, changed, new, or S/4 programme. The four 'Config' rows are configuration, not builds; they are listed so that the table matches the 22 objects in 'NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0'. SC-I10 is a proposal only and is not counted in the builds until agreed. The labels S4-NSV-01 to S4-NSV-04 are placeholders; the S/4 programme assigns the ids."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R1C1P0",
+    "old": "demolition move-out → no turn-off order",
+    "new": "demolition move-out → no turn-off order. Status: existing in design"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R2C1P0",
+    "old": "S/4 New Service function, NSI order create and NSI close-date report (legacy custom programs) – S/4 custom-code remediation, not SCv2",
+    "new": "S/4 New Service function (legacy custom program 'Create New Service') – S/4 custom-code remediation, not SCv2. Requests to the S/4 programme: carry the case ID, leave the order unreleased, drop the Cash Desk pop-up, cover the SDF variant [to confirm]. Status: S/4 programme"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R2C3P0",
+    "old": "Legacy #17–#30 (S/4 programme)",
+    "new": "S4-NSV-01 (placeholder label; the S/4 programme assigns the id). Not part of legacy #17–#30, which are interfaces"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R2C0P0",
+    "cells": [
+     "E",
+     "Create NSI Order (legacy custom program, SDF path, used when the premise exists) – remediate, or retire if the New Service function covers the SDF variant. Status: S/4 programme",
+     "M",
+     "S4-NSV-02 (placeholder label)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R2C0P0",
+    "cells": [
+     "R",
+     "NSI Work Order Details – the NSI close-date report (legacy ZNSI_WO_DET). Fallback trigger for the move-in and weekly reconciliation against open ZNSV cases. Status: S/4 programme",
+     "M",
+     "S4-NSV-03 (placeholder label)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R2C0P0",
+    "cells": [
+     "E",
+     "Mass posting of FI-CA document (legacy custom transaction ZFPE1M), used for adjustment, demolition and hydrant test fees. BPD-10 replaces it with SCv2 Manual Posting or FPE1 [to confirm]. Not used in the NSI path. Status: S/4 programme",
+     "—",
+     "S4-NSV-04 (placeholder label)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R3C1P0",
+    "old": "S/4 interfaces SAP → Cityworks NSI work order (#27), Cityworks → SAP NSI detail update (#18), New Service (#22), GIS NSI updates (#29) – re-platformed by the S/4 programme",
+    "new": "SAP → Cityworks NSI work order – re-platformed by the S/4 programme. Picks up released NSI orders and creates the Cityworks work order. Must carry the ZNSV case ID. Run frequency [to confirm]. Status: S/4 programme"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R3C3P0",
+    "old": "Interfaces #27, #18, #22, #29",
+    "new": "Interface #27"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R3C0P0",
+    "cells": [
+     "I",
+     "Cityworks → SAP repair / NSI work order detail update – re-platformed. On Cityworks closure it posts device installation, installation read and tap data. Needs monitoring with alerts, so that the 15-minute wait and the routine EC20 / IE03 check can stop. The as-is move-in work item at closure is [to confirm]. Status: S/4 programme",
+     "M",
+     "Interface #18"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R3C0P0",
+    "cells": [
+     "I",
+     "New Service (outbound, S/4 → Cityworks / Public Works) – re-platformed. No change from the NSI flow mapping. Status: S/4 programme",
+     "M",
+     "Interface #22"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R3C0P0",
+    "cells": [
+     "I",
+     "SAP → GIS NSI updates – re-platformed; sends new service data to GIS [to confirm]. No change from the NSI flow mapping. Status: S/4 programme",
+     "M",
+     "Interface #29"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R3C0P0",
+    "cells": [
+     "I",
+     "Meter Inventory Update (outbound, S/4 → Cityworks / Public Works) – re-platformed. To check only: does it already give the meter group the data that Distribution e-mails today? Status: S/4 programme",
+     "—",
+     "Interface #20"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R4C1P0",
+    "old": "(SAP standard DQM integration)",
+    "new": "(SAP standard DQM integration). Status: existing in design"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R5C1P0",
+    "old": "replaces the payment e-mail to Accounting",
+    "new": "replaces the payment e-mail to Accounting and the manual posting by Accounting. Must cover payments on miscellaneous contract accounts [to confirm]. Status: existing in design (dependency)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R5C0P0",
+    "cells": [
+     "I",
+     "Payment processor hosted page as a mashup, for card payments with agent help – optional; not needed for the base NSI flow. No card data in SCv2. Status: existing in design",
+     "—",
+     "G11 (SCv2 project)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R6C1P0",
+    "old": "Cityworks work-order number and closure to the case – optional; only if the Track 3 item is agreed; mapping extended to S/4-originated NSI orders (case ID on the order and in #27)",
+    "new": "Cityworks work-order number and closure to the case – recommended for ZNSV; Track 3, needs agreement. Closure sets stage 'Installed – ready for move-in' and the completion date. Mapping extended to S/4-originated NSI orders (case ID on the order and in #27). BPD-10 works without it, with the close-date report. Status: changed (recommended instead of optional)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R6C0P0",
+    "cells": [
+     "I",
+     "NSI fee cleared to the case – proposed, optional. Sets ZNSV stage 'Paid' when the fee item on the miscellaneous contract account is cleared. Uses the public case API; no SCv2 core change. It may be built as one more D4 event (S/4 events to cases) instead of a separate flow. Without it the technician checks Contract Account > Financials. Not counted in the builds until agreed. Status: new (proposed)",
+     "[to confirm]",
+     "SC-I10 (proposed; SCv2 project with the S/4 programme)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R7C1P0",
+    "old": "move-in wizard – contingent",
+    "new": "move-in wizard – contingent. Status: existing in design"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R8C1P0",
+    "old": "only if a formal S/4 letter is required",
+    "new": "only if a formal S/4 letter is required; not used in the NSI flow. Status: existing in design"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R9C1P0",
+    "old": "no BPD-10-specific build",
+    "new": "no BPD-10-specific build. Waits for a SOW change; e-mail stays the base channel. The NSI request field list must be added to the G15 specification. Status: existing in design (dependency)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R9C0P0",
+    "cells": [
+     "Config",
+     "ZNSV case type, categories MF_NSV_*, stage code list, extension fields and case phases (Intake, Fee, Payment, Construction, Move-in) with the mandatory step 'Release NSI order' and its precondition stage 'Paid'. Status: changed (phases and step are now base design)",
+     "—",
+     "Configuration (no register id)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R9C0P0",
+    "cells": [
+     "Config",
+     "E-mail channels, templates and Library – 'NSV – Payment link' with contract account number and amount, no InvoiceCloud sheet for NSI; guidelines as standard attachment of 'NSV – Payment received / next steps'; 'NSV – Payment confirmation to Accounting' interim only. Status: changed",
+     "—",
+     "Configuration (no register id)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R9C0P0",
+    "cells": [
+     "Config",
+     "Autoflow rules for ZNSV – three rules on case update (next steps; move-in due and meter programming; service active). Standard autoflow, no development. 'Enable for Bulk Operations' on actions that must run after an API update [to confirm]. Status: new",
+     "—",
+     "Configuration (no register id)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T20R9C0P0",
+    "cells": [
+     "Config",
+     "Create Contract Account (CAA1) mashup and Contract Account Financials (open items, payments) for role Z_NEW_SERVICE; the Miscellaneous account category is S/4 configuration. Status: existing in design",
+     "—",
+     "Configuration (no register id)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R2C2P0",
+    "old": "reverse the open fee item (owner: New Services)",
+    "new": "reverse the open fee item; for NSI also the unreleased order and the new technical master data [to confirm, question 10.27] (owner: New Services)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T21R14C0P0",
+    "cells": [
+     "Autoflow e-mail or notification not sent",
+     "The rule is not triggered (for example a stage set through the API without 'Enable for Bulk Operations') or there is no valid recipient",
+     "The technician sends the template from the case; the rule set-up is corrected (owner: New Services / SCv2 administration)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R8C1P0",
+    "old": "as a reply on the case e-mail thread.",
+    "new": "as a reply on the case e-mail thread. D5 is recommended for ZNSV (Track 3, needs agreement): it sets the stage at closure, and the report becomes the fallback and the weekly reconciliation."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R15C1P0",
+    "old": "in the S/4 programme, not in SCv2.",
+    "new": "in the S/4 programme, not in SCv2. They are NNWW custom programs and are not part of the legacy interfaces #17–#30; the S/4 programme assigns their inventory ids."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R16C1P0",
+    "old": "out of scope unless agreed)",
+    "new": "out of scope unless agreed; recommended for ZNSV)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R17C1P0",
+    "old": "Order release only after full payment.",
+    "new": "Order release only after full payment. Base rule in this design: the order is created unreleased and the case step 'Release NSI order' has the precondition stage 'Paid'. The point is closed only after NNWW confirms it."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Decision",
+     "NSI order of steps: the S/4 New Service function runs before the payment request, in 10.2 and in 10.2.1. The fee is an open item on the miscellaneous contract account and the payment clears it. The SOP sends the link first."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Decision",
+     "No InvoiceCloud sheet PDF for NSI. The template 'NSV – Payment link' carries the processor link, the contract account number and the amount due. 'NSV – Payment confirmation to Accounting' is interim only, until OS-P02 is live."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Decision",
+     "The applicant is searched and linked at triage. It is created at triage only when the request is not information-only. The miscellaneous contract account is created once, after the signed fee sheet."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Decision",
+     "The next-steps e-mail, the meter-programming notice and the 'Service active' e-mail are sent by autoflow. Manual send from the case stays as the fallback."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Decision",
+     "After Cityworks closure, the case stage 'Installed – ready for move-in' is the one move-in work list. There is no automatic move-in: rate category, mailing address, deposit and contract account need a person. The design does not rely on the as-is move-in work item in SAP [its fate is to confirm with the S/4 programme]."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Decision",
+     "Not proposed: a technical block of the order release in S/4 on payment status (it would be new custom code), and time-based automatic reminders or automatic case closure after 30 days (the work list shows the stage and the fee sheet date)."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Assumption",
+     "The S/4 New Service function posts the NSI fee documents on the miscellaneous contract account (the SOP has no manual posting step for NSI). If not, a posting step (SCv2 Manual Posting or FPE1) is needed before the payment link."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Assumption",
+     "OS-P02 covers payments on miscellaneous contract accounts, and the selected processor (MP-D05) can take a payment against such an account."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "Assumption",
+     "An autoflow rule reacts to a stage set through the API (D5, SC-I10) when 'Enable for Bulk Operations' is on. To test in the tenant."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "To confirm",
+     "The S/4 programme leaves the NSI order unreleased at creation, carries the case ID, drops the Cash Desk pop-up and covers the SDF variant in the remediated New Service function."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R27C0P0",
+    "cells": [
+     "To confirm",
+     "SC-I10 'NSI fee cleared to the case': proposed optional interface, not counted in the builds until agreed (change control). It can be one more D4 event instead of a separate flow."
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R2C1P0",
+    "old": "payment visibility with no new development.",
+    "new": "payment visibility with no new BPD-10 development in the build count."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R6C1P0",
+    "old": "S/4 NSI order with case ID and hand-off to Cityworks",
+    "new": "S/4 NSI order with case ID, release after payment (case step) and hand-off to Cityworks"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R7C1P0",
+    "old": "(S/4 NSI close-date report; D5 if agreed)",
+    "new": "(D5 recommended; S/4 NSI close-date report as fallback)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T25R14C0P0",
+    "cells": [
+     "US-10.15 (10.2.1) – FE-10.6",
+     "As a New Services supervisor, I want the case step 'Release NSI order' to be possible only when the stage is 'Paid' so that no NSI order goes to the field before the fee is paid. Acceptance criteria: Given a ZNSV case in stage 'Awaiting payment', when the technician tries to set the step 'Release NSI order' to done, then SCv2 does not allow it and the phase cannot be completed. Given stage 'Paid', the step can be set done and the technician sets stage 'In construction'."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T25R14C0P0",
+    "cells": [
+     "US-10.16 (10.2.1) – FE-10.2",
+     "As a requestor, I want to get the next-steps e-mail with the installation guidelines when my order is released so that I know what happens next. Acceptance criteria: Given a ZNSV case, when the stage changes to 'In construction', then autoflow sends 'NSV – Payment received / next steps' with the guidelines attached, and my reply threads into the same case."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T25R14C0P0",
+    "cells": [
+     "US-10.17 (10.2.8) – FE-10.7",
+     "As a New Services technician, I want the case to move to 'Installed – ready for move-in' and Metering & AMI to be notified when Cityworks closes the work order so that I do not run a daily report. Acceptance criteria: Given D5 is agreed and the NSI order carries the case ID, when the Cityworks work order closes, then the stage and the completion date are set on the case, New Services gets the move-in notice and Metering & AMI gets the meter-programming notice [recipient set-up to confirm]. Without D5, the stage is set by hand from the close-date report and the same notices are sent."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T25R14C0P0",
+    "cells": [
+     "US-10.18 (10.2.1) – FE-10.5",
+     "As a requestor, I want one payment e-mail with the link, my contract account number and the amount due so that I can pay without a separate payment sheet. Acceptance criteria: Given the fee is posted on the miscellaneous contract account, when the technician sends 'NSV – Payment link', then the e-mail shows the processor link, the contract account number and the amount due, no PDF sheet is attached and the stage is 'Awaiting payment'."
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R1C1P0",
+    "old": "SOP section B releases right after creation.",
+    "new": "SOP section B releases right after creation. Who may override the rule, and how is it recorded?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R3C1P0",
+    "old": "Is D5 (Track 3) agreed?",
+    "new": "Is D5 (Track 3, recommended for ZNSV) agreed?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R4C1P0",
+    "old": "plus FPE1?",
+    "new": "plus FPE1? The standard transaction list is not found in the SAP material held and is to confirm with the S/4 programme. What are the S/4 programme inventory ids of the four custom objects (they are not part of legacy #17–#30)?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R17C1P0",
+    "old": "instead of by e-mail?",
+    "new": "instead of by e-mail? Does the meter group still need a notice in the to-be (legacy interface #20 Meter Inventory Update may already give the data)? If a notice is sent: is the WWmtr mailbox created as a contact, or do Metering & AMI users get an in-app notification or a task?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R24C1P0",
+    "old": "shown to the portal user?",
+    "new": "shown to the portal user? Is the NSI request form with its fields and attachments in the G15 scope (SOW change), and does it include the signature on the fee sheet?"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.25",
+     "Does the S/4 New Service function post the fee documents on the miscellaneous contract account? The SOP has no manual posting step for NSI. The to-be order of steps depends on it."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.26",
+     "Does the New Service function release the NSI order today? SOP section A has no release step; section B releases by hand. If it releases, #27 sends the order to Cityworks before payment. Will the S/4 programme change the remediated function: case ID field, order left unreleased, no Cash Desk pop-up, SDF variant?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.27",
+     "If the fee is not paid within 30 days: who reverses the fee document, cancels the unreleased order and cleans up the new technical master data? Or should the New Service function run only after payment, with the fee posted first by another step?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.28",
+     "How is the open fee item kept out of dunning and interest while the requestor has 14 to 30 days to pay (due date or dunning lock on the miscellaneous contract account)?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.29",
+     "Can the processor (MP-D05) take a payment against a miscellaneous contract account with the balance shown, so that the requestor does not type the account number and the amount? Is the 'Waterworks Miscellaneous Fees' page kept? Does OS-P02 include these payments, and from which date?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.30",
+     "What does 'Cityworks NSI work order closure automatically creates a move-in work order in SAP' create today: an order, a notification or a work item? Is it still needed when the case stage drives the move-in? The SOP also names a 'Move-Ins inbox' in Cityworks."
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.31",
+     "Can the S/4 New Service function be opened from the case with the BP and the contract account passed, or is it a launchpad tile only?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.32",
+     "Do autoflow actions run when D5 or SC-I10 updates the case through the API ('Enable for Bulk Operations' to test in the tenant)? Do e-mail templates support case extension fields (contract account number, amount) as placeholders? Is a time-based reminder for the 30-day and 14-day limits possible in the tenant, or is the work list enough?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.33",
+     "How often does interface #27 run, and can the release trigger it at once?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.34",
+     "Is SC-I10 (NSI fee cleared to the case) wanted? As its own flow, or as one more D4 event?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.35",
+     "Is the InvoiceCloud payment sheet also removed for SDF, adjustment, demolition and hydrant field test requests, as for NSI?"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R24C0P0",
+    "cells": [
+     "10.36",
+     "The SOP overview for section A says 'Charge requestor the disconnect fee by InvoiceCloud'. Is this a copy error? The SOP has empty effective and revision dates. Is it final?"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "SD",
+  "file": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R3C1P0",
+    "old": "unchanged; new risk 18).",
+    "new": "unchanged; new risk 18). NSI flow mapping (NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0): the client's NSI Initiation and Closure flows are mapped to the to-be flow T01–T20, and process 10.2, §5.12, §6 (D5 named 'number and closure' and recommended for BPD-10, Track 3; optional proposal SC-I10 outside the build count), §8, §11 (risk 16, NSI proposed design and open questions) and Appendix B rows 18, 20, 22, 27 and 29 are updated."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R14C1P0",
+    "old": "Configuration Guide v2.0",
+    "new": "Configuration Guide v2.0; NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P64",
+    "old": "There is no chargeable SCv2 service order.",
+    "new": "There is no chargeable SCv2 service order. The client's NSI flows (Initiation and Closure) are mapped step by step to the to-be flow T01–T20 in NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P67",
+    "old": "Both need a SOW change and are outside the 12 builds until it is agreed.",
+    "new": "Both need a SOW change and are outside the 12 builds until it is agreed. The NSI flow mapping added one more proposal, SC-I10 (NSI fee cleared to the case). It is optional and is not counted in the builds until NNWW agrees (§6.6)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R2C1P0",
+    "old": "G15 (needed for MiPortal) and the optional SC-I09 also wait for a SOW change.",
+    "new": "G15 (needed for MiPortal) and the optional SC-I09 also wait for a SOW change. SC-I10 (NSI fee cleared to the case) is a proposed optional interface, also outside this count."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P79",
+    "old": "and the ZWQL extension fields and code lists.",
+    "new": "and the ZWQL extension fields and code lists; for New Services (BPD-10) the ZNSV case phases with the mandatory step 'Release NSI order' (precondition stage 'Paid'), the NSV e-mail templates, the fee sheet templates in the Library and the autoflow rules on the ZNSV stage."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R2C3P0",
+    "old": "ZNSV case → fee charged up front on a stand-alone miscellaneous contract account (CAA1 GUI mashup) → S/4 NSI order created by the S/4 New Service function → Cityworks (#27; details and closure back to S/4 through #18) → NSI move-in in the move-in wizard.",
+    "new": "One ZNSV case per request (e-mail or phone; MiPortal through G15 when agreed) → fee sheet from the Library template, sent by case e-mail → stand-alone miscellaneous contract account, created once (CAA1 GUI mashup) → the S/4 New Service function creates the unreleased NSI order and posts the fee before the payment request [to confirm] → 'NSV - Payment link' e-mail (replaces the InvoiceCloud sheet) → online payments post by the processor payment lot (OS-P02, MP-D05), cheques by Customer Service → mandatory case step 'Release NSI order' with precondition stage 'Paid' (procedure gate, not an S/4 block) → release → Cityworks (#27; details and closure back to S/4 through #18) → case stage set at closure (D5 recommended; NSI close-date report as fallback) → autoflow notifies New Services and Metering → NSI move-in in the move-in wizard (D1: no turn-on order)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R2C3P0",
+    "old": "No SCv2 service order",
+    "new": "No SCv2 service order. No SCv2 core change. Step mapping: NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R2C4P0",
+    "old": "D1 (rule entries); D5 only if agreed",
+    "new": "D1 (rule entries); D5 recommended (Track 3, needs agreement); SC-I10 proposed, optional"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R2C5P0",
+    "old": "#17–#30 (S/4 programme)",
+    "new": "#17–#30 (interfaces, S/4 programme); the New Service custom programs are S/4 objects and are not part of #17–#30"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T17R10C1P0",
+    "old": "the S/4 NSI order goes to Cityworks;",
+    "new": "the S/4 NSI order is released after payment and goes to Cityworks;"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T18R26C0P0",
+    "cells": [
+     "SC-I10",
+     "New proposal (optional)",
+     "NSI fee cleared to the case: sets the ZNSV stage 'Paid' when the fee item on the miscellaneous contract account is cleared; not counted in the builds until agreed (§6.6)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R5C1P0",
+    "old": "Required to keep today's automation",
+    "new": "Required to keep today's automation; recommended for BPD-10 (ZNSV)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R5C2P0",
+    "old": "Cityworks work-order number to the case",
+    "new": "Cityworks work-order number and closure to the case"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R5C3P0",
+    "old": "BPD-10 does not depend on D5; if D5 is agreed, its mapping also covers S/4 NSI orders (ZNSV case ID on the order and in interface #27).",
+    "new": "D5 is recommended for BPD-10 (Track 3, needs agreement): its mapping also covers S/4 NSI orders (ZNSV case ID on the order and in interface #27), and closure sets the case stage 'Installed - ready for move-in' with the completion date. BPD-10 does not depend on D5: the NSI close-date report is the fallback. Autoflow rules that react to a stage set through the API need 'Enable for Bulk Operations' [to confirm in the tenant]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P110",
+    "old": "(SC-I07, SC-I08)",
+    "new": "(SC-I07, SC-I08, SC-I10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P111",
+    "old": "Both are Track 3",
+    "new": "SC-I07 and SC-I08 are Track 3"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P111",
+    "text": "SC-I10 NSI fee cleared to the case (proposed, optional). It is not in the table below. It comes from the NSI flow mapping (NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0). It sets the ZNSV case stage to 'Paid' when the NSI fee item on the miscellaneous contract account is cleared. Without it, the technician checks Contract Account > Financials and sets the stage. It is an Integration Suite flow on the public case API, or one more D4 event. There is no SCv2 core change. The autoflow rules that react to this stage need 'Enable for Bulk Operations' [to confirm in the tenant]. It has no functional design and no effort estimate yet. It is not counted in the builds until NNWW agrees (change control §4.5.1).",
+    "style_from": "P111"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P135",
+    "old": "the S/4 New Service function creates the NSI order, and interface #27 (S/4 programme) sends it to Cityworks.",
+    "new": "the S/4 New Service function creates the unreleased NSI order [to confirm], and after payment and release interface #27 (S/4 programme) sends it to Cityworks."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T31R6C1P0",
+    "old": "(optional for BPD-10 NSI orders)",
+    "new": "(recommended for BPD-10 NSI orders; Track 3)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T31R11C0P0",
+    "cells": [
+     "SC-I10 (proposed, optional)",
+     "NSI fee cleared → ZNSV case stage 'Paid'",
+     "S/4 → SCv2",
+     "iFlow → SCv2 case API, or one more D4 event; not counted in the builds until agreed",
+     "NSI fee item cleared on the miscellaneous contract account"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P142",
+    "old": "One exception: Cityworks sends its work-order number to the case (D5). BPD-10 does not depend on D5.",
+    "new": "One exception: Cityworks sends its work-order number and closure to the case (D5). D5 is recommended for BPD-10 (Track 3). BPD-10 does not depend on D5: the NSI close-date report is the fallback."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T33R5C3P0",
+    "old": "carry the S/4 NSI orders of BPD-10 (S/4 programme)",
+    "new": "carry the S/4 NSI orders of BPD-10 (S/4 programme); the NSI flow mapping also names #20, #22 and #29. The New Service custom programs are S/4 objects and are not part of these 14 interfaces"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T33R15C3P0",
+    "old": "as a standard payment lot (file or API through Integration Suite)",
+    "new": "as a standard payment lot (file or API through Integration Suite). OS-P02 also posts New Services (NSI) fee payments on miscellaneous contract accounts [to confirm], so Accounting does not post them by hand"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T34R11C1P0",
+    "old": "Developer e-mail to WWNewService@ (demolitions to wwdemosvc@) → ZNSV case → signed fee sheet → stand-alone miscellaneous contract account (CAA1 mashup) → fee posted up front (NSI fee lines from the S/4 New Service function; other fees by Manual Posting restricted to New Services transactions, or FPE1 [to confirm]) → InvoiceCloud payment to FI-CA as a payment lot (OS-P02; one payment processor for all channels, MP-D05) [to confirm] → S/4 New Service function creates the technical master data and the NSI (PM) order → interface #27 (S/4 programme) → Cityworks installs tap and meter → details and closure to S/4 through #18 → NSI close-date report (or D5, if agreed) → NSI move-in in the move-in wizard (D1: no turn-on order).",
+    "new": "Developer e-mail to WWNewService@ (demolitions to wwdemosvc@) or phone; MiPortal (G15) when agreed → one ZNSV case → fee sheet from the Library template, sent by case e-mail → signed fee sheet → stand-alone miscellaneous contract account, created once (CAA1 mashup) → S/4 New Service function creates the technical master data and the unreleased NSI (PM) order and posts the NSI fee [to confirm] (other fees by Manual Posting restricted to New Services transactions, or FPE1 [to confirm]) → 'NSV - Payment link' e-mail from the case (replaces the InvoiceCloud sheet) → online payment posts to FI-CA by the processor payment lot (OS-P02; one payment processor for all channels, MP-D05) [to confirm]; cheques are posted by Customer Service; no e-mail to Accounting once OS-P02 is live → case stage 'Paid' → mandatory case step 'Release NSI order' (precondition stage 'Paid'; a procedure gate, not an S/4 block) → order release in S/4 → interface #27 (S/4 programme) → Cityworks work order; autoflow sends the next-steps e-mail → Cityworks installs tap and meter and closes the work order → details and closure to the S/4 technical data through #18 → case stage set at closure by D5 (recommended, Track 3; NSI close-date report as fallback) → autoflow notifies New Services (move-in due) and Metering (meter programming; this replaces the e-mail, and the recipient must be a contact, or gets an in-app notification or task) → NSI move-in in the move-in wizard (D1: no turn-on order)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R23C1P0",
+    "old": "New Services (BPD-10): payment gate before order release, InvoiceCloud payments to FI-CA, Manual Posting from SCv2 for Z_NEW_SERVICE and the End Customer party role on ZNSV are not decided",
+    "new": "New Services (BPD-10): the NSI design is proposed in NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0 but not yet confirmed. Open: does the S/4 New Service function post the fee and leave the order unreleased; does NNWW agree to release only after payment; does OS-P02 cover payments on miscellaneous contract accounts; are D5 (Track 3) and the optional SC-I10 agreed; Manual Posting from SCv2 for Z_NEW_SERVICE; End Customer as party role or field on ZNSV; meter programming notice recipient"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R23C2P0",
+    "old": "Orders released before payment; fees posted by e-mail request to Accounting",
+    "new": "Orders released before payment; fees posted by e-mail request to Accounting; move-in started late if the closure does not reach the case"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R23C3P0",
+    "old": "Decide in the BPD-10 workshop: payment gate as an optional case-phase precondition; InvoiceCloud postings to FI-CA as a payment lot (OS-P02) if InvoiceCloud is the one processor (MP-D05);",
+    "new": "Proposed design: mandatory case step 'Release NSI order' with precondition stage 'Paid' (a procedure gate, not an S/4 block); online payments post by the processor payment lot (OS-P02, MP-D05) and cheques by Customer Service, with the e-mail to Accounting kept only until OS-P02 is live; D5 sets the case stage at closure (recommended, Track 3), with the NSI close-date report as fallback; SC-I10 optional. Confirm in the BPD-10 workshop and with the S/4 programme: fee posting and unreleased order in the New Service function [to confirm]; 'Enable for Bulk Operations' for autoflow rules after API updates [to confirm in the tenant];"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R23C4P0",
+    "old": "NNWW New Services + Accounting",
+    "new": "NNWW New Services + Accounting + S/4 programme"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P173",
+    "text": "NSI flow mapping – proposed design (18 December 2026; BPD-10; NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0; to confirm in the BPD-10 workshop). The client's NSI Initiation flow (steps 1.0–23.0) and Closure flow (steps 1.0–5.0) are mapped to the to-be flow T01–T20. Kept: one ZNSV case per request; the fee up front on a stand-alone miscellaneous contract account, created once with the CAA1 mashup; no chargeable SCv2 service order; the S/4 New Service function creates the technical master data, the fee documents and the NSI order; the NSI move-in runs in the move-in wizard with the D1 rule (no turn-on order); no SCv2 core change. Changed: intake by e-mail or phone, and by MiPortal (G15) when agreed; the fee sheet comes from the Library template and is sent by case e-mail; the New Service function creates the unreleased NSI order and posts the fee before the payment request [to confirm]; the 'NSV - Payment link' e-mail replaces the InvoiceCloud sheet; online payments post by the processor payment lot (OS-P02, MP-D05) and cheques by Customer Service, with no e-mail to Accounting once OS-P02 is live; the mandatory case step 'Release NSI order' has the precondition stage 'Paid' (a procedure gate, not an S/4 block); release sends the order to Cityworks through #27; autoflow sends the next-steps e-mail; Cityworks closure updates the S/4 technical data through #18; D5 (recommended, Track 3) sets the case stage at closure, with the NSI close-date report as fallback; autoflow notifies New Services (move-in due) and Metering (meter programming; the recipient must be a contact, or gets an in-app notification or task). Autoflow rules that react to a stage set through the API need 'Enable for Bulk Operations' [to confirm in the tenant]. SC-I10 'NSI fee cleared to the case' is a proposed optional interface and is not counted in the builds until agreed. The New Service custom programs are S/4 programme objects and are not part of legacy interfaces #17–#30. Rejected: a hard block of the order release in S/4, an automatic move-in at Cityworks closure, and keeping the InvoiceCloud sheet.",
+    "style_from": "P173"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P173",
+    "text": "NSI open questions (BPD-10; full list in NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0). Does the S/4 New Service function post the fee documents on the miscellaneous contract account? Does it release the NSI order today? Does NNWW agree that the order is released only after full payment, and who may override? Who reverses the fee and cancels the order if the fee is not paid within 30 days? How is the open fee item kept out of dunning and interest? Can the payment processor (MP-D05) take a payment against a miscellaneous contract account, and does OS-P02 include these payments? What does Cityworks closure create in SAP today as a move-in work item, and is it still needed? Is D5 agreed for ZNSV, and how does the case ID reach the S/4 order and interface #27 (IN-06)? Do autoflow actions run when the case is updated through the API ('Enable for Bulk Operations')? Is the meter mailbox a contact, or does Metering get an in-app notification or task? Does interface #20 already give the meter data? How often does #27 run? Is the New Services request in the G15 scope? Is SC-I10 wanted? Is the move-in date always the installation date, and who runs the NSI move-in?",
+    "style_from": "P173"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T39R18C5P0",
+    "old": "returns NSI work-order details and closure to the S/4 NSI order (BPD-10, 10.2)",
+    "new": "returns NSI work-order details and closure to the S/4 NSI order (BPD-10, 10.2). At Cityworks closure it posts device installation, installation reading and tap data. It needs monitoring with alerts, so the fixed 15-minute wait and the routine EC20 / IE03 check can stop. The as-is move-in work item at closure is to confirm"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T39R20C5P0",
+    "old": "Integration Suite flows on standard S/4 APIs (service order, notification, connection object, device); solid-waste feed retained",
+    "new": "Integration Suite flows on standard S/4 APIs (service order, notification, connection object, device); solid-waste feed retained. S/4 programme interface. To check for BPD-10 (10.2): does it already give the meter group the data for meter programming?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T39R22C5P0",
+    "old": "S/4 programme interface used by BPD-10 (10.2)",
+    "new": "S/4 programme interface used by BPD-10 (10.2); no change from the NSI flow mapping"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T39R27C5P0",
+    "old": "sends released S/4 NSI orders from the S/4 New Service function to Cityworks (BPD-10, 10.2)",
+    "new": "sends released S/4 NSI orders from the S/4 New Service function to Cityworks (BPD-10, 10.2). Release after payment is the only trigger. The order must carry the ZNSV case ID (IN-06). Run frequency to confirm. The New Service custom programs themselves are not part of #17–#30"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T39R29C5P0",
+    "old": "sends NSI updates to GIS (BPD-10, 10.2)",
+    "new": "sends NSI updates to GIS (BPD-10, 10.2); no change from the NSI flow mapping"
+   }
+  ]
+ },
+ {
+  "k": "CG",
+  "file": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Configuration_Guide_v1.9.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T79R29C4P0",
+    "old": "NSI or SDF fee sheet attached (PDF)",
+    "new": "NSI or SDF fee sheet completed from the Library template and attached (PDF)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R30C4P0",
+    "old": "InvoiceCloud payment sheet attached; pay within 14 days; InvoiceCloud fees are paid by the requestor",
+    "new": "Processor payment link, miscellaneous contract account number and amount due; sent after the fee is posted in S/4; no InvoiceCloud payment sheet for NSI (other variants to decide in BPD-10); the two values are typed by the agent unless templates can read case extension fields [to confirm]; pay within 14 days; processor fees are paid by the requestor"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R31C1P0",
+    "old": "NSV – Payment confirmation to Accounting",
+    "new": "NSV – Payment confirmation to Accounting (interim only)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R31C4P0",
+    "old": "InvoiceCloud confirmation and miscellaneous contract account; used until processor postings reach FI-CA as a payment lot (OS-P02, MP-D05)",
+    "new": "Interim only: processor payment confirmation and miscellaneous contract account; used until online payments post by the processor payment lot (OS-P02, MP-D05); after that no e-mail to Accounting – cheques are posted by Customer Service"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R32C3P0",
+    "old": "Agent – ZNSV",
+    "new": "Autoflow – ZNSV stage 'In construction' (5.0.0E); fallback: agent"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R32C4P0",
+    "old": "Guidelines for New Service Installation (Library)",
+    "new": "Guidelines for New Service Installation as standard attachment (file kept in the Library); the customer replies to this e-mail to ask for the coordination meeting"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R35C3P0",
+    "old": "Agent – ZNSV (to Metering & AMI)",
+    "new": "Autoflow – ZNSV stage 'Installed – ready for move-in' (to Metering & AMI; the recipient must be a contact in master data, else in-app notification [to confirm]); fallback: agent"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R35C4P0",
+    "old": "Meter installed; please program the meter; case reference",
+    "new": "Meter installed; please program the meter; premise, device location, order number; case reference"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R36C3P0",
+    "old": "Agent – ZNSV",
+    "new": "Autoflow – ZNSV completed with stage 'Moved in' (5.0.0E); fallback: agent"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R36C4P0",
+    "old": "Service active after the move-in for the End Customer",
+    "new": "Service active after the move-in for the End Customer; sent to the applicant and the End Customer [recipient set-up to confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T81R9C1P0",
+    "old": "TR06, TR10, TR18",
+    "new": "TR06, TR10, TR18, TR28, TR31, TR32 (ZNSV, BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T223R1C1P0",
+    "old": "recipients by role (e.g. case contact) or named",
+    "new": "recipients by role (e.g. case contact) or named (accounts, individual customers and contacts in master data – an internal mailbox must be a contact)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P448",
+    "old": "Explicit Trigger rules are selected in a case type's Autoflow step.",
+    "new": "Explicit Trigger rules are selected in a case type's Autoflow step. Updates through an external API or inbound integration count as bulk operations: autoflow actions are skipped there unless 'Enable for Bulk Operations' is set on the action (Solution Guide p722). The ZNSV rules that react to a stage set by development D5 (Cityworks work-order number and closure to the case, Track 3) or by the optional proposal SC-I10 (NSI fee cleared to the case, not agreed) need this switch [to test in the tenant]."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T225R12C0P0",
+    "cells": [
+     "ZNSV next steps",
+     "On update",
+     "Case type ZNSV; new service stage changed to 'In construction' (set by the agent after the NSI order release)",
+     "Send Email – TR28 with the installation guidelines to the case account / contact; fallback: agent sends the template"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T225R12C0P0",
+    "cells": [
+     "ZNSV installed – move-in due and meter programming",
+     "On update",
+     "Case type ZNSV; new service stage changed to 'Installed – ready for move-in' (set by development D5 through the case API if agreed, else by hand from the NSI close-date report); 'Enable for Bulk Operations' on the actions [to test in the tenant]",
+     "Info notification to Engineering / New Service (move-in due); meter programming notice to Metering & AMI – Send Email TR31 if the meter mailbox is a contact in master data, else info notification [to confirm]"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T225R12C0P0",
+    "cells": [
+     "ZNSV service active",
+     "On update",
+     "Case type ZNSV; status changed to Completed; new service stage = Moved in",
+     "Send Email – TR32 to the applicant and the End Customer [recipient set-up to confirm]; ZNSV stays out of the general 'Resolution e-mail' rule; fallback: agent sends the template"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T226R6C0P0",
+    "cells": [
+     "AF-7",
+     "Set the ZNSV stage 'In construction'",
+     "TR28 sent once with the guidelines attached; a reply joins the case"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T226R6C0P0",
+    "cells": [
+     "AF-8",
+     "Set the ZNSV stage 'Installed – ready for move-in' by hand",
+     "Engineering / New Service gets the move-in due notification; Metering & AMI gets the meter programming notice (TR31 or in-app notification)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T226R6C0P0",
+    "cells": [
+     "AF-9",
+     "Set the ZNSV stage 'Installed – ready for move-in' through the case API (as development D5 would)",
+     "Actions run only when 'Enable for Bulk Operations' is on; Rule Logs Completed"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T226R6C0P0",
+    "cells": [
+     "AF-10",
+     "Complete a ZNSV case with stage 'Moved in'",
+     "TR32 sent to the applicant and the End Customer; no TR32 for a ZNSV case with another stage"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T177R3C0P0",
+    "old": "fee-sheet templates, InvoiceCloud sheets)",
+    "new": "NSI and SDF fee-sheet templates; no InvoiceCloud sheet for NSI)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T178R11C1P0",
+    "old": "NSI guidelines or a blank fee sheet",
+    "new": "NSI guidelines, or completes the NSI / SDF fee-sheet template and sends it with TR25"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T180R6C0P0",
+    "cells": [
+     "07 New Services – Field Installation Request, demolition application, NSI guidelines, NSI and SDF fee-sheet templates",
+     "Private: Engineering / New Service [to confirm]",
+     "Engineering / New Service lead"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T198R12C4P0",
+    "old": "S/4 NSI order (BPD-10)",
+    "new": "S/4 NSI order; phases Intake, Fee, Payment, Construction, Move-in; mandatory step 'Release NSI order' with precondition stage Paid (BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T244R12C2P0",
+    "old": "S/4 NSI order (to Cityworks by #27), move-in or completion e-mail; optional phases Intake, Fee, Payment, Construction, Move-in",
+    "new": "CA created once with the CAA1 mashup, S/4 New Service function creates the unreleased NSI order and posts the fee [to confirm], payment link e-mail, stage Paid, release in S/4 (to Cityworks by #27), next-steps e-mail by autoflow, Cityworks closure to S/4 by #18 and stage 'Installed – ready for move-in' (development D5 recommended, Track 3; fallback close-date report), move-in in the move wizard (D1 rule: no turn-on order) or completion e-mail; phases Intake, Fee, Payment, Construction, Move-in; mandatory step 'Release NSI order' with precondition stage Paid"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T244R12C2P0",
+    "old": "Triage (category, stage, purpose, jurisdiction)",
+    "new": "Intake by e-mail or phone (MiPortal G15 when agreed); triage (category, stage, purpose, jurisdiction, applicant search)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T245R11C2P0",
+    "old": "ZNSV: optional phases Intake, Fee, Payment, Construction, Move-in",
+    "new": "ZNSV: phases Intake, Fee, Payment, Construction, Move-in (base design)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T245R11C2P0",
+    "old": "step 'Release NSI order' with a precondition on stage Paid (only if the payment gate is confirmed; verify that the precondition can read the field); the release itself stays in S/4",
+    "new": "mandatory To-Do step 'Release NSI order' in phase Payment (proposal) with a precondition on stage Paid (client to confirm release after payment; verify that the precondition can read the field); before stage Paid the agent cannot set the step done and the phase cannot be completed; the release itself stays in S/4 and is not blocked there – a procedure gate; after the release the agent sets the step done and stage 'In construction'"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T247R10C2P0",
+    "old": "Blocked if the payment gate is confirmed (mandatory step precondition)",
+    "new": "Step cannot be set done and the Payment phase cannot be completed (mandatory step precondition); the release in S/4 is not blocked – procedure gate"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T248R7C0P0",
+    "old": "ZNSV optional phases and payment-gate precondition",
+    "new": "ZNSV payment gate: phases and mandatory step 'Release NSI order' are base design; client to confirm release only after full payment and who may override"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T512R13C3P0",
+    "old": "stage (Received … Moved in / Certified / Completed)",
+    "new": "stage (Received, Researching, Fee sent, Fee accepted, Awaiting payment, Paid, In construction, Installed – ready for move-in, Work completed, Moved in / Certified / Completed)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T512R13C3P0",
+    "old": "date certification sent",
+    "new": "date certification sent; Cityworks work-order no. and completion date (filled by development D5 if agreed) [to confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T509R1C3P0",
+    "old": "easement required, date certification sent",
+    "new": "easement required, date certification sent, Cityworks work-order no. and completion date [to confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T155R4C2P0",
+    "old": "New Services creates the S/4 NSI order",
+    "new": "New Services runs the S/4 New Service function (NSI order)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T483R5C2P0",
+    "old": "S/4 NSI order to Cityworks (#27)",
+    "new": "S/4 NSI order created unreleased by the New Service function [to confirm], released after stage Paid, then to Cityworks (#27); Cityworks closure updates S/4 (#18)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T486R7C0P0",
+    "old": "S/4 NSI order (ZNSV case ID on the order to confirm)",
+    "new": "S/4 NSI order created unreleased and released after stage Paid [to confirm with the S/4 programme] (ZNSV case ID on the order to confirm)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T488R1C1P0",
+    "old": "fee charged up front on a miscellaneous contract account; S/4 NSI order after payment",
+    "new": "the S/4 New Service function posts the fee on a miscellaneous contract account and creates the unreleased NSI order [to confirm]; payment link e-mail (TR26); order released after payment"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T489R2C2P0",
+    "old": "fee posted up front; New Services creates the S/4 NSI order",
+    "new": "New Services runs the S/4 New Service function, which creates the unreleased NSI order and posts the fee [to confirm]; payment link by TR26; release after payment"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P450",
+    "old": "confirm in BPD-03 and BPD-08",
+    "new": "confirm in BPD-03 and BPD-08, and the three ZNSV rules in BPD-10"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T82R9C0P0",
+    "cells": [
+     "ET-14",
+     "TR26 sent from a ZNSV case after the fee is posted in S/4",
+     "Processor link, miscellaneous contract account number and amount due in the text; no payment sheet attached"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T82R9C0P0",
+    "cells": [
+     "ET-15",
+     "TR28 sent by the autoflow rule 'ZNSV next steps'",
+     "Guidelines for New Service Installation attached as standard attachment; the reply joins the ZNSV case"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T181R9C0P0",
+    "cells": [
+     "LT-10",
+     "New Services technician completes the NSI fee-sheet template from the New Services folder and sends it with TR25",
+     "Completed fee sheet (PDF) attached to the ZNSV case and the e-mail; the template in the Library is unchanged"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "DR",
+  "file": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Register_v1.5.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "Source: NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0.",
+    "new": "Source: NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0. NSI flow mapping (NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0): D5 is now described as work-order number and closure to the case, recommended for BPD-10 and built only if agreed (Track 3), so the summary counts 8 required builds; D1 shows its two rule entries for BPD-10; SC-I10 NSI fee cleared to the case is added as a proposed optional interface, not counted."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R9C1P0",
+    "old": "NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0",
+    "new": "NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0; NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "13 builds: 9 required (D1, D2, D3, D4, D5, D8, G10, G12, G15) and 4 optional or conditional (D6, D7, D9, G11).",
+    "new": "13 builds: 8 required (D1, D2, D3, D4, D8, G10, G12, G15), 1 recommended (D5) and 4 optional or conditional (D6, D7, D9, G11). D5 (Cityworks work-order number and closure to the case) is recommended for BPD-10. It is a Track 3 build and is built only if agreed. BPD-10 works without it, with the NSI close-date report."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "Three new proposals (December 2026) are outside this count until they are agreed: SC-I07 inbound SMS to case, SC-I08 automatic interaction from case and SC-I09 portal activity to the timeline (conditional).",
+    "new": "Four new proposals (December 2026) are outside this count until they are agreed: SC-I07 inbound SMS to case, SC-I08 automatic interaction from case, SC-I09 portal activity to the timeline (conditional) and SC-I10 NSI fee cleared to the case (optional)."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P7",
+    "style_from": "P7",
+    "text": "New Service Install (NSI) flow mapping (18 December 2026): the client's NSI flows are mapped to one ZNSV case (BPD-10). The mapping adds no required build and no SvC core change. Intake is by e-mail or phone, and by MiPortal (G15) when agreed. The fee sheet comes from the Library template and is sent by case e-mail. The miscellaneous contract account is created once (CAA1 mashup). The S/4 New Service function creates the unreleased NSI order and posts the fee [to confirm]. The \"NSV - Payment link\" e-mail replaces the InvoiceCloud sheet. Online payments post by the processor payment lot (OS-P02, MP-D05). Cheques are posted by Customer Service. No e-mail goes to Accounting. The mandatory case step \"Release NSI order\" has the precondition stage \"Paid\". It is a procedure gate on the case, not an S/4 block. The release sends the order to Cityworks through interface #27. Cityworks closure updates the S/4 technical data through #18. Both interfaces belong to the S/4 programme. D5 (recommended, Track 3) sets the case stage at closure; the NSI close-date report is the fallback. Autoflow then notifies New Services (move-in due) and Metering (meter programming). This replaces the e-mail. The Metering recipient must be a contact, or Metering gets an in-app notification or a task. The move-in runs in the move-in wizard with the D1 rule (no turn-on order). Autoflow rules that react to a stage set through the API need \"Enable for Bulk Operations\". SC-I10 (NSI fee cleared to the case) is a proposed optional interface and is not counted in the builds until agreed. Details: NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R1C1P0",
+    "old": "Move-in / move-out defaults and order-type rule",
+    "new": "Move-in / move-out defaults and order-type rule, with two rule entries for BPD-10: NSI move-in (no turn-on order, no vacancy rule) and demolition move-out (no turn-off order)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R1C5P0",
+    "old": "BPD-02",
+    "new": "BPD-02 (rule entries used by BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R1C1P0",
+    "old": "without CRM workflows",
+    "new": "without CRM workflows; a new service install move-in creates no turn-on order and a demolition move-out creates no turn-off order (BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R1C2P0",
+    "old": "Move service-order determination rule",
+    "new": "Move service-order determination rule, with the BPD-10 rule entries (NSI move-in, demolition move-out)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R5C1P0",
+    "old": "Cityworks work-order number to the case",
+    "new": "Cityworks work-order number and closure to the case"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R5C3P0",
+    "old": "Required to keep today's automation",
+    "new": "Recommended for BPD-10 (ZNSV); keeps today's automation – Track 3, only if agreed"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R5C4P0",
+    "old": "3–5",
+    "new": "3–5 (to re-check)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R5C5P0",
+    "old": "BPD-06",
+    "new": "BPD-06 (with BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R5C6P0",
+    "old": "Cityworks interaction-record update",
+    "new": "Cityworks interaction-record update; for NSI orders, the daily check of the NSI close-date report (the report stays as fallback)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R5C1P0",
+    "old": "the Cityworks work-order number is visible on the case",
+    "new": "the Cityworks work-order number is visible on the case and the Cityworks closure reaches the case; for a ZNSV case the closure sets the stage \"Installed - ready for move-in\" with the completion date, and autoflow notifies New Services (move-in due) and Metering (meter programming)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R12C2P0",
+    "old": "Cityworks split out as D5",
+    "new": "Cityworks split out as D5 (work-order number and closure to the case)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R5C1P0",
+    "old": "Sprint 1",
+    "new": "Sprint 1 (if agreed)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R5C2P0",
+    "old": "D4",
+    "new": "D4; written agreement (Track 3); for NSI orders the ZNSV case ID on the S/4 order and in interface #27 (S/4 programme, IN-06); autoflow rules with \"Enable for Bulk Operations\""
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R13C2P0",
+    "old": "MiPortal API contract with Avertra",
+    "new": "MiPortal API contract with Avertra; NSI request field list for ZNSV, if MiPortal intake for new services is agreed"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T1R16C0P0",
+    "cells": [
+     "SC-I10",
+     "NSI fee cleared to the case (sets the ZNSV stage \"Paid\" when the fee item on the miscellaneous contract account is cleared)",
+     "Integration Suite + S/4HANA, public SvC case API (can be one more D4 event)",
+     "Proposed, optional – not counted until agreed",
+     "To estimate",
+     "BPD-10",
+     "– (new; without it the technician checks Contract Account > Financials)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T2R16C0P0",
+    "cells": [
+     "SC-I10",
+     "Track 3 custom integration – new scope, needs written agreement (change control §4.5.1)",
+     "ZNSV (5.0.0H); the autoflow rule on stage \"Paid\" needs \"Enable for Bulk Operations\"",
+     "NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0 (FS to follow if agreed)",
+     "–"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R16C0P0",
+    "cells": [
+     "SC-I10",
+     "the ZNSV case shows the stage \"Paid\" when the NSI fee is cleared, and the technician can release the NSI order without checking the financials by hand"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T4R25C0P0",
+    "cells": [
+     "SC-I10",
+     "New proposal",
+     "NSI fee cleared to the case – optional (BPD-10). The ID \"D10\" is not used, because D10 is a row ID in the CRM developments inventory"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T6R16C0P0",
+    "cells": [
+     "SC-I10",
+     "To plan (if agreed)",
+     "Written agreement; D4 event pattern; clearing event for the fee item on the miscellaneous contract account [to confirm with the S/4 programme]; processor payment lot (OS-P02)"
+    ]
+   }
+  ]
+ }
+]

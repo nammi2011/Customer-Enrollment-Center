@@ -16,10 +16,10 @@ import nnww_scv2_sysref as SR
 import nnww_scv2_shots as SS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "Utility_Client_SCv2_Configuration_Guide_v1.8.docx")
+OUT = os.path.join(ROOT, ("Solution Design" if os.path.isdir(os.path.join(ROOT, "Solution Design")) else "1-solution-design"), "Service Cloud", "Latest Docs", "Utility_Client_SCv2_Configuration_Guide_v1.9.docx")
 AS = "Settings ›"          # User Menu › System Settings › All Settings ›
 
-VER, DATE = "v1.8", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.9", datetime.date.today().strftime("%d %B %Y")
 D = BrandedDoc("Newport News Waterworks  |  SCv2 Configuration Guide", f"{VER}  |  {DATE}")
 SHOWN = {}  # setting ID -> where its screenshot already appears
 W = [0.35, 1.55, 1.85, 2.55, 0.6]
@@ -57,8 +57,9 @@ def kv(headers, rows, widths, size=7.6):
 D.title("SAP Service Cloud V2 – Configuration Guide", "Step-by-step configuration of SAP Service Cloud Version 2, the Utilities add-on, S/4HANA Utilities / S/4HANA Service and SAP Integration Suite for Newport News Waterworks",
         "Newport News Waterworks – CRM 7.0 replacement (RFP #26-2778-1108)")
 kv(["Item", "Detail"], [
-    ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-09)"],
+    ["Document", f"NNWW SCv2 Configuration Guide {VER} – build baseline; NNWW values are proposals until confirmed in the BPD workshops (BPD-01 … BPD-10)"],
     ["Target release", "SAP S/4HANA 2025 on RISE (Private Cloud) per the SOW (Contract 26-2778-1108); SAP guides written for S/4HANA 2023 are used as reference editions and their notes are re-validated for 2025"],
+    ["Change in v1.9", "New BPD-10 New Services and Development Requests (BPD Catalogue v2.2): case type ZNSV now owned by BPD-10 with the New Services categories, stage / purpose / jurisdiction fields, new-service and demolition mailboxes, templates, role Z_NEW_SERVICE with the Contract Account Financials section and restricted Manual Posting, up-front fees on a miscellaneous contract account (CAA1 mashup); no chargeable SCv2 order for new services (ZNC removed); SAP DQM in scope (licence no longer open). Customer portal: SEW is decommissioned and replaced by MiPortal – chat widget, notifications, portal request to case (G15), the 'View customer portal' mashup and the payment processor updated. Water quality: the CSR works a ZWQL case with the intake form; the back office creates the S/4 notification and order (no SCv2 service order). New Service Install: ZNSV stages, the 'Release NSI order' step, autoflow rules and e-mail templates follow the NSI Process Mapping v1.0."],
     ["Change in v1.8", "Address validation decided: SAP Data Quality Management (DQM) through SAP's standard integration (G10 option B) – Spatial Service, address checks, AI prerequisites and the integration package no longer offer HERE Maps or USPS as options; setup steps in the DQM Address Validation Setup Guide v1.0. "
      "2.4.1 / 2.4.2 corrected: business roles can be transported (not user assignments or Specific Employee / Org Unit rules, SG 56.5.24); Start Adaptation changes the main layout only, a page layout's search and Create lists are to be tested; "
      "Installed Bases hidden from search; PL_FRONT_OFFICE includes Z_CSR_SENIOR; four page layouts by role (PL_FRONT_OFFICE, PL_BILLING_COLLECTIONS, PL_FIELD_METERING, PL_SPECIALIST) with assignment rules and tests (BPD-09 v0.3)"],
@@ -5853,9 +5854,9 @@ _DQM = [
     (r"4\) Agree an override for addresses not yet in the map data \(new construction\)\.",
      "4) Agree the exception rule for addresses DQM does not know (for example new construction) and test whether an unchecked address can be saved."),
     (r"Values / Decision to Agree: override rule; privacy approval",
-     "Values / Decision to Agree: DQM licence (not on the Bill of Materials); exception rule for addresses DQM does not know [rule to agree]; whether an unchecked address can be saved [to test]; how SEW, interface and migrated addresses are checked [rule to agree]; privacy approval"),
+     "Values / Decision to Agree: exception rule for addresses DQM does not know [rule to agree]; whether an unchecked address can be saved [to test]; how SEW, interface and migrated addresses are checked [rule to agree]; privacy approval"),
     (r"5\) Define the override for valid addresses missing from map data \(new construction\)\.",
-     "5) Define the exception rule for valid addresses DQM does not know (for example new construction) [rule to agree] and test whether an unchecked address can be saved [to test]; confirm the DQM licence, which is not on the Bill of Materials."),
+     "5) Define the exception rule for valid addresses DQM does not know (for example new construction) [rule to agree] and test whether an unchecked address can be saved [to test]. DQM is in scope (licence confirmed)."),
     (r"3\) Addresses from SEW and the migration are not checked by DQM",
      "3) Addresses from SEW, other interfaces and the migration are not checked by DQM"),
 ]
@@ -5879,5 +5880,17 @@ for _p in _paras(D.doc):
 print("DQM decision applied:", sum(_hits.values()), "| patterns not found:", [a[:40] for a, k in _hits.items() if not k])
 D.save(OUT)
 if __name__ == "__main__":  # not when the CDD generator records this guide
+    # BPD-10 New Services (v1.9): ops on this output, ids as in v1.8 (tools/config_guide_bpd10_ops.json, applied before aliasing)
+    import subprocess as _sp, json as _js, tempfile as _tf
+    # then the MiPortal ops (SEW replaced, 18 Dec 2026; ids as after the BPD-10 ops)
+    for _name in ("config_guide_bpd10_ops.json", "config_guide_miportal_ops.json", "config_guide_wq_ops.json", "config_guide_nsi_ops.json"):
+        _fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), _name)
+        if not os.path.exists(_fp):
+            continue
+        _spec = [dict(path=OUT, bpd_file=os.path.basename(OUT), new_version=VER[1:], change="", inplace=True, ops=_js.load(open(_fp, encoding="utf-8")))]
+        _f = os.path.join(_tf.gettempdir(), "cg_ops_spec.json"); _js.dump(_spec, open(_f, "w", encoding="utf-8"), ensure_ascii=False)
+        _r = _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "update_bpds_client_processes.py"), "--spec", _f],
+                     capture_output=True, text=True, encoding="utf-8")
+        print(_name, ":", _r.stdout.strip().splitlines()[-2:] if _r.stdout else _r.stderr[-500:])
     import nnww_client_alias as CA  # client name -> "Utility Client" (name only)
     print(OUT, "client name left:", CA.alias_docx(OUT))

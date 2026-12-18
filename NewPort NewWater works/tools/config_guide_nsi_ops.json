@@ -1,0 +1,290 @@
+[
+ {
+  "kind": "replace",
+  "unit_id": "T79R29C4P0",
+  "old": "NSI or SDF fee sheet attached (PDF)",
+  "new": "NSI or SDF fee sheet completed from the Library template and attached (PDF)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R30C4P0",
+  "old": "InvoiceCloud payment sheet attached; pay within 14 days; InvoiceCloud fees are paid by the requestor",
+  "new": "Processor payment link, miscellaneous contract account number and amount due; sent after the fee is posted in S/4; no InvoiceCloud payment sheet for NSI (other variants to decide in BPD-10); the two values are typed by the agent unless templates can read case extension fields [to confirm]; pay within 14 days; processor fees are paid by the requestor"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R31C1P0",
+  "old": "NSV – Payment confirmation to Accounting",
+  "new": "NSV – Payment confirmation to Accounting (interim only)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R31C4P0",
+  "old": "InvoiceCloud confirmation and miscellaneous contract account; used until processor postings reach FI-CA as a payment lot (OS-P02, MP-D05)",
+  "new": "Interim only: processor payment confirmation and miscellaneous contract account; used until online payments post by the processor payment lot (OS-P02, MP-D05); after that no e-mail to Accounting – cheques are posted by Customer Service"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R32C3P0",
+  "old": "Agent – ZNSV",
+  "new": "Autoflow – ZNSV stage 'In construction' (5.0.0E); fallback: agent"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R32C4P0",
+  "old": "Guidelines for New Service Installation (Library)",
+  "new": "Guidelines for New Service Installation as standard attachment (file kept in the Library); the customer replies to this e-mail to ask for the coordination meeting"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R35C3P0",
+  "old": "Agent – ZNSV (to Metering & AMI)",
+  "new": "Autoflow – ZNSV stage 'Installed – ready for move-in' (to Metering & AMI; the recipient must be a contact in master data, else in-app notification [to confirm]); fallback: agent"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R35C4P0",
+  "old": "Meter installed; please program the meter; case reference",
+  "new": "Meter installed; please program the meter; premise, device location, order number; case reference"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R36C3P0",
+  "old": "Agent – ZNSV",
+  "new": "Autoflow – ZNSV completed with stage 'Moved in' (5.0.0E); fallback: agent"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R36C4P0",
+  "old": "Service active after the move-in for the End Customer",
+  "new": "Service active after the move-in for the End Customer; sent to the applicant and the End Customer [recipient set-up to confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T81R9C1P0",
+  "old": "TR06, TR10, TR18",
+  "new": "TR06, TR10, TR18, TR28, TR31, TR32 (ZNSV, BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T223R1C1P0",
+  "old": "recipients by role (e.g. case contact) or named",
+  "new": "recipients by role (e.g. case contact) or named (accounts, individual customers and contacts in master data – an internal mailbox must be a contact)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P448",
+  "old": "Explicit Trigger rules are selected in a case type's Autoflow step.",
+  "new": "Explicit Trigger rules are selected in a case type's Autoflow step. Updates through an external API or inbound integration count as bulk operations: autoflow actions are skipped there unless 'Enable for Bulk Operations' is set on the action (Solution Guide p722). The ZNSV rules that react to a stage set by development D5 (Cityworks work-order number and closure to the case, Track 3) or by the optional proposal SC-I10 (NSI fee cleared to the case, not agreed) need this switch [to test in the tenant]."
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T225R12C0P0",
+  "cells": [
+   "ZNSV next steps",
+   "On update",
+   "Case type ZNSV; new service stage changed to 'In construction' (set by the agent after the NSI order release)",
+   "Send Email – TR28 with the installation guidelines to the case account / contact; fallback: agent sends the template"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T225R12C0P0",
+  "cells": [
+   "ZNSV installed – move-in due and meter programming",
+   "On update",
+   "Case type ZNSV; new service stage changed to 'Installed – ready for move-in' (set by development D5 through the case API if agreed, else by hand from the NSI close-date report); 'Enable for Bulk Operations' on the actions [to test in the tenant]",
+   "Info notification to Engineering / New Service (move-in due); meter programming notice to Metering & AMI – Send Email TR31 if the meter mailbox is a contact in master data, else info notification [to confirm]"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T225R12C0P0",
+  "cells": [
+   "ZNSV service active",
+   "On update",
+   "Case type ZNSV; status changed to Completed; new service stage = Moved in",
+   "Send Email – TR32 to the applicant and the End Customer [recipient set-up to confirm]; ZNSV stays out of the general 'Resolution e-mail' rule; fallback: agent sends the template"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T226R6C0P0",
+  "cells": [
+   "AF-7",
+   "Set the ZNSV stage 'In construction'",
+   "TR28 sent once with the guidelines attached; a reply joins the case"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T226R6C0P0",
+  "cells": [
+   "AF-8",
+   "Set the ZNSV stage 'Installed – ready for move-in' by hand",
+   "Engineering / New Service gets the move-in due notification; Metering & AMI gets the meter programming notice (TR31 or in-app notification)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T226R6C0P0",
+  "cells": [
+   "AF-9",
+   "Set the ZNSV stage 'Installed – ready for move-in' through the case API (as development D5 would)",
+   "Actions run only when 'Enable for Bulk Operations' is on; Rule Logs Completed"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T226R6C0P0",
+  "cells": [
+   "AF-10",
+   "Complete a ZNSV case with stage 'Moved in'",
+   "TR32 sent to the applicant and the End Customer; no TR32 for a ZNSV case with another stage"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T177R3C0P0",
+  "old": "fee-sheet templates, InvoiceCloud sheets)",
+  "new": "NSI and SDF fee-sheet templates; no InvoiceCloud sheet for NSI)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T178R11C1P0",
+  "old": "NSI guidelines or a blank fee sheet",
+  "new": "NSI guidelines, or completes the NSI / SDF fee-sheet template and sends it with TR25"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T180R6C0P0",
+  "cells": [
+   "07 New Services – Field Installation Request, demolition application, NSI guidelines, NSI and SDF fee-sheet templates",
+   "Private: Engineering / New Service [to confirm]",
+   "Engineering / New Service lead"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T198R12C4P0",
+  "old": "S/4 NSI order (BPD-10)",
+  "new": "S/4 NSI order; phases Intake, Fee, Payment, Construction, Move-in; mandatory step 'Release NSI order' with precondition stage Paid (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T244R12C2P0",
+  "old": "S/4 NSI order (to Cityworks by #27), move-in or completion e-mail; optional phases Intake, Fee, Payment, Construction, Move-in",
+  "new": "CA created once with the CAA1 mashup, S/4 New Service function creates the unreleased NSI order and posts the fee [to confirm], payment link e-mail, stage Paid, release in S/4 (to Cityworks by #27), next-steps e-mail by autoflow, Cityworks closure to S/4 by #18 and stage 'Installed – ready for move-in' (development D5 recommended, Track 3; fallback close-date report), move-in in the move wizard (D1 rule: no turn-on order) or completion e-mail; phases Intake, Fee, Payment, Construction, Move-in; mandatory step 'Release NSI order' with precondition stage Paid"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T244R12C2P0",
+  "old": "Triage (category, stage, purpose, jurisdiction)",
+  "new": "Intake by e-mail or phone (MiPortal G15 when agreed); triage (category, stage, purpose, jurisdiction, applicant search)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T245R11C2P0",
+  "old": "ZNSV: optional phases Intake, Fee, Payment, Construction, Move-in",
+  "new": "ZNSV: phases Intake, Fee, Payment, Construction, Move-in (base design)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T245R11C2P0",
+  "old": "step 'Release NSI order' with a precondition on stage Paid (only if the payment gate is confirmed; verify that the precondition can read the field); the release itself stays in S/4",
+  "new": "mandatory To-Do step 'Release NSI order' in phase Payment (proposal) with a precondition on stage Paid (client to confirm release after payment; verify that the precondition can read the field); before stage Paid the agent cannot set the step done and the phase cannot be completed; the release itself stays in S/4 and is not blocked there – a procedure gate; after the release the agent sets the step done and stage 'In construction'"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T247R10C2P0",
+  "old": "Blocked if the payment gate is confirmed (mandatory step precondition)",
+  "new": "Step cannot be set done and the Payment phase cannot be completed (mandatory step precondition); the release in S/4 is not blocked – procedure gate"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T248R7C0P0",
+  "old": "ZNSV optional phases and payment-gate precondition",
+  "new": "ZNSV payment gate: phases and mandatory step 'Release NSI order' are base design; client to confirm release only after full payment and who may override"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T512R13C3P0",
+  "old": "stage (Received … Moved in / Certified / Completed)",
+  "new": "stage (Received, Researching, Fee sent, Fee accepted, Awaiting payment, Paid, In construction, Installed – ready for move-in, Work completed, Moved in / Certified / Completed)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T512R13C3P0",
+  "old": "date certification sent",
+  "new": "date certification sent; Cityworks work-order no. and completion date (filled by development D5 if agreed) [to confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T509R1C3P0",
+  "old": "easement required, date certification sent",
+  "new": "easement required, date certification sent, Cityworks work-order no. and completion date [to confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T155R4C2P0",
+  "old": "New Services creates the S/4 NSI order",
+  "new": "New Services runs the S/4 New Service function (NSI order)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T483R5C2P0",
+  "old": "S/4 NSI order to Cityworks (#27)",
+  "new": "S/4 NSI order created unreleased by the New Service function [to confirm], released after stage Paid, then to Cityworks (#27); Cityworks closure updates S/4 (#18)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T486R7C0P0",
+  "old": "S/4 NSI order (ZNSV case ID on the order to confirm)",
+  "new": "S/4 NSI order created unreleased and released after stage Paid [to confirm with the S/4 programme] (ZNSV case ID on the order to confirm)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T488R1C1P0",
+  "old": "fee charged up front on a miscellaneous contract account; S/4 NSI order after payment",
+  "new": "the S/4 New Service function posts the fee on a miscellaneous contract account and creates the unreleased NSI order [to confirm]; payment link e-mail (TR26); order released after payment"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T489R2C2P0",
+  "old": "fee posted up front; New Services creates the S/4 NSI order",
+  "new": "New Services runs the S/4 New Service function, which creates the unreleased NSI order and posts the fee [to confirm]; payment link by TR26; release after payment"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P450",
+  "old": "confirm in BPD-03 and BPD-08",
+  "new": "confirm in BPD-03 and BPD-08, and the three ZNSV rules in BPD-10"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T82R9C0P0",
+  "cells": [
+   "ET-14",
+   "TR26 sent from a ZNSV case after the fee is posted in S/4",
+   "Processor link, miscellaneous contract account number and amount due in the text; no payment sheet attached"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T82R9C0P0",
+  "cells": [
+   "ET-15",
+   "TR28 sent by the autoflow rule 'ZNSV next steps'",
+   "Guidelines for New Service Installation attached as standard attachment; the reply joins the ZNSV case"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T181R9C0P0",
+  "cells": [
+   "LT-10",
+   "New Services technician completes the NSI fee-sheet template from the New Services folder and sends it with TR25",
+   "Completed fee sheet (PDF) attached to the ZNSV case and the e-mail; the template in the Library is unchanged"
+  ]
+ }
+]

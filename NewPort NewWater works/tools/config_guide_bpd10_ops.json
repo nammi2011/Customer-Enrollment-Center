@@ -1,0 +1,757 @@
+[
+ {
+  "kind": "replace",
+  "unit_id": "T10R6C0P0",
+  "old": "Z_FIELD_DISPATCH / Z_WATER_QUALITY / Z_NEW_SERVICE",
+  "new": "Z_FIELD_DISPATCH / Z_WATER_QUALITY"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T10R6C0P0",
+  "cells": [
+   "Z_NEW_SERVICE",
+   "Cases (ZNSV), Individual Customers, Accounts, Contract Account (CAA1 mashup), Financials (read; Manual Posting restricted to New Services transactions), Premise, Move Process (NSI move-in, to confirm), Service Orders (ZHY hydrant meter)",
+   "Org unit: Engineering / New Service (BPD-10)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T19R6C1P0",
+  "old": "Customers, Premises, Cases",
+  "new": "Customers, Premises, Cases; Contract Accounts (Z_NEW_SERVICE)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T19R6C2P0",
+  "old": "Case; Individual Customer (Z_NEW_SERVICE)",
+  "new": "Case; Individual Customer, move-in [to confirm] (Z_NEW_SERVICE; contract accounts through the CAA1 mashup, not the Create menu)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T20R4C1P0",
+  "old": "Premises*, Cases",
+  "new": "Premises*, Cases; Contract Accounts* (Z_NEW_SERVICE)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T20R4C2P0",
+  "old": "from its write access)",
+  "new": "from its write access; move-in [to confirm]; contract account through the CAA1 mashup)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T20R4C3P0",
+  "old": "financial and sales sections hidden",
+  "new": "sales sections hidden; financial sections hidden except Contract Account Financials for Z_NEW_SERVICE (read and the restricted Manual Posting – BPD-10). Z_WATER_QUALITY and Z_CROSS_CONNECTION have no Financials service. If the section must stay hidden for them, split off a layout PL_NEW_SERVICE [to confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T72R3C3P0",
+  "old": "backflow@ →",
+  "new": "backflow@, newservice@, demoservice@ →"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T77R6C0P0",
+  "old": "newservice@ (optional)",
+  "new": "newservice@"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T77R6C5P0",
+  "old": "If developers use a separate box today",
+  "new": "Required (BPD-10): Field Installation Requests and fee sheets; replies from Distribution Administration and Strategic Governance thread into the case"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T77R6C0P0",
+  "cells": [
+   "demoservice@",
+   "Inbound and Outbound",
+   "Case / ZNSV (category MF_NSV_DEMO set at triage)",
+   "Engineering / New Service",
+   "[Utility] New Service – Demolition",
+   "New (BPD-10): demolition applications"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T83R2C0P0",
+  "old": "Final mailbox list (newservice@?)",
+  "new": "Final mailbox list (newservice@ and demoservice@ decided in BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T83R2C1P0",
+  "old": "BPD-02",
+  "new": "BPD-02 / BPD-10"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R23C4P0",
+  "old": "attachment: application form",
+  "new": "attachment: Field Installation Request (Library, BPD-10)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR25",
+   "NSV – Fee sheet",
+   "Response / Case",
+   "Agent – ZNSV",
+   "NSI or SDF fee sheet attached (PDF); NSI fees valid 30 days from the fee sheet date; sign and return"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR26",
+   "NSV – Payment link (NSI, DEMO, hydrant field test variants)",
+   "Response / Case",
+   "Agent – ZNSV",
+   "InvoiceCloud payment sheet attached; pay within 14 days; InvoiceCloud fees are paid by the requestor"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR27",
+   "NSV – Payment confirmation to Accounting",
+   "Response / Case",
+   "Agent – ZNSV (to the Accounting mailbox)",
+   "InvoiceCloud confirmation and miscellaneous contract account; used until InvoiceCloud payments reach FI-CA directly"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR28",
+   "NSV – Payment received / next steps",
+   "Response / Case",
+   "Agent – ZNSV",
+   "Payment received; next steps; Guidelines for New Service Installation (Library)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR29",
+   "NSV – Demo sever request",
+   "Response / Case",
+   "Agent – ZNSV (to Distribution Administration)",
+   "Address, premise, no active contract; the reply threads into the case"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR30",
+   "NSV – Flow test fee paid",
+   "Response / Case",
+   "Agent – ZNSV (to the engineer)",
+   "Hydrant field test paid; address; case reference"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR31",
+   "NSV – Meter programming",
+   "Response / Case",
+   "Agent – ZNSV (to Metering & AMI)",
+   "Meter installed; please program the meter; case reference"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR32",
+   "NSV – Service active",
+   "Response / Case",
+   "Agent – ZNSV",
+   "Service active after the move-in for the End Customer"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR33",
+   "NSV – Demolition certification",
+   "Response / Case",
+   "Agent – ZNSV",
+   "Service severed; certification text"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T79R28C0P0",
+  "cells": [
+   "TR34",
+   "NSV – Demo application",
+   "Response / Case",
+   "Agent – ZNSV",
+   "Demolition application form attached (Library)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T81R6C1P0",
+  "old": "TR01–TR24",
+  "new": "TR01–TR34"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T97R2C2P0",
+  "old": "TB01–TR23",
+  "new": "TB01–TR34"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T177R2C0P0",
+  "cells": [
+   "New Services documents (Field Installation Request, demolition application, NSI guidelines, fee-sheet templates, InvoiceCloud sheets)",
+   "Yes – New Services folder",
+   "Sent from the ZNSV case (BPD-10)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T178R10C0P0",
+  "cells": [
+   "LB11",
+   "New Services sends the Field Installation Request, demolition application, NSI guidelines or a blank fee sheet",
+   "New Services folder (owner Engineering / New Service); attach to the ZNSV case / e-mail (BPD-10)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T154R4C4P0",
+  "old": "Post to S/4 if a service-order API is designed",
+  "new": "None – no SC V2 service order for new services; New Services runs the S/4 New Service function (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T155R4C2P0",
+  "old": "Form or attachment on ZNSV; Engineering creates orders",
+  "new": "Signed fee sheet attached to ZNSV; New Services creates the S/4 NSI order (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T197R6C3P0",
+  "old": "relationship settings for ZINC (subcases complete with parent)",
+  "new": "relationship settings for ZINC (subcases complete with parent) and ZNSV → ZMOV (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T198R12C4P0",
+  "old": "Chargeable service order",
+  "new": "Up-front fee on a miscellaneous CA; S/4 NSI order (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T234R3C1P0",
+  "old": "MF_NSV New service",
+  "new": "MF_NSV New service (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T234R3C2P0",
+  "old": "; MF_INC_MAIN",
+  "new": "; MF_NSV_NSI, MF_NSV_SDF, MF_NSV_ADJ, MF_NSV_DEMO, MF_NSV_FLOWTEST, MF_NSV_SPDE, MF_NSV_HYDRANT; MF_INC_MAIN"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T238R4C4P0",
+  "old": "SL-STD; Engineering / New Service",
+  "new": "SL-STD; Engineering / New Service; owner BPD-10 (process detail to confirm)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R4C0P0",
+  "cells": [
+   "BPD-10 10.2.1",
+   "New service installation (NSI) – undeveloped lot",
+   "Metering & Field › MF_NSV › MF_NSV_NSI",
+   "ZNSV",
+   "SL-STD; Engineering / New Service"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R4C0P0",
+  "cells": [
+   "BPD-10 10.2.2",
+   "System Development Fee (SDF) – meter set on an existing tap",
+   "Metering & Field › MF_NSV › MF_NSV_SDF",
+   "ZNSV",
+   "SL-STD; Engineering / New Service"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R4C0P0",
+  "cells": [
+   "BPD-10 10.2.3",
+   "Service adjustment (service moved less than 5 feet)",
+   "Metering & Field › MF_NSV › MF_NSV_ADJ",
+   "ZNSV",
+   "SL-STD; Engineering / New Service"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R4C0P0",
+  "cells": [
+   "BPD-10 10.2.4",
+   "Demo disconnect before demolition",
+   "Metering & Field › MF_NSV › MF_NSV_DEMO",
+   "ZNSV",
+   "SL-STD; Engineering / New Service; demoservice@ channel"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R4C0P0",
+  "cells": [
+   "BPD-10 10.2.5",
+   "Hydrant field (flow) test charge",
+   "Metering & Field › MF_NSV › MF_NSV_FLOWTEST",
+   "ZNSV",
+   "SL-STD; Engineering / New Service"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R4C0P0",
+  "cells": [
+   "BPD-10 10.2.9",
+   "2-inch sprinkler with detector check (SPDE)",
+   "Metering & Field › MF_NSV › MF_NSV_SPDE",
+   "ZNSV",
+   "SL-STD; Engineering / New Service"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T242R8C1P0",
+  "old": "ZINC parent / child; ZHBL → ZADJ subcase",
+  "new": "ZINC parent / child; ZHBL → ZADJ subcase; ZNSV → ZMOV subcase (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T244R12C2P0",
+  "old": "Chargeable service order, engineering review",
+  "new": "Triage (category, stage, purpose, jurisdiction), fee sheet and signed acceptance, up-front fee on a miscellaneous CA, S/4 NSI order (to Cityworks by #27), move-in or completion e-mail; optional phases Intake, Fee, Payment, Construction, Move-in; ZMOV subcase (BPD-10)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T245R10C0P0",
+  "cells": [
+   "TY11",
+   "New service paid before the NSI order is released",
+   "ZNSV: optional phases Intake, Fee, Payment, Construction, Move-in; step 'Release NSI order' with a precondition on stage Paid (only if the payment gate is confirmed; verify that the precondition can read the field); the release itself stays in S/4; ZMOV subcase for a demolition or adjustment move-out"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T247R9C0P0",
+  "cells": [
+   "TT-10",
+   "ZNSV: complete step 'Release NSI order' before stage Paid",
+   "Blocked if the payment gate is confirmed (mandatory step precondition)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T247R9C0P0",
+  "cells": [
+   "TT-11",
+   "ZNSV with an open ZMOV subcase",
+   "Main case completion follows the relationship settings"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T248R5C0P0",
+  "old": "(ZINC, ZHBL → ZADJ)",
+  "new": "(ZINC, ZHBL → ZADJ, ZNSV → ZMOV)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T248R6C0P0",
+  "cells": [
+   "ZNSV optional phases and payment-gate precondition",
+   "BPD-10"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T257R4C0P0",
+  "old": "(size, quantity, plans)",
+  "new": "(meter size, quantity, installation type, permit and street-repair items)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T257R4C2P0",
+  "old": "Candidate – BPD-05 (or Business Document BD04 later)",
+  "new": "Candidate – BPD-10, optional; the signed fee sheet (PDF attachment) stays the legal record"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T259R1C2P0",
+  "old": "BPD-05 / 07 / 08",
+  "new": "BPD-05 / 07 / 08 / 10"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T261R1C1P0",
+  "old": "BPD-05 / 07 / 08",
+  "new": "BPD-05 / 07 / 08 / 10"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T331R2C1P0",
+  "old": "BPD-10 / SEW portal interface",
+  "new": "BPD-08 / SEW portal interface"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T333R8C0P0",
+  "cells": [
+   "Z05 New Service Customer [to confirm]",
+   "✓ / – / ✓",
+   "Manual (account category); not copied to service orders",
+   "End Customer (future account holder) on ZNSV (BPD-10); alternative: extension field with the BP number"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T335R3C1P0",
+  "old": "Z01–Z04: code",
+  "new": "Z01–Z04 (Z05 if confirmed): code"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T335R4C1P0",
+  "old": "Add Z01–Z04;",
+  "new": "Add Z01–Z04 (Z05 if confirmed);"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T335R5C1P0",
+  "old": "Z04 only ZBKF / ZNSV / ZFLD",
+  "new": "Z04 only ZBKF / ZNSV / ZFLD; Z05 only ZNSV (if confirmed, BPD-10)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T336R10C0P0",
+  "cells": [
+   "PST-11",
+   "ZNSV with applicant and End Customer (if Z05 confirmed)",
+   "Account = applicant; Z05 = End Customer; Z05 not selectable on other case types"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T337R1C0P0",
+  "old": "Custom roles Z01–Z04 and codes",
+  "new": "Custom roles Z01–Z04 and codes; Z05 End Customer or an extension field (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T337R1C1P0",
+  "old": "BPD-01 / BPD-03",
+  "new": "BPD-01 / BPD-03 / BPD-10"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T357R1C1P0",
+  "old": "chargeable work priced in S/4 (ZNSV)",
+  "new": "chargeable work priced in S/4; New Services fees charged up front on a miscellaneous contract account (ZNSV, BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T358R11C7P0",
+  "old": "+Z04",
+  "new": "+Z04; Z05 End Customer [to confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T358R11C10P0",
+  "old": "–",
+  "new": "ZMOV"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T390R8C3P0",
+  "old": "–",
+  "new": "newservice@, demoservice@"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T415R10C4P0",
+  "old": "ZNSV",
+  "new": "ZNSV (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T440R2C1P0",
+  "old": "new service connection, ",
+  "new": ""
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T441R3C1P0",
+  "old": "New service connection (chargeable)",
+  "new": "New service connection – not an SC V2 product (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T441R3C2P0",
+  "old": "Item New connection; S/4 resource-related billing",
+  "new": "No item; fee charged up front on a miscellaneous contract account; S/4 NSI order"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T470R3C2P0",
+  "old": "S/4 order / contract",
+  "new": "S/4 NSI order / contract"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R5C1P0",
+  "old": "ZNSV / ZMTR",
+  "new": "ZMTR"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R5C3P0",
+  "old": "Chargeable",
+  "new": "Chargeable; meter exchange without a new tap or New Services fee (BPD-10) [to confirm]"
+ },
+ {
+  "kind": "delete_row",
+  "unit_id": "T481R7C0P0"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R8C3P0",
+  "old": "Deposit / charges in S/4",
+  "new": "Deposit / charges in S/4; order code stays BPD-06, request on a MF_NSV_HYDRANT case (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T483R5C1P0",
+  "old": "New connection quote and billing",
+  "new": "New service request (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T483R5C2P0",
+  "old": "ZNSV → ZNC; S/4 price shown; billed to FI-CA on completion",
+  "new": "ZNSV; no SC V2 service order; fee charged up front on a miscellaneous contract account; S/4 NSI order to Cityworks (#27)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T484R3C1P0",
+  "old": "ZWQ, ZNC, ZHY",
+  "new": "ZWQ, ZHY"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T485R5C1P0",
+  "old": "Chargeable ZNC",
+  "new": "Chargeable ZHY from a MF_NSV_HYDRANT case"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T486R6C0P0",
+  "cells": [
+   "New service orders: none in SC V2 (ZNC removed); S/4 NSI order (ZNSV case ID on the order to confirm)",
+   "BPD-10 / S/4 programme"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T488R1C0P0",
+  "old": "(ZNSV, engineering estimate)",
+  "new": "(ZNSV, fee sheet – BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T488R1C1P0",
+  "old": "Engineering estimate in S/4 (or outside); CSR gives the amount from the ZNSV case / letter; payment, then ZNC order",
+  "new": "Fee sheet from the fee schedule attached to ZNSV; requestor signs; fee charged up front on a miscellaneous contract account; S/4 NSI order after payment"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T488R1C2P0",
+  "old": "acceptance creates S/4 ZNC order",
+  "new": "follow-up in S/4 to design with BPD-10 (no ZNC order)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T489R1C2P0",
+  "old": "ZNSV; engineering estimate; amount in note / letter",
+  "new": "ZNSV; fee sheet from the fee schedule attached and e-mailed (TR25)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T489R1C3P0",
+  "old": "Accept → ZNC order",
+  "new": "Accept → follow-up in S/4 (no ZNC order)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T489R2C1P0",
+  "old": "Customer accepts by phone",
+  "new": "Requestor signs the fee sheet"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T489R2C2P0",
+  "old": "Note on ZNSV; engineering creates order",
+  "new": "Signed fee sheet replies into ZNSV; fee posted up front; New Services creates the S/4 NSI order"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T491R2C1P0",
+  "old": "Chargeable ZNC order (go-live)",
+  "new": "New service fee (go-live)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T491R2C2P0",
+  "old": "S/4 price on the service order",
+  "new": "Fee on the miscellaneous contract account; no SC V2 service order (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T509R1C3P0",
+  "old": "letter type, callback date",
+  "new": "letter type, callback date; ZNSV (BPD-10): new service stage, request purpose, tap / equipment no., device location, FI-CA fee document no., fee sheet date, site plan required, easement required, date certification sent"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T509R8C3P0",
+  "old": "CAA1 web GUI (if kept)",
+  "new": "CAA1 web GUI (stand-alone contract accounts, e.g. the New Services miscellaneous CA – BPD-10). New Services S/4 tiles stay in the S/4 Fiori launchpad (SAP Build Work Zone only if licensed)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T510R7C3P0",
+  "old": "jurisdiction, adjustment / hold reason, letter type",
+  "new": "jurisdiction, adjustment / hold reason, letter type, new service stage and request purpose (BPD-10)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T512R12C0P0",
+  "cells": [
+   "EX13",
+   "New service tracking (BPD-10)",
+   "Extension fields + code lists",
+   "ZNSV: stage (Received … Moved in / Certified / Completed), request purpose (INFO, IRR, REL, ADJ, REPL), jurisdiction; tap / equipment no., device location, FI-CA fee document no., fee sheet date, site plan required, easement required, date certification sent"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T520R2C3P0",
+  "old": "ZWQ Water-quality visit, ZNC New connection, ",
+  "new": "ZWQ Water-quality visit, "
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T522R7C3P0",
+  "old": "(e.g., leak, meter test, new connection)",
+  "new": "(e.g., leak, meter test, hydrant meter)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T552R52C2P0",
+  "old": "Chargeable new-service quotes are prepared in S/4 / engineering; no SC V2 quotation requirement.",
+  "new": "New Services fees come from the fixed fee sheet and are charged up front (BPD-10); no SC V2 quotation requirement."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T640R14C1P0",
+  "old": "assign it to the roles allowed to create contract accounts.",
+  "new": "assign it to the roles allowed to create contract accounts (including Z_NEW_SERVICE for miscellaneous contract accounts – BPD-10)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T647R13C1P0",
+  "old": "(e.g., 10/40)",
+  "new": "(e.g., 10/40; must cover the delay between NSI installation and the back-dated NSI move-in – BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T651R4C1P0",
+  "old": "Who may create CAs from SC V2 (vs only during move-in).",
+  "new": "Who may create CAs from SC V2 (vs only during move-in); Z_NEW_SERVICE creates stand-alone CAs of category Miscellaneous (BPD-10)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T654R4C1P0",
+  "old": "Which roles may defer or post manually; limits.",
+  "new": "Which roles may defer or post manually; limits. Z_NEW_SERVICE: Manual Posting for New Services transactions only (BPD-10)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T685R7C1P0",
+  "old": "to the roles allowed to create CAs.",
+  "new": "to the roles allowed to create CAs (including Z_NEW_SERVICE – BPD-10)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T686R11C1P0",
+  "old": "via CAA1 mashup",
+  "new": "via CAA1 mashup (including a miscellaneous CA by Z_NEW_SERVICE, BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T698R6C1P0",
+  "old": "· Role restriction",
+  "new": "· Role restriction (Z_NEW_SERVICE: New Services transactions only – BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T699R8C1P0",
+  "old": "which manual posting transactions agents may use",
+  "new": "which manual posting transactions agents may use (Z_NEW_SERVICE: New Services main / sub-transactions only – BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T706R7C1P0",
+  "old": "Restrict to back-office roles and require a case/approval for credits above a threshold.",
+  "new": "Restrict to back-office roles and require a case/approval for credits above a threshold. Z_NEW_SERVICE: only New Services main / sub-transactions (SDF, adjustment, demo, flow test) from a ZNSV case; scheduled fees are exempt from BPD-04 approval limits; credits need approval (BPD-10). How the transaction list is restricted by role: verify."
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T706R10C0P0",
+  "cells": [
+   "Test Case 2",
+   "Z_NEW_SERVICE posts an SDF fee on a miscellaneous contract account from a ZNSV case: document in S/4; a transaction outside the New Services set is refused (BPD-10)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P815",
+  "old": "Fees (meter test, hydrant meter, new connection) billed from S/4",
+  "new": "Fees (meter test, hydrant meter) billed from S/4; New Services fees are charged up front on a miscellaneous contract account (BPD-10)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P896",
+  "old": "if engineering deals directly with developers / plumbers, quotes stay in S/4 (BPD-05)",
+  "new": "if New Services deals directly with developers / plumbers, the signed fee sheet stays the record (BPD-10)"
+ }
+]

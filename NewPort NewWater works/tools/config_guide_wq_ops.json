@@ -1,0 +1,713 @@
+[
+ {
+  "kind": "replace",
+  "unit_id": "T197R3C3P0",
+  "old": "ZR incl. Z2 / Z5 for water-quality visits",
+  "new": "ZR incl. Z1 / Z2 / Z5 for the ZWQL back-office hand-off and visit (set from back-office fields, no SC V2 service order)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T198R10C2P0",
+  "old": "SL-URG / SL-REG",
+  "new": "SL-URG / SL-REG; SL-STD for flow tests [confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T198R10C4P0",
+  "old": "Form; service order; supervisor to-do",
+  "new": "Form ZNN_FRM_WQ; back-office hand-off (Z1); no SC V2 service order – the Water Quality back office creates the S/4 WQ notification and PM order"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T200R1C3P0",
+  "old": "ZBPM",
+  "new": "ZBPM; ZWQL flow test (ZW3) [confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T201R3C2P0",
+  "old": "Health / illness reported",
+  "new": "RG_WQL_ILLNESS (health / illness reported, ZW4)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T201R3C0P0",
+  "cells": [
+   "3a",
+   "ZWQL",
+   "*",
+   "Immediate (sewage or petroleum / chemical odour, suspected cross-connection)",
+   "SL-URG"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T201R4C0P0",
+  "cells": [
+   "4a",
+   "ZWQL",
+   "RG_WQL_FLOW (flow test, ZW3)",
+   "*",
+   "SL-STD [confirm]"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T202R3C1P0",
+  "old": "ZWQL with category 'Health / illness reported'",
+  "new": "ZWQL with category RG_WQL_ILLNESS (health / illness reported)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T202R10C0P0",
+  "cells": [
+   "SLD-10",
+   "ZWQL with category RG_WQL_FLOW",
+   "SL-STD [confirm] (row 4a before row 5)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T202R10C0P0",
+  "cells": [
+   "SLD-11",
+   "ZWQL taste / odour with sewage odour, priority Immediate",
+   "SL-URG (row 3a)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T292R4C1P0",
+  "old": "10 rows in order",
+  "new": "12 rows in order (incl. rows 3a and 4a)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T225R7C2P0",
+  "old": "Case status changed to Z2 / Z5",
+  "new": "Case status changed to Z2 / Z5 (from service-order status, or for ZWQL from the back-office fields)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T225R7C0P0",
+  "cells": [
+   "ZWQL WQ code / fee due",
+   "Not an autoflow rule – form / custom determination on save (5.0.0I, 6.1 EX14)",
+   "Category RG_WQL_*; WQ code = ZW3 and flow result ≥ 12 GPM and meter 5/8-inch",
+   "WQ code ZW1–ZW4 from the category; Fee due = Yes (else No with a waiver reason)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T225R7C0P0",
+  "cells": [
+   "ZWQL back-office update",
+   "Case-flow Assignment step after the mandatory back-office To-Dos (event rules cannot update fields – 5.0.0E)",
+   "'S/4 order no.' filled → Z2; 'Field result' / 'Flow result GPM' filled → Z5",
+   "Status set; the 'Field order update' rule then sends the visit date / result e-mail (OM03)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T225R7C0P0",
+  "cells": [
+   "ZWQL hand-off check",
+   "Scheduled",
+   "1 business day after Z1 with 'S/4 notification no.' empty",
+   "Info notification to the Water Quality lead"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T234R4C2P0",
+  "old": "RG_WQL_TASTE, RG_WQL_COLOR, RG_WQL_ILLNESS;",
+  "new": "RG_WQL_TASTE (ZW1), RG_WQL_COLOR (ZW2), RG_WQL_FLOW (ZW3, new), RG_WQL_ILLNESS (ZW4), RG_WQL_FLUSH (ZW2);"
+ },
+ {
+  "kind": "add_par",
+  "unit_id": "P467",
+  "style_from": "P463",
+  "text": "Water-quality categories (BPD-07 8.3, decision 18 Dec 2026): RG_WQL_TASTE, RG_WQL_COLOR, RG_WQL_FLOW and RG_WQL_ILLNESS map one to one to the S/4 WQ notification codes ZW1–ZW4 (code group WAT); RG_WQL_FLUSH maps to ZW2. A determination copies the code into the case field 'WQ code'. The back office uses it to choose the notification code. The CRM classification classes (class type 015, WATER_QUAL_*) are not rebuilt in SC V2; their questions are in form ZNN_FRM_WQ (5.0.0I). Boundary [confirm]: low pressure from a main or system problem stays ZFLD / MF_FLD_PRESSURE (order ZPF, BPD-06). A customer-requested flow test is ZWQL / RG_WQL_FLOW."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T235R2C2P0",
+  "old": "RG_WQL_ILLNESS → SL-URG, Water Quality team, ZREG note",
+  "new": "RG_WQL_ILLNESS → priority Immediate, SL-URG, Water Quality on-call, ZREG note; WQ code ZW4"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T238R1C4P0",
+  "old": "As other RG_WQL (not the illness row); Water Quality",
+  "new": "As other RG_WQL (not the illness row); Water Quality; WQ code ZW2"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T238R1C0P0",
+  "cells": [
+   "BPD-07 8.3",
+   "Customer-requested flow (pressure) test – $25 if the result is 12 GPM or more on a 5/8-inch meter",
+   "Regulatory › RG_WQL › RG_WQL_FLOW",
+   "ZWQL",
+   "SL-STD [confirm] (row 4a); Water Quality; WQ code ZW3"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T239R4C0P0",
+  "cells": [
+   "SC14",
+   "Customer asks for a flow (pressure) test",
+   "RG_WQL_FLOW (WQ code ZW3) → SL-STD [confirm], Water Quality; $25 fee rule on the form; system low pressure stays MF_FLD_PRESSURE"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P474",
+  "old": "MF_INC_PLANNED is the only one that needed a new row:",
+  "new": "MF_INC_PLANNED and RG_WQL_FLOW needed new rows – RG_WQL_FLOW → SL-STD [confirm] (row 4a) and"
+ },
+ {
+  "kind": "add_par",
+  "unit_id": "P483",
+  "style_from": "P463",
+  "text": "ZWQL case flow (BPD-07 8.3; Solution Guide p365–367 – mandatory steps and preconditions block the phase change). Intake (CSR): Input step premise, contact, category; mandatory To-Do 'Complete ZNN_FRM_WQ'; mandatory To-Do 'Whole house / isolated check; glass test (ZW1)'; mandatory To-Do 'Explain $25 fee rule' with precondition category = RG_WQL_FLOW; Assignment step priority / WQ code. Investigate (CSR): To-Do 'Check known causes' (ZINC parent, flushing or planned-work alert); To-Do 'First-line advice (knowledge article)'; if resolved, go to Close. Back office (Water Quality): Assignment step status Z1, team Water Quality; optional Mashup step to S/4 Find Maintenance Notification with the notification number; mandatory To-Do 'Create WQ notification + order in S/4, enter numbers and scheduled date' with precondition 'S/4 notification no.' filled; Assignment step Z2 (the 'Field order update' autoflow sends the visit e-mail); mandatory To-Do 'Record field result' and Assignment step Z5. Resolve (Water Quality): To-Do 'Fee decision and posting' (precondition WQ code ZW3); To-Do 'Lab result / threshold' with Z6 (precondition sample taken); To-Do 'Request D3 Flow Test letter' (ZW3). Close: Input step root cause and resolution; mandatory To-Do 'Customer informed'; status 05, then 06 after 10 days. The CSR does not open S/4, choose a device or notification code, or set dates. ZWQL has no SC V2 service order."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T244R10C2P0",
+  "old": "Intake form, sample order, supervisor To-Do, regulatory review (Z6)",
+  "new": "Intake form by category, isolated / glass-test triage, advice close or hand-off (Z1), back office enters S/4 notification / order no. (Z2) and field result (Z5), flow-test fee (ZW3), regulatory review (Z6)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T244R10C3P0",
+  "old": "ZREG notes, ZLAB",
+  "new": "ZREG notes, ZLAB; no SC V2 service order"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T245R4C2P0",
+  "old": "ZWQL: form, SL-URG, regulatory review phase, ZREG notes",
+  "new": "ZWQL: form, priority Immediate, SL-URG, Water Quality on-call, back-office S/4 notification, regulatory review phase, ZREG notes"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T366R8C0P0",
+  "cells": [
+   "TY24",
+   "Customer asks for a flow (pressure) test",
+   "ZWQL / RG_WQL_FLOW: fee-rule To-Do (precondition category), hand-off Z1, back office creates the S/4 WQ notification + order, GPM result → Fee due, FPE1 posting in S/4, D3 Flow Test letter"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T368R7C0P0",
+  "cells": [
+   "TT-22",
+   "ZWQL taste problem isolated to one tap",
+   "Resolved at intake: knowledge article, resolution 'Customer plumbing – advice given'; no hand-off, no S/4 objects"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T368R7C0P0",
+  "cells": [
+   "TT-23",
+   "ZWQL odour; glass test shows no smell in the other room",
+   "Advice given; closed (pipes / plumbing, not the water); whole-house path only if the smell stays"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T368R7C0P0",
+  "cells": [
+   "TT-24",
+   "ZWQL flow test, fee accepted, result 14 GPM on a 5/8-inch meter",
+   "Fee due = Yes; FPE1 document no. entered by the back office; D3 Flow Test letter requested; case closes"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T368R7C0P0",
+  "cells": [
+   "TT-25",
+   "ZWQL flow test with result 9 GPM",
+   "Fee due = No, waiver reason 'Below 12 GPM'; no posting; D3 letter explains the result"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T368R7C0P0",
+  "cells": [
+   "TT-26",
+   "ZWQL with category RG_WQL_ILLNESS",
+   "Priority Immediate, SL-URG, Water Quality on-call; WQ code ZW4"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T368R7C0P0",
+  "cells": [
+   "TT-27",
+   "ZWQL whole-house discoloured water; hand-off; back office enters notification no., order no. and date; then the result; close without 'Customer informed'",
+   "Z1 in the Water Quality queue → Z2 + visit e-mail → Z5; close blocked until root cause and 'Customer informed' are done → 05; 06 after 10 days"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T248R7C0P0",
+  "cells": [
+   "ZWQL: CSR case, back-office S/4 WQ notification and PM order, no SC V2 service order (decision 18 Dec 2026). Open: WQ order type, CUST22 / CUST24 rule, after-hours ZW4, who posts the $25 fee, service-level numbers",
+   "BPD-07 / Water Quality / S/4 PM team"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T250R1C2P0",
+  "old": "Type, general symptoms, plumbing, LCRR service-line material (pre-fill), sample and root cause in the Water Quality variant",
+  "new": "One section per category (ZW1 taste / odour, ZW2 discoloured, ZW3 flow test with $25 fee consent, ZW4 illness) plus a common section (whole house / isolated, taps, start, neighbours, plumbing, work in area, field-visit instructions); LCRR service-line material (pre-fill); readings, flow result GPM, sample IDs, lab result and root cause in the Water Quality variant"
+ },
+ {
+  "kind": "add_par",
+  "unit_id": "P491",
+  "style_from": "P463",
+  "text": "ZNN_FRM_WQ question sets (BPD-07 8.3). They replace the CRM classification classes WATER_QUAL_TASTE / _DISCOLO / _FLOW / _ILLNESS (class type 015), which are not rebuilt in SC V2. Common section: whole house or isolated (one tap / fixture) – required; hot, cold or both taps; when did it start; neighbours affected; recent plumbing work; work in the area (main break, flushing, construction); field-visit instructions (code list plus text, e.g. 'call before going', 'leave tag on porch'). Contact name and phone are not form fields; they are the case contact. ZW1 Taste / odour: type (chlorine, earthy / musty, sewage, petroleum / chemical, metallic, other); glass test – fill a glass, take it to another room, let it sit; smell still there? Yes = water, No = pipes or plumbing; filter or softener; sample requested. ZW2 Discoloured: colour (brown / red, yellow, black, white / milky, blue-green); clears after running cold water (minutes); milky water that clears from the bottom up (air); hot water only. ZW3 Flow test – the WATER_QUAL_FLOW questions word for word: What amount of flow do you have; All through the building or isolated; When did this start; What time does this occur; Occurs during multiple use of water; Is there any work in the area; Any recent plumbing work. Plus meter size (5/8-inch by default) [confirm other sizes] and 'Customer told of $25 fee rule and agrees' – required; if No, no test is ordered. ZW4 Illness: symptoms (general, no medical detail), number of people affected, start time, health department or doctor contacted; a determination sets priority Immediate (FM02). Other characteristics of WATER_QUAL_TASTE / _DISCOLO / _ILLNESS [confirm – export from ECC with CL03 / CT04]."
+ },
+ {
+  "kind": "add_par",
+  "unit_id": "P494",
+  "style_from": "P463",
+  "text": "ZNN_FRM_WQ Water Quality variant (back office): field readings (chlorine residual, turbidity, pH, temperature), flow result in GPM, sample IDs, lab result, threshold exceeded, root cause. Case extension fields (6.1 EX14), with form answers copied by determination: WQ code, whole house / isolated, glass test result, fee accepted, flow result GPM, fee due, fee waiver reason, S/4 notification no., S/4 order no., scheduled date, lab result, threshold exceeded, root cause. MiPortal: the portal water-quality form creates the ZWQL case through G15 with the category from the portal choice; questions the portal does not ask are completed by Water Quality on call-back; fee text for flow tests [confirm with Avertra]."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T251R4C2P0",
+  "old": "Review variant; results table; root cause before closure",
+  "new": "Review variant; readings, flow result GPM, sample IDs, lab result; root cause before closure"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T252R1C1P0",
+  "old": "Custom code lists (WQ type, leak types, dispute reasons, hold reasons …)",
+  "new": "Custom code lists (WQ code ZW1–ZW4, whole house / isolated, glass test, fee waiver reason, field-visit instruction, leak types, dispute reasons, hold reasons …)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T252R5C1P0",
+  "old": "Variants (e.g. WQ 'Water Quality review' for the Water Quality role)",
+  "new": "Variants (e.g. WQ 'Water Quality review' for the Water Quality role: readings, flow result GPM, sample IDs, lab result, root cause)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T252R7C1P0",
+  "old": "Validations / determinations (illness → Immediate; type → category)",
+  "new": "Validations / determinations (illness → Immediate; category → WQ code; ZW3 with ≥ 12 GPM on 5/8-inch → Fee due; fee consent required for ZW3)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T260R8C0P0",
+  "cells": [
+   "FT-19",
+   "ZWQL with category RG_WQL_FLOW; save without fee consent",
+   "Flow section shown; save blocked until fee consent is answered"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T260R8C0P0",
+  "cells": [
+   "FT-20",
+   "ZWQL with 'Isolated' = yes",
+   "Advice-close path; no hand-off step required"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T254R6C0P0",
+  "cells": [
+   "ZNN_FRM_WQ: other characteristics of WATER_QUAL_TASTE / _DISCOLO / _ILLNESS (export from ECC, CL03 / CT04); MiPortal form fields and fee text (Avertra)",
+   "BPD-07 / Water Quality"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P505",
+  "old": "(WQ type, leak type, dispute reason)",
+  "new": "(WQ code, leak type, dispute reason; the ZWQL list is fixed in 5.0.0I and 6.1 EX14)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T258R8C0P0",
+  "cells": [
+   "FM21",
+   "Flow (pressure) test request",
+   "ZW3 section; fee consent required; meter size; GPM in the variant; Fee due by determination (≥ 12 GPM on 5/8-inch)"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T258R8C0P0",
+  "cells": [
+   "FM22",
+   "Problem isolated to one tap, or glass test shows no smell",
+   "Advice from the knowledge article; close 'Customer plumbing – advice given'; no hand-off, no S/4 notification"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T258R8C0P0",
+  "cells": [
+   "FM23",
+   "Milky water that clears from the bottom up",
+   "Air – advice, close 'Advice given – resolved'"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T290R1C6P0",
+  "old": "ZCOL normal",
+  "new": "ZCOL normal, ZWQL flow test (ZW3) [confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T290R5C6P0",
+  "old": "ZWQL health",
+  "new": "ZWQL health / Immediate"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P564",
+  "old": "10 rows as in 5.0.0",
+  "new": "12 rows as in 5.0.0 (incl. ZWQL Immediate → SL-URG and ZWQL flow test → SL-STD [confirm])"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P565",
+  "old": "(10 rows, 3 condition columns)",
+  "new": "(12 rows, 3 condition columns)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T298R1C0P0",
+  "cells": [
+   "Flow (pressure) test ZW3 – scheduled next business day, worked within 2–5 business days",
+   "ZWQL (RG_WQL_FLOW)",
+   "Client rule (today's process)",
+   "Business days – confirm",
+   "SL-STD [confirm]"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T298R1C0P0",
+  "cells": [
+   "Discoloured water ZW2, whole house – visit usually same day",
+   "ZWQL (RG_WQL_COLOR / FLUSH)",
+   "Client rule (today's process)",
+   "Confirm",
+   "SL-REG same-day variant [confirm]"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T319R4C3P0",
+  "old": "S/4 work in progress (hand-off, 5.0.0M)",
+  "new": "S/4 work in progress (hand-off, 5.0.0M); ZWQL: waiting for the Water Quality back office to create the S/4 notification"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T319R5C3P0",
+  "old": "Service order sent (S/4 → Clevest)",
+  "new": "Service order sent (S/4 → Clevest); ZWQL: S/4 order no. entered by the back office"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T319R7C3P0",
+  "old": "Order confirmed; agent verifies and informs",
+  "new": "Order confirmed; agent verifies and informs; ZWQL: field result entered by the back office"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T320R3C1P0",
+  "old": "01, 02, 04, Z2, Z3, Z5, Z6, Z7, (Z8), 05",
+  "new": "01, 02, 04, Z1, Z2, Z3, Z5, Z6, Z7, (Z8), 05"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T320R3C2P0",
+  "old": "(Z2 / Z5 added for water-quality visits)",
+  "new": "(Z1 / Z2 / Z5 for the ZWQL back-office hand-off and visit, set from back-office fields)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T321R5C2P0",
+  "old": "02 → Z6 → Z2 → Z5 → 05",
+  "new": "02 → Z1 → Z2 → Z5 → Z6 (if sampled) → 05"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T322R4C1P0",
+  "old": "Z1 on hand-off steps",
+  "new": "Z1 on hand-off steps; ZWQL Z2 / Z5 after the back-office To-Dos"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T327R2C0P0",
+  "cells": [
+   "ZWQL: Water Quality enters the S/4 order no. / field result",
+   "Z2 / Z5",
+   "Case-flow Assignment step from back-office fields (no SC V2 service order; D4 event EV-09 optional later, not at go-live)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P625",
+  "old": "Z1 > 3 days;",
+  "new": "Z1 > 3 days; ZWQL Z1 > 1 business day without S/4 notification no.; ZWQL Z2 > 5 business days;"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T358R13C2P0",
+  "old": "SL-URG (health) / SL-REG",
+  "new": "SL-URG (health, Immediate) / SL-REG; SL-STD flow test [confirm]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T358R13C3P0",
+  "old": "Water Quality",
+  "new": "Water Quality (on-call for illness); S/4 notification by its back office"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T363R14C2P0",
+  "old": "ZWQL intake (type + symptoms)",
+  "new": "ZWQL intake (premise, contact, category)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T86R4C3P0",
+  "old": "Symptom, location, sample taken, lab reference, customer advice given",
+  "new": "Symptom, location, sample taken, lab reference, customer advice given; field-visit instructions; S/4 notification / order no. – the summary the back office copies into the S/4 notification long text"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T104R10C1P0",
+  "old": "Water-quality response / sample result",
+  "new": "Water-quality response / sample result; flow test result and fee (ZW3, D3 Flow Test letter)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T10R6C1P0",
+  "old": "Cases, Service Orders, Premise",
+  "new": "Cases, Service Orders (Z_FIELD_DISPATCH), Premise; Z_WATER_QUALITY: Cases and Premise in SC V2 – WQ notification, order and flow-test fee (FPE1) in S/4 with an S/4 role"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T706R7C1P0",
+  "old": "credits need approval (BPD-10).",
+  "new": "credits need approval (BPD-10). Z_WATER_QUALITY has no Manual Posting in SC V2: the $25 flow-test fee is posted in S/4 (FPE1, restricted to the flow-test main / sub transaction) by the Water Quality back office (BPD-07)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T509R1C3P0",
+  "old": "date certification sent",
+  "new": "date certification sent; ZWQL (BPD-07): WQ code, whole house / isolated, glass test result, fee accepted, flow result GPM, fee due, fee waiver reason, S/4 notification no., S/4 order no., scheduled date, lab result, threshold exceeded, root cause"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T509R8C3P0",
+  "old": "service-order list)",
+  "new": "service-order list, Find Maintenance Notification for the ZWQL back office – optional)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T510R7C3P0",
+  "old": "request purpose (BPD-10)",
+  "new": "request purpose (BPD-10), ZWQL WQ code, whole house / isolated, glass test, fee waiver reason (BPD-07)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T512R6C3P0",
+  "old": "ZWQL sample location",
+  "new": "ZWQL whole house / isolated and fee consent for flow tests"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T512R13C0P0",
+  "cells": [
+   "EX14",
+   "Water-quality complaint (BPD-07 8.3)",
+   "Extension fields + code lists + determinations",
+   "ZWQL: WQ code ZW1–ZW4 (from category), whole house / isolated, glass test, fee accepted, flow result GPM, fee due (determination), fee waiver reason, S/4 notification no., S/4 order no., scheduled date, lab result, threshold exceeded, root cause; used by step preconditions, status steps, routing and reports"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T515R9C0P0",
+  "cells": [
+   "EXT-10",
+   "ZWQL: enter 'S/4 order no.'; then a ZW3 flow result of 14 GPM on a 5/8-inch meter",
+   "Status Z2; Fee due = Yes; fields reportable"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T552R41C3P0",
+  "old": "Water-quality intake form with symptom, location, sample request.",
+  "new": "Water-quality intake form by category (taste / odour, discoloured, flow test, illness) with whole-house and glass-test checks; the S/4 notification is created by the back office, not the CSR."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T459R4C2P0",
+  "old": "ZFLD with premise reference",
+  "new": "ZFLD with premise reference (main / system low pressure); a customer-requested flow test is ZWQL / RG_WQL_FLOW"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T541R2C0P0",
+  "cells": [
+   "AN29",
+   "Water-quality complaint log, flow tests and S/4 reconciliation",
+   "Case ZWQL: category / WQ code, ZIP / pressure zone, whole house / isolated, root cause, flow result GPM, fee due / waiver, S/4 notification no.; S/4 WQ notification list (IW29 / Find Maintenance Notification)",
+   "Cases by code and zone; 3+ cases in a zone in 24 h [confirm]; resolved at intake vs field; flow tests ≥ / < 12 GPM, fees posted vs waived; cases without notification no. and notifications without case ID",
+   "Water Quality, Compliance, Billing",
+   "Monthly regulatory log; fee control; no lost hand-offs",
+   "Day one",
+   "Extension fields EX14; case ID in the notification short text"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P883",
+  "old": "and a deep link.",
+  "new": "and a deep link. Water-quality visits (ZWQL, BPD-07 8.3) do not use an SC V2 service order: the Water Quality back office creates the S/4 WQ notification and PM order; STD-11 / STD-12 do not carry ZWQL."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R2C2P0",
+  "old": "Pressure check",
+  "new": "Pressure check (main / system low pressure); a customer-requested flow test is ZWQL / RG_WQL_FLOW, no SC V2 order"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R6C0P0",
+  "old": "ZWQ Water-quality visit",
+  "new": "ZWQ Water-quality visit – not used (Phase 2 option only)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R6C1P0",
+  "old": "ZWQL",
+  "new": "ZWQL – no SC V2 service order"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R6C2P0",
+  "old": "WQ sample / visit",
+  "new": "—"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T481R6C3P0",
+  "old": "SL-URG / SL-REG on the case",
+  "new": "Water Quality back office creates the S/4 WQ notification and PM order in S/4 (BPD-07 8.3), like ZBKF; Clevest feed unchanged"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T483R11C0P0",
+  "cells": [
+   "SO12",
+   "Water-quality complaint needing a visit (ZWQL)",
+   "No SC V2 service order; the Water Quality back office creates the S/4 WQ notification + PM order; Clevest as today; case Z1 → Z2 → Z5 from back-office fields"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T484R3C1P0",
+  "old": "Order types ZLK, ZPF, ZTO, ZMT, ZMS, ZWQ, ZHY;",
+  "new": "Order types ZLK, ZPF, ZTO, ZMT, ZMS, ZHY (ZWQ not used – ZWQL uses S/4 WQ notifications, BPD-07);"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T484R10C1P0",
+  "old": "Autoflow: case Z2 on replication, Z5 on completion, notification",
+  "new": "Autoflow: case Z2 on replication, Z5 on completion, notification (not ZWQL / ZNSV – there the back office updates the case)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T485R11C0P0",
+  "cells": [
+   "SOT-12",
+   "Agent tries to create a service order from a ZWQL case",
+   "ZWQ not offered; hand-off sets Z1 for the Water Quality back office"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T486R7C0P0",
+  "cells": [
+   "ZWQL visits: S/4 WQ notification and PM order by the Water Quality back office, no SC V2 service order (decision 18 Dec 2026); open: WQ order type, CUST22 / CUST24 rule, Clevest order vs notification",
+   "BPD-07 / S/4 PM team"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T494R2C1P0",
+  "old": "ZWQ service order or Water Quality scheduling; ZWQL Z2 / Z5",
+  "new": "S/4 WQ notification and PM order created by the Water Quality back office → Clevest; ZWQL Z1 / Z2 / Z5 from back-office fields (BPD-07 8.3)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T494R2C2P0",
+  "old": "Regulatory record in the WQ system",
+  "new": "Regulatory record in the WQ system; no SC V2 service order either"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T495R2C2P0",
+  "old": "ZWQ order (or WQ scheduling); ZWQL statuses",
+  "new": "S/4 WQ notification + PM order by the Water Quality back office; ZWQL Z1 → Z2 → Z5"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T498R2C0P0",
+  "old": "Future WQ / inspector home visits: service order vs visit (default service order)",
+  "new": "WQ home visits: S/4 WQ notification by the back office (decided 18 Dec 2026); future inspector visits: service order vs visit (default service order)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T500R1C0P0",
+  "old": "AMI exchange, WQ sampling",
+  "new": "AMI exchange"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T500R1C1P0",
+  "old": "(5.0.0AH, TR05)",
+  "new": "(5.0.0AH, TR05); WQ visits: S/4 WQ notification / order by the Water Quality back office, date on the ZWQL case"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T440R2C1P0",
+  "old": "backflow inspection, water quality sample (final list BPD-05 / S/4)",
+  "new": "backflow inspection (final list BPD-05 / S/4; no water-quality product – ZWQL has no SC V2 service order)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T520R2C3P0",
+  "old": "ZWQ Water-quality visit, ZMS Meter size change, ZHY Hydrant meter",
+  "new": "ZMS Meter size change, ZHY Hydrant meter; ZWQ Water-quality visit not used (ZWQL uses S/4 WQ notifications created by the Water Quality back office, BPD-07)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T522R9C0P0",
+  "cells": [
+   "10",
+   "Water-quality notification and order (ZWQL – no SC V2 order)",
+   "S/4 customizing (notification type, catalog profile, priorities – re-used); Fiori Create Maintenance Notification, Find Maintenance Notification, Create Order for Notification; FI-CA; S/4 roles",
+   "Notification type WQ 'Water Quality', code group WAT with codes ZW1–ZW4, planning plant 1001, main work centre CUST22 / CUST24 [confirm rule], WQ order type [confirm]; case ID in the short text, ZREG summary in the long text; classification class type 015 (WATER_QUAL_*) kept for history only; S/4 role for the Water Quality back office: notification, order and FPE1 restricted to the new main / sub transaction 'Flow test fee' [confirm with Billing]; Clevest feed #36 / #38 / #345 unchanged; work list of WQ notifications without case ID (IW29)",
+   "S43900.26 p73, p81; S43300 p46–47; BR240 p67"
+  ]
+ }
+]

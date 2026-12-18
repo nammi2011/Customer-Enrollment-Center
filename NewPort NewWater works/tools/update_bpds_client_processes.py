@@ -13,7 +13,8 @@ Input : tools/bpd_client_corrections.json  [{bpd_file, new_version, change, ops:
     delete_row   {unit_id}                           remove the table row that holds unit_id
 Output: 'BPD nn ... v0.x.docx' next to the source; the source is not changed. A change-history row is added.
 Ids refer to the SOURCE document (all ops are resolved before anything is inserted).
-Usage: python tools/update_bpds_client_processes.py [--check]
+Usage: python tools/update_bpds_client_processes.py [--spec <file>] [--check]
+  spec entry: path (relative to the repo root or absolute) or bpd_file; new_version; change; ops; inplace (patch the file itself, no history)
 """
 import copy, json, os, re, sys
 import docx
@@ -31,7 +32,8 @@ ROOT = os.path.dirname(HERE)
 BD = os.path.join(ROOT, "Solution Design", "Service Cloud", "BPD Drafts")
 CHECK = "--check" in sys.argv
 G.DAY = "18 December 2026"
-SPEC = json.load(open(os.path.join(HERE, "bpd_client_corrections.json"), encoding="utf-8"))
+SPEC_FILE = sys.argv[sys.argv.index("--spec") + 1] if "--spec" in sys.argv else os.path.join(HERE, "bpd_client_corrections.json")
+SPEC = json.load(open(SPEC_FILE, encoding="utf-8"))
 
 
 def put_par(p, text):
@@ -118,7 +120,11 @@ report, bad = [], 0
 for spec in SPEC:
     src = os.path.join(ROOT, spec["path"]) if spec.get("path") else os.path.join(BD, spec["bpd_file"])
     m = re.search(r"[ _]v(\d+\.\d+)\.docx$", src)
-    dst = src[:m.start(1)] + spec["new_version"] + ".docx"
+    if spec.get("inplace"):                       # a builder output that is patched where it is (no new version, no history)
+        src = spec["path"] if os.path.isabs(spec["path"]) else src
+        dst = src
+    else:
+        dst = src[:m.start(1)] + spec["new_version"] + ".docx"
     d = docx.Document(src)
     u = units_docx(d)
     miss, done, later = [], 0, []
@@ -246,7 +252,10 @@ for spec in SPEC:
                 last = sh
             last.addnext(new_tbl)
             done += 1
-    if not CHECK:
+    if not CHECK and spec.get("inplace"):
+        d.save(dst)
+        hist, nver = "-", "-"
+    elif not CHECK:
         d.save(dst)
         hist, nver = doc_control(dst, m.group(1), spec["new_version"], spec["change"], os.path.basename(src)[:-5])
     else:

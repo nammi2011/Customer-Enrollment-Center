@@ -1,0 +1,739 @@
+[
+ {
+  "kind": "replace",
+  "unit_id": "T13R5C1P0",
+  "old": "(S/4, Integration Suite, portal, IVR)",
+  "new": "(S/4, Integration Suite, IVR). MiPortal never calls SC V2 directly: G15 (portal request to case) and SC-I09 (if built) each use their own Integration Suite communication user with case, attachment and timeline rights only"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T34R1C1P0",
+  "old": "(+ S/4 lookups via Integration Suite)",
+  "new": "(+ S/4 lookups via Integration Suite); IVR card payments go to the one payment processor (MP-D05)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T37R11C2P0",
+  "old": "Recording paused / IVR payment transfer;",
+  "new": "Recording paused; transfer to the IVR payment line or the processor's secure page (G11, if built); one processor for IVR, agents and MiPortal (MP-D05) – SEW is no longer the card gateway;"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T40R7C0P0",
+  "cells": [
+   "One payment processor for MiPortal, IVR, counter, agents (G11) and New Services fees; InvoiceCloud preferred if Avertra confirms (MP-D05)",
+   "Finance"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P121",
+  "old": "SC V2 records and handles it.",
+  "new": "SC V2 records and handles it. The Zoom chat widget is embedded in MiPortal (web and app); any MiPortal bot hands off into the Zoom queue (MP-D06)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P124",
+  "old": "back-office limited users do not take chats.",
+  "new": "back-office limited users do not take chats. 8) MiPortal: Avertra embeds the Zoom widget and passes the signed-in e-mail and contract account; a MiPortal bot (MiVirtualAgent) is allowed only if it hands off into the Zoom queue, otherwise the chat never reaches SC V2 (MP-D06) [to confirm with Avertra]."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T42R1C0P0",
+  "old": "customer portal (signed-in)",
+  "new": "MiPortal web and app (signed-in, Zoom widget embedded in MiPortal)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T42R2C1P0",
+  "old": "(FAQ, outage status, payment link, hand-off)",
+  "new": "(FAQ, outage status, payment link, hand-off); a MiPortal bot only if it hands off into the Zoom queue (MP-D06)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T43R4C1P0",
+  "old": "portal chat passes signed-in e-mail and contract account",
+  "new": "MiPortal chat passes signed-in e-mail and contract account [to confirm with Avertra]"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T44R1C1P0",
+  "old": "Signed-in portal customer",
+  "new": "Signed-in MiPortal customer"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T45R4C1P0",
+  "old": "widget on portal and City website",
+  "new": "widget embedded in MiPortal (web and app, placed by Avertra) and on the City website (MP-D06)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T46R1C1P0",
+  "old": "Portal chat accepted",
+  "new": "MiPortal chat accepted (web and app)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T46R11C2P0",
+  "old": "WCAG 2.1 AA pass on portal and website",
+  "new": "WCAG 2.1 AA pass on MiPortal (web and app) and website; Avertra VPAT [to confirm with Avertra]"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T46R11C0P0",
+  "cells": [
+   "WCT-12",
+   "MiPortal bot hands a chat to an agent",
+   "Chat arrives in the Zoom queue with e-mail and contract account; chat activity in SC V2; no chat ends in the bot without a hand-off option (MP-D06)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T47R1C0P0",
+  "old": "(portal only or portal + website)",
+  "new": "(MiPortal only or MiPortal + website); Zoom widget embedded in MiPortal, bot hand-off into Zoom (MP-D06)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T47R1C1P0",
+  "old": "BPD-09",
+  "new": "BPD-09 / City IT (MP-D06)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T159R2C2P0",
+  "old": "Zoom web chat on portal / website – decision",
+  "new": "Zoom web chat in MiPortal / website – decision (MP-D06)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T160R6C1P0",
+  "old": "Portal chat escalated",
+  "new": "MiPortal chat escalated"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T552R45C2P0",
+  "old": "Zoom web chat on the customer portal / City website – decision",
+  "new": "Zoom web chat embedded in MiPortal / City website – decision (MP-D06)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T552R45C3P0",
+  "old": "Portal chat escalated",
+  "new": "MiPortal chat escalated"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P133",
+  "old": "Proactive texts stay with the customer portal and the outage tool.",
+  "new": "Proactive texts stay with MiComm (the MiPortal notification module: bill-ready, payment, autopay, AMI and outage notices, MP-D07) and the City outage tool."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P133",
+  "old": "replies to portal or AMI alerts reaching agents",
+  "new": "replies to MiComm or AMI alerts reaching agents"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P135",
+  "old": "case-status SMS would need a custom Zoom / portal API integration.",
+  "new": "case-status SMS is not at go-live – SC V2 sends case e-mails only (MP-D13); MiComm request-status texts only if IN-14 events or G15 polling are approved."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P135",
+  "old": "5) Portal notifications from a no-reply number lose replies – decide whether they carry the Zoom number.",
+  "new": "5) MiComm texts from a no-reply number lose replies – decide whether they carry the Zoom number (the sender number belongs to MiComm)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T49R1C1P0",
+  "old": "Customer portal notification service (e-mail / SMS / push) from S/4 / MDM events",
+  "new": "MiComm (MiPortal notification module: e-mail / SMS / push) from S/4 and Sentryx events; replaces the SEW notifier (MP-D07)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T49R4C1P0",
+  "old": "Clevest / field tool or customer portal",
+  "new": "Clevest / field tool or MiComm"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T50R3C1P0",
+  "old": "phone / portal link",
+  "new": "phone / MiPortal link"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T50R5C1P0",
+  "old": "communication preference master in S/4 / portal (BPD-08)",
+  "new": "communication preference master in S/4; MiPortal writes changes to S/4 (MP-D07, BPD-08)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T51R1C2P0",
+  "old": "Portal notification; no SC V2 action",
+  "new": "MiComm notification; no SC V2 action"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T51R2C2P0",
+  "old": "Portal / MDM;",
+  "new": "MiComm from Sentryx alerts;"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T51R8C2P0",
+  "old": "portal link",
+  "new": "MiPortal link"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T52R1C1P0",
+  "old": "portal / outage-tool texts in their own projects",
+  "new": "MiComm / outage-tool texts in their own projects"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T52R9C1P0",
+  "old": "Portal notification sender number if replies should reach agents",
+  "new": "MiComm sender number if replies should reach agents"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T52R9C2P0",
+  "old": "Customer portal",
+  "new": "MiComm (Avertra / MiPortal team)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T54R4C0P0",
+  "old": "Portal notifications from a reply-able number",
+  "new": "MiComm texts from a reply-able number"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T54R4C1P0",
+  "old": "BPD-08 / portal",
+  "new": "BPD-08 / MiPortal team"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T54R8C0P0",
+  "cells": [
+   "One sender per message type: MiComm for portal, bill-ready, payment, AMI and outage e-mail / SMS; SC V2 for case e-mails; S/4 / Datamatx for letters and legal notices (MP-D07, MP-D13)",
+   "BPD-08 / CS management"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T74R6C2P0",
+  "old": "outage tool or portal",
+  "new": "outage tool or MiComm"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T95R1C2P0",
+  "old": "e-bill (portal)",
+  "new": "e-bill (MiPortal; bill-ready e-mail from MiComm)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T96R1C2P0",
+  "old": "Case created from e-mail or portal",
+  "new": "Case created from e-mail or MiPortal (G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T109R5C0P0",
+  "old": "the outage tool or the portal",
+  "new": "the outage tool or MiComm (MP-D07)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T90R12C2P0",
+  "old": "(SEW portal, letters, e-mail)",
+  "new": "(MiPortal request status, letters, e-mail)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T112R4C1P0",
+  "old": "Mashups (S/4, Clevest, portal)",
+  "new": "Mashups (S/4, Clevest, MiAdmin)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T136R5C1P0",
+  "old": "Customer portal / backflow system",
+  "new": "MiPortal form (G15) / backflow system"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T138R4C1P0",
+  "old": "via forms or customer portal",
+  "new": "via forms or MiPortal (G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P345",
+  "old": "Customer-facing portal FAQ content is outside SC V2.",
+  "new": "Customer-facing FAQ content is in MiPortal, outside SC V2 (owner: MiPortal admin team)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P365",
+  "old": "(outage tool / portal)",
+  "new": "(outage tool / MiComm)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T198R15C4P0",
+  "old": "via outage tool / portal",
+  "new": "via outage tool / MiComm"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T244R15C2P0",
+  "old": "via outage tool / portal",
+  "new": "via outage tool / MiComm"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T223R3C2P0",
+  "old": "e.g. Integration Suite for portal status (alternative to Standard Events, 4.12A)",
+  "new": "Not for MiPortal at go-live: MiPortal pulls status through G15 (GET /requests/{id}); IN-14 stays 'no events' (MP-D04)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T225R1C2P0",
+  "old": "Case, channel = e-mail or portal",
+  "new": "Case, channel = e-mail or MiPortal (G15, source Web Portal/self-service)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T225R8C2P0",
+  "old": "Status changed (only if portal status display is approved)",
+  "new": "Not at go-live – MiPortal pulls status through G15 (GET); build only if IN-14 events are approved later (MP-D04, MP-D13)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T256R5C1P0",
+  "old": "Customer portal form → case by API",
+  "new": "MiPortal form → case by G15 (request type → case type / category)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T258R6C1P0",
+  "old": "Request submitted in the customer portal",
+  "new": "Request submitted in MiPortal"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T258R6C2P0",
+  "old": "Portal form → case by API;",
+  "new": "MiPortal form → case by G15 (type, category, attachments, portal request number);"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T259R8C0P0",
+  "cells": [
+   "19",
+   "G15 mapping: one case type and category per MiPortal form – ZINC, ZWQL, ZHBL, ZMTR, ZBKF, ZCMP, ZFLD for service requests; ZMOV / ZACC / ZNSV for review-first moves, owner and contractor requests; ZCOL for bill assistance [category to confirm]; language and portal request number in the payload",
+   "G15 interface spec / MiPortal Impact and Integration Design v1.0"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T260R7C0P0",
+  "cells": [
+   "FT-18",
+   "Submit each MiPortal form through G15 (TEST)",
+   "Case with the mapped type and category, source Web Portal/self-service, attachments and portal request number; one case per request number; the portal reads the status by GET"
+  ]
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T261R4C0P0",
+  "cells": [
+   "MiPortal form → case type / category mapping; G15 scope (SOW change)",
+   "BPD-03 / BPD-08 (MP-D04)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T284R5C0P0",
+  "old": "Customer portal",
+  "new": "MiPortal"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T284R5C2P0",
+  "old": "Portal team",
+  "new": "MiPortal admin team"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T286R2C1P0",
+  "old": "Clevest, portal)",
+  "new": "Clevest, MiPortal)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P578",
+  "old": "the portal shows status only;",
+  "new": "MiPortal shows status only (G15 GET);"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T297R4C0P0",
+  "old": "Portal request → case",
+  "new": "MiPortal request → case (G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T305R3C0P0",
+  "old": "Portal / web form (SEW, outside SvC)",
+  "new": "MiPortal form through G15 (portal outside SvC)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T305R3C1P0",
+  "old": "Case type from the form + team rules",
+  "new": "Case type and category from the G15 mapping + team rules (source Web Portal/self-service); verify in TEST that routing and service-level determination run on cases created by API"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T306R4C1P0",
+  "old": "Water-quality complaint from the portal",
+  "new": "Water-quality complaint from MiPortal (G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T308R6C1P0",
+  "old": "Portal / intake form case",
+  "new": "MiPortal (G15) / intake form case"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T308R6C2P0",
+  "old": "Team per case type",
+  "new": "Team per case type; team and service level set on the API-created case"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T344R3C1P0",
+  "old": "e-mail / API / portal mapping",
+  "new": "e-mail / API / G15 mapping"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P623",
+  "old": "the SEW portal integration (outside SvC) maps them to the five customer statuses.",
+  "new": "G15 (portal request to case and status) maps them to the five customer statuses; MiPortal reads them by GET /requests/{id} (MP-D04)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P627",
+  "old": "3) Customer status mapping belongs in the SEW portal interface spec.",
+  "new": "3) Customer status mapping belongs in the G15 interface spec (MiPortal reads it by GET)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T326R0C1P0",
+  "old": "(portal / letters)",
+  "new": "(MiPortal / letters)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T326R3C2P0",
+  "old": "Optional (Clevest / portal notifications)",
+  "new": "Optional (Clevest); MiComm request-status notices only if IN-14 events or G15 polling are approved (MP-D13)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T328R3C1P0",
+  "old": "Customer checks the portal during Z1",
+  "new": "Customer checks MiPortal during Z1"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T328R3C2P0",
+  "old": "Portal shows In progress",
+  "new": "MiPortal shows In progress (G15 GET)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T329R4C1P0",
+  "old": "in the SEW portal interface spec",
+  "new": "in the G15 interface spec (MiPortal)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T330R4C1P0",
+  "old": "Portal view for Z1 / 04 / 05",
+  "new": "MiPortal view for Z1 / 04 / 05 (G15 GET /requests/{id})"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T331R2C0P0",
+  "old": "(portal / letters)",
+  "new": "(MiPortal / letters)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T331R2C1P0",
+  "old": "BPD-08 / SEW portal interface",
+  "new": "BPD-08 / G15 interface spec (MP-D04, MP-D13)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T352R4C0P0",
+  "old": "Portal request",
+  "new": "MiPortal request (G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T352R4C2P0",
+  "old": "(SEW portal)",
+  "new": "(MiPortal form text)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T353R2C1P0",
+  "old": "Portal request marked urgent",
+  "new": "MiPortal request marked urgent"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T353R2C2P0",
+  "old": "portal points emergencies to phone",
+  "new": "MiPortal points emergencies to phone"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T354R2C2P0",
+  "old": "4.3.3 / SEW portal interface",
+  "new": "4.3.3 / MiPortal form text (G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T356R1C0P0",
+  "old": "(e-mail / portal never Immediate)",
+  "new": "(e-mail / MiPortal never Immediate)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P701",
+  "old": "5) Letters, e-mails and the SEW portal show the case ID – check format.",
+  "new": "5) Letters, e-mails and the MiPortal request status (G15) show the case ID – check format."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P708",
+  "old": "IVR and portal use the S/4 number",
+  "new": "IVR and MiPortal use the S/4 number"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P710",
+  "old": "(IVR / portal pass it, PC01)",
+  "new": "(IVR / MiPortal pass it, PC01)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P712",
+  "old": "5) IVR / portal validate",
+  "new": "5) IVR / MiPortal validate"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T373R7C1P0",
+  "old": "letters, portal, e-mail templates",
+  "new": "letters, MiPortal (G15 response), e-mail templates"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T373R7C2P0",
+  "old": "4.5 / SEW",
+  "new": "4.5 / G15"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T500R2C1P0",
+  "old": "Customer portal / Clevest if offered",
+  "new": "MiPortal / Clevest if offered"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T509R8C3P0",
+  "old": "CAA1 web GUI (stand-alone contract accounts, e.g. the New Services miscellaneous CA – BPD-10).",
+  "new": "CAA1 web GUI (stand-alone contract accounts, e.g. the New Services miscellaneous CA – BPD-10); MiAdmin 'View customer portal' URL mashup (SC-X02, MP-D10)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T512R10C3P0",
+  "old": "service-order list, Sentryx usage",
+  "new": "service-order list, Sentryx usage; MiAdmin customer view (SC-X02)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T515R8C0P0",
+  "cells": [
+   "EXT-9",
+   "CSR clicks 'View customer portal' on an account",
+   "MiAdmin opens on the right contract account with agent SSO; no customer password asked; only agent roles see the button (SC-X02)"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T525R7C3P0",
+  "old": "IVR / SEW APIs (outside SvC)",
+  "new": "portal activity to timeline (SC-I09, optional, if decided), MiPortal request to case (G15, row 9); IVR and MiPortal self-service APIs to S/4 (SC-I06, outside SvC)"
+ },
+ {
+  "kind": "add_row",
+  "unit_id": "T525R8C0P0",
+  "cells": [
+   "9",
+   "MiPortal request to case (G15)",
+   "Communication Systems (SC V2); API Management + Cloud Integration",
+   "Communication system for Integration Suite with its own inbound technical user (case, attachment, individual customer / account read rights only); SC V2 Case and Attachment public APIs [names to verify on the Business Accelerator Hub]; /portal/v1/requests, /requests/{id}/documents, GET /requests/{id}; OAuth 2.0 login per portal in API Management; duplicate check on the portal request number; source Web Portal/self-service; no SC V2 core change (MP-D04)",
+   "MiPortal Impact and Integration Design v1.0"
+  ]
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T794R1C2P0",
+  "old": "3) Addresses from SEW, other interfaces and the migration are not checked by DQM – rule to agree.",
+  "new": "3) MiPortal addresses go to S/4 and are checked by the S/4-side SAP DQM integration, not G10 (MP-D12) [to confirm with the S/4 team]. Addresses from other interfaces and the migration are not checked by DQM – rule to agree."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T764R10C1P0",
+  "old": "how SEW, interface and migrated addresses are checked [rule to agree];",
+  "new": "how interface and migrated addresses are checked [rule to agree]; MiPortal addresses use the S/4-side SAP DQM integration (MP-D12);"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T544R4C2P0",
+  "old": "Cases with category 'portal transaction failed'",
+  "new": "Cases with category 'portal transaction failed' (D4 / G15)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T544R4C3P0",
+  "old": "Volume by portal function",
+  "new": "Volume by MiPortal function"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T544R4C4P0",
+  "old": "CS, portal owner",
+  "new": "CS, MiPortal admin team"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T552R3C4P0",
+  "old": "S/4 Fiori, AMI portal, OpenText",
+  "new": "S/4 Fiori, AMI portal, MiAdmin (SC-X02), OpenText"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T552R22C4P0",
+  "old": "mashups (S/4 Fiori, AMI portal)",
+  "new": "mashups (S/4 Fiori, AMI portal, MiAdmin 'View customer portal' – SC-X02)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T634R7C2P0",
+  "old": "outage map, Search for Utilities Objects.",
+  "new": "outage map, Search for Utilities Objects, and 'View customer portal' (SC-X02): URL mashup to MiAdmin 'Mirror Customer' with the contract account as parameter, button on Account / Individual Customer for agent roles, MiAdmin host in CSP Frame Source; deep link and agent SSO [to confirm with Avertra]."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T588R11C2P0",
+  "old": "Web Portal/self-service,",
+  "new": "Web Portal/self-service (set by G15 for MiPortal requests),"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T643R13C1P0",
+  "old": "card payments should go through a PCI-compliant channel.",
+  "new": "card payments should go through a PCI-compliant channel (the one processor of MP-D05; G11 for agents)."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R31C4P0",
+  "old": "used until InvoiceCloud payments reach FI-CA directly",
+  "new": "used until processor postings reach FI-CA as a payment lot (OS-P02, MP-D05)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T850R6C2P0",
+  "old": "Alert the self-service team",
+  "new": "Alert the MiPortal admin team"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T901R4C2P0",
+  "old": "alignment with SAP’s Utilities Customer Self-Service Agent for the digital channel with case-based escalation into SSC V2.",
+  "new": "SAP’s Utilities Customer Self-Service Agent is road map only – do not design on it; the digital channel is MiPortal (MP-D01), so check its fit with MiPortal first; case-based escalation into SSC V2 through G15."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "P2684",
+  "old": "converging with SAP’s own self-service agent so the two channels share grounding content and escalation design.",
+  "new": "converging with SAP’s own self-service agent only after its fit with MiPortal is checked (road map only, do not design on it), so the channels share grounding content and escalation design."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T225R8C0P0",
+  "old": "Case status to portal",
+  "new": "Case status to MiPortal (not at go-live)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T555R3C2P0",
+  "old": "maps or outage map, RSS images",
+  "new": "maps or outage map, MiAdmin ('View customer portal', SC-X02), RSS images"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T79R30C4P0",
+  "old": "InvoiceCloud fees are paid by the requestor",
+  "new": "InvoiceCloud fees are paid by the requestor (one processor for all channels, MP-D05)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T654R5C1P0",
+  "old": "card payments should go through a compliant payment provider/IVR, not typed by agents.",
+  "new": "card payments should go through a compliant payment provider/IVR (the one processor of MP-D05; G11 for agents), not typed by agents."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T297R4C1P0",
+  "old": "portal shows case status",
+  "new": "MiPortal shows case status (G15 GET)"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T354R2C1P0",
+  "old": "portal emergency message",
+  "new": "MiPortal emergency message"
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T893R1C1P0",
+  "old": "inbound email or web form parsed by the Case Classification Agent (6.7).",
+  "new": "inbound email parsed by the Case Classification Agent (6.7); MiPortal move requests that need review arrive through G15 with the case type already set."
+ },
+ {
+  "kind": "replace",
+  "unit_id": "T890R0C1P0",
+  "old": "customer self-service variant via web/IVR chat (phase 2).",
+  "new": "customer self-service variant via MiPortal / IVR chat (phase 2, hand-off through the Zoom queue, MP-D06)."
+ }
+]

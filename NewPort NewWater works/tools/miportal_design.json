@@ -1,0 +1,706 @@
+{
+ "summary": "Verifier changes: (1) ID clash fixed. SC-X03 already exists in the Solution Design (T18R19, \"extension fields\"). The MiAdmin \"View customer portal\" button now sits under the existing SC-X02 (URL mashups and deep links, configuration only), and no new X-ID is created. (2) G13 and G14 are not \"reserved\". They are contingent builds: G13 is sewer / solid-waste in the move wizard and G14 is the move mailing address. D9 (credit and refund approval) was missing from the list and is now added as unchanged. (3) DQM: G10 is SvC -> SAP DQM, so it checks only addresses typed in SCv2. Portal addresses go to S/4, so they need the S/4-side SAP DQM integration, not G10 [to confirm with the S/4 team and SAP]. DQM itself is in scope, confirmed 18 Dec 2026. (4) Payments: we no longer prefer Biller Direct GEN_EBPP_PUT_DATA, because SAP rates it compatibility scope (SIMPL25 p426). Processor postings enter FI-CA as a standard payment lot. We removed the claim that \"S/4 writes a customer contact per payment\", because that is MCF behaviour (INTEG p116) and does not happen with a payment lot. (5) We found a duplicate-notification conflict. The draft had MiComm sending case-status notices while status is pulled (IN-14). Case acknowledgement, status and closure messages now come from SCv2 only at go-live. MiComm sends request-status notices only if IN-14 or polling is approved (new MP-D13). (6) Collections: payment arrangements and assistance now go to ZCOL (Credit & Collections), not ZPAY. We added BPD-05 7.8 (agency pledges) and the PromisePay link (D6). (7) New risk: MCF and S/4 APIs called with one technical user lose per-customer authorisation. Integration Suite must enforce the user-to-BP/CA binding [to confirm with SAP]. (8) OS-P05 uses Event Mesh, but Event Mesh is not confirmed on the BoM (IN-05). We flagged this. (9) Missed dependencies added: the Zoom IVR to S/4 interface specification (IVR payments via SEW), POS / walk-in counter card validation (#50), AM-W01, the Configuration Guide 14.x note on SAP's road-map self-service agent (do not design on it), archiving of SEW payment history, the build scripts, and a portal-registration field on the CA (clean-core extension) [to confirm]. (10) Decision numbering: we replaced the loose \"IN-19 to IN-27\" with MP-D items, to be entered in the Integration Register as IN-19 onwards. (11) Clarified that dunning and disconnection notices stay as S/4 / Datamatx letters (D3). MiComm sends only e-mail and SMS reminders.\n\nWhat changes: SEW leaves the landscape. It had five roles: customer portal, mobile app, card gateway (portal, IVR, counter and agent page), IVR payment line, and notifier for bills and AMI alerts. Avertra MiPortal on MiCustomer takes the portal, app and notification roles. The card-gateway and IVR-payment roles do NOT move to MiPortal. Avertra says MiPortal uses third-party gateways only (vendor claim, avertra.com/platform). So NNWW must choose one payment processor for the portal, the IVR, agents (G11), the counter and New Services fees. We recommend InvoiceCloud, which BPD-10 already uses, if Avertra confirms the integration [to confirm with Avertra].\n\nMiPortal reads and changes account, bill, payment, plan, move and profile data in S/4HANA Utilities / FI-CA. It does this through Integration Suite (API Management + Cloud Integration) and released S/4 APIs (SC-I06, re-scoped and vendor-neutral). It does not use SCv2 for this. SCv2 receives only work that needs a person: service requests, complaints, forms, review-first moves and failures. These come through G15 (portal request to case) and D4 (EV-07 ZMOV, EV-05 ZBPM). Agents keep the 360 view in three ways: S/4 data read live as today, a \"View customer portal\" URL mashup to MiAdmin (SC-X02, configuration), and an optional timeline feed (SC-I09, SCv2 standard external-events API). Live chat stays on Zoom Contact Center, embedded in MiPortal (D8). Outage maps come from GIS / Cityworks. Interval usage comes from Sentryx. One sender per message type.\n\nWhat does not change: the SCv2 core, the delivered STD-01 to STD-12 integration, the case types, D1, D3, D5, D6, D7, D9, G10, G12, and G13 / G14 (contingent). The only SCv2-side build that MiPortal needs is G15, which was already proposed. SC-I09 is optional. D2 gets smaller.\n\nKey risks: (1) Avertra publishes no SAP protocol, no use of Integration Suite and no SCv2 connector. Its reference pattern is custom IS-U web services, which conflicts with RISE clean core. (2) The payment processor is not decided. (3) SAP listed SEW as a scenario (INTEG p2). MiPortal has no SAP-listed scenario. (4) Reuse of the isu_c4c_v2_* services by a non-SAP portal is not confirmed by SAP. (5) A single technical user means per-customer authorisation must be enforced in the integration layer. (6) Avertra has not said in public how it migrates SEW users, autopay and tokens. (7) There is no public WCAG / VPAT evidence and no public multilingual evidence. (8) Duplicate tools (MiAgent, MiVirtualAgent, MiComm) without MP-D02, MP-D06, MP-D07 and MP-D13.",
+ "principles": [
+  "P1 The SCv2 core stays untouched. SCv2 is the single agent workspace and the system of record for cases and interactions. MiAgent is not licensed. MiAdmin is used only for portal administration, portal user support and mirroring.",
+  "P2 S/4HANA Utilities / FI-CA is the system of record for customer, account, contract, bill, payment, plan, move, consent and preference data. MiPortal reads and writes these only in S/4, never in SCv2. SCv2 copies are replicated from S/4 (STD-01 to STD-03), so a portal write to SCv2 would be overwritten (UINT p11, p23-33).",
+  "P3 All MiPortal-to-SAP traffic goes through SAP Integration Suite (API Management + Cloud Integration) and uses released S/4 APIs: MCF OData (INTEG p72-134; FSD25 p630-634), the FI-CA self-service APIs (SIMPL25 p426; technical names to verify on the Business Accelerator Hub) and the move services. New builds do not target Biller Direct (compatibility scope, SIMPL25 p426). Vendor custom ABAP in S/4 needs a clean-core exception. Avertra's 'pre-built IS-U web services' are a vendor or aggregator claim (erpresearch.com/sap-partners/avertra-corp; ffxwiki business-logic-guide) [to confirm with Avertra].",
+  "P4 Same rule, one place. Rules for eligibility, deposits, fees, plan limits and moves live in S/4 (BRFplus / Customizing / D1). The portal, the IVR and SCv2 then all get the same answer.",
+  "P5 A portal transaction that S/4 completes needs no case. Only review-first requests (G15) and failures (D4) create SCv2 cases. The portal pulls request status (G15 GET /requests/{id}). IN-14 stays at 'no standard events at go-live'.",
+  "P6 No card or bank data in SCv2 or on S/4 screens. One payment processor tokenises card and ACH. Only postings reach FI-CA, as a standard payment lot (INTEG p107). There is no direct document posting.",
+  "P7 One sender per customer message type. S/4 output / Datamatx sends letters, bills and legal dunning or disconnection notices (D3). MiComm sends portal, bill-ready, payment, autopay, AMI and outage e-mail / SMS / push notices and campaigns. SCv2 sends case acknowledgement, case-status and closure e-mails, and the SC-I07 SMS reply.",
+  "P8 One live-chat stack. The Zoom Contact Center chat (ZOOM_CHAT_PORTAL) is embedded in MiPortal and the app. Any bot hands off into the Zoom queue, so agents work in SCv2 through D8.",
+  "P9 Portal security is enforced in the integration layer. The MiPortal-to-S/4 technical user may act only for the BP / CA linked to the signed-in portal user. Integration Suite checks this binding on every call [to confirm with SAP how MCF behaves with a technical user].",
+  "P10 Vendor claims are marked as such and we do not design on them until Avertra confirms them in writing. Every Avertra gap becomes an item in the Avertra questionnaire, built from the SEW questionnaire A-01 to J-53."
+ ],
+ "areas": [
+  {
+   "area": "1 Account management (registration, authentication, profile)",
+   "requirement": "Customer registration, authentication and profile maintenance",
+   "system_of_record": "Portal identity (username, password, MFA, account links): MiCustomer Identity & Access Management (vendor claim). Customer data (BP, CA, addresses, phone, e-mail): S/4HANA.",
+   "miportal_role": "Registers and authenticates the user. Links the user to one or more contract accounts (CA + service ZIP + a second factor [to confirm]). Shows the profile and sends changes to S/4. The reference pattern sets a 'portal registration' flag on the CA (vendor claim, ffxwiki business-logic-guide). In S/4 this flag is a CA extension field and must be a key-user / released extension [to confirm].",
+   "scv2_role": "No portal identity in SCv2. The agent sees the BP / CA as replicated (STD-01 / STD-02). Login support (unlock, reset, resend activation) is done in MiAdmin, opened from the SC-X02 mashup. Changes that need approval (name, ownership, identity) arrive as ZACC cases through G15. Registration events are on the timeline only if SC-I09 is approved.",
+   "s4_role": "System of record for BP and CA. Checks portal-entered addresses with SAP DQM through the S/4-side DQM integration. This is not G10: G10 is SvC -> DQM, for addresses typed in SCv2 [to confirm the S/4 DQM set-up with the S/4 team and SAP]. Writes a customer contact for each portal change.",
+   "integration": "MiPortal -> API Management -> Cloud Integration -> S/4 (SC-I06: MCF Account / AccountAddress / e-mail / phone entities, or released BP APIs). Synchronous. One OAuth client for MiPortal. The user-to-BP binding is checked in Integration Suite (P9). S/4 -> SvC through standard replication. Approval items: G15 -> ZACC.",
+   "change_vs_sew": "Same business pattern, but a new vendor and a new API contract. The registration rule (CA + ZIP + last payment / PIN) must be re-agreed. About 111,000 SEW users must be migrated or re-registered (OS-P08).",
+   "bpd_impact": "BPD-01 3.1, 3.2, 3.7; BPD-08 9.2 steps 10, 80; BPD-09 1.2, 1.3",
+   "rationale": "MiCustomer has its own IAM (vendor claim). S/4 stays the master (P2). DQM is in scope, so routing portal addresses through S/4 closes BPD-01 T24R18 ('addresses from SEW are not checked').",
+   "rejected": "SAP Cloud Identity Services (IAS) as the portal CIAM: possible (BTP100 p152), but it adds a second identity product [decision for City IT]. The MCF ABAP user model (UMC_REF_USR): not needed if MiPortal keeps its own user store. The MCF BCONT_UMC approval workflow (INTEG p123-129): the work would sit in an S/4 inbox, not in the SCv2 queues. Writing customer data to SCv2: replication overwrites it.",
+   "open_questions": "Avertra: MFA / SSO; SEW user migration (hashes or re-registration); APIs used for profile updates; where the registration flag is stored. S/4 team: is DQM active for BP changes that come through APIs? Does the DQM volume increase? NNWW: registration identifiers.",
+   "sources": "ffxwiki business-logic-guide (vendor claim); avertra.com/miportal (vendor claim); INTEG p77-86, p111-113, p123-129; UINT p11, p23-33; BTP100 p152; Integration Register G10, IN-09, IN-10"
+  },
+  {
+   "area": "2 Billing (presentment, history, e-bill, budget billing)",
+   "requirement": "Bill presentment, historical bills and electronic billing enrolment",
+   "system_of_record": "S/4HANA IS-U / FI-CA (bill documents, invoice delivery method, budget-billing plan). Bill PDF: S/4 output, printed through Datamatx [to confirm where the PDF is archived].",
+   "miportal_role": "Shows bills, balance and PDFs. Enrols and un-enrols paperless by setting the CA invoice delivery method in S/4. Shows the budget-billing plan and lets the customer request a change. MiComm sends the bill-ready e-mail.",
+   "scv2_role": "None for presentment. The agent sees bills through STD-07. Paperless changes are visible on the CA, and on the timeline only if SC-I09 is approved.",
+   "s4_role": "Bills and balance through MCF or the FI-CA 'Invoice List for BP' API (preferred for new builds, SIMPL25 p426). PDF through BAdI ISU_INVOICEDETAIL (INTEG p115-116). Budget-billing plan. Bill-ready trigger to MiComm (OS-P03).",
+   "integration": "MiPortal -> API Mgmt -> S/4 (SC-I06, read and the paperless / budget-billing update). S/4 -> MiComm bill-ready trigger (OS-P03).",
+   "change_vs_sew": "Replaces #47 bill notification, #48 customer sync and #49 PDF and dunning files. The custom PDF program #384 is retired if MiPortal reads the PDF live. Budget billing (#56) moves into SC-I06. It no longer depends on the SEW Portal APIs design.",
+   "bpd_impact": "BPD-01 3.3, 9.4; BPD-04 6.1, 6.4; BPD-08 9.2 step 40",
+   "rationale": "A live read avoids a second copy of bills. Biller Direct is compatibility scope, so new builds prefer the FI-CA list APIs.",
+   "rejected": "Nightly PDF and data files as with SEW: stale data and an extra copy. New builds that target Biller Direct.",
+   "open_questions": "Avertra: which service reads bills and PDFs. SAP: technical names of the FI-CA invoice and payment list APIs.",
+   "sources": "INTEG p115-116; SIMPL25 p426; ffxwiki business-logic-guide (vendor claim)"
+  },
+  {
+   "area": "3 Payments (ACH, card, autopay, receipts, history)",
+   "requirement": "ACH, credit/debit cards, automatic payments, receipts and payment history",
+   "system_of_record": "Payment processor: card and bank tokens, authorisation, receipts. FI-CA: postings, payment history, the autopay mandate and bank data on the CA.",
+   "miportal_role": "Starts one-time, guest, scheduled or autopay payments in the processor's hosted or embedded page. Shows the payment history read from FI-CA. Stores no card data (vendor claim, ffxwiki troubleshooting).",
+   "scv2_role": "None for self-service. The agent sees payments through STD-07 / STD-10. Agent card payments use G11, pointed at the same processor. No card data in SCv2.",
+   "s4_role": "Receives postings, returns and refunds as a standard FI-CA payment lot (OS-P02). Holds the ACH autopay mandate. No customer contact is written automatically for lot postings, because the MCF contact (INTEG p116) applies only to MCF payments.",
+   "integration": "MiPortal <-> processor (OS-P01). Processor -> Integration Suite / SFTP -> FI-CA payment lot (OS-P02). Zoom IVR -> processor (OS-P07). Walk-in counter card validation (old #50) -> processor terminal [to confirm]. G11 hosted page = the same processor.",
+   "change_vs_sew": "This is the biggest hidden impact. SEW was the gateway for the portal, the IVR, counter (POS) validation and the agent page. All of this moves to one processor. InvoiceCloud is already used for New Services fees (BPD-10 P18), but Avertra does not list it. Avertra lists Paymentus, Speedpay, ACI and Western Union (vendor claim, avertra.com/platform).",
+   "bpd_impact": "BPD-05 7.1, 7.2, 7.7; BPD-01 3.4; BPD-08 9.2 step 30, 9.3 step 50; BPD-10 10.2 (fee payment)",
+   "rationale": "One processor gives one reconciliation, one PCI scope and one token store. It also ends the conflict between documents (SEW in BPD-05 and the Solution Design, InvoiceCloud in BPD-10).",
+   "rejected": "Keeping SEW for payments: it is decommissioned. Two processors: double reconciliation. GEN_EBPP_PUT_DATA (Biller Direct) as the target: compatibility scope. SAP Digital Payments add-on (INTEG p69): not on the BoM. Direct posting of FI-CA documents: bypasses the standard.",
+   "open_questions": "NNWW Finance: choose the processor. Avertra: InvoiceCloud integration; migration of SEW autopay and tokens. Processor: payment-lot format, returns and refunds, counter terminals, IVR flow.",
+   "sources": "avertra.com/platform (vendor claim); ffxwiki troubleshooting (vendor claim); INTEG p69, p107, p116; SIMPL25 p426; BPD-10 P18, P27"
+  },
+  {
+   "area": "4 Collections (payment plans, arrangements, bill assistance)",
+   "requirement": "Payment plans, arrangements and bill assistance",
+   "system_of_record": "FI-CA: instalment plan, promise to pay. PromisePay: PromisePay plans (D6 unchanged). Assistance or pledge eligibility: S/4 attribute set after back-office approval.",
+   "miportal_role": "Offers instalment plans and payment extensions within S/4 limits. Reference B shows an instalment plan and payment deferral (vendor claim, helpcenterv2-ntua). Links to PromisePay enrolment where offered. Takes the bill-assistance application as a form. A bill-assistance function is not shown publicly by Avertra [to confirm].",
+   "scv2_role": "A bill-assistance application, or a plan outside the limits, becomes a ZCOL case through G15 for Credit & Collections [category to confirm]. Agency pledges stay in BPD-05 7.8. Plan deactivation stays on the timeline through D4.",
+   "s4_role": "Checks eligibility and creates the plan (MCF PaymentPlan or the FI-CA 'Installment Plans and Promise-2-Pay' API). Runs dunning, locks and reconnection.",
+   "integration": "MiPortal -> API Mgmt -> S/4 (SC-I06). MiPortal -> G15 -> ZCOL. S/4 -> D4 timeline. PromisePay -> S/4 (unchanged).",
+   "change_vs_sew": "The plan logic stays in S/4. Bill-assistance intake is a new portal function.",
+   "bpd_impact": "BPD-05 7.3, 7.4, 7.6, 7.8; BPD-08 9.2 step 50",
+   "rationale": "Limits stay in S/4 (P4). An application that needs judgement belongs in a case.",
+   "rejected": "Plan rules coded in MiPortal. MiAgent rule-based plan approval (vendor claim, avertra.com/miagent): it duplicates SCv2 and S/4.",
+   "open_questions": "NNWW: self-service plan limits (BPD-05 T24R25); which assistance programmes. Avertra: assistance form; the plan API used.",
+   "sources": "INTEG p114; FSD25 p632; SIMPL25 p426; helpcenterv2-ntua (vendor claim); BPD-05 7.8"
+  },
+  {
+   "area": "5 Move-in / move-out / transfer",
+   "requirement": "Start, stop and transfer utility services",
+   "system_of_record": "S/4HANA IS-U (move documents, contracts). A ZMOV / ZACC / ZNSV case only for review or failure.",
+   "miportal_role": "Start and stop forms (vendor claim, reference A help centre). Transfer [to confirm]. Calls the S/4 move service in real time and shows the result or the case number.",
+   "scv2_role": "Path 2, review first: G15 creates a ZMOV / ZACC / ZNSV case (attachments ZOWN / ZLEG). Path 3, failed: D4 EV-07 creates a ZMOV case. Agents finish with the standard move wizard (STD-05).",
+   "s4_role": "Owns eligibility, deposits, fees and owner rules (D1). Executes the move, or creates an MCF parked document for back-office completion (INTEG p113-114, p120-121). BPEM on failure.",
+   "integration": "MiPortal -> API Mgmt /portal/v1/moves/* -> Cloud Integration -> S/4 move service (SC-I06). Exceptions: D4 EV-07 -> ZMOV. Review: G15. Idempotency key = MiPortal request ID.",
+   "change_vs_sew": "SEW used a request store and custom batch programs (#380 MCF move-in, the online move-out mass run). MiPortal calls S/4 in real time, so the portal leg of D2 (ZNNWW_PORTAL_MOVE) is retired. /sew/v1 becomes /portal/v1.",
+   "bpd_impact": "BPD-02 4.1, 4.2, 4.3, 4.4, 4.6, 4.7, 4.8; BPD-08 9.2 step 60; BPD-10 10.2.4 (demolition move-out)",
+   "rationale": "The /portal/v1 design is already vendor-neutral. Real-time calls give the customer an immediate answer. The SAP parked-document pattern fits the back-office checks.",
+   "rejected": "Avertra custom IS-U web services (not clean core). A SEW-style batch. Calling isu_c4c_v2_move before SAP confirms that a third party may use it.",
+   "open_questions": "SAP: may the portal reuse isu_c4c_v2_move / transfer_sec, or must it use the MCF parked document? Avertra: transfer of service; how its queue statuses map to G15 / D4. NNWW: Portal design decisions 1-5.",
+   "sources": "Portal Contract Requests design v1.0; INTEG p113-114, p120-121; UINT p12-14; ffxwiki start-and-stop-service-applications (vendor claim); utilitydive 2022 press release (vendor claim)"
+  },
+  {
+   "area": "6 Service requests (submission, tracking, notifications)",
+   "requirement": "Online submission, tracking and status notifications",
+   "system_of_record": "SCv2 case (request and status). S/4 service order and Cityworks work order for field work.",
+   "miportal_role": "Smart forms per request type: leak, pressure, water quality, high bill, meter, backflow upload, contact us (vendor claim on smart forms). Submits through G15. Shows the five customer status texts read from GET /requests/{id}.",
+   "scv2_role": "Creates the case (ZINC, ZWQL, ZHBL, ZMTR, ZBKF, ZCMP, ZFLD) with routing and SLA. The order goes out through STD-11, status comes back through STD-12, and the Cityworks number through D5. Status mapping per the Configuration Guide 5.0.0NA. SCv2 sends the acknowledgement, status and closure e-mails (P7).",
+   "s4_role": "Service order (STD-11 / STD-12), passed to Cityworks.",
+   "integration": "MiPortal -> API Mgmt -> Cloud Integration -> SCv2 Case / Attachment APIs (G15). Status is pulled. MiComm sends portal push or SMS status notices only if IN-14 (SCv2 autoflow 'Send Event Notification', SG p725-736) is approved, or MiPortal polls G15 (MP-D13).",
+   "change_vs_sew": "SEW forms were meant to reach SCv2 'through the case / interaction API' (BPD-09 T20R1) but were never specified. G15 now carries them with one technical user.",
+   "bpd_impact": "BPD-03 2.1, 2.2; BPD-06 8.1, 8.5; BPD-07 8.3, 8.4; BPD-09 1.4",
+   "rationale": "Requests that need people belong in SCv2 case management. Pull status avoids a new SCv2 outbound build. Having SCv2 as the only case-notice sender avoids double messages.",
+   "rejected": "MCF ServiceNotification straight into S/4 (INTEG p114): bypasses SCv2 routing. The MiCustomer back-office workbench (vendor claim): a second case system. MiComm and SCv2 both sending case-status messages.",
+   "open_questions": "SAP: SCv2 Case / Attachment public API names on the Business Accelerator Hub; routing for API-created cases (IN-03). Avertra: REST case call with attachments, and status polling. Volumes per type.",
+   "sources": "SG p245, p725-736, p1027-1029; Portal design v1.0 T9; Configuration Guide 5.0.0NA; Integration Register IN-03, IN-14"
+  },
+  {
+   "area": "7 AMI consumption (history and interval usage)",
+   "requirement": "Historical water consumption and interval usage",
+   "system_of_record": "Interval data: Sentryx / Mueller. Billed consumption: S/4HANA.",
+   "miportal_role": "Shows billed history from S/4 and hourly / daily usage from the Sentryx Consumption API with the SAP account crosswalk, the existing portal pattern (Sentryx E2E T48R1). Avertra claims an AMI integration but does not name the source (vendor claim, utilitydive 2021) [to confirm with Avertra].",
+   "scv2_role": "Unchanged: STD-06 and the Sentryx usage link (SC-X02).",
+   "s4_role": "Billed consumption (CL_ISU_UMC_API_GET_BILLED_CONS / MCF). Account crosswalk.",
+   "integration": "MiPortal -> Sentryx Consumption API (OS-P04, replaces P-AMI-01 SEW feed). MiPortal -> S/4 (SC-I06) for billed consumption.",
+   "change_vs_sew": "Same pattern. The consumer changes from SEW to MiPortal. SAP is not in the hourly path.",
+   "bpd_impact": "BPD-06 5.2; AMI-BPD-05 A5.3; BPD-08 9.2 step 20",
+   "rationale": "Interval data is not in S/4 EDM, so MCF ProfileValue cannot serve it (INTEG p130-133).",
+   "rejected": "Loading interval data into S/4 EDM for the portal. Routing usage through SCv2.",
+   "open_questions": "Avertra: Sentryx connector. Mueller: API terms for a new consumer.",
+   "sources": "INTEG p113, p121-122, p130-133; Sentryx E2E v1.5 T48R1"
+  },
+  {
+   "area": "8 Landlord management (owner, premise, portfolio)",
+   "requirement": "Property owner, premise and portfolio administration",
+   "system_of_record": "S/4HANA (owner BP, relationships, owner allocation and vacancy rules).",
+   "miportal_role": "Landlord persona with a portfolio view read from S/4. Uploads the owner agreement and requests allocation changes. Landlord-tenant management is a vendor claim (2022 press release). Portfolio details [to confirm with Avertra].",
+   "scv2_role": "An owner agreement or allocation change becomes a ZMOV case, category Landlord / owner, with ZOWN, through G15 (replaces 'via SEW upload', BPD-02 T14R1). The agent sees the relationships through STD-01.",
+   "s4_role": "Owner allocation and vacancy logic (BPD-02 4.6).",
+   "integration": "MiPortal -> SC-I06 (read). MiPortal -> G15 -> ZMOV / ZOWN.",
+   "change_vs_sew": "The upload was partly in SEW. The landlord persona is now explicit.",
+   "bpd_impact": "BPD-02 4.6; BPD-01 3.1",
+   "rationale": "Owner allocation has billing effects, so S/4 decides it and a case covers the review.",
+   "rejected": "A landlord-premise register in MiPortal: it would be a second master.",
+   "open_questions": "Avertra: portfolio functions and data source. NNWW: BPD-02 T24R16.",
+   "sources": "utilitydive 2022 press release (vendor claim); avertra.com/platform (vendor claim); BPD-02 T14R1"
+  },
+  {
+   "area": "9 Contractor management (builder and contractor information)",
+   "requirement": "Builder and contractor information",
+   "system_of_record": "SCv2 ZNSV case (New Services lifecycle). S/4: applicant BP, miscellaneous CA, up-front fee, NSI order. Cityworks: installation work.",
+   "miportal_role": "Contractor / developer persona submits new-service, demolition, flow-test and sprinkler requests with documents through G15. Sees the status. Pays the up-front fee through the processor. MiLine is NOT assumed [decision].",
+   "scv2_role": "ZNSV case per BPD-10 10.2 (fee sheet, signed acceptance, up-front payment, stage tracking). Status goes back to the portal by G15 GET. The developer mailboxes (US-10.1) stay as a parallel channel.",
+   "s4_role": "BP with role MKK, miscellaneous CA, fee posting, NSI order read by Cityworks. Work starts only after the fee is paid (BPD-10 P18, unchanged).",
+   "integration": "MiPortal -> G15 (type ZNSV) -> SCv2. Fee: processor -> FI-CA payment lot (OS-P02). Cityworks -> D5 -> case.",
+   "change_vs_sew": "New. SEW had no contractor function. This solves BPD-10 pain point P33 (no status without a phone call).",
+   "bpd_impact": "BPD-10 10.2, 10.2.1-10.2.9 (intake, payment, status); BPD-06 pointer",
+   "rationale": "It reuses G15 and the ZNSV design. No new case type. The up-front fee rule is kept.",
+   "rejected": "MiLine as a second request system (vendor claim, avertra.com/miline): it duplicates ZNSV and needs another licence. A builder portal in SCv2: SCv2 has no customer portal (SCFSD p3-6).",
+   "open_questions": "NNWW: is contractor intake in go-live scope? Avertra: is the contractor persona in MiPortal or only in MiLine?",
+   "sources": "avertra.com/miline (vendor claim); BPD-10 P18, P27, P33, P69-71, US-10.1, US-10.5; SCFSD p3-6"
+  },
+  {
+   "area": "10 Communications (e-mail, SMS, alerts, campaigns)",
+   "requirement": "Email, SMS, portal alerts and targeted campaigns",
+   "system_of_record": "Consent and preferences: S/4 (BP / CA). MiComm keeps its send log. SCv2 keeps case e-mails. Letters: S/4 correspondence history.",
+   "miportal_role": "MiComm sends bill-ready, payment, autopay, plan, move, AMI leak / high-usage and outage notices, and targeted campaigns (vendor claim, avertra.com/micomm). It sends no case notices unless MP-D13 allows it. It does not replace legal dunning or disconnection letters.",
+   "scv2_role": "Case e-mails (acknowledgement, status, closure) and the SC-I07 SMS reply only. Not a campaign tool.",
+   "s4_role": "Consent master (BPD-01 3.7). Bill, payment and dunning triggers. Letters (D3, D7) through Datamatx are unchanged.",
+   "integration": "S/4 -> MiComm triggers (OS-P03). Sentryx -> BTP -> MiComm for AMI alerts (OS-P05; Event Mesh topic per the AMI design; Event Mesh for SCv2 is still IN-05). Portal consent -> S/4 (SC-I06). Agent consent in SCv2 -> S/4 (STD-01) -> read by MiPortal.",
+   "change_vs_sew": "Replaces the SEW notifier (AMI-12, AM-I06, AM-E08, AM-W01) and the 'portal notification sender number' (Configuration Guide T52R9).",
+   "bpd_impact": "BPD-08 9.1, 9.2 steps 80-100; BPD-01 3.7; BPD-03 2.5; BPD-06 5.5; AMI-BPD-03, AMI-BPD-04",
+   "rationale": "P7 (one sender per message type) prevents duplicates. No SAP Marketing licence is on the BoM.",
+   "rejected": "SCv2 for campaigns: not in its feature scope. S/4 correspondence for portal alerts. Two engines sending the same notice.",
+   "open_questions": "Avertra: is MiComm licensed; SMS provider (Twilio / KUBRA / Zoom); TCPA consent store. NNWW: one SMS number or two (SC-I07 vs MiComm).",
+   "sources": "avertra.com/micomm (vendor claim); avertra.com/platform (vendor claim); CDATA p2-4; INTEG p111, p115-120; Integration Register IN-05, IN-16, IN-17"
+  },
+  {
+   "area": "11 Customer support (chatbot, live chat, FAQ, knowledge base)",
+   "requirement": "Chatbot, live chat, FAQs and knowledge base",
+   "system_of_record": "Chat transcripts and interactions: SCv2 (through Zoom, D8). Public FAQ: MiPortal content. Agent knowledge: the SCv2 knowledge base.",
+   "miportal_role": "Hosts FAQs and Contact Us. Embeds the Zoom web-chat widget (ZOOM_CHAT_PORTAL) and passes the e-mail and CA. A bot is optional: Zoom Virtual Agent (same stack) or MiVirtualAgent, only if it hands off into the Zoom queue [to confirm with Avertra; Zoom is not on Avertra's integration list].",
+   "scv2_role": "Live chat arrives through Zoom and D8 as an interaction with a transcript. No change.",
+   "s4_role": "None.",
+   "integration": "MiPortal page -> Zoom widget -> Zoom CC -> D8 -> SCv2. No direct MiPortal-SCv2 chat interface.",
+   "change_vs_sew": "Wording only. 'SEW portal' becomes MiPortal in ZOOM_CHAT_PORTAL.",
+   "bpd_impact": "BPD-09 1.4, 1.7; BPD-08 9.2",
+   "rationale": "One live-agent stack gives one routing, one recording and one interaction count.",
+   "rejected": "A MiVirtualAgent live-chat queue: agents would work outside SvC. A shared KB: only possible with SAP Build Work Zone or NICE CXone Expert (SG p392-420), so it is deferred.",
+   "open_questions": "Avertra: embedding the Zoom widget; bot hand-off to Zoom. City: bot at go-live (Configuration Guide T42R2, T47R1).",
+   "sources": "avertra.com/mivirtualagent (vendor claim); avertra.com/platform (vendor claim); SG p392-420; Configuration Guide 4.2.1"
+  },
+  {
+   "area": "12 Employee assistance (secure mirroring)",
+   "requirement": "Secure mirroring of the customer portal experience",
+   "system_of_record": "MiAdmin session log [to confirm with Avertra that mirroring is audited].",
+   "miportal_role": "MiAdmin 'Mirror Customer' shows what the customer sees (vendor claim, helpcenterv2-ntua customer-mirroring). CSR support actions: unlock, reset, resend activation (vendor claim, ffxwiki customer-search-actions).",
+   "scv2_role": "A 'View customer portal' URL mashup on the Account / Individual Customer page opens MiAdmin with the CA as a parameter. It extends the existing SC-X02 (URL mashups, configuration; SG p157, p163-164). The agent logs the contact in SCv2 as usual.",
+   "s4_role": "None.",
+   "integration": "SCv2 URL mashup -> MiAdmin (browser, agent SSO [to confirm]). No data interface.",
+   "change_vs_sew": "New. SEW had no defined agent view.",
+   "bpd_impact": "BPD-09 1.2, 1.3; BPD-08 9.2 step 110",
+   "rationale": "SCv2 has no customer-view feature. 'Sign In as Another User' is for employees (SEC p15). A mashup needs no development.",
+   "rejected": "Building mirroring in SCv2 (core change). MCF co-browsing (INTEG p109-110): it shows the SAP sample UI, not MiPortal.",
+   "open_questions": "Avertra: is mirroring read-only or transactional; audit; deep link with a CA parameter; SSO with the City IdP; MiAdmin user licences for agents.",
+   "sources": "helpcenterv2-ntua customer-mirroring (vendor claim); ffxwiki customer-search-actions (vendor claim); SG p157, p163-164; SEC p15; INTEG p109-110"
+  },
+  {
+   "area": "13 Outage management (customer-facing maps)",
+   "requirement": "Customer-facing outage maps",
+   "system_of_record": "GIS / Cityworks: main breaks, shut-offs, affected area (IN-07). SCv2 parent ZINC case for customer reports.",
+   "miportal_role": "MiOutage map, address search and alerts (vendor claim, Esri / Google Maps, avertra.com/mioutage). 'Report a problem' goes to G15.",
+   "scv2_role": "Customer reports become ZINC cases (parent / child). Agents use the existing ESRI mashup. SCv2 is not the map source.",
+   "s4_role": "None for water outages.",
+   "integration": "GIS / Cityworks -> MiOutage feed (OS-P06). MiPortal report -> G15 -> ZINC.",
+   "change_vs_sew": "New as a defined function (BPD-06 T17R10).",
+   "bpd_impact": "BPD-06 8.5, 10.3; BPD-03 2.1",
+   "rationale": "The event data lives in GIS / Cityworks.",
+   "rejected": "MCF outage / VBI (INTEG p99-101; CS p76): the data is not in S/4. An outage feed built from SCv2 cases.",
+   "open_questions": "NNWW: source system, publisher, and whether MiOutage is licensed. Avertra: water use and the Esri connector.",
+   "sources": "avertra.com/mioutage (vendor claim); INTEG p99-101; CS p76; BPD-06 T17R10; Integration Register IN-07"
+  },
+  {
+   "area": "14 Administration (roles, analytics, reporting)",
+   "requirement": "Role-based security, analytics and configurable reporting",
+   "system_of_record": "Portal roles and analytics: MiAdmin / MiCustomer. Agent roles: SCv2. Move statistics: S/4.",
+   "miportal_role": "Admin role matrix and portal configuration (vendor claim, helpcenterv2-ntua admin-role-matrix). Portal KPIs: registrations, paperless, autopay, payments, request volumes.",
+   "scv2_role": "Roles unchanged (Security Roles v1.2). The SC-X02 MiAdmin button is visible to agent roles. Process 11.2: portal statistics come from MiCustomer instead of SEW (BPD-09 T25).",
+   "s4_role": "Move statistics by channel (replaces #378, #379, #383). A channel code 'MiPortal' on the move document / customer contact [to confirm the field].",
+   "integration": "No new data interface. MiCustomer export to the City BI [to confirm].",
+   "change_vs_sew": "SEW reports #385, #387, #388 are retired.",
+   "bpd_impact": "BPD-09 11.1, 11.2; BPD-08 KPIs (T12R5-R6)",
+   "rationale": "Each system reports its own domain. No SCv2 build.",
+   "rejected": "Loading portal events into SCv2 analytics only for KPIs.",
+   "open_questions": "Avertra: report export / API; a readable role matrix. NNWW: KPI owners.",
+   "sources": "helpcenterv2-ntua admin-role-matrix (vendor claim); avertra.com/platform (vendor claim); Solution Design T16R2"
+  },
+  {
+   "area": "15 Process automation (configurable forms and workflows)",
+   "requirement": "Configurable forms and workflows",
+   "system_of_record": "Form definitions: MiPortal. The work: SCv2 case (autoflows, approval) or S/4 (BPEM, workflow).",
+   "miportal_role": "Smart forms with dynamic fields (vendor claim, avertra.com/platform). Each form maps to a G15 request type and a case type / category.",
+   "scv2_role": "Case-side workflow with standard autoflows, routing and approvals (Configuration Guide 5.0.0E, 5.0.0IA).",
+   "s4_role": "BPEM and back-office workflow where the change is in S/4.",
+   "integration": "G15 (form -> case). SC-I06 (form -> S/4 transaction).",
+   "change_vs_sew": "New capability. Rule: forms in the portal, workflow in SCv2 / S/4.",
+   "bpd_impact": "BPD-03 2.1, 2.2; BPD-07 8.3, 8.4; BPD-09 1.4",
+   "rationale": "Staff workflows in the MiCustomer workbench would split the work queues.",
+   "rejected": "The MiCustomer back-office workbench / Camunda for NNWW staff work (vendor claim).",
+   "open_questions": "NNWW: list of go-live forms and their case mapping. Avertra: can a form post to REST with attachments?",
+   "sources": "avertra.com/platform (vendor claim); Configuration Guide 5.0.0IA; INTEG p123-129"
+  },
+  {
+   "area": "16 Accessibility (responsive web and NNWW mobile app)",
+   "requirement": "Accessible responsive website and NNWW-branded mobile application",
+   "system_of_record": "MiPortal web and native app (same login, vendor claim, ffxwiki troubleshooting).",
+   "miportal_role": "Responsive web and an NNWW-branded app with the same functions. WCAG 2.1 AA must be proved with a VPAT [to confirm with Avertra: no public evidence].",
+   "scv2_role": "None. The embedded Zoom chat widget must also meet WCAG 2.1 AA (Configuration Guide T46R11).",
+   "s4_role": "None.",
+   "integration": "Same APIs as the web (SC-I06, G15).",
+   "change_vs_sew": "The SEW app is replaced. Customers must install a new app.",
+   "bpd_impact": "BPD-08 9.2",
+   "rationale": "Both channels use the same APIs.",
+   "rejected": "-",
+   "open_questions": "Avertra: VPAT / WCAG 2.1 AA report; app-store ownership by the City.",
+   "sources": "ffxwiki troubleshooting (vendor claim); Configuration Guide T46R11"
+  },
+  {
+   "area": "17 Language support (multilingual)",
+   "requirement": "Multilingual customer interactions",
+   "system_of_record": "Portal labels and FAQ: MiPortal. Language preference: S/4 BP correspondence language.",
+   "miportal_role": "Portal UI, notifications and FAQ in English and Spanish at least [to confirm with Avertra: no public evidence].",
+   "scv2_role": "A G15 case carries the language. Case e-mail templates and the SC-I07 Spanish reply (IN-17) stay as planned.",
+   "s4_role": "The BP language drives letters (D3).",
+   "integration": "Language field in the G15 payload and the SC-I06 profile update.",
+   "change_vs_sew": "Open in both (BPD-08 08.17).",
+   "bpd_impact": "BPD-08 9.1, 9.2; BPD-01 3.7; BPD-09 1.4",
+   "rationale": "One language preference in S/4 serves all channels.",
+   "rejected": "A separate language preference held only in the portal.",
+   "open_questions": "Avertra: supported languages and the translation process. NNWW: required languages.",
+   "sources": "BPD-08 T19 (08.17); Integration Register IN-17"
+  }
+ ],
+ "interfaces": [
+  {
+   "id": "SC-I06",
+   "name": "MiPortal self-service APIs to S/4HANA (account, profile, bills, payment history, plans, paperless, autopay, moves, budget billing) - outside SvC",
+   "status": "changed",
+   "source": "MiPortal / MiCustomer",
+   "target": "S/4HANA Utilities / FI-CA",
+   "pattern": "Synchronous REST/OData via API Management + Cloud Integration; idempotency key = MiPortal request ID; user-to-BP/CA binding checked per call",
+   "api": "/portal/v1/* facade on released S/4 APIs: MCF OData (ERP_ISU_UMC etc.), FI-CA self-service APIs (SIMPL25 p426, names to verify), move services or MCF parked document [SAP to confirm reuse of isu_c4c_v2_*]",
+   "owner": "S/4HANA integration workstream (NNWW IT) with Avertra",
+   "trigger": "Customer action in MiPortal",
+   "replaces": "SEW #48, #51, #56, #57, #58, #59, report #380; /sew/v1, nnww-sew-v1, ZSC_SEW_TECH, iFlows NNWW_I06_SEW_*",
+   "notes": "Vendor-neutral rewrite of the FS v0.1 / TDD v1.0. Avertra IS-U web services are allowed only if they are released APIs or a clean-core exception is approved. Internet exposure through API Management / WAF [to confirm with the RISE team]."
+  },
+  {
+   "id": "G15",
+   "name": "Portal request to case and status (service requests, forms, complaints, review-first moves, owner, contractor, assistance)",
+   "status": "changed",
+   "source": "MiPortal",
+   "target": "SCv2",
+   "pattern": "Synchronous REST via API Management + Cloud Integration; status pulled (GET)",
+   "api": "/portal/v1/requests, /requests/{id}/documents, GET /requests/{id}, /moves/{id}/change, /contracts/{id}/rate-change -> SCv2 Case and Attachment public APIs [names to verify on the Business Accelerator Hub]",
+   "owner": "Integration support (SI build; SOW change)",
+   "trigger": "Portal form submitted / status read",
+   "replaces": "The unspecified 'SEW forms to case' route (BPD-09 T20R1)",
+   "notes": "The only SCv2-side build MiPortal needs. 13-19 d in the Portal design, plus about 3-5 d for the extra request types [estimate]. Add to the Development Register and the master list."
+  },
+  {
+   "id": "SC-I09",
+   "name": "Portal activity to the customer timeline",
+   "status": "new",
+   "source": "MiPortal",
+   "target": "SCv2",
+   "pattern": "Asynchronous, queued (Cloud Integration)",
+   "api": "SCv2 external timeline events: POST /sap/c4c/api/v1/inbound-data-connector-service/events (SG p245, p377-378)",
+   "owner": "Integration support",
+   "trigger": "Portal transaction completed",
+   "replaces": "-",
+   "notes": "Optional and conditional. Not in the baseline. Build only if NNWW asks for portal activity on the timeline beyond SC-X02 and the S/4 data. About 5-8 d [estimate]. SOW change. ID checked: free."
+  },
+  {
+   "id": "SC-X02",
+   "name": "URL mashups and deep links, extended with 'View customer portal' (MiAdmin Mirror Customer)",
+   "status": "changed",
+   "source": "SCv2 Account / Individual Customer page",
+   "target": "MiAdmin",
+   "pattern": "URL mashup with a CA / BP parameter (configuration)",
+   "api": "SCv2 URL mashup (SG p157, p163-164)",
+   "owner": "SCv2 configuration team",
+   "trigger": "Agent clicks the button",
+   "replaces": "-",
+   "notes": "Configuration only. It replaces the draft's 'SC-X03', which is already used for extension fields (Solution Design T18R19). Needs a MiAdmin deep link and agent SSO [to confirm with Avertra]."
+  },
+  {
+   "id": "D4 / EV-07, EV-05",
+   "name": "S/4 events to the timeline and ZMOV / ZBPM cases",
+   "status": "changed",
+   "source": "S/4HANA",
+   "target": "SCv2",
+   "pattern": "Asynchronous",
+   "api": "As designed",
+   "owner": "Integration support",
+   "trigger": "BPEM case from a portal move (SC-I06) or another portal exception",
+   "replaces": "-",
+   "notes": "Wording only: 'portal interface' = SC-I06 / MiPortal. The duplicate check on the portal request number stays."
+  },
+  {
+   "id": "G11",
+   "name": "Secure card-payment page for agents",
+   "status": "changed",
+   "source": "SCv2",
+   "target": "Selected payment processor (InvoiceCloud preferred) -> FI-CA",
+   "pattern": "Hosted page / mashup",
+   "api": "Processor hosted page",
+   "owner": "Integration support; decision by Finance",
+   "trigger": "Agent takes a card payment",
+   "replaces": "SEW hosted page, #50",
+   "notes": "Still optional under the SOW (IN-04). Effort re-checked after the processor decision."
+  },
+  {
+   "id": "D8",
+   "name": "Zoom Contact Center adapter",
+   "status": "changed",
+   "source": "Zoom",
+   "target": "SCv2",
+   "pattern": "Browser events + API",
+   "api": "As designed",
+   "owner": "Contact-centre administrator",
+   "trigger": "Call / chat events",
+   "replaces": "-",
+   "notes": "Wording: 'SEW IVR hand-off' becomes 'Zoom IVR hand-off'. Portal chat comes from the Zoom widget in MiPortal."
+  },
+  {
+   "id": "OS-P01",
+   "name": "MiPortal to the payment processor (one-time, guest, scheduled, autopay)",
+   "status": "new",
+   "source": "MiPortal",
+   "target": "Payment processor",
+   "pattern": "Hosted / embedded page, tokenised",
+   "api": "Processor API [Avertra lists Paymentus, Speedpay, ACI, Western Union (vendor claim); InvoiceCloud to confirm with Avertra]",
+   "owner": "Finance / Avertra",
+   "trigger": "Customer pays",
+   "replaces": "SEW gateway (#53, #54)",
+   "notes": "Outside SvC. PCI scope stays with the processor."
+  },
+  {
+   "id": "OS-P02",
+   "name": "Processor postings, returns and refunds to FI-CA",
+   "status": "new",
+   "source": "Payment processor",
+   "target": "S/4HANA FI-CA",
+   "pattern": "Payment lot file (SFTP) or API via Integration Suite",
+   "api": "FI-CA standard payment lot (no direct document posting; not Biller Direct)",
+   "owner": "S/4HANA FI-CA workstream",
+   "trigger": "Daily / intraday",
+   "replaces": "#50, #53, #54, #55; reports #377, #382, #386, #389",
+   "notes": "Outside SvC. Also removes the manual InvoiceCloud e-mail to Accounting (BPD-10 P27, US-10.5). Closes Solution Design item 16."
+  },
+  {
+   "id": "OS-P03",
+   "name": "S/4 bill-ready, payment and dunning-reminder triggers to MiComm",
+   "status": "new",
+   "source": "S/4HANA",
+   "target": "MiCustomer / MiComm",
+   "pattern": "Event or file via Integration Suite",
+   "api": "[to confirm with Avertra]",
+   "owner": "S/4HANA integration workstream",
+   "trigger": "Bill / payment / dunning run",
+   "replaces": "#47, #49, #384, #385",
+   "notes": "Outside SvC. Legal dunning and disconnection letters stay in S/4 / Datamatx (D3)."
+  },
+  {
+   "id": "OS-P04",
+   "name": "Sentryx consumption to MiPortal",
+   "status": "new",
+   "source": "Sentryx / Mueller",
+   "target": "MiPortal",
+   "pattern": "Synchronous API with account crosswalk",
+   "api": "Sentryx Consumption API",
+   "owner": "AMI workstream",
+   "trigger": "Customer opens usage",
+   "replaces": "SEW usage feed (P-AMI-01)",
+   "notes": "Outside SvC."
+  },
+  {
+   "id": "OS-P05",
+   "name": "AMI leak / high-usage alerts to MiComm",
+   "status": "new",
+   "source": "Sentryx -> BTP",
+   "target": "MiComm",
+   "pattern": "Asynchronous event",
+   "api": "Topic nnww/ami/alert/usage/v1 (AMI design)",
+   "owner": "AMI workstream",
+   "trigger": "Alert",
+   "replaces": "SEW notifier (AMI-12, AM-I06, AM-E08, AM-W01)",
+   "notes": "Event Mesh is used by the AMI design but is not confirmed on the BoM for SCv2 (IN-05). Confirm."
+  },
+  {
+   "id": "OS-P06",
+   "name": "Outage / main-break events to MiOutage",
+   "status": "new",
+   "source": "GIS / Cityworks",
+   "target": "MiOutage",
+   "pattern": "Feed / API",
+   "api": "[to confirm]",
+   "owner": "Distribution / GIS",
+   "trigger": "Event created / updated",
+   "replaces": "-",
+   "notes": "Outside SvC. Only if MiOutage is licensed."
+  },
+  {
+   "id": "OS-P07",
+   "name": "Zoom IVR and counter payments to the payment processor",
+   "status": "new",
+   "source": "Zoom IVR / walk-in counter",
+   "target": "Payment processor",
+   "pattern": "IVR secure payment flow; counter terminal",
+   "api": "Processor IVR / terminal API",
+   "owner": "City IT / Finance",
+   "trigger": "Caller or walk-in customer pays",
+   "replaces": "#52, #50 (POS validation) and CRM Inventory #88",
+   "notes": "Outside SvC. Update the Zoom IVR to S/4 interface specification."
+  },
+  {
+   "id": "OS-P08",
+   "name": "SEW to MiPortal user, autopay, paperless and token migration (one-off)",
+   "status": "new",
+   "source": "SEW",
+   "target": "MiCustomer / processor / S/4",
+   "pattern": "Cutover file",
+   "api": "[to confirm with Avertra and SEW]",
+   "owner": "Cutover lead",
+   "trigger": "Cutover",
+   "replaces": "-",
+   "notes": "Cutover only. Archive the SEW payment history for disputes."
+  },
+  {
+   "id": "#47-#59",
+   "name": "SEW interfaces",
+   "status": "retired",
+   "source": "S/4 / SEW",
+   "target": "SEW / S/4",
+   "pattern": "File / custom",
+   "api": "-",
+   "owner": "S/4HANA workstream",
+   "replaces": "-",
+   "notes": "Same objects as Application Architecture #43-#55 and CRM Inventory #80-#88. Replaced by SC-I06 and OS-P01 to OS-P07."
+  },
+  {
+   "id": "#377-#389",
+   "name": "SEW reports and programs",
+   "status": "retired",
+   "source": "S/4",
+   "target": "-",
+   "pattern": "Report",
+   "api": "-",
+   "owner": "S/4HANA workstream",
+   "replaces": "-",
+   "notes": "#378, #379 and #383 are replaced by S/4 move statistics (11.2). #380 is replaced by SC-I06. The others are retired or replaced by processor reconciliation."
+  },
+  {
+   "id": "SC-I07",
+   "name": "Inbound SMS to case",
+   "status": "unchanged",
+   "source": "SMS provider",
+   "target": "SCv2",
+   "pattern": "Webhook",
+   "api": "As designed",
+   "owner": "Integration support",
+   "replaces": "-",
+   "notes": "The portal sender number (T52R9) moves to MiComm. Decide one or two numbers (IN-16)."
+  },
+  {
+   "id": "G10",
+   "name": "Address validation with SAP DQM (SvC -> DQM)",
+   "status": "unchanged",
+   "source": "SCv2",
+   "target": "SAP DQM",
+   "pattern": "SAP standard Cloud Integration package",
+   "api": "As designed (option B)",
+   "owner": "Integration support",
+   "replaces": "-",
+   "notes": "Covers addresses typed in SCv2 only. Portal addresses use the S/4-side DQM integration [to confirm]."
+  },
+  {
+   "id": "STD-01 to STD-12",
+   "name": "SAP-delivered SCv2 Utilities integration",
+   "status": "unchanged",
+   "source": "S/4 / SCv2",
+   "target": "SCv2 / S/4",
+   "pattern": "As delivered",
+   "api": "isu_c4c_v2_* and DRF",
+   "owner": "SAP-delivered",
+   "replaces": "-",
+   "notes": "No change. The packages are not edited (ADDON p8)."
+  }
+ ],
+ "developments": "D1 (move rules): wording only. SEW becomes MiPortal (SC-I06). D1 matters more now, because the portal calls the same S/4 rules in real time.\n\nD2 (mass and portal moves): the scope shrinks. The SEW / MCF batch leg is retired: ZNNWW_PORTAL_MOVE reading the SEW request store, #380, the online move-out mass run, and event MOVE_PORTAL. Hydrant, bankruptcy, mass and owner-allocation runs stay. Re-estimate from 15-25 d to about 10-15 d [to confirm with the S/4 team].\n\nNo change: D3, D5, D6, D7, D9, G10 and G12. G13 and G14 also stay as they are. They are contingent builds (sewer / solid-waste in the move wizard, and the move mailing address), not reserved IDs.\n\nD4: wording only (the EV-07 source is SC-I06 / MiPortal).\n\nD8: wording only ('Zoom IVR hand-off').\n\nG11: the gateway changes from SEW to the selected processor. It stays optional under the SOW (IN-04). Re-check the effort after MP-D05.\n\nG15: confirmed. It is the only SCv2-side build MiPortal requires. Its scope widens to service requests, contractor (ZNSV), owner and assistance requests, about +3-5 d on 13-19 d. Add it to the Development Register and the master list with a SOW change.\n\nSC-I09 (portal activity to the timeline): optional. Not in the baseline. It uses the standard external-events API and one iFlow, about 5-8 d. Build only if NNWW confirms the need.\n\nThe 'View customer portal' button extends the existing SC-X02 URL mashups. It is configuration only, with no new ID.\n\nThere is no development on the SCv2 core. SC-I06 and OS-P01 to OS-P08 are outside SvC and belong to the S/4 integration workstream, Finance and Avertra.\n\nAMI: AM-I06, AM-E08 and AM-W01 are re-pointed from the SEW notifier to MiComm.",
+ "bpd_changes": [
+  {
+   "bpd": "BPD-01 Customer and Account Master Data (v0.5 -> v0.6)",
+   "changes": "3.1: the portal changes BP data only through S/4 (SC-I06). Changes that need approval go to ZACC through G15. Answer T24R30: MiPortal does not create BPs directly. An online start for a new customer goes to S/4 as a parked document or a review case (Portal design decision 3). 3.2: portal addresses are checked by SAP DQM through the S/4-side DQM integration. G10 remains SvC-only. This closes T24R18 [to confirm the S/4 DQM set-up]. 3.3 and 9.4: paperless sets the CA invoice delivery method in S/4. 3.4: ACH autopay is enrolled in MiPortal, and the mandate is stored in S/4. P174: 'SEW user ID' becomes 'MiPortal user ID [if needed]'. P179, T5R2 (number range for online move-ins), T8R1, T9R1, T11R1/R6, T13R1, T15R1-R3: SEW becomes MiPortal. Consent is held in S/4 only, and MiComm reads it there. Portal-registration flag on the CA: key-user extension [to confirm]. Glossary: add MiPortal, MiCustomer, MiAdmin and MiComm."
+  },
+  {
+   "bpd": "BPD-02 Move-In, Move-Out and Transfer (v0.3 -> v0.4)",
+   "changes": "4.1, 4.2, 4.3: online start / stop / transfer through /portal/v1 (SC-I06), in real time. Three paths: automatic; review first (G15); failed (D4 EV-07 ZMOV). Remove the SEW web form (T8R1, T11R1), the SEW batch (P24) and 'SEW registration' (T8R13). 4.4 and 4.8: move change and rate change through G15. 4.6: an owner agreement uploaded in the MiPortal landlord persona goes to ZMOV / Landlord with ZOWN through G15 (T14R1). 4.7: D2 is limited to hydrant, bankruptcy, mass and owner-allocation runs. Remove the SEW move-out file from the user story (T23R10, T5R2, T18R2, T24R18, T24R23). T22R6: 'same BRFplus rules for SCv2, MiPortal and mass moves'. Answer T24R32: MiPortal calls the S/4 move service. Transfer of service is [to confirm with Avertra]. Update the T24R1 volumes by channel."
+  },
+  {
+   "bpd": "BPD-03 Case Management and Complaints (v0.4 -> v0.5)",
+   "changes": "2.1: add the channel 'MiPortal form (G15)' with a case-type mapping per form. The complaint category 'portal / IVR' stays. 2.2: routing for API-created cases (IN-03). 2.5: the EV-07 / EV-05 source is MiPortal. Case acknowledgement, status and closure messages are sent by SCv2 only (MP-D13). Leak alert channel (T13R6, T23R23) = MiComm. T23R9: the portal shows only the five customer statuses through G15 GET. Internal notes are never exposed."
+  },
+  {
+   "bpd": "BPD-04 Billing Inquiries, Corrections and Exceptions (v0.3 -> v0.4)",
+   "changes": "6.1: bills and PDFs are shown in MiPortal, read live from S/4. 6.2: repair-receipt upload through a MiPortal form -> G15 -> ZHBL / ZADJ (T8R5). 6.4: budget billing in MiPortal through SC-I06 (T10R1). It no longer depends on the SEW Portal APIs design."
+  },
+  {
+   "bpd": "BPD-05 Payments, Collections and Third-Party Jurisdictions (v0.3 -> v0.4)",
+   "changes": "New decision MP-D05: one payment processor for the portal, IVR, counter, agent (G11) and New Services. 7.1: payment history in MiPortal from FI-CA. 7.2: G11 uses the selected processor, not SEW (P18, P52, P56, P137, P140, P155, T8R2, T23R2). 7.3: plans in MiPortal within S/4 limits (T9R1, T24R25). Assistance applications go through G15 to ZCOL [category to confirm]. 7.4: PromisePay is unchanged (D6). The portal links to enrolment. 7.7: returns and refunds go from the processor to FI-CA as a payment lot (OS-P02). 7.8: agency pledges are unchanged. Note the possible portal intake. Pain point P21 (#377, #386, #389) is solved by OS-P02. T7R4: missing-payment check by channel (MiPortal, IVR, counter, processor). Approver T2R5: Finance + Avertra replace SEW. Answer T24R1, T24R2 and T24R10."
+  },
+  {
+   "bpd": "BPD-06 Metering, AMI and Field Service Orders (v0.3 -> v0.4)",
+   "changes": "5.1: customer meter-read entry in MiPortal only if needed (S/4 MeterReadingResult with plausibility checks). 5.2: interval usage from Sentryx (OS-P04). 5.4: reconnection after a portal payment (T11R1). 5.5: AMI alerts sent by MiComm (OS-P05). 8.1: service-request intake by MiPortal form -> G15 -> case -> STD-11 (T14R1, T17R1). 8.5: status shown in MiPortal through G15 GET. Notices are sent by SCv2 (T16R5). 10.3: outage map in MiOutage from GIS / Cityworks (OS-P06). Customer reports go to ZINC (T17R10). T25R23: portal appointment windows [to confirm]."
+  },
+  {
+   "bpd": "BPD-07 Water Quality, Backflow and Regulatory Cases (v0.3 -> v0.4)",
+   "changes": "8.3: water-quality report by MiPortal form -> G15 -> ZWQL (T7R1). 8.4: backflow test-report upload -> G15 -> ZBKF (T8R4). The tester list link moves to MiPortal (T8R3). T9R1: the control covers MiPortal contacts. T16R11, T16R16: due dates and service-line material in MiPortal [to confirm the data source with Avertra]."
+  },
+  {
+   "bpd": "BPD-08 Customer Communications and Self-Service (v0.3 -> v0.4) - largest change",
+   "changes": "Rename the process area 'Manage Customer Self-Service Integration (MiPortal and IVR)'. Rename 9.2 'MiPortal self-service (account, bills, payments, plans, moves, requests, usage)'. Rewrite steps 10-110 with the MiPortal / MiComm roles and the interfaces SC-I06, G15, SC-X02, SC-I09 (optional), OS-P01 and OS-P04. 9.1: letters are unchanged (D3 / D7). Add the notification ownership matrix (P7, MP-D07, MP-D13). 9.3: IVR payments go to the processor (OS-P07). Update the value proposition, scope, pain point (#47-#59 and #377-#389 retired), glossary, approvers (Avertra replaces SEW) and decision T5R4 ('MiPortal integrates with S/4 through Integration Suite, outside SvC; requests reach SvC through G15'). KPIs come from MiCustomer reports. Update questions 08.4, 08.6, 08.7, 08.11, 08.17, 08.19 and 08.20. User story T18R2 stays, with the source MiPortal."
+  },
+  {
+   "bpd": "BPD-09 Agent Desktop, Channels and Contact Center (v0.4 -> v0.5)",
+   "changes": "1.2 and 1.3: add the 'View customer portal' mashup (SC-X02) and the optional SC-I09. 1.4: contact forms come from MiPortal through G15 (T20R1). The chat widget in MiPortal is Zoom chat (T20R5). 1.7: the portal FAQ stays in MiPortal, and the agent KB stays in SCv2. 11.2: portal statistics come from MiCustomer, and move statistics from S/4 (T25R1-R6, T29R7). T30R1: D8 wording. T16R13: the category 'Customer portal - login' stays. Glossary T4R23: SEW is replaced by MiPortal / MiAdmin."
+  },
+  {
+   "bpd": "BPD-10 New Services and Development Requests (v0.1 -> v0.2)",
+   "changes": "10.2: add MiPortal contractor / developer intake. A form with documents goes through G15 to a ZNSV case, and the status is shown in the portal (pain point P33). The mailboxes WWNewService@ / wwdemosvc@ stay (US-10.1). Up-front fees are unchanged (P18, P71). Payment is made through the selected processor (InvoiceCloud today). The posting reaches FI-CA through OS-P02, which removes the e-mail to Accounting (P27, US-10.5). 10.2.4: demolition move-out 'by the customer in the portal' (P30, P174) = MiPortal stop service (SC-I06). P181 and P190 stay true if InvoiceCloud is chosen. Otherwise, update them. Glossary T4R33: SEW is replaced by MiPortal. MiLine is not assumed."
+  }
+ ],
+ "doc_changes": [
+  {
+   "doc": "Solution Design v2.2 -> v2.3",
+   "changes": "P6, P14: SEW is decommissioned and MiPortal is the target. T2R4 traceability: map the RFP §2.3 portal list to the 17 areas. T3R7: add MiPortal / MiCustomer / MiAdmin / MiComm / MiOutage and the processor, and remove SEW. 5.7 process 7.2 (G11 processor). 5.9 process 9.2 rewritten. 5.12 BPD-08 approver. 6.0: SC-I06 re-scoped; G15 added; SC-I09 optional. T18R18 SC-X02 extended with the MiAdmin mashup. T20: D2 scope reduced; D8 and G11 wording. 6.3: remove the SEW hosted page. 7 / 7.1: the SEW domains become retired. 8.1 OAuth consumers: MiPortal. 8.4 / 8.5 / 8.6 / 8.7 / 9 rewritten (P140: 'SCv2 does not call MiPortal'). 11: Risk 3 and item 16 become the processor decision. Apps B and C: #47-#59 and #377-#389 marked 'Retire - replaced by SC-I06 / OS-P0x'. New section 'MiPortal target design' with the 17-area table and the notification matrix."
+  },
+  {
+   "doc": "Integration Design v1.2 -> v1.3",
+   "changes": "P8, T2R2, T2R8, T4R2: SEW becomes MiPortal. Add the MiPortal context diagram (SC-I06, G15, SC-I09, SC-X02, OS-P01 to OS-P08). Add a section on exposing APIs to an internet-facing portal (WAF, OAuth per consumer, rate limits, user-to-BP binding) [to confirm with the RISE team]. IN-14 is unchanged."
+  },
+  {
+   "doc": "Integration Register v1.3 -> v1.4",
+   "changes": "Interfaces sheet: add G15 and SC-I09. Mark G11, D4, D8 and SC-X02 as changed. 'Outside SvC' sheet: replace the 'SEW portal and payments' row with MiPortal (SC-I06) and OS-P01 to OS-P08. The Zoom IVR row: payments go to the processor. Add a 'Retired' sheet (#47-#59, #377-#389). Open decisions: enter MP-D02 to MP-D13 as IN-19 onwards. IN-05: note OS-P05."
+  },
+  {
+   "doc": "Portal Contract Requests with Case Management Design v1.0 -> v1.1",
+   "changes": "Avertra replaces SEW as the supplier (T0R1, T0R5, T1R1, T2R1, T3R1, T19R1, T20R3). Budget billing comes into SC-I06 scope (T3R3). Add request types: service request, complaint, assistance (ZCOL), contractor (ZNSV) and owner. Status display rules. Case notices are sent by SCv2. Re-estimate G15."
+  },
+  {
+   "doc": "FS / TDD SC-I06 SEW Portal APIs",
+   "changes": "Retire both. Issue FS / TDD SC-I06 'MiPortal Self-Service APIs' v1.0: /portal/v1, a portal OAuth client, a portal technical user, iFlows NNWW_I06_PORTAL_*, the released-API list and the user-to-BP binding check. Rewrite TC-I06-01 to 06."
+  },
+  {
+   "doc": "FS / TDD SC-F01 and G11 FDD/TDD v1.1",
+   "changes": "The SEW hosted page becomes the selected processor. Update the PCI statements. IVR transfer goes to the processor IVR flow."
+  },
+  {
+   "doc": "D2 FDD / TDD (Developments folder)",
+   "changes": "Remove the SEW / MCF portal leg (P3, P6, P15, P31, T1R6, T5R2, T6R2, T6R3 MOVE_PORTAL). Keep the hydrant, mass and owner runs. Re-estimate."
+  },
+  {
+   "doc": "D1 and D4 FDD / TDD",
+   "changes": "Wording: SEW becomes MiPortal (D1 T2R4, T8R5; D4 P21)."
+  },
+  {
+   "doc": "Configuration Guide v1.9 -> v2.0",
+   "changes": "4.2.1 chat: ZOOM_CHAT_PORTAL is embedded in MiPortal (T47R1). 4.2.2 SMS: P133, P135 (case-status SMS stays out of scope unless MP-D13), T49, T50R5 (preference master = S/4), T52R9 (sender number belongs to MiComm). 4.11 P345: the portal FAQ is in MiPortal. 5.0.0E: status pull through G15. 5.0.0IA: MiPortal form -> G15. 5.0.0M T305R3, 5.0.0NA P623 / P627 / T329R4 / T331R2: status mapping in the G15 spec. 5.0.0R T373R7. 9.3 T525R7. 10.12.1 T544R4 (owner = MiPortal admin team). 13.0: add the MiAdmin URL mashup under SC-X02. 2.4.1 T13R5: technical users for G15 and SC-I09. T588R11: source 'MiPortal / self-service'. 14.x T890-T901: SAP's Utilities customer self-service agent is road map only (PP p7). Do not design on it, and check its fit with MiPortal."
+  },
+  {
+   "doc": "Development Register v1.4 -> v1.5 and Development Build Tracker",
+   "changes": "Add G15, and SC-I09 as conditional. D2 scope and effort. D8 and G11 wording. T4R14 SC-I06 text. Correct the master list to show D1-D9, G10-G12, G13 / G14 contingent, and G15."
+  },
+  {
+   "doc": "CRM Developments Inventory and Disposition v2.4 -> v2.5 (docx + xlsx)",
+   "changes": "T4R4: 'SEW stays' becomes 'SEW decommissioned; MiPortal on S/4 through Integration Suite'. #80-#88: 'Retire; replaced by SC-I06 / OS-P0x'. #88: IVR payments go to the processor. #30-#32: retire, with the count report moving to S/4. Group G text. Appendix T20."
+  },
+  {
+   "doc": "BPD Catalogue v2.2 -> v2.3",
+   "changes": "P117-P118, T2R8C4, T6R7, T18R5, T19R1, T26R24: SEW becomes MiPortal. Process 9.2 title. Systems list."
+  },
+  {
+   "doc": "Application Architecture AS-IS / TO-BE v1.5 -> v1.6",
+   "changes": "Remove 'SEW retained' (T16R3) and 'Zoom -> SEW IVR' (T21R3). Add MiPortal, MiCustomer, the processor and MiOutage. #43-#55 retired, and the new IDs added. ZQ07."
+  },
+  {
+   "doc": "Security Roles Design v1.2 -> v1.3",
+   "changes": "P46, P50, P52 (processor test cards), P67 (MiPortal pen test). T9R5: 'No SvC API is exposed to the portal except G15 and SC-I09, each with its own OAuth client and least-privilege scope'. T9R9, T12R7. Agent access to MiAdmin (SSO) and the mirroring audit."
+  },
+  {
+   "doc": "Zoom IVR to S/4HANA Interface Specification template v0.1",
+   "changes": "IVR payments go to the selected processor (OS-P07) instead of SEW."
+  },
+  {
+   "doc": "Test Strategy v1.3, Test Cases v1.4, UAT scripts BPD-08 / BPD-05 / BPD-06 / BPD-01",
+   "changes": "MiPortal end-to-end tests: SC-I06 per function, G15 paths 1-3, SC-X02, SC-I09, processor-to-FI-CA reconciliation, the user-to-BP binding (negative tests), WCAG 2.1 AA and languages."
+  },
+  {
+   "doc": "Cutover Plan v1.5, Runbook, Rehearsal Checklist v1.2",
+   "changes": "SEW decommissioning; OS-P08 migration; DNS and app-store switch; customer campaign; SEW transaction freeze; final SEW payment reconciliation; archive of SEW payment history; MiPortal go-live aligned with the S/4 and SCv2 go-live."
+  },
+  {
+   "doc": "Workshop Plan v1.5, Sprint Plan v1.3, Sprint Backlog, Project Plan v1.3, workshop decks WS-S04-07 and WS-S12-02",
+   "changes": "Replace the SEW workshops with MiPortal workshops (Avertra present). Add a processor-decision workshop. Re-plan the G15 / SC-I09 sprints and the SC-I06 dependency."
+  },
+  {
+   "doc": "Business Questionnaire Pack v1.5 and NNWW_SEW_Portal_Payments_Walkthrough_Questionnaire_v1.0",
+   "changes": "Create the 'Avertra MiPortal Integration Questionnaire v1.0' from A-01 to J-53, with all [to confirm with Avertra] items. Update the BPD-08 questions."
+  },
+  {
+   "doc": "Client Process Validation v1.0, Solution Document v1.4, End User Training Plan v1.3, Contact Centre Platform Options v1.0, Data Migration v1.5",
+   "changes": "Wording: SEW becomes MiPortal. CPV P199 / T28R5-R6: the leak form becomes a MiPortal form via G15. T30R9, T65R62. Training: the SC-X02 button and the MiAdmin support actions."
+  },
+  {
+   "doc": "AMI: Sentryx E2E Design v1.5, FS / TDD AM-I06, AMI-BPD-03 / 04 / 05, AMI Solution Design, Signavio models",
+   "changes": "The SEW notifier becomes MiComm (AMI-12, AM-E08, AM-W01, T51R3, P-AMI-01, T68R10 / R17). Usage in MiPortal (OS-P04). Dunning and restore reminders: MiComm; letters stay in S/4. Signavio: rename 'BPD-08/9.2 SEW portal self-service.bpmn' and update 11.2 and A5.3."
+  },
+  {
+   "doc": "tools/build_nnww_sew_walkthrough_questionnaire.py and build_nnww_scv2_portal_case_design.py",
+   "changes": "Update the generator texts so the rebuilt documents do not bring back SEW."
+  }
+ ],
+ "decisions": [
+  "MP-D01 SEW is decommissioned. MiPortal (Avertra MiCustomer) is the customer portal and app. Client decision, recorded.",
+  "MP-D02 SCv2 is the only agent workspace. MiAgent is not licensed. MiAdmin is used only for portal administration, user support and mirroring. [for NNWW sign-off]",
+  "MP-D03 MiPortal integrates with S/4HANA through SAP Integration Suite using released APIs (SC-I06, /portal/v1). Vendor custom ABAP needs a clean-core exception. [NNWW IT / RISE]",
+  "MP-D04 G15 is the only portal-to-SCv2 request interface. Status is pulled, and IN-14 stays 'no events at go-live'. [SOW change]",
+  "MP-D05 One payment processor for the portal, IVR, counter, agents (G11) and New Services fees. InvoiceCloud is recommended if Avertra confirms the integration. Postings enter FI-CA as a payment lot. [NNWW Finance]",
+  "MP-D06 Live chat = the Zoom Contact Center widget embedded in MiPortal. Any bot hands off into Zoom. [City IT]",
+  "MP-D07 Notification owners: MiComm for portal, billing, payment, AMI and outage notices and campaigns. SCv2 for case e-mails and the SC-I07 reply. S/4 / Datamatx for letters and legal notices. S/4 is the consent master.",
+  "MP-D08 Outage map = MiOutage fed by GIS / Cityworks, if licensed. SCv2 is not the source.",
+  "MP-D09 Interval usage comes from Sentryx directly. Billed usage comes from S/4.",
+  "MP-D10 Employee mirroring uses a MiAdmin URL mashup under SC-X02 (configuration). SC-I09 is optional.",
+  "MP-D11 The D2 portal batch leg is retired. SEW interfaces #47-#59 and reports #377-#389 are retired or replaced.",
+  "MP-D12 Portal addresses are checked by SAP DQM (in scope since 18 Dec 2026) through the S/4-side integration. G10 stays SvC-side.",
+  "MP-D13 Case acknowledgement, status and closure messages are sent only by SCv2 at go-live. MiComm request-status notices only if IN-14 or G15 polling is approved."
+ ],
+ "risks": [
+  "R1 Avertra publishes no SAP protocol, no use of Integration Suite and no SCv2 connector. Its reference pattern is custom IS-U web services (vendor claim). Risk of non-clean-core ABAP under RISE. Mitigation: a contract clause on released APIs through Integration Suite, and a technical deep-dive before sign-off.",
+  "R2 The payment processor is not decided. G11, IVR and counter payments, PCI scope, BPD-05, BPD-10 and the token migration are blocked until it is.",
+  "R3 SEW was an SAP-listed scenario (INTEG p2). MiPortal has none, and only vendor-site badges were found, with no certificate details.",
+  "R4 SAP has not confirmed that a third-party portal may call isu_c4c_v2_*. If not, the move path uses the MCF parked document, and the /portal/v1 back-end changes.",
+  "R5 Portal calls run under one technical user. If Integration Suite does not enforce the user-to-BP/CA binding, one customer could read another's data. MCF behaviour with a technical user is [to confirm with SAP].",
+  "R6 Migration of about 111,000 users, autopay, paperless flags and tokens: no public Avertra statement. Risk of mass re-registration and lost autopay.",
+  "R7 Duplicate engines (MiVirtualAgent / MiComm vs Zoom and SCv2 e-mail, MiCustomer workbench vs SCv2 cases). Without MP-D02, MP-D06, MP-D07 and MP-D13, customers get double messages and work splits.",
+  "R8 There is no public evidence of WCAG 2.1 AA conformance or multilingual support. RFP compliance risk.",
+  "R9 Timeline: if MiPortal is late, SEW must run against S/4HANA 2025, but the SEW interfaces are planned as retired.",
+  "R10 Internet exposure of S/4 APIs under RISE (WAF, rate limits, OAuth) is not covered in the local SAP material.",
+  "R11 The SCv2 Case / Attachment public API names are not confirmed locally (G15 design).",
+  "R12 OS-P05 depends on Event Mesh, which is not confirmed on the BoM for SCv2 (IN-05). Portal addresses add DQM volume."
+ ],
+ "open_questions": [
+  "Avertra: SAP services used per function. Are they released APIs or custom ABAP? Compatible with S/4HANA 2025 RISE? Callable through Integration Suite?",
+  "Avertra: can MiPortal call a REST case API (G15) with attachments and poll status? Can it send events to SC-I09?",
+  "Avertra: InvoiceCloud integration (portal, autopay, guest pay). If not, which listed gateway, and the cost of moving New Services fees.",
+  "Avertra: Zoom chat embedding; MiVirtualAgent hand-off to Zoom; licensing of MiVirtualAgent, MiComm, MiOutage, MiLine and MiAdmin agent users.",
+  "Avertra: is mirroring read-only or transactional; audit; deep link with a CA parameter; agent SSO.",
+  "Avertra: Sentryx connector; outage source connector (Esri / Cityworks).",
+  "Avertra: VPAT / WCAG 2.1 AA, languages, customer MFA / SSO, transfer of service, bill-assistance form, landlord portfolio, contractor persona outside MiLine.",
+  "Avertra / SEW: migration of users, autopay, tokens and paperless flags; parallel run; cutover.",
+  "SAP: may a non-SAP portal reuse isu_c4c_v2_*? FI-CA self-service API names (SIMPL25 p426). SCv2 Case / Individual Customer / Attachment APIs. MCF with a technical user. The principal propagation conflict (UINT p34 vs ADDON p53).",
+  "S/4 team: is the S/4-side DQM check active for BP changes that come through APIs? Where is the portal-registration flag stored (key-user extension)?",
+  "RISE team: the pattern for exposing S/4 APIs to an internet portal (API Management, WAF, Cloud Connector).",
+  "NNWW: processor choice (MP-D05); counter card terminals; go-live scope of contractor intake, outage map and bot; one or two SMS numbers; registration identifiers; languages; KPI owners; whether to build SC-I09.",
+  "NNWW: does MiPortal go live with S/4 and SCv2, or before / after? This decides whether SEW must ever integrate with S/4HANA 2025."
+ ]
+}
