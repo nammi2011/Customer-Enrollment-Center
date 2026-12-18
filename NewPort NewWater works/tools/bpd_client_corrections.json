@@ -1,0 +1,1201 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Catalogue_v2.1.docx",
+  "bpd_file": "NNWW_SCv2_BPD_Catalogue_v2.1.docx",
+  "new_version": "2.2",
+  "change": "New BPD-10 New Services and Development Requests (one BPD per approving owner: New Services owns the New Services SOP); process 10.2 and case type ZNSV move from BPD-06 to BPD-10; 10 BPDs and 12 sign-offs; SAP DQM address validation is in scope.",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "BPD Catalogue v2.1",
+    "new": "BPD Catalogue v2.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "S0FP0",
+    "old": "v2.1  |  17 December 2026",
+    "new": "v2.2  |  18 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "NNWW approves 9 BPDs and 2 companion documents – 11 sign-offs.",
+    "new": "NNWW approves 10 BPDs and 2 companion documents – 12 sign-offs."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P13",
+    "old": "Rules: one BPD per approving owner;",
+    "new": "Rules: one BPD per approving owner (this rule creates BPD-10 New Services and Development Requests in v2.2: New Services in the Asset Sustainability / Linear Assets branch owns the New Services SOP, its fee sheets, its mailboxes and the S/4 NSI order to Cityworks);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P90",
+    "old": ", plus new service requests and main breaks.",
+    "new": ", plus main breaks. New service requests are in BPD-10."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P91",
+    "old": "Field Services / Metering with Engineering;",
+    "new": "Field Services / Metering;"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P91",
+    "old": "8.5, 10.2, 10.3.",
+    "new": "8.5, 10.3."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P101",
+    "old": "ZMTR, ZFLD, ZNSV, ZINC",
+    "new": "ZMTR, ZFLD, ZINC (ZNSV moves to BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R6C1P0",
+    "old": "New connection or meter upsize",
+    "new": "Meter upsize on an existing service"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R6C2P0",
+    "old": "Engineering",
+    "new": "CSR"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R6C3P0",
+    "old": "ZNSV case with intake and chargeable order billed to FI-CA",
+    "new": "Service order for the meter exchange; a new tap or a New Services fee goes to BPD-10"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T2R9C0P0",
+    "cells": [
+     "BPD-10",
+     "New Services and Development Requests",
+     "New Services SOP sections A–I (moved from CS-14 / BPD-06 10.2)",
+     "New Services (Asset Sustainability / Linear Assets)",
+     "Distribution Services; Accounting consulted",
+     "2"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R6C4P0",
+    "old": "Engineering",
+    "new": "—"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C1P0",
+    "old": "8.5, 10.2, 10.3",
+    "new": "8.5, 10.3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C2P0",
+    "old": "ZMTR, ZFLD, ZNSV, ZINC",
+    "new": "ZMTR, ZFLD, ZINC"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R9C0P0",
+    "cells": [
+     "BPD-10",
+     "10.2 (variants 10.2.1–10.2.9)",
+     "ZNSV (sub-case ZMOV)",
+     "D1 (rule entries); D5 only if agreed",
+     "EP-10 New services and development requests"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R20C1P0",
+    "old": "DQM licence",
+    "new": "DQM in scope"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R4C1P0",
+    "old": "address exception rule and DQM licence (G10 option B confirmed)",
+    "new": "address exception rule (G10 option B confirmed; DQM in scope)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T24R10C0P0",
+    "cells": [
+     "New service requests: ZNSV case, mailboxes, restricted Manual Posting, CAA1 contract-account mashup",
+     "In scope",
+     "BPD-10"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R27C3P0",
+    "old": "BPD-06",
+    "new": "BPD-10"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T26R6C0P0",
+    "cells": [
+     "Process 10.2 New service and development requests (v2.2)",
+     "BPD-06",
+     "BPD-10"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T28R2C1P0",
+    "old": "BPD-06, BPD-07, BPD-08",
+    "new": "BPD-06, BPD-07, BPD-08, BPD-10"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P128",
+    "text": "BPD-10 New Services and Development Requests"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P129",
+    "runs": [
+     "Covers. ",
+     "New water services and development requests from developers, builders and owners, from the first e-mail to move-in or certification: New Service Installation (NSI), System Development Fee (SDF) meter sets, service adjustments and relocations, demolition disconnects, hydrant flow-test charges, tap updates and releases, and the 2-inch sprinkler with detector check. Fees are charged up front on a miscellaneous contract account; the S/4 NSI order goes to Cityworks; there is no chargeable SCv2 service order."
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P130",
+    "runs": [
+     "Approval. ",
+     "New Services (Asset Sustainability / Linear Assets) with Distribution Services; Accounting consulted; wave 2; New Services SOP & Workflows (06-2025) sections A–I; process 10.2 with variants 10.2.1–10.2.9 (moved from BPD-06)."
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P131",
+    "text": "Use cases"
+   },
+   {
+    "kind": "add_table",
+    "unit_id": "P152",
+    "table": "T20",
+    "rows": [
+     [
+      "UC-10.1",
+      "Developer e-mails a signed Field Installation Request",
+      "WWNewService@ mailbox",
+      "ZNSV case in the Engineering / New Service queue with the form attached"
+     ],
+     [
+      "UC-10.2",
+      "Fee sheet accepted and paid",
+      "Administrative Technician",
+      "Fees posted up front on the miscellaneous contract account; payment visible in Contract Account > Financials"
+     ],
+     [
+      "UC-10.3",
+      "New tap installed",
+      "S/4 NSI order → Cityworks",
+      "Technical master data in S/4; case stage 'Installed – ready for move-in'"
+     ],
+     [
+      "UC-10.4",
+      "First customer moves in at the new premise",
+      "Administrative Technician",
+      "Standard move-in wizard; D1 rule: no turn-on order"
+     ],
+     [
+      "UC-10.5",
+      "Building to be demolished",
+      "City web form to wwdemosvc@",
+      "ZNSV case; ZMOV move-out sub-case for an open account; sever work order by Distribution Administration"
+     ],
+     [
+      "UC-10.6",
+      "Hydrant flow test requested",
+      "Strategic Governance engineer",
+      "Fee charged and paid; engineer told on payment"
+     ]
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P133",
+    "text": "SCv2 scope items"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P134",
+    "text": "Case type ZNSV, categories MF_NSV_NSI, _SDF, _ADJ, _DEMO, _FLOWTEST, _SPDE; stage, purpose and jurisdiction fields"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P134",
+    "text": "E-mail channels WWNewService@ and wwdemosvc@ to the Engineering / New Service queue; e-mail templates and Library"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P134",
+    "text": "Customer create with SAP DQM; stand-alone miscellaneous contract account (CAA1 GUI mashup)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P134",
+    "text": "Manual Posting restricted to New Services transactions for role Z_NEW_SERVICE; Contract Account Financials view"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P134",
+    "text": "Move-in and move-out wizards (standard Utilities add-on); ZMOV sub-case"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P152",
+    "style_from": "P134",
+    "text": "SAP Build Work Zone tiles for the S/4 New Service function, NSI order release and tap update"
+   },
+   {
+    "kind": "add_table",
+    "unit_id": "P152",
+    "table": "T21",
+    "rows": [
+     [
+      "S/4HANA and integration",
+      "S/4 New Service function and NSI order (S/4 custom-code remediation); interfaces #27 (SAP → Cityworks NSI work order), #18 (Cityworks → SAP NSI details), #22, #29 re-platformed by the S/4 programme."
+     ],
+     [
+      "Developments",
+      "No new SCv2 development. D1 rule entries (NSI move-in, demolition move-out); D5 Cityworks closure to the case only if agreed."
+     ],
+     [
+      "CTI touchpoint",
+      "Calls about new services are transferred to New Services; the CSR can open the ZNSV case from the Customer Hub (BPD-09)."
+     ],
+     [
+      "Key decisions",
+      "Owner of demolitions (Engineering Services or New Services); End Customer party role; Manual Posting in SCv2 or FPE1 in S/4; D5 scope; fee schedule reference."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 01 Customer and Account Master Data v0.4.docx",
+  "new_version": "0.5",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0); SAP DQM address validation is in scope.",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T8R4C1P1",
+    "old": "Proposed: two of account number, last four SSN/ITIN, date of birth, service address, PIN [confirm].",
+    "new": "Same rule as BPD-09 process 1.2 step 40: last four SSN (person) or Federal Tax ID (organisation) of the person on the call; fallback two of phone, e-mail, last payment, account password. Each responsible party verifies with their own identification."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P175",
+    "old": "Relationships: has contact person, authorised person, landlord / property manager, third-party notification contact, guarantor, power of attorney, executor / estate, duplicate.",
+    "new": "Relationships: has contact person, authorised person (full rights), account inquiry (limited: discuss the account and make arrangements only; no service start or stop, mailing-address change, portal password reset or chargeable service), landlord / property manager, third-party notification contact, co-applicant / jointly responsible party (for example a spouse; verifies with own identification) [confirm modelling], guarantor, power of attorney, executor / estate, duplicate. Free-text 'Contact / Inq.' names in CRM are migrated as contact person BPs with the account inquiry relationship.",
+    "_whole": false
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R2C1P0",
+    "old": "S/4 owns BP, contract account and premise numbers; SvC contract account / premise range unset or aligned with a reserved S/4 interval (5.0.0R, 5.0.0RA)",
+    "new": "S/4 owns BP, contract account and premise numbers; SvC contract account / premise range unset or aligned with a reserved S/4 interval (5.0.0R, 5.0.0RA). Today's numbers are kept: BP 10 digits starting with 1; contract account 12 digits starting with 2 or 22 (SEW move-ins also start with 2), so bills, SEW, the IVR and customers keep the same account number [confirm]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R2C1P1",
+    "old": "Sewer and solid-waste display depends on the division categories resolved in BPD-02.",
+    "new": "Sewer and solid-waste display depends on the division categories resolved in BPD-02. Installation facts (rate data, solid-waste container facts and charges) are not shown in SCv2; senior CSRs and back office read them in S/4 (ES32 Display Installation, ES62 Display Premise > Environment > Data) through a role-restricted S/4 mashup. The full occupant history at the premise is shown as far as it is held in S/4 [confirm migration depth, today since 2007]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R10C1P0",
+    "old": "Add or end-date relationships and contacts (authorised person, landlord / property manager, third-party notification contact, contact person for organisations).",
+    "new": "Add or end-date relationships and contacts (co-applicant / jointly responsible party, authorised person, landlord / property manager, third-party notification contact, contact person for organisations). If the co-applicant must also receive correspondence, set the correspondence recipient on the contract account (process 3.3, step 30)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R3C1P0",
+    "old": "sends the address to SAP DQM and returns the checked, corrected address.",
+    "new": "sends the address to SAP DQM and returns the checked, corrected address, including the ZIP+4 code and standard USPS street abbreviations (for example Rd, Ln, Dr), so CSRs no longer look up the plus-4 or abbreviate by hand [to test]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R6C1P1",
+    "old": "[SCv2; Hazard notes are maintained by field services, display-only for CSRs.]",
+    "new": "[SCv2; Hazard and access notes are maintained by field services in S/4 (device location / connection object) and are display-only for CSRs. Ownership, lease and WON facts that CSRs record today as premise notes are captured on a ZACC or ZMOV case linked to the premise (internal note ZINT, attachment ZOWN) and seen in the premise Cases tab (the Central tab Recent Cases card shows only the latest three). CRM premise notes since 2007 are migrated as ZMIG notes [confirm target object].]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R9C2P0",
+    "old": "Record date of death, set 'Estate of' form of address, lock dunning, route to back office for estate handling and service transfer.",
+    "new": "Verify the death (online obituary, funeral home, Daily Press; City Assessor for the current owner); ask for a death certificate (ZDTH) only if it cannot be verified; record the caller's name and phone on a ZACC case and the date of death on the BP. If a co-applicant (for example spouse) survives, the CSR moves the survivor in from the next day, which forces the deceased out (no field order; account fee per policy [confirm]); if the deposit, open items or budget billing plan must pass to the survivor, the back office uses the standard Customer Change instead. If the deceased is only a related party, end-date the relationship. Otherwise the back office locks dunning and handles the estate; 'Estate of' is used only when an executor or estate is documented. The account is never left in the deceased's name without paperwork, and a BP is never overwritten with another person's data."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P141",
+    "old": "'Estate of' is used as a form of address for deceased-customer accounts.",
+    "new": "'Estate of' is used as a form of address for deceased-customer accounts only while an executor or estate is documented; NNWW gives no time frame for an account to stay in a deceased customer's name without proper paperwork."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P137",
+    "old": "Only billing and collections roles maintain locks",
+    "new": "Only billing and collections roles maintain locks, except the dunning lock reason 'Payment guarantee (agency pledge)', which the CSR role may set for up to 10 calendar days [confirm how the restriction is enforced: SCv2 role / code-list restriction or weekly lock review, because the add-on calls S/4 with a technical user]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R4C1P0",
+    "old": "Review the meter: serial number, size, register, AMI endpoint id, last read and read date, and active alarms (leak, reverse flow, tamper, no-read).",
+    "new": "Review the meter: serial number, size, material, register, AMI endpoint id, last read and read date, active alarms (leak, reverse flow, tamper, no-read), and the device location with meter location (e.g. 'Structure Front') and Device Location Notes (standard meter quick view)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P58",
+    "old": "still open: the DQM licence, which is not on the Bill of Materials, and the City's approval",
+    "new": "DQM is in scope; still open: the City's approval"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R20C1P0",
+    "old": "per month for the DQM licence.",
+    "new": "per month for DQM capacity sizing."
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 02 Move-In, Move-Out and Transfer v0.2.docx",
+  "new_version": "0.3",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T8R3C1P0",
+    "old": "Search and open the premise (service address) and check current occupancy, open move-out, pending move-in, locks and whether the premise has been vacant / water off for more than the vacancy threshold",
+    "new": "Search and open the premise (service address) and check current occupancy, open move-out, pending move-in, locks, consumption since the last move-out reading (possible WON usage, see WON exception) and whether the premise has been vacant / water off for more than the vacancy threshold; ask whether the applicant rents or owns – for renters a lease, landlord letter or Tenant Authorization Form (TAF) is verified and attached as ZOWN, or sent in by the tenant or owner (ZMOV case 'Lease pending')"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P151",
+    "old": "",
+    "new": "Every new account is charged an Advance Fee (FI-CA cash security deposit, main transaction 0020 / sub-transaction 0010 'Advance Fee') on the first bill; the amount depends on the size of the meter serving the premise (for example $50 for a residential meter) and is applied to the final bill. The move-in requests it as a standard cash security deposit: the CSR selects the deposit type and reason and enters the amount by meter size, or Calculate Deposit proposes it if NNWW decides to implement the SAP BAdI for the deposit amount. Whether a credit-score or payment-history rule replaces or waives it is a policy decision [confirm fee table].",
+    "_whole": true
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P153",
+    "old": "",
+    "new": "An Account Fee (today $50) is assessed on every application for water service – new accounts and transfers of an existing account – to cover turn-on / turn-off and account set-up costs; owner-allocation move-ins are exempt [confirm]. It is posted automatically as a standard move-in charge when the move-in is saved and reversed automatically if the move-in is reversed. It can be waived only as a whole, with a reason [confirm amounts]; the add-on move-in wizard can waive only the security deposit, so a waiver is a reversal in SCv2 Financials > Open Items (Actions > Reverse) or a credit manual posting, with the reason in the note. For a name removal (cut-on / cut-off move-in of a remaining co-holder) the fee is always reversed with the note 'Name removal'. A second-trip fee (today $50) is charged when a turn-on at a vacant premise cannot be completed because fixtures were left open [confirm amounts].",
+    "_whole": true
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P154",
+    "text": "An applicant's own unpaid balance on an earlier NNWW account at another premise does not block the move-in and does not trigger the same-party-in billing block; the CSR informs the customer, the balance stays on the final account (or is transferred per collections policy) and the move-in is processed [confirm]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R13C1P0",
+    "old": "Send welcome / start-of-service confirmation (e-mail or letter) and SEW registration invitation; close the case and log the interaction",
+    "new": "Recap with the customer (move-in date, service address, confirmation number, account and advance fees on the first bill within about 30 days, advance fee credited on the final bill, HRSD is notified, customer need not be present, faucets off at a vacant premise or a second-trip fee applies); send welcome / start-of-service confirmation (e-mail or letter) and SEW registration invitation; close the case and log the interaction"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P155",
+    "old": "Sewer and solid-waste services start and stop with water on the same contract account unless an approved exemption exists.",
+    "new": "Sewer and solid-waste services start and stop with water on the same contract account unless an approved exemption exists. Solid waste is not billed while the builder owns a new-construction premise; the first move-in of an owner who is not the builder must include solid waste (rule in the S/4 request exit / BRFplus, using a premise attribute or the builder's BP) [confirm attribute]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P144",
+    "old": "Normal move days are NNWW business days; weekend / holiday starts that need a field visit are accepted only on exception after dispatch confirms capacity [confirm].",
+    "new": "Normal move days are NNWW business days; weekend / holiday starts that need a field visit are accepted only on exception after dispatch confirms capacity [confirm]. A move-in that directly follows a move-out at the same premise (a 'match', no field visit) may start on any calendar day, including weekends and holidays."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R1C1P0",
+    "old": "Move request exception – Portal move failed, bankruptcy move-in, hydrant account, landlord / owner, deceased customer, backdated move (resolution R2, R4; service level SL-STD)",
+    "new": "Move request exception – Portal move failed, bankruptcy move-in, hydrant account, landlord / owner, deceased customer, backdated move, WON (without-notice usage) move-in (resolution R2, R4; service level SL-STD)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T19R5C0P0",
+    "cells": [
+     "WON (without-notice) usage",
+     "Consumption after the last move-out reading on a premise turned off by NNWW, found at move-in (premise notes, reading history) or by the vacant-consumption review",
+     "CSR confirms who is responsible (lease start / purchase date, owner or manager; supervisor if the customer refuses). Inactive premise: CSR moves the responsible party in at the WON date (back-dating per P145); D1 creates install-meter / turn-on order, or a re-read is requested; ZMOV case 'WON move-in' with WON form to Customer Accounts for WON reading, billing and fees (meter left on, cut off or locked $50, pulled $65, tampering $100). Active premise with bills after the WON date: CSR creates the BP only; Customer Accounts reverses bills, forces the move-out and moves the WON party in. Active premise without bills after the WON date: CSR moves in at the WON date and requests a re-read. No WON or tamper fees on an active premise. Usage below 3 HCF with no responsible party is dropped and noted on the case. (owner: Customer Accounts back office)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R12C1P0",
+    "old": "Send move-out confirmation, log interaction and close case",
+    "new": "Recap with the customer (move-out date, forwarding address, confirmation number, HRSD is notified); send move-out confirmation, log interaction and close case"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P163",
+    "old": "Date-change / reversal field-order matrix: future→future re-dates the open order automatically; future→past or same-day moves the order to next working day or creates an immediate order; any change where the old date is today or in the past requires CSR review because work may already be done.",
+    "new": "Date-change / reversal field-order matrix: future→future re-dates the open order automatically; future→past or same-day moves the order to next working day or creates an immediate order; any change where the old date is today or in the past requires CSR review because work may already be done. A new date cannot be earlier than the move date of the previous contract or fall in a billed period; the back office reverses the bill first. Same-day changes need dispatch confirmation (ZFLD case to Field Dispatch); a same-day move-out change for a non-AMI meter with the water still on is accepted only before 2:00 pm. If the water is already on for a move-in, or already off for a move-out, the date is not changed: the CSR processes a move-out from the next business day (with forwarding address), or a new move-in from the next business day with set-up fees."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R3C1P0",
+    "old": "Select Change Date or Reverse and enter the new date / reason",
+    "new": "Select Change Date or Reverse and enter the new date / reason. CSRs may reverse future-dated moves where no field work is done [confirm]; same-day or past-dated reversals, and reversals of a move-in that forced a prior customer out, are sent as a ZMOV case (category Move reversal) to the Supervisor / Senior team, who reverse from the Moving In & Out card (replaces the e-mail to the supervisor and senior groups). When a move-out and move-in are both reversed, the move-in is reversed first; if a final bill exists, the back office reverses it first."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R7C1P0",
+    "old": "Align field orders: future order re-dated or cancelled automatically; same-day or past orders flagged for CSR review",
+    "new": "Align field orders: future order re-dated or cancelled automatically (orders created by the move-in get status Not executed or Technically completed; orders created by the order rule are cancelled by that rule; the CSR no longer sets CANC and TECO on the order by hand); move-in charges and unpaid deposit requests are reversed automatically; same-day or past orders flagged for CSR review and sent to Field Dispatch as a ZFLD case; a same-day move-out cancel after the water is off creates a turn-on (SPTO) order with the restore fee and trip fee, and for an AMI meter the customer must be home [confirm amounts]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R1C1P0",
+    "old": "Receive signed landlord (owner) agreement from property owner or manager via SEW upload, e-mail or mail",
+    "new": "Receive signed landlord (owner) agreement or a phone request from the property owner or manager via SEW upload, e-mail, mail or a call to a CSR, who logs it as a ZMOV case (category Landlord / owner) with the agreement attached as ZOWN"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R8C1P0",
+    "old": "Review the security deposit proposed by S/4HANA from payment history / credit score; apply an exemption reason or adjust within the CSR tolerance",
+    "new": "Review the Advance Fee (cash security deposit) calculated by S/4HANA from the meter size at the premise (Calculate Deposit); apply an exemption reason only where policy allows"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R9C1P0",
+    "old": "Confirm account establishment fee (auto-assessed, waivable with reason)",
+    "new": "Confirm the $50.00 Account Fee (posted automatically by S/4 as a move-in charge on new accounts and transfers). The wizard has no fee field; a waiver is a 'CF Cr-Account Fee' manual posting (or reversal from Open Items) with a reason."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R7C1P1",
+    "old": "Account establishment fee waived on transfer [confirm]",
+    "new": "$50 Account Fee charged on transfer, as on a new account (NNWW SOP)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R6C1P0",
+    "old": "system proposes additional deposit only if risk class changed",
+    "new": "system proposes an additional advance fee only if the meter size at the new premise requires a higher amount [confirm]"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P142",
+    "text": "If the installation has had no active contract (service inactive) for 5 years or more, the move-in dry-run shows a high-severity alert and S/4 rejects the move-in until a 5-year usable check has been completed with result 'usable'. The CSR raises a ZMOV case and creates one service order '5YR-USABLE' from the premise (with any 'place meter / leave on or off' instruction in the order text – no separate turn-on order). If the service is usable, the move-in is processed with the date the technician placed the meter, and no further turn-on order is created; if not, the request is handed to New Service (BPD-10) because a new tap is needed."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R3C1P1",
+    "old": "Vacant > 30 days [confirm] triggers a turn-on field order with leak check instead of an AMI-read-only start",
+    "new": "Vacant > 30 days [confirm] triggers a turn-on field order with leak check instead of an AMI-read-only start; service inactive 5 years or more stops the move-in until the 5-year usable check order is completed (move-in date = meter placement date)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P143",
+    "text": "Name removal (cut-on / cut-off): allowed only when the contract account balance is zero [confirm]. If the person staying is already the contract partner, only the co-holder relationship is end-dated (BPD-01). Otherwise the remaining co-holder is moved in at the same premise with the move-in wizard; the current holder is forced out (move-out = move-in date minus one day); no field order is created; the move reading comes from Sentryx AMI; the account establishment fee is reversed from Financials > Open Items (Reverse, note 'Name removal'); the co-holder relationship is end-dated; the advance fee / deposit rule applies to the new contract account and the customer is told at the call. If NNWW allows a non-zero balance to pass to the remaining holder, the back office uses the S/4 Customer Change, which reposts the open items to the new contract [confirm]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P159",
+    "old": "A turn-off order is not created when an owner allocation exists, a move-in exists for the next day, or the water is already off.",
+    "new": "A turn-off order is not created when an owner allocation exists, a move-in exists for the next day, the water is already off, or the move-out is for a demolition and the sever order from the ZNSV demo case does the shut-off (D1 rule entry)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R4C2P0",
+    "old": "Create case to New Service / Engineering; move-in created after premise, installation and meter are set up (owner: New Service team)",
+    "new": "Create case to New Service / Engineering; when Cityworks closes the NSI work order, D5 sets the ZNSV case to 'Installed – ready for move-in' and New Services runs the SCv2 move-in wizard for the New Service Customer with the installation date, the water, sewer and solid-waste installations and the real rate category (owner: New Service team)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R11C1P0",
+    "old": "Determine field work: if the water is off, the premise was vacant beyond threshold or the meter does not communicate, create a turn-on / read order; otherwise the move-in read is taken from Sentryx for the start date",
+    "new": "Determine field work: if the water is off, the premise was vacant beyond threshold or the meter does not communicate, create a turn-on / read order; otherwise the move-in read is taken from Sentryx for the start date. Exception: for an NSI premise (meter set by a completed NSI order and never moved in) no order is created, the vacancy rule does not apply and the installation read is the move-in read"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R1C1P3",
+    "old": "Given a premise with an installed meter, when the move-in is saved, then the BRFplus rule (D1) creates a turn-on order; without a meter an install-meter order.",
+    "new": "Given a premise with an installed meter, when the move-in is saved, then the BRFplus rule (D1) creates a turn-on order; without a meter an install-meter order; for an NSI premise (meter set by a completed NSI order and never moved in) no order is created and the installation reading is the move-in reading."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R4C2P0",
+    "old": "New Service / Engineering",
+    "new": "New Services (BPD-10)"
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 03 Case Management and Complaints v0.3.docx",
+  "new_version": "0.4",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T13R1C1P0",
+    "old": "Cityworks repair work order completed.",
+    "new": "Cityworks repair work order created or completed (today WICM writes an interaction 'Repair Work Order Created' with the work-order number when Operations creates the order) [confirm whether WICM is replaced by Cityworks]."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T23R24C0P0",
+    "cells": [
+     "03.38",
+     "WICM: does Operations still create repair work orders in WICM that write interaction records into CRM (reason 'Repair Work Order Created'), or has Cityworks replaced WICM? If WICM stays, D5 needs a second source. Can CSRs open the work order read-only (URL / licence)?"
+    ]
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.2.docx",
+  "new_version": "0.3",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P120",
+    "old": "Leak adjustments require evidence of repair within 30 days and are limited to one per 12 months per account; the adjustment covers excess consumption over the historical average and removes sewer charges on water that did not enter the sewer [confirm policy values].",
+    "new": "Leak adjustments follow the NNWW Water Bill Adjustment Policy (revised effective 1 December 2021): the request is made on the online form within 60 days of the original due date of the high bill; the customer must repair the leak and provide proof (plumber invoice or receipt for plumbing supplies) before approval; the credit is at most 50% of the water and sewer consumption charges above the 12-month average use, for at most 3 consecutive billing periods (post-repair readings set the average when history is short or irregular); consumption charges are capped at 4 times average use for single-family residential and 7 times for other account types; service, fire protection, sewer maintenance and other non-consumption charges are excluded; no adjustment if any high-bill adjustment was issued for the same service location in the past 12 months; NNWW responds within 60 days of submission."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P120",
+    "text": "No leak adjustment is granted for: seasonal use (sod, gardening, pools, hot tubs, vehicle washing); theft, vandalism or construction damage; meter accessed, tampered with or turned on/off by anyone other than NNWW; toilet leaks on properties other than single-family residential; a history of high or erratic usage in the same period of earlier years; or a customer who already received 5 high-bill adjustments per 50 service locations in the calendar year. A one-time unexplained adjustment may be approved when usage has returned to normal. While the request is pending the customer pays consumption at average use plus all other charges; the rest is suspended (dunning and interest lock on the high-bill items) and becomes due, or goes to a payment arrangement, after the decision."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R5C1P0",
+    "old": "explain the leak-adjustment policy and documentation required (repair receipt within 30 days) [confirm].",
+    "new": "explain the leak-adjustment policy and documentation required (proof of repair – plumber invoice or receipt for plumbing supplies); send the online form link – the request must be made on the online form within 60 days of the original due date of the high bill."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R8C1P0",
+    "old": "If a verified leak qualifies, Billing calculates the leak adjustment (e.g. excess over 3-period average billed at a reduced rate; sewer on excess removed) and requests approval.",
+    "new": "If a verified leak qualifies, Billing calculates the leak adjustment: at most 50% of the water and sewer consumption charges above the 12-month average use (post-repair readings when history is short or irregular), for at most 3 consecutive billing periods, applying the 4x (single-family residential) / 7x (other) cap; fees are excluded. Billing records average use, excess volume and water / sewer credit amounts on the ZADJ case (category BP_ADJ_LEAK) and requests approval in the case approval step."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R8C1P1",
+    "old": "Leak adjustment limited to once per 12 months per account [confirm].",
+    "new": "No adjustment if any high-bill adjustment was issued for the same service location (premise) in the past 12 months; maximum 5 high-bill adjustments per 50 service locations per customer per calendar year."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R7C1P1",
+    "old": "set on disputed items for up to 30 days while under review.",
+    "new": "set on disputed items for up to 30 days while under review (leak-adjustment requests: up to 60 days from submission, matching the policy response time). In SCv2 Billing enters a deferral date on the disputed items in Financials > Open Items; the item is not dunned or collected until that date. Locks created on the Locks tab apply to the whole contract account or contract, so they are used only for an interest lock on the water and sewer contracts if needed. The deferral covers the whole item, so Billing checks that average use plus fees were paid."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P146",
+    "old": "Leak-adjustment attributes to capture on the case: leak start / repair date, repair evidence attached, historical average used, excess volume, water and sewer credit amounts.",
+    "new": "Leak-adjustment attributes to capture on the case (form ZNN_FRM_ADJ and extension fields): high-bill invoice and original due date, request date (60-day window check), leak start / repair date, repair evidence attached, account type (single-family residential / other), 12-month average use, billing periods adjusted (max 3), excess volume, cap applied (4x / 7x), water and sewer credit amounts (50%), exclusion checklist result, one-time unexplained flag, date of last high-bill adjustment at the premise."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P118",
+    "old": "default 30 days",
+    "new": "default 30 days; 60 days from submission for leak-adjustment requests, matching the 60-day response commitment (set as a deferral date on the disputed items in SCv2 Open Items)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R3C1P1",
+    "old": "Proposed limits: CSR $50, lead $250, supervisor $1,000, manager above [confirm].",
+    "new": "Current NNWW limit: CSR $100 per contract account (CRM 'Post Charge/Credit'). Proposed: CSR up to $100 per contract account, posted directly from Financials without a case; lead $250, supervisor $1,000, manager above [confirm upper bands]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R3C2P0",
+    "old": "Tolerance group / BRFplus limit",
+    "new": "Role (Create Manual Posting only for authorised roles) + SCv2 case approval with one condition per amount band on an amount extension field (no sequential approval in SCv2); no system limit check in the add-on standard"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R4C2P0",
+    "old": "Flexible workflow / SAP Build Process Automation",
+    "new": "SCv2 case approval step on ZADJ (Configuration Guide 5.0.0D); BPA flow (D9) only if still wanted"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R5C2P0",
+    "old": "My Inbox (Fiori)",
+    "new": "SCv2 case approval: in-app approval notification in the notification area (optional approval e-mail); the approver approves or returns the ZADJ case with a comment"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P145",
+    "old": "Manual posting reason codes map 1:1 to main / sub-transactions (e.g. leak credit – water, leak credit – sewer, goodwill credit, NSF fee reversal, damaged meter charge) – maintained in S/4 and replicated as a code list to SCv2.",
+    "new": "Manual posting reason codes map 1:1 to main / sub-transactions and are taken over from the CRM charge categories in use today: 38 at contract level (e.g. C0 Cr-Field Service Fee (Cut Off), C1 Cr-Meter Removal Fee, C2 Cr-After Hours Fee, C5 Cr-Meter Test Fee, C6 Cr-Late Payment Fee, CE Cr-Water Consumption Fee, CF Cr-Account Fee, CG Cr-Fire Protection Fee, CL Cr-Flow Test Fee, CM Cr-Meter Out Fee-Cust Req) and 5 at contract account level (BR Bill Request Admin Fee, C6, C7 Cr-Return Fee, CR Cr-Bill Request Admin Fee, CX Cr-Meter Tampering Fee), plus leak credit – water / sewer; maintained in S/4 and replicated as a code list to SCv2."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P121",
+    "old": "Manual charges and credits use predefined reason codes that determine the main / sub transaction; amounts above the user's limit go to approval and the approver cannot be the requester.",
+    "new": "Manual charges and credits use predefined reason codes that determine the main / sub transaction; the agent first confirms the charge being credited is on the account; late payment fees are credited only on the contract that carries them, never at contract account level; amounts above the user's limit (CSR $100 per contract account) go to approval and the approver cannot be the requester."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C1P0",
+    "old": "Need for a manual charge or credit is identified (e.g. leak adjustment, goodwill credit, fee reversal, NSF fee, damaged-meter charge, hydrant-meter charge).",
+    "new": "Need for a manual charge or credit is identified (e.g. leak adjustment, goodwill credit, fee reversal, NSF fee, damaged-meter charge, hydrant-meter charge). Fee credits within the CSR limit ($100 per contract account) are posted during the first contact from Financials > Create > Manual Posting, without a case; larger amounts and leak adjustments use a ZADJ case with approval [confirm against Configuration Guide categories BP_ADJ_FEE / BP_ADJ_COURT]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R2C1P0",
+    "old": "Check eligibility: active residential account, no arrears (or arrears on an instalment plan), at least 6 months billing history at the premise [confirm].",
+    "new": "Check eligibility: monthly-billed residential account with a single meter; active water and sewer (or water only) contract; water installation not disconnected; 12 months of consumption history; clean dunning history; no returned payments. The agent checks Collection Analysis and Payment Behavior on the contract account, and Service Status and Billed Consumption Details (12 cycles) on the premise (optional G12 alert)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R4C2P0",
+    "old": "isu_c4c_v2_budget_bill_plan – create (S/4 EA61)",
+    "new": "Payment Plan card – create (isu_c4c_v2_payment_plan; S/4 payment plan procedure = CA budget billing procedure 3, payment plan category BBP, EK92). The add-on supports only category BBP (not AMB). Budget Billing card (isu_c4c_v2_budget_bill_plan, EA61) only if classic budget billing plans are used [confirm procedure 3 / BBP on NNWW contract accounts]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P123",
+    "old": "Budget billing requires no unsecured arrears and is cancelled automatically after two consecutive unpaid instalments.",
+    "new": "Budget billing (payment plan) is offered only to monthly-billed, single-meter residential accounts with active water (and sewer) service that is not disconnected, 12 months of consumption history, clean dunning history and no returned payments; cancellation after unpaid instalments [confirm rule – not in the current NNWW procedure]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P147",
+    "old": "Invoice PDF history: define how many months of legacy bill images are migrated or linked (archive link) for the SCv2 PDF preview [confirm].",
+    "new": "Invoice PDF history: today customer bills are printed and archived by Datamatx (Etrax), and CSRs only simulate the S/4 print document. Decide whether the SCv2 PDF preview uses the S/4 print document (layout aligned to the Datamatx bill) or the Datamatx image via archive link. The add-on Invoices list shows the last 365 days only; older bills are retrieved outside the standard view (S/4 or Datamatx) [confirm]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R6C1P0",
+    "old": "If the customer needs a copy, send the invoice PDF by e-mail from the timeline or request a reprint to the mailing address on file.",
+    "new": "If the customer needs a copy, send the invoice PDF by e-mail from the timeline or request a reprint to the mailing address on file (paper reprints through the bill print vendor Datamatx / Etrax as today [confirm])."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "T11R1C1P1",
+    "text": "[S/4HANA / SCv2; Scheduled New Services fees (NSI, SDF, service adjustment, demo disconnect, hydrant field test) are not adjustment requests: New Services posts them from the ZNSV case (BPD-10) with fixed main/sub-transactions and the fee-schedule amount; these transactions are excluded from the approval limits in step 30; no approval step.]"
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.2.docx",
+  "new_version": "0.3",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P141",
+    "old": "A deposit is released automatically after 12 consecutive months of on-time payment or at final bill; deposits are transferred with the customer on transfer of service.",
+    "new": "The Advance Fee (cash security deposit) is held for the life of the account and applied to the final bill when the water service account is terminated; it is transferred with the customer on transfer of service [confirm whether any earlier release applies]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R7C1P0",
+    "old": "Automatic release after 12 months of good payment history (no late payments / returns), or at final bill; release applies the deposit against open items and refunds any remainder.",
+    "new": "Release at final bill when the water service account is terminated; release applies the advance fee against open items and refunds any remainder [confirm if a 12-month good-payment release is wanted]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P164",
+    "old": "T third-party payment plan (plan end)",
+    "new": "T third-party payment plan (plan end), G payment guarantee – agency pledge (end date = date the agency will pay; default 10 calendar days; may be set by the CSR role)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P32",
+    "text": "7.8 Agency pledges and payment guarantees (help agencies)"
+   },
+   {
+    "kind": "add_section",
+    "after_table": "T13",
+    "heading": "7.8 Agency pledges and payment guarantees",
+    "heading_style": "Heading 2",
+    "subheadings": [
+     "Process Flow Steps"
+    ],
+    "rows": [
+     [
+      "10",
+      "Agency calls to pledge; CSR verifies the agency is an authorised party on the customer (alert A12 / relationship 'Authorised Party for')",
+      "SCv2",
+      "CSR"
+     ],
+     [
+      "20",
+      "CSR records agency, caller, phone and pledge amount on the interaction and creates a ZPAY case, category 'Agency pledge'",
+      "SCv2",
+      "CSR"
+     ],
+     [
+      "30",
+      "CSR sets a dunning lock, reason 'Payment guarantee', end date = agency payment date (default 10 calendar days) on the Locks tab",
+      "SCv2 / S/4 FI-CA",
+      "CSR"
+     ],
+     [
+      "40",
+      "If service is off for non-payment, restore per 7.6 step 75 (AMI Reconnect or ZCOL 'Reconnection' case)",
+      "SCv2",
+      "CSR"
+     ],
+     [
+      "50",
+      "Agency sends the pledge by e-mail / fax-to-e-mail to wwcs@ or hands it in at the counter; the document is attached to the ZPAY case",
+      "SCv2",
+      "Collections"
+     ],
+     [
+      "60",
+      "Collections checks the account and adjusts the lock end date to the agency timeframe; the case waits in 'Waiting for payment'",
+      "SCv2",
+      "Collections"
+     ],
+     [
+      "70",
+      "Payment posts in S/4; Collections completes the case; if no payment arrives by the lock end date the lock expires and collections resume",
+      "S/4HANA / SCv2",
+      "Collections"
+     ],
+     [
+      "80",
+      "Customer asks for help: CSR verifies a responsible party, reviews the balance, gives the PromisePay link and the agency list (knowledge article), and records the authorisation for agencies as a business partner relationship with a valid-to date.",
+      "SCv2",
+      "CSR"
+     ]
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T1R7C0P0",
+    "cells": [
+     "7.8",
+     "Collections – dunning lock 'Payment guarantee'; ZPAY case 'Agency pledge'; BP relationship 'Authorised Party for'"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P138",
+    "old": "longer plans require supervisor approval [confirm].",
+    "new": "longer plans require supervisor approval [confirm]. An instalment plan always covers the full overdue balance, including billed current charges; the CSR checks the next bill date, and for a long-term plan the customer must still pay each new bill by its due date. For an account shut off or pending shut-off for non-payment (NPCO / NPMO) the arrangement is always created as an instalment plan in the system – a note alone is not an arrangement."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R4C1P0",
+    "old": "Longer arrangement: simulate an instalment plan (down payment, number of instalments, dates) and agree it with the customer.",
+    "new": "Longer arrangement: select all open items including billed current charges, simulate an instalment plan (down payment, number of instalments, dates) with Generate Proposal and agree it with the customer."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R5C1P1",
+    "old": "[S/4HANA; Approver comment stored on the case.]",
+    "new": "[SCv2; The add-on creates the plan in S/4 at once and shows no approval step. A plan outside CSR limits is first requested on a ZCOL case, category 'Arrangement approval', with a case approval (Settings > Business Flow > Approval); after approval the CSR or supervisor creates the plan on Payment Arrangements. Approver comment stored on the case. The S/4 FI-CA instalment-plan approval workflow (event 5506) is not used, because it needs a customer function module and works in the S/4 inbox.]"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T9R8C0P0",
+    "cells": [
+     "90",
+     "Customer asks to change or cancel a plan: CSR opens Payment Arrangements and first offers Edit (dates / amounts; the total must equal the source receivable); if the customer still wants to cancel, CSR selects Deactivate; interest and charge documents are cancelled and the original items return to collections",
+     "Payment Arrangements – Edit / Deactivate (isu_c4c_v2_installment_plan)",
+     "CSR"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P140",
+    "old": "a supervisor may quote a lesser amount with a documented reason.",
+    "new": "a supervisor may quote a lesser amount with a documented reason. The reconnect amount quoted is the total past due plus the shut-off fee once the order is in the field or worked: NPCO $50, NPMO $65 [confirm current fee schedule]. A second-trip fee of $50 applies if the meter registers flow at restoration because fixtures were left open; the CSR tells the customer before reconnection."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R7C1P0",
+    "old": "same-day reconnect if paid before cut-off time [confirm].",
+    "new": "same-day field reconnect if the payment is confirmed before 2:00 pm; after 2:00 pm the CSR may use Reconnect on the Premise Services tab for an AMI meter with remote reconnection, otherwise restoration is the next business day."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T12R7C0P0",
+    "cells": [
+     "75",
+     "If the reconnection is not triggered automatically (payment not yet posted, arrangement or agency pledge accepted, non-AMI meter, remote reconnect failed), the CSR creates a ZCOL case, category 'Reconnection' (priority Immediate, SL-URG) with the disconnection document; Collections creates the reconnection order in the S/4 disconnection document (Change Disconnection Document), which is dispatched to Clevest, and follows it up with the standard Monitor Disconnection Orders report. Replaces the 'sticky' e-mail to wwcashdispatch and the R-drive dispatch log",
+     "ZCOL case 'Reconnection'; S/4 disconnection document – reconnection order",
+     "CSR / Collections"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T13R5C0P0",
+    "cells": [
+     "55",
+     "Customer asks for a payment refund or void. Valid reasons: closed NNWW account, duplicate payment, wrong amount, repeated overpayments, paid wrong utility. Payments made through a third party are not refunded to the customer [confirm]. CSR creates a ZADJ case, category 'Payment refund / void', with reason, amount, payment date and channel; for a refund or void within 30 days the customer's proof of no stop payment is attached; case approval per amount band (SC-W01). Back office: same-day card/ACH – void in the payment processor; later – refund in the processor; Paymode – return in Paymode and reverse in S/4; otherwise the refund is paid from the credit by the FI-CA payment run (FPY1) to MUNIS (payment method set on the credit item or a repayment request; optional S/4 check-and-approval workflow). Payment to the wrong account is handled as payment research (7.1 step 50) and moved with Transfer Items (FP40)",
+     "ZADJ case 'Payment refund / void' with approval step (SC-W01); S/4 refund / outgoing payment",
+     "CSR / Payments"
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P144",
+    "text": "Customer-requested payment refunds are accepted only for: closed NNWW account, duplicate payment, incorrect amount, repeated overpayments, payment to the wrong utility; they are requested by a ZADJ 'Payment refund / void' case, never by e-mail, and the customer is told the request is forwarded for processing, not that it is refunded."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R4C1P1",
+    "old": "[SCv2; Payments posted to clarification in S/4 are not yet on the account.]",
+    "new": "[SCv2; Payments posted to clarification in S/4 are not yet on the account. The Payments and Financial Documents views show the last 365 days; older payments are looked up in S/4 by the back office.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R7C2P0",
+    "old": "Bankruptcy case; pre-petition items locked and separated; post-petition deposit per law; collections stopped on pre-petition debt (owner: Collections)",
+    "new": "ZCOL case 'Bankruptcy notice' with lawyer name, phone and court case number, filing and ID page attached (replaces e-mail to WWENTCUSTDA); new contract account from the filing date (BPD-02 4.7); pre-petition items locked and separated; post-petition deposit per law; collections stopped on pre-petition debt. If service is off for non-payment it is restored through 7.6 unless the account has two responsible parties and only one filed – the other party stays liable. Dismissed: held balance transferred to the active account; discharged: balance written off (7.7) (owner: Collections)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R9C2P0",
+    "old": "Revenue-protection case; lock meter, tampering fee, back-billing estimate (owner: Revenue protection)",
+    "new": "Meter Operations order in S/4 (blocked meter, angle valve off, expansion wheel locked) and premise note; tampering fee per City Code 42-5 posted by Customer Accounts (active premise) or by Customer Service at the next move-in (inactive premise); usage not recorded because of tampering is not billed (NNWW policy) (owner: Meter Operations / Customer Accounts)"
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 06 Metering, AMI and Field Service Orders v0.2.docx",
+  "new_version": "0.3",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0); process 10.2 New service and construction intake moved to the new BPD-10 New Services and Development Requests.",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P199",
+    "old": "Order code catalog (about 25-35 codes)",
+    "new": "Order code catalog (start from the current NNWW order codes – about 50 today under ECC order type ZMTR, e.g. ZCKM Check Meter, ZCMK Check Meter (Meter Shop), ZCOB Clean Out Box, ZCMV Crossed Meter Validation, ZMTC Emergency Cut-Off, ZEXR Exchange Register, ZFLS Flush Meter, ZDST Temporary Disconnection, ZFTF Leave Tag / Field Trip Fee – rationalise, but keep the existing codes so CSRs and Clevest mappings do not change; add '5YR-USABLE – check service inactive 5+ years before move-in', replacing CRM ZGEN 'Check for 5 Yr Usable Serv'). In S/4HANA Service each order code is a maintenance service product under one maintenance service transaction type (standard MSO1 or a copy). The PM order type comes from the mapping of transaction type and item category. The priority comes from the service-to-PM priority mapping. Do not reuse ZMTR as both an S/4 order type and the SCv2 case type.",
+    "_whole": false
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R2C1P0",
+    "old": "Check for open orders of the same code at the premise and for an active main-break / service-interruption event covering the location",
+    "new": "Check for open orders of the same code at the premise and for an active main-break / service-interruption event covering the location; for no-water calls also check the premise Disconnection Documents tab and alerts for a non-pay cut-off (NPCO), non-pay move-out (NPMO) or third-party HRSD cut-off before any order is created"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R4C1P0",
+    "old": "Create the service order from the case: choose the order code, enter preferred date / time window, access instructions and hazard notes",
+    "new": "Create the service order from the case: choose the order code, enter requested-by name and callback phone (mandatory), the reason for the visit (e.g. temporary disconnect: leak inside / leak outside / repairs; check meter: why it is checked), preferred date / time window, access instructions, hazard notes and the field instruction code (e.g. call 30 minutes before, leave off)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R6C1P0",
+    "old": "Agent reads field completion notes in the SCv2 order when the customer calls",
+    "new": "Agent reads the order status in the SCv2 order; completion details (Clevest result remarks, meter found on / off, meter left on / off, meter registered, tamper code, readings) are read on the S/4 order through the S/4 Fiori mashup from the SCv2 order, because the standard integration returns only user status and planned dates [confirm in build whether the order long text is returned]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P179",
+    "old": "Chargeable orders show the fee to the agent before release.",
+    "new": "Chargeable orders show the fee to the agent before release. Current NNWW fees to carry over [confirm amounts]: re-read $25 (check AMI / Sentryx reads first), Same Party Turn-On (SPTO) second trip $50, flow test $25 (BPD-07)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R8C1P0",
+    "old": "(order code MR-REREAD)",
+    "new": "(NNWW re-read / check-meter order code, e.g. ZCKM Check Meter [confirm the re-read code])"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P175",
+    "old": "Priority 2 the same business day.",
+    "new": "Priority 2 the same business day. The default customer commitment is 24-hour notice. Same-day orders without approval are allowed only for: gushing meter leak (after leak questioning), SPTO when something registered at the first visit, temporary emergency cut-off, AMI turn-on / cut-off with the customer on site and a confirmed callback number, and discoloured water throughout the house. For an AMI meter with remote reconnection and a carried-out disconnection document, the CSR reconnects with the premise Reconnect option in SCv2; no field order and no approval are needed. Any other same-day request needs supervisor / manager approval on the ZFLD case (SCv2 case approval) before the order is released; if there is no decision within 30 minutes the CSR phones the supervisor (SCv2 approval timers start at 1 hour)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R1C1P1",
+    "old": "[SCv2; Last 12 billed periods in gallons / CCF [confirm billing UoM]]",
+    "new": "[SCv2; Last 12 billed periods in HCF – NNWW billing unit, 1 HCF = 100 cubic feet = 748 gallons; historical reading reasons 01 periodic, 03 final move-out, 06 move-in, 09 interim without billing, 10 control must display [test: the add-on supports 02 / 09 / 10 by default]]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R3C1P2",
+    "old": "Given an AMI meter, when I open Sentryx by link from the device, then the meter status is shown in Sentryx; no AMI command is sent from SvC (AMI outside SvC).",
+    "new": "Given an AMI meter, when I choose Ping on the meter in the premise Services tab (isu_c4c_v2_ami_ping), then the S/4 AMI status is shown in SCv2; Sentryx opens by link only for hourly usage."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P67",
+    "text": "Field-discovered tampering (meter reader, meter technician, 'Check for Tampering' order after a dunning cut-off) is a Meter Operations back-office process in S/4, Clevest and Sentryx: maintenance service orders created in S/4 with the tamper order code (S/4 creates the PM order and the order replicates to the SCv2 premise), tamper code recorded as a PM catalog code in the technical completion confirmation, premise notes at the premise where the meter was found and where it was taken from, meter status MS / RW / RS / TNR in device management, test order ZTST. If the RDM valve failed to close, Customer Accounts schedules a new NPCO. SCv2 shows the result: premise note as an agent alert, order status and the tampering fee on the contract account. Rules: unrecorded usage is not billed; the fee is not waived as a courtesy; accidental damage (lawnmower, wires caught in the lid worm gear, exploding node, loose register from a shifted box) is not tampering; the customer must contact Customer Service and return a meter in their possession before service is restored; in a fee dispute the CSR asks the Chief of Meter Operations & Networks for a recommendation and any waiver follows BPD-04 6.5; the meter-removal reading of a stolen meter equals its last meter reading result."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P179",
+    "text": "Exception – New Services fees (NSI, SDF, service adjustment, demo disconnect, hydrant field test) are charged up front on a miscellaneous contract account under BPD-10 New Services and Development Requests; they are not added to a service order and are not billed again on completion."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P15",
+    "old": "It covers 4 process area(s) and 11 processes: Handle Meter, Usage and AMI Inquiries; Manage Field Service Requests and Service Orders; Manage New Service and Construction Requests; Handle Main Breaks and Service Interruptions.",
+    "new": "It covers 3 process areas and 10 processes: Handle Meter, Usage and AMI Inquiries; Manage Field Service Requests and Service Orders; Handle Main Breaks and Service Interruptions. New service and development requests (process 10.2) moved to BPD-10 New Services and Development Requests."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P18",
+    "old": "Cityworks (main, hydrant, valve and new-construction work).",
+    "new": "Cityworks (main, hydrant and valve work). New-construction work reaches Cityworks from the S/4 NSI order of BPD-10, not from an SCv2 service order."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P36",
+    "old": "10.2 New service and construction intake (Cityworks)",
+    "new": "10.2 New service and development requests – moved to BPD-10"
+   },
+   {
+    "kind": "delete_range",
+    "unit_id": "P47",
+    "until_id": "P48"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P79",
+    "text": "New service and development requests (process 10.2, New Services SOP sections A–I) are designed in BPD-10 New Services and Development Requests."
+   },
+   {
+    "kind": "delete_range",
+    "unit_id": "P80",
+    "until_id": "P85"
+   },
+   {
+    "kind": "delete_range",
+    "unit_id": "P153",
+    "until_id": "P159"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T1R10C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R2C1P0",
+    "old": " – co-approver: Engineering (new service)",
+    "new": ""
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R5C1P0",
+    "old": "Engineering / New Service, ",
+    "new": ""
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R1C1P0",
+    "old": "ZNSV new service, ",
+    "new": ""
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R1C1P0",
+    "old": "(parent / child, Immediate)",
+    "new": "(parent / child, Immediate); ZNSV new service is designed in BPD-10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R4C1P0",
+    "old": "New service and construction – New connection, meter size change, service upgrade, temporary / hydrant meter",
+    "new": "New service and development requests – designed in BPD-10 (NSI, SDF, adjustment / relocation, demo disconnect, flow test, SPDE, hydrant meter)"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T7R6C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R7C1P0",
+    "old": "Meter size change",
+    "new": "Meter size change (meter exchange without a new tap or New Services fee) [to confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R8C1P0",
+    "old": "Revenue assurance of service fees",
+    "new": "Revenue assurance of service fees (New Services fees are reported in BPD-10)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R1C1P0",
+    "old": "Replaces D4 + D5 (part).",
+    "new": "Replaces D4 + D5 (part). BPD-10 does not depend on D5; if D5 is agreed, its mapping should also cover the S/4 NSI orders (ZNSV case ID on the order and in interface #27)."
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T23R5C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R7C1P0",
+    "old": "; Engineering (new service) co-approves",
+    "new": ""
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T25R10C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T26R9C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R14C1P0",
+    "old": "ZNSV new service, ",
+    "new": ""
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P214",
+    "old": "No current NNWW SOP maps to this BPD. The procedures for this process area are written new from the signed BPD.",
+    "new": "No current NNWW SOP maps to this BPD. The procedures for this process area are written new from the signed BPD. The New Services SOP & Workflows (06-2025), the NSI work-order closure procedure and the demolition request flow map to BPD-10."
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 07 Water Quality, Backflow and Regulatory Cases v0.2.docx",
+  "new_version": "0.3",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T7R3C1P0",
+    "old": "one tap or whole house, start time, neighbours affected, recent plumbing work.",
+    "new": "one tap or whole house, start time, neighbours affected, recent plumbing work. If the problem is isolated to one tap or fixture it is customer plumbing and not NNWW responsibility. For odour, ask the customer to take a glass of water to another room: no smell there means the cause is in the pipes, not the water."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P83",
+    "text": "Water-quality visit fees: taste / odour, discoloured and illness visits are free; discoloured water throughout the house is normally same day. Flow (pressure) test: $25 fee [confirm], scheduled for the next business day and worked within 2–5 business days; adequate flow is 12 GPM for a 5/8-inch meter; no fee is charged when the measured flow is below 12 GPM. The result is sent with the existing Flow Test letter (D3)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R8C1P0",
+    "old": "S/4 creates the PM order / notification and dispatches it to Clevest for Water Quality or Distribution crew.",
+    "new": "S/4 creates the maintenance service order and PM order (order codes for today's notification codes ZW1 Taste / Odour / Sample, ZW2 Discoloured, ZW3 Flow Test, ZW4 Illness / Sample) and dispatches it to Clevest for Water Quality or Distribution crew; the Clevest water-quality interfaces (#36 / #38) are re-pointed from notifications to PM orders [confirm with Clevest]."
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 08 Customer Communications and Self-Service v0.2.docx",
+  "new_version": "0.3",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P116",
+    "old": "Proposed examples: account history / payment history statement, letter of credit (good payment history),",
+    "new": "Proposed examples (the first two are the most used letters today and are required at go-live): customer account statement (account / payment history – FI-CA account statement where possible), customer credit reference letter (good payment history),"
+   }
+  ]
+ },
+ {
+  "bpd_file": "BPD 09 Agent Desktop, Channels and Contact Center v0.3.docx",
+  "new_version": "0.4",
+  "change": "Client current-process validation (18 December 2026): corrections from the NNWW client process documents and SOPs, checked against SAP standard material (Client Process Validation v1.0).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T18R4C1P0",
+    "old": "Guided verification: agent confirms account holder name plus two of: service address, phone on file, last payment amount, account PIN [confirm policy].",
+    "new": "Verification: agent confirms the name of the person on the call and the last 4 digits of that person's SSN (person) or Federal Tax ID (organisation). If no SSN or tax ID is on file, the agent asks for the last 4 and adds it as an identification on the customer (BPD-01 3.1). If the caller cannot give it, the agent verifies two of: phone number on file, e-mail on file, last payment amount and date, account password if set. Each responsible party verifies with their own identification; one person can never verify for another. The agent always confirms the active phone number."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R4C1P1",
+    "old": "Skipped for IVR-verified callers apart from the name check.",
+    "new": "The IVR passes its verification result as call-attached data (custom field), shown in the Live Activity Center. Verification is skipped for IVR-verified callers apart from the name check only when the IVR checked the last 4 of the SSN or Federal Tax ID (step 20). Otherwise the agent asks for the last 4 [confirm]. The agent sets 'IVR-verified' by hand."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T17R2C1P0",
+    "old": "second factor (service ZIP code or last 4 digits of phone on file) [confirm]",
+    "new": "second factor (last 4 digits of the SSN or Federal Tax ID on file, the same rule as agents use; service ZIP code only if no identification is on file, and then the agent completes verification) [confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R5C1P0",
+    "old": "Caller is not the account holder: agent checks the BP relationship for an authorized contact, property manager or landlord and records the contact person on the interaction.",
+    "new": "Caller is not the account holder: agent checks the BP relationships for an authorised party (full rights), an account inquiry party (limited), a property manager or a landlord, and records the contact person on the interaction. An account inquiry party may discuss the account and make payment arrangements only. They may not close or open service, change the mailing address, ask for an online password reset or order a service that creates a charge (pressure check, SPTO, exam)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R6C1P0",
+    "old": "(Verified, IVR-verified, Authorized contact, Not verified)",
+    "new": "(Verified, IVR-verified, Authorized contact, Account inquiry (limited), Not verified)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R7C1P1",
+    "old": "Enforced by page layout rule that hides financial facets until verified [confirm feasibility].",
+    "new": "Procedural control: the agent sets the Verification Status before any disclosure. A key-user validation on the interaction warns on save when the status is empty. A supervisor report on interactions with status 'Not verified' that have an account change or a case is reviewed weekly. Data is not hidden by verification status. SCv2 layout rules can only use fields of the same record, and the status is on the interaction, not on the customer or contract account. Hiding data would need custom logic."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R1C1P0",
+    "old": "Agent searches by contract account, BP number, name, phone, e-mail, service address, premise or meter serial number.",
+    "new": "Agent searches by BP number, name, phone, e-mail or mailing address in Global Search or the Agent Desktop search (prefix search and the * wildcard). Agent searches by contract account ID or premise ID in the Agent Desktop search, and by service address in the Premises list filter. Agent finds the premise by meter serial number with the Utilities object search (Get Utilities Object IDs). Legacy account numbers are stored as identification numbers. Identification numbers (last 4 of SSN or Federal Tax ID, driver's licence) narrow a name search only [to test as a searchable field]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R3C1P0",
+    "old": "S/4 function module (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) evaluates: disconnection pending or disconnected, active instalment plan, returned payment / cash-only, bankruptcy, deceased, safety hazard at premise, medical / critical need, backflow non-compliance, open AMI leak flag, high-priority open case.",
+    "new": "S/4 function module (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) evaluates: disconnection pending or disconnected (pending NPCO / NPMO, with third-party jurisdiction PQ / YC / JCC and disconnection reason in the text), active instalment plan, returned payment / cash-only, bankruptcy, write-off on the business partner, dunning lock (with reason), the collection strategy that replaces dunning procedure 07 [meaning to confirm], active budget billing plan, deceased, safety hazard at premise, supply guarantee (medical, life support, dialysis and critical facilities such as hospital, nursing home, fire, police, ambulance, water treatment plant – reason shown in the text), backflow non-compliance, open AMI leak flag, high-priority open case."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R3C1P0",
+    "old": "Agent writes notes using the note template for the reason: what the customer asked, what was done, what was promised and by when.",
+    "new": "Agent writes notes using the note template for the reason: what the customer asked, what was done, what was promised and by when. Verification is not typed in the note; it is recorded in the Verification Status field (process 1.2 step 60) or with the 'Identity verification' note template."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T32R6C0P0",
+    "cells": [
+     "Training documents – 'CRM Overview – work centers', 'SAP', 'Account Verification & Account inquiry', 'Identification page', 'SAP – Search options', 'CA # verse BP #', 'Alerts and Special Icons', 'Interaction Record', 'Customer Letters', 'Data Environment'",
+     "1.1 / 1.2 navigation and identification, 1.3 interaction log, 1.6 alerts; BPD-08 9.1 letters; BPD-01 3.6 data environment; SCv2 – Rewrite as SCv2 work instructions",
+     "work centers' and 'SAP' → 1.1 / 1.2 – Rewrite as the SCv2 navigation guide: CRM work center → SCv2 Customer Hub card or action / S/4 transaction (Identification → Global Search + Customer Hub; Account Balance, Payment List, Promise to Pay, Disconnections → Utilities financials, payments and disconnection documents (BPD-05); Address Management → Individual Customer / Account (BPD-01 3.2); Contract Management, Ad-Hoc Service Orders, Hydrant Move-In → move wizard, service orders, S/4 hydrant process (BPD-02, BPD-06); Billing & Meter Read, Budget Billing, ZAdjust → invoices, meter reads, budget billing, adjustment cases (BPD-04, BPD-06); Lift Up Program → assistance referral (BPD-05); Interaction Record → Interaction Log and timeline (1.3); other Dashboards → Utilities views, S/4 mashup or S/4 back office)."
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R3C1P0",
+    "old": "high-priority open case.",
+    "new": "high-priority open case, budget billing eligibility (eligible / reason not eligible), meter out (meter removed) count in 12 months – replacing the CRM '80% screen' fields that the add-on standard does not show; owner is shown in the standard premise header, an owner-allocation alert is added only if needed [confirm]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R3C1P0",
+    "old": "Customer Hub opens with CA, premise, balance, open cases and alerts in the header.",
+    "new": "Customer Hub opens with CA, premise, balance, open cases and alerts in the header. This replaces the CRM '80% screen': BP, name, service address and telephone from the customer header; premise address, premise type, owner and service status (disconnected or not) from the premise header; device and device location (with notes) from the meter quick view; creditworthiness, security deposit and collective contract account from the CA header, and incoming payment method from the CA quick view; BB difference from the Payment Plan card; disconnection, return and write-off counts from Collection Analysis; budget billing eligibility and meter outs as G12 alerts. Connection object, meter reading unit and regional structure group are not in the standard views [confirm need]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R22C1P0",
+    "old": "Business alerts: please confirm the proposed catalogue A01–A12",
+    "new": "Business alerts: please confirm the proposed catalogue A01–A12 and whether a premise alert 'Tampering – charge fee at move-in / meter to be returned' (from the S/4 premise note) is added"
+   }
+  ]
+ }
+]

@@ -1,0 +1,394 @@
+[
+ {
+  "file": "BPD 02 Move-In, Move-Out and Transfer v0.3.docx",
+  "unit_id": "T8R9C1P0",
+  "old": "with a reason. and read the start-of-service terms & conditions to the customer",
+  "new": "with a reason. Read the start-of-service terms & conditions to the customer.",
+  "_n": 0
+ },
+ {
+  "file": "BPD 02 Move-In, Move-Out and Transfer v0.3.docx",
+  "unit_id": "T19R6C2P0",
+  "old": "(back-dating per P145)",
+  "new": "(back-dating per the move-in date business rule)",
+  "_n": 1
+ },
+ {
+  "file": "BPD 02 Move-In, Move-Out and Transfer v0.3.docx",
+  "unit_id": "T8R8C1P0",
+  "old": "Review the Advance Fee (cash security deposit) calculated by S/4HANA from the meter size at the premise (Calculate Deposit); apply an exemption reason only where policy allows",
+  "new": "Enter the Advance Fee (cash security deposit): select the deposit type and reason and enter the amount for the meter size at the premise. Calculate Deposit proposes the amount only if NNWW decides to implement the SAP deposit BAdI. Apply an exemption reason only where policy allows",
+  "_n": 2
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "unit_id": "T11R2C1P0",
+  "old": "Calculate the amount: e.g. 2 x average monthly bill for the premise over 12 months, or a fixed amount by meter size / account class where no history [confirm].",
+  "new": "Determine the amount: the Advance Fee by the size of the meter serving the premise (for example $50 for a residential meter) [confirm fee table].",
+  "_n": 3
+ },
+ {
+  "file": "BPD 02 Move-In, Move-Out and Transfer v0.3.docx",
+  "unit_id": "T24R26C1P0",
+  "old": "What security-deposit policy applies (credit score vs internal payment history, amount = 2 × average monthly bill?), and what CSR override tolerance is allowed?",
+  "new": "Please confirm the Advance Fee table by meter size. Does any credit-score or payment-history rule replace or waive it? What CSR override tolerance is allowed?",
+  "_n": 4
+ },
+ {
+  "file": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.3.docx",
+  "unit_id": "P118",
+  "old": "(reason 'Billing inquiry', default 30 days; 60 days from submission for leak-adjustment requests, matching the 60-day response commitment (set as a deferral date on the disputed items in SCv2 Open Items)) on the disputed items only, so undisputed charges keep their collection path; a matching interest (late-payment) lock is set at the same time.",
+  "new": "(reason 'Billing inquiry', default 30 days; 60 days from submission for leak-adjustment requests, matching the 60-day response commitment) on the disputed items only, so undisputed charges keep their collection path. In SCv2, Billing sets this as a deferral date on the disputed items in Financials > Open Items. An interest lock on the water and sewer contracts is set only if needed.",
+  "_n": 5
+ },
+ {
+  "file": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.3.docx",
+  "unit_id": "P146",
+  "old": "5 at contract account level (BR Bill Request Admin Fee, C6, C7 Cr-Return Fee,",
+  "new": "5 at contract account level (BR Bill Request Admin Fee, C6 – not used for new credits, because late payment fees are credited on the contract (P122), C7 Cr-Return Fee,",
+  "_n": 6
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "unit_id": "T14R5C1P0",
+  "old": "by e-mail / fax-to-e-mail to wwcs@ or hands it in at the counter",
+  "new": "by e-mail or fax-to-e-mail to the Customer Service mailbox [confirm address] or hands it in at the counter",
+  "_n": 7
+ },
+ {
+  "file": "BPD 01 Customer and Account Master Data v0.5.docx",
+  "unit_id": "P141",
+  "old": "NNWW gives no time frame for an account to stay in a deceased customer's name without proper paperwork.",
+  "new": "Without paperwork the account does not stay in the deceased customer's name; the CSR follows the deceased-customer exception (survivor move-in or back-office estate handling). The time allowed to provide the paperwork is to be agreed [confirm].",
+  "_n": 10
+ },
+ {
+  "file": "BPD 02 Move-In, Move-Out and Transfer v0.3.docx",
+  "unit_id": "P145",
+  "old": "the account establishment fee is reversed from Financials > Open Items",
+  "new": "the Account Fee is reversed from Financials > Open Items",
+  "_n": 11
+ },
+ {
+  "file": "BPD 06 Metering, AMI and Field Service Orders v0.3.docx",
+  "unit_id": "P190",
+  "old": "Do not reuse ZMTR as both an S/4 order type and the SCv2 case type. maintained once in S/4 and replicated / value-mapped to SCv2 service order types and item products.",
+  "new": "Do not reuse ZMTR as both an S/4 order type and the SCv2 case type. The catalog is maintained once in S/4 and replicated / value-mapped to SCv2 service order types and item products.",
+  "_n": 12
+ },
+ {
+  "file": "BPD 06 Metering, AMI and Field Service Orders v0.3.docx",
+  "unit_id": "T25R8C1P0",
+  "old": "Chargeable services and price list (new connection, meter test, hydrant meter); billing method.",
+  "new": "Chargeable services and price list (meter test, re-read, SPTO second trip); billing method. New connection and hydrant meter fees are covered in BPD-10.",
+  "_n": 13
+ },
+ {
+  "file": "BPD 06 Metering, AMI and Field Service Orders v0.3.docx",
+  "unit_id": "T6R4C1P0",
+  "old": "demo disconnect, flow test, SPDE, hydrant meter",
+  "new": "demo disconnect, hydrant flow test, SPDE, hydrant meter",
+  "_n": 14
+ },
+ {
+  "file": "BPD 09 Agent Desktop, Channels and Contact Center v0.4.docx",
+  "unit_id": "T32R7C2P0",
+  "old": "work centers' and 'SAP' → 1.1 / 1.2 – Rewrite as the SCv2 navigation guide:",
+  "new": "Rewrite 'CRM Overview – work centers' and 'SAP' as the SCv2 navigation guide (1.1 / 1.2):",
+  "_n": 15
+ },
+ {
+  "file": "BPD 09 Agent Desktop, Channels and Contact Center v0.4.docx",
+  "unit_id": "T32R7C2P0",
+  "old": "Hydrant Move-In → move wizard, service orders, S/4 hydrant process (BPD-02, BPD-06);",
+  "new": "Hydrant Move-In → move wizard, service orders, S/4 hydrant meter process (BPD-02, BPD-06; hydrant meter rental in BPD-10);",
+  "_n": 16
+ },
+ {
+  "file": "BPD 09 Agent Desktop, Channels and Contact Center v0.4.docx",
+  "unit_id": "T37R22C1P0",
+  "old": "please confirm the proposed catalogue A01–A12 and whether a premise alert 'Tampering – charge fee at move-in / meter to be returned' (from the S/4 premise note) is added (critical need, disconnection pending, bankruptcy, arrangement, cash only, estimated reads, lead service line, backflow overdue, open regulatory complaint, open high-bill case, invalid e-mail, authorised party) – wording, colour, owner and agent action. Is any alert missing?",
+  "new": "please confirm the proposed catalogue A01–A12 (critical need, disconnection pending, bankruptcy, arrangement, cash only, estimated reads, lead service line, backflow overdue, open regulatory complaint, open high-bill case, invalid e-mail, authorised party) – wording, colour, owner and agent action. Should a premise alert 'Tampering – charge fee at move-in / meter to be returned' (from the S/4 premise note) be added? Is any alert missing?",
+  "_n": 17
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T4R38C1P0",
+  "old": "modelled as S/4 equipment of type TAP",
+  "new": "modelled as the standard IS-U connection (PM equipment category A 'Connection') on the connection object",
+  "_n": 18
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P71",
+  "old": "existing development D1; D5 optional (Track 3, if agreed); development D1; D5 only if agreed.",
+  "new": "existing development D1; D5 optional (Track 3, if agreed).",
+  "_n": 19
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P87",
+  "old": "existing development D1; D5 optional; development D1; D5 only if agreed; G13 contingent",
+  "new": "existing development D1; D5 optional; G13 contingent",
+  "_n": 20
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P79",
+  "old": "one rule entry in existing D1; development D1 (rule entry).",
+  "new": "one rule entry in existing D1.",
+  "_n": 21
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P174",
+  "old": "An active account is moved out through a ZMOV sub-case as a guided move-out (the SCv2 guided move-out has no reason field: the demolition reason is kept on the case category and note) (or by the customer in the portal).",
+  "new": "An active account is moved out through a ZMOV sub-case with the guided move-out, or by the customer in the portal. The guided move-out has no reason field. The demolition reason is kept on the case category and note.",
+  "_n": 22
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T12R4C1P0",
+  "old": "The CSR runs the move-out wizard as a guided move-out (the SCv2 guided move-out has no reason field: the demolition reason is kept on the case category and note) and the demolition date.",
+  "new": "The CSR runs the guided move-out with the demolition date as the move-out date. The guided move-out has no reason field. The demolition reason is kept on the case category and note.",
+  "_n": 23
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T22R24C1P0",
+  "old": "[Name] – New Services Supervisor, Asset Sustainability / Linear Assets branch (Engineering / New Service unit) [to confirm] approves this BPD; [Name] – Distribution Services (Cityworks field execution and closure); Accounting consulted for fee transactions and payment posting [to confirm] co-approves",
+  "new": "The New Services Supervisor, Asset Sustainability / Linear Assets branch (Engineering / New Service unit), approves this BPD. Distribution Services (Cityworks field execution and closure) co-approves. Accounting is consulted for fee transactions and payment posting [to confirm].",
+  "_n": 24
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T2R1C1P0",
+  "old": "[Name] – [Name] – New Services Supervisor",
+  "new": "[Name] – New Services Supervisor",
+  "_n": 25
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T2R2C1P0",
+  "old": "[Name] – co-approver: [Name] – Distribution Services (Cityworks field execution and closure)",
+  "new": "[Name] – Distribution Services, co-approver (Cityworks field execution and closure)",
+  "_n": 26
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P21",
+  "old": "process 10.2 'New service and construction intake' moves here",
+  "new": "process 10.2 'New service and development requests' moves here",
+  "_n": 27
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P168",
+  "old": "(exception to BPD-06 rule P179)",
+  "new": "(exception to the BPD-06 business rule on chargeable service orders)",
+  "_n": 28
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T18R9C1P0",
+  "old": "ZNSV cases with stage 'Paid' or 'Awaiting payment' and no order number after 2 business days.",
+  "new": "ZNSV cases still in stage 'Paid' (order not released, stage not 'In construction') after 2 business days.",
+  "_n": 29
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R5C1P0",
+  "old": "In construction, Installed – ready for move-in, Moved in / Certified / Completed.",
+  "new": "In construction, Installed – ready for move-in, Work completed, Moved in / Certified / Completed.",
+  "_n": 30
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R2C1P0",
+  "old": "(hydrant meter rental, Config Guide T238R4) – not in the SOP [to confirm in BPD-10].",
+  "new": "(hydrant meter rental, Configuration Guide) – not in the SOP [to confirm, question 10.18].",
+  "_n": 31
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "P18",
+  "old": "(Solution Design T19R5)",
+  "new": "(Solution Design, integration tracks)",
+  "_n": 32
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R7C1P0",
+  "old": "(Config Guide T194R2)",
+  "new": "(Configuration Guide)",
+  "_n": 33
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R8C1P0",
+  "old": "(candidate, Config Guide T257R4)",
+  "new": "(candidate in the Configuration Guide)",
+  "_n": 34
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R9C1P0",
+  "old": "(Config Guide T77R6 changed from optional to required)",
+  "new": "(Configuration Guide channel row changed from optional to required)",
+  "_n": 35
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R12C1P0",
+  "old": "(MSQ1 stays Phase 2, Config Guide P894)",
+  "new": "(MSQ1 stays Phase 2, Configuration Guide)",
+  "_n": 36
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T5R14C1P0",
+  "old": "(PL_SPECIALIST hides financial sections today, Config Guide T20R4C3P0)",
+  "new": "(PL_SPECIALIST hides financial sections today, Configuration Guide page layouts)",
+  "_n": 37
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T7R1C1P0",
+  "old": "P146 rule for new-construction addresses.",
+  "new": "BPD-01 DQM exception rule for new-construction addresses.",
+  "_n": 38
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T9R5C1P1",
+  "old": "a new-construction service address follows BPD-01 P146.",
+  "new": "a new-construction address follows the BPD-01 DQM exception rule.",
+  "_n": 39
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T14R3C1P1",
+  "old": "(BPD-01 P146)",
+  "new": "(BPD-01 business rules)",
+  "_n": 40
+ },
+ {
+  "file": "BPD 10 New Services and Development Requests v0.1.docx",
+  "unit_id": "T21R8C2P0",
+  "old": "BPD-01 P146 rule for DQM",
+  "new": "BPD-01 DQM exception rule",
+  "_n": 41
+ },
+ {
+  "file": "BPD 02 Move-In, Move-Out and Transfer v0.3.docx",
+  "unit_id": "T19R4C2P0",
+  "old": "when Cityworks closes the NSI work order, D5 sets the ZNSV case to 'Installed – ready for move-in' and New Services runs",
+  "new": "when Cityworks closes the NSI work order, New Services finds it in the S/4 NSI close-date report (or D5 updates the case, if agreed), sets the ZNSV case to 'Installed – ready for move-in' and runs",
+  "_n": 42
+ },
+ {
+  "file": "BPD 06 Metering, AMI and Field Service Orders v0.3.docx",
+  "unit_id": "T3R3C1P0",
+  "old": "process 10.2 New service and construction intake moved",
+  "new": "process 10.2 New service and development requests moved",
+  "_n": 43
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T1R0C2P0",
+  "old": "v2.0",
+  "new": "v2.2",
+  "_n": 51
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T1R1C2P0",
+  "old": "9",
+  "new": "10",
+  "_n": 52
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T1R3C2P0",
+  "old": "11",
+  "new": "12",
+  "_n": 53
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T1R5C2P0",
+  "old": "71",
+  "new": "77",
+  "_n": 54
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T28R7C0P0",
+  "old": "Process 10.2 New service and development requests (v2.2)",
+  "new": "Process 10.2 New service and development requests (moved in v2.2)",
+  "_n": 55
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T28R7C2P0",
+  "old": "BPD-10",
+  "new": "BPD-10 (from v2.2)",
+  "_n": 56
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T28R7C1P0",
+  "old": "BPD-06",
+  "new": "BPD-06 (v1.6 to v2.1)",
+  "_n": 57
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "P163",
+  "old": "SAP Build Work Zone tiles for the S/4 New Service function, NSI order release and tap update",
+  "new": "S/4 Fiori launchpad tiles (SAP Build Work Zone only if already licensed) for the S/4 New Service function, NSI order release and tap update",
+  "_n": 58
+ },
+ {
+  "file": "NNWW_SCv2_BPD_Catalogue_v2.2.docx",
+  "unit_id": "T0R6C1P0",
+  "old": "Solution Design v2.0 (59 processes, developments, integration); Configuration Guide v1.5;",
+  "new": "Solution Design v2.1 (59 processes, developments, integration); Configuration Guide v1.8;",
+  "_n": 59
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "kind": "add_par",
+  "unit_id": "P66",
+  "style_from": "P65",
+  "text": "7.8 Agency pledges and payment guarantees"
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "kind": "add_par",
+  "unit_id": "P66",
+  "style_from": "P66",
+  "text": "Agency pledge recorded on a ZPAY case 'Agency pledge'; dunning lock 'Payment guarantee' set by the CSR on the Locks tab (default 10 calendar days); agency authorisation as BP relationship 'Authorised Party for'. Fit to standard: Fit – configuration."
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "kind": "add_par",
+  "unit_id": "P121",
+  "style_from": "P116",
+  "text": "As a CSR, I want to record an agency pledge and hold collections until the agency pays so that the customer is not disconnected while help is on the way."
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "kind": "add_par",
+  "unit_id": "P121",
+  "style_from": "P117",
+  "text": "Process Flow Diagram"
+ },
+ {
+  "file": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.3.docx",
+  "kind": "add_par",
+  "unit_id": "P121",
+  "style_from": "P118",
+  "text": "[Process flow diagram to be inserted after the fit-to-standard workshop.]"
+ }
+]

@@ -1,0 +1,1757 @@
+{
+ "overview": [
+  "BPD-10 describes how Newport News Waterworks (NNWW) will take in, charge, build and hand over new water services and related development requests in SAP Service Cloud Version 2 (SCv2, Utilities add-on) with SAP S/4HANA Utilities and FI-CA. It covers the end-to-end process 10.2 'New service and development requests' (moved from BPD-06) and nine variants 10.2.1 to 10.2.9. They follow the client's New Services SOP & Workflows (06-2025), sections A to I: New Service Installation (NSI), System Development Fee (SDF), service adjustments, demo disconnects, hydrant field tests, updating tap information, releasing taps, the NSI report and move-in, and the 2-inch sprinkler with detector check (SPDE).",
+  "The process owner is New Services in the Asset Sustainability / Linear Assets branch (Administrative Technician and Engineering Specialist). Accounting (WWACTG@) posts online payments. Customer Service posts check payments and closes accounts. Distribution Services executes and closes NSI work in Cityworks. Distribution Administration creates and closes the demolition sever work order in Cityworks. Strategic Governance asks New Services to charge hydrant field tests. Metering & AMI programs the new meter. The current-state demolition Visio shows the demo intake in an 'Engineering Services' lane, while the SOP gives it to the New Services Administrative Technician [to confirm which unit owns demolitions].",
+  "Role of each system. SCv2 is the request record: one ZNSV case per request, created from the WWNewService@nnva.gov and wwdemosvc@nnva.gov mailboxes or by an agent, with attachments, e-mail templates, queue, service level and payment visibility (Contract Account > Financials). SCv2 also runs the customer search / create (with SAP DQM), the stand-alone miscellaneous contract account (CAA1 GUI mashup), standard Manual Posting of single fees, and the move-in / move-out wizards. S/4HANA is the system of record for technical master data (connection object, premise, water / sewer / solid-waste installations, device location, tap (IS-U connection)), for fee and payment documents in FI-CA, and for the NSI order. Cityworks executes NSI, adjustment and sever work. The S/4 interfaces #27 (SAP to Cityworks NSI work order, scheduled pick-up of released orders) and #18 (Cityworks to SAP NSI detail update) are re-platformed by the S/4 programme.",
+  "Key design choice. New Services fees are charged up front on a miscellaneous contract account from a fixed fee sheet and paid through InvoiceCloud or by check. The NSI order is a back-office S/4 order that Cityworks reads. So there is no chargeable SCv2 service order for new services: that would need new order mapping and would bill the fee a second time at completion. Everything in this BPD is SCv2 standard, Utilities add-on standard, configuration, S/4 standard, process change or an existing design item. D1 (S/4 workstream, required) holds the NSI and demolition move rules. D5 (Cityworks work-order number and closure to the case) is a Track 3 integration, out of scope unless explicitly agreed (Solution Design T19R5). This BPD therefore works without D5: the S/4 NSI close-date report and the e-mail thread on the case are the base design, and D5 only automates the case update if NNWW agrees its scope [to confirm]. No SCv2 core change and no new development is proposed.",
+  "Why a separate BPD. Process 10.2 sat in BPD-06 (Field Services / Metering). The SOP shows a different approving owner (New Services, Linear Assets branch), a different lifecycle (fee sheet, signature, up-front payment, construction, move-in or certification), different channels (developer mailboxes and City web forms), and different systems (S/4 NSI order and Cityworks, not SCv2 service orders and Clevest). The BPD Catalogue rule 'one BPD per approving owner' therefore puts it in its own BPD-10. BPD-06 keeps customer field orders, metering and main breaks."
+ ],
+ "pain_points": [
+  "Requests arrive in Outlook (WWNewService@ or a staff member's own address), by phone to Customer Service or New Services, and in wwdemosvc@. There is no single record, no status and no service level.",
+  "Fee sheets, signed forms and InvoiceCloud sheets live on the R-drive, filed by year / jurisdiction with a name suffix (INFO, IRR, REL, ADJ, REPL). Screen prints of the 'Create New Service' result (and a Word capture for SPDE) are kept on paper for the later move-in.",
+  "Every SOP section repeats the same manual chain: search or create the BP in CRM, create a 'Miscellaneous Billing Account' business agreement, fill a PDF, e-mail it, post a fee, check FLP9, then forward the payment confirmation to Accounting.",
+  "Fees are posted three different ways: the custom 'Create New Service' program, CRM 'Post Charge Credit Contract Account' (charge category NC NSI-SDF Fee), and the custom transaction ZFPE1M (with a warning message the user must click through).",
+  "Online payments are posted only when New Services forwards the InvoiceCloud confirmation to Accounting. A mistyped contract account number must be corrected by e-mail. Checks are passed to Customer Service by e-mail.",
+  "The tap number is linked to the SDF only by a free-text FI-CA document note entered through the Finance Dashboard.",
+  "The CRM Tech Master Data, Service Order and Finance dashboards are custom launchers into ECC. They disappear with CRM 7.0.",
+  "Demo disconnect customers with an open account are told to call Customer Service or use the portal. Distribution Administration tracks demolitions in a spreadsheet and is reached by e-mail to named staff.",
+  "After Cityworks closure, Distribution waits 15 minutes and checks EC20 / IE03 by hand. Meter data is e-mailed to WWmtr for AMI programming with no tracking.",
+  "The NSI move-in worklist is an R3 report exported to Excel, plus a Cityworks 'Move-Ins inbox'. The CRM move-in needs a custom NSI pop-up and a replication check (checkered flags).",
+  "Customers and developers cannot get status without calling New Services."
+ ],
+ "benefits": [
+  "One ZNSV case per request from first e-mail to move-in or certification: full history, attachments and e-mails in one place.",
+  "Requests from the developer mailboxes become cases automatically and land in the Engineering / New Service queue with a service level.",
+  "Fees are posted once, up front, from the fee sheet. No double charge at order completion.",
+  "Standard Manual Posting replaces the custom ZFPE1M and the CRM Post Charge screen, with role-restricted transactions and an audit trail.",
+  "New Services sees the payment in SCv2 Contract Account > Financials > Payments instead of waiting for a reply from Accounting.",
+  "Premise, tap, order and fee document numbers are case fields, not screen prints.",
+  "The 'Installed – ready for move-in' case view (fed by the S/4 NSI close-date report, or by D5 if agreed) replaces the Excel export.",
+  "The standard Utilities add-on move-in wizard replaces the CRM move-in and the custom NSI pop-up. The NSI rule lives in the existing D1 rule set.",
+  "Demolition customers are not sent back to Customer Service: a move-out sub-case goes to the CSC queue. The demolition spreadsheet is replaced by the case and its e-mail thread with Distribution Administration.",
+  "A tracked notification to Metering & AMI replaces the untracked e-mail to WWmtr.",
+  "No SCv2 core change and no new development: configuration, S/4 standard and the planned D1; D5 only if agreed."
+ ],
+ "owner": "[Name] – New Services Supervisor, Asset Sustainability / Linear Assets branch (Engineering / New Service unit) [to confirm]",
+ "coowner": "[Name] – Distribution Services (Cityworks field execution and closure); Accounting consulted for fee transactions and payment posting [to confirm]",
+ "key_users": [
+  "New Services Administrative Technician (case owner, fee sheet, BP and contract account, fee posting, TMD and NSI order, tap update and release, NSI move-in)",
+  "New Services Engineering Specialist (site research, fee determination for NSI and adjustments)",
+  "Engineering Services (demolition intake per the current-state Visio) [to confirm against the SOP, which names the New Services Administrative Technician]",
+  "Distribution Services (Cityworks NSI / adjustment work, materials, pick ticket, closure, EC20 / IE03 check)",
+  "Distribution Administration (Cityworks sever work order for demolitions, completion notice)",
+  "Accounting (WWACTG@ – InvoiceCloud payment posting and reconciliation)",
+  "Customer Service CSR (forms by phone, check payments at the cash desk, demolition and adjustment move-outs)",
+  "Strategic Governance Senior Engineer (hydrant field test requests)",
+  "Metering & AMI (WWmtr – meter programming after installation)",
+  "IT / Integration support (Cityworks interfaces #27, #18 and, if agreed, D5 monitoring)"
+ ],
+ "processes": [
+  {
+   "id": "10.2",
+   "name": "New service and development request – end to end",
+   "sop_section": "SOP A–I (overview); workflow page 'New Services Initiation'; NSI New Service Install Work Orders and Closure Visio flows",
+   "description": "A requestor asks for a new tap, meter set, adjustment, demolition disconnect, flow test or sprinkler service. New Services records the request as a ZNSV case, sends the fee sheet, collects the signed acceptance, charges the fee up front on a miscellaneous contract account and sends an InvoiceCloud link. The S/4 order is created and released; interface #27 sends it to Cityworks. Closure comes back to S/4 through #18. New Services finds closed orders in the S/4 NSI close-date report (or D5 updates the case, if agreed). The case ends with a move-in for the future account holder (BPD-02) or a completion / certification e-mail.",
+   "fit": "Fit – configuration (SCv2) + S/4 standard + process change; existing development D1; D5 optional (Track 3, if agreed)",
+   "sap_object": "ZNSV case and e-mail channel; Individual Customer / Account; CAA1 contract-account mashup; Financials Manual Posting and Payments; S/4 TMD, FI-CA, NSI (PM) order; Cityworks interfaces #27 / #18; move-in wizard",
+   "development": "D1; D5 only if agreed",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Requestor gets the Field Installation Request from nnva.gov (or Customer Service e-mails it), signs it and sends it to WWNewService@nnva.gov. Demolition forms from the City web page go to wwdemosvc@nnva.gov. The SCv2 e-mail channel creates a ZNSV case in the Engineering / New Service queue.",
+     "role": "Requestor / System",
+     "system": "SCv2",
+     "object": "E-mail channel → ZNSV case",
+     "notes": "Phone requests to Customer Service or New Services: the agent creates the ZNSV case (BPD-09). Staff forward e-mails sent to their own address to the channel."
+    },
+    {
+     "no": "20",
+     "step": "Triage the case: set the category (NSI, SDF, ADJ, DEMO, FLOWTEST, SPDE) and the request purpose (INFO, IRR, REL, ADJ, REPL) and the jurisdiction. Link the premise if it exists.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "ZNSV case – category; extension fields 'Request purpose', 'Jurisdiction'",
+     "notes": "Replaces the R-drive year / jurisdiction folder and file-name suffix."
+    },
+    {
+     "no": "30",
+     "step": "Research the site in S/4 (data environment), WW GIS, jurisdiction GIS, AME, property records and tap sheets. Write the current condition as a case note. Enter tap and device location if they exist.",
+     "role": "Engineering Specialist",
+     "system": "SCv2 + S/4HANA",
+     "object": "Case note; extension fields tap / device location; S/4 tiles in SAP Build Work Zone",
+     "notes": "Premise may not exist yet for an undeveloped lot."
+    },
+    {
+     "no": "40",
+     "step": "Choose the NSI fee sheet (undeveloped lot) or SDF fee sheet (service line exists). Complete it, attach it to the case and send it with the e-mail template 'NSV – Fee sheet'. Set stage 'Fee sent'; status Customer Action.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Case attachment; e-mail template",
+     "notes": "NSI fees are valid 30 days from the fee sheet date. Note 'Site plan required' / 'Easement required' boxes on the case."
+    },
+    {
+     "no": "50",
+     "step": "Requestor signs and returns the fee sheet. The reply threads into the case. Set stage 'Fee accepted'.",
+     "role": "Requestor / Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail thread; signed fee sheet attachment",
+     "notes": "Fee sheet text: requestor accepts the fees and pays within 14 days."
+    },
+    {
+     "no": "60",
+     "step": "Find or create the applicant (payer) as Individual Customer or Account. Record the End Customer (future account holder) on the case. Create a stand-alone contract account of category Miscellaneous.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Customer create (DQM address check); party role for End Customer (new custom role, configuration) [to confirm]; CAA1 GUI mashup (BPD-01 3.3)",
+     "notes": "Applicant and End Customer may differ."
+    },
+    {
+     "no": "70",
+     "step": "Post the fees on the miscellaneous contract account. NSI / SPDE: fee lines from the S/4 New Service function. Single fees (SDF, adjustment, demo, flow test): SCv2 Contract Account > Financials > Create > Manual Posting with the New Services transaction. Record the FI-CA document number on the case.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA / SCv2",
+     "object": "FI-CA document; isu_c4c_v2_manual_posting",
+     "notes": "Needs the Financials section visible for Z_NEW_SERVICE (PL_SPECIALIST hides it today) or posting in S/4 FPE1 [to confirm]. Scheduled fees exempt from BPD-04 limits; credits need approval."
+    },
+    {
+     "no": "80",
+     "step": "Send the InvoiceCloud payment sheet (installation, customer name, customer number = miscellaneous contract account, amount, address, jurisdiction) with the template 'NSV – Payment link'. Stage 'Awaiting payment'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template (NSI / DEMO / hydrant field test variants); InvoiceCloud PDF attachment",
+     "notes": "InvoiceCloud fee: 95 cents for check / bank transfer, 2.95% for card, paid by the requestor."
+    },
+    {
+     "no": "90",
+     "step": "Payment posts to the miscellaneous contract account: InvoiceCloud payments by Accounting (FI-CA payment lot, or an InvoiceCloud file if in S/4 scope); checks at the S/4 cash desk by Customer Service. New Services confirms the payment in SCv2 Financials > Payments.",
+     "role": "Accounting / Customer Service / Administrative Technician",
+     "system": "S/4HANA FI-CA; SCv2",
+     "object": "Payment lot (FP05) / check lot (FP25) or cash desk; Financials > Payments",
+     "notes": "InvoiceCloud is not in the Solution Design interface list [to confirm]. Until then New Services sends the InvoiceCloud confirmation to WWACTG@ from the case."
+    },
+    {
+     "no": "100",
+     "step": "Create (if not yet created) and release the S/4 order with the ZNSV case ID. Interface #27 picks up the released order and creates the Cityworks work order. Record the order number on the case. Send 'NSV – Payment received / next steps' with the NNWW Guidelines for New Service Installation. Stage 'In construction'.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA → Cityworks; SCv2",
+     "object": "S/4 NSI (PM) order; interface #27; extension field 'S/4 order no.'",
+     "notes": "Release only after full payment [to confirm]: the InvoiceCloud e-mail says so, but SOP B releases right after creation."
+    },
+    {
+     "no": "110",
+     "step": "Distribution executes the work, enters parts from the SAP material list and the pick ticket and truck location, and closes the Cityworks work order. Interface #18 posts the device installation, installation read and tap data in S/4.",
+     "role": "Distribution Services",
+     "system": "Cityworks → S/4HANA",
+     "object": "Cityworks work order; interface #18; device installation",
+     "notes": "Cloud Integration monitoring alerts on failed messages."
+    },
+    {
+     "no": "120",
+     "step": "New Services finds the closed order (daily S/4 NSI close-date report; or D5 sets the case automatically, if agreed) and sets stage 'Installed – ready for move-in' or 'Work completed'. A notification goes to Metering & AMI to program the meter.",
+     "role": "Administrative Technician / System",
+     "system": "S/4HANA; SCv2",
+     "object": "NSI close-date report (Work Zone tile); case stage; autoflow notification or case e-mail to WWmtr",
+     "notes": "D5 needs the case ID on the S/4 order and in #27 [to confirm D5 scope]."
+    },
+    {
+     "no": "130",
+     "step": "Finish the request: NSI / SPDE – New Services runs the move-in for the End Customer in the SCv2 move-in wizard (BPD-02 4.1). Demo – send the certification e-mail. Other variants – send the completion e-mail.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Move-in wizard; e-mail templates",
+     "notes": "D1 NSI rule: no turn-on order."
+    },
+    {
+     "no": "140",
+     "step": "Complete the case. Each week, compare the S/4 NSI close-date report with open cases to check that no closed NSI order is left without a move-in.",
+     "role": "Administrative Technician",
+     "system": "SCv2; S/4HANA",
+     "object": "Case status Completed; S/4 NSI close-date report",
+     "notes": "Reconciliation control."
+    }
+   ]
+  },
+  {
+   "id": "10.2.1",
+   "name": "New Service Installation (NSI)",
+   "sop_section": "A. New Service Installations (steps 1–24); NSI New Service Install Work Orders Visio (1.0–23.0)",
+   "description": "Full new service for an undeveloped lot: tap, service line, yoke, box and meter. Technical master data, installations, fee lines and the NSI order are created in S/4 by the New Service function. The order goes to Cityworks through #27.",
+   "fit": "Fit – configuration (SCv2) + S/4 back office",
+   "sap_object": "ZNSV / MF_NSV_NSI; CAA1 mashup; S/4 New Service function (TMD, fee lines, NSI order); interface #27",
+   "development": "— (D5 optional)",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Requestor gets the Field Installation Request (nnva.gov or Customer Service at 757-926-1000), signs it and e-mails it to WWNewService@. The channel creates a ZNSV case, category MF_NSV_NSI.",
+     "role": "Requestor / System",
+     "system": "SCv2",
+     "object": "E-mail channel → ZNSV case",
+     "notes": "Request Form 06-2023."
+    },
+    {
+     "no": "20",
+     "step": "Research the lot (S/4, WW GIS, jurisdiction GIS, AME, property records, tap sheets). Write the current condition as a case note.",
+     "role": "Engineering Specialist",
+     "system": "SCv2 + S/4HANA",
+     "object": "Case note",
+     "notes": "E.g. undeveloped lot, all new services needed."
+    },
+    {
+     "no": "30",
+     "step": "Complete the NSI fee sheet: requestor, service address, account holder, installation type, meter size, fee lines (meter, service, SDF, adjustment, relocation, abandonment, permit, pavement repair, VDOT, credit). Set the request purpose. Attach and send it with 'NSV – Fee sheet'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Case attachment; e-mail template",
+     "notes": "NSI fee sheet template 07-01-2024 stays a PDF. Site plan / easement flags noted on the case."
+    },
+    {
+     "no": "40",
+     "step": "Receive the signed fee sheet in the case. Set stage 'Fee accepted'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail thread; attachment",
+     "notes": ""
+    },
+    {
+     "no": "50",
+     "step": "Find or create the applicant. Find or create the End Customer and record it on the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Individual Customer / Account; End Customer party role [to confirm]",
+     "notes": "DQM checks the mailing address; a new-construction service address follows BPD-01 P146."
+    },
+    {
+     "no": "60",
+     "step": "Create the miscellaneous contract account for the applicant.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "CAA1 GUI mashup",
+     "notes": "Replaces the CRM Business Agreement 'Miscellaneous Billing Account'."
+    },
+    {
+     "no": "70",
+     "step": "Send the InvoiceCloud sheet with 'NSV – Payment link'. Stage 'Awaiting payment'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template",
+     "notes": "SOP step 13 sends the link before the TMD is created."
+    },
+    {
+     "no": "80",
+     "step": "Run the S/4 New Service function: End Customer, services (Yes / No), size, quantity, permit and street-repair quantity and total; confirm the total. It creates connection object, premise, water / sewer / solid-waste installations, device location, tap (IS-U connection), fee documents and the NSI order. Answer No to the cash desk pop-up.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "New Service function (Work Zone tile)",
+     "notes": "Remediated legacy program, S/4 programme scope [to confirm]; fallback ES55 / ES60 / ES65 / ES30 / IE01 / IW31 + FPE1."
+    },
+    {
+     "no": "90",
+     "step": "Record premise, tap, order and FI-CA document numbers on the case (or attach the TMD log). No paper screen print.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Case extension fields",
+     "notes": ""
+    },
+    {
+     "no": "100",
+     "step": "Confirm the payment in Financials > Payments (posted by Accounting from InvoiceCloud, or by Customer Service for a check).",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Contract Account > Financials > Payments",
+     "notes": "Wrong contract account in InvoiceCloud: Accounting transfers it (exception)."
+    },
+    {
+     "no": "110",
+     "step": "Release the NSI order with the case ID (if not released at creation). Interface #27 sends it to Cityworks. Send 'NSV – Payment received / next steps' with the NNWW Guidelines for New Service Installation. Stage 'In construction'.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA → Cityworks; SCv2",
+     "object": "NSI order; interface #27",
+     "notes": "Release after payment [to confirm]."
+    },
+    {
+     "no": "120",
+     "step": "Continue with closure and move-in (10.2.8).",
+     "role": "—",
+     "system": "—",
+     "object": "—",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "10.2.2",
+   "name": "System Development Fee (SDF) – meter set on an existing tap",
+   "sop_section": "B. System Development Fee (steps 1–65) and workflow page; SDF fee sheet template 05-2023",
+   "description": "The lot already has a service line. Only the yoke, box and meter are needed. The SDF is posted as a single fee per tap, the tap (IS-U connection) is updated, and a meter-set NSI order is created and released to Cityworks.",
+   "fit": "Fit – configuration (SCv2 Manual Posting) + S/4 standard",
+   "sap_object": "ZNSV / MF_NSV_SDF; Manual Posting (isu_c4c_v2_manual_posting); IE02 tap (IS-U connection); NSI order",
+   "development": "—",
+   "steps": [
+    {
+     "no": "10",
+     "step": "The request (e-mail or the City 'Payment of System Development Fees' form to WWNewService@) creates a ZNSV case, category MF_NSV_SDF.",
+     "role": "Requestor / System",
+     "system": "SCv2",
+     "object": "E-mail channel → ZNSV case",
+     "notes": ""
+    },
+    {
+     "no": "20",
+     "step": "Send the SDF fee sheet (up to 5 lots per sheet, meter size and fee per lot, SDF credit) and receive it signed. Stage 'Fee accepted'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Attachment; e-mail template",
+     "notes": "From the initiation flow (Visio 4.1–6.0); SOP section B itself starts at the tap search [to confirm]."
+    },
+    {
+     "no": "30",
+     "step": "Find the premise, device location and tap (IS-U connection) in the S/4 data environment. Record tap and device location on the case.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA; SCv2",
+     "object": "Data environment / IE03 (Work Zone tile); extension fields",
+     "notes": "Replaces the printed data-environment screen."
+    },
+    {
+     "no": "40",
+     "step": "Find or create the applicant and the miscellaneous contract account.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Customer create; CAA1 mashup",
+     "notes": ""
+    },
+    {
+     "no": "50",
+     "step": "Post the SDF per tap: Contract Account > Financials > Create > Manual Posting, transaction 'NSI-SDF', amount from the schedule by meter size. Note text: payer, address, tap number.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4 FI-CA",
+     "object": "Manual Posting",
+     "notes": "E.g. 2,520.00 for a 5/8-inch meter. Replaces CRM Post Charge (charge category NC NSI-SDF Fee) and the Finance Dashboard document note."
+    },
+    {
+     "no": "60",
+     "step": "Send the InvoiceCloud link and confirm the payment in Financials > Payments.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template; Payments view",
+     "notes": "Not in the SOP B text; same as the initiation flow [to confirm]."
+    },
+    {
+     "no": "70",
+     "step": "Update the tap (IS-U connection): project number (active project) or individual agreement number for the fiscal year (closed project, e.g. 25I0001), SDC paid date, SDC paid amount and SDC status.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "IE02 equipment classification (Work Zone tile)",
+     "notes": "First two digits follow the fiscal year."
+    },
+    {
+     "no": "80",
+     "step": "Create the NSI order (meter set): planning plant 1001, jurisdiction, Operations work center, applicant BP, basic start and finish dates, device location, tap (IS-U connection), installation type (standard text key) and its long text, partners NewService Applicant and NewService Customer, Enhancement tab contract account, requested by and phone, ZNSV case ID. Check the customer and object addresses.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "NSI order (remediated 'Create NSI Order' or IW31) [to confirm]",
+     "notes": ""
+    },
+    {
+     "no": "90",
+     "step": "Release the order. Interface #27 sends it to Cityworks. Record the order number and send 'NSV – Payment received / next steps'.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA → Cityworks; SCv2",
+     "object": "Interface #27; case field",
+     "notes": "Today SOP B releases right after creation, with no payment check. Gate after payment [to confirm]."
+    },
+    {
+     "no": "100",
+     "step": "Continue with closure and move-in (10.2.8).",
+     "role": "—",
+     "system": "—",
+     "object": "—",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "10.2.3",
+   "name": "Service adjustment (service moved less than 5 feet)",
+   "sop_section": "C. Service Adjustments (steps 1–21) and workflow page",
+   "description": "A customer asks to move an existing service less than 5 feet. The fee is set by service size and posted as a single fee. The adjustment work goes to Distribution. A move of more than 5 feet is a relocation and follows 10.2.1 with purpose REL ('Create New Service' is also used for relocations).",
+   "fit": "Fit – configuration (SCv2 Manual Posting) + S/4 order + process change",
+   "sap_object": "ZNSV / MF_NSV_ADJ; Manual Posting; S/4 adjustment order; interface #27",
+   "development": "—",
+   "steps": [
+    {
+     "no": "10",
+     "step": "The phone call or e-mail creates a ZNSV case, category MF_NSV_ADJ. The Field Installation Request is attached.",
+     "role": "Requestor / CSR / System",
+     "system": "SCv2",
+     "object": "ZNSV case",
+     "notes": ""
+    },
+    {
+     "no": "20",
+     "step": "Research the request and complete the fee form ('Adjustment of Service' line on the NSI fee sheet, by service size).",
+     "role": "Engineering Specialist",
+     "system": "SCv2",
+     "object": "Case note; attachment",
+     "notes": ""
+    },
+    {
+     "no": "30",
+     "step": "Send the fee sheet with the template and receive it signed.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template; attachment",
+     "notes": ""
+    },
+    {
+     "no": "40",
+     "step": "Find or create the applicant and the miscellaneous contract account.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Customer create; CAA1 mashup",
+     "notes": ""
+    },
+    {
+     "no": "50",
+     "step": "Send the InvoiceCloud link with the template.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template",
+     "notes": ""
+    },
+    {
+     "no": "60",
+     "step": "Post the adjustment fee with Manual Posting (transaction 'Adjustment of service'). Check it in Financial Documents.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4 FI-CA",
+     "object": "Manual Posting; Financial Documents",
+     "notes": "Replaces custom ZFPE1M and the FLP9 check."
+    },
+    {
+     "no": "70",
+     "step": "Confirm the payment in Financials > Payments.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Payments view",
+     "notes": ""
+    },
+    {
+     "no": "80",
+     "step": "If the workflow requires an active account to be closed, create a ZMOV sub-case to the CSC queue (BPD-02 4.2).",
+     "role": "Administrative Technician / CSR",
+     "system": "SCv2",
+     "object": "Sub-case ZNSV → ZMOV",
+     "notes": "Why the account is closed for an adjustment [to confirm]."
+    },
+    {
+     "no": "90",
+     "step": "Send the work to Distribution: S/4 adjustment order with the case ID through #27, or an e-mail from the case to Distribution [to confirm path]. Record the order number.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA → Cityworks; SCv2",
+     "object": "NSI / adjustment order or case e-mail",
+     "notes": "The SOP does not say how the request reaches Distribution."
+    },
+    {
+     "no": "100",
+     "step": "Distribution completes the adjustment and closes the work order. Interface #18 updates S/4 if the order came from S/4.",
+     "role": "Distribution Services",
+     "system": "Cityworks → S/4HANA",
+     "object": "Cityworks work order; interface #18",
+     "notes": ""
+    },
+    {
+     "no": "110",
+     "step": "New Services sees the closure (close-date report, Distribution reply on the case, or D5 if agreed). Send the completion e-mail and complete the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "10.2.4",
+   "name": "Demo disconnect – water service disconnection before demolition",
+   "sop_section": "D. Demo Disconnects (steps 1–24); Demolition Request current-state Visio (1.0–16.0); 18 Demo Process",
+   "description": "A requestor asks NNWW to sever the water service before a building is demolished. The account at the premise must be closed first and the $150 fee paid. Distribution Administration creates the Cityworks sever work order and Distribution severs the service. The requestor gets a certification e-mail.",
+   "fit": "Workaround / process change with configuration; one rule entry in existing D1",
+   "sap_object": "ZNSV / MF_NSV_DEMO; sub-case ZMOV; move-out wizard; Manual Posting; case e-mail thread; Cityworks work order; S/4 premise note",
+   "development": "D1 (rule entry)",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Requestor completes the City form 'Water Service Disconnection Prior to Building Demolition' (owner, proposed use, leave service for future use, typed-name e-signature). It is routed to wwdemosvc@nnva.gov, and the channel creates a ZNSV case, category MF_NSV_DEMO. Phone or direct e-mail requests: send the application from the Library with a template.",
+     "role": "Requestor / Administrative Technician / System",
+     "system": "SCv2",
+     "object": "E-mail channel → ZNSV case; Library attachment (Demo Request Fillable 11-15-2024)",
+     "notes": ""
+    },
+    {
+     "no": "20",
+     "step": "Check that the 'Requestor information' and 'Property address' sections are complete. If not, ask the requestor from the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template",
+     "notes": ""
+    },
+    {
+     "no": "30",
+     "step": "Search the premise in the Customer Hub. Check active contracts and owner allocation. Record account active / date inactive, device location, service size and type, meter number, BP and CA on the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Premise view; case fields / note",
+     "notes": "Fills the 'Waterworks use only' part of the form. Meaning of '5YR inactive' [to confirm]."
+    },
+    {
+     "no": "40",
+     "step": "If an account is active, create a ZMOV sub-case to the CSC queue. The CSR runs the move-out wizard as a guided move-out (the SCv2 guided move-out has no reason field: the demolition reason is kept on the case category and note) and the demolition date. D1 creates no turn-off order. The requestor does not have to call.",
+     "role": "Administrative Technician / CSR",
+     "system": "SCv2 → S/4HANA",
+     "object": "Sub-case; move-out wizard (BPD-02 4.2); D1",
+     "notes": "A portal move-out by the customer also closes the account. Owner allocation end for demolition [to confirm]."
+    },
+    {
+     "no": "50",
+     "step": "Find or create the requestor and the miscellaneous contract account.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Customer create; CAA1 mashup",
+     "notes": ""
+    },
+    {
+     "no": "60",
+     "step": "Send the InvoiceCloud-DEMO sheet with the template. Post the demo fee ($150) with Manual Posting.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4 FI-CA",
+     "object": "E-mail template; Manual Posting",
+     "notes": "The Visio posts the charge after payment arrives; the SOP posts it first. Post before payment so the payment clears an open item [to confirm]."
+    },
+    {
+     "no": "70",
+     "step": "Confirm the payment in Financials > Payments. Set stage 'Paid'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Payments view",
+     "notes": ""
+    },
+    {
+     "no": "80",
+     "step": "Add the premise note in S/4. Send the completed form from the case to Distribution Administration with the template 'NSV – Demo sever request' (case ID in the subject).",
+     "role": "Administrative Technician",
+     "system": "S/4HANA; SCv2",
+     "object": "Premise note; e-mail template",
+     "notes": "Replaces the spreadsheet and e-mails to named staff."
+    },
+    {
+     "no": "90",
+     "step": "Distribution Administration creates the Cityworks sever work order with the case ID. Distribution severs the service and records meter present, meter number, pipe type verified, service re-use, pressure test result and action. Distribution Administration closes the work order and replies to the case e-mail.",
+     "role": "Distribution Administration / Distribution Services",
+     "system": "Cityworks; SCv2",
+     "object": "Cityworks work order; case e-mail thread",
+     "notes": "Reply to wwdemosvc@ threads into the case."
+    },
+    {
+     "no": "100",
+     "step": "S/4 back office removes the device, ends or flags the installations and sets the premise status; Metering removes the AMI endpoint (BPD-06).",
+     "role": "Back office / Metering & AMI",
+     "system": "S/4HANA",
+     "object": "Device removal; installation / premise status",
+     "notes": "Exact S/4 steps after severing and vacancy code [to confirm]."
+    },
+    {
+     "no": "110",
+     "step": "Send the 'Demolition disconnect certification' e-mail to the requestor, record the date letter sent and complete the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template; case field",
+     "notes": "S/4 letter (D3) only if a formal letter is required [to confirm]."
+    }
+   ]
+  },
+  {
+   "id": "10.2.5",
+   "name": "Hydrant field (flow) test charge",
+   "sop_section": "E. Hydrant Field Test (steps 1–19) and workflow page",
+   "description": "A requestor asks the Strategic Governance Senior Engineer for a hydrant flow test. The engineer asks New Services to charge the requestor. New Services charges and confirms payment. Strategic Governance then performs the test.",
+   "fit": "Fit – configuration",
+   "sap_object": "ZNSV / MF_NSV_FLOWTEST; Manual Posting; e-mail template",
+   "development": "—",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Requestor asks the Strategic Governance Senior Engineer for a hydrant field test.",
+     "role": "Requestor",
+     "system": "E-mail / phone",
+     "object": "—",
+     "notes": ""
+    },
+    {
+     "no": "20",
+     "step": "The engineer e-mails WWNewService@ asking New Services to charge the requestor. The channel creates a ZNSV case, category MF_NSV_FLOWTEST. Set the requestor as Account and add the engineer as internal contact.",
+     "role": "Strategic Governance Engineer / System / Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail channel → ZNSV case",
+     "notes": "Strategic Governance does not need SCv2 access."
+    },
+    {
+     "no": "30",
+     "step": "Find or create the requestor and the miscellaneous contract account.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Customer create; CAA1 mashup",
+     "notes": ""
+    },
+    {
+     "no": "40",
+     "step": "Send the hydrant field test InvoiceCloud sheet with the template.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template",
+     "notes": ""
+    },
+    {
+     "no": "50",
+     "step": "Post the flow-test fee with Manual Posting (fixed transaction and amount).",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4 FI-CA",
+     "object": "Manual Posting",
+     "notes": "Amount [to confirm]."
+    },
+    {
+     "no": "60",
+     "step": "Confirm the payment and set stage 'Paid'.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Payments view",
+     "notes": ""
+    },
+    {
+     "no": "70",
+     "step": "Send 'NSV – Flow test fee paid' from the case to the engineer.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template",
+     "notes": "Workflow lane 'Confirm payment received'."
+    },
+    {
+     "no": "80",
+     "step": "The engineer schedules and performs the test and sends the result. New Services completes the case when the engineer confirms.",
+     "role": "Strategic Governance Engineer / Administrative Technician",
+     "system": "Outside SCv2; SCv2",
+     "object": "Case e-mail thread",
+     "notes": "Not described in the SOP [to confirm]. D3 Flow Test letter only if part of this process."
+    }
+   ]
+  },
+  {
+   "id": "10.2.6",
+   "name": "Updating tap information (lot and address)",
+   "sop_section": "F. Updating Taps (steps 1–11)",
+   "description": "Taps in subdivisions are first set up against lot numbers. When addresses are assigned, New Services updates the connection object in S/4. This is back-office S/4 work; SCv2 only shows the replicated premise.",
+   "fit": "Fit – S/4 standard (from Work Zone)",
+   "sap_object": "IS-U connection object change (ES56); premise replication",
+   "development": "—",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Check whether the tap needs an update (address missing) or only a release (address and tap size present). If only a release, go to 10.2.7.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "Data environment (Work Zone tile)",
+     "notes": "Trigger: locality address list, developer request or NSI research [to confirm]."
+    },
+    {
+     "no": "20",
+     "step": "Search the premise by subdivision name in capitals and select the lot and street.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "Premise search",
+     "notes": "E.g. LOT 280 STANFORD LN (NN)."
+    },
+    {
+     "no": "30",
+     "step": "From the data environment, change the connection object. Verify subdivision, street and lot. Enter the house number or lot number against the S/4 regional structure. Save.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "ES56 connection object",
+     "notes": "SAP DQM in SCv2 does not check connection-object addresses (BPD-01 P146)."
+    },
+    {
+     "no": "40",
+     "step": "If the tap size is missing, update the tap (IS-U connection).",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "IE02",
+     "notes": "Not in SOP F; needed by the release check in G [to confirm]."
+    },
+    {
+     "no": "50",
+     "step": "The updated premise address replicates to SCv2 and shows in the Customer Hub.",
+     "role": "System",
+     "system": "S/4HANA → SCv2",
+     "object": "Premise replication",
+     "notes": ""
+    },
+    {
+     "no": "60",
+     "step": "If the update belongs to an open ZNSV case, add a case note.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Case note",
+     "notes": "GIS update through interface #29 [to confirm]."
+    }
+   ]
+  },
+  {
+   "id": "10.2.7",
+   "name": "Releasing taps",
+   "sop_section": "G. Releasing Taps (steps 1–4)",
+   "description": "When address and tap size are verified, New Services releases the tap orders in S/4. The standard S/4 order list and release replace the CRM Service Order Dashboard.",
+   "fit": "Fit – S/4 standard (from Work Zone)",
+   "sap_object": "PM order list and release (IW38 / IW32)",
+   "development": "—",
+   "steps": [
+    {
+     "no": "10",
+     "step": "Verify that each tap has an address and a tap size in S/4.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "Data environment / IE03",
+     "notes": "Release is blocked without both."
+    },
+    {
+     "no": "20",
+     "step": "Open the order list. Select completed and historical orders, enter the tap numbers and the period from 07/01/2007. Execute.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "IW38 / IW32 (Work Zone tile)",
+     "notes": "Saved variant; check if the dashboard used a custom report [to confirm]."
+    },
+    {
+     "no": "30",
+     "step": "Select the tap orders to release (multi-select) and release them.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA",
+     "object": "Order release",
+     "notes": ""
+    },
+    {
+     "no": "40",
+     "step": "Released orders are picked up by interface #27 as today.",
+     "role": "System",
+     "system": "S/4HANA → Cityworks",
+     "object": "Interface #27",
+     "notes": "What 'release' triggers downstream [to confirm]."
+    },
+    {
+     "no": "50",
+     "step": "If a developer ZNSV case exists, note the released taps on the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Case note",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "10.2.8",
+   "name": "NSI work order closure, NSI report and move-in",
+   "sop_section": "H. New Service Installation Report & Move-in Workflows (steps 1–28); NSI Work Order Closure Visio; Closing an NSI Work Order",
+   "description": "Distribution closes the NSI work order in Cityworks. S/4 receives the installation through #18. New Services finds the closed order (S/4 NSI close-date report, or D5 if agreed), sets the case to 'Installed – ready for move-in', and moves in the End Customer with the standard move-in wizard, with no turn-on order.",
+   "fit": "Utilities add-on standard + S/4 report + existing development D1; D5 optional",
+   "sap_object": "Interface #18; NSI close-date report; move-in wizard (isu_c4c_v2_move); D1 BRFplus rule",
+   "development": "D1; D5 only if agreed; G13 contingent (sewer / solid-waste installations in the wizard)",
+   "steps": [
+    {
+     "no": "10",
+     "step": "In Cityworks, check all work and the parts from the SAP material list. Add the pick ticket number and truck location as a comment. Close the work order.",
+     "role": "Distribution Services",
+     "system": "Cityworks",
+     "object": "Cityworks 'DIS Install' work order",
+     "notes": ""
+    },
+    {
+     "no": "20",
+     "step": "Interface #18 posts the device installation, the installation read and tap data in S/4.",
+     "role": "System",
+     "system": "Cityworks → S/4HANA",
+     "object": "Interface #18",
+     "notes": "Integration monitoring alerts on failure. Today closure also creates a move-in work item in SAP."
+    },
+    {
+     "no": "30",
+     "step": "Check the result in S/4 (EC20 / IE03) when monitoring shows an error, or as a sample check.",
+     "role": "Distribution Services",
+     "system": "S/4HANA",
+     "object": "EC20 / IE03",
+     "notes": "Replaces the fixed 15-minute wait and check."
+    },
+    {
+     "no": "40",
+     "step": "Each day, run the S/4 NSI close-date report ('NSI Order Close date in CW'). For each closed order, open the ZNSV case and set stage 'Installed – ready for move-in'. If D5 is agreed, D5 sets the stage and this step becomes a check.",
+     "role": "Administrative Technician / System",
+     "system": "S/4HANA; SCv2",
+     "object": "NSI close-date report (Work Zone tile); case stage; D5 (optional)",
+     "notes": "Replaces the Excel export. D5 needs the case ID on the S/4 order and in #27."
+    },
+    {
+     "no": "50",
+     "step": "Notify Metering & AMI with premise and device to program the AMI meter (autoflow notification on the stage, or case e-mail to WWmtr). Metering confirms on the case.",
+     "role": "Administrative Technician / System / Metering & AMI",
+     "system": "SCv2",
+     "object": "Autoflow notification / e-mail template",
+     "notes": "Replaces the untracked e-mail to WWmtr."
+    },
+    {
+     "no": "60",
+     "step": "Open the End Customer and the premise from the case. Check the installation read and any usage since installation in the meter-reading view.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Premise / meter reading view",
+     "notes": "Replaces the order Partner / Enhancement tabs and ES62 / MR results."
+    },
+    {
+     "no": "70",
+     "step": "Run the move-in wizard (BPD-02 4.1): move-in date = installation date [to confirm]; select the water, sewer and solid-waste installations; choose the real rate category; create the contract account; mailing address (DQM); advance fee / deposit by rule; dry-run; submit.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Move-in wizard",
+     "notes": "UNAS_MON is never the final rate [to confirm]. Sewer / solid waste depends on G13."
+    },
+    {
+     "no": "80",
+     "step": "D1 applies the NSI rule: no turn-on order, no vacancy rule, installation read = move-in read.",
+     "role": "System",
+     "system": "S/4HANA",
+     "object": "D1 BRFplus rule entry",
+     "notes": "Replaces the CRM NSI pop-up. No replication check needed."
+    },
+    {
+     "no": "90",
+     "step": "Add the SWC note on the case (and in S/4 if billing needs it). Send 'NSV – Service active' and complete the case.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "Case note; e-mail template",
+     "notes": "Meaning of the SWC note [to confirm]."
+    }
+   ]
+  },
+  {
+   "id": "10.2.9",
+   "name": "2-inch sprinkler with detector check (SPDE)",
+   "sop_section": "I. 2\" Sprinkler with Detector Check (steps 1–11) and workflow page",
+   "description": "A fire-sprinkler service with a 2-inch detector check. The SOP shows only the BP / contract account and the 'Create New Service' run, which creates the TMD and the sprinkler work order. Intake, fee and payment follow the NSI pattern [to confirm]. The move-in follows 10.2.8.",
+   "fit": "Fit – configuration (SCv2) + S/4 back office",
+   "sap_object": "ZNSV / MF_NSV_SPDE; CAA1 mashup; S/4 New Service function; NSI order; interface #27",
+   "development": "—",
+   "steps": [
+    {
+     "no": "10",
+     "step": "The request to WWNewService@ creates a ZNSV case, category MF_NSV_SPDE. The Field Installation Request is attached.",
+     "role": "Requestor / System",
+     "system": "SCv2",
+     "object": "ZNSV case",
+     "notes": ""
+    },
+    {
+     "no": "20",
+     "step": "Research the site, send the fee sheet (SPDE installation type, 2-inch size) and receive it signed.",
+     "role": "Engineering Specialist / Administrative Technician",
+     "system": "SCv2",
+     "object": "Case note; attachment; e-mail template",
+     "notes": "Not in SOP section I; NSI pattern [to confirm]."
+    },
+    {
+     "no": "30",
+     "step": "Find or create the applicant and the End Customer. Create the miscellaneous contract account.",
+     "role": "Administrative Technician",
+     "system": "SCv2 → S/4HANA",
+     "object": "Customer create; End Customer party role; CAA1 mashup",
+     "notes": ""
+    },
+    {
+     "no": "40",
+     "step": "Run the S/4 New Service function with the SPDE installation type. It creates the TMD, installations and the 2-inch sprinkler work order. Record TMD, order and fee document numbers on the case.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA; SCv2",
+     "object": "New Service function; extension fields",
+     "notes": "Replaces the Word screen capture."
+    },
+    {
+     "no": "50",
+     "step": "Send the InvoiceCloud link and confirm the payment.",
+     "role": "Administrative Technician",
+     "system": "SCv2",
+     "object": "E-mail template; Payments view",
+     "notes": "[to confirm]"
+    },
+    {
+     "no": "60",
+     "step": "Release the order. Interface #27 sends it to Cityworks.",
+     "role": "Administrative Technician",
+     "system": "S/4HANA → Cityworks",
+     "object": "NSI order",
+     "notes": ""
+    },
+    {
+     "no": "70",
+     "step": "Closure and move-in follow 10.2.8.",
+     "role": "—",
+     "system": "—",
+     "object": "—",
+     "notes": "Cross-Connection Control follow-up for the detector check is not in the SOP [to confirm]."
+    }
+   ]
+  }
+ ],
+ "case_and_order_design": [
+  [
+   "Case type",
+   "ZNSV New service (schema ZF; service levels SL-STD / SL-FLD; team Engineering / New Service). Moves from BPD-06 to BPD-10."
+  ],
+  [
+   "Case categories (Metering & Field > MF_NSV)",
+   "New: MF_NSV_NSI, MF_NSV_SDF, MF_NSV_ADJ, MF_NSV_DEMO, MF_NSV_FLOWTEST, MF_NSV_SPDE. Existing: MF_NSV_HYDRANT (hydrant meter rental, Config Guide T238R4) – not in the SOP [to confirm in BPD-10]."
+  ],
+  [
+   "Request purpose (code-list extension field)",
+   "INFO information only, IRR irrigation meter, REL relocation, ADJ adjustment, REPL replacement – replaces the R-drive file-name suffix."
+  ],
+  [
+   "Jurisdiction (code-list extension field)",
+   "Jurisdiction of the service address – replaces the R-drive year / jurisdiction folder; needed on the InvoiceCloud sheet and the NSI order."
+  ],
+  [
+   "New service stage (code-list extension field)",
+   "Received, Researching, Fee sent, Fee accepted, Awaiting payment, Paid, In construction, Installed – ready for move-in, Moved in / Certified / Completed. Case status stays on the shared Z dictionary (Z7 Customer Action while waiting for signature or payment)."
+  ],
+  [
+   "Parties",
+   "Account = applicant / payer. End Customer (future account holder): new custom party role (e.g. Z05 'New Service Customer', configuration, excluded from service-order copy) or an extension field with the BP number [to confirm; Config Guide asks to keep custom roles minimal; ZNSV today allows only Z04 Contractor / Plumber]. Internal contact for the Strategic Governance engineer or Distribution contact."
+  ],
+  [
+   "Extension fields",
+   "Existing: contract account, premise ID, S/4 order no. (Config Guide T194R2). New (configuration): tap / equipment no., device location, FI-CA fee document no., fee sheet date, site plan required, easement required, date certification sent."
+  ],
+  [
+   "Form",
+   "ZNN_FRM_NSV (candidate, Config Guide T257R4): meter size, quantity, installation type, permit and street-repair items. Optional – the signed fee sheet stays the legal record."
+  ],
+  [
+   "E-mail channels",
+   "WWNewService@nnva.gov → ZNSV (Config Guide T77R6 changed from optional to required); wwdemosvc@nnva.gov → ZNSV / MF_NSV_DEMO (new row). Both routed to Engineering / New Service. Replies from Distribution Administration and Strategic Governance thread into the case."
+  ],
+  [
+   "E-mail templates and Library",
+   "NSV – Fee sheet; NSV – Payment link (NSI, DEMO, hydrant field test variants); NSV – Payment confirmation to Accounting (until InvoiceCloud reaches FI-CA directly); NSV – Payment received / next steps; NSV – Demo sever request (to Distribution Administration); NSV – Flow test fee paid (to engineer); NSV – Meter programming (to WWmtr); NSV – Service active; NSV – Demolition certification; NSV – Demo application. Library: Field Installation Request 06-2023, demo application 11-15-2024, NSI guidelines, fee-sheet templates, InvoiceCloud sheets."
+  ],
+  [
+   "Sub-case",
+   "ZNSV → ZMOV sub-case to the CSC queue for a demolition or adjustment move-out (BPD-02 4.2)."
+  ],
+  [
+   "Fee sheet",
+   "Stays a PDF filled from the NNWW fee schedule (NSI template 07-01-2024, SDF template 05-2023 with up to 5 lots). Attached to the case. Accepted by the requestor's signature. No SCv2 service quote (MSQ1 stays Phase 2, Config Guide P894)."
+  ],
+  [
+   "Contract account",
+   "Stand-alone FI-CA contract account, category Miscellaneous, created with the CAA1 GUI mashup (BPD-01 3.3)."
+  ],
+  [
+   "Manual posting",
+   "Utilities add-on Create Manual Posting for role Z_NEW_SERVICE, restricted to New Services main / sub-transactions (SDF, adjustment, demo, flow test); exempt from BPD-04 6.5 approval limits; credits need approval. Requires the Contract Account Financials section in the Z_NEW_SERVICE page layout (PL_SPECIALIST hides financial sections today, Config Guide T20R4C3P0) – configuration change; alternative: post in S/4 FPE1 from Work Zone [to confirm]."
+  ],
+  [
+   "SCv2 service order types",
+   "None for new services. ZNC 'New connection (chargeable)' is removed from the BPD-06 order catalogue. ZHY hydrant meter stays a BPD-06 order code used from a MF_NSV_HYDRANT case."
+  ],
+  [
+   "S/4 order types",
+   "NSI order = current NNWW NSI PM order (planning plant 1001, jurisdiction, Operations work center, standard-text installation types, partners NewService Applicant / NewService Customer, Enhancement tab contract account / requested by / phone) [to confirm type]; case ID in a header field [to confirm]; adjustment path [to confirm]; demolition sever = Cityworks work order created by Distribution Administration (no S/4 order today); tap orders released in IW38."
+  ],
+  [
+   "S/4 technical master data",
+   "New Service function (remediated legacy 'Create New Service', S/4 programme) creates connection object, premise, WATR / SEWR / SOLW installations, device location, the tap as standard IS-U connection (PM equipment category A 'Connection') and fee lines; tap classification holds project / individual agreement number and SDC paid date, amount, status."
+  ],
+  [
+   "Cityworks link",
+   "S/4 → Cityworks NSI work order (#27, scheduled pick-up of released orders); Cityworks → S/4 NSI detail update (#18); New Service (#22); GIS NSI updates (#29) [to confirm]; closure → case through D5 only if D5 is agreed (Track 3)."
+  ],
+  [
+   "SAP Build Work Zone tiles (Z_NEW_SERVICE)",
+   "New Service function, NSI order create / release, IS-U data environment, IE02 / IE03, ES56, IW38 order list, NSI close-date report, FPE1 (if chosen). Replace the CRM Tech Master Data, Service Order and Finance dashboards."
+  ],
+  [
+   "Role",
+   "Z_NEW_SERVICE (PL_SPECIALIST layout, adjusted): ZNSV cases, customer create, CA mashup, Financials read and restricted Manual Posting, move-in wizard for NSI move-ins [to confirm]."
+  ],
+  [
+   "Case phases (optional)",
+   "ZNSV case type phases and steps in the case designer (Intake, Fee, Payment, Construction, Move-in). If NNWW confirms the payment gate, the step 'Release NSI order' gets a precondition on stage 'Paid', so the phase cannot be completed before payment. The release itself stays in S/4."
+  ],
+  [
+   "Main case and sub-cases",
+   "ZNSV case type Relationship Settings: completion rule for the main case and its ZMOV sub-case (demolition or adjustment move-out)."
+  ]
+ ],
+ "fees": [
+  [
+   "Meter fee (by meter size)",
+   "When the NSI fee sheet is accepted",
+   "Fee line posted by the S/4 New Service function on the miscellaneous contract account (main / sub-transaction [to confirm])",
+   "InvoiceCloud 'Waterworks Miscellaneous Fees – Tap Fees (New Service)', or check at the S/4 cash desk"
+  ],
+  [
+   "Service (tap) fee",
+   "At NSI fee-sheet acceptance",
+   "New Service function fee line on the miscellaneous contract account",
+   "InvoiceCloud or check"
+  ],
+  [
+   "System Development Fee (SDF, by meter size – e.g. 2,520.00 for 5/8-inch)",
+   "At NSI or SDF fee-sheet acceptance",
+   "NSI: New Service function fee line. SDF only: SCv2 Manual Posting per tap, transaction NSI-SDF (today charge category NC NSI-SDF Fee), tap number in the note",
+   "InvoiceCloud or check"
+  ],
+  [
+   "Adjustment of service (less than 5 feet, by service size)",
+   "At fee-sheet acceptance",
+   "SCv2 Manual Posting, adjustment transaction (replaces custom ZFPE1M)",
+   "InvoiceCloud or check"
+  ],
+  [
+   "Relocation of service (more than 5 feet)",
+   "At fee-sheet acceptance",
+   "New Service function fee line (purpose REL)",
+   "InvoiceCloud or check"
+  ],
+  [
+   "Existing line abandonment fee",
+   "With relocation or replacement",
+   "New Service function fee line or Manual Posting",
+   "InvoiceCloud or check"
+  ],
+  [
+   "Permit fee (quantity and total from the fee sheet)",
+   "At fee-sheet acceptance",
+   "New Service function fee line (quantity and total entered by hand)",
+   "InvoiceCloud or check"
+  ],
+  [
+   "Estimated pavement repair costs / VDOT pavement repair fee",
+   "At fee-sheet acceptance",
+   "New Service function fee line; true-up after work [to confirm]",
+   "InvoiceCloud or check"
+  ],
+  [
+   "Credit line on the NSI fee sheet / SDF credit",
+   "Only when approved",
+   "Credit transaction with case approval (BPD-04 6.5)",
+   "Reduces the open item"
+  ],
+  [
+   "Demo disconnect fee ($150.00, Newport News City Code Chapter 42, as printed on the application)",
+   "After the form is complete and the account is closed",
+   "SCv2 Manual Posting, demo transaction",
+   "InvoiceCloud-DEMO sheet or check"
+  ],
+  [
+   "Hydrant field (flow) test fee [amount to confirm]",
+   "When Strategic Governance asks New Services to charge the requestor",
+   "SCv2 Manual Posting, flow-test transaction",
+   "InvoiceCloud hydrant field test sheet or check"
+  ],
+  [
+   "InvoiceCloud convenience fee (95 cents check / bank transfer; 2.95% card)",
+   "At payment",
+   "Not posted in FI-CA; kept by InvoiceCloud [to confirm]",
+   "InvoiceCloud"
+  ],
+  [
+   "Advance fee / security deposit for the End Customer",
+   "At NSI move-in",
+   "Move-in wizard by BPD-02 / BPD-05 rules on the new customer contract account",
+   "Regular bill and payment channels"
+  ]
+ ],
+ "business_rules": [
+  "Every new service, SDF, adjustment, demo disconnect, flow test and SPDE request is a ZNSV case. The R-drive and Outlook are no longer the record.",
+  "Staff forward requests that reach their own mailbox to WWNewService@ or wwdemosvc@ so a case is created.",
+  "NSI fee sheet for undeveloped lots. SDF fee sheet for lots with an installed service line that need only yoke, box and meter.",
+  "Fees come only from the published fee schedule by installation type, service size and meter size. NSI fees are valid 30 days from the fee sheet date; after 30 days a new fee sheet is issued.",
+  "The requestor accepts the fees by signing the fee sheet (or typing the name on the demo application) and is asked to pay within 14 days. No internal approval is needed for scheduled fees.",
+  "New Services fees are charged up front on a miscellaneous contract account. They are not added to a service order and are not billed again on completion (exception to BPD-06 rule P179).",
+  "Credits, waivers and fee deviations need case approval under BPD-04 6.5.",
+  "The NSI, SDF, adjustment or sever work is released to the field only when the fees are fully paid [to confirm – the InvoiceCloud e-mail says so; SOP section B releases right after creation].",
+  "If the fee sheet marks 'Site plan required' or 'Easement required', the document is attached to the case before the order is released [to confirm].",
+  "Applicant (payer) and End Customer (future account holder) are both recorded. The move-in is always for the End Customer.",
+  "The ZNSV case ID is entered on every S/4 order and Cityworks work order created for the case.",
+  "Demo disconnect: the premise must have no active contract before the sever request goes to Distribution Administration. An active account is moved out through a ZMOV sub-case as a guided move-out (the SCv2 guided move-out has no reason field: the demolition reason is kept on the case category and note) (or by the customer in the portal).",
+  "Demo disconnect: D1 creates no turn-off order when Distribution severs the service.",
+  "NSI move-in: move-in date = installation date (Cityworks actual finish) [to confirm]; installation read = move-in read; no turn-on order and no vacancy rule.",
+  "NSI move-in: the real rate category must be chosen. UNAS_MON is never a final rate category [to confirm].",
+  "A tap is released only when its address and tap size are verified in S/4.",
+  "Tap equipment carries the project number while the project is active, and the individual agreement number for the fiscal year (yyI####) when it is closed.",
+  "Technical master data, tap data and orders are maintained only in S/4. SCv2 shows the replicated premise.",
+  "Card data is never entered in SCv2. Card payments run only in InvoiceCloud.",
+  "The NSI move-in is back-dated to the Cityworks install date. The global move Date Threshold (Utilities add-on Move Processes > General) must cover the usual delay between installation and move-in, because it applies to all move users.",
+  "The add-on has no setting to filter the rate category list in the move-in Service step. New Services selects the real rate category by hand; the SOP check and the S/4 fallback report control the default (for example UNAS_MON). A hard block would need the S/4 move enhancement spot ES_ISU_C4C_MOVE and is not proposed.",
+  "If a lot split moves premises to a new connection object, the standard S/4 function 'Change allocation of premise / connection object and device location' is used; master data is not cancelled and re-created."
+ ],
+ "legal": [
+  "Newport News City Code Chapter 42 – $150.00 fee for water service disconnection before building demolition (printed on the application form 11-15-2024) [to confirm section and that the amount is current].",
+  "NNWW published fee schedule for new taps, meters, SDF, adjustments and relocations (fee-sheet templates 07-01-2024 and 05-2023) – amounts must match the adopted schedule [to confirm ordinance reference].",
+  "VDOT and locality permit and pavement-repair requirements for work in the right of way [to confirm].",
+  "Electronic signature by typed name on the demo application and signature on the fee sheets as acceptance of fees [to confirm acceptance under Virginia UETA with Legal].",
+  "PCI DSS – no card data in SCv2; card payments only in InvoiceCloud.",
+  "Privacy – the NSI and SDF fee sheets hold the account holder's Federal Tax ID. Keep it only in the attached fee sheet with restricted access, never in notes or fields [to confirm].",
+  "Records retention – fee sheets, signed acceptances and demolition certifications follow the City records retention schedule [to confirm schedule]."
+ ],
+ "controls": [
+  {
+   "control": "Signed fee sheet before payment link",
+   "type": "Preventive",
+   "description": "The technician sets stage 'Fee accepted' only with a signed fee-sheet attachment; stage 'Awaiting payment' needs a fee sheet date (mandatory field by stage, configuration) [to confirm]."
+  },
+  {
+   "control": "Restricted fee transactions",
+   "type": "Preventive",
+   "description": "Z_NEW_SERVICE can post only the New Services main / sub-transactions with Manual Posting. Other transactions and credits follow BPD-04 approvals."
+  },
+  {
+   "control": "Segregation of fee and payment",
+   "type": "Preventive",
+   "description": "New Services posts charges. Accounting and Customer Service post payments in FI-CA. New Services has read-only access to payments."
+  },
+  {
+   "control": "Payment before release",
+   "type": "Preventive",
+   "description": "The technician releases the NSI order or sends the sever request only when the miscellaneous contract account has no open fee item [to confirm]."
+  },
+  {
+   "control": "Active contract check for demolition",
+   "type": "Preventive",
+   "description": "The sever request is not sent while the premise has an active contract. The ZMOV sub-case must be completed first."
+  },
+  {
+   "control": "Tap release check",
+   "type": "Preventive",
+   "description": "A tap is released only with a verified address and tap size in S/4."
+  },
+  {
+   "control": "Duplicate request check",
+   "type": "Preventive",
+   "description": "Before creating a case the technician searches open ZNSV cases by address / premise. One case per service address and request."
+  },
+  {
+   "control": "InvoiceCloud payment reconciliation",
+   "type": "Detective",
+   "description": "Daily: InvoiceCloud payments against the FI-CA payment lot; unmatched or wrong-account payments are cleared by Accounting."
+  },
+  {
+   "control": "Paid but not released",
+   "type": "Detective",
+   "description": "Weekly case view: ZNSV cases with stage 'Paid' or 'Awaiting payment' and no order number after 2 business days."
+  },
+  {
+   "control": "Closed NSI orders without move-in",
+   "type": "Detective",
+   "description": "Weekly S/4 NSI close-date report compared with ZNSV cases; target: move-in within 5 business days [to confirm]."
+  },
+  {
+   "control": "Interface monitoring",
+   "type": "Detective",
+   "description": "Cloud Integration alerts on failed #27, #18 (and D5, if agreed) messages go to integration support."
+  },
+  {
+   "control": "Fee expiry",
+   "type": "Corrective",
+   "description": "Cases in 'Fee sent' or 'Awaiting payment' after 30 days get a new fee sheet or are closed with reason 'Fee expired'; any open fee item is reversed."
+  }
+ ],
+ "reports": [
+  {
+   "report": "Open ZNSV cases by category, stage and age",
+   "purpose": "Workload and service-level control for New Services",
+   "frequency": "Real-time / daily",
+   "audience": "New Services supervisor and technicians"
+  },
+  {
+   "report": "Fees posted vs paid on miscellaneous contract accounts",
+   "purpose": "Find unpaid or expired fee sheets",
+   "frequency": "Weekly",
+   "audience": "New Services, Accounting"
+  },
+  {
+   "report": "New Services revenue by fee type (FI-CA main / sub-transaction)",
+   "purpose": "Revenue reporting and fee-schedule review",
+   "frequency": "Monthly",
+   "audience": "Accounting, Finance"
+  },
+  {
+   "report": "NSI orders released, in construction, closed and moved in",
+   "purpose": "Construction pipeline and time to first bill",
+   "frequency": "Weekly",
+   "audience": "New Services, Distribution, Billing"
+  },
+  {
+   "report": "S/4 NSI close-date report (closed NSI orders, with or without move-in)",
+   "purpose": "Daily worklist for move-ins and revenue assurance – no installed meter left unbilled",
+   "frequency": "Daily / weekly",
+   "audience": "New Services, Billing"
+  },
+  {
+   "report": "Demo disconnects requested, severed and certified",
+   "purpose": "Replace the demolition spreadsheet",
+   "frequency": "Weekly",
+   "audience": "New Services / Engineering Services, Distribution Administration"
+  },
+  {
+   "report": "Hydrant field tests charged and paid",
+   "purpose": "Follow-up of paid tests",
+   "frequency": "Monthly",
+   "audience": "Strategic Governance, New Services"
+  },
+  {
+   "report": "Tap update and release backlog (S/4 order list)",
+   "purpose": "Subdivision readiness",
+   "frequency": "Weekly",
+   "audience": "New Services"
+  },
+  {
+   "report": "ZNSV SLA compliance (SAP standard story)",
+   "purpose": "Response and completion targets",
+   "frequency": "Monthly",
+   "audience": "New Services supervisor, management"
+  }
+ ],
+ "exceptions": [
+  {
+   "exception": "Payment to the wrong contract account",
+   "trigger": "Requestor mistypes the customer number in InvoiceCloud",
+   "handling": "Accounting transfers the payment to the correct miscellaneous contract account in FI-CA; note on the case",
+   "owner": "Accounting"
+  },
+  {
+   "exception": "No payment within 14 days or fee older than 30 days",
+   "trigger": "Case still in 'Awaiting payment' or 'Fee sent'",
+   "handling": "Reminder template; after 30 days new fee sheet or close the case and reverse the open fee item",
+   "owner": "New Services"
+  },
+  {
+   "exception": "Partial payment or returned check",
+   "trigger": "Open item remains; returned payment from the bank",
+   "handling": "Order not released; requestor contacted from the case; returns handled under BPD-05",
+   "owner": "Accounting / New Services"
+  },
+  {
+   "exception": "Request cancelled after payment",
+   "trigger": "Requestor withdraws before construction",
+   "handling": "Fee reversal with approval and refund under BPD-05; case closed 'Cancelled'",
+   "owner": "New Services / Accounting"
+  },
+  {
+   "exception": "NSI order not received in Cityworks",
+   "trigger": "Interface #27 error",
+   "handling": "Integration alert; support reprocesses; case stays 'In construction'",
+   "owner": "Integration support"
+  },
+  {
+   "exception": "Installation not posted in S/4 after closure",
+   "trigger": "Interface #18 error or validation failure",
+   "handling": "Integration alert; Distribution checks EC20 / IE03 and corrects with back office",
+   "owner": "Distribution Services / Integration support"
+  },
+  {
+   "exception": "Closed order without a matching case",
+   "trigger": "No ZNSV case ID on the NSI order (or D5 cannot find the case)",
+   "handling": "New Services finds the order in the S/4 NSI close-date report, links or creates the case and moves in the End Customer",
+   "owner": "New Services"
+  },
+  {
+   "exception": "Address or premise not yet known",
+   "trigger": "New-construction address not in the regional structure or DQM",
+   "handling": "Lot-based premise in S/4; address added later (10.2.6); BPD-01 P146 rule for DQM",
+   "owner": "New Services"
+  },
+  {
+   "exception": "Active account or owner allocation at a demolition premise",
+   "trigger": "Premise check in step 30 of 10.2.4",
+   "handling": "ZMOV sub-case to CSC (or customer portal move-out); owner allocation ended per BPD-02 [to confirm]",
+   "owner": "Customer Service"
+  },
+  {
+   "exception": "Distribution Administration does not reply on the demo case",
+   "trigger": "No completion reply within the service level",
+   "handling": "Reminder from the case; supervisor escalation",
+   "owner": "New Services / Distribution Administration"
+  },
+  {
+   "exception": "Sewer or solid-waste installation not offered in the move-in wizard",
+   "trigger": "Division category outside 01 / 02 / 03 / 91",
+   "handling": "G13 if built; otherwise back office adds the installations in S/4 the same day",
+   "owner": "Billing back office"
+  },
+  {
+   "exception": "New meter not communicating",
+   "trigger": "Metering cannot program or read the AMI meter",
+   "handling": "Move-in still uses the installation read; Metering follows up under BPD-06",
+   "owner": "Metering & AMI"
+  },
+  {
+   "exception": "Field condition differs from the fee sheet",
+   "trigger": "Distribution finds the existing line unusable or a larger size is needed",
+   "handling": "Revised fee sheet on the same case; additional fee posted and paid before work continues",
+   "owner": "New Services"
+  }
+ ],
+ "data_notes": [
+  "Requestor BP: Individual Customer or Account in SCv2 with role Contract Partner (MKK) in S/4; one-off developers are still created as BPs because FI-CA needs a contract partner.",
+  "Miscellaneous contract account: one per applicant, reused for later requests by the same developer [to confirm].",
+  "End Customer BP is created during intake when it does not exist, so the move-in can start from the case.",
+  "New extension fields on Case: tap / equipment no., device location, FI-CA fee document no., fee sheet date, request purpose, jurisdiction, new service stage, site plan / easement required, certification date. Existing fields reused: contract account, premise ID, S/4 order no.",
+  "Fee schedule values and FI-CA main / sub-transactions for each fee line must be agreed with Accounting and loaded in S/4 before testing.",
+  "Tap equipment classification (project / individual agreement number, SDC paid date, amount, status) stays S/4 master data; individual agreement numbers change each fiscal year.",
+  "Lot-based premises for subdivisions are created in S/4 (possibly in bulk by a custom program – S/4 remediation scope [to confirm]).",
+  "Open New Services requests (Outlook items, R-drive folders, demolition spreadsheet) at cutover are loaded as ZNSV cases or worked to completion in the legacy process [to confirm].",
+  "Historic fee sheets stay on the R-drive read-only; new documents are case attachments.",
+  "Federal Tax ID on the fee sheet is not copied into case fields or notes."
+ ],
+ "decisions": [
+  [
+   "Decision",
+   "Process 10.2 leaves BPD-06 and becomes BPD-10 'New Services and Development Requests' (catalogue rule: one BPD per approving owner)."
+  ],
+  [
+   "Decision",
+   "The ZNSV case is the single record of each request, created from the WWNewService@ and wwdemosvc@ channels or by an agent."
+  ],
+  [
+   "Decision",
+   "No chargeable SCv2 service order for new services. The NSI order is an S/4 back-office order read by interface #27."
+  ],
+  [
+   "Decision",
+   "New Services fees are charged up front on a miscellaneous contract account and are not billed again at completion."
+  ],
+  [
+   "Decision",
+   "Single fees (SDF, adjustment, demo, flow test) are posted with the standard Utilities add-on Manual Posting, restricted by role and exempt from BPD-04 approval limits. Custom ZFPE1M is not carried into SCv2."
+  ],
+  [
+   "Decision",
+   "Scheduled fees need no internal approval; acceptance is the requestor's signature. SCv2 service quotes (MSQ1) stay a Phase 2 option."
+  ],
+  [
+   "Decision",
+   "Technical master data, tap updates, tap release and the NSI order stay in S/4, opened from SAP Build Work Zone tiles. No SCv2 screen is built."
+  ],
+  [
+   "Decision",
+   "The base design does not depend on D5: closed NSI orders are found in the S/4 NSI close-date report; demolition completion comes back as a reply on the case e-mail thread."
+  ],
+  [
+   "Decision",
+   "NSI move-in uses the standard move-in wizard; the NSI rule is a rule entry in D1. The demolition move-out uses a ZMOV sub-case and a D1 rule entry."
+  ],
+  [
+   "Decision",
+   "Demolition sever work stays a Cityworks work order created by Distribution Administration; the hand-off is an e-mail from the case, not an S/4 order."
+  ],
+  [
+   "Assumption",
+   "Cityworks remains the execution system for NSI, including the meter set. Clevest is not used for NSI."
+  ],
+  [
+   "Assumption",
+   "InvoiceCloud stays the online payment channel and payments reach FI-CA with the contract account as reference."
+  ],
+  [
+   "Assumption",
+   "The legacy 'Create New Service' and 'Create NSI Order' programs and the NSI close-date report are remediated or replaced by standard transactions in the S/4 programme, not in SCv2."
+  ],
+  [
+   "To confirm",
+   "D5 scope (Track 3, out of scope unless agreed): if agreed, its mapping covers S/4-originated NSI orders (case ID on the order and in #27)."
+  ],
+  [
+   "To confirm",
+   "Order release only after full payment."
+  ],
+  [
+   "To confirm",
+   "InvoiceCloud payment file to the FI-CA payment lot (not in the Solution Design interface list)."
+  ],
+  [
+   "To confirm",
+   "Manual Posting from SCv2 (needs Financials in the Z_NEW_SERVICE layout) or FPE1 in S/4."
+  ],
+  [
+   "To confirm",
+   "End Customer as a new custom party role or an extension field."
+  ],
+  [
+   "To confirm",
+   "Who runs NSI move-ins (New Services or CSC) and demolition move-outs (CSC or New Services), and whether demolitions sit with New Services or Engineering Services."
+  ],
+  [
+   "To confirm",
+   "Sewer and solid-waste installations in the move-in wizard (G13) and the UNAS_MON placeholder rate."
+  ],
+  [
+   "To confirm",
+   "Hydrant meter rental (MF_NSV_HYDRANT) process detail under BPD-10."
+  ],
+  [
+   "Decision",
+   "Fees on a miscellaneous contract account (FI-CA manual posting), not the SAP IS-U Work Management scenario 'Installation of New Service Connection' (SD quotation, configurable service product, sales order plus service order, SD billing). NNWW's fee sheet is fixed and paid up front; the SD scenario would add SD documents, pricing and billing configuration and a second charging path."
+  ],
+  [
+   "Decision",
+   "The tap is the standard IS-U connection (PM equipment category A 'Connection') assigned to the connection object; tap attributes (project / agreement number, SDC paid) are classification values. No custom object or field is needed for the tap."
+  ]
+ ],
+ "frice": [
+  [
+   "E",
+   "Move-in / move-out rule entries: NSI premise → no turn-on order and no vacancy rule; demolition move-out → no turn-off order",
+   "M",
+   "D1 (owned by BPD-02)"
+  ],
+  [
+   "E",
+   "S/4 New Service function, NSI order create and NSI close-date report (legacy custom programs) – S/4 custom-code remediation, not SCv2",
+   "M",
+   "Legacy #17–#30 (S/4 programme)"
+  ],
+  [
+   "I",
+   "S/4 interfaces SAP → Cityworks NSI work order (#27), Cityworks → SAP NSI detail update (#18), New Service (#22), GIS NSI updates (#29) – re-platformed by the S/4 programme",
+   "M",
+   "Interfaces #27, #18, #22, #29"
+  ],
+  [
+   "I",
+   "Address validation for requestor mailing addresses (SAP standard DQM integration)",
+   "M",
+   "G10 (owned by BPD-01)"
+  ],
+  [
+   "I",
+   "Cityworks work-order number and closure to the case – optional; only if the Track 3 item is agreed; mapping extended to S/4-originated NSI orders (case ID on the order and in #27)",
+   "L",
+   "D5 (owned by BPD-06)"
+  ],
+  [
+   "E",
+   "Sewer and solid-waste installations in the move-in wizard – contingent",
+   "M",
+   "G13 (contingent, BPD-02)"
+  ],
+  [
+   "F",
+   "Flow Test result or demolition certification letter – only if a formal S/4 letter is required",
+   "H",
+   "D3 (S/4 workstream)"
+  ]
+ ],
+ "interfaces_to_other_bpds": [
+  [
+   "BPD-01",
+   "Requestor and End Customer search / create with DQM address check; stand-alone miscellaneous contract account through the CAA1 mashup (3.1, 3.3); P146 rule for new-construction addresses."
+  ],
+  [
+   "BPD-02",
+   "NSI move-in for the End Customer in the move-in wizard (4.1) with the D1 NSI rule; demolition and adjustment move-outs through a ZMOV sub-case (4.2) with the D1 demolition rule; G13 for sewer / solid waste."
+  ],
+  [
+   "BPD-03",
+   "Case framework (statuses, sub-cases, service levels, approvals, party roles) used by ZNSV; D3 letters if a formal certification or flow-test letter is needed."
+  ],
+  [
+   "BPD-04",
+   "Approval of fee credits, waivers and deviations (6.5); New Services fee transactions excluded from the approval limits."
+  ],
+  [
+   "BPD-05",
+   "Payment posting (InvoiceCloud payment lot, cash desk checks), returned payments, refunds after cancellation, security deposit and advance fee at move-in."
+  ],
+  [
+   "BPD-06",
+   "D5 development owner (optional for BPD-10); AMI meter programming after installation and AMI endpoint removal at demolition by Metering & AMI; ZHY hydrant meter order code."
+  ],
+  [
+   "BPD-07",
+   "Cross-Connection Control follow-up for SPDE detector checks and new fire lines [to confirm]."
+  ],
+  [
+   "BPD-08",
+   "E-mail templates, branding and correspondence history for New Services e-mails."
+  ],
+  [
+   "BPD-09",
+   "Phone and walk-in intake by CSC agents creating ZNSV cases; e-mail channel set-up; Z_NEW_SERVICE desktop layout (Financials section)."
+  ]
+ ],
+ "epic": {
+  "hypothesis": "For developers, builders, owners and NNWW New Services staff who request and deliver new taps, meter sets, adjustments, demolition disconnects and flow tests, the ZNSV case in SCv2 with up-front FI-CA fees, S/4 NSI orders and Cityworks execution gives one tracked request from the first e-mail to the first bill. Unlike Outlook, the R-drive, CRM dashboards, spreadsheets and Excel worklists, it gives one record, status, service level and payment visibility with no new development.",
+  "outcomes": "100% of New Services requests recorded as ZNSV cases; zero double charges for new-service fees; 95% of closed NSI orders moved in within [5] business days; time from fee acceptance to order release reduced by [x]%; no payment-posting e-mails to Accounting once InvoiceCloud reaches FI-CA.",
+  "leading": "Share of cases created from the mailboxes; cases waiting for payment longer than 14 days; paid cases without a released order after 2 days; closed NSI orders without move-in; demo cases waiting on Distribution Administration.",
+  "mvp": "WWNewService@ and wwdemosvc@ channels; ZNSV categories NSI, SDF, DEMO; fee-sheet and payment templates; miscellaneous contract account mashup; restricted Manual Posting; S/4 NSI order with case ID; S/4 NSI close-date report as move-in worklist; NSI move-in in the wizard with the D1 rule. Then ADJ, FLOWTEST, SPDE categories, reports and D5 if agreed.",
+  "nfr": "Case created from e-mail in under 5 minutes; Manual Posting role-restricted and audit-logged; no card data in SCv2; attachments within tenant size limits; retention per City records schedule; if D5 is agreed, closure on the case within 15 minutes of Cityworks closure."
+ },
+ "features": [
+  [
+   "FE-10.1",
+   "New Services e-mail channels and ZNSV case categories, stages and queue"
+  ],
+  [
+   "FE-10.2",
+   "Fee sheet, signed acceptance and e-mail templates"
+  ],
+  [
+   "FE-10.3",
+   "Requestor, End Customer and miscellaneous contract account"
+  ],
+  [
+   "FE-10.4",
+   "Up-front fee posting with restricted Manual Posting"
+  ],
+  [
+   "FE-10.5",
+   "Payment visibility (InvoiceCloud and checks to FI-CA, Financials view)"
+  ],
+  [
+   "FE-10.6",
+   "S/4 NSI order with case ID and hand-off to Cityworks"
+  ],
+  [
+   "FE-10.7",
+   "Closed-order worklist (S/4 NSI close-date report; D5 if agreed) and meter-programming notification"
+  ],
+  [
+   "FE-10.8",
+   "NSI move-in from the case with the D1 NSI rule"
+  ],
+  [
+   "FE-10.9",
+   "Demo disconnect with move-out sub-case, Distribution Administration hand-off and certification"
+  ],
+  [
+   "FE-10.10",
+   "Hydrant field test charge and engineer notification"
+  ],
+  [
+   "FE-10.11",
+   "Tap update and release from Work Zone tiles"
+  ],
+  [
+   "FE-10.12",
+   "New Services reports and reconciliation"
+  ]
+ ],
+ "stories": [
+  [
+   "US-10.1 (10.2) – FE-10.1",
+   "As a New Services technician, I want each e-mail to WWNewService@ or wwdemosvc@ to create a ZNSV case in my queue so that no request is lost in Outlook.",
+   "Given an e-mail to WWNewService@nnva.gov, when it arrives, then a ZNSV case is created in the Engineering / New Service queue with the e-mail and attachments, and a reply threads into the same case."
+  ],
+  [
+   "US-10.2 (10.2.1) – FE-10.2",
+   "As a New Services technician, I want to send the fee sheet and record the signed acceptance on the case so that the fee agreement is traceable.",
+   "Given a ZNSV case with the fee sheet attached, when I send 'NSV – Fee sheet' and the signed sheet comes back, then both are on the case and the stage is 'Fee accepted'."
+  ],
+  [
+   "US-10.3 (10.2.1) – FE-10.3",
+   "As a New Services technician, I want to create the applicant and a miscellaneous contract account from SCv2 so that the fee can be charged.",
+   "Given an applicant not in S/4, when I create the customer and use the CAA1 mashup, then the BP and a contract account of category Miscellaneous exist in S/4 and the account number is on the case."
+  ],
+  [
+   "US-10.4 (10.2.2) – FE-10.4",
+   "As a New Services technician, I want to post the SDF with Manual Posting from the fee schedule so that no custom posting program is needed.",
+   "Given role Z_NEW_SERVICE, when I post the NSI-SDF transaction for 2,520.00 with the tap number in the note, then the FI-CA document is created without approval, and other transactions are not offered."
+  ],
+  [
+   "US-10.5 (10.2) – FE-10.5",
+   "As a New Services technician, I want to see the InvoiceCloud or check payment on the account so that I can release the order without e-mailing Accounting.",
+   "Given an InvoiceCloud payment with the contract account as reference, when Accounting posts the payment lot, then the payment shows in Financials > Payments and the fee item is cleared."
+  ],
+  [
+   "US-10.6 (10.2.1) – FE-10.6",
+   "As a New Services technician, I want the S/4 NSI order to carry the ZNSV case ID so that the closed order can be matched to the case.",
+   "Given a paid ZNSV case, when I release the NSI order with the case ID, then interface #27 creates the Cityworks work order, the order number is on the case and no second charge is created on completion."
+  ],
+  [
+   "US-10.7 (10.2.8) – FE-10.7",
+   "As a New Services technician, I want a daily list of closed NSI orders so that I know when to move in the customer.",
+   "Given NSI orders closed in Cityworks, when I run the S/4 NSI close-date report, then each closed order shows its case ID, I can set the case to 'Installed – ready for move-in' and Metering & AMI is notified (automatically by D5 if agreed)."
+  ],
+  [
+   "US-10.8 (10.2.8) – FE-10.8",
+   "As a New Services technician, I want to move in the End Customer from the case without a turn-on order so that billing starts from the installation date.",
+   "Given an NSI premise never moved in, when I submit the move-in with the installation date, then the installation read is the move-in read, D1 creates no field order and the rate category is not UNAS_MON."
+  ],
+  [
+   "US-10.9 (10.2.4) – FE-10.9",
+   "As a New Services technician, I want to send an open account at a demolition premise to Customer Service as a sub-case so that the requestor does not have to call.",
+   "Given a demo case for a premise with an active contract, when I create the ZMOV sub-case, then it lands in the CSC queue, the guided move-out is run and the demolition is recorded on the case category and no turn-off order is created."
+  ],
+  [
+   "US-10.10 (10.2.4) – FE-10.9",
+   "As a New Services technician, I want to send the sever request to Distribution Administration from the case and get the completion back on the case so that the spreadsheet is not needed.",
+   "Given a paid demo case with no active contract, when I send 'NSV – Demo sever request' and Distribution Administration replies after closing the Cityworks work order, then the reply is on the case and I can send the certification e-mail and record the date."
+  ],
+  [
+   "US-10.11 (10.2.5) – FE-10.10",
+   "As a Strategic Governance engineer, I want to be told when the flow-test fee is paid so that I can schedule the test.",
+   "Given a MF_NSV_FLOWTEST case, when the fee item is cleared and the stage is set to 'Paid', then the technician sends 'NSV – Flow test fee paid' to the engineer from the case."
+  ],
+  [
+   "US-10.12 (10.2.6 / 10.2.7) – FE-10.11",
+   "As a New Services technician, I want Work Zone tiles for connection object change and order release so that I can update and release taps without CRM dashboards.",
+   "Given role Z_NEW_SERVICE, when I open the tiles, then I can change the connection object address and release tap orders in S/4, and the new address shows in the SCv2 premise view."
+  ],
+  [
+   "US-10.13 (10.2) – FE-10.12",
+   "As a New Services supervisor, I want a list of closed NSI orders without a move-in so that no installed meter stays unbilled.",
+   "Given the weekly S/4 NSI close-date report, when I compare it with ZNSV cases, then every closed order has a move-in or an open case with a reason."
+  ]
+ ],
+ "open_questions": [
+  "Must the NSI, SDF, adjustment and sever work wait for full payment before release? The InvoiceCloud e-mail says yes; SOP section B releases right after creation.",
+  "Is InvoiceCloud in the S/4 interface scope (payment file to the FI-CA payment lot by contract account)? Today Accounting posts on e-mail request.",
+  "Is D5 (Track 3) agreed? If yes, can the ZNSV case ID be stored on the S/4 NSI order and sent through interface #27?",
+  "Does the S/4 programme keep the custom 'Create New Service', 'Create NSI Order' and NSI close-date report, or move to standard ES55 / ES60 / ES65 / ES30 / IE01 / IW31 plus FPE1?",
+  "Manual Posting from SCv2 (Financials section added to the Z_NEW_SERVICE layout) or FPE1 in S/4?",
+  "End Customer as a new custom party role (Z05) or an extension field?",
+  "Who runs the NSI move-in after go-live: New Services (with move rights) or the CSC? Is the move-in date always the installation date?",
+  "Who owns demolitions (New Services per the SOP, Engineering Services per the Visio)? Who runs the demolition move-out, and how is an owner allocation ended?",
+  "Which S/4 steps follow the sever (device removal, installation end, premise status, GIS)? What does '5YR inactive' on the demo form mean?",
+  "Why must the customer account be closed for a service adjustment (workflow lane)? How does the adjustment reach Distribution?",
+  "Do SDF and SPDE requests always get a signed fee sheet and an InvoiceCloud link (not in SOP sections B and I)?",
+  "What is done when the fee sheet marks 'Site plan required' or 'Easement required'?",
+  "Is BPD-01 decision 'stand-alone CA creation through the CAA1 mashup' approved for New Services? Is one miscellaneous contract account per developer reused?",
+  "Can the move-in wizard select sewer and solid-waste installations (G13)? Is UNAS_MON always a placeholder rate?",
+  "What does the 'SWC installation' note mean and does billing need it in S/4?",
+  "Hydrant field test fee amount and transaction; who performs and reports the test; is the D3 Flow Test letter part of this process?",
+  "Who programs the AMI meter after installation, and can it be triggered in S/4 / Sentryx instead of by e-mail?",
+  "Does hydrant meter rental (MF_NSV_HYDRANT, ZHY) belong in BPD-10 with full process detail?",
+  "What does tap release trigger downstream (Cityworks, GIS), and is the 07/01/2007 filter a custom report variant?",
+  "Is Cross-Connection Control informed of new SPDE detector checks, and how?",
+  "How many days usually pass between the Cityworks install date and the NSI move-in? This sets the global move Date Threshold.",
+  "How does the D1 rule recognise a demolition move-out (no turn-off order), given that the SCv2 guided move-out has no reason field? Candidate: a premise or installation flag set by New Services, or the case reference [to confirm with the S/4 workstream].",
+  "Is SAP Build Work Zone licensed by the programme? If not, the New Services tiles sit in the S/4 Fiori launchpad with no extra component."
+ ],
+ "terms": [
+  [
+   "NSI",
+   "New Service Installation (SOP workflow calls the intake 'New Services Initiation') – a full new water service for a lot"
+  ],
+  [
+   "SDF / SDC",
+   "System Development Fee (charge) – fee for yoke, box and meter on an existing tap, by meter size"
+  ],
+  [
+   "SPDE",
+   "2-inch Sprinkler with Detector Check (SOP heading also writes SDPE)"
+  ],
+  [
+   "Tap",
+   "Connection of the service line to the main; modelled as S/4 equipment of type TAP"
+  ],
+  [
+   "Fee sheet",
+   "Field Installation Request – Information and Fees form (NSI) or System Development Fee Payment Sheet (SDF); signed by the requestor to accept"
+  ],
+  [
+   "Applicant",
+   "Person or company that requests and pays (case Account)"
+  ],
+  [
+   "End Customer",
+   "Future account holder who is moved in after installation (S/4 order partner 'NewService Customer')"
+  ],
+  [
+   "Miscellaneous contract account",
+   "Stand-alone FI-CA contract account of category Miscellaneous used to charge New Services fees (CRM 'Miscellaneous Billing Account')"
+  ],
+  [
+   "InvoiceCloud",
+   "Third-party online payment service used for New Services fees"
+  ],
+  [
+   "Cityworks",
+   "Public works work-order system used by Distribution to execute NSI, adjustment and sever work"
+  ],
+  [
+   "AME",
+   "Asset Management Evolution"
+  ],
+  [
+   "TMD",
+   "Technical Master Data – connection object, premise, installation, device location"
+  ],
+  [
+   "Individual agreement number",
+   "Fiscal-year number (yyI####) used on taps when the project is closed"
+  ],
+  [
+   "Demo disconnect",
+   "Severing a water service before building demolition"
+  ],
+  [
+   "Flow test",
+   "Hydrant field test of flow and pressure"
+  ],
+  [
+   "ZNSV",
+   "SCv2 case type New service"
+  ],
+  [
+   "D1 / D5",
+   "D1: move-in / move-out rules (BRFplus, S/4 workstream). D5: Cityworks work-order number and closure to the case (Track 3, only if agreed)"
+  ],
+  [
+   "Work Zone",
+   "SAP Build Work Zone – launchpad with S/4 tiles"
+  ],
+  [
+   "UNAS_MON",
+   "Placeholder rate category on new installations [to confirm]"
+  ]
+ ],
+ "bpd06_changes": [
+  "P15 overview: change '4 process area(s) and 11 processes' to 3 areas and 10 processes and drop 'Manage New Service and Construction Requests'.",
+  "P18 overview: 'new-construction work' to Cityworks now comes from BPD-10 S/4 NSI orders, not from SCv2 service orders – add a cross-reference to BPD-10.",
+  "P36, P80–P84, P153–P157 and table T17 (10.2 steps 10–80): remove process 10.2 and its process area; add one line 'New service and development requests – see BPD-10'.",
+  "T1R10 (10.2 'Case + service order (new connection)'): remove the row.",
+  "T5R1C1P0 and T26R14C1P0: case types become ZMTR, ZFLD, ZINC; ZNSV moves to BPD-10.",
+  "T6R4 (ZNSV description): move to BPD-10 and widen to NSI, SDF, adjustment / relocation, demo disconnect, flow test, SPDE, hydrant meter.",
+  "T7R6 (ZNC 'New connection (chargeable)'): remove from the order catalogue; T7R7 ZMS only for a meter exchange without a new tap or New Services fee [to confirm]; T7R8 ZHY stays and is used from MF_NSV_HYDRANT.",
+  "BPD-06 step 60 (meter-set order to Clevest): remove – Cityworks executes the whole NSI job including the meter.",
+  "P47 benefit 'Structured intake with chargeable orders speeds new connections and billing': remove.",
+  "P179: add 'New Services fees are charged up front under BPD-10 and are not billed through a service order'.",
+  "T20R8 report 'Chargeable orders billed / waived': exclude New Services fees (reported in BPD-10).",
+  "T21R1 (D5, owned by BPD-06): note that BPD-10 does not depend on D5; if D5 is agreed, its mapping should also cover S/4-originated NSI orders (ZNSV case ID on the S/4 order and in interface #27).",
+  "T25R10 story ST-06.010 and T26R9 question 06.9: move to BPD-10 (US-10.6 and open questions).",
+  "T23R5 'Intake data and forms; charging and quotation approach': move to BPD-10; T23R7 assumption and T2R2C1P0 co-approver 'Engineering (new service)': remove; T2R5 key user group: remove Engineering / New Service.",
+  "P83 'Replaces legacy objects #17–#30': move to BPD-10.",
+  "P214 SOPs impacted: the New Services SOP & Workflows (06-2025), the NSI work-order closure procedure and the demolition request flow map to BPD-10, not BPD-06.",
+  "Enrichment file tools/enrich/BPD-06.json: remove the 10.2 process_steps block.",
+  "Related documents (outside BPD-06): BPD Catalogue v2.1 P89–P91, T3R6, T14R6 – add BPD-10 and remove 10.2 / ZNSV from BPD-06; Solution Design v2.1 T15R2 and T15R2C3P0 – new 10.2 flow (case → up-front fee → S/4 NSI order → Cityworks); Config Guide v1.8 T198R12C4P0 and T244R12C2P0 'Chargeable service order' → 'Up-front fee on miscellaneous CA; S/4 NSI order', T77R6 newservice@ required plus new wwdemosvc@ row, T72R3C3P0 add both mailboxes, close T83R2, T238R4 add the new MF_NSV sub-categories, T20R4C3P0 show the Contract Account Financials section for Z_NEW_SERVICE, T335R5 party role for the End Customer on ZNSV [to confirm]."
+ ],
+ "sources": [
+  "C:/Users/jnamm/OneDrive/Documents/NewPort NewWater works/Client Documents/New Services SOP & Workflows FINAL 06-2025 (2).pdf – sections A–I, workflow pages, NSI fee sheet (PDF p.7), SDF fee sheet (p.8), InvoiceCloud sheet and e-mail (p.14), demo application with $150 Chapter 42 fee (p.70)",
+  "scratchpad/lo/NSI New Service Install Work Orders.vsd.txt – steps 1.0–23.0 and interface annotation (scheduled pick-up of released orders)",
+  "scratchpad/lo/NSI New Service Install Work Order Closure.vsd.txt and Closing an NSI Work order.txt – 15-minute check, WWmtr e-mail, move-in work item in SAP",
+  "scratchpad/lo/Demolition Request Current State Process Flow.vsd.txt (Engineering Services and Distribution Administration lanes, steps 1.0–16.0) and 18 Demo Process.txt",
+  "scratchpad/cpv_F.json – verified validation of the New Services documents (entries 1–8, area observations)",
+  "scratchpad/cpv_partial.json – verify:E_service_orders_meter, demolition and Cityworks entries",
+  "BPD 06 Metering, AMI and Field Service Orders v0.2.docx – P15, P18, P47, P80–P84, P153–P157, P179, P214, T1, T2, T5–T7, T17, T20, T21, T23, T25R10, T26",
+  "tools/enrich/BPD-06.json – 10.2 process steps",
+  "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.1.docx – P139, T15R2, T19 (D1 S/4 workstream; D5 Track 3 out of scope unless agreed), T20 (D1, D3, D5), T31R6, T39R18 (#18)",
+  "NNWW_SCv2_BPD_Catalogue_v2.1.docx – P13 (one BPD per approving owner), P89–P91, T3R6, T14R6",
+  "Utility_Client_SCv2_Configuration_Guide_v1.8.docx – T20R4C3P0 (PL_SPECIALIST hides financial sections), T77R6, T83R2, T194R2, T198R12, T234R3, T238R4, T244R12, T257R4, T335R5 (Z04 only on ZNSV), T357R1, P894",
+  "BPD 02 v0.2 – P58, P159, T19R4; BPD 01 v0.4 – P67, P74, P146, T12; BPD 04 – 6.5 approval limits",
+  "Service Cloud V2 -Add on utilities.pdf – 1.4.2 Create Contract Accounts by mashup",
+  "SAP standard material used for the SAP check: Utilities -Master Data (connection as PM equipment category A), Utilities Work Management (new service connection scenario), Utilities Contract Accounting (payment lot FP05, check lot FP25), SAP Service Cloud V2 Utilities add-on guide (CAA1 mashup, Financials manual posting and payments, move Date Threshold), SCv2 Agent Console guide (case phases, Relationship Settings)."
+ ]
+}
