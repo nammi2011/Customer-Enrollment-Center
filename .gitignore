@@ -26,10 +26,11 @@ desktop.ini
 /NewPort NewWater works/*
 !/NewPort NewWater works/tools/
 !/NewPort NewWater works/Solution Design/
-# own test tool; everything else in Developments stays out
+# own test tools; everything else in Developments stays out
 !/NewPort NewWater works/Developments/
 /NewPort NewWater works/Developments/*
 !/NewPort NewWater works/Developments/CTI Dummy Adapter/
+!/NewPort NewWater works/Developments/AI Prompt Assistant POC/
 /NewPort NewWater works/**/*.zip
 /NewPort NewWater works/Solution Design/NNWW SCv2 Complete Delivery/
 /NewPort NewWater works/tools/_ai_media/

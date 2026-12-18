@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Prompt Assistant – POC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>AI Prompt Assistant <span class="tag">POC</span></h1>
+    <p class="sub">Type what you need. The AI turns it into a search or a draft record. Nothing is created until you confirm.</p>
+  </div>
+  <div class="status">
+    <label>Data
+      <select id="mode"><option value="simulated">Simulated (fictitious)</option></select>
+    </label>
+    <span id="engine" class="chip">…</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <form id="ask">
+      <textarea id="prompt" maxlength="500" rows="2" placeholder="e.g. open high bill cases for Smith on Main Street" aria-label="Request"></textarea>
+      <button type="submit" id="go">Go</button>
+    </form>
+    <div class="examples" id="examples" aria-label="Examples"></div>
+  </section>
+
+  <section class="card hidden" id="understood">
+    <h2>Understood as</h2>
+    <div id="planChips" class="chips"></div>
+    <p id="engineUsed" class="muted"></p>
+    <p id="warning" class="warn hidden"></p>
+  </section>
+
+  <section class="card hidden" id="results">
+    <h2 id="resultsTitle">Results</h2>
+    <table><thead id="resHead"></thead><tbody id="resBody"></tbody></table>
+  </section>
+
+  <section class="card hidden" id="draft">
+    <h2 id="draftTitle">Draft</h2>
+    <p class="muted">Check and correct the fields. Fields marked * are required.</p>
+    <form id="draftForm" class="grid"></form>
+    <div id="dups" class="warn hidden"></div>
+    <div class="actions">
+      <button type="button" id="check" class="secondary">Check duplicates</button>
+      <button type="button" id="create">Create</button>
+      <button type="button" id="cancel" class="secondary">Cancel</button>
+    </div>
+    <p id="created" class="ok hidden"></p>
+  </section>
+
+  <p id="error" class="error hidden" role="alert"></p>
+</main>
+<footer>Test tenants and fictitious data only. AI answers can be wrong: always check the draft before you create.</footer>
+<script src="app.js"></script>
+</body>
+</html>
