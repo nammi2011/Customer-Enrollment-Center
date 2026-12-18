@@ -172,7 +172,7 @@ AD_ACTIVITIES = [
     ("Verify the caller", "Verification questions from the NNWW procedure; alerts (critical-need customer, open complaint) in the overview"),
     ("View the account", "Customer Hub: contract accounts with amount due, premises and services, cases, timeline of calls, e-mails, chats and S/4 contacts"),
     ("Record the contact", "Interaction (automatic or Interaction Log) with contact reason and note"),
-    ("Create or change master data", "Individual customer, account, contact; address with USPS validation; replicated to S/4 (BPD-01)"),
+    ("Create or change master data", "Individual customer, account, contact; address validated by SAP DQM; replicated to S/4 (BPD-01)"),
     ("Start a utilities process", "Move-in, move-out, transfer (BPD-02); payment, payment plan, promise to pay (BPD-05); meter read, budget billing (BPD-04 / BPD-06)"),
     ("Create a case", "Create > Case for follow-up work (BPD-03); linked to the open interaction"),
     ("Order field work", "Service order to S/4 Service for field visits (BPD-06)"),
@@ -197,7 +197,7 @@ AD_SEARCH = [
 AD_CREATE = [
     ("Account", "Business (non-residential) customer; replicated to S/4 as business partner (BPD-01)", "Z_CSR, Z_SUPERVISOR"),
     ("Contact", "Contact person of an account (BPD-01)", "Z_CSR, Z_SUPERVISOR"),
-    ("Individual Customer", "Residential customer; duplicate check and USPS address check; replicated to S/4 (BPD-01)", "Z_CSR, Z_SUPERVISOR, Z_NEW_SERVICE"),
+    ("Individual Customer", "Residential customer; duplicate check and SAP DQM address check; replicated to S/4 (BPD-01)", "Z_CSR, Z_SUPERVISOR, Z_NEW_SERVICE"),
     ("Case", "Follow-up work; linked to the open interaction; case type by role (BPD-03)", "All business roles"),
     ("Service Order", "One-off field service order, replicated to S/4 Service (BPD-06)", "Z_FIELD_DISPATCH, Z_METERING [confirm Z_CSR]"),
     ("Registered Product", "Not used at NNWW: meters and devices stay in S/4", "Hide for all roles"),
