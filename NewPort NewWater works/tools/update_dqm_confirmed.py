@@ -13,16 +13,19 @@ SC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "
 LD, BD = os.path.join(SC, "Latest Docs"), os.path.join(SC, "BPD Drafts")
 DAY = "17 December 2026"
 CHANGE = ("Address validation confirmed by NNWW: SAP Data Quality Management (DQM) through SAP's standard integration (G10 option B). "
-          "The postal-file check in S/4 (G10 option A) and the HERE Maps option are removed from the to-be process, stories, KPIs and questions; legacy CRM postal-data objects are listed as retired.")
+          "The postal-file check in S/4 (G10 option A) and the HERE Maps option are removed from the to-be process, stories, KPIs and questions; "
+          "process 3.2 is rated Fit – configuration; the DQM licence and the exception rule stay open.")
 
 FIT_OLD_A = ("S/4HANA checks the address against USPS postal reference data in the regional structure (G10 option A). Optional check while the agent works: "
              "SAP Data Quality Management (option B, needs a licence) or HERE Maps (option C)")
 FIT_NEW_A = ("SAP Data Quality Management (DQM) checks and corrects the address while the agent works, through SAP's standard integration "
-             "(G10 option B, confirmed by NNWW; DQM licence on SAP BTP)")
+             "(G10 option B, confirmed by NNWW; still open: the DQM licence, which is not on the Bill of Materials, "
+             "and the City's approval to send customer addresses to SAP DQM)")
 FIT_OLD_B = (". The live check with suggestions in the steps of process 3.2 needs option B; option B does not check addresses from the SEW portal or the "
              "migration (open point IN-09). Fit to standard: Gap – NNWW extension; development G10.")
-FIT_NEW_B = (". DQM does not check addresses that arrive from the SEW portal, other interfaces or the migration, and premise addresses come from S/4HANA. "
-             "Fit to standard: Fit – SAP standard integration; configuration G10 (option B).")
+FIT_NEW_B = (". DQM checks addresses entered in SCv2; how addresses from the SEW portal, other interfaces and the migration are checked "
+             "is to be agreed [rule to agree]. Premise (service) addresses are maintained in S/4HANA. "
+             "Fit to standard: Fit – configuration; G10 (option B, SAP standard DQM integration).")
 
 # to-be text shared by BPD 01, the Workshop Pack, the questionnaire and the backlog (longest first)
 COMMON = [
@@ -34,25 +37,41 @@ COMMON = [
     ("Describe the USPS address process (frequency, exceptions, manual corrections, tables maintained).",
      "Describe today's address process in CRM (postal file loads, exceptions, manual corrections, tables maintained), so that it can be retired when SAP DQM goes live."),
     ("USPS address validation and postal reference data – USPS loads into zcrm_* tables; address check reports; CRM UI address validation. Status: Required (option A) / optional (options B, C). Effort 3–5 (A) / 5–7 (B) / 1–2 (C) days.",
-     "Address validation with SAP DQM – replaces the CRM postal-file loads into zcrm_* tables, the address check reports and the CRM UI address validation. Status: Required (option B confirmed, SAP standard integration). Effort 5–7 days."),
+     "Address validation with SAP DQM (G10) – configuration of SAP's standard integration package (no custom code); replaces the CRM postal-file loads into zcrm_* tables, "
+     "the address check reports and the CRM UI address validation. Status: Required (option B confirmed). Effort 5–7 days."),
+    (" Effort 5–7 days. Replaces G10.", " Effort 5–7 days."),
     ("As the solution team, we need USPS address validation and postal reference data (G10) so that addresses are validated against USPS postal reference data.",
      "As the solution team, we need SAP DQM connected through SAP's standard integration (G10 option B) so that addresses are checked while the agent works."),
     ("Given a new mailing address, when it is saved on the account, then S/4 validates it against the USPS postal reference data and rejects an invalid ZIP+4.",
      "Given a new mailing address on an account or individual customer, when the agent selects Validate Address, then SAP DQM returns a corrected address and the US state is filled through the value mapping."),
     ("Given an address entered, when I save, then the standardised USPS address is proposed.",
-     "Given an address entered, when I select Validate Address or a suggestion, then the corrected address from SAP DQM is proposed."),
+     "Given an address entered on an account or individual customer, when I select Validate Address, then the corrected address from SAP DQM is proposed; "
+     "when I select a suggestion while typing, it replaces the typed address; in move-in step 3, the validation screen opens when I select Next."),
     ("Given an invalid address, when I save, then the save is rejected with a message.",
      "Given an address DQM cannot confirm, when I save, then I correct it or record a reason [rule to agree]."),
     ("Integration Suite calls the USPS address validation service and returns a standardised address (ZIP+4, delivery point validation, standard abbreviations).",
-     "SAP's standard integration flow in Cloud Integration sends the address to SAP DQM, which returns a corrected, standardised address and suggestions."),
+     "When the CSR selects Validate Address or a suggestion (or Next in move-in step 3), SAP's standard flow 'Cleanse Address in SAP DQM' in Cloud Integration "
+     "sends the address to SAP DQM and returns the checked, corrected address. The value mapping fills the US state."),
     ("[Integration Suite; Real-time for SCv2 and SEW; batch re-validation for migrated addresses.]",
      "[Integration Suite; real time for addresses entered in SCv2; SEW and migrated addresses are not checked by DQM – rule to agree.]"),
     ("Mailing addresses entered in SCv2 or SEW are validated by the USPS service; overrides need a reason code.",
-     "Mailing addresses entered in SCv2 are validated by SAP DQM; keeping an address DQM does not know needs a reason code. Addresses from SEW and the migration are not checked by DQM [rule to agree]."),
-    ("USPS validation by G10 option A (S/4 regional structure) (G10)", "Address validation by SAP DQM (G10 option B, confirmed) (G10)"),
+     "Mailing addresses entered in SCv2 are validated by SAP DQM. If DQM does not know an address (for example new construction), the CSR follows the agreed "
+     "exception rule, for example saving it with a reason [rule to agree; to test]. Addresses from SEW and the migration are not checked by DQM [rule to agree]."),
+    ("CSR accepts the suggestion or overrides with a reason (for example new construction not yet in USPS",
+     "CSR accepts the corrected address or, if DQM does not know the address, follows the agreed exception rule [to test] (for example new construction not yet known to DQM"),
+    ("CSR overrides with reason; weekly back-office review and correction.",
+     "CSR follows the agreed exception rule [to test]; weekly back-office review and correction."),
+    ("Preventive – All mailing addresses validated in real time so bills reach the right customer; overrides reported weekly.",
+     "Preventive – Mailing addresses entered in SCv2 are checked by SAP DQM when the agent selects Validate Address or a suggestion (move-in: on Next), "
+     "so bills reach the right customer; whether an unchecked address can be saved is to be tested; exceptions reported weekly. "
+     "Addresses from SEW and the migration follow the agreed rule [rule to agree]."),
+    ("Building G10 closes the gaps in this BPD with clean-core extensions, so the business features work end to end.",
+     "Setting up G10 (SAP's standard integration with SAP DQM) completes the address check in this BPD, so the business features work end to end."),
+    ("USPS validation by G10 option A (S/4 regional structure) (G10)", "Address validation by SAP DQM, G10 option B, confirmed (G10)"),
     ("new construction not yet in USPS", "new construction not yet known to DQM"),
     ("24 custom programs maintain USPS city / street / postal-code data and correct address inconsistencies (#176–#205)",
-     "24 custom CRM programs load postal city / street / ZIP data and correct address inconsistencies (#176–#205) – retired; SAP DQM replaces them"),
+     "24 custom CRM programs load postal city / street / ZIP data and correct address inconsistencies (#176–#205); the postal-file loads are no longer "
+     "needed with SAP DQM, and the other programs are replaced by S/4 standard or reviewed in fit-to-standard"),
     ("Address maintenance and USPS validation", "Address maintenance and DQM address validation"),
     ("address research with USPS validation (G10)", "address research with DQM validation (G10)"),
     ("validated by the USPS service (process 3.2)", "validated by SAP DQM (process 3.2)"),
@@ -75,6 +94,8 @@ CATALOGUE = [
     ("S/4 regional structure with USPS data (G10 option A)", "address validation with SAP DQM through SAP's standard integration (G10 option B, confirmed)"),
     ("Address entry: type-ahead only with SAP Data Quality Management (G10 option B)", "Address entry: type-ahead and Validate Address with SAP Data Quality Management (G10 option B, confirmed)"),
     ("G10 option (IN-09).", "address exception rule and DQM licence (G10 option B confirmed)."),
+    ("Address type-ahead with SAP Data Quality Management", "Address type-ahead and Validate Address with SAP Data Quality Management"),
+    ("Option (G10 option B)", "In scope (G10 option B, confirmed; DQM licence)"),
 ]
 # text that must stay (history and today's CRM objects)
 KEEP = ("G10 (USPS address check) updated to its design v1.2", "United States Postal Service (USPS)", "Create City using USPS file")
@@ -138,6 +159,11 @@ src = os.path.join(BD, "BPD 01 Customer and Account Master Data v0.3.docx")
 d = docx.Document(src); c = {}
 replace_doc(d, COMMON + [("BPD 01 Customer and Account Master Data v0.3", "BPD 01 Customer and Account Master Data v0.4")], c)
 replace_doc(d, [("Version 0.3", "Version 0.4")], c)
+for t in d.tables:  # G10 is now an SAP standard interface, not an enhancement
+    for rw in t.rows:
+        if rw.cells[0].text.strip() == "E" and rw.cells[1].text.startswith("Address validation with SAP DQM (G10)"):
+            set_text(rw.cells[0].paragraphs[0], "I"); c["G10 type"] = 1
+assert "G10 type" in c
 r = cell_by_first(d.tables[0], "Version Saved"); set_text(r.cells[1].paragraphs[0], DAY)
 vt = next(t for t in d.tables if [x.text for x in t.rows[0].cells][:2] == ["Version", "Description of Change"])
 ph = next(r for r in vt.rows if r.cells[0].text.strip() == "0.4")
@@ -162,7 +188,24 @@ d = docx.Document(os.path.join(SC, "NNWW_SCv2_BPD_Workshop_Pack_v1.6.docx")); c 
 replace_doc(d, COMMON + [
     ("NNWW SCv2 BPD Workshop Pack v1.6", "NNWW SCv2 BPD Workshop Pack v1.7"), ("v1.6  |  17 December 2026", "v1.7  |  17 December 2026"),
     ("NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.5.xlsx", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.6.xlsx"),
-    ("NNWW_SCv2_SAFe_Backlog_v1.3.xlsx", "NNWW_SCv2_SAFe_Backlog_v1.4.xlsx"), ("BPD Catalogue v2.0", "BPD Catalogue v2.1")], c)
+    ("NNWW_SCv2_SAFe_Backlog_v1.3.xlsx", "NNWW_SCv2_SAFe_Backlog_v1.4.xlsx"), ("BPD Catalogue v2.0 (9 BPDs", "BPD Catalogue v2.1 (9 BPDs")], c)
+# process 3.2 is now Fit – configuration: its fit cell and the BPD-01 / Total counts
+for t in d.tables:
+    for r in t.rows:
+        cs = r.cells
+        if cs[0].text.strip() == "3.2" and "DQM" in cs[1].text and cs[4].text == "Gap – NNWW extension":
+            set_text(cs[4].paragraphs[0], "Fit – configuration")
+            set_text(cs[5].paragraphs[0], "G10 (option B, SAP standard DQM integration)"); c["fit 3.2"] = 1
+            for cell in cs[4:6]:  # gap highlight (bold, green tint) removed, as on the other Fit rows
+                for run in cell.paragraphs[0].runs:
+                    run.bold = None
+                for shd in cell._tc.xpath("./w:tcPr/w:shd"):
+                    shd.getparent().remove(shd)
+        elif cs[0].text.strip() == "BPD-01" and [x.text for x in cs[2:5]] == ["8", "7", "1"]:
+            set_text(cs[3].paragraphs[0], "8"); set_text(cs[4].paragraphs[0], "0"); c["count BPD-01"] = 1
+        elif cs[0].text.strip() == "Total" and [x.text for x in cs[2:5]] == ["59", "51", "8"]:
+            set_text(cs[3].paragraphs[0], "52"); set_text(cs[4].paragraphs[0], "7"); c["count Total"] = 1
+assert {"fit 3.2", "count BPD-01", "count Total"} <= set(c), c
 t0 = d.tables[0]; row = cell_by_first(t0, "Change in v1.6")
 nr = copy.deepcopy(row._tr); row._tr.addprevious(nr)
 nrow = next(r for r in t0.rows if r._tr is nr)
