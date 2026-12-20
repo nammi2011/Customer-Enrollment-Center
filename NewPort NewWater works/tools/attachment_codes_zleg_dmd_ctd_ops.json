@@ -1,0 +1,80 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Design_v1.5.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Design v1.4",
+    "new": "Design v1.5"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R3C0P0",
+    "cells": [
+     "Change in v1.5",
+     "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8: deceased and bankruptcy evidence use the legal-document attachment type ZLEG (sensitive, restricted access) instead of ZDTH / ZBNK. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R12C6P0",
+    "old": "linked with attachment types ZDTH / ZBNK (BPD-01)",
+    "new": "linked with the legal-document attachment type ZLEG (BPD-01; Configuration Guide v2.1 section 4.7)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R1C2P0",
+    "old": "evidence as ZDTH / ZBNK",
+    "new": "evidence as attachment type ZLEG"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R7C6P0",
+    "old": "linked as ZDTH / ZBNK",
+    "new": "linked as ZLEG"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R1C1P0",
+    "old": "with attachment type ZDTH on",
+    "new": "with attachment type ZLEG on"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R2C1P0",
+    "old": "with attachment type ZBNK",
+    "new": "with attachment type ZLEG on the account or ZACC case"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Conversion_Technical_Design_v1.3.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C0P0",
+    "old": "1.3",
+    "new": "1.4"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R3C0P0",
+    "cells": [
+     "1.3",
+     "Attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8: deceased and bankruptcy evidence use the legal-document attachment type ZLEG (sensitive, restricted access) instead of ZDTH / ZBNK. Nothing else changed",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R7C6P0",
+    "old": "linked as ZDTH / ZBNK",
+    "new": "linked as ZLEG"
+   }
+  ]
+ }
+]
