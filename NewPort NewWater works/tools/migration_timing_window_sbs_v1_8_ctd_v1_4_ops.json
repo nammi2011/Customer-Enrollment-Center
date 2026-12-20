@@ -1,0 +1,164 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.8.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Guide v1.7 (20 December 2026)",
+    "new": "Guide v1.8 (20 December 2026)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.8",
+     "Migration timing and selection aligned with Cutover Runbook v1.7 and Cutover Plan v1.6: the bulk history is extracted, staged and transformed at T-28 (C008) and imported on cutover Saturday with the delta after the production ID mapping (C034, C035); importing earlier needs decision C-D1. The 24 months count back from the CRM freeze (read-only Friday 18:00, C026), not from the run date. History never becomes a case; only open follow-ups do, through the M10 open-item file. Open items are selected by status at freeze, whatever their age (P_FROM / P_TO ignored with P_OPEN = X). Rows changed: P38, A-rule ZMIG_CHANNEL, D1, D3. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P38",
+    "old": "Bulk history is loaded four weeks before go-live; only the delta from D1 to freeze is loaded on the cutover weekend.",
+    "new": "Bulk history is extracted, staged and transformed at T-28 (C008); nothing is imported into production then. On cutover Saturday, after the ID mapping is checked (C034), rule T01 runs again on the bulk, the delta D1 to freeze is extracted, and bulk and delta are imported together (C035); open cases follow (C036). Importing the bulk earlier is possible only if decision C-D1 is taken (customers replicated about T-5 weeks) [to confirm before mock 3]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R1C2P0",
+    "old": "P_FROM = today − 24 months, P_TO = cut-off D1,",
+    "new": "P_FROM = planned CRM freeze date (CRM read-only, Friday 18:00, C026) − 24 months, P_TO = cut-off D1 (the 24 months count back from the freeze, not from the run date; the delta D13 adds D1 → freeze),"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R8C2P0",
+    "old": "ZMIG_CHANNEL (IR category → Phone Call / Email / Task / Case)",
+    "new": "ZMIG_CHANNEL (IR category → Phone Call / Email / Task; history never becomes a case)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R3C2P0",
+    "old": "Same report with P_OPEN = X (separate file for open service requests M10).",
+    "new": "Same report with P_OPEN = X (separate file for open service requests M10); items are selected by status at freeze and P_FROM / P_TO are ignored, so an open request older than 24 months is still migrated as a case."
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Conversion_Technical_Design_v1.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R5C0P0",
+    "old": "1.4",
+    "new": "1.5"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "1.4",
+     "Migration timing and selection aligned with Cutover Runbook v1.7 and Cutover Plan v1.6: the bulk history is extracted, staged and transformed at T-28 (C008) and imported on cutover Saturday with the delta after the production ID mapping (C034, C035); importing earlier needs decision C-D1. The 24 months count back from the CRM freeze (read-only Friday 18:00, C026), not from the run date. History never becomes a case; only open follow-ups do, through the M10 open-item file. Open items are selected by status at freeze, whatever their age (P_FROM / P_TO ignored with P_OPEN = X). Changed: 4.x extract parameters and selection, ZMIG_CHANNEL, the program and load-sequence tables, the cutover steps (T-0 steps became Saturday / Sunday) and the open point on bulk timing. Nothing else changed",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P82",
+    "old": "Bulk history before go-live requires BPs in SCv2 PRD at T-4 weeks – confirm approach (early BP load with deltas, or move bulk history to T-0 and size the window)",
+    "new": "Decision C-D1: bulk history is imported on cutover Saturday with the delta (C035, current plan – mock 3 must prove it fits the window), or BPs are replicated about T-5 weeks and the bulk imported at T-4 weeks"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P37",
+    "old": "Delta at T-0: same program with P_DELTA; records changed since D1 are updated using the external_key.",
+    "new": "Delta on cutover Saturday (C035): same program with P_DELTA = X; records created or changed from D1 to the freeze are merged with the bulk using the external_key, and bulk and delta are imported together."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R4C3P0",
+    "old": "(bulk loaded T-4 weeks)",
+    "new": "(bulk imported Sat T-2 with the delta, C035)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R5C3P0",
+    "old": "at T-0",
+    "new": "on Sat (T-2)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R1C1P0",
+    "old": "Run ZSC_MIG_IR_EXTRACT bulk (24 months → D1); transform; generate files",
+    "new": "Run ZSC_MIG_IR_EXTRACT bulk (P_FROM = freeze date − 24 months, P_TO = D1); stage in MIG_SC and transform (C008); nothing imported into PRD"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R2C1P0",
+    "old": "Import bulk history into SCv2 PRD (requires BPs – loaded to PRD in rehearsal state, see note)",
+    "new": "No import into SCv2 PRD – the bulk is imported on cutover Saturday with the delta (C035); earlier import only if decision C-D1 is taken (see 13.1)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R4C0P0",
+    "old": "T-0 step 1",
+    "new": "Sat (T-2) step 1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R5C0P0",
+    "old": "T-0 step 2",
+    "new": "Sat (T-2) step 2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R6C0P0",
+    "old": "T-0 step 3",
+    "new": "Sat (T-2) step 3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R7C0P0",
+    "old": "T-0 step 4",
+    "new": "Sat (T-2) step 4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R7C1P0",
+    "old": "Delta history extract (D1 → freeze) and open cases; import",
+    "new": "Re-run rule T01 on the bulk with the production MIG_IDMAP; delta extract (D1 → freeze, P_DELTA = X); import bulk and delta: phone calls, tasks, e-mails, notes (C035); then open cases from the P_OPEN = X file (C036)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R1C2P0",
+    "old": "default today − 24 months to cut-off D1",
+    "new": "default CRM freeze date (read-only Fri 18:00, C026) − 24 months to cut-off D1; ignored when P_OPEN = X"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R5C2P0",
+    "old": "Extract open follow-ups only (M10) – separate file",
+    "new": "Extract open follow-ups only (M10) – separate file; selected by status at freeze, P_FROM / P_TO ignored (open items older than 24 months included)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R1C2P0",
+    "old": "Selection by process type and created-on",
+    "new": "Selection by process type and created-on (created-on not applied with P_OPEN = X)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R2C2P0",
+    "old": "; open follow-up → Case (M10)",
+    "new": "; history never becomes a Case (open follow-ups come from the M10 file via ZMIG_CASETYPE, section 4.9)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R8C0P0",
+    "old": "T-0 step 5",
+    "new": "Sun (T-1)"
+   }
+  ]
+ }
+]
