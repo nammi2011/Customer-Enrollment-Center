@@ -1,0 +1,86 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Workshop_Pack_v1.9.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Workshop Pack v1.8",
+    "new": "Workshop Pack v1.9"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R3C0P0",
+    "cells": [
+     "Change in v1.9",
+     "BPD-09 Interaction Log fields (Configuration Guide v2.0, 2.4.2 steps 16–19): Identity check (ZIL_IDCHK), Contact outcome (ZIL_OUTCOME) and Callback date on every logged interaction, for first-contact resolution, open callbacks and unverified account contacts; note templates for Case notes only (test tenant, 19 December 2026) with knowledge article KB-NT-001 for Interaction Log notes. Two business rules for workshop 3, acceptance criteria added to ST-09.011 and ST-09.020, questions 09.34 and 09.35 (BPD-09 now 35 questions, total 174); question 03.19 on note templates now notes the result"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R9C8P0",
+    "old": "33",
+    "new": "35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R10C8P0",
+    "old": "172",
+    "new": "174"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T81R7C0P0",
+    "cells": [
+     "Interaction Log fields",
+     "Each logged interaction records Identity check (01 account number and name, 02 service address and name, 03 security PIN or question, 04 authorized person, 09 not verified – information only), Contact outcome (01 resolved, 02 case created, 03 field visit or service order, 04 transferred, 05 callback promised, 06 information only) and a Callback date when the outcome is 05. Identity check and outcome mandatory for CSRs, like the contact reason"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T81R7C0P0",
+    "cells": [
+     "Notes",
+     "Notes stay free text. Case notes use the 15 note templates NT-BILL … NT-OTH (one per contact reason). SAP offers note templates only for Case notes (checked in the test tenant, 19 December 2026), so in the Interaction Log agents copy the template from knowledge article KB-NT-001"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T89R11C4P0",
+    "old": "is created on the customer timeline.",
+    "new": "is created on the customer timeline. / Given the logged call, when I save without a contact outcome, then the save is blocked; when I choose outcome 05 'Callback promised', then I enter the callback date."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T89R20C4P0",
+    "old": "and in the contact reports.",
+    "new": "and in the contact reports. / Given the in-person contact, when I save it, then its identity check and contact outcome are recorded and the contact counts in the first-contact-resolution report."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T32R11C2P0",
+    "old": "should any be limited to one team?",
+    "new": "should any be limited to one team? Note: SAP offers note templates for Case notes only; Interaction Log notes use knowledge article KB-NT-001 (proposal: 15 templates, one per contact reason)."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T91R33C0P0",
+    "cells": [
+     "09.34",
+     "5",
+     "Interaction Log fields: please confirm the identity-check codes and the contact-outcome codes (Configuration Guide v2.0, 2.4.2), that both are mandatory for CSRs, and whether a callback date is required when the outcome is 'Callback promised'. (AD-D6)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T91R33C0P0",
+    "cells": [
+     "09.35",
+     "5",
+     "Note templates: please confirm the 15 templates (one per contact reason, Interaction Log Note Templates Guide v1.0), who owns the text, and that agents copy them from knowledge article KB-NT-001 in the Interaction Log."
+    ]
+   }
+  ]
+ }
+]
