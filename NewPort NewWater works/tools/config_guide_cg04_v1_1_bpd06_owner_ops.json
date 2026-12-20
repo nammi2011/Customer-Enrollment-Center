@@ -1,0 +1,222 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-04_Case_Management_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Case Management v1.0",
+    "new": "Case Management v1.1"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "20 December 2026: owner references use the BPD numbering of BPD Catalogue v2.4. Field-service, metering, service-order, product, warranty and visit items move from 'BPD-05' to BPD-06 (5.0.0I, 5.0.0LA, 5.0.0NA, 5.0.0OA, 5.0.0AA to 5.0.0AJ, review points of 5.0.0AA and 5.0.0AF). Service quotes and new-connection quotes go to BPD-10 (5.0.0AI); payment-before-work stays with BPD-05 together with BPD-10. The form-catalogue rows of 5.0.0IA (several BPDs) are unchanged. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P442",
+    "old": "(BPD-05 / service team)",
+    "new": "(BPD-06 / service team)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P493",
+    "old": "confirm in BPD-05",
+    "new": "confirm in BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T244R2C1P0",
+    "old": "(final list BPD-05 / S/4",
+    "new": "(final list BPD-06 / S/4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T274R2C2P0",
+    "old": "case history, BPD-05",
+    "new": "case history, BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T58R4C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T107R4C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T135R4C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T147R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T248R2C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T248R4C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T254R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T254R2C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T266R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T278R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T278R2C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T283R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T283R3C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T290R2C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T290R3C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T290R4C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T290R6C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T300R6C2P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T302R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T296R1C1P0",
+    "old": "BPD-05",
+    "new": "BPD-06 / BPD-10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T296R2C1P0",
+    "old": "BPD-05 / roadmap",
+    "new": "BPD-10 / roadmap"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T296R3C1P0",
+    "old": "BPD-05 / FI-CA",
+    "new": "BPD-10 / BPD-05 / FI-CA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T302R2C1P0",
+    "old": "BPD-05 / Water Quality",
+    "new": "BPD-06 / BPD-07 Water Quality"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-00_Index_Landscape_and_Go-Live_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Go-Live v1.0",
+    "new": "Go-Live v1.1"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "20 December 2026: CG-04 issued as v1.1 (owner references use the BPD numbering of BPD Catalogue v2.4: field-service items BPD-05 → BPD-06). The note under 0.2 and the version rule in 0.4 updated. Current versions: CG-00 v1.1, CG-04 v1.1, all other volumes v1.0"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Case_Management_v1.0.docx",
+    "new": "Case_Management_v1.1.docx"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P13",
+    "old": "Some owner cells in CG-04 (5.0.0I to 5.0.0AJ) still name 'BPD-05' for field-service content, from the numbering before BPD Catalogue v2.2; that content belongs to BPD-06. ",
+    "new": "Owner references in CG-04 follow BPD Catalogue v2.4 from CG-04 v1.1 (field-service items are BPD-06). "
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P20",
+    "old": "update its version in 0.1.",
+    "new": "record it in a 'Change in' row of the CG-00 control table with the current version of every volume."
+   }
+  ]
+ }
+]
