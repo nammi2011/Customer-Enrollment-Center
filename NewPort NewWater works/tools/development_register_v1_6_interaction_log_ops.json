@@ -1,0 +1,37 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Register_v1.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Development Register v1.5",
+    "new": "Development Register v1.6"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v1.6",
+     "Interaction Log fields recorded as no development (section 4, row 'IL-1 to IL-3'): Identity check, Contact outcome and Callback date are extension fields with custom code lists ZIL_IDCHK / ZIL_OUTCOME and a form adaptation (Configuration Guide v2.0, 2.4.2 steps 16–18); note templates are standard settings (step 19; Case notes only, knowledge article KB-NT-001 for the Interaction Log). SC-I08: if built, its flow fills Contact outcome 02 'Case created' on the interaction it creates. The 13 builds, efforts and sequence are unchanged"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T4R26C0P0",
+    "cells": [
+     "IL-1 to IL-3",
+     "No development",
+     "Interaction Log fields Identity check, Contact outcome and Callback date: extension fields, custom code lists ZIL_IDCHK and ZIL_OUTCOME, form adaptation and role-based mandatory rules (Configuration Guide v2.0, 2.4.2 steps 16–18; decision AD-D6). Note templates are standard settings (step 19). Not counted as builds"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R15C1P0",
+    "old": "contacts outside the widget (walk-ins, calls while the widget is down) are counted",
+    "new": "contacts outside the widget (walk-ins, calls while the widget is down) are counted; the interaction it creates gets Contact outcome 02 'Case created' (Interaction Log fields, Configuration Guide v2.0, 2.4.2)"
+   }
+  ]
+ }
+]
