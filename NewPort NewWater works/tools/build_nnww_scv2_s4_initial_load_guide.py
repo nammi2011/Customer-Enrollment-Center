@@ -2,7 +2,7 @@
 """NNWW - S/4HANA Utilities -> SAP Service Cloud V2: initial load of master data, code lists and the check of
 transactional data, step by step.
 
-Companion to the Data Migration Step-by-Step Guide v1.6 (which keeps the CRM 7.0 history load, Part D). This guide
+Companion to the Data Migration Step-by-Step Guide v1.8 (which keeps the CRM 7.0 history load, Part D). This guide
 details its steps A5, A6 and B0-B7 for the S/4HANA side: code lists (incl. contract-account lock reasons and meter
 reading reasons), value mapping, contract accounts, premises / connection objects, points of delivery, business
 partners, products, deltas, and the proof that S/4 transactional data (locks, reads, bills, payments ...) shows live.
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER, DATE = "v1.2", "20 December 2026"
+VER, DATE = "v1.3", "20 December 2026"
 OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "Data Migration",
                    f"NNWW_SCv2_S4_Initial_Load_and_Code_Lists_Guide_{VER}.docx")
 
@@ -297,7 +297,7 @@ NOT_LOADED = [
      "Post in S/4 before the CRM freeze, or re-enter in SCv2 after go-live (freeze rule below)",
      "Open-move list empty at C025"),
     ("Move history in CRM (interaction records, notes about moves)", "Migrated as history",
-     "Interaction history of 24 months: phone calls, tasks, e-mails and notes (note type ZMIG) (Step-by-Step Guide v1.6, Part D); open follow-ups as open ZMOV cases (M10)",
+     "Interaction history of 24 months: phone calls, tasks, e-mails and notes (note type ZMIG) (Step-by-Step Guide v1.8, Part D); open follow-ups as open ZMOV cases (M10)",
      "Runbook C036"),
 ]
 
@@ -373,12 +373,14 @@ D.table(["Item", "Detail"], [
     ["Document", f"NNWW SCv2 – S/4HANA Initial Load and Code Lists Guide {VER} ({DATE})"],
     ["Purpose", "The steps to load S/4HANA Utilities master data into SCv2, to bring in every code list the utility screens need, and to prove that S/4 "
                 "transactional data (locks, reads, bills, payments, dunning …) shows correctly. One table per phase: step, where, how, check."],
-    ["Relation to other documents", "Details steps A5, A6 and B0–B7 of the Data Migration Step-by-Step Guide v1.6 and tasks C017 and C028–C034 of the Cutover Runbook v1.7 "
-                                    "(cross-reference in section 12). The CRM 7.0 history load stays in the Step-by-Step Guide v1.6, Part D."],
+    ["Relation to other documents", "Details steps A5, A6 and B0–B7 of the Data Migration Step-by-Step Guide v1.8 and tasks C017 and C028–C034 of the Cutover Runbook v1.8 "
+                                    "(cross-reference in section 12). The CRM 7.0 history load stays in the Step-by-Step Guide v1.8, Part D."],
     ["SAP sources", f"{UG}: 'SAP Service Cloud Version 2 Utilities Integration with SAP S/4HANA' (2026-10-22), ch. 5–8. {AO}: 'SAP Service Cloud Version 2, Add-On for "
                     f"Utilities' (2026-11-03), §1.1.1–1.1.3, §1.4.4–1.4.5, §1.5.4, §1.5.8 and the SAP Notes tables. {SG}: 'Set Up Guide for SAP Service Cloud Version 2' "
                     "(2026-11-03), ch. 6 and §27.7–27.9. SAP Utilities V2 service list (April 2026)."],
-    ["NNWW sources", "Data Migration Design v1.4 (objects M01–M19), Configuration Guide v1.9 (S130–S139), BPD-02, BPD-04, BPD-05 and BPD-06 drafts (lock, block and reading reasons)"],
+    ["NNWW sources", "Data Migration Design v1.5 (objects M01–M19), Configuration Guide v1.9 (S130–S139), BPD-02, BPD-04, BPD-05 and BPD-06 drafts (lock, block and reading reasons)"],
+    ["Change in v1.3", "Cross-references updated to the Step-by-Step Guide v1.8, the Cutover Runbook v1.8 and the Data Migration Design v1.5. The steps and tasks "
+                       "this guide cites are unchanged; the newer versions align migration timing and attachment codes. Nothing else changed."],
     ["Change in v1.2", "Cross-references point to the Step-by-Step Guide v1.6 and the Cutover Runbook v1.7, which now load points of delivery with the DRF model "
                        "(step B3, task C031, POD delta in B7 / C034). The 'Correction' note in section 12 is replaced by a note that the three documents agree."],
     ["Change in v1.1", "New section 11.1: utility contracts and move documents are not loaded. They are read live from S/4. Includes the cutover rule for moves still "
@@ -471,8 +473,8 @@ D.table(["When", "What"], [list(r) for r in FREEZE], [1.3, 5.7], size=7.2)
 
 D.h("12. Tenants, Cutover and Cross-Reference", 1)
 D.table(["Tenant", "Run", "Scope", "S/4 source"], [list(r) for r in TENANTS], [1.0, 1.2, 3.4, 1.4], size=7.4)
-D.table(["This guide", "Step-by-Step Guide v1.6", "Cutover Runbook v1.7"], [list(r) for r in XREF], [2.3, 2.3, 2.4], size=7.6)
-D.body("Step B3 of the Step-by-Step Guide v1.6 and task C031 of the Cutover Runbook v1.7 load the points of delivery with the DRF model (business object ISU_POD, "
+D.table(["This guide", "Step-by-Step Guide v1.8", "Cutover Runbook v1.8"], [list(r) for r in XREF], [2.3, 2.3, 2.4], size=7.6)
+D.body("Step B3 of the Step-by-Step Guide v1.8 and task C031 of the Cutover Runbook v1.8 load the points of delivery with the DRF model (business object ISU_POD, "
        f"model ZSC_INIT_POD), as in L4.5–L4.6 here ({UG} §8.4). The POD delta (SWE2 event ISUPOD) is switched on in B7 / C034. The three documents agree.", bold_lead="POD model.")
 
 D.h("13. Common Problems and Fixes", 1)
