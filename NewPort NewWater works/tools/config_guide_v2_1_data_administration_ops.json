@@ -1,0 +1,203 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Configuration_Guide_v2.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Configuration Guide v2.0",
+    "new": "Configuration Guide v2.1"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v2.1",
+     "Data Administration aligned (4.4, 4.7, settings catalogue S021–S028): one attachment / link type list of 11 codes (4.7) – link type ZLFC added for the archived CRM attachments; earlier codes ZDTH and ZBNK map to ZLEG, ZWQR to ZLAB; the attachment type ZREG renamed ZRGD so it no longer shares a code with the ZREG note type. File size 25 MB everywhere (SAP maximum 200 MB). Document Analytics described as a read-only view of attachment storage (not an AI or extraction feature). Thumbnail switch named as SAP does ('thumbnails for read access logs'). Integration direction on Note Types Assignment taken from SAP §46.6. Note-type reuse check added (4.4.1, test DT-9). Transport rules per SAP. Solution Guide references updated to §46"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T85R5C3P0",
+    "old": "ZOWN Ownership / lease, ZDTH Death certificate, ZBNK Bankruptcy order, ZPHO Photo, ZWQR Water-quality result, ZLFC Laserfiche link",
+    "new": "ZPHO Photo, ZINV Repair invoice, ZLEG Legal document, ZOWN Ownership / tenancy proof, ZMED Medical certificate, ZLAB Lab result, ZCOR Correspondence, ZRGD Regulatory record, ZMIG Migrated attachment (reserve), ZLNK System link, ZLFC Laserfiche archive link – list and use per object in 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T85R5C4P0",
+    "old": "SG 713–714",
+    "new": "SG §46.1–46.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T85R6C3P0",
+    "old": "Size limit per City policy (≤200 MB); PDF, JPG, PNG, DOCX, XLSX, MSG",
+    "new": "25 MB (SAP maximum 200 MB); MIME allow and block lists in 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T85R6C4P0",
+    "old": "SG 714–720",
+    "new": "SG §46.3–46.4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P204",
+    "old": "The assignment screen may also show an integration direction (inbound / outbound / bidirectional with S/4) – verify in the tenant.",
+    "new": "The assignment screen also sets the integration direction per note type (Inbound / Outbound / Bidirectional with S/4; Solution Guide §46.6). Keep the Z types without S/4 replication unless a BPD needs it."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P206",
+    "style_from": "P206",
+    "text": "Reuse check: SAP's Solution Guide (§46.5) says a tenant can restrict the reuse of custom note types across entities: once a custom type is assigned to one entity, it cannot be used for another. This design assigns ZCST to 4 objects, ZINT to 5 and ZMIG to up to 7. Before mock 1, run test DT-9 (4.7). If the tenant blocks the second assignment, create one type per object (for example ZINT on Case, ZINP on Phone Call) and update the matrix and the ZMIG_NOTETYPE mapping."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P214",
+    "old": "(Solution Guide §42.7–42.8)",
+    "new": "(Solution Guide §46.7–46.8; same text in §18.3–18.4)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P259",
+    "old": "(Solution Guide §42)",
+    "new": "(Solution Guide §46)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P259",
+    "old": "(Settings › Logs and Changes, §43)",
+    "new": "(Settings › Logs and Changes)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T116R4C0P0",
+    "cells": [
+     "Document Analytics",
+     "Read-only view of the attachment storage used, per application, with a date filter (seen in the SAP training tenant; SAP's guides do not describe it)",
+     "Nothing to configure. Not an AI or extraction feature – that is Document Extraction under Business Documents (4.8.5). The administrator checks storage use monthly"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T117R8C0P0",
+    "old": "ZREG",
+    "new": "ZRGD"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T117R9C4P0",
+    "old": "Only if CRM attachments are migrated",
+    "new": "Reserve – CRM attachments are archived and linked with ZLFC (Data Migration Design v1.4)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T117R10C0P0",
+    "cells": [
+     "ZLFC",
+     "Link",
+     "Laserfiche archive link",
+     "Case, Individual Customer, Account",
+     "Archived CRM attachment or a records-system document"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T118R3C0P0",
+    "old": "Thumbnails",
+    "new": "Thumbnails for read access logs"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T118R3C1P0",
+    "old": "On",
+    "new": "On (verify)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T118R3C2P0",
+    "old": "Quick photo preview",
+    "new": "SAP names the switch 'thumbnails for read access logs'; check in the test tenant what it shows before go-live"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T120R3C2P0",
+    "old": "Create ZPHO … ZLNK",
+    "new": "Create the 11 types of the table above (ZPHO … ZLFC); codes start with Z"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T120R7C2P0",
+    "old": "Not stated in the guide – plan to re-key per tenant (as note types)",
+    "new": "Change Project transports note types and their assignments, not attachment settings. SAP's Onboarding Guide lists attachment types, assignment, MIME types and attachment configuration among the settings copied in a configuration tenant copy; otherwise re-key them per tenant"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T121R8C0P0",
+    "cells": [
+     "DT-9",
+     "Assign ZINT to Case, then to Phone Call (test tenant, before mock 1)",
+     "Both assignments save. If the second is refused, switch to one note type per object (4.4.1 reuse check)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T122R1C0P0",
+    "cells": [
+     "Codes from earlier documents: ZDTH and ZBNK → ZLEG, ZWQR → ZLAB, attachment ZREG → ZRGD; NT01–NT12 used for both note templates (4.4) and notifications (4.13)",
+     "BPD-01 / BPD-03 (next versions)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T215R4C1P0",
+    "old": "(section 4.4)",
+    "new": "(section 4.7)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T553R6C4P0",
+    "old": "attachment / link types ZOWN, ZDTH, ZBNK, ZPHO, ZWQR, ZLFC, ZCOR; MIME PDF, JPG, PNG, DOCX, XLSX, MSG; size per City policy (≤200 MB). Document Analytics: off (beta, no personal data).",
+    "new": "11 attachment / link types ZPHO … ZLFC (4.7); MIME allow and block lists (4.7); 25 MB. Document Analytics: read-only storage view, nothing to configure."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T559R1C2P0",
+    "old": "(e.g., Meter Photo, Bill Copy, Signed Agreement, Proof of Occupancy, Customer ID Proof)",
+    "new": "(the 11 codes ZPHO … ZLFC in 4.7; no identity-document type)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T559R2C2P0",
+    "old": "(e.g., Meter Photo and Customer ID Proof on cases only)",
+    "new": "(per the 'Used on' column of 4.7, e.g. ZINV on Case only, ZOWN never on Service Order)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T559R5C2P0",
+    "old": "1) If in scope: confirm the setting and license in the tenant; define which inbound attachments (meter reading photos, proof of occupancy) are analyzed and to which fields extracted data maps. A related SAP feature, Document Extraction (Beta), is configured under Enterprise Service with schemas. Test with sample documents before use.",
+    "new": "Nothing to configure: a read-only view of the attachment storage used per application, with a date filter (SAP training tenant; not described in SAP's guides). The administrator checks it monthly against the storage allowance. Not an AI feature: document extraction is a separate setting under Business Documents (4.8.5), not in go-live scope."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T559R5C3P0",
+    "old": "Document type, extraction fields (verify in tenant)",
+    "new": "Application filter, date (read only)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T559R6C2P0",
+    "old": "(Internal Note, Customer-Facing Reply, Resolution Note)",
+    "new": "(ZCST, ZINT, ZRES, ZFLD, ZREG, ZMIG – 4.4)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P762",
+    "old": "billed by the waterworks",
+    "new": "billed by the utility"
+   }
+  ]
+ }
+]
