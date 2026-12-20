@@ -131,8 +131,9 @@ D.h("5. Interaction Log – Test and Fallback", 1)
 D.table(["Step", "Check", "Result and action"], [
     ["T1", "Interaction Log offers templates", "Result 19 December 2026: no – Object Type offers only Case. Repeat the check after each SAP release and when the new "
                                               "notes editor is switched on: Note Templates › Create › Object Type list, and Interaction Log › Notes › 'Add Template' icon."],
-    ["T2", "Not offered – fallback (no development)", "a) Put the 15 templates as one Knowledge Base article 'Note templates' and pin it in the Knowledge tab next to "
-                                                     "the Interaction Log; the agent copies the block for the reason into the note. "
+    ["T2", "Not offered – fallback (no development)", "a) Knowledge article KB-NT-001 'Note templates for the Interaction Log' (HTML file in Latest Docs › Note Templates; "
+                                                     "Word copy NNWW_SCv2_KB_Article_Note_Templates_v1.0) in the Knowledge tab next to the Interaction Log; "
+                                                     "the agent copies the block for the reason into the note. "
                                                      "b) Capture the most important lines as fields on the Interaction Log form (adaptation): Identity checked "
                                                      "(yes / no), Outcome (solved / follow-up / transferred), Callback date. Fields can be reported; note text cannot. "
                                                      "c) When a case is created from the call, use the Case note template there. "
