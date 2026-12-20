@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER, DATE = "v1.3", "20 December 2026"
+VER, DATE = "v1.4", "20 December 2026"
 OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "Data Migration",
                    f"NNWW_SCv2_S4_Initial_Load_and_Code_Lists_Guide_{VER}.docx")
 
@@ -378,7 +378,9 @@ D.table(["Item", "Detail"], [
     ["SAP sources", f"{UG}: 'SAP Service Cloud Version 2 Utilities Integration with SAP S/4HANA' (2026-10-22), ch. 5–8. {AO}: 'SAP Service Cloud Version 2, Add-On for "
                     f"Utilities' (2026-11-03), §1.1.1–1.1.3, §1.4.4–1.4.5, §1.5.4, §1.5.8 and the SAP Notes tables. {SG}: 'Set Up Guide for SAP Service Cloud Version 2' "
                     "(2026-11-03), ch. 6 and §27.7–27.9. SAP Utilities V2 service list (April 2026)."],
-    ["NNWW sources", "Data Migration Design v1.5 (objects M01–M19), Configuration Guide v1.9 (S130–S139), BPD-02, BPD-04, BPD-05 and BPD-06 drafts (lock, block and reading reasons)"],
+    ["NNWW sources", "Data Migration Design v1.5 (objects M01–M19), Configuration Guide volumes CG-02 v1.0 (13.2, business-partner code lists S130–S139) and CG-06 v1.0 (7.3 value mapping and code lists; 13.6 lock reasons, meter-reading reasons, Locks tab), BPD-02, BPD-04, BPD-05 and BPD-06 drafts (lock, block and reading reasons)"],
+    ["Change in v1.4", "Sources point to the split Configuration Guide volumes: CG-02 for the business-partner code lists (S130–S139) and CG-06 for the "
+                       "utilities code lists, locks and meter-reading reasons (7.3, 13.6). The Locks-tab note cites CG-06. Nothing else changed."],
     ["Change in v1.3", "Cross-references updated to the Step-by-Step Guide v1.8, the Cutover Runbook v1.8 and the Data Migration Design v1.5. The steps and tasks "
                        "this guide cites are unchanged; the newer versions align migration timing and attachment codes. Nothing else changed."],
     ["Change in v1.2", "Cross-references point to the Step-by-Step Guide v1.6 and the Cutover Runbook v1.7, which now load points of delivery with the DRF model "
@@ -416,7 +418,7 @@ D.table(["Code list", "S/4 origin", "Used in SCv2", "NNWW values"], [list(r) for
 D.h("4.3 Contract-account locks – how they work after the load", 2)
 for t in [
     "Locks are not loaded. The Locks tab reads every lock of the contract account and its contracts live from S/4 (Get Locks, Get Contract Details for Locks).",
-    "The tab is hidden by default. Enable it by adaptation for the roles that may see or set locks (Configuration Guide v1.9).",
+    "The tab is hidden by default. Enable it by adaptation for the roles that may see or set locks (Configuration Guide CG-06, 13.6 – Contract Account Guide and Collections Config Guide).",
     "The import (L1.4) gives each lock type its reasons. An existing S/4 lock whose reason is missing from the import shows without a proper description, and agents cannot choose that reason.",
     "Agents create, change and delete locks in SCv2 (lock type, reason, start and end date). S/4 stores them (Create / Change / Delete Lock). Billing blocks on contracts use Create, Update and Remove Billing Block with the billing block and release reasons.",
     "Clean the S/4 locks before the load (L2.3, L2.4): SCv2 shows them as they are, including expired or open-ended ones.",
