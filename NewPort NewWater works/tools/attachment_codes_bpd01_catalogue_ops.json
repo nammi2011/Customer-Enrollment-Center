@@ -1,0 +1,89 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts/BPD 01 Customer and Account Master Data v0.7.docx",
+  "new_version": "0.8",
+  "change": "Attachment codes aligned with Configuration Guide v2.1 section 4.7: deceased and bankruptcy evidence use the legal-document type ZLEG (restricted access) instead of ZDTH / ZBNK",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T5R1C1P0",
+    "old": "attachment types ZDTH / ZBNK",
+    "new": "the legal-document attachment type ZLEG (death certificate, bankruptcy order)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R2C0P0",
+    "old": "ZOWN / ZDTH / ZBNK",
+    "new": "ZOWN / ZLEG"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R2C1P0",
+    "old": "Ownership or lease proof, death certificate, bankruptcy order (attachment types)",
+    "new": "Ownership or lease proof (ZOWN); death certificate, bankruptcy order or court order (ZLEG, restricted access) – attachment types, Configuration Guide v2.1 section 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R9C2P0",
+    "old": "death certificate (ZDTH)",
+    "new": "death certificate (attachment type ZLEG)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R15C1P0",
+    "old": "attachment types ZDTH / ZBNK",
+    "new": "attachment type ZLEG"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts/BPD 01 Customer and Account Master Data v0.8.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T3R8C2P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Catalogue_v2.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "BPD Catalogue v2.3",
+    "new": "BPD Catalogue v2.4"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v2.4",
+     "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 – BPD-07 uses the lab-result type ZLAB (was ZWQR); BPD-01 deceased-customer evidence uses the legal-document type ZLEG (was ZDTH). BPD-01 draft v0.8 matches. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P113",
+    "old": "Attachment types ZPHO, ZWQR;",
+    "new": "Attachment types ZPHO, ZLAB;"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R8C3P0",
+    "old": "(ZDTH)",
+    "new": "(ZLEG, restricted)"
+   }
+  ]
+ }
+]
