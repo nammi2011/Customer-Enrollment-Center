@@ -4,7 +4,7 @@
     <participant id="pool_P1_4" name="Newport News Waterworks – 1.4 E-mail and chat intake" processRef="proc_P1_4"/>
   </collaboration>
   <process id="proc_P1_4" name="1.4 E-mail and chat intake" isExecutable="false">
-    <documentation>Shared-mailbox e-mail channel, chat widget, queues and routing rules
+    <documentation>Shared-mailbox e-mail channel, Zoom chat widget (NNWW website and embedded in MiPortal), MiPortal forms to cases through G15, queues and routing rules. Fit to standard: Fit – configuration; MiPortal forms need integration G15 (MP-D04).
 Fit to standard: Configuration.
 SAP standard object / process: E-mail channels, chat
 BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
@@ -30,7 +30,7 @@ BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process ar
     </laneSet>
     <startEvent id="P1_4_start" name="Start"><outgoing>P1_4_f1</outgoing></startEvent>
     <task id="P1_4_t1" name="10 Customer sends an e-mail to the customer service mailbox or submits a contact …">
-      <documentation>Customer sends an e-mail to the customer service mailbox or submits a contact form on the SEW portal.; System: SEW; SAP object: Shared mailbox / SEW contact form; SEW forms reach SCv2 through the case / interaction API in Integration Suite.</documentation>
+      <documentation>Customer sends an e-mail to the customer service mailbox or submits a contact or service request form in MiPortal.; System: MiPortal; SAP object: Shared mailbox / MiPortal form (G15); MiPortal forms reach SCv2 as cases through G15 (portal request to case and status) in Integration Suite. MiPortal pulls the status (MP-D04).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
       <incoming>P1_4_f1</incoming><outgoing>P1_4_f2</outgoing>
     </task>
@@ -40,17 +40,17 @@ BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process ar
       <incoming>P1_4_f2</incoming><outgoing>P1_4_f3</outgoing>
     </serviceTask>
     <serviceTask id="P1_4_t3" name="30 E-mail-to-case rule creates a case with a case type determined by the receiving …">
-      <documentation>E-mail-to-case rule creates a case with a case type determined by the receiving mailbox or form topic and routes it to the team queue.; System: SCv2; SAP object: E-mail to case, routing rules; CDD-04.</documentation>
+      <documentation>E-mail-to-case rule creates a case with a case type determined by the receiving mailbox or form topic and routes it to the team queue.; System: SCv2; SAP object: E-mail to case, routing rules; CDD-04. A MiPortal form creates the case directly through G15, with the case type and category mapped from the form type.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P1_4_f3</incoming><outgoing>P1_4_f4</outgoing>
     </serviceTask>
     <serviceTask id="P1_4_t4" name="40 Auto-acknowledgement e-mail is sent with the case number and target response …">
-      <documentation>Auto-acknowledgement e-mail is sent with the case number and target response time.; System: SCv2; SAP object: E-mail template</documentation>
+      <documentation>Auto-acknowledgement e-mail is sent with the case number and target response time.; System: SCv2; SAP object: E-mail template; also for MiPortal requests. SCv2 is the only sender of case acknowledgement, status and closure e-mails (MP-D07, MP-D13).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P1_4_f4</incoming><outgoing>P1_4_f5</outgoing>
     </serviceTask>
-    <task id="P1_4_t5" name="50 Chat: customer opens the chat widget on the NNWW website or SEW portal">
-      <documentation>Chat: customer opens the chat widget on the NNWW website or SEW portal; the pre-chat form captures name, account number and topic; chat is routed to the chat queue.; System: SCv2; SAP object: Chat channel; Business hours only [confirm]; outside hours the widget offers the contact form.</documentation>
+    <task id="P1_4_t5" name="50 Chat: customer opens the Zoom Contact Center chat widget on the NNWW website or …">
+      <documentation>Chat: customer opens the Zoom Contact Center chat widget on the NNWW website or in MiPortal and the mobile app; the pre-chat form captures name, account number and topic; chat is routed to the chat queue.; System: SCv2; SAP object: Chat channel; Business hours only [confirm]; outside hours the widget offers the MiPortal contact form. Signed-in MiPortal chat passes the e-mail and contract account. Any bot hands off into the Zoom queue (MP-D06) [to confirm with Avertra].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
       <incoming>P1_4_f5</incoming><outgoing>P1_4_f6</outgoing>
     </task>

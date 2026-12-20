@@ -4,7 +4,7 @@
     <participant id="pool_P4_1" name="Newport News Waterworks – 4.1 Move-in (security deposit, rate category, new contract account)" processRef="proc_P4_1"/>
   </collaboration>
   <process id="proc_P4_1" name="4.1 Move-in (security deposit, rate category, new contract account)" isExecutable="false">
-    <documentation>Guided move-in with dry-run (isu_c4c_v2_move, bp_security_dep, rate_category, ca_details); NNWW rules via request exit and S/4 BRFplus
+    <documentation>Guided move-in with dry-run (isu_c4c_v2_move, bp_security_dep, rate_category, ca_details); NNWW rules via request exit and S/4 BRFplus. Fit to standard: Fit – standard + extension; development D1. Replaces legacy objects #219, #213, #72.
 Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #219, #213, #72.
 SAP standard object / process: Move-in (Move Integration Service)
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Customer Move-In · Owner: Customer Service</documentation>
@@ -35,7 +35,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Custome
     </laneSet>
     <startEvent id="P4_1_start" name="Start"><outgoing>P4_1_f1</outgoing></startEvent>
     <userTask id="P4_1_t1" name="10 Receive start-service request">
-      <documentation>Receive start-service request (phone via IVR hand-off, e-mail, SEW web form or walk-in) and authenticate the caller as the applicant or an authorised contact; System: SCv2; SAP object: Live activity center, Customer verification guided flow; Web and IVR requests arrive as SCv2 cases with the requested date and premise pre-filled</documentation>
+      <documentation>Receive start-service request (phone via IVR hand-off, e-mail, MiPortal online start-service form or walk-in) and authenticate the caller as the applicant or an authorised contact; System: SCv2; SAP object: Live activity center, Customer verification guided flow; A MiPortal start that S/4HANA completes needs no case; MiPortal review-first requests (G15), failed MiPortal moves (ZMOV, D4 EV-07) and IVR requests arrive as SCv2 cases with the requested date and premise pre-filled</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_1_f1</incoming><outgoing>P4_1_f2</outgoing>
     </userTask>
@@ -45,7 +45,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Custome
       <incoming>P4_1_f2</incoming><outgoing>P4_1_f3</outgoing>
     </userTask>
     <userTask id="P4_1_t3" name="30 Search and open the premise">
-      <documentation>Search and open the premise (service address) and check current occupancy, open move-out, pending move-in, locks and whether the premise has been vacant / water off for more than the vacancy threshold; System: SCv2; SAP object: Premise workspace, ISU object search; Vacant &gt; 30 days [confirm] triggers a turn-on field order with leak check instead of an AMI-read-only start</documentation>
+      <documentation>Search and open the premise (service address) and check current occupancy, open move-out, pending move-in, locks, consumption since the last move-out reading (possible WON usage, see WON exception) and whether the premise has been vacant / water off for more than the vacancy threshold; ask whether the applicant rents or owns – for renters a lease, landlord letter or Tenant Authorization Form (TAF) is verified and attached as ZOWN, or sent in by the tenant or owner (ZMOV case 'Lease pending'); System: SCv2; SAP object: Premise workspace, ISU object search; Vacant &gt; 30 days [confirm] triggers a turn-on field order with leak check instead of an AMI-read-only start; service inactive 5 years or more stops the move-in until the 5-year usable check order is completed (move-in date = meter placement date)</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_1_f3</incoming><outgoing>P4_1_f4</outgoing>
     </userTask>
@@ -69,13 +69,13 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Custome
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_1_f7</incoming><outgoing>P4_1_f8</outgoing>
     </userTask>
-    <userTask id="P4_1_t8" name="80 Review the security deposit proposed by S/4HANA from payment history / credit …">
-      <documentation>Review the security deposit proposed by S/4HANA from payment history / credit score; apply an exemption reason or adjust within the CSR tolerance; System: SCv2; SAP object: Security deposit step (bp_security_dep); S/4 FPSEC1 request; Exemption reasons from S/4 code list; deposit override above tolerance needs supervisor approval [confirm]</documentation>
+    <userTask id="P4_1_t8" name="80 Enter the Advance Fee">
+      <documentation>Enter the Advance Fee (cash security deposit): select the deposit type and reason and enter the amount for the meter size at the premise. Calculate Deposit proposes the amount only if NNWW decides to implement the SAP deposit BAdI. Apply an exemption reason only where policy allows; System: SCv2; SAP object: Security deposit step (bp_security_dep); S/4 FPSEC1 request; Exemption reasons from S/4 code list; deposit override above tolerance needs supervisor approval [confirm]</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_1_f8</incoming><outgoing>P4_1_f9</outgoing>
     </userTask>
-    <userTask id="P4_1_t9" name="90 Confirm account establishment fee">
-      <documentation>Confirm account establishment fee (auto-assessed, waivable with reason) and read the start-of-service terms &amp; conditions to the customer; System: SCv2; SAP object: Terms &amp; conditions step; S/4 fee posting; Fee amount and after-hours surcharge per NNWW fee schedule [confirm]</documentation>
+    <userTask id="P4_1_t9" name="90 Confirm the $50.00 Account Fee">
+      <documentation>Confirm the $50.00 Account Fee (posted automatically by S/4 as a move-in charge on new accounts and transfers). The wizard has no fee field; a waiver is a 'CF Cr-Account Fee' manual posting (or reversal from Open Items) with a reason. Read the start-of-service terms &amp; conditions to the customer.; System: SCv2; SAP object: Terms &amp; conditions step; S/4 fee posting; Fee amount and after-hours surcharge per NNWW fee schedule [confirm]</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_1_f9</incoming><outgoing>P4_1_f10</outgoing>
     </userTask>
@@ -85,7 +85,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Custome
       <incoming>P4_1_f10</incoming><outgoing>P4_1_f11</outgoing>
     </serviceTask>
     <serviceTask id="P4_1_t11" name="110 Determine field work: if the water is off, the premise was vacant beyond …">
-      <documentation>Determine field work: if the water is off, the premise was vacant beyond threshold or the meter does not communicate, create a turn-on / read order; otherwise the move-in read is taken from Sentryx for the start date; System: S/4HANA; SAP object: Move-in reading (MR reason 06), PM/CS service order; Order sent by Integration Suite to Clevest; billing block set if same-party-in or identity verification is pending</documentation>
+      <documentation>Determine field work: if the water is off, the premise was vacant beyond threshold or the meter does not communicate, create a turn-on / read order; otherwise the move-in read is taken from Sentryx for the start date. Exception: for an NSI premise (meter set by a completed NSI order and never moved in) no order is created, the vacancy rule does not apply and the installation read is the move-in read; System: S/4HANA; SAP object: Move-in reading (MR reason 06), PM/CS service order; Order sent by Integration Suite to Clevest; billing block set if same-party-in or identity verification is pending</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P4_1_f11</incoming><outgoing>P4_1_f12</outgoing>
     </serviceTask>
@@ -94,8 +94,8 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Custome
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_1_f12</incoming><outgoing>P4_1_f13</outgoing>
     </userTask>
-    <serviceTask id="P4_1_t13" name="130 Send welcome / start-of-service confirmation">
-      <documentation>Send welcome / start-of-service confirmation (e-mail or letter) and SEW registration invitation; close the case and log the interaction; System: SCv2; SAP object: Correspondence, interaction timeline; Case auto-closes when S/4 confirms move-in and any turn-on order is completed</documentation>
+    <serviceTask id="P4_1_t13" name="130 Recap with the customer">
+      <documentation>Recap with the customer (move-in date, service address, confirmation number, account and advance fees on the first bill within about 30 days, advance fee credited on the final bill, HRSD is notified, customer need not be present, faucets off at a vacant premise or a second-trip fee applies); send welcome / start-of-service confirmation (e-mail or letter) with an invitation to register in MiPortal; close the case and log the interaction; System: SCv2; SAP object: Correspondence, interaction timeline; Case auto-closes when S/4 confirms move-in and any turn-on order is completed</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P4_1_f13</incoming><outgoing>P4_1_f14</outgoing>
     </serviceTask>

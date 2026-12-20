@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_PA1_3" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_PA1_3">
+    <participant id="pool_PA1_3" name="Newport News Waterworks – A1.3 Meter replacement, removal and retirement" processRef="proc_PA1_3"/>
+  </collaboration>
+  <process id="proc_PA1_3" name="A1.3 Meter replacement, removal and retirement" isExecutable="false">
+    <documentation>Replacement (EG30) and removal (EG32) with final read; Sentryx endpoint retired through SMDS change / cancellation (Note 2470694)
+Fit to standard: Standard. Development / extension: AM-I01, AM-E01. Replaces legacy objects: #93, #94, #95.
+SAP standard object / process: Replacement EG30, removal EG32; SMDS cancellation
+BPD: AMI-BPD-01 AMI Device and Endpoint Lifecycle · Process area: A1 Device and Endpoint Lifecycle · Owner: Metering &amp; AMI</documentation>
+    <laneSet id="ls_PA1_3">
+      <lane id="lane_PA1_3_0" name="Back office">
+        <flowNodeRef>PA1_3_start</flowNodeRef>
+        <flowNodeRef>PA1_3_t1</flowNodeRef>
+        <flowNodeRef>PA1_3_t2</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_3_1" name="Field technician">
+        <flowNodeRef>PA1_3_t3</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_3_2" name="Meter shop">
+        <flowNodeRef>PA1_3_t6</flowNodeRef>
+        <flowNodeRef>PA1_3_t9</flowNodeRef>
+        <flowNodeRef>PA1_3_end</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_3_3" name="Metering &amp; AMI">
+        <flowNodeRef>PA1_3_t8</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_3_4" name="SAP Integration Suite">
+        <flowNodeRef>PA1_3_t4</flowNodeRef>
+      </lane>
+      <lane id="lane_PA1_3_5" name="SAP S/4HANA Utilities">
+        <flowNodeRef>PA1_3_t5</flowNodeRef>
+        <flowNodeRef>PA1_3_t7</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="PA1_3_start" name="Start"><outgoing>PA1_3_f1</outgoing></startEvent>
+    <userTask id="PA1_3_t1" name="10 Replacement or removal is triggered: AMI failure">
+      <documentation>Replacement or removal is triggered: AMI failure (endpoint dead &gt; policy days), stopped / under-registering meter, accuracy test due (large meters), size change, service abandonment or demolition.; System: S/4HANA; SAP object: BPEM case / PM notification; Periodic replacement planned from certification-due list.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_3_f1</incoming><outgoing>PA1_3_f2</outgoing>
+    </userTask>
+    <userTask id="PA1_3_t2" name="20 Create the exchange or removal field order referencing old device, device …">
+      <documentation>Create the exchange or removal field order referencing old device, device location and required new size / category.; System: SCv2; SAP object: Service order / PM order; Size change needs rate / meter-size-based charge review.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_3_f2</incoming><outgoing>PA1_3_f3</outgoing>
+    </userTask>
+    <userTask id="PA1_3_t3" name="30 Technician reads the old register">
+      <documentation>Technician reads the old register (final read), removes the meter, installs new meter and endpoint, records both reads and reason code.; System: Clevest; SAP object: Exchange completion form; Photo of old dial required for billing disputes [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_3_f3</incoming><outgoing>PA1_3_f4</outgoing>
+    </userTask>
+    <serviceTask id="PA1_3_t4" name="40 Integration Suite posts full replacement: removal read">
+      <documentation>Integration Suite posts full replacement: removal read (MR reason 25) on old device, installation read (MR reason 24) on new device, same activity date.; System: Integration Suite; SAP object: EG30 full replacement logic; SAP standard EG30 = full replacement; EG32 = full removal.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_3_f4</incoming><outgoing>PA1_3_f5</outgoing>
+    </serviceTask>
+    <serviceTask id="PA1_3_t5" name="50 For removal only (no replacement): full removal with final read">
+      <documentation>For removal only (no replacement): full removal with final read; installation remains without device and is flagged for vacancy / abandonment follow-up.; System: S/4HANA; SAP object: EG32; Active contract without device → BPEM case.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_3_f5</incoming><outgoing>PA1_3_f6</outgoing>
+    </serviceTask>
+    <userTask id="PA1_3_t6" name="60 Removed meter returned to meter-shop stock with status 'removed">
+      <documentation>Removed meter returned to meter-shop stock with status 'removed – to test' or 'scrap'; test result recorded for disputed-accuracy removals.; System: S/4HANA; SAP object: Goods movement / device inspection result; Accuracy result can trigger consumption adjustment (billing).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_3_f6</incoming><outgoing>PA1_3_f7</outgoing>
+    </userTask>
+    <serviceTask id="PA1_3_t7" name="70 SMDS sends change for the new pairing and retires the old endpoint">
+      <documentation>SMDS sends change for the new pairing and retires the old endpoint (cancellation / replacement per Note 2470694).; System: S/4HANA; SAP object: REAMI_SIMPLEMDSYNC; Old endpoint must stop sending reads to this POD.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>PA1_3_f7</incoming><outgoing>PA1_3_f8</outgoing>
+    </serviceTask>
+    <userTask id="PA1_3_t8" name="80 Validate first read on new meter and final consumption on old meter">
+      <documentation>Validate first read on new meter and final consumption on old meter; outsorted reads worked in MR correction.; System: S/4HANA; SAP object: EL27 / MR monitoring; Old meter final bill segment billed with actual read.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_3_f8</incoming><outgoing>PA1_3_f9</outgoing>
+    </userTask>
+    <userTask id="PA1_3_t9" name="90 Scrap retired meters (goods issue to scrap), set equipment status inactive">
+      <documentation>Scrap retired meters (goods issue to scrap), set equipment status inactive; archive eligible device history per retention.; System: S/4HANA; SAP object: MIGO scrapping / equipment status; Meter history retained per NNWW records schedule [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>PA1_3_f9</incoming><outgoing>PA1_3_f10</outgoing>
+    </userTask>
+    <endEvent id="PA1_3_end" name="End"><incoming>PA1_3_f10</incoming></endEvent>
+    <sequenceFlow id="PA1_3_f1" sourceRef="PA1_3_start" targetRef="PA1_3_t1"/>
+    <sequenceFlow id="PA1_3_f2" sourceRef="PA1_3_t1" targetRef="PA1_3_t2"/>
+    <sequenceFlow id="PA1_3_f3" sourceRef="PA1_3_t2" targetRef="PA1_3_t3"/>
+    <sequenceFlow id="PA1_3_f4" sourceRef="PA1_3_t3" targetRef="PA1_3_t4"/>
+    <sequenceFlow id="PA1_3_f5" sourceRef="PA1_3_t4" targetRef="PA1_3_t5"/>
+    <sequenceFlow id="PA1_3_f6" sourceRef="PA1_3_t5" targetRef="PA1_3_t6"/>
+    <sequenceFlow id="PA1_3_f7" sourceRef="PA1_3_t6" targetRef="PA1_3_t7"/>
+    <sequenceFlow id="PA1_3_f8" sourceRef="PA1_3_t7" targetRef="PA1_3_t8"/>
+    <sequenceFlow id="PA1_3_f9" sourceRef="PA1_3_t8" targetRef="PA1_3_t9"/>
+    <sequenceFlow id="PA1_3_f10" sourceRef="PA1_3_t9" targetRef="PA1_3_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_PA1_3" name="A1.3 Meter replacement, removal and retirement">
+    <bpmndi:BPMNPlane id="plane_PA1_3" bpmnElement="collab_PA1_3">
+      <bpmndi:BPMNShape id="pool_PA1_3_di" bpmnElement="pool_PA1_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="1765" height="720"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_3_0_di" bpmnElement="lane_PA1_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_3_1_di" bpmnElement="lane_PA1_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_3_2_di" bpmnElement="lane_PA1_3_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_3_3_di" bpmnElement="lane_PA1_3_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_3_4_di" bpmnElement="lane_PA1_3_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_PA1_3_5_di" bpmnElement="lane_PA1_3_5" isHorizontal="true"><dc:Bounds x="30" y="600" width="1735" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_start_di" bpmnElement="PA1_3_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t1_di" bpmnElement="PA1_3_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t2_di" bpmnElement="PA1_3_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t3_di" bpmnElement="PA1_3_t3"><dc:Bounds x="520" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t4_di" bpmnElement="PA1_3_t4"><dc:Bounds x="685" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t5_di" bpmnElement="PA1_3_t5"><dc:Bounds x="850" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t6_di" bpmnElement="PA1_3_t6"><dc:Bounds x="1015" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t7_di" bpmnElement="PA1_3_t7"><dc:Bounds x="1180" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t8_di" bpmnElement="PA1_3_t8"><dc:Bounds x="1345" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_t9_di" bpmnElement="PA1_3_t9"><dc:Bounds x="1510" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PA1_3_end_di" bpmnElement="PA1_3_end"><dc:Bounds x="1685" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="PA1_3_f1_di" bpmnElement="PA1_3_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f2_di" bpmnElement="PA1_3_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f3_di" bpmnElement="PA1_3_f3"><di:waypoint x="475" y="60"/><di:waypoint x="498" y="60"/><di:waypoint x="498" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f4_di" bpmnElement="PA1_3_f4"><di:waypoint x="640" y="180"/><di:waypoint x="662" y="180"/><di:waypoint x="662" y="540"/><di:waypoint x="685" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f5_di" bpmnElement="PA1_3_f5"><di:waypoint x="805" y="540"/><di:waypoint x="828" y="540"/><di:waypoint x="828" y="660"/><di:waypoint x="850" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f6_di" bpmnElement="PA1_3_f6"><di:waypoint x="970" y="660"/><di:waypoint x="992" y="660"/><di:waypoint x="992" y="300"/><di:waypoint x="1015" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f7_di" bpmnElement="PA1_3_f7"><di:waypoint x="1135" y="300"/><di:waypoint x="1158" y="300"/><di:waypoint x="1158" y="660"/><di:waypoint x="1180" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f8_di" bpmnElement="PA1_3_f8"><di:waypoint x="1300" y="660"/><di:waypoint x="1322" y="660"/><di:waypoint x="1322" y="420"/><di:waypoint x="1345" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f9_di" bpmnElement="PA1_3_f9"><di:waypoint x="1465" y="420"/><di:waypoint x="1488" y="420"/><di:waypoint x="1488" y="300"/><di:waypoint x="1510" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PA1_3_f10_di" bpmnElement="PA1_3_f10"><di:waypoint x="1630" y="300"/><di:waypoint x="1685" y="300"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

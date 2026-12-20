@@ -4,7 +4,7 @@
     <participant id="pool_P4_2" name="Newport News Waterworks – 4.2 Move-out (final bill, final-account payment method and dunning)" processRef="proc_P4_2"/>
   </collaboration>
   <process id="proc_P4_2" name="4.2 Move-out (final bill, final-account payment method and dunning)" isExecutable="false">
-    <documentation>Guided move-out with reading estimate/validate; S/4 sets final-account attributes by determination
+    <documentation>Guided move-out with reading estimate/validate; S/4 sets final-account attributes by determination. Fit to standard: Fit – standard + extension; development D1. Replaces legacy objects #220, #373, #75.
 Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #220, #373, #75.
 SAP standard object / process: Move-out
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-04 Handle Customer Move-Out and Final Account · Owner: Customer Service</documentation>
@@ -34,7 +34,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-04 Handle Custome
     </laneSet>
     <startEvent id="P4_2_start" name="Start"><outgoing>P4_2_f1</outgoing></startEvent>
     <userTask id="P4_2_t1" name="10 Receive stop-service request">
-      <documentation>Receive stop-service request (phone, SEW, IVR, e-mail) and authenticate the caller as account holder or authorised contact; System: SCv2; SAP object: Customer verification; Executor / power of attorney documentation required for deceased or incapacitated account holder</documentation>
+      <documentation>Receive stop-service request (phone, MiPortal, IVR, e-mail; a MiPortal stop that S/4HANA completes needs no CSR step, review-first requests arrive through G15 and failed ones as ZMOV through D4 EV-07) and authenticate the caller as account holder or authorised contact; System: SCv2; SAP object: Customer verification; Executor / power of attorney documentation required for deceased or incapacitated account holder</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_2_f1</incoming><outgoing>P4_2_f2</outgoing>
     </userTask>
@@ -88,8 +88,8 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-04 Handle Custome
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_2_f11</incoming><outgoing>P4_2_f12</outgoing>
     </userTask>
-    <serviceTask id="P4_2_t12" name="120 Send move-out confirmation, log interaction and close case">
-      <documentation>Send move-out confirmation, log interaction and close case; System: SCv2; SAP object: Correspondence, interaction timeline</documentation>
+    <serviceTask id="P4_2_t12" name="120 Recap with the customer">
+      <documentation>Recap with the customer (move-out date, forwarding address, confirmation number, HRSD is notified); send move-out confirmation, log interaction and close case; System: SCv2; SAP object: Correspondence, interaction timeline</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P4_2_f12</incoming><outgoing>P4_2_f13</outgoing>
     </serviceTask>

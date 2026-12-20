@@ -13,8 +13,9 @@ sys.path.insert(0, HERE)
 import nnww_enrich as EN
 
 SYSNAME = {"SCv2": "SAP Service Cloud V2", "S/4HANA": "SAP S/4HANA Utilities", "Integration Suite": "SAP Integration Suite", "Sentryx": "Mueller Sentryx",
-           "Clevest": "Clevest field mobility", "SEW": "SEW customer portal", "IVR": "IVR", "Cityworks": "Cityworks"}
-SYS_ORDER = ["SEW customer portal", "IVR", "SAP Service Cloud V2", "SAP Integration Suite", "SAP S/4HANA Utilities", "Mueller Sentryx", "Clevest field mobility", "Cityworks"]
+           "Clevest": "Clevest field mobility", "SEW": "Avertra MiPortal", "MiPortal": "Avertra MiPortal", "MiCustomer": "Avertra MiPortal", "MiComm": "Avertra MiComm",
+           "IVR": "IVR", "Cityworks": "Cityworks", "S/4": "SAP S/4HANA Utilities", "S/4 FI-CA": "SAP S/4HANA Utilities", "S/4HANA FI-CA": "SAP S/4HANA Utilities"}
+SYS_ORDER = ["Avertra MiPortal", "Avertra MiComm", "IVR", "SAP Service Cloud V2", "SAP Integration Suite", "SAP S/4HANA Utilities", "Mueller Sentryx", "Clevest field mobility", "Cityworks"]
 ROLE_NORM = {"Metering & AMI (master data)": "Metering & AMI"}
 AMI_LANE = {"C": "Customer", "A": "NNWW user", "S": "SAP S/4HANA Utilities", "I": "SAP Integration Suite", "P": "Mueller Sentryx", "F": "Clevest field mobility"}
 FIT = {"STD": "Standard", "CFG": "Configuration", "DEV": "Development", "EXT": "Extension", "GAP": "Gap"}
@@ -61,7 +62,144 @@ def architecture():
                 procs.append(dict(id=pid, name=pr[1], fit=pr[2], desc=pr[3], dev=pr[4], legacy=pr[5], sap=M.SAP_OBJ.get(pid, ""), steps=st))
             areas.append(dict(id=c, name=ch[1], desc=ch[3], procs=procs))
         out.append(dict(l1="Meter to Cash – Advanced Metering (AMI)", track="AMI", bpd=b[0], title=b[1], owner=b[3], coowner=b[4], wave=b[5], areas=areas))
-    return out
+    return _from_bpds(out)
+
+
+# ------------------------------------------------------------------ the released BPD documents are the master
+BPD_DIR = os.path.join(os.path.dirname(HERE), "Solution Design", "Service Cloud", "BPD Drafts")
+BPD_META = {"BPD-10": dict(title="New Services and Development Requests", owner="Engineering (New Services)", coowner="Customer Service", wave=2)}
+_SEW = [(r"SEW customer portal", "MiPortal"), (r"SEW portal", "MiPortal"), (r"\bSEW\b", "MiPortal"),
+        # notices are sent by MiComm (decision MP-D07); card payments come through the payment processor (MP-D05)
+        (r"MiPortal notification", "MiComm notification"), (r"MiPortal alert", "MiComm alert"), (r"via MiPortal / SMS", "by MiComm (e-mail / SMS)"),
+        (r"MiPortal / SMS (notice )?optional", lambda m: f"MiComm e-mail / SMS {m.group(1) or ''}optional"), (r"print / e-bill / MiPortal", "print / e-bill; MiComm notice"),
+        (r"Real-time for MiPortal / IVR\.", "MiPortal and IVR payments come through the payment processor (payment lot, timing to confirm).")]
+
+
+def _mip(t):
+    """SEW is decommissioned (18 December 2026): Avertra MiPortal is the portal."""
+    if isinstance(t, str):
+        for a, b in _SEW:
+            t = re.sub(a, b, t)
+    return t
+
+
+def latest_bpds(folder=None):
+    """{'BPD-08': path of the newest 'BPD 08 … vX.Y.docx'}."""
+    best = {}
+    for f in os.listdir(folder or BPD_DIR):
+        m = re.match(r"BPD (\d\d) (.+) v(\d+)\.(\d+)\.docx$", f)
+        if m:
+            k, v = "BPD-" + m.group(1), (int(m.group(3)), int(m.group(4)))
+            if k not in best or v > best[k][0]:
+                best[k] = (v, os.path.join(folder or BPD_DIR, f), m.group(2))
+    return {k: (p, t) for k, (v, p, t) in sorted(best.items())}
+
+
+def read_bpd(path):
+    """Processes of one BPD document: [dict(id, name, area, desc, steps)] in the order of 'Business Process Flows'."""
+    import docx
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+    d = docx.Document(path)
+    els = list(d.element.body.iterchildren())
+    pid_rx = re.compile(r"^([A-Z]?\d+(?:\.\d+)+)\s+(.*)$")
+    h1 = area = cur = None
+    design, flows = {}, []
+    for i, el in enumerate(els):
+        if el.tag.endswith("}p"):
+            p = Paragraph(el, d)
+            st, tx = p.style.name, p.text.strip()
+            if st == "Heading 1":
+                h1, cur = tx, None
+            elif h1 == "Business Process Design":
+                m = pid_rx.match(tx)
+                if st == "Heading 2":
+                    area, cur = tx, None
+                elif st == "Heading 3":
+                    cur = None
+                    if m:
+                        cur = design[m.group(1)] = dict(area=area, desc="")
+                elif cur is not None and tx and not cur["desc"] and not re.match(r"US-\d", tx):
+                    cur["desc"] = tx
+            elif h1 == "Business Process Flows" and st == "Heading 2":
+                m = pid_rx.match(tx)
+                cur = None
+                if m:
+                    cur = dict(id=m.group(1), name=m.group(2), steps=[])
+                    flows.append(cur)
+        elif el.tag.endswith("}tbl") and h1 == "Business Process Flows" and cur is not None and not cur["steps"]:
+            t = Table(el, d)
+            if [c.text.strip() for c in t.rows[0].cells][:2] != ["Step", "Description"]:
+                continue
+            for r in t.rows[1:]:
+                c = [x.text.strip() for x in r.cells]
+                m = re.search(r"\n\[(.*)\]\s*$", c[1], re.S)
+                step, extra = (c[1][:m.start()].strip(), m.group(1)) if m else (c[1], "")
+                sysn, _, notes = extra.partition(";")
+                cur["steps"].append(dict(no=c[0], step=re.sub(r"\s+", " ", step), role=c[3], system=sysn.strip(), object="" if c[2] in ("N/A", "—") else c[2], notes=notes.strip()))
+    for f in flows:
+        f.update(design.get(f["id"], dict(area=None, desc="")))
+    return [f for f in flows if f["steps"]]
+
+
+def _lane_fields(st):
+    """First role of 'A / B' decides the lane; 'System' lanes use the first system of 'X → Y'."""
+    role = re.split(r"\s*/\s*|;", st["role"])[0]
+    role = re.sub(r"\s*\(.*$", "", role).strip()
+    sysn = re.split(r"\s*(?:→|/|\+|\()\s*", st["system"].replace("S/4", "S4"))[0].replace("S4", "S/4").strip()
+    if sysn in ("—", "Outside SCv2") or len(sysn) > 30 or re.match(r"T\d", sysn):
+        sysn = ""
+    if role == "System" and not sysn:               # no system given: take it from the step text
+        sysn = next((v for k, v in (("MiComm", "MiComm"), ("MiPortal", "MiPortal"), ("IVR", "IVR")) if k in st["step"][:60]), "SCv2")
+    return role, sysn
+
+
+def _from_bpds(out):
+    """Overlay: process list, names, descriptions and steps of the SCv2 track come from the newest BPD documents."""
+    if not os.path.isdir(BPD_DIR):
+        return out
+    old = {p["id"]: p for g in out for a in g["areas"] for p in a["procs"]}
+    area_id = {a["name"]: a["id"] for g in out for a in g["areas"]}
+    old_area = {p["id"]: a["id"] for g in out for a in g["areas"] for p in a["procs"]}
+    groups = {g["bpd"]: g for g in out}
+    res, nxt = [], 22
+    for bpd, (path, ftitle) in latest_bpds().items():
+        g = groups.get(bpd) or dict(l1="Customer Service and Engagement", track="SCv2", bpd=bpd, **BPD_META.get(bpd, dict(title=ftitle, owner="Customer Service", coowner="—", wave=2)))
+        g = dict(g, coowner=_mip(g["coowner"]), source=os.path.basename(path), areas=[])
+        for pr in read_bpd(path):
+            an = pr["area"] or (g["areas"][-1]["name"] if g["areas"] else g["title"])
+            o = old.get(pr["id"], {})
+            if an not in area_id:                    # renamed area keeps the ID of its processes
+                area_id[an] = old_area.get(pr["id"]) or f"CS-{nxt}"
+                nxt += 0 if old_area.get(pr["id"]) else 1
+            ar = next((x for x in g["areas"] if x["name"] == an), None)
+            if ar is None:
+                ar = dict(id=area_id[an], name=an, desc="", procs=[])
+                g["areas"].append(ar)
+            steps = []
+            for st in pr["steps"]:
+                role, sysn = _lane_fields(st)
+                if role in ("", "—") and steps:      # continuation step: stays in the lane of the step before
+                    role, sysn = steps[-1]["role"], steps[-1]["system"]
+                steps.append(dict(st, role_text=st["role"], system_text=st["system"], role=role, system=sysn))
+            p = dict(id=pr["id"], name=pr["name"], fit=o.get("fit", "CFG"), desc=pr["desc"] or _mip(o.get("desc", "")), dev=_mip(o.get("dev", "—")),
+                     legacy=o.get("legacy", "—"), sap=_mip(o.get("sap", "")), steps=steps)
+            if o.get("proposal"):
+                p["proposal"] = True
+            ar["procs"].append(p)
+        res.append(g)
+    for g in out:                                   # AMI track: generator data, portal renamed
+        if g["track"] == "AMI":
+            for a in g["areas"]:
+                for p in a["procs"]:
+                    for k in ("name", "desc", "dev", "sap"):
+                        p[k] = _mip(p[k])
+                    p["steps"] = [{k: _mip(v) for k, v in st.items()} for st in p["steps"]]
+                    for st in p["steps"]:           # a step that MiComm sends sits in the MiComm lane
+                        if st.get("system") == "MiPortal" and "MiComm" in st.get("step", ""):
+                            st["system"] = "MiComm"
+            res.append(g)
+    return res
 
 
 # ------------------------------------------------------------------ lanes and labels
@@ -248,3 +386,65 @@ def copy_package(src, dst):
             shutil.copy2(lp(os.path.join(dp, f)), lp(tgt))
             n += 1
     return n
+
+
+# ------------------------------------------------------------------ page-width flow pictures for the BPD documents
+def flow_bands_png(proc, prefix, per_row=4, width_in=7.0):
+    """Same content as the model (lanes, steps, order), drawn in bands of `per_row` steps so that it reads on a
+    portrait page. Writes <prefix>_<n>.png per band and returns the file list."""
+    import textwrap
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch, Rectangle, Circle
+    order = layout(proc)[0]
+    steps = proc["steps"]
+    X0, DX, TW, TH, LH, PADR = 95, 150, 128, 74, 92, 35
+    W = X0 + per_row * DX + PADR
+    u = width_in / W
+    files = []
+    chunks = [steps[i:i + per_row] for i in range(0, len(steps), per_row)]
+    for bi, ch in enumerate(chunks):
+        used = {lane_of(s)[0] for s in ch}
+        lanes = [l for l in order if l in used]
+        y_of = {l: i * LH for i, l in enumerate(lanes)}
+        H = len(lanes) * LH
+        fig = plt.figure(figsize=(width_in, (H + 8) * u), dpi=200)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, W); ax.set_ylim(H + 4, -4); ax.axis("off")
+        for i, ln in enumerate(lanes):
+            ax.add_patch(Rectangle((0, y_of[ln]), W, LH, facecolor="#F7F8F5" if i % 2 == 0 else "#EDF2EC", edgecolor="#B7C9BD", lw=0.6))
+            ax.add_patch(Rectangle((0, y_of[ln]), X0 - 22, LH, facecolor="#0F5132", edgecolor="#0F5132", lw=0.6))
+            ax.text((X0 - 22) / 2, y_of[ln] + LH / 2, "\n".join(textwrap.wrap(ln, 14, break_long_words=False)[:4]), ha="center", va="center", fontsize=5.6 if max(map(len, ln.split())) < 13 else 4.9, color="white", fontweight="bold")
+        pos = []
+        for i, st in enumerate(ch):
+            ln, is_sys = lane_of(st)
+            pos.append(dict(x=X0 + i * DX, y=y_of[ln] + (LH - TH) / 2, w=TW, h=TH, sys=is_sys, cust=(ln in ("Customer", "Requestor")), st=st))
+        def arrow(pts):
+            xs, ys = zip(*pts)
+            ax.plot(xs, ys, color="#4A5550", lw=0.8, solid_capstyle="round")
+            ax.annotate("", xy=pts[-1], xytext=(pts[-1][0] - 5, pts[-1][1]), arrowprops=dict(arrowstyle="-|>", color="#4A5550", lw=0.8, mutation_scale=7))
+        for a, b in zip(pos, pos[1:]):
+            arrow(_wp(a, b))
+        first, last = pos[0], pos[-1]
+        cy0, cy1 = first["y"] + TH / 2, last["y"] + TH / 2
+        if bi == 0:
+            ax.add_patch(Circle((X0 - 11, cy0), 6, facecolor="white", edgecolor="#0F5132", lw=1.0))
+            arrow([(X0 - 5, cy0), (first["x"], cy0)])
+        else:
+            arrow([(X0 - 20, cy0), (first["x"], cy0)])
+        if bi == len(chunks) - 1:
+            arrow([(last["x"] + TW, cy1), (last["x"] + TW + 14, cy1)])
+            ax.add_patch(Circle((last["x"] + TW + 21, cy1), 6, facecolor="white", edgecolor="#0F5132", lw=2.4))
+        else:
+            arrow([(last["x"] + TW, cy1), (W - 3, cy1)])
+        for n in pos:
+            col, edge = ("#E6EEF7", "#2F5F8F") if n["sys"] else (("#F1F2F1", "#6B716D") if n["cust"] else ("#E8F4EC", "#1B8A4C"))
+            ax.add_patch(FancyBboxPatch((n["x"], n["y"]), n["w"], n["h"], boxstyle="round,pad=0,rounding_size=7", facecolor=col, edgecolor=edge, lw=0.9))
+            ax.text(n["x"] + 5, n["y"] + 9, n["st"].get("no", ""), ha="left", va="center", fontsize=5.6, color=edge, fontweight="bold")
+            ax.text(n["x"] + n["w"] / 2, n["y"] + n["h"] / 2 + 6, "\n".join(textwrap.wrap(short(n["st"].get("step", ""), 125), 27)[:5]), ha="center", va="center", fontsize=5.5, color="#1C1F1D", linespacing=1.05)
+        f = f"{prefix}_{bi + 1}.png"
+        fig.savefig(f, facecolor="white")
+        plt.close(fig)
+        files.append(f)
+    return files

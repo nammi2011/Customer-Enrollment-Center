@@ -2,7 +2,7 @@
 """NNWW – SAP Signavio implementation package (both tracks: SCv2 and AMI).
 
 Outputs (Solution Design\\Signavio):
-  01 BPMN Models\\<L1>\\<BPD>\\<process>.bpmn   – one importable BPMN 2.0 model per business process (89 + 2 proposals)
+  01 BPMN Models\\<L1>\\<BPD>\\<process>.bpmn   – one importable BPMN 2.0 model per business process (99 + 2 proposals)
   02 Model Previews\\...png                      – picture of every model (same layout as the BPMN file)
   NNWW_Signavio_Process_Architecture_v1.0.xlsx    – hierarchy L1–L4, dictionary, attributes, conventions, RACI, plan, KPIs
   NNWW_SAP_Signavio_Implementation_Guide_v1.0.docx – step-by-step implementation guide
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(HERE)
 OUT = os.environ.get("NNWW_SIGNAVIO_OUT") or os.path.join(ROOT, "Solution Design", "Signavio")  # env: build outside OneDrive, then copy
 MOD, PRE, FIG = os.path.join(OUT, "01 BPMN Models"), os.path.join(OUT, "02 Model Previews"), os.path.join(OUT, "figures")
 DATE = datetime.date.today().strftime("%d %B %Y")
-VER = "v1.2"
+VER = "v1.4"
 
 A = B.architecture()
 PROCS = [(g, a, p) for g in A for a in g["areas"] for p in a["procs"]]
@@ -51,7 +51,7 @@ for g, a, p in PROCS:
     folder = os.path.join(L1_FOLDER[g["track"]], safe(f"{g['bpd']} {g['title']}"))
     os.makedirs(os.path.join(MOD, folder), exist_ok=True)
     os.makedirs(os.path.join(PRE, folder), exist_ok=True)
-    fn = safe(f"{p['id']} {p['name']}")
+    fn = safe(f"{p['id']} {p['name']}", max(30, 244 - len(os.path.join(PRE, folder)) - 6))   # keep the full path under the Windows limit
     xml, lanes = B.bpmn_xml(g, a, p)
     open(os.path.join(MOD, folder, fn + ".bpmn"), "w", encoding="utf-8").write(xml)
     B.preview_png(p, os.path.join(PRE, folder, fn + ".png"), f"{p['id']} {p['name']}")
@@ -94,7 +94,7 @@ def value_chain(path):
             npr = sum(1 for a in g["areas"] for p in a["procs"] if p.get("proposal"))
             import textwrap
             ax.text(x + w / 2 + 0.05, y + 0.45, f"{g['bpd']}\n" + "\n".join(textwrap.wrap(g["title"], (17 if len(gs) > 8 else 22) if tr == "SCv2" else 30)) + f"\n{n} processes" + (f" + {npr} proposals" if npr else ""), ha="center", va="center", fontsize=6.3 if len(gs) > 8 else 6.6, color="#1C1F1D")
-    ax.text(0.2, 0.55, "L3 = process area (e.g. CS-01, A1) · L4 = one BPMN model per process (89 + 2 proposals: 1.8, 1.9) · L5 (optional) = work instructions / SAP transaction steps linked from tasks",
+    ax.text(0.2, 0.55, "L3 = process area (e.g. CS-01, A1) · L4 = one BPMN model per process (99 + 2 proposals: 1.8, 1.9) · L5 (optional) = work instructions / SAP transaction steps linked from tasks",
             fontsize=8, color="#4A5550")
     fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -120,7 +120,7 @@ ROLE_DESC = {"CSR": "Customer service representative (contact centre / lobby)", 
              "Credit & Collections": "Credit and collections team", "Water quality specialist": "Water quality department", "Cross-connection inspector": "Backflow / cross-connection programme"}
 SYS_DESC = {"SAP Service Cloud V2": "Front office: interactions, cases, guided processes (Utilities add-on)", "SAP S/4HANA Utilities": "System of record: BP, contract accounts, device management, meter reading, billing, FI-CA, AMI framework",
             "SAP Integration Suite": "Cloud Integration iFlows, API Management, JMS queues", "Mueller Sentryx": "AMI head-end / MDUS (operational tier)", "Clevest field mobility": "Field work order mobility",
-            "SEW customer portal": "Customer self-service portal and app", "IVR": "Interactive voice response", "Cityworks": "Asset / work management (distribution)"}
+            "Avertra MiPortal": "Customer self-service portal and app (replaces the SEW portal)", "Avertra MiComm": "Portal, bill, payment, AMI and outage notifications by e-mail and SMS", "IVR": "Interactive voice response", "Cityworks": "Asset / work management (distribution)"}
 
 ATTRS = [  # name, applies to, type, values / source, purpose
     ("NNWW process ID", "Diagram", "Text", "e.g. 4.1, A3.2 (from BPD)", "Unique key; used by SAP Cloud ALM, test scripts and Process Intelligence"),
@@ -139,7 +139,7 @@ ATTRS = [  # name, applies to, type, values / source, purpose
     ("KPI", "Diagram", "Text", "See KPI sheet", "Process Intelligence / Insights measures"),
     ("Step number", "Task", "Text", "10, 20, … (from BPD step table)", "Matches the BPD process flow table"),
     ("SAP object / transaction", "Task", "Dictionary (SAP objects)", "e.g. EC50E, FPL9, SCv2 case, iFlow", "Links tasks to SAP standard objects"),
-    ("System", "Task", "Dictionary (IT systems)", "SCv2, S/4HANA, Integration Suite, Sentryx, Clevest, SEW, IVR", "Application landscape analysis"),
+    ("System", "Task", "Dictionary (IT systems)", "SCv2, S/4HANA, Integration Suite, Sentryx, Clevest, MiPortal, IVR", "Application landscape analysis"),
     ("Automation level", "Task", "List", "Manual, Semi-automated, Automated", "Automation opportunities"),
     ("Work instruction link", "Task", "URL", "Training / WalkMe / job aid", "Collaboration Hub users open the how-to from the task"),
 ]
@@ -182,7 +182,7 @@ PLAN = [
     ("3 Configure workspace", "3.3", "Load the dictionary: roles (organisational units), IT systems and SAP objects from the dictionary sheets", "Dictionary › Import (Excel) [verify template]", "Modeler lead", "S2 (W5)", "Dictionary entries"),
     ("3 Configure workspace", "3.4", "Configure modeling conventions checks matching the 'Conventions' sheet (naming, mandatory attributes, lanes, size)", "Setup › Modeling conventions [verify label]", "Process architect", "S2 (W5)", "Convention checks active"),
     ("3 Configure workspace", "3.5", "Load SAP reference content for S/4HANA Utilities / customer service (e.g. from SAP Signavio Process Navigator) into 90 SAP Reference for fit-to-standard comparison", "Process Navigator › open in Process Manager [verify entitlement]", "Process architect", "S2 (W5)", "Reference models"),
-    ("4 Import and complete models", "4.1", "Import the 91 BPMN files (89 processes + proposals 1.8, 1.9), one BPD folder at a time; check that pools, lanes and flows render", "Explorer › target folder › Import › BPMN 2.0 XML", "Modelers", "S2 (W5)", "89 L4 models in Signavio"),
+    ("4 Import and complete models", "4.1", "Import the 101 BPMN files (99 processes + proposals 1.8, 1.9), one BPD folder at a time; check that pools, lanes and flows render", "Explorer › target folder › Import › BPMN 2.0 XML", "Modelers", "S2 (W5)", "89 L4 models in Signavio"),
     ("4 Import and complete models", "4.2", "Link lanes to dictionary roles and systems; link tasks to dictionary SAP objects", "Editor › element › Attributes › dictionary link", "Modelers", "S2–S3", "Linked models"),
     ("4 Import and complete models", "4.3", "Fill diagram attributes (process ID, BPD, owner, fit, developments, legacy, release) – values in the 'Hierarchy' sheet", "Editor › diagram attributes", "Modelers", "S2–S3", "Attributes complete"),
     ("4 Import and complete models", "4.4", "Add decisions and exception paths agreed in the BPD workshops (gateways, BPEM / case tasks); generated models are the happy path", "Editor", "Modelers with BPD leads", "S2–S5 (BPD workshops)", "Workshop-confirmed models"),
@@ -331,7 +331,7 @@ D = BrandedDoc("NNWW | SAP Signavio Implementation Guide", f"Nammiai | SAP Signa
 D.title("SAP Signavio Implementation Guide", "Process models for every NNWW business process and step-by-step rollout of SAP Signavio",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  SAP Service Cloud V2 and AMI tracks")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), ("v1.1", "11 December 2026", "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team"), ("v1.2", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints (2.1, 2.2, 2.4, 2.5) and the new BPD-09 Agent Desktop, Channels and Contact Center (1.1–1.7, 11.1, 11.2); models moved to the two BPD folders; proposals 1.8 SMS intake (SC-I07) and 1.9 contact count completeness (SC-I08) added as models with status Proposal (91 models)", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), ("v1.1", "11 December 2026", "SCv2 models regenerated from BPD drafts v0.2: development IDs D1–D9 / G10–G12 (Inventory v2.0), Configuration Guide v1.4 case types and decisions; AMI valve / leak-alert steps removed from SCv2 moves", "Nammiai Solution Team"), ("v1.2", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints (2.1, 2.2, 2.4, 2.5) and the new BPD-09 Agent Desktop, Channels and Contact Center (1.1–1.7, 11.1, 11.2); models moved to the two BPD folders; proposals 1.8 SMS intake (SC-I07) and 1.9 contact count completeness (SC-I08) added as models with status Proposal (91 models)", "Nammiai Solution Team"), ("v1.3", "18 December 2026", "Address validation through SAP DQM; USPS removed", "Nammiai Solution Team"), (VER, DATE, "Models read from the current BPD documents (BPD-01 to BPD-10): 101 models with the new BPD-10 New Services and Development Requests; Avertra MiPortal replaces the SEW portal (client decision 18 December 2026); water-quality case process and NSI flow as in the BPDs; address validation through SAP DQM", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("Sources: NNWW BPD drafts v0.1 (SCv2 BPD-01 to BPD-09, AMI-BPD-01 to AMI-BPD-05), CDD drafts v0.1, BPD catalogues, sprint and workshop plans. "
        "SAP Signavio menu names are given as orientation and marked [verify label] where they depend on the tenant release or edition; NNWW decisions are marked [confirm].")
 
@@ -345,7 +345,7 @@ D.bullet("Generated models describe the main ('happy') path; decisions and excep
 
 D.h("2. SAP Signavio components for NNWW")
 D.table(["Component", "What it does", "NNWW use", "Phase"], [
-    ("SAP Signavio Process Manager", "Web modeler for BPMN 2.0, value chains, dictionary, attributes, revisions", "Model and maintain the 89 L4 processes (+ 2 proposals) and the L1–L3 landscape", "1"),
+    ("SAP Signavio Process Manager", "Web modeler for BPMN 2.0, value chains, dictionary, attributes, revisions", "Model and maintain the 99 L4 processes (+ 2 proposals) and the L1–L3 landscape", "1"),
     ("SAP Signavio Collaboration Hub", "Read-only portal for published models with search and comments", "Every NNWW employee finds 'how we work' and comments on models", "1"),
     ("SAP Signavio Process Governance", "Workflows for review, approval and publication", "Process-owner approval aligned with BPD sign-off", "1"),
     ("SAP Signavio Process Intelligence", "Process mining on event logs from SAP and other systems", "Measure move-in, collections, meter-to-bill and AMI command KPIs", "2"),
@@ -369,7 +369,7 @@ D.table(["L2 BPD", "Title", "Owner", "L3 areas", "L4 models", "Steps"],
         [1.0, 2.6, 1.4, 0.7, 0.8, 0.6])
 
 D.h("4. How the models are built")
-D.bullet("One pool 'Newport News Waterworks'; one lane per business role (CSR, back office, field technician …) and one lane per system for automated steps (SAP Service Cloud V2, SAP S/4HANA Utilities, SAP Integration Suite, Mueller Sentryx, Clevest, SEW portal, IVR)", "Pools and lanes")
+D.bullet("One pool 'Newport News Waterworks'; one lane per business role (CSR, back office, field technician …) and one lane per system for automated steps (SAP Service Cloud V2, SAP S/4HANA Utilities, SAP Integration Suite, Mueller Sentryx, Clevest, MiPortal, IVR)", "Pools and lanes")
 D.bullet("Each BPD step becomes a task: user task for people, service task for systems, task for the customer; the step number (10, 20 …) is kept in the name", "Tasks")
 D.bullet("The full step text, system, SAP object / transaction and notes are in the task documentation; the process description, fit to standard, developments, legacy objects, BPD and owner are in the diagram documentation", "Documentation")
 D.bullet("BPMN 2.0 XML with diagram interchange (positions of every shape), so the models open laid out; colours follow the conventions (green = user task, blue = system task, grey = customer)", "Format")
@@ -454,7 +454,7 @@ K.title_slide("SAP Signavio for NNWW", f"{len(INV)} process models and a step-by
 K.cards("Why SAP Signavio", [("One process truth", ["Every BPD process as a BPMN model", "Same steps, roles and SAP objects as the signed BPDs"]),
                               ("Governed change", ["Review and approval by process owners", "Only approved versions published"]),
                               ("Measured", ["Process mining on S/4HANA data after go-live", "KPIs per process"])], "Purpose")
-K.table_slides("SAP Signavio components", ["Component", "NNWW use", "Phase"], [("Process Manager", "Model and maintain 89 L4 processes (+ 2 proposals) and the landscape", "1"),
+K.table_slides("SAP Signavio components", ["Component", "NNWW use", "Phase"], [("Process Manager", "Model and maintain 99 L4 processes (+ 2 proposals) and the landscape", "1"),
               ("Collaboration Hub", "Publish 'how we work' to every employee; comments", "1"), ("Process Governance", "Review and approval workflow aligned with BPD sign-off", "1"),
               ("Process Navigator", "SAP reference content for fit-to-standard [verify]", "1"), ("Process Intelligence", "Process mining on S/4HANA / SCv2 data", "2"),
               ("Process Insights", "S/4HANA performance indicators [verify]", "2")], [2.4, 7.5, 0.8], eyebrow="Scope", size=13, row_h=0.55)

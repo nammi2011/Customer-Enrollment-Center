@@ -4,7 +4,7 @@
     <participant id="pool_P1_7" name="Newport News Waterworks – 1.7 Knowledge and agent assist" processRef="proc_P1_7"/>
   </collaboration>
   <process id="proc_P1_7" name="1.7 Knowledge and agent assist" isExecutable="false">
-    <documentation>Knowledge base; Joule / generative AI on SAP AI Units (BoM); premise consumption summary ('Activate Utilities Insights')
+    <documentation>Knowledge base; Joule / generative AI on SAP AI Units (BoM); premise consumption summary ('Activate Utilities Insights'). The public FAQ stays in MiPortal; the agent knowledge base stays in SCv2. Fit to standard: Fit – configuration.
 Fit to standard: Configuration.
 SAP standard object / process: Knowledge base, generative AI
 BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process area: CS-06 Manage Customer Interactions and Contact Center · Owner: Customer Service</documentation>
@@ -46,7 +46,7 @@ BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process ar
       <incoming>P1_7_f3</incoming><outgoing>P1_7_f4</outgoing>
     </serviceTask>
     <userTask id="P1_7_t4" name="40 Agent searches, opens and links the used article to the case">
-      <documentation>Agent searches, opens and links the used article to the case; article content can be inserted in a customer e-mail.; System: SCv2; SAP object: Knowledge link; Only articles flagged external may be sent to customers.</documentation>
+      <documentation>Agent searches, opens and links the used article to the case; article content can be inserted in a customer e-mail.; System: SCv2; SAP object: Knowledge link; Only articles flagged external may be sent to customers. The public FAQ is kept in MiPortal, not in SCv2; knowledge authors keep both aligned.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P1_7_f4</incoming><outgoing>P1_7_f5</outgoing>
     </userTask>

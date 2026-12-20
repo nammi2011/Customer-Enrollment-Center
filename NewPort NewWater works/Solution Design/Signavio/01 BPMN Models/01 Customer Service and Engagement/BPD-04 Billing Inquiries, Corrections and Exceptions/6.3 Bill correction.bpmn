@@ -4,7 +4,7 @@
     <participant id="pool_P6_3" name="Newport News Waterworks – 6.3 Bill correction (reversal and rebill)" processRef="proc_P6_3"/>
   </collaboration>
   <process id="proc_P6_3" name="6.3 Bill correction (reversal and rebill)" isExecutable="false">
-    <documentation>Invoice full / adjustment reversal and rebill (feature 'Utilities - Invoice Reversal'); Create Invoice / Bill Now
+    <documentation>Invoice full / adjustment reversal and rebill (feature 'Utilities - Invoice Reversal'); Create Invoice / Bill Now. Fit to standard: Fit – standard. Replaces legacy objects #206.
 Fit to standard: Standard. Replaces legacy objects: #206.
 SAP standard object / process: Financials – invoice reversal / rebill
 BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08 Handle Billing Inquiries and Bill Corrections · Owner: Billing</documentation>

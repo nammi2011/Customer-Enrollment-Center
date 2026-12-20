@@ -5,7 +5,7 @@
 Outputs (Solution Design\\Signavio\\04 Build Kit):
   NNWW_Signavio_Build_Guide_v1.0.docx        – click-by-click guide per diagram type, build order, naming, linking
   NNWW_Signavio_Build_Kit_v1.0.xlsx          – BPMN import list, value chains, navigation maps, org chart, journey models
-  NNWW_Signavio_QuickModel_Sheets_v1.0.xlsx  – one QuickModel sheet per process (89), ready to paste
+  NNWW_Signavio_QuickModel_Sheets_v1.0.xlsx  – one QuickModel sheet per process (101), ready to paste
   figures\\ org chart, navigation map and journey sketches
 Granularity: BPMN and QuickModel per process; 3 value chains; 3 navigation maps; 1 organisation chart; 6 journeys.
 """
@@ -23,7 +23,7 @@ SIG = os.path.join(os.path.dirname(HERE), "Solution Design", "Signavio")
 OUT = os.path.join(SIG, "04 Build Kit")
 FIG = os.path.join(OUT, "figures")
 os.makedirs(FIG, exist_ok=True)
-VER, DATE = "v1.1", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.2", datetime.date.today().strftime("%d %B %Y")
 A = T.A
 FOLDER = {"SCv2": "01 Customer Service and Engagement", "AMI": "02 Meter to Cash – AMI"}
 safe = lambda t, n=60: (lambda s: s[:s.rfind(" ", 0, n)] if len(s) > n else s)(re.sub(r'[\\/:*?"<>|]', "-", re.sub(r"\s*\(.*$", "", t)).strip()).rstrip(" ,;-–")
@@ -121,7 +121,7 @@ def org_png(path):
         rs = [r for r, uu in ROLE_UNIT.items() if uu == u]
         for k, r in enumerate(rs):
             box(x + 0.08, 3.5 - k * 0.55, w - 0.31, 0.45, "\n".join(textwrap.wrap(r, 17)), "#FFFFFF", "#B7C9BD", 6.8)
-    ax.text(0.3, 0.25, "Roles are the BPMN lanes in the 91 models; link lanes to these dictionary entries. Unit assignments marked [confirm] in the kit.", fontsize=8, color="#4A5550")
+    ax.text(0.3, 0.25, "Roles are the BPMN lanes in the 101 models; link lanes to these dictionary entries. Unit assignments marked [confirm] in the kit.", fontsize=8, color="#4A5550")
     fig.savefig(path, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 
@@ -180,8 +180,8 @@ org_png(ORG_PNG); nav_png(NAV_PNG); journey_png(JM_PNG, T.JOURNEYS[0])
 # ================================================================== workbooks
 BUILD_ORDER = [
     ("1", "Organisation Chart", "ORG-01", "1", "Creates the organisational units and roles the BPMN lanes link to", "00 Process Landscape / Organisation"),
-    ("2", "BPMN (import)", "91 models (89 + 2 proposals)", "91", "Imports the generated process models", "BPD folders"),
-    ("3", "QuickModel", "per process as needed", "0–91", "Edits and new processes as a table; generates BPMN", "BPD folders"),
+    ("2", "BPMN (import)", "101 models (99 + 2 proposals)", "101", "Imports the generated process models", "BPD folders"),
+    ("3", "QuickModel", "per process as needed", "0–101", "Edits and new processes as a table; generates BPMN", "BPD folders"),
     ("4", "Value Chain", "VC-00, VC-01, VC-02", "3", "Top-down navigation L1 → BPD → process area", "00 Process Landscape"),
     ("5", "Journey Model", "JM-1 … JM-6", "6", "Customer view linked to the processes", "06 Customer Journeys"),
     ("6", "Navigation Map", "NAV-00, NAV-01, NAV-02", "3", "Landing pages for the Collaboration Hub", "00 Process Landscape"),
@@ -272,7 +272,7 @@ D = BrandedDoc("NNWW | SAP Signavio Build Guide", f"Nammiai | SAP Signavio Build
 D.title("SAP Signavio Build Guide", "Creating the NNWW diagrams in the Signavio workspace: BPMN, QuickModel, Value Chain, Navigation Map, Organisation Chart and Journey Model",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  workspace SVGBS")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue", "Nammiai Solution Team"), (VER, DATE, "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2; QuickModel sheets for proposals 1.8 and 1.9", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue", "Nammiai Solution Team"), ("v1.1", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2; QuickModel sheets for proposals 1.8 and 1.9", "Nammiai Solution Team"), (VER, DATE, "Models read from the current BPD documents (BPD-01 to BPD-10): 101 models with the new BPD-10 New Services and Development Requests; Avertra MiPortal replaces the SEW portal (client decision 18 December 2026); water-quality case process and NSI flow as in the BPDs; address validation through SAP DQM", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("Every diagram in this guide is created from the Create menu on the SAP Signavio home page (Create › BPMN, QuickModel, Value Chain, Navigation Map, Organisation Chart, "
        "Journey Model). Labels can differ slightly by release; where a step depends on the release it is marked [verify]. Content comes from the build kit workbooks in this folder.")
 D.h("1. What to build and in which order")

@@ -4,7 +4,7 @@
     <participant id="pool_P6_2" name="Newport News Waterworks – 6.2 High-bill investigation" processRef="proc_P6_2"/>
   </collaboration>
   <process id="proc_P6_2" name="6.2 High-bill investigation" isExecutable="false">
-    <documentation>High-bill case type using consumption, AMI usage and follow-up letter
+    <documentation>High-bill case type using consumption, AMI usage and follow-up letter. Leak-adjustment requests and repair receipts sent on the MiPortal form reach the case through G15. Fit to standard: Fit – configuration + extension; development D3, D7. Replaces legacy objects #315.
 Fit to standard: Configuration. Development / extension: D3, D7. Replaces legacy objects: #315.
 SAP standard object / process: Case (high bill) + consumption
 BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08 Handle Billing Inquiries and Bill Corrections · Owner: Billing</documentation>
@@ -50,7 +50,7 @@ BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08
       <incoming>P6_2_f4</incoming><outgoing>P6_2_f5</outgoing>
     </userTask>
     <userTask id="P6_2_t5" name="50 Coach the customer on leak checks">
-      <documentation>Coach the customer on leak checks (toilet dye test, irrigation, meter leak indicator) and explain the leak-adjustment policy and documentation required (repair receipt within 30 days) [confirm].; System: SCv2; SAP object: Knowledge article / guided flow 'High bill'; Customer can upload the repair receipt through SEW or e-mail; attachment lands on the case.</documentation>
+      <documentation>Coach the customer on leak checks (toilet dye test, irrigation, meter leak indicator) and explain the leak-adjustment policy and documentation required (proof of repair – plumber invoice or receipt for plumbing supplies); send the MiPortal leak-adjustment form link – the request must be made on the online form within 60 days of the original due date of the high bill.; System: SCv2; SAP object: Knowledge article / guided flow 'High bill'; Customer can upload the repair receipt on the MiPortal leak-adjustment form or send it by e-mail. The MiPortal form creates the ZHBL / ZADJ case through G15, with the receipt attached. MiPortal pulls the case status from SCv2 through G15. Form set-up [to confirm with Avertra].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P6_2_f5</incoming><outgoing>P6_2_f6</outgoing>
     </userTask>
@@ -60,12 +60,12 @@ BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08
       <incoming>P6_2_f6</incoming><outgoing>P6_2_f7</outgoing>
     </userTask>
     <userTask id="P6_2_t7" name="70 If a read or billing error is suspected, escalate to Billing">
-      <documentation>If a read or billing error is suspected, escalate to Billing; Billing reviews reads, corrects via EL28/EL29 if needed and decides on rebill.; System: S/4HANA; SAP object: EL28 (implausible), EL29 (plausible correction), EA00 billing simulation; Dunning lock reason 'Billing inquiry' set on disputed items for up to 30 days while under review.</documentation>
+      <documentation>If a read or billing error is suspected, escalate to Billing; Billing reviews reads, corrects via EL28/EL29 if needed and decides on rebill.; System: S/4HANA; SAP object: EL28 (implausible), EL29 (plausible correction), EA00 billing simulation; Dunning lock reason 'Billing inquiry' set on disputed items for up to 30 days while under review (leak-adjustment requests: up to 60 days from submission, matching the policy response time). In SCv2 Billing enters a deferral date on the disputed items in Financials &gt; Open Items; the item is not dunned or collected until that date. Locks created on the Locks tab apply to the whole contract account or contract, so they are used only for an interest lock on the water and sewer contracts if needed. The deferral covers the whole item, so Billing checks that average use plus fees were paid.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P6_2_f7</incoming><outgoing>P6_2_f8</outgoing>
     </userTask>
-    <userTask id="P6_2_t8" name="80 If a verified leak qualifies, Billing calculates the leak adjustment">
-      <documentation>If a verified leak qualifies, Billing calculates the leak adjustment (e.g. excess over 3-period average billed at a reduced rate; sewer on excess removed) and requests approval.; System: S/4HANA; SAP object: Adjustment calculation / manual posting with approval (process 6.5); Leak adjustment limited to once per 12 months per account [confirm].</documentation>
+    <userTask id="P6_2_t8" name="80 If a verified leak qualifies, Billing calculates the leak adjustment: at most …">
+      <documentation>If a verified leak qualifies, Billing calculates the leak adjustment: at most 50% of the water and sewer consumption charges above the 12-month average use (post-repair readings when history is short or irregular), for at most 3 consecutive billing periods, applying the 4x (single-family residential) / 7x (other) cap; fees are excluded. Billing records average use, excess volume and water / sewer credit amounts on the ZADJ case (category BP_ADJ_LEAK) and requests approval in the case approval step.; System: S/4HANA; SAP object: Adjustment calculation / manual posting with approval (process 6.5); No adjustment if any high-bill adjustment was issued for the same service location (premise) in the past 12 months; maximum 5 high-bill adjustments per 50 service locations per customer per calendar year.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P6_2_f8</incoming><outgoing>P6_2_f9</outgoing>
     </userTask>

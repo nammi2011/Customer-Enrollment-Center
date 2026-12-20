@@ -4,7 +4,7 @@
     <participant id="pool_P4_8" name="Newport News Waterworks – 4.8 Rate category change" processRef="proc_P4_8"/>
   </collaboration>
   <process id="proc_P4_8" name="4.8 Rate category change" isExecutable="false">
-    <documentation>ISU_C4C_V2_RATE_CATEGORY_CHG
+    <documentation>ISU_C4C_V2_RATE_CATEGORY_CHG. Fit to standard: Fit – standard.
 Fit to standard: Standard.
 SAP standard object / process: Rate category change
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Customer Move-In · Owner: Customer Service</documentation>
@@ -28,7 +28,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-03 Handle Custome
     </laneSet>
     <startEvent id="P4_8_start" name="Start"><outgoing>P4_8_f1</outgoing></startEvent>
     <userTask id="P4_8_t1" name="10 Receive rate change request">
-      <documentation>Receive rate change request (customer, field finding, audit, or change in use such as residential to commercial); System: SCv2; SAP object: Case – rate category change; Source and justification recorded on case</documentation>
+      <documentation>Receive rate change request (customer by phone, or a MiPortal request that arrives as a case through G15, field finding, audit, or change in use such as residential to commercial); System: SCv2; SAP object: Case – rate category change; Source and justification recorded on case</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_8_f1</incoming><outgoing>P4_8_f2</outgoing>
     </userTask>

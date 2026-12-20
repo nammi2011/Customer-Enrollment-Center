@@ -4,7 +4,7 @@
     <participant id="pool_P3_5" name="Newport News Waterworks – 3.5 Locks and billing blocks" processRef="proc_P3_5"/>
   </collaboration>
   <process id="proc_P3_5" name="3.5 Locks and billing blocks" isExecutable="false">
-    <documentation>Locks tab: CA and contract locks, billing blocks (isu_c4c_v2_locks, isu_c4c_v2_contracts_get)
+    <documentation>Locks tab: CA and contract locks, billing blocks (isu_c4c_v2_locks, isu_c4c_v2_contracts_get). Fit to standard: Fit – standard. Replaces legacy objects #246, #295.
 Fit to standard: Standard. Replaces legacy objects: #246, #295.
 SAP standard object / process: Contract account – Locks
 BPD: BPD-01 Customer and Account Master Data · Process area: CS-02 Manage Contract Account and Payment Methods · Owner: Customer Service</documentation>

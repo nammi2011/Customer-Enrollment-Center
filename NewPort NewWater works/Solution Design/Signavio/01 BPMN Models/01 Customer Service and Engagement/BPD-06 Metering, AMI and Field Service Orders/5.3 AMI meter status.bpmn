@@ -4,7 +4,7 @@
     <participant id="pool_P5_3" name="Newport News Waterworks – 5.3 AMI meter status (ping) and history" processRef="proc_P5_3"/>
   </collaboration>
   <process id="proc_P5_3" name="5.3 AMI meter status (ping) and history" isExecutable="false">
-    <documentation>isu_c4c_v2_ami_ping
+    <documentation>isu_c4c_v2_ami_ping. Fit to standard: Fit – standard. Replaces legacy objects AMI-BR3 status tools.
 Fit to standard: Standard. Replaces legacy objects: AMI-BR3 status tools.
 SAP standard object / process: Premise – AMI ping
 BPD: BPD-06 Metering, AMI and Field Service Orders · Process area: CS-10 Handle Meter, Usage and AMI Inquiries · Owner: Field Services / Metering</documentation>

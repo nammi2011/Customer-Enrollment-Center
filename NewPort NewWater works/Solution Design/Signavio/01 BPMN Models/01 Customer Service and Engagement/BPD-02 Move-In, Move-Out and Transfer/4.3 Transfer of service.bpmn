@@ -4,7 +4,7 @@
     <participant id="pool_P4_3" name="Newport News Waterworks – 4.3 Transfer of service" processRef="proc_P4_3"/>
   </collaboration>
   <process id="proc_P4_3" name="4.3 Transfer of service" isExecutable="false">
-    <documentation>Transfer wizard incl. security deposit transfer (isu_c4c_v2_transfer_sec)
+    <documentation>Transfer wizard incl. security deposit transfer (isu_c4c_v2_transfer_sec). Fit to standard: Fit – standard + extension; development D1. Replaces legacy objects #59 (SEW portal transfer interface, retired with SEW, MP-D11). Online transfer in MiPortal goes through outside SvC [to confirm with Avertra].
 Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #59.
 SAP standard object / process: Transfer
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
@@ -29,7 +29,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfe
     </laneSet>
     <startEvent id="P4_3_start" name="Start"><outgoing>P4_3_f1</outgoing></startEvent>
     <userTask id="P4_3_t1" name="10 Customer requests to stop at the current premise and start at a new premise …">
-      <documentation>Customer requests to stop at the current premise and start at a new premise within the NNWW service area; authenticate caller; System: SCv2; SAP object: Customer verification</documentation>
+      <documentation>Customer requests to stop at the current premise and start at a new premise within the NNWW service area (phone, or MiPortal if transfer of service is offered there [to confirm with Avertra]); authenticate caller; System: SCv2; SAP object: Customer verification</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_3_f1</incoming><outgoing>P4_3_f2</outgoing>
     </userTask>
@@ -54,12 +54,12 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfe
       <incoming>P4_3_f5</incoming><outgoing>P4_3_f6</outgoing>
     </userTask>
     <serviceTask id="P4_3_t6" name="60 Transfer the existing cash security deposit to the new contract">
-      <documentation>Transfer the existing cash security deposit to the new contract; system proposes additional deposit only if risk class changed; System: S/4HANA; SAP object: isu_c4c_v2_transfer_sec, FPSEC</documentation>
+      <documentation>Transfer the existing cash security deposit to the new contract; system proposes an additional advance fee only if the meter size at the new premise requires a higher amount [confirm]; System: S/4HANA; SAP object: isu_c4c_v2_transfer_sec, FPSEC</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P4_3_f6</incoming><outgoing>P4_3_f7</outgoing>
     </serviceTask>
     <serviceTask id="P4_3_t7" name="70 Dry-run and submit; S/4HANA creates move-out and move-in documents in one …">
-      <documentation>Dry-run and submit; S/4HANA creates move-out and move-in documents in one transaction; System: S/4HANA; SAP object: EC55 + EC50E via transfer API; Account establishment fee waived on transfer [confirm]</documentation>
+      <documentation>Dry-run and submit; S/4HANA creates move-out and move-in documents in one transaction; System: S/4HANA; SAP object: EC55 + EC50E via transfer API; $50 Account Fee charged on transfer, as on a new account (NNWW SOP)</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P4_3_f7</incoming><outgoing>P4_3_f8</outgoing>
     </serviceTask>

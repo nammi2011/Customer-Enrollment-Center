@@ -97,7 +97,7 @@ SC_TO_DG = OrderedDict([
     ("SC-I03", ("No development", "SAP-delivered service-order content; mapping by configuration (Configuration Guide 8.1, 5.0.0AH)")),
     ("SC-I04", ("D4 + D5", "S/4 events to timeline / ZBPM; Cityworks split out as D5")),
     ("SC-I05", ("G10", "Postal reference data in the S/4HANA regional structure (A); address check with DQM (B) or HERE Maps (C)")),
-    ("SC-I06", ("Outside SvC", "SEW portal integrates with S/4HANA; exceptions reach SvC via D4 (failed moves as ZMOV, others as ZBPM)")),
+    ("SC-I06", ("Outside SvC", "MiPortal (replaces the SEW portal) integrates with S/4HANA through Integration Suite; requests that need a person reach SvC through G15; exceptions reach SvC via D4 (failed moves as ZMOV, others as ZBPM)")),
     ("SC-R01", ("No development", "SvC standard analytics; SAP Analytics Cloud not on the Bill of Materials")),
     ("SC-W01", ("D9", "Optional – Configuration Guide uses the SvC case approval step for ZADJ / ZCOL / ZCMP (5.0.0D, 5.0.0QA)")),
     ("SC-X01", ("D3 + D7", "Forms are S/4 scope (D3); request from the case optional (D7)")),
@@ -186,7 +186,7 @@ BPD_DECISIONS = OrderedDict([
         ("Letters", "S/4 correspondence (D3) with Datamatx; request from case optional (D7)", "D3, D7"),
         ("E-mail", "Mailboxes, templates and channel-organization restrictions", "4.3"),
         ("Surveys", "Post-case surveys with critical-need exclusion", "4.8.2"),
-        ("Self-service", "SEW portal and Zoom IVR integrate with S/4, outside SvC", "Solution Design v1.2 §6.0"),
+        ("Self-service", "MiPortal and Zoom IVR integrate with S/4, outside SvC", "Solution Design v1.2 §6.0"),
     ]),
 ])
 
@@ -278,7 +278,7 @@ RELABEL = {
     "SC-E01": "D1", "SC-E02": "D1", "SC-E03": "G12", "SC-E04": "G13 (contingent)", "SC-E05": "reason-code configuration",
     "SC-E06": "AMI indicator – removed, AMI outside SvC", "SC-E07": "G14 (contingent)", "SC-F01": "G11", "SC-I01": "D8",
     "SC-I02": "IVR APIs (outside SvC)", "SC-I03": "standard service-order integration", "SC-I04": "D4", "SC-I05": "G10",
-    "SC-I06": "SEW portal interface (outside SvC)", "SC-R01": "standard analytics", "SC-W01": "D9", "SC-X01": "D3 / D7",
+    "SC-I06": "MiPortal self-service APIs (outside SvC)", "SC-R01": "standard analytics", "SC-W01": "D9", "SC-X01": "D3 / D7",
     "SC-X02": "mashups (configuration)", "SC-X03": "extension fields (configuration)", "SC-X04": "custom logic (configuration)",
     "SC-C01": "interaction-history migration", "SC-C02": "initial load (data migration)",
 }

@@ -16,7 +16,7 @@ from nnww_ami_common import xlsx
 
 OUT = os.path.join(os.path.dirname(HERE), "Solution Design", "Signavio")
 DMN_DIR = os.path.join(OUT, "03 DMN Decisions")
-VER, DATE = "v1.1", datetime.date.today().strftime("%d %B %Y")
+VER, DATE = "v1.3", datetime.date.today().strftime("%d %B %Y")
 os.makedirs(DMN_DIR, exist_ok=True)
 for f in os.listdir(DMN_DIR):
     os.remove(os.path.join(DMN_DIR, f))
@@ -60,14 +60,14 @@ D = BrandedDoc("NNWW | SAP Signavio BPM Topic Guide", f"Nammiai | SAP Signavio B
 D.title("SAP Signavio BPM Topic Guide", "Nine SAP Signavio topics explained, implemented step by step and applied to every NNWW business process",
         f"Newport News Waterworks  |  {VER}  |  {DATE}  |  companion to the SAP Signavio Implementation Guide")
 D.h("Document control", 2)
-D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), (VER, DATE, "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
+D.table(["Version", "Date", "Change", "Author"], [("v1.0", "2 December 2026", "First issue for NNWW review", "Nammiai Solution Team"), ("v1.1", "17 December 2026", "BPD Catalogue v2.0: BPD-03 split into BPD-03 Case Management and Complaints and the new BPD-09 Agent Desktop, Channels and Contact Center; models and folders as in the Signavio package v1.2", "Nammiai Solution Team"), ("v1.2", "18 December 2026", "Address validation through SAP DQM; USPS removed", "Nammiai Solution Team"), (VER, DATE, "Models read from the current BPD documents (BPD-01 to BPD-10): 101 models with the new BPD-10 New Services and Development Requests; Avertra MiPortal replaces the SEW portal (client decision 18 December 2026); water-quality case process and NSI flow as in the BPDs; address validation through SAP DQM", "Nammiai Solution Team")], [0.8, 1.2, 3.5, 1.5])
 D.body("This guide adds depth to the SAP Signavio Implementation Guide: for each topic it explains what it is, how NNWW uses it, the implementation steps, and how it "
        "applies to each NNWW business process document (BPD) and process. Menu names that depend on the tenant release are marked [verify]; NNWW decisions [confirm].")
 D.h("How to read this guide", 2)
 D.table(["Topic", "Main question it answers for NNWW"], [
     ("Business Process Management", "Who owns each process and how does it improve after go-live?"),
     ("Process Collaboration Hub", "Where do employees find and comment on the approved processes?"),
-    ("Process Manager", "Where are the 91 models built, linked and versioned?"),
+    ("Process Manager", "Where are the 101 models built, linked and versioned?"),
     ("Process Modeling and Design", "How do the generated models become complete, readable designs?"),
     ("Process Governance", "How are models reviewed, approved, changed and re-reviewed?"),
     ("Administration", "How are users, access, single sign-on and settings run?"),

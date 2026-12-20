@@ -4,7 +4,7 @@
     <participant id="pool_P1_6" name="Newport News Waterworks – 1.6 Business alerts (collections, safety, critical-need, bankruptcy)" processRef="proc_P1_6"/>
   </collaboration>
   <process id="proc_P1_6" name="1.6 Business alerts (collections, safety, critical-need, bankruptcy)" isExecutable="false">
-    <documentation>External alerts are reference-only: S/4 function module built from ISU_C4C_V2_ALERTS_GET (Note 3618340) + iFlow from SAP sample 'Get Alerts'; priority carried as alert attribute
+    <documentation>External alerts are reference-only: S/4 function module built from ISU_C4C_V2_ALERTS_GET (Note 3618340) + iFlow from SAP sample 'Get Alerts'; priority carried as alert attribute. Fit to standard: Gap – NNWW extension; development G12. Replaces legacy objects #214, #221.
 Fit to standard: Extension. Development / extension: G12. Replaces legacy objects: #214, #221.
 SAP standard object / process: Business alerts (external / internal)
 BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process area: CS-19 Manage Business Alerts and Customer Insights · Owner: Customer Service</documentation>
@@ -41,7 +41,7 @@ BPD: BPD-09 Agent Desktop, Channels and Contact Center (incl. CTI) · Process ar
       <incoming>P1_6_f2</incoming><outgoing>P1_6_f3</outgoing>
     </serviceTask>
     <serviceTask id="P1_6_t3" name="30 S/4 function module (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) …">
-      <documentation>S/4 function module (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) evaluates: disconnection pending or disconnected, active instalment plan, returned payment / cash-only, bankruptcy, deceased, safety hazard at premise, medical / critical need, backflow non-compliance, open AMI leak flag, high-priority open case.; System: S/4HANA; SAP object: Custom alert FM</documentation>
+      <documentation>S/4 function module (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) evaluates: disconnection pending or disconnected (pending NPCO / NPMO, with third-party jurisdiction PQ / YC / JCC and disconnection reason in the text), active instalment plan, returned payment / cash-only, bankruptcy, write-off on the business partner, dunning lock (with reason), the collection strategy that replaces dunning procedure 07 [meaning to confirm], active budget billing plan, deceased, safety hazard at premise, supply guarantee (medical, life support, dialysis and critical facilities such as hospital, nursing home, fire, police, ambulance, water treatment plant – reason shown in the text), backflow non-compliance, open AMI leak flag, high-priority open case, budget billing eligibility (eligible / reason not eligible), meter out (meter removed) count in 12 months – replacing the CRM '80% screen' fields that the add-on standard does not show; owner is shown in the standard premise header, an owner-allocation alert is added only if needed [confirm].; System: S/4HANA; SAP object: Custom alert FM</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P1_6_f3</incoming><outgoing>P1_6_f4</outgoing>
     </serviceTask>

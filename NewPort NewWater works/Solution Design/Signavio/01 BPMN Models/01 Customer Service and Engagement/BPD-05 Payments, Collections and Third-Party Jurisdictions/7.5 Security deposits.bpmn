@@ -4,7 +4,7 @@
     <participant id="pool_P7_5" name="Newport News Waterworks – 7.5 Security deposits" processRef="proc_P7_5"/>
   </collaboration>
   <process id="proc_P7_5" name="7.5 Security deposits" isExecutable="false">
-    <documentation>Deposit calculation at move-in; reverse, release, partial release
+    <documentation>Deposit calculation at move-in; reverse, release, partial release. Fit to standard: Fit – standard.
 Fit to standard: Standard.
 SAP standard object / process: Security deposit
 BPD: BPD-05 Payments, Collections and Third-Party Jurisdictions · Process area: CS-09 Handle Payments, Payment Arrangements and Collections · Owner: Credit &amp; Collections</documentation>
@@ -34,8 +34,8 @@ BPD: BPD-05 Payments, Collections and Third-Party Jurisdictions · Process area:
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P7_5_f1</incoming><outgoing>P7_5_f2</outgoing>
     </serviceTask>
-    <serviceTask id="P7_5_t2" name="20 Calculate the amount: e.g. 2 x average monthly bill for the premise over 12 …">
-      <documentation>Calculate the amount: e.g. 2 x average monthly bill for the premise over 12 months, or a fixed amount by meter size / account class where no history [confirm].; System: S/4HANA; SAP object: Deposit calculation; Deposits below a minimum (e.g. $25) are not requested [confirm].</documentation>
+    <serviceTask id="P7_5_t2" name="20 Determine the amount: the Advance Fee by the size of the meter serving the …">
+      <documentation>Determine the amount: the Advance Fee by the size of the meter serving the premise (for example $50 for a residential meter) [confirm fee table].; System: S/4HANA; SAP object: Deposit calculation; Deposits below a minimum (e.g. $25) are not requested [confirm].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P7_5_f2</incoming><outgoing>P7_5_f3</outgoing>
     </serviceTask>
@@ -59,8 +59,8 @@ BPD: BPD-05 Payments, Collections and Third-Party Jurisdictions · Process area:
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P7_5_f6</incoming><outgoing>P7_5_f7</outgoing>
     </serviceTask>
-    <serviceTask id="P7_5_t7" name="70 Automatic release after 12 months of good payment history">
-      <documentation>Automatic release after 12 months of good payment history (no late payments / returns), or at final bill; release applies the deposit against open items and refunds any remainder.; System: S/4HANA; SAP object: Deposit release (automatic) / FPSEC2; Partial release supported.</documentation>
+    <serviceTask id="P7_5_t7" name="70 Release at final bill when the water service account is terminated">
+      <documentation>Release at final bill when the water service account is terminated; release applies the advance fee against open items and refunds any remainder [confirm if a 12-month good-payment release is wanted].; System: S/4HANA; SAP object: Deposit release (automatic) / FPSEC2; Partial release supported.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P7_5_f7</incoming><outgoing>P7_5_f8</outgoing>
     </serviceTask>

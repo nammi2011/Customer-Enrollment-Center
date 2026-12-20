@@ -4,7 +4,7 @@
     <participant id="pool_P3_4" name="Newport News Waterworks – 3.4 Bank data and payment methods (ACH direct debit)" processRef="proc_P3_4"/>
   </collaboration>
   <process id="proc_P3_4" name="3.4 Bank data and payment methods (ACH direct debit)" isExecutable="false">
-    <documentation>Bank Data tab (isu_c4c_v2_bank_data, isu_c4c_v2_ca_payment_data) – enable by adaptation
+    <documentation>Bank Data tab (isu_c4c_v2_bank_data, isu_c4c_v2_ca_payment_data) – enable by adaptation. Fit to standard: Fit – standard. Replaces legacy objects #296, #297.
 Fit to standard: Standard. Replaces legacy objects: #296, #297.
 SAP standard object / process: Contract account – Bank Data
 BPD: BPD-01 Customer and Account Master Data · Process area: CS-02 Manage Contract Account and Payment Methods · Owner: Customer Service</documentation>
@@ -32,8 +32,8 @@ BPD: BPD-01 Customer and Account Master Data · Process area: CS-02 Manage Contr
       </lane>
     </laneSet>
     <startEvent id="P3_4_start" name="Start"><outgoing>P3_4_f1</outgoing></startEvent>
-    <task id="P3_4_t1" name="10 Customer requests ACH auto-pay by CSR, SEW or IVR">
-      <documentation>Customer requests ACH auto-pay by CSR, SEW or IVR.; System: SEW; SAP object: Auto-pay request; Card payments are handled by the payment vendor; card numbers are not stored in SAP [confirm].</documentation>
+    <task id="P3_4_t1" name="10 Customer requests ACH auto-pay by CSR, MiPortal or IVR">
+      <documentation>Customer requests ACH auto-pay by CSR, MiPortal or IVR.; System: MiPortal; SAP object: Auto-pay request; In MiPortal the customer enrols in ACH auto-pay and the mandate (bank data and payment method) is stored on the CA in S/4 through outside SvC. Card payments are handled by the one payment processor for all channels (MP-D05; InvoiceCloud preferred if Avertra confirms); card numbers are not stored in SAP [confirm].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
       <incoming>P3_4_f1</incoming><outgoing>P3_4_f2</outgoing>
     </task>

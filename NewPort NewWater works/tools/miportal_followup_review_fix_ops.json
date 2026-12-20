@@ -1,0 +1,2788 @@
+[
+ {
+  "k": "B",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Workshop_Plan_by_Sprint_v1.6.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T3R3C5P0",
+    "old": "Customer Service, IT telephony, contact-centre vendor",
+    "new": "Customer Service, IT telephony, contact-centre vendor, Avertra (chat in MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T34R3C1P0",
+    "old": "Customer Service, IT telephony, contact-centre vendor",
+    "new": "Customer Service, IT telephony, contact-centre vendor, Avertra (chat in MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T34R8C1P0",
+    "old": "CTI: Zoom adapter D8 only if no delivered adapter · D8 – Zoom Contact Center adapter for SvC: confirm need or no-development fallback · Chat: the Zoom Contact Center chat is embedded in MiPortal (D8, decision MP-D06); no second chat tool",
+    "new": "CTI: Zoom adapter D8 only if no delivered adapter · Live chat: Zoom Contact Center chat embedded in MiPortal; agents work the chat in SCv2 through D8 (decision MP-D06) [to confirm with Avertra] · D8 – Zoom Contact Center adapter for SvC: confirm need or no-development fallback"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T38R8C1P0",
+    "old": "Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2; the portal leg is retired with MiPortal, decision MP-D11) · Contingent: Sewer / solid-waste in the move wizard and forwarding address (G13 / G14, contingent) only after SAP confirmation / decision · D1 – Move-in / move-out defaults and order-type rule: confirm need or no-development fallback",
+    "new": "Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2); the portal batch leg is retired with MiPortal (MP-D11) · Contingent: Sewer / solid-waste in the move wizard and forwarding address (G13 / G14, contingent) only after SAP confirmation / decision · D1 – Move-in / move-out defaults and order-type rule: confirm need or no-development fallback"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R4C5P0",
+    "old": "Credit & Collections, Customer Service, Finance, Avertra",
+    "new": "Credit & Collections, Customer Service, Finance, Avertra (MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T54R3C1P0",
+    "old": "Credit & Collections, Customer Service, Finance, Avertra",
+    "new": "Credit & Collections, Customer Service, Finance, Avertra (MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T54R8C1P0",
+    "old": "Case types: ZPAY arrangement, ZCOL collections / disconnection, ZTPJ third-party jurisdiction · Mailbox: collections@ restricted to Credit & Collections by channel organization · PromisePay: Plan status on the contract account optional (D6) · Card payment: PCI payment page by link; embedded page optional (G11) · D6 – PromisePay plan status on the contract account: confirm need or no-development fallback · G11 – Embedded secure card-payment page for agents: confirm need or no-development fallback · Payment processor (decision MP-D05): one processor for MiPortal, the IVR, the counter, the agent payment page (G11) and New Services fees; InvoiceCloud preferred if Avertra confirms the integration [to confirm with Avertra]; SEW is no longer the card gateway",
+    "new": "Case types: ZPAY arrangement, ZCOL collections / disconnection, ZTPJ third-party jurisdiction · Mailbox: collections@ restricted to Credit & Collections by channel organization · PromisePay: Plan status on the contract account optional (D6) · Card payment: PCI payment page by link; embedded page optional (G11) · Payment processor: one processor for MiPortal, IVR, counter, agent page (G11) and New Services fees; SEW is no longer the card gateway (decision MP-D05, owner Finance) · D6 – PromisePay plan status on the contract account: confirm need or no-development fallback · G11 – Embedded secure card-payment page for agents: confirm need or no-development fallback"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T55R6C1P0",
+    "old": "Fit / delta discussion per process",
+    "new": "Fit / delta discussion per process, including the payment processor decision MP-D05"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T56R8C1P0",
+    "old": "Owner allocation: S/4 by link with the premise; landlord request logged as ZMOV / ZACC · D2 – Mass, portal and hydrant move programs without the CRM leg: confirm need or no-development fallback (the portal leg is retired with MiPortal, decision MP-D11)",
+    "new": "Owner allocation: S/4 by link with the premise; landlord request logged as ZMOV / ZACC · D2 – Mass, portal and hydrant move programs without the CRM leg (the portal batch leg is retired with MiPortal, MP-D11; effort to be re-estimated): confirm need or no-development fallback"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R7C5P0",
+    "old": "Customer Service, IT, Avertra, IVR vendor",
+    "new": "Customer Service, IT, Finance, Communications, Avertra (MiPortal), IVR vendor"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T88R3C1P0",
+    "old": "Customer Service, IT, Avertra, IVR vendor",
+    "new": "Customer Service, IT, Finance, Communications, Avertra (MiPortal), IVR vendor"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T88R5C1P0",
+    "old": "Confirm the standard fit for processes 9.2, 9.3 · Capture NNWW rules and values for configuration (CDD) · Confirm the proposed decisions (Configuration Guide v1.4) and the master-list builds for this BPD",
+    "new": "Confirm the standard fit for processes 9.2, 9.3 · Capture NNWW rules and values for configuration (CDD) · Confirm the proposed decisions (Configuration Guide v1.4) and the master-list builds for this BPD · Confirm the MiPortal decisions MP-D01 to MP-D13 that affect Customer Service; SEW is decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T88R6C1P0",
+    "old": "Questionnaire answers 08.4–08.17 · BPD-08 draft (BPD Drafts) · Legacy object list (BPD Workshop Pack) · NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0",
+    "new": "Questionnaire answers 08.4–08.11 · BPD-08 draft (BPD Drafts) · NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0 · Legacy object list (BPD Workshop Pack)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T88R8C1P0",
+    "old": "Self-service: Avertra MiPortal (replaces the SEW portal, which is being decommissioned) and Zoom IVR integrate with S/4 through Integration Suite, outside SvC (SC-I06) · Portal requests that need a person become SCv2 cases with status (G15, the only SCv2-side build) · SEW decommissioning: migration or new registration of the SEW users, autopay and paperless settings in MiPortal [to confirm with Avertra] · Notifications: MiComm sends portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 sends case e-mails only · MiAdmin access for agents: 'View customer portal' button (SC-X02, configuration) [to confirm with Avertra] · Portal activity on the timeline (SC-I09) is optional: confirm the need · Payment processor: see decision MP-D05 (WS-S03-04)",
+    "new": "Self-service: MiPortal (Avertra) and Zoom IVR integrate with S/4 through Integration Suite, outside SvC; a portal request that needs a person becomes an SCv2 case (G15) · Notification owners: MiComm for portal, bill-ready, payment, AMI and outage e-mail / SMS; SCv2 for case e-mails; S/4 / Datamatx for letters and legal notices (MP-D07) [MiComm scope to confirm with Avertra] · MiAdmin: agents open the customer's portal view with the 'View customer portal' button (URL mashup, SC-X02, configuration); MiAdmin users and roles for agents [to confirm with Avertra] · SC-I09 (portal activity to timeline): optional, build only if NNWW confirms the need"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T89R4C1P0",
+    "old": "Decisions on rules and values",
+    "new": "Decisions on rules and values (portal requests to SCv2 cases G15, notification owners MP-D07, MiAdmin access for agents, live chat in MiPortal MP-D06)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T110R8C1P0",
+    "old": "Please confirm the business rules, volumes and test cases in the G10 FDD (Gap Designs pack) – address validation with SAP DQM (option B, confirmed). · The DQM licence (not on the Bill of Materials) and the City's approval to send customer addresses to SAP DQM · How addresses from MiPortal (checked on the S/4 side, not by G10 [to confirm with the S/4 team]), other interfaces and the migration are checked [rule to agree] · What the agent does when DQM is not available or does not know the address (option B)",
+    "new": "Please confirm the business rules, volumes and test cases in the G10 FDD (Gap Designs pack) – address validation with SAP DQM (option B, confirmed). · The DQM licence (not on the Bill of Materials) and the City's approval to send customer addresses to SAP DQM · How addresses from MiPortal (checked on the S/4 side, decision MP-D12), other interfaces and the migration are checked [rule to agree] · What the agent does when DQM is not available or does not know the address (option B)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T122R8C1P0",
+    "old": "Final Fiori intents per app (owner allocation, BPEM, implausible reads) · Authentication pattern for the HTML mashup to API Management · Keep M08 (CAA1 web GUI) or use Fiori app · 'View customer portal' button from the customer page to MiAdmin (SC-X02, URL mashup, configuration): deep link, agent single sign-on and which roles get MiAdmin access [to confirm with Avertra]",
+    "new": "Final Fiori intents per app (owner allocation, BPEM, implausible reads) · Authentication pattern for the HTML mashup to API Management · Keep M08 (CAA1 web GUI) or use Fiori app · 'View customer portal' button to MiAdmin (URL mashup, SC-X02, configuration): deep link, agent single sign-on and MiAdmin users for agents [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R8C5P0",
+    "old": "NNWW data owner, Customer Service leads, IT",
+    "new": "NNWW data owner, Customer Service leads, IT, Avertra and SEW (migration of portal data from SEW to MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T164R3C1P0",
+    "old": "NNWW data owner, Customer Service leads, IT",
+    "new": "NNWW data owner, Customer Service leads, IT, Avertra and SEW (migration of portal data from SEW to MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T164R8C1P0",
+    "old": "Cleansing owners and deadlines · Inactive customers in or out · SEW to MiPortal migration of registrations, autopay and paperless settings (OS-P08): outside the SCv2 initial load; owner is the cutover lead with Avertra [to confirm with Avertra]",
+    "new": "Cleansing owners and deadlines · Inactive customers in or out · Migration from SEW to MiPortal (OS-P08): portal users, autopay, paperless flags and payment tokens – scope and owner [to confirm with Avertra and SEW]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T165R3C1P0",
+    "old": "Check reports and weekly cadence",
+    "new": "Check reports and weekly cadence, and the migration of portal registrations from SEW to MiPortal (OS-P08)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P301",
+    "old": "WS-S12-02 MiPortal Interfaces (G15; SC-I06 outside SvC) – design walkthrough",
+    "new": "WS-S12-02 MiPortal Self-Service APIs (SC-I06, outside SvC) and Portal Request to Case (G15) – design walkthrough"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R2C2P0",
+    "old": "MiPortal Interfaces (G15; SC-I06 outside SvC) – design walkthrough",
+    "new": "MiPortal Self-Service APIs (SC-I06, outside SvC) and Portal Request to Case (G15) – design walkthrough"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R2C5P0",
+    "old": "Customer Service key users, Avertra",
+    "new": "Customer Service key users, IT, Avertra (MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T174R3C1P0",
+    "old": "Customer Service key users, Avertra",
+    "new": "Customer Service key users, IT, Avertra (MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T174R5C1P0",
+    "old": "Walk through FS / TDD of the MiPortal interfaces with the business: portal request to case and status (G15) and the MiPortal self-service APIs (SC-I06, outside SvC) · Close business open points before build · Confirm the 6 FS test cases and test data",
+    "new": "Walk through FS / TDD of MiPortal self-service APIs (SC-I06, outside SvC) and of G15 (portal request to case and status) with the business · Close business open points before build · Confirm the 6 FS test cases and test data"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T174R6C1P0",
+    "old": "FS MiPortal interfaces (G15; SC-I06 outside SvC) v0.1 · TDD MiPortal interfaces (G15; SC-I06 outside SvC) v1.0 draft · NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0",
+    "new": "FS SC-I06 MiPortal Self-Service APIs v0.2 · TDD SC-I06 MiPortal Self-Service APIs (to be issued; the SEW TDD v1.0 is retired) · NNWW_SCv2_Portal_Contract_Requests_with_Case_Management_Design_v1.1 (G15 design) · NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T174R8C1P0",
+    "old": "MiPortal request-to-case contract (G15): request types, fields, attachments, status values and error codes agreed with Avertra [to confirm with Avertra] · Payment posting – one payment processor (decision MP-D05); postings reach FI-CA as a standard payment lot; SEW is no longer the card gateway · Customer-creation rules for new customers from MiPortal · MiPortal self-service API specifications (SC-I06 through Integration Suite, outside SvC) [to confirm with Avertra]",
+    "new": "MiPortal API contract for SC-I06 and G15 (payload, error codes) agreed with Avertra [to confirm with Avertra] · Payment posting from the one payment processor (decision MP-D05) to FI-CA as a standard payment lot confirmed; SEW is no longer the card gateway · Customer-creation rules for new customers from MiPortal · Avertra MiPortal API specifications [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T174R7C1P0",
+    "old": "MiPortal interfaces.Q1, MiPortal interfaces.Q2, MiPortal interfaces.Q3, MiPortal interfaces.Q4 – due W25 Mon",
+    "new": "MiPortal self-service APIs (SC-I06, outside SvC).Q1, MiPortal self-service APIs (SC-I06, outside SvC).Q2, MiPortal self-service APIs (SC-I06, outside SvC).Q3, MiPortal self-service APIs (SC-I06, outside SvC).Q4 – due W25 Mon"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R1C5P0",
+    "old": "Credit & Collections key users",
+    "new": "Credit & Collections key users, Finance (payment processor decision MP-D05)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T184R3C1P0",
+    "old": "Credit & Collections key users",
+    "new": "Credit & Collections key users, Finance (payment processor decision MP-D05)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T184R8C1P0",
+    "old": "Please confirm the business rules, volumes and test cases in the G11 FDD (Gap Designs pack) – Embedded secure card-payment page for agents. · Confirmation of the hosted page and session API for agents by the selected payment processor (decision MP-D05; SEW is no longer the card gateway) · Optional confirmation callback to SCv2 timeline · Hosted page for agents confirmed by the selected payment processor (decision MP-D05)",
+    "new": "Please confirm the business rules, volumes and test cases in the G11 FDD (Gap Designs pack) – Embedded secure card-payment page for agents. · Payment processor confirmation of hosted page and session API for agents (processor from decision MP-D05; SEW is no longer the card gateway) · Optional confirmation callback to SCv2 timeline · Payment processor confirmation of hosted page for agents (processor from decision MP-D05)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T195R3C1P0",
+    "old": "Demo developments: interaction-history migration / G11 / IVR APIs (outside SvC) / MiPortal interfaces (G15; SC-I06 outside SvC) / standard analytics / D9",
+    "new": "Demo developments: interaction-history migration / G11 / IVR APIs (outside SvC) / MiPortal self-service APIs (SC-I06, outside SvC) / standard analytics / D9"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T202R5C1P0",
+    "old": "Walk through the 31 end-to-end scenarios and their test data · Agree business verification points",
+    "new": "Walk through the 35 end-to-end scenarios and their test data · Agree business verification points"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T203R2C1P0",
+    "old": "Scenarios E2E-01 … E2E-31",
+    "new": "Scenarios E2E-01 … E2E-35, including the MiPortal scenarios E2E-32 to E2E-35 (portal request to case and status G15, agent view of the customer portal in MiAdmin, one payment processor, live chat from MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T210R5C1P0",
+    "old": "Walk through 32 acceptance tests and UAT scripts for BPD-03 · Confirm testers, data and schedule",
+    "new": "Walk through 33 acceptance tests and UAT scripts for BPD-03 · Confirm testers, data and schedule"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R5C5P0",
+    "old": "BPD approvers, IT, Avertra",
+    "new": "BPD approvers, IT, Avertra (MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T214R3C1P0",
+    "old": "BPD approvers, IT, Avertra",
+    "new": "BPD approvers, IT, Avertra (MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T216R5C1P0",
+    "old": "Walk through 14 acceptance tests and UAT scripts for BPD-05 · Confirm testers, data and schedule",
+    "new": "Walk through 15 acceptance tests and UAT scripts for BPD-05 · Confirm testers, data and schedule"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T222R5C1P0",
+    "old": "Walk through 5 acceptance tests and UAT scripts for BPD-08 · Confirm testers, data and schedule",
+    "new": "Walk through 11 acceptance tests and UAT scripts for BPD-08 · Confirm testers, data and schedule"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T223R2C1P0",
+    "old": "Script walkthrough",
+    "new": "Script walkthrough (MiPortal self-service, portal request to case G15 and status)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T231R1C1P0",
+    "old": "Role scenarios in SCv2, including MiPortal requests as cases (G15) and the 'View customer portal' button (MiAdmin)",
+    "new": "Role scenarios in SCv2, including portal request cases (G15) and the 'View customer portal' button to MiAdmin"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T259R1C1P0",
+    "old": "Hands-on role scenarios, including MiPortal requests as cases (G15) and the 'View customer portal' button (MiAdmin)",
+    "new": "Hands-on role scenarios, including portal request cases (G15) and the 'View customer portal' button to MiAdmin"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R4C5P0",
+    "old": "NNWW IT, data owner, Customer Service management",
+    "new": "NNWW IT, data owner, Customer Service management, Avertra (MiPortal cutover), SEW (decommissioning)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T280R3C1P0",
+    "old": "NNWW IT, data owner, Customer Service management",
+    "new": "NNWW IT, data owner, Customer Service management, Avertra (MiPortal cutover), SEW (decommissioning)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T281R1C1P0",
+    "old": "Run sheet, including the switch from SEW to MiPortal",
+    "new": "Run sheet, including SEW decommissioning, migration of portal data to MiPortal (OS-P08) and the switch to the one payment processor"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "Five questions added (05.20, 08.14–08.17). The number of workshops stays 133.",
+    "new": "No workshop or question was added or removed. The plan keeps 133 workshops. SEW attends only WS-S11-08 and WS-S25-04, for the migration of portal data and the decommissioning."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P12",
+    "old": "Avertra replaces SEW as the vendor in the workshops.",
+    "new": "Avertra replaces SEW as the vendor in the workshops. SEW attends only WS-S11-08 and WS-S25-04, for the migration of portal data and the decommissioning."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T54R6C1P0",
+    "old": "05.1–05.20",
+    "new": "05.1–05.19"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T54R7C1P0",
+    "old": "05.18, 05.19, 05.20 – due",
+    "new": "05.18, 05.19 – due"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T88R7C1P0",
+    "old": "08.7, 08.11, 08.14, 08.15, 08.16, 08.17 – due",
+    "new": "08.7, 08.11 – due"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T80R8C1P0",
+    "old": "MiComm in MiPortal for portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 for case e-mails only; S/4 / Datamatx for letters and legal notices",
+    "new": "MiComm for portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 for case e-mails only; S/4 / Datamatx for letters and legal notices [MiComm scope to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T292R1C2P0",
+    "old": "217",
+    "new": "215"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T292R1C3P0",
+    "old": "171",
+    "new": "167"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T292R3C2P0",
+    "old": "52",
+    "new": "51"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T292R3C3P0",
+    "old": "28",
+    "new": "27"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T292R8C2P0",
+    "old": "31",
+    "new": "30"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T292R10C2P0",
+    "old": "50",
+    "new": "46"
+   }
+  ]
+ },
+ {
+  "k": "B",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Business_Questionnaire_Pack_v1.6.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T2R1C1P0",
+    "old": "Monthly volumes of move-in, move-out and transfer by channel today (agent, SEW portal, mass / apartment complexes). SEW is being decommissioned and replaced by MiPortal.",
+    "new": "Monthly volumes of move-in, move-out and transfer by channel (agent, customer portal (SEW today; SEW is being decommissioned and replaced by MiPortal), mass / apartment complexes)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R2C1P0",
+    "old": "Decision confirmed – address validation by SAP DQM (G10 option B). Please agree the exception rule for an address DQM does not know (for example new construction) and how addresses from MiPortal (checked on the S/4 side, not by G10 [to confirm with the S/4 team]) and the migration are checked.",
+    "new": "Decision confirmed – address validation by SAP DQM (G10 option B). Please agree the exception rule for an address DQM does not know (for example new construction) and how addresses from MiPortal (checked on the S/4 side, decision MP-D12) and the migration are checked."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R1C1P0",
+    "old": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2; the portal leg is retired with MiPortal, decision MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?",
+    "new": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2); the portal batch leg is retired with MiPortal (MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R1C1P0",
+    "old": "Payment channels and volumes today (SEW portal, IVR, counter, ACH, mobile app, PromisePay). SEW is being decommissioned and replaced by MiPortal.",
+    "new": "Payment channels and volumes today (SEW portal, IVR, counter, ACH, mobile app, PromisePay). SEW is being decommissioned and replaced by MiPortal. Which channels must the one payment processor cover (decision MP-D05: portal, IVR, counter, agent page G11, New Services fees)?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R9C1P0",
+    "old": "How agents take card payments today (SEW page?) and the PCI approach. SEW is being decommissioned: the future agent page uses the selected payment processor (decision MP-D05).",
+    "new": "How agents take card payments today (SEW page?) and the PCI approach. SEW is being decommissioned and replaced by MiPortal. The agent page (G11) will use the one payment processor from decision MP-D05."
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T13R10C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R7C1P0",
+    "old": "Owner allocation: how do landlords request a new or changed allocation – phone, e-mail, MiPortal (replaces the SEW portal) or paper form – and is a document (deed, management agreement) required?",
+    "new": "Owner allocation: how do landlords request a new or changed allocation – phone, e-mail, customer portal (SEW today; SEW is being decommissioned and replaced by MiPortal) or paper form – and is a document (deed, management agreement) required?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R9C1P0",
+    "old": "Development D2 – Mass, portal and hydrant move programs without the CRM leg (Required, indicative 15–25 person-days): please confirm the business need, rules and volumes in the D2 FDD (Gap Designs pack). If it is not agreed under the SOW, is the no-development fallback acceptable? Note: the portal leg of D2 is retired with MiPortal (decision MP-D11); the estimate then falls to about 10–15 person-days [to confirm with the S/4 team].",
+    "new": "Development D2 – Mass, portal and hydrant move programs without the CRM leg (the portal batch leg is retired with MiPortal, MP-D11; effort to be re-estimated) (Required, indicative 15–25 person-days): please confirm the business need, rules and volumes in the D2 FDD (Gap Designs pack). If it is not agreed under the SOW, is the no-development fallback acceptable?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R1C1P0",
+    "old": "Main-break and outage communication process; how affected customers are identified and notified.",
+    "new": "Main-break and outage communication process; how affected customers are identified and notified. Note: the customer outage map and outage notices are planned in MiPortal / MiComm, fed from GIS / Cityworks (decision MP-D08) [to confirm with Avertra]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R1C1P0",
+    "old": "Please confirm the proposed decision – Self-service: Avertra MiPortal (replaces the SEW portal, which is being decommissioned) and Zoom IVR integrate with S/4, outside SvC; portal requests that need a person become SCv2 cases (G15) (Configuration Guide v1.4 / reference Solution Design v1.2 §6.0). If not, what should change?",
+    "new": "Please confirm the proposed decision – Self-service: MiPortal (Avertra) and Zoom IVR integrate with S/4 through Integration Suite, outside SvC; a portal request that needs a person becomes an SCv2 case (G15) (reference NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0, decisions MP-D01 to MP-D04). If not, what should change?"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T23R2C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T23R3C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T23R4C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T23R5C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R6C1P0",
+    "old": "SEW portal functions used today and how exceptions are handled today (≈111,000 registered users). SEW is being decommissioned and replaced by MiPortal: which functions must MiPortal offer at go-live?",
+    "new": "MiPortal functions in scope at go-live and the owner of each function (NNWW / Avertra). SEW is being decommissioned (≈111,000 registered users to migrate or re-register in MiPortal, OS-P08 [to confirm with Avertra]). Which portal requests need a person and become an SCv2 case (G15)?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R8C1P0",
+    "old": "Proactive notifications (outage, bill ready, payment due) – channels and owners. Proposal (decision MP-D07): MiComm in MiPortal sends portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 sends case e-mails only; S/4 / Datamatx send letters and legal notices. Please confirm one sender per message type.",
+    "new": "Proactive notifications (outage, bill ready, payment due) – channels and owners. Please confirm the proposed owners (decision MP-D07): MiComm sends portal, bill-ready, payment, AMI and outage e-mail / SMS; SCv2 sends case e-mails only; S/4 / Datamatx send letters and legal notices [MiComm scope to confirm with Avertra]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R9C1P0",
+    "old": "Customer timeline (information only, no case): which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline? This needs the optional interface SC-I09. Without it, agents see the S/4 data and use the 'View customer portal' button.",
+    "new": "Customer timeline (information only, no case): which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline? The answer decides whether the optional interface SC-I09 (portal activity to timeline) is built."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P61",
+    "old": "G10 SAP DQM Address Validation – design walkthrough",
+    "new": "G10 Address Validation with SAP DQM – design walkthrough"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P91",
+    "old": "MiPortal Interfaces (G15; SC-I06 outside SvC) – design walkthrough",
+    "new": "MiPortal Self-Service APIs (SC-I06, outside SvC) and Portal Request to Case (G15) – design walkthrough"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R1C0P0",
+    "old": "MiPortal interfaces.Q1",
+    "new": "MiPortal self-service APIs (SC-I06, outside SvC).Q1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R1C1P0",
+    "old": "Please provide the NNWW decision or input: MiPortal request-to-case contract (G15): request types, fields, attachments, status values and error codes agreed with Avertra [to confirm with Avertra]",
+    "new": "Please provide the NNWW decision or input: MiPortal API contract for SC-I06 and G15 (payload, error codes) agreed with Avertra [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R2C0P0",
+    "old": "MiPortal interfaces.Q2",
+    "new": "MiPortal self-service APIs (SC-I06, outside SvC).Q2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R2C1P0",
+    "old": "Please provide the NNWW decision or input: Payment posting – one payment processor (decision MP-D05); postings reach FI-CA as a standard payment lot; SEW is no longer the card gateway",
+    "new": "Please provide the NNWW decision or input: Payment posting from the one payment processor (decision MP-D05) to FI-CA as a standard payment lot confirmed; SEW is no longer the card gateway"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R3C0P0",
+    "old": "MiPortal interfaces.Q3",
+    "new": "MiPortal self-service APIs (SC-I06, outside SvC).Q3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R4C0P0",
+    "old": "MiPortal interfaces.Q4",
+    "new": "MiPortal self-service APIs (SC-I06, outside SvC).Q4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R4C1P0",
+    "old": "Please provide the NNWW decision or input: MiPortal self-service API specifications (SC-I06 through Integration Suite, outside SvC) [to confirm with Avertra]",
+    "new": "Please provide the NNWW decision or input: Avertra MiPortal API specifications [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T53R1C1P0",
+    "old": "Monthly volumes of move-in, move-out and transfer by channel today (agent, SEW portal, mass / apartment complexes). SEW is being decommissioned and replaced by MiPortal.",
+    "new": "Monthly volumes of move-in, move-out and transfer by channel (agent, customer portal (SEW today; SEW is being decommissioned and replaced by MiPortal), mass / apartment complexes)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T54R2C1P0",
+    "old": "Decision confirmed – address validation by SAP DQM (G10 option B). Please agree the exception rule for an address DQM does not know (for example new construction) and how addresses from MiPortal (checked on the S/4 side, not by G10 [to confirm with the S/4 team]) and the migration are checked.",
+    "new": "Decision confirmed – address validation by SAP DQM (G10 option B). Please agree the exception rule for an address DQM does not know (for example new construction) and how addresses from MiPortal (checked on the S/4 side, decision MP-D12) and the migration are checked."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T59R7C1P0",
+    "old": "Owner allocation: how do landlords request a new or changed allocation – phone, e-mail, MiPortal (replaces the SEW portal) or paper form – and is a document (deed, management agreement) required?",
+    "new": "Owner allocation: how do landlords request a new or changed allocation – phone, e-mail, customer portal (SEW today; SEW is being decommissioned and replaced by MiPortal) or paper form – and is a document (deed, management agreement) required?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T59R9C1P0",
+    "old": "Development D2 – Mass, portal and hydrant move programs without the CRM leg (Required, indicative 15–25 person-days): please confirm the business need, rules and volumes in the D2 FDD (Gap Designs pack). If it is not agreed under the SOW, is the no-development fallback acceptable? Note: the portal leg of D2 is retired with MiPortal (decision MP-D11); the estimate then falls to about 10–15 person-days [to confirm with the S/4 team].",
+    "new": "Development D2 – Mass, portal and hydrant move programs without the CRM leg (the portal batch leg is retired with MiPortal, MP-D11; effort to be re-estimated) (Required, indicative 15–25 person-days): please confirm the business need, rules and volumes in the D2 FDD (Gap Designs pack). If it is not agreed under the SOW, is the no-development fallback acceptable?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T62R1C1P0",
+    "old": "Customer timeline (information only, no case): should leak or high-usage notices already sent to the customer by S/4 / Sentryx show on the customer's timeline, so agents see them before the customer calls? Which notice types?",
+    "new": "Customer timeline (information only, no case): should leak or high-usage notices already sent to the customer (today by S/4 / Sentryx; in the target design by MiComm, decision MP-D07) show on the customer's timeline, so agents see them before the customer calls? Which notice types?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T71R1C1P0",
+    "old": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2; the portal leg is retired with MiPortal, decision MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?",
+    "new": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2); the portal batch leg is retired with MiPortal (MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T76R1C1P0",
+    "old": "Payment channels and volumes today (SEW portal, IVR, counter, ACH, mobile app, PromisePay). SEW is being decommissioned and replaced by MiPortal.",
+    "new": "Payment channels and volumes today (SEW portal, IVR, counter, ACH, mobile app, PromisePay). SEW is being decommissioned and replaced by MiPortal. Which channels must the one payment processor cover (decision MP-D05: portal, IVR, counter, agent page G11, New Services fees)?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T76R9C1P0",
+    "old": "How agents take card payments today (SEW page?) and the PCI approach. SEW is being decommissioned: the future agent page uses the selected payment processor (decision MP-D05).",
+    "new": "How agents take card payments today (SEW page?) and the PCI approach. SEW is being decommissioned and replaced by MiPortal. The agent page (G11) will use the one payment processor from decision MP-D05."
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T76R10C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R2C1P0",
+    "old": "Please provide the NNWW decision or input: Confirmation of the hosted page and session API for agents by the selected payment processor (decision MP-D05; SEW is no longer the card gateway)",
+    "new": "Please provide the NNWW decision or input: Payment processor confirmation of hosted page and session API for agents (processor from decision MP-D05; SEW is no longer the card gateway)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T79R4C1P0",
+    "old": "Please provide the NNWW decision or input: Hosted page for agents confirmed by the selected payment processor (decision MP-D05)",
+    "new": "Please provide the NNWW decision or input: Payment processor confirmation of hosted page for agents (processor from decision MP-D05)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T84R1C1P0",
+    "old": "Monthly volumes of move-in, move-out and transfer by channel today (agent, SEW portal, mass / apartment complexes). SEW is being decommissioned and replaced by MiPortal.",
+    "new": "Monthly volumes of move-in, move-out and transfer by channel (agent, customer portal (SEW today; SEW is being decommissioned and replaced by MiPortal), mass / apartment complexes)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T85R1C1P0",
+    "old": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2; the portal leg is retired with MiPortal, decision MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?",
+    "new": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2); the portal batch leg is retired with MiPortal (MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T88R1C1P0",
+    "old": "Customer timeline (information only, no case): should leak or high-usage notices already sent to the customer by S/4 / Sentryx show on the customer's timeline, so agents see them before the customer calls? Which notice types?",
+    "new": "Customer timeline (information only, no case): should leak or high-usage notices already sent to the customer (today by S/4 / Sentryx; in the target design by MiComm, decision MP-D07) show on the customer's timeline, so agents see them before the customer calls? Which notice types?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T97R1C1P0",
+    "old": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2; the portal leg is retired with MiPortal, decision MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?",
+    "new": "Please confirm the proposed decision – Move defaults: Order type, final-account payment method and dunning procedure by S/4 rule (D1); mass / hydrant runs remediated (D2); the portal batch leg is retired with MiPortal (MP-D11) (Configuration Guide v1.4 / reference D1, D2). If not, what should change?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T101R1C1P0",
+    "old": "Main-break and outage communication process; how affected customers are identified and notified.",
+    "new": "Main-break and outage communication process; how affected customers are identified and notified. Note: the customer outage map and outage notices are planned in MiPortal / MiComm, fed from GIS / Cityworks (decision MP-D08) [to confirm with Avertra]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T117R1C1P0",
+    "old": "Payment channels and volumes today (SEW portal, IVR, counter, ACH, mobile app, PromisePay). SEW is being decommissioned and replaced by MiPortal.",
+    "new": "Payment channels and volumes today (SEW portal, IVR, counter, ACH, mobile app, PromisePay). SEW is being decommissioned and replaced by MiPortal. Which channels must the one payment processor cover (decision MP-D05: portal, IVR, counter, agent page G11, New Services fees)?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T117R9C1P0",
+    "old": "How agents take card payments today (SEW page?) and the PCI approach. SEW is being decommissioned: the future agent page uses the selected payment processor (decision MP-D05).",
+    "new": "How agents take card payments today (SEW page?) and the PCI approach. SEW is being decommissioned and replaced by MiPortal. The agent page (G11) will use the one payment processor from decision MP-D05."
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T117R10C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T123R1C1P0",
+    "old": "Main-break and outage communication process; how affected customers are identified and notified.",
+    "new": "Main-break and outage communication process; how affected customers are identified and notified. Note: the customer outage map and outage notices are planned in MiPortal / MiComm, fed from GIS / Cityworks (decision MP-D08) [to confirm with Avertra]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T128R2C1P0",
+    "old": "Decision confirmed – address validation by SAP DQM (G10 option B). Please agree the exception rule for an address DQM does not know (for example new construction) and how addresses from MiPortal (checked on the S/4 side, not by G10 [to confirm with the S/4 team]) and the migration are checked.",
+    "new": "Decision confirmed – address validation by SAP DQM (G10 option B). Please agree the exception rule for an address DQM does not know (for example new construction) and how addresses from MiPortal (checked on the S/4 side, decision MP-D12) and the migration are checked."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T131R1C1P0",
+    "old": "Please confirm the proposed decision – Self-service: Avertra MiPortal (replaces the SEW portal, which is being decommissioned) and Zoom IVR integrate with S/4, outside SvC; portal requests that need a person become SCv2 cases (G15) (Configuration Guide v1.4 / reference Solution Design v1.2 §6.0). If not, what should change?",
+    "new": "Please confirm the proposed decision – Self-service: MiPortal (Avertra) and Zoom IVR integrate with S/4 through Integration Suite, outside SvC; a portal request that needs a person becomes an SCv2 case (G15) (reference NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0, decisions MP-D01 to MP-D04). If not, what should change?"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T131R2C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T131R3C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T131R4C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T131R5C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T131R6C1P0",
+    "old": "SEW portal functions used today and how exceptions are handled today (≈111,000 registered users). SEW is being decommissioned and replaced by MiPortal: which functions must MiPortal offer at go-live?",
+    "new": "MiPortal functions in scope at go-live and the owner of each function (NNWW / Avertra). SEW is being decommissioned (≈111,000 registered users to migrate or re-register in MiPortal, OS-P08 [to confirm with Avertra]). Which portal requests need a person and become an SCv2 case (G15)?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T131R8C1P0",
+    "old": "Proactive notifications (outage, bill ready, payment due) – channels and owners. Proposal (decision MP-D07): MiComm in MiPortal sends portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 sends case e-mails only; S/4 / Datamatx send letters and legal notices. Please confirm one sender per message type.",
+    "new": "Proactive notifications (outage, bill ready, payment due) – channels and owners. Please confirm the proposed owners (decision MP-D07): MiComm sends portal, bill-ready, payment, AMI and outage e-mail / SMS; SCv2 sends case e-mails only; S/4 / Datamatx send letters and legal notices [MiComm scope to confirm with Avertra]."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T131R9C1P0",
+    "old": "Customer timeline (information only, no case): which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline? This needs the optional interface SC-I09. Without it, agents see the S/4 data and use the 'View customer portal' button.",
+    "new": "Customer timeline (information only, no case): which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline? The answer decides whether the optional interface SC-I09 (portal activity to timeline) is built."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R13C3P0",
+    "old": "12",
+    "new": "11"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R23C3P0",
+    "old": "9",
+    "new": "5"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R25C2P0",
+    "old": "G10 SAP DQM Address Validation – design walkthrough",
+    "new": "G10 Address Validation with SAP DQM – design walkthrough"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R40C2P0",
+    "old": "MiPortal Interfaces (G15; SC-I06 outside SvC) – design walkthrough",
+    "new": "MiPortal Self-Service APIs (SC-I06, outside SvC) and Portal Request to Case (G15) – design walkthrough"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T70R6C3P0",
+    "old": "12",
+    "new": "11"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T115R2C3P0",
+    "old": "12",
+    "new": "11"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T125R6C3P0",
+    "old": "9",
+    "new": "5"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "New questions: 05.20 payment processor (decision MP-D05) and 08.14–08.17 (portal requests as cases G15, SEW decommissioning and registration migration, MiAdmin access for agents, chat in MiPortal).",
+    "new": "No question was added or removed. The payment processor decision (MP-D05), portal requests as cases (G15) and the move of the SEW registrations to MiPortal are asked in the existing questions 05.1, 05.2, 08.4 and 08.11. Section WS-S12-02 has a new title, and its question IDs are now 'MiPortal self-service APIs (SC-I06, outside SvC).Q1–Q4'."
+   }
+  ]
+ },
+ {
+  "k": "C",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Sprint_Plan_v1.4.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T13R34C2P0",
+    "old": "MiPortal and IVR self-service (Avertra present; payment processor decision MP-D05)",
+    "new": "MiPortal and IVR self-service"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R6C3P0",
+    "old": "S/4 CDS views for move and MiPortal statistics",
+    "new": "S/4 CDS views for move statistics by channel; MiPortal statistics come from MiCustomer reports [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R5C3P0",
+    "old": "S/4 CDS views for move and MiPortal statistics",
+    "new": "S/4 CDS views for move statistics by channel; MiPortal statistics come from MiCustomer reports [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R12C3P0",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R16C3P0",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R18C3P0",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R12C3P0",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   }
+  ]
+ },
+ {
+  "k": "D",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Test_Strategy_v1.4.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T10R4C0P0",
+    "old": "Mock 2 and mock 3 – SEW to MiPortal (OS-P08, outside SvC)",
+    "new": "Mock 3 – trial data handover from SEW to MiPortal (OS-P08, outside SvC)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R9C2P0",
+    "old": "SIT 2, mock 2–3",
+    "new": "SIT 2, mock 3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R8C1P0",
+    "old": "Request to case per request type, attachment",
+    "new": "Request to case per request type (service request, complaint, review-first move, owner, contractor and assistance request), attachment"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R4C5P0",
+    "old": "[deep link and SSO to confirm with Avertra]",
+    "new": "[mirroring, deep link and SSO to confirm with Avertra]"
+   }
+  ]
+ },
+ {
+  "k": "D",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_End_User_Training_Plan_v1.4.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T19R6C1P0",
+    "old": "move / portal dashboards (portal = MiPortal)",
+    "new": "move dashboards; portal statistics come from MiCustomer reports (MiPortal), not from SCv2 [report access to confirm with Avertra]"
+   }
+  ]
+ },
+ {
+  "k": "E",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Plan_v1.6.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P50",
+    "old": "reports #377–#389 are switched off (MP11)",
+    "new": "reports #377–#389 are stopped on the cutover weekend (switch-over table) and retired after go-live (MP11)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P72",
+    "old": "one checkpoint per Test Strategy v1.2 scenario",
+    "new": "one checkpoint per Test Strategy v1.4 scenario"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P72",
+    "old": "28 in SvC; the MiPortal and IVR scenarios are run by the S/4 programme with Avertra",
+    "new": "31 in SvC; the MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) are run by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "Switch-over, BPD readiness, smoke tests, communications,",
+    "new": "Switch-over, BPD readiness, smoke tests (Test Strategy v1.4; E2E-32 to E2E-35 added), communications,"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R2C1P0",
+    "old": "Master list D1–D9, G10–G12 (Development Register v1.0); G13 / G14 contingent",
+    "new": "Master list D1–D9, G10–G12 and G15 (Development Register v1.5); G13 / G14 contingent"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R3C1P0",
+    "old": "Test Strategy v1.2 (31 E2E scenarios)",
+    "new": "Test Strategy v1.4 (35 E2E scenarios)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R19C2P0",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R19C2P0",
+    "old": "MiPortal and IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R8C2P0",
+    "old": "legacy SEW interfaces #47–#59 and reports #377–#389 switched off in S/4,",
+    "new": "legacy SEW interfaces #47–#59 and reports #377–#389 (stopped since the cutover weekend) retired in S/4,"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R3C4P0",
+    "old": "E-mail (shared mailboxes); S/4 events to SvC (D4)",
+    "new": "E-mail (shared mailboxes); S/4 events to SvC (D4); MiPortal requests to SvC (G15); Zoom chat in MiPortal and 'View customer portal' button"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R3C5P0",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R5C4P0",
+    "old": "Card payment page (PCI); MUNIS, PromisePay, HRSD",
+    "new": "Card payment page (PCI); Payment processor (portal, IVR, counter); MUNIS, PromisePay, HRSD"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R8C4P0",
+    "old": "Datamatx / letters (D3); MiPortal and Zoom IVR",
+    "new": "Datamatx / letters (D3); MiPortal and Zoom IVR; MiPortal requests to SvC (G15); MiComm notifications; Zoom chat in MiPortal and 'View customer portal' button; SEW (switch-off)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R8C5P0",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R29C1P0",
+    "old": "Mass and hydrant move runs without the CRM leg (SEW portal batch leg retired)",
+    "new": "Mass, hydrant and owner-allocation move runs without the CRM leg"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R31C0P0",
+    "cells": [
+     "E2E-32",
+     "MiPortal service request to case and status (G15)",
+     "BPD-08, BPD-03",
+     "Critical",
+     "SvC smoke test in PRD with a test portal user, with Avertra"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R31C0P0",
+    "cells": [
+     "E2E-33",
+     "Agent view of the customer portal (MiAdmin)",
+     "BPD-08",
+     "High",
+     "SvC smoke test in PRD with a test customer [single sign-on to confirm with Avertra]"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R31C0P0",
+    "cells": [
+     "E2E-34",
+     "One payment processor across channels",
+     "BPD-05, BPD-08",
+     "Critical",
+     "S/4 programme with NNWW Finance, the payment processor and Avertra (payments post to FI-CA, outside SvC); SvC checks that the payment shows in Financials"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R31C0P0",
+    "cells": [
+     "E2E-35",
+     "Live chat from MiPortal through Zoom",
+     "BPD-03, BPD-08",
+     "High",
+     "SvC smoke test in PRD with a test customer and the contact-centre vendor [widget embedding to confirm with Avertra]"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "E",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.3.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "Test Strategy v1.2 (E2E scenarios)",
+    "new": "Test Strategy v1.4 (E2E scenarios)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C2P0",
+    "old": "instead of the SEW card gateway. Open points",
+    "new": "instead of the SEW card gateway. The smoke tests follow Test Strategy v1.4 (31 SvC checkpoints; E2E-32, E2E-33 and E2E-35 added). Open points"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R3C4P0",
+    "old": "28 smoke tests passed",
+    "new": "31 smoke tests passed"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R9C2P0",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R9C5P0",
+    "old": "handover counts reconciled;",
+    "new": "handover counts reconciled (mock 3 only);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C2P0",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C2P0",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C6P0",
+    "old": "28 / 28 passed",
+    "new": "31 / 31 passed"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R4C2P0",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R9C2P0",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R3C2P0",
+    "old": "D1 move orders, D3 letters, queues and service levels)",
+    "new": "D1 move orders, D3 letters, G15 MiPortal request cases, queues and service levels)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R3C3P0",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R8C3P0",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   }
+  ]
+ },
+ {
+  "k": "E",
+  "file": "Solution Design/Combined Cutover/NNWW_Combined_Cutover_Rehearsal_Checklist_v1.3.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C2P0",
+    "old": "instead of the SEW card gateway. Open points",
+    "new": "instead of the SEW card gateway. The smoke tests follow Test Strategy v1.4 (31 SvC checkpoints; E2E-32, E2E-33 and E2E-35 added). Open points"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T10R9C4P0",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C4P0",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C4P0",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C7P0",
+    "old": "28 / 28 passed",
+    "new": "31 / 31 passed"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R4C4P0",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R9C4P0",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R8C4P0",
+    "old": "D1 move orders, D3 letters, queues and service levels)",
+    "new": "D1 move orders, D3 letters, G15 MiPortal request cases, queues and service levels)"
+   }
+  ]
+ },
+ {
+  "k": "F",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Security_Roles_Design_v1.3.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T9R5C1P0",
+    "old": "Integrate with S/4 through Integration Suite (SC-I06 MiPortal self-service APIs), outside SvC",
+    "new": "MiPortal integrates with S/4 through Integration Suite (SC-I06 MiPortal self-service APIs). The Zoom IVR uses its own S/4 services through Integration Suite. Both are outside SvC"
+   }
+  ]
+ },
+ {
+  "k": "F",
+  "file": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.5.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T15R3C5P0",
+    "old": "As above",
+    "new": "As above; transfer of service in MiPortal is [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R4C5P0",
+    "old": "As above",
+    "new": "Retired with SEW. MiPortal enrols budget billing in S/4HANA through SC-I06"
+   }
+  ]
+ },
+ {
+  "k": "F",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Client_Process_Validation_v1.1.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T56R4C1P0",
+    "old": "InvoiceCloud is not named in the Solution Design.",
+    "new": "InvoiceCloud is not named in the Solution Design. Update of 18 December 2026: decision MP-D05 asks for one payment processor for MiPortal, the IVR, the counter, the agent page G11 and New Services. InvoiceCloud is preferred if Avertra confirms the integration [to confirm with Avertra]."
+   }
+  ]
+ },
+ {
+  "k": "F",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_Contact_Centre_Platform_Options_v1.1.docx",
+  "ops": [
+   {
+    "kind": "add_par",
+    "unit_id": "P36",
+    "text": "Update of 18 December 2026: the figure still shows the box 'SEW – Payment IVR for cards'. SEW is decommissioned. Read this box as the payment IVR of the one selected payment processor (decision MP-D05)."
+   }
+  ]
+ },
+ {
+  "k": "G",
+  "file": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Solution_Document_v1.5.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P37",
+    "old": "Avertra MiPortal replaces this portal box.",
+    "new": "It also names SEW in the SAP Integration Suite box ('API Management: IVR, SEW APIs' and the custom iFlows list). Avertra MiPortal replaces the portal boxes. The MiPortal interfaces (SC-I06, G15) replace the SEW APIs."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R5C1P0",
+    "old": "through G15, the only SvC-side build.",
+    "new": "through G15, the only SvC-side build for MiPortal."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T44R14C3P0",
+    "old": "G15 as the only SCv2-side build (SOW change)",
+    "new": "G15 as the only SCv2-side build for MiPortal (SOW change)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R2C0P0",
+    "old": "SEW portal / payments – SEW is decommissioned and replaced by Avertra MiPortal and one payment processor, Zoom IVR",
+    "new": "SEW portal / payments [SEW is decommissioned; Avertra MiPortal and one payment processor replace it], Zoom IVR"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R2C3P0",
+    "old": "S/4 CDS / embedded analytics",
+    "new": "S/4 CDS / embedded analytics for move statistics by channel; portal statistics come from MiCustomer reports [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R3C3P0",
+    "old": "New Zoom IVR → S/4HANA APIs (outside SvC);",
+    "new": "New Zoom IVR → S/4HANA APIs (outside SvC); IVR card payments go to the selected payment processor (OS-P07, decision MP-D05);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R6C3P0",
+    "old": "MiPortal event, phone, e-mail",
+    "new": "S/4 event for a failed MiPortal move (D4), MiPortal request (G15), phone, e-mail"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R2C3P0",
+    "old": "Phone, e-mail",
+    "new": "Phone, e-mail, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R5C3P0",
+    "old": "Phone, walk-in, S/4 event",
+    "new": "Phone, walk-in, S/4 event, MiPortal form (G15) [scope to confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R7C3P0",
+    "old": "Phone, e-mail, walk-in",
+    "new": "Phone, e-mail, walk-in, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R8C3P0",
+    "old": "Phone, S/4 event",
+    "new": "Phone, S/4 event, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R9C3P0",
+    "old": "Phone, e-mail, chat",
+    "new": "Phone, e-mail, chat, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R10C3P0",
+    "old": "Phone, e-mail",
+    "new": "Phone, e-mail, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R11C3P0",
+    "old": "Phone, e-mail, letter response",
+    "new": "Phone, e-mail, letter response, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R12C3P0",
+    "old": "Phone, e-mail, Cityworks",
+    "new": "Phone, e-mail, Cityworks, MiPortal form (G15) [scope to confirm]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R14C3P0",
+    "old": "Phone, e-mail, chat, letter",
+    "new": "Phone, e-mail, chat, letter, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R15C3P0",
+    "old": "Phone, Cityworks",
+    "new": "Phone, Cityworks, MiPortal form (G15)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R1C2P0",
+    "old": "routing, SLA, consent",
+    "new": "routing, SLA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R2C2P0",
+    "old": "dunning, disconnections, orders",
+    "new": "dunning, disconnections, orders, consent and communication preferences (consent master, decision MP-D07)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R7C3P0",
+    "old": "Consent and communication permissions in SCv2; paperless flag on contract account",
+    "new": "Consent and communication permissions maintained by the agent in SCv2; S/4HANA is the consent master (decision MP-D07) and MiPortal reads consent there; paperless flag on contract account"
+   }
+  ]
+ },
+ {
+  "k": "G",
+  "file": "Solution Design/Application Architecture/Utility_Client_Application_Architecture_AS-IS_TO-BE_v1.6.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T6R14C3P0",
+    "old": "G15 as the only Service Cloud V2 build (SOW change)",
+    "new": "G15 as the only Service Cloud V2-side build for MiPortal (SOW change)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R13C1P0",
+    "old": "MiCustomer Digital Experience Platform",
+    "new": "MiCustomer platform"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R1C1P0",
+    "old": "is shown by mashup in Service Cloud V2 and in MiPortal (OS-P04)",
+    "new": "is shown by mashup in Service Cloud V2; MiPortal reads it from the Sentryx Consumption API (OS-P04)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T26R6C1P0",
+    "old": "SCv2 case and customer e-mail (SC-I04)",
+    "new": "SCv2 case (SC-I04); the customer leak alert is sent by MiComm (OS-P05) [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R12C1P0",
+    "old": "Leak and high-usage alerts",
+    "new": "Leak and high-usage alerts (customer notice sent by MiComm, OS-P05) [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R1C2P0",
+    "old": "routing, SLA, consent",
+    "new": "routing, SLA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R2C2P0",
+    "old": "dunning, disconnections, orders",
+    "new": "dunning, disconnections, orders, consent and communication preferences (consent master, decision MP-D07)"
+   }
+  ]
+ },
+ {
+  "k": "H",
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_Sentryx_SAP_E2E_Integration_Design_v1.6.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T51R2C2P0",
+    "old": ", MiPortal [to confirm with Avertra]",
+    "new": " (MiPortal does not subscribe; it reads usage from Sentryx through OS-P04)"
+   }
+  ]
+ },
+ {
+  "k": "H",
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_AMI_SAP_Integration_Assessment_Report_v1.1.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T6R8C2P0",
+    "old": "MiComm API (OS-P05)",
+    "new": "MiComm API (OS-P05) [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R12C3P0",
+    "old": "MiComm API (OS-P05)",
+    "new": "MiComm API (OS-P05) [to confirm with Avertra]"
+   }
+  ]
+ },
+ {
+  "k": "H",
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_Solution_Document_SCv2_CRM_Replacement_and_Standard_AMI_v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T3R5C1P0",
+    "old": "(SEW is being decommissioned and replaced by Avertra MiPortal)",
+    "new": "(SEW is being decommissioned: Avertra MiPortal replaces the portal, and one payment processor takes the card and IVR payments, decision MP-D05)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R4C3P0",
+    "old": "processor postings to FI-CA as a payment lot (OS-P02)",
+    "new": "portal, IVR and counter payments at one payment processor (OS-P01, OS-P07; decision MP-D05); processor postings to FI-CA as a payment lot (OS-P02)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P134",
+    "old": "by e-mail or SMS)",
+    "new": "by e-mail or SMS, OS-P05 [to confirm with Avertra])"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P105",
+    "old": "embedded in MiPortal (D8)",
+    "new": "embedded in MiPortal (Zoom adapter D8 of the SCv2 Solution Design)"
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T16R6C1P1",
+    "old": "[MiComm; Wording approved by customer service [to confirm with Avertra].]",
+    "new": "[MiComm; Wording approved by customer service. S/4 sends the trigger to MiComm (OS-P03) [to confirm with Avertra].]"
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P49",
+    "old": "through MiComm (MiPortal); the legal notice",
+    "new": "through MiComm (MiPortal) [to confirm with Avertra]; the legal notice"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P53",
+    "old": "(interfaces OS-P01 and OS-P02)",
+    "new": "(interfaces OS-P01, OS-P02 and OS-P07)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R3C1P0",
+    "old": "(IVR outbound call or SMS)",
+    "new": "(IVR outbound call, or SMS through MiComm)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R3C1P1",
+    "old": "[IVR; Optional channel.]",
+    "new": "[IVR / MiComm; Optional channel.]"
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T8R1C1P1",
+    "old": "set in MiPortal [to confirm with Avertra]",
+    "new": "set in MiPortal and passed to Sentryx [to confirm with Avertra and Mueller]"
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T10R3C1P1",
+    "old": "From device installation history.",
+    "new": "From device installation history [to confirm with Avertra]."
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_AMI_BPD_Catalogue_v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P7",
+    "old": "RICEFW Disposition Register v1.0.",
+    "new": "RICEFW Disposition Register v1.0; NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R3C3P0",
+    "old": "MiPortal (Sentryx Consumption API, OS-P04);",
+    "new": "MiPortal (Sentryx Consumption API, OS-P04) [to confirm with Avertra];"
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_AMI_Test_Strategy_v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P7",
+    "old": "RICEFW Disposition Register v1.0.",
+    "new": "RICEFW Disposition Register v1.0; NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R3C3P0",
+    "old": "AE2E-01 … AE2E-10 with Sentryx sandbox",
+    "new": "AE2E-01 … AE2E-10 with Sentryx sandbox (AE2E-07 with a cashier payment)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R4C3P0",
+    "old": "AE2E-11 … 14 and SCv2",
+    "new": "AE2E-11 … 14, AE2E-07 with a MiPortal payment through the payment processor, and SCv2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R7C3P0",
+    "old": "Payment processor, S/4",
+    "new": "MiPortal, payment processor, S/4"
+   }
+  ]
+ },
+ {
+  "k": "J",
+  "file": "Solution Design/Service Cloud/UAT Test Scripts/UAT Test Scripts BPD-08 Customer Communications and Self-Service v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P31",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P35",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R2C1P0",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R2C1P0",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T14R2C1P0",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R7C2P0",
+    "old": "[deep link and SSO to confirm with Avertra]",
+    "new": "[mirroring, deep link and SSO to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T30R1C1P0",
+    "old": "[ ] / 10",
+    "new": "[ ] / 10 in this document; [ ] / 4 new MiPortal scenarios (E2E-32 to E2E-35) in the UAT Execution Workbook"
+   }
+  ]
+ },
+ {
+  "k": "J",
+  "file": "Solution Design/Service Cloud/UAT Test Scripts/UAT Test Scripts BPD-05 Payments, Collections and Third-Party Jurisdictions v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T5R2C3P0",
+    "old": "E2E-10",
+    "new": "E2E-10, E2E-34"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R1C1P0",
+    "old": "hosted payment page of the one payment processor (MP-D05) opened from SCv2 so card data never enters SCv2 (PCI); payment posted to S/4 FI-CA from the payment processor",
+    "new": "hosted page of the selected payment processor (MP-D05) opened from SCv2 so card data never enters SCv2 (PCI); the processor posts the payment to FI-CA as a payment lot"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T57R1C1P0",
+    "old": "[ ] / 23",
+    "new": "[ ] / 23 in this document; [ ] / 1 new MiPortal scenario (E2E-34) in the UAT Execution Workbook"
+   }
+  ]
+ },
+ {
+  "k": "J",
+  "file": "Solution Design/Service Cloud/UAT Test Scripts/UAT Test Scripts BPD-03 Customer Interaction and Case Management v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T55R1C1P0",
+    "old": "move and portal statistics",
+    "new": "move and MiPortal statistics"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T73R1C1P0",
+    "old": "move and portal statistics",
+    "new": "move and MiPortal statistics"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T95R1C1P0",
+    "old": "[ ] / 42",
+    "new": "[ ] / 42 in this document; [ ] / 2 new MiPortal scenarios (E2E-32, E2E-35) in the UAT Execution Workbook"
+   }
+  ]
+ },
+ {
+  "k": "K",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Workshop_Pack_v1.8.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T78R14C2P0",
+    "old": "Payment processor (decision MP-D05): please confirm one payment processor for MiPortal, the IVR, the counter, the agent payment page (G11) and New Services fees. InvoiceCloud is preferred if Avertra confirms the integration [to confirm with Avertra]. Which card terminals does the counter use today?",
+    "new": "Requests from MiPortal that need a person (G15): which request types (service request, complaint, form, review-first move, owner, contractor, assistance) should create an SCv2 case, and which status texts should the customer see in MiPortal?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T78R15C2P0",
+    "old": "Migration from SEW to MiPortal: which data must move (registrations, autopay, paperless flags, saved payment tokens)? Is a new registration by the customer acceptable? How long must the SEW payment history be kept for disputes?",
+    "new": "SEW decommissioning: how should the ≈111,000 registered SEW users and their autopay and paperless settings move to MiPortal – migration or new registration [to confirm with Avertra]? Who informs the customers, and when?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T78R16C2P0",
+    "old": "Notification owners (decision MP-D07): please confirm – MiComm sends portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 sends case e-mails only; S/4 / Datamatx send letters and legal notices. Do you want one or two SMS sender numbers?",
+    "new": "MiAdmin access for agents: which roles need the 'View customer portal' button (SC-X02) and which roles support portal users (unlock, reset, resend activation)? Is the view read-only [to confirm with Avertra]?"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T78R17C2P0",
+    "old": "MiAdmin access for agents: which agent roles need the 'View customer portal' button (SC-X02) and portal login support (unlock, password reset)? Should agents only view the portal, or also act for the customer [to confirm with Avertra]?",
+    "new": "Live chat: please confirm that the chat in MiPortal is the Zoom Contact Center chat (D8, decision MP-D06), with no second chat tool."
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T78R18C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T78R19C0P0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T78R5C2P0",
+    "old": "IVR self-service functions required in the new IVR (balance, last payment, arrangements, payment).",
+    "new": "IVR self-service functions required in the new IVR (balance, last payment, arrangements, payment). IVR payments will use the selected payment processor (decision MP-D05), not SEW."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T78R6C2P0",
+    "old": "Proactive notifications (outage, bill ready, payment due) – channels and owners.",
+    "new": "Proactive notifications (outage, bill ready, payment due) – channels and owners. Proposal (decision MP-D07): MiComm in MiPortal sends portal, bill-ready, payment, AMI and outage e-mail and SMS; SCv2 sends case e-mails only; S/4 / Datamatx send letters and legal notices. Please confirm one sender per message type."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T78R7C2P0",
+    "old": "Customer timeline (information only, no case): which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline?",
+    "new": "Customer timeline (information only, no case): which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline? This needs the optional interface SC-I09. Without it, agents see the S/4 data and use the 'View customer portal' button."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T50R19C0P0",
+    "cells": [
+     "05.20",
+     "1",
+     "Payment processor (decision MP-D05): SEW is being decommissioned and is no longer the card gateway. Please confirm one payment processor for MiPortal, the IVR, the counter, the agent payment page (G11) and New Services fees. InvoiceCloud is preferred if Avertra confirms the integration [to confirm with Avertra]. Who decides, and by when?"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R5C8P0",
+    "old": "19",
+    "new": "20"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R8C8P0",
+    "old": "19",
+    "new": "17"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R10C8P0",
+    "old": "178",
+    "new": "177"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C1P0",
+    "old": "questions 08.14–08.19 (payment processor MP-D05, migration from SEW to MiPortal, notification owners, MiAdmin access for agents, go-live timing, G15 request types)",
+    "new": "question 05.20 (payment processor, decision MP-D05) and questions 08.14–08.17 (G15 request types, migration from SEW to MiPortal, MiAdmin access for agents, live chat in MiPortal), with the same numbers and texts as the Business Questionnaire Pack v1.6; questions 08.5, 08.6 and 08.7 now carry the payment processor, the notification owners (MP-D07) and the optional SC-I09"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T72R1C1P0",
+    "old": "MiPortal self-service (moves, budget billing, payments, bills)",
+    "new": "MiPortal self-service (account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T77R2C1P0",
+    "old": "MiPortal and IVR self-service (incl. payment processor decision MP-D05)",
+    "new": "MiPortal and IVR self-service"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T49R1C5P0",
+    "old": "Finance, Avertra (MiPortal), payment processor",
+    "new": "Finance, Avertra (MiPortal)"
+   }
+  ]
+ },
+ {
+  "k": "K",
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-I06 MiPortal Self-Service APIs v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R5C1P0",
+    "old": "9.2 MiPortal self-service (moves, budget billing, payments, bills)",
+    "new": "9.2 MiPortal self-service (account, bills, payments, plans, moves, requests, usage)"
+   }
+  ]
+ },
+ {
+  "k": "K",
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-F01 Agent Card-Payment Page v0.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P28",
+    "old": "G11 stays optional under the SOW (IN-04)",
+    "new": "this page (development G11, earlier ID SC-F01) stays optional under the SOW (IN-04)"
+   }
+  ]
+ },
+ {
+  "k": "K",
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G11_FDD_TDD_v1.2.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P34",
+    "old": "→ gateway hosted payment page → payment processor → standard payment lot →",
+    "new": "→ hosted payment page of the selected payment processor → standard payment lot →"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P12",
+    "old": "maintained in CIS with the gateway.",
+    "new": "maintained in CIS with the former card gateway (the SEW portal, which is decommissioned)."
+   }
+  ]
+ },
+ {
+  "k": "K",
+  "file": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_D2_FDD_TDD_v1.1.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P1",
+    "old": "D2 – Mass, portal and hydrant move programs without the CRM leg",
+    "new": "D2 – Mass, hydrant and owner-allocation move programs without the CRM leg"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "S0HP0",
+    "old": "D2 Mass, portal and hydrant move programs without the CRM leg",
+    "new": "D2 Mass, hydrant and owner-allocation move programs without the CRM leg"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R2C1P0",
+    "old": "The effort is re-estimated [to confirm with the S/4 team].",
+    "new": "The effort is re-estimated [to confirm with the S/4 team]. The title follows the Development Register: 'Mass, hydrant and owner-allocation move programs without the CRM leg'."
+   }
+  ]
+ },
+ {
+  "k": "A",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Workshop_Plan_v1.6.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "D33",
+    "old": "9.2 MiPortal self-service (moves, budget billing, payments, bills)",
+    "new": "9.2 MiPortal self-service (account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "D83",
+    "old": "9.2 MiPortal self-service (moves, budget billing, payments, bills)",
+    "new": "9.2 MiPortal self-service (account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "E76",
+    "old": "FS MiPortal self-service APIs (SC-I06, outside SvC) v0.1",
+    "new": "FS SC-I06 MiPortal Self-Service APIs v0.2"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "E76",
+    "old": "TDD MiPortal self-service APIs (SC-I06, outside SvC) v1.0 draft",
+    "new": "TDD SC-I06 MiPortal Self-Service APIs (to be issued; the SEW TDD v1.0 is retired)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "E76",
+    "old": "FDD G15 (Gap Designs pack)",
+    "new": "NNWW_SCv2_Portal_Contract_Requests_with_Case_Management_Design_v1.1 (G15 design)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "C76",
+    "old": "Confirm the 6 FS test cases",
+    "new": "Confirm the 7 FS test cases"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "F33",
+    "old": "letters and legal notices (MP-D07)",
+    "new": "letters and legal notices (MP-D07) [MiComm scope to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "D86",
+    "old": "MiPortal self-service APIs (SC-I06, outside SvC) / standard analytics",
+    "new": "MiPortal self-service APIs (SC-I06, outside SvC) and portal request to case (G15) / standard analytics"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "C90",
+    "old": "the 31 end-to-end scenarios",
+    "new": "the 35 end-to-end scenarios"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "D90",
+    "old": "E2E-31, including the MiPortal scenarios (SC-I06 self-service, G15 portal request to case, payment through the one processor)",
+    "new": "E2E-35, including the MiPortal scenarios E2E-32 to E2E-35 (portal request to case and status G15, agent view of the customer portal in MiAdmin, one payment processor, live chat from MiPortal)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "C94",
+    "old": "32 acceptance tests",
+    "new": "33 acceptance tests"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "C97",
+    "old": "14 acceptance tests",
+    "new": "15 acceptance tests"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Content",
+    "cell": "C100",
+    "old": "5 acceptance tests",
+    "new": "11 acceptance tests"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G131",
+    "old": "(≈111,000 registered users to migrate to MiPortal)",
+    "new": "(≈111,000 registered users to migrate or re-register in MiPortal, OS-P08 [to confirm with Avertra])"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G532",
+    "old": "(≈111,000 registered users to migrate to MiPortal)",
+    "new": "(≈111,000 registered users to migrate or re-register in MiPortal, OS-P08 [to confirm with Avertra])"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Customer Service",
+    "cell": "E131",
+    "old": "(≈111,000 registered users to migrate to MiPortal)",
+    "new": "(≈111,000 registered users to migrate or re-register in MiPortal, OS-P08 [to confirm with Avertra])"
+   },
+   {
+    "kind": "replace",
+    "sheet": "IT and Records",
+    "cell": "E35",
+    "old": "(≈111,000 registered users to migrate to MiPortal)",
+    "new": "(≈111,000 registered users to migrate or re-register in MiPortal, OS-P08 [to confirm with Avertra])"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G10",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G225",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G354",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Customer Service",
+    "cell": "E10",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Billing",
+    "cell": "E10",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Metering and AMI",
+    "cell": "E2",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G86",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G265",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Customer Service",
+    "cell": "E86",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Billing",
+    "cell": "E50",
+    "old": "SEW today, MiPortal from go-live",
+    "new": "SEW today; SEW is being decommissioned and replaced by MiPortal"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G124",
+    "old": "are planned in MiPortal / MiComm, fed from GIS / Cityworks",
+    "new": "are proposed in MiOutage (if licensed) and MiComm, fed from GIS / Cityworks"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G421",
+    "old": "are planned in MiPortal / MiComm, fed from GIS / Cityworks",
+    "new": "are proposed in MiOutage (if licensed) and MiComm, fed from GIS / Cityworks"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Questionnaire (all)",
+    "cell": "G494",
+    "old": "are planned in MiPortal / MiComm, fed from GIS / Cityworks",
+    "new": "are proposed in MiOutage (if licensed) and MiComm, fed from GIS / Cityworks"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Customer Service",
+    "cell": "E124",
+    "old": "are planned in MiPortal / MiComm, fed from GIS / Cityworks",
+    "new": "are proposed in MiOutage (if licensed) and MiComm, fed from GIS / Cityworks"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Field Services",
+    "cell": "E25",
+    "old": "are planned in MiPortal / MiComm, fed from GIS / Cityworks",
+    "new": "are proposed in MiOutage (if licensed) and MiComm, fed from GIS / Cityworks"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Communications",
+    "cell": "E10",
+    "old": "are planned in MiPortal / MiComm, fed from GIS / Cityworks",
+    "new": "are proposed in MiOutage (if licensed) and MiComm, fed from GIS / Cityworks"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Schedule",
+    "cell": "M33",
+    "old": "Customer Service, IT & Records, Partners",
+    "new": "Customer Service, IT & Records, Finance, Communications, Partners"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Schedule",
+    "cell": "M71",
+    "old": "Customer Service, IT & Records",
+    "new": "Customer Service, IT & Records, Partners"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Schedule",
+    "cell": "M76",
+    "old": "Customer Service",
+    "new": "Customer Service, IT & Records, Partners"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Schedule",
+    "cell": "M81",
+    "old": "Credit & Collections",
+    "new": "Credit & Collections, Finance"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Schedule",
+    "cell": "M129",
+    "old": "IT & Records, Customer Service",
+    "new": "IT & Records, Customer Service, Partners"
+   }
+  ]
+ },
+ {
+  "k": "C",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Sprint_Backlog_v1.4.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Discover Workshops",
+    "cell": "C35",
+    "old": "MiPortal and IVR self-service (Avertra present; payment processor decision MP-D05)",
+    "new": "MiPortal and IVR self-service"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Sprint Backlog",
+    "cell": "L111",
+    "old": "S/4 CDS views for move and MiPortal statistics",
+    "new": "S/4 CDS views for move statistics by channel; MiPortal statistics come from MiCustomer reports [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Sprint Backlog",
+    "cell": "L130",
+    "old": "S/4 CDS views for move and MiPortal statistics",
+    "new": "S/4 CDS views for move statistics by channel; MiPortal statistics come from MiCustomer reports [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Sprint Backlog",
+    "cell": "L87",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Sprint Backlog",
+    "cell": "L104",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Sprint Backlog",
+    "cell": "L123",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Sprint Backlog",
+    "cell": "L137",
+    "old": "promise to pay / instalment, payment posting for the new IVR",
+    "new": "promise to pay / instalment for the new IVR; IVR card payments go to the selected payment processor (OS-P07), not through these APIs"
+   }
+  ]
+ },
+ {
+  "k": "C",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Build_Tracker_v1.7.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Register",
+    "cell": "I3",
+    "old": "Utility_Client_SCv2_D2_FDD_TDD_v1.0.docx",
+    "new": "Utility_Client_SCv2_D2_FDD_TDD_v1.1.docx"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Register",
+    "cell": "I12",
+    "old": "Utility_Client_SCv2_G11_FDD_TDD_v1.1.docx",
+    "new": "Utility_Client_SCv2_G11_FDD_TDD_v1.2.docx"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Superseded docs",
+    "cell": "B7",
+    "old": "Replaced by the MiPortal self-service APIs (SC-I06, outside SvC) in NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0; a new FS / TDD is to be issued",
+    "new": "Replaced by FS SC-I06 MiPortal Self-Service APIs v0.2 (SC-I06, outside SvC). The new TDD is still to be issued"
+   }
+  ]
+ },
+ {
+  "k": "D",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Test_Cases_v1.5.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Acceptance Tests",
+    "cell": "H127",
+    "old": "[deep link and SSO to confirm with Avertra]",
+    "new": "[mirroring, deep link and SSO to confirm with Avertra]"
+   }
+  ]
+ },
+ {
+  "k": "D",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Training_Tracker_v1.3.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Curriculum",
+    "cell": "I14",
+    "old": "move / portal dashboards (portal = MiPortal)",
+    "new": "move dashboards; portal statistics come from MiCustomer reports (MiPortal), not from SCv2 [report access to confirm with Avertra]"
+   }
+  ]
+ },
+ {
+  "k": "E",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Runbook_v1.6.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Start",
+    "cell": "A6",
+    "old": "(Configuration Guide v1.4, Test Strategy v1.2)",
+    "new": "(Configuration Guide v1.4, Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Runbook",
+    "cell": "F42",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Runbook",
+    "cell": "F42",
+    "old": "MiPortal and IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Runbook",
+    "cell": "F68",
+    "old": "legacy SEW interfaces #47–#59 and reports #377–#389 switched off in S/4,",
+    "new": "legacy SEW interfaces #47–#59 and reports #377–#389 (stopped since the cutover weekend) retired in S/4,"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "F4",
+    "old": "E-mail (shared mailboxes); S/4 events to SvC (D4)",
+    "new": "E-mail (shared mailboxes); S/4 events to SvC (D4); MiPortal requests to SvC (G15); Zoom chat in MiPortal and 'View customer portal' button"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "G4",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "F6",
+    "old": "Card payment page (PCI); MUNIS, PromisePay, HRSD",
+    "new": "Card payment page (PCI); Payment processor (portal, IVR, counter); MUNIS, PromisePay, HRSD"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "F9",
+    "old": "Datamatx / letters (D3); MiPortal and Zoom IVR",
+    "new": "Datamatx / letters (D3); MiPortal and Zoom IVR; MiPortal requests to SvC (G15); MiComm notifications; Zoom chat in MiPortal and 'View customer portal' button; SEW (switch-off)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "G9",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Smoke tests",
+    "cell": "B30",
+    "old": "Mass and hydrant move runs without the CRM leg (SEW portal batch leg retired)",
+    "new": "Mass, hydrant and owner-allocation move runs without the CRM leg"
+   },
+   {
+    "kind": "add_row",
+    "sheet": "Smoke tests",
+    "after_row": 32,
+    "values": [
+     "E2E-32",
+     "MiPortal service request to case and status (G15)",
+     "BPD-08, BPD-03",
+     "Critical",
+     "SvC smoke test in PRD with a test portal user, with Avertra"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "sheet": "Smoke tests",
+    "after_row": 32,
+    "values": [
+     "E2E-33",
+     "Agent view of the customer portal (MiAdmin)",
+     "BPD-08",
+     "High",
+     "SvC smoke test in PRD with a test customer [single sign-on to confirm with Avertra]"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "sheet": "Smoke tests",
+    "after_row": 32,
+    "values": [
+     "E2E-34",
+     "One payment processor across channels",
+     "BPD-05, BPD-08",
+     "Critical",
+     "S/4 programme with NNWW Finance, the payment processor and Avertra (payments post to FI-CA, outside SvC); SvC checks that the payment shows in Financials"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "sheet": "Smoke tests",
+    "after_row": 32,
+    "values": [
+     "E2E-35",
+     "Live chat from MiPortal through Zoom",
+     "BPD-03, BPD-08",
+     "High",
+     "SvC smoke test in PRD with a test customer and the contact-centre vendor [widget embedding to confirm with Avertra]"
+    ]
+   }
+  ]
+ },
+ {
+  "k": "E",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.3.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Rehearsal plan",
+    "cell": "E5",
+    "old": "28 smoke tests passed",
+    "new": "31 smoke tests passed"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 checklist",
+    "cell": "C44",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 checklist",
+    "cell": "E44",
+    "old": "handover counts reconciled;",
+    "new": "handover counts reconciled (mock 3 only);"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 checklist",
+    "cell": "C45",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 checklist",
+    "cell": "C45",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 checklist",
+    "cell": "F45",
+    "old": "28 / 28 passed",
+    "new": "31 / 31 passed"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C49",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "E49",
+    "old": "handover counts reconciled;",
+    "new": "handover counts reconciled (mock 3 only);"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C51",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C51",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "F51",
+    "old": "28 / 28 passed",
+    "new": "31 / 31 passed"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C54",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C59",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C65",
+    "old": "D1 move orders, D3 letters, queues and service levels)",
+    "new": "D1 move orders, D3 letters, G15 MiPortal request cases, queues and service levels)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "G5",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD readiness",
+    "cell": "G10",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   }
+  ]
+ },
+ {
+  "k": "E",
+  "file": "Solution Design/Combined Cutover/NNWW_Combined_Cutover_Rehearsal_Workbook_v1.3.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "M2 combined",
+    "cell": "E78",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 combined",
+    "cell": "G78",
+    "old": "handover counts reconciled;",
+    "new": "handover counts reconciled (mock 3 only);"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 combined",
+    "cell": "E81",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 combined",
+    "cell": "E81",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M2 combined",
+    "cell": "H81",
+    "old": "28 / 28 passed",
+    "new": "31 / 31 passed"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E88",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "G88",
+    "old": "handover counts reconciled;",
+    "new": "handover counts reconciled (mock 3 only);"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E95",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E95",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "H95",
+    "old": "28 / 28 passed",
+    "new": "31 / 31 passed"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E98",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E103",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E120",
+    "old": "D1 move orders, D3 letters, queues and service levels)",
+    "new": "D1 move orders, D3 letters, G15 MiPortal request cases, queues and service levels)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Weekend timeline",
+    "cell": "E61",
+    "old": "trial data handover from SEW to MiPortal (OS-P08) and redirect",
+    "new": "trial data handover from SEW to MiPortal (OS-P08; mock 3 only, task MP04) and redirect"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Weekend timeline",
+    "cell": "E68",
+    "old": "28 E2E scenario checkpoints (Test Strategy v1.2)",
+    "new": "31 E2E scenario checkpoints (Test Strategy v1.4)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Weekend timeline",
+    "cell": "E68",
+    "old": "MiPortal / IVR scenarios by the S/4 programme with Avertra",
+    "new": "MiPortal move-in, IVR and payment-processor scenarios (E2E-05, E2E-11, E2E-34) by the S/4 programme with Avertra"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Weekend timeline",
+    "cell": "E71",
+    "old": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27",
+    "new": "E2E-01, E2E-06, E2E-07, E2E-12, E2E-18, E2E-23, E2E-24, E2E-27, E2E-32, E2E-35"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Weekend timeline",
+    "cell": "E76",
+    "old": "E2E-08, E2E-23, E2E-30",
+    "new": "E2E-08, E2E-23, E2E-30, E2E-32, E2E-33, E2E-35"
+   }
+  ]
+ },
+ {
+  "k": "F",
+  "file": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.5.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Inventory",
+    "cell": "H87",
+    "old": "As above",
+    "new": "As above; transfer of service in MiPortal is [to confirm with Avertra]"
+   },
+   {
+    "kind": "replace",
+    "sheet": "Inventory",
+    "cell": "H88",
+    "old": "As above",
+    "new": "Retired with SEW. MiPortal enrols budget billing in S/4HANA through SC-I06"
+   }
+  ]
+ },
+ {
+  "k": "I",
+  "file": "Solution Design/AMi Solution/AMI Delivery/NNWW_AMI_Test_Cases_v1.1.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "Test cases",
+    "cell": "E68",
+    "old": "Payment processor, S/4",
+    "new": "MiPortal, payment processor, S/4"
+   }
+  ]
+ },
+ {
+  "k": "J",
+  "file": "Solution Design/Service Cloud/UAT Test Scripts/NNWW_SCv2_UAT_Execution_Workbook_v1.3.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D8",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D9",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D10",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D11",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D12",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D13",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D14",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D15",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D16",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D17",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D18",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D19",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D20",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D21",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D22",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "D23",
+    "old": "(moves, budget billing, payments, bills)",
+    "new": "(account, bills, payments, plans, moves, requests, usage)"
+   },
+   {
+    "kind": "replace",
+    "sheet": "BPD-08",
+    "cell": "H23",
+    "old": "[deep link and SSO to confirm with Avertra]",
+    "new": "[mirroring, deep link and SSO to confirm with Avertra]"
+   }
+  ]
+ },
+ {
+  "k": "final",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Workshop_Pack_v1.8.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C1P0",
+    "old": "New: enabler story ST-08.006 for G15 (portal request to case and status), question 05.20 (payment processor, decision MP-D05) and questions 08.14–08.17 (G15 request types, migration from SEW to MiPortal, MiAdmin access for agents, live chat in MiPortal), with the same numbers and texts as the Business Questionnaire Pack v1.6; questions 08.5",
+    "new": "New: enabler story ST-08.006 for G15 (portal request to case and status). No question was added, as in the Workshop Plan v1.6: the payment processor (MP-D05), the G15 request types, the migration from SEW to MiPortal, MiAdmin access for agents and the chat in MiPortal are decisions in the workshops; questions 08.5"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T50R20C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T78R14C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T78R15C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T78R16C0P0"
+   },
+   {
+    "kind": "delete_row",
+    "unit_id": "T78R17C0P0"
+   }
+  ]
+ },
+ {
+  "k": "final",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.3.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T3R5C2P0",
+    "old": "D1, D2, D3, G12 (and G10 option A) in S/4;",
+    "new": "D1, D2, D3, G12 in S/4 (G10 is configuration: SAP DQM through SAP's standard integration);"
+   }
+  ]
+ },
+ {
+  "k": "final",
+  "file": "Solution Design/Combined Cutover/NNWW_Combined_Cutover_Rehearsal_Checklist_v1.3.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T4R17C4P0",
+    "old": "D1, D2, D3, G12 (and G10 option A) in S/4;",
+    "new": "D1, D2, D3, G12 in S/4 (G10 is configuration: SAP DQM through SAP's standard integration);"
+   }
+  ]
+ },
+ {
+  "k": "final",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.3.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "M2 checklist",
+    "cell": "C7",
+    "old": "D1, D2, D3, G12 (and G10 option A) in S/4;",
+    "new": "D1, D2, D3, G12 in S/4 (G10 is configuration: SAP DQM through SAP's standard integration);"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 checklist",
+    "cell": "C7",
+    "old": "D1, D2, D3, G12 (and G10 option A) in S/4;",
+    "new": "D1, D2, D3, G12 in S/4 (G10 is configuration: SAP DQM through SAP's standard integration);"
+   }
+  ]
+ },
+ {
+  "k": "final",
+  "file": "Solution Design/Combined Cutover/NNWW_Combined_Cutover_Rehearsal_Workbook_v1.3.xlsx",
+  "ops": [
+   {
+    "kind": "replace",
+    "sheet": "M2 combined",
+    "cell": "E19",
+    "old": "D1, D2, D3, G12 (and G10 option A) in S/4;",
+    "new": "D1, D2, D3, G12 in S/4 (G10 is configuration: SAP DQM through SAP's standard integration);"
+   },
+   {
+    "kind": "replace",
+    "sheet": "M3 combined",
+    "cell": "E19",
+    "old": "D1, D2, D3, G12 (and G10 option A) in S/4;",
+    "new": "D1, D2, D3, G12 in S/4 (G10 is configuration: SAP DQM through SAP's standard integration);"
+   }
+  ]
+ },
+ {
+  "k": "final",
+  "file": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Workshop_Pack_v1.8.docx",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T4R5C8P0",
+    "old": "20",
+    "new": "19"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R8C8P0",
+    "old": "17",
+    "new": "13"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R10C8P0",
+    "old": "177",
+    "new": "172"
+   }
+  ]
+ }
+]

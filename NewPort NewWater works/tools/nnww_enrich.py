@@ -29,7 +29,9 @@ _cache = {}
 
 import nnww_scv2_alignment as _AL
 ALLOWED_Z = set(ALLOWED_Z) | set(_AL.CASE_TYPES) | {  # this project's own integration objects (nnww_scv2_integration.py)
-    "ZCS_S4_EVENTS_TO_SVC", "ZCS_CITYWORKS_TO_CASE", "ZCS_CASE_LETTER_REQUEST", "ZCS_ZOOM_TRANSCRIPT", "ZCS_EVENT_ACTION"}
+    "ZCS_S4_EVENTS_TO_SVC", "ZCS_CITYWORKS_TO_CASE", "ZCS_CASE_LETTER_REQUEST", "ZCS_ZOOM_TRANSCRIPT", "ZCS_EVENT_ACTION",
+    # BPD-10: NNWW's own legacy objects named in its New Services SOP, and this project's proposed intake form
+    "ZFPE1M", "Z_NEW_SERVICE", "ZNN_FRM_NSV"}
 
 
 def _walk(o):

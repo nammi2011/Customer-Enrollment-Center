@@ -4,7 +4,7 @@
     <participant id="pool_P8_3" name="Newport News Waterworks – 8.3 Water quality complaints" processRef="proc_P8_3"/>
   </collaboration>
   <process id="proc_P8_3" name="8.3 Water quality complaints" isExecutable="false">
-    <documentation>Water-quality case type → SCv2 service order (water-quality visit) → S/4 → Clevest
+    <documentation>Water-quality case type (ZWQL, form ZNN_FRM_WQ) → back-office hand-off (R4) → S/4 WQ notification + PM order created by Water Quality → Clevest; no SCv2 service order. Fit to standard: Fit – configuration. Replaces the dependency of #36 / #38 on CSR-created notifications; Clevest still receives WQ work through the re-platformed #36 / #38 / #345.
 Fit to standard: Configuration. Replaces legacy objects: #36, #38.
 SAP standard object / process: Case (water quality) + service order
 BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 Handle Water Quality, Backflow and Regulatory Cases · Owner: Water Quality / Cross-Connection</documentation>
@@ -21,46 +21,45 @@ BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 
         <flowNodeRef>P8_3_t6</flowNodeRef>
         <flowNodeRef>P8_3_t7</flowNodeRef>
       </lane>
-      <lane id="lane_P8_3_2" name="Field technician">
+      <lane id="lane_P8_3_2" name="Water Quality back office">
+        <flowNodeRef>P8_3_t8</flowNodeRef>
+        <flowNodeRef>P8_3_t10</flowNodeRef>
+        <flowNodeRef>P8_3_t11</flowNodeRef>
+      </lane>
+      <lane id="lane_P8_3_3" name="Field technician">
         <flowNodeRef>P8_3_t9</flowNodeRef>
       </lane>
-      <lane id="lane_P8_3_3" name="Water quality specialist">
-        <flowNodeRef>P8_3_t11</flowNodeRef>
+      <lane id="lane_P8_3_4" name="Water quality specialist">
         <flowNodeRef>P8_3_t12</flowNodeRef>
         <flowNodeRef>P8_3_t13</flowNodeRef>
         <flowNodeRef>P8_3_t14</flowNodeRef>
+        <flowNodeRef>P8_3_t15</flowNodeRef>
         <flowNodeRef>P8_3_end</flowNodeRef>
-      </lane>
-      <lane id="lane_P8_3_4" name="SAP Integration Suite">
-        <flowNodeRef>P8_3_t10</flowNodeRef>
-      </lane>
-      <lane id="lane_P8_3_5" name="SAP S/4HANA Utilities">
-        <flowNodeRef>P8_3_t8</flowNodeRef>
       </lane>
     </laneSet>
     <startEvent id="P8_3_start" name="Start"><outgoing>P8_3_f1</outgoing></startEvent>
-    <task id="P8_3_t1" name="10 Customer reports a water-quality problem by phone, e-mail, chat, SEW web form …">
-      <documentation>Customer reports a water-quality problem by phone, e-mail, chat, SEW web form or social media; IVR offers a priority option for water-quality / illness calls.; System: IVR; SAP object: IVR menu -&gt; priority queue; After-hours calls go to the emergency / operations desk, which logs the case the same way.</documentation>
+    <task id="P8_3_t1" name="10 Customer reports a water-quality problem by phone, e-mail, chat">
+      <documentation>Customer reports a water-quality problem by phone, e-mail, chat (Zoom Contact Center chat, also embedded in MiPortal), MiPortal water-quality form or social media; IVR offers a priority option for water-quality / illness calls. A MiPortal water-quality form creates a ZWQL case through G15 (portal request to case and status, MP-D04); the portal reads the case status through G15. The form tells customers to phone for suspected illness or other urgent problems [confirm form text with NNWW]. Questions the portal form does not ask are completed by Water Quality on call-back; for flow tests the form shows the $25 fee rule [confirm with Avertra].; System: IVR; SAP object: IVR menu -&gt; priority queue; MiPortal form -&gt; G15 -&gt; ZWQL case; After-hours calls go to the emergency / operations desk, which logs the case the same way.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
       <incoming>P8_3_f1</incoming><outgoing>P8_3_f2</outgoing>
     </task>
     <userTask id="P8_3_t2" name="20 Identify the caller and premise">
-      <documentation>Identify the caller and premise (customer or non-customer, e.g. tenant, visitor, business); for non-customers create the case against the premise only.; System: SCv2; SAP object: Premise search / Customer Hub; Premise is the key object – complaints are mapped by location for cluster detection.</documentation>
+      <documentation>Identify the caller and premise (customer or non-customer, e.g. tenant, visitor, business); for non-customers create the case against the premise only. The CSR does not open S/4 and does not choose a device or notification code.; System: SCv2; SAP object: Premise search / Customer Hub; Premise is the key object – complaints are mapped by location for cluster detection.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f2</incoming><outgoing>P8_3_f3</outgoing>
     </userTask>
-    <userTask id="P8_3_t3" name="30 Run the water-quality guided flow: symptom">
-      <documentation>Run the water-quality guided flow: symptom (colour, taste, odour, cloudy / milky, particles, low chlorine smell, suspected illness), hot / cold / both taps, one tap or whole house, start time, neighbours affected, recent plumbing work.; System: SCv2; SAP object: Case type 'Water quality' – guided flow / form; Answers stored as structured case fields, not free text.</documentation>
+    <userTask id="P8_3_t3" name="30 Select the category (RG_WQL_TASTE, RG_WQL_COLOR, RG_WQL_FLOW, RG_WQL_ILLNESS or …">
+      <documentation>Select the category (RG_WQL_TASTE, RG_WQL_COLOR, RG_WQL_FLOW, RG_WQL_ILLNESS or RG_WQL_FLUSH) and complete form ZNN_FRM_WQ on the Forms tab. Common section: whole house or isolated (required), hot / cold / both taps, start time, neighbours affected, recent plumbing work, work in the area, field-visit instructions (e.g. 'call before going', 'leave tag on porch'). The category section is shown by condition: ZW1 taste / odour – type of odour, glass test, filter or softener, sample requested; ZW2 discoloured – colour, clears after running cold water, clears from the bottom up, hot water only; ZW3 flow – today's flow questions (amount of flow, whole building or isolated, when it started, what time it occurs, during multiple use, work in the area, recent plumbing work), meter size, and 'customer told of the $25 fee rule and agrees' (required; if No, no test is ordered); ZW4 illness – symptoms, people affected, start time, health department or doctor contacted. Contact name and phone are the case contact, not form fields.; System: SCv2; SAP object: Case type ZWQL – form ZNN_FRM_WQ; phase Intake To-Do steps; Mandatory To-Do steps in phase Intake. Key answers are copied to case extension fields; autoflow sets the WQ code ZW1–ZW4 from the category. The S/4 classes WATER_QUAL_* are not rebuilt in SCv2.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f3</incoming><outgoing>P8_3_f4</outgoing>
     </userTask>
-    <userTask id="P8_3_t4" name="40 Triage: suspected illness, sewage odour, petroleum / chemical odour or …">
-      <documentation>Triage: suspected illness, sewage odour, petroleum / chemical odour or cross-connection suspicion is priority 1 and routed immediately to Water Quality on-call; cloudy / milky water that clears from the bottom up is air and can be resolved with guidance.; System: SCv2; SAP object: Priority rules / autoflow; Priority 1 response target: contact within 1 hour, site within 4 hours [confirm].</documentation>
+    <userTask id="P8_3_t4" name="40 Triage: a problem isolated to one tap or fixture is customer plumbing, not NNWW …">
+      <documentation>Triage: a problem isolated to one tap or fixture is customer plumbing, not NNWW responsibility – give advice and close with 'Customer plumbing – advice given'. Glass test (ZW1): the customer takes a glass of water to another room and lets it sit; no smell there means the cause is in the pipes, not the water – advise and close the same way. Cloudy / milky water that clears from the bottom up is air – advise and close 'Advice given – resolved'. Suspected illness, sewage odour, petroleum / chemical odour or cross-connection suspicion is priority Immediate (SL-URG) and routed at once to Water Quality on-call, with a phone hand-off. Discoloured water throughout the house has a same-day target. The CSR does not set a visit date and no longer checks it with a supervisor or senior rep.; System: SCv2; SAP object: Priority rules / autoflow; resolution codes; Priority 1 response target: contact within 1 hour, site within 4 hours [confirm].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f4</incoming><outgoing>P8_3_f5</outgoing>
     </userTask>
     <userTask id="P8_3_t5" name="50 Check for known causes: active main break, flushing programme, hydrant use or …">
-      <documentation>Check for known causes: active main break, flushing programme, hydrant use or construction nearby, open cases on neighbouring premises.; System: SCv2; SAP object: Knowledge / internal alerts; case list by street or pressure zone; Cluster rule: 3 or more water-quality cases in the same pressure zone within 24 h raises an internal alert to Water Quality [confirm].</documentation>
+      <documentation>Check for known causes: active main break, flushing programme, hydrant use or construction nearby, open cases on neighbouring premises. Link the case to a parent case if one exists (ZINC parent, flushing alert, planned-work alert).; System: SCv2; SAP object: Knowledge / internal alerts; case list by street or pressure zone; Cluster rule: 3 or more water-quality cases in the same pressure zone within 24 h raises an internal alert to Water Quality [confirm].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f5</incoming><outgoing>P8_3_f6</outgoing>
     </userTask>
@@ -69,47 +68,52 @@ BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f6</incoming><outgoing>P8_3_f7</outgoing>
     </userTask>
-    <userTask id="P8_3_t7" name="70 If not resolved, create a water-quality visit service order from the case">
-      <documentation>If not resolved, create a water-quality visit service order from the case.; System: SCv2; SAP object: Service order 'Water-quality visit' -&gt; S/4 PM order; Order carries case number, symptoms and access instructions.</documentation>
+    <userTask id="P8_3_t7" name="70 If the problem is whole house and not resolved by advice, hand the case off to …">
+      <documentation>If the problem is whole house and not resolved by advice, hand the case off to the back office (resolution R4): status Z1 Pending Back Office, team Water Quality. No SCv2 service order is created.; System: SCv2; SAP object: Phase Back office – Assignment step; status Z1; The ZREG note template summarises the answers and field-visit instructions for the notification long text.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f7</incoming><outgoing>P8_3_f8</outgoing>
     </userTask>
-    <serviceTask id="P8_3_t8" name="80 S/4 creates the PM order / notification and dispatches it to Clevest for Water …">
-      <documentation>S/4 creates the PM order / notification and dispatches it to Clevest for Water Quality or Distribution crew.; System: S/4HANA; SAP object: PM notification (IW21) / order (IW31) -&gt; Clevest; Order type and priority derived from case priority.</documentation>
-      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+    <userTask id="P8_3_t8" name="80 Water Quality back office">
+      <documentation>Water Quality back office (work list 'ZWQL in Z1') opens the premise in S/4 and creates the service notification type WQ 'Water Quality': reference functional location / equipment (meter), planning plant 1001, main work centre CUST22 or CUST24 [confirm rule], cause code group WAT with code ZW1 Taste / Odour / Sample, ZW2 Discoloured, ZW3 Flow Test or ZW4 Illness / Sample from the case WQ code, priority and required start date (ZW2 whole house: same day; ZW3: next business day, worked within 2–5 business days; ZW1 / ZW4: set by Water Quality), short text starting with the case ID, long text from the ZREG summary, contact name and phone from the case contact. Classification items are no longer filled; the WATER_QUAL_* classes stay for history only. The back office then creates the PM order from the notification, puts the notification in process and releases the order; Clevest receives it through the re-platformed #36 / #38 / #345 as today. Finally it enters the notification number, order number and scheduled date on the case; autoflow sets Z2 and e-mails the visit date to the customer.; System: S/4HANA; SAP object: S/4 IW21 / IW34 (Fiori Create Maintenance Notification, Create Order for Notification) -&gt; Clevest; Order type [confirm today's WQ order type]; an optional mashup step opens Find / Change Maintenance Notification from the case.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f8</incoming><outgoing>P8_3_f9</outgoing>
-    </serviceTask>
+    </userTask>
     <userTask id="P8_3_t9" name="90 Technician investigates on site: chlorine residual, turbidity, temperature, pH">
       <documentation>Technician investigates on site: chlorine residual, turbidity, temperature, pH; takes lab samples if needed; flushes service line or nearby hydrant.; System: Clevest; SAP object: Mobile form 'Water-quality investigation'; Sample IDs recorded to link lab results in LIMS.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f9</incoming><outgoing>P8_3_f10</outgoing>
     </userTask>
-    <serviceTask id="P8_3_t10" name="100 Order completion returns findings, readings, cause code and flushing volume to …">
-      <documentation>Order completion returns findings, readings, cause code and flushing volume to S/4 and the case.; System: Integration Suite; SAP object: Order confirmation -&gt; S/4 -&gt; SCv2 case; Flushing volume booked as authorised unbilled water for water-loss accounting [confirm].</documentation>
-      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+    <userTask id="P8_3_t10" name="100 After Clevest completion, the back office records readings, flow result in GPM, …">
+      <documentation>After Clevest completion, the back office records readings, flow result in GPM, sample IDs and the field result on the case (Water Quality form variant); autoflow sets Z5. The back office completes the notification and technically completes (TECO) the order in S/4.; System: S/4HANA; SAP object: Clevest -&gt; S/4 order completion; case fields entered by the back office (no STD-12); Flushing volume booked as authorised unbilled water for water-loss accounting [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f10</incoming><outgoing>P8_3_f11</outgoing>
-    </serviceTask>
-    <userTask id="P8_3_t11" name="110 Water Quality reviews lab results">
-      <documentation>Water Quality reviews lab results (outside SAP) and records result summary and whether a regulatory threshold was exceeded.; System: SCv2; SAP object: Case fields 'Lab result', 'Threshold exceeded'; Exceedance triggers notification procedures under the drinking-water regulations (outside this BPD).</documentation>
+    </userTask>
+    <userTask id="P8_3_t11" name="105 Flow test (ZW3) fee: if the result is 12 GPM or more on a 5/8-inch meter and …">
+      <documentation>Flow test (ZW3) fee: if the result is 12 GPM or more on a 5/8-inch meter and the customer accepted the fee at intake, post $25 with Post Document (FPE1) on the contract account, main / sub transaction 'Flow test fee' [confirm with Billing], document text = case ID + notification number. Below 12 GPM, or test cancelled or not completed through NNWW's fault: no charge; set Fee due = No with the reason. Done after the result and before the case closes.; SAP object: S/4 FPE1 (role restricted to the flow-test transaction)</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f11</incoming><outgoing>P8_3_f12</outgoing>
     </userTask>
-    <userTask id="P8_3_t12" name="120 If a billing credit is warranted">
-      <documentation>If a billing credit is warranted (e.g. extensive flushing on customer side at NNWW request), create an adjustment request.; System: SCv2; SAP object: Adjustment request (BPD-04 process 6.5)</documentation>
+    <userTask id="P8_3_t12" name="110 Water Quality reviews lab results">
+      <documentation>Water Quality reviews lab results (outside SAP) and records result summary and whether a regulatory threshold was exceeded; status Z6 Regulatory Review until the review is done.; System: SCv2; SAP object: Case fields 'Lab result', 'Threshold exceeded'; Exceedance triggers notification procedures under the drinking-water regulations (outside this BPD).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f12</incoming><outgoing>P8_3_f13</outgoing>
     </userTask>
-    <userTask id="P8_3_t13" name="130 Inform the customer of findings and close the case with root cause">
-      <documentation>Inform the customer of findings and close the case with root cause (main break / hydrant disturbance, dead end, customer plumbing, water heater, air, treatment, unknown).; System: SCv2; SAP object: Case completion / e-mail template; Satisfaction survey sent on closure.</documentation>
+    <userTask id="P8_3_t13" name="120 If a billing credit is warranted">
+      <documentation>If a billing credit is warranted (e.g. extensive flushing on customer side at NNWW request), create an adjustment request.; System: SCv2; SAP object: Adjustment request (BPD-04 process 6.5)</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f13</incoming><outgoing>P8_3_f14</outgoing>
     </userTask>
-    <userTask id="P8_3_t14" name="140 Monthly complaint log produced by category, location and root cause for the …">
-      <documentation>Monthly complaint log produced by category, location and root cause for the water-quality programme and regulatory records.; System: SCv2; SAP object: Report 'Water-quality complaint log'; Retained per records schedule [confirm].</documentation>
+    <userTask id="P8_3_t14" name="130 Inform the customer of findings and close the case with root cause">
+      <documentation>Inform the customer of findings and close the case with root cause (main break / hydrant disturbance, dead end, customer plumbing, water heater, air, treatment, unknown). Closure checklist (mandatory To-Do steps): category and WQ code set; whole house / isolated and glass test recorded; for field cases the S/4 notification and order numbers and the field result; for ZW3 the GPM result and the fee document or waiver reason; lab result and threshold flag when a sample was taken; customer informed (ZW3: D3 Flow Test letter); root cause; notification completed and order TECO in S/4; ZREG note saved. Then status 05, and 06 after 10 days.; System: SCv2; SAP object: Phase Close – Input and To-Do steps; e-mail template; D3 Flow Test letter (ZW3); Satisfaction survey sent on closure.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P8_3_f14</incoming><outgoing>P8_3_f15</outgoing>
     </userTask>
-    <endEvent id="P8_3_end" name="End"><incoming>P8_3_f15</incoming></endEvent>
+    <userTask id="P8_3_t15" name="140 Monthly complaint log produced by category, location and root cause for the …">
+      <documentation>Monthly complaint log produced by category, location and root cause for the water-quality programme and regulatory records.; System: SCv2; SAP object: Report 'Water-quality complaint log'; Retained per records schedule [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P8_3_f15</incoming><outgoing>P8_3_f16</outgoing>
+    </userTask>
+    <endEvent id="P8_3_end" name="End"><incoming>P8_3_f16</incoming></endEvent>
     <sequenceFlow id="P8_3_f1" sourceRef="P8_3_start" targetRef="P8_3_t1"/>
     <sequenceFlow id="P8_3_f2" sourceRef="P8_3_t1" targetRef="P8_3_t2"/>
     <sequenceFlow id="P8_3_f3" sourceRef="P8_3_t2" targetRef="P8_3_t3"/>
@@ -124,17 +128,17 @@ BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 
     <sequenceFlow id="P8_3_f12" sourceRef="P8_3_t11" targetRef="P8_3_t12"/>
     <sequenceFlow id="P8_3_f13" sourceRef="P8_3_t12" targetRef="P8_3_t13"/>
     <sequenceFlow id="P8_3_f14" sourceRef="P8_3_t13" targetRef="P8_3_t14"/>
-    <sequenceFlow id="P8_3_f15" sourceRef="P8_3_t14" targetRef="P8_3_end"/>
+    <sequenceFlow id="P8_3_f15" sourceRef="P8_3_t14" targetRef="P8_3_t15"/>
+    <sequenceFlow id="P8_3_f16" sourceRef="P8_3_t15" targetRef="P8_3_end"/>
   </process>
   <bpmndi:BPMNDiagram id="dia_P8_3" name="8.3 Water quality complaints">
     <bpmndi:BPMNPlane id="plane_P8_3" bpmnElement="collab_P8_3">
-      <bpmndi:BPMNShape id="pool_P8_3_di" bpmnElement="pool_P8_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="2590" height="720"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="lane_P8_3_0_di" bpmnElement="lane_P8_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2560" height="120"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="lane_P8_3_1_di" bpmnElement="lane_P8_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="2560" height="120"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="lane_P8_3_2_di" bpmnElement="lane_P8_3_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="2560" height="120"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="lane_P8_3_3_di" bpmnElement="lane_P8_3_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="2560" height="120"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="lane_P8_3_4_di" bpmnElement="lane_P8_3_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="2560" height="120"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="lane_P8_3_5_di" bpmnElement="lane_P8_3_5" isHorizontal="true"><dc:Bounds x="30" y="600" width="2560" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pool_P8_3_di" bpmnElement="pool_P8_3" isHorizontal="true"><dc:Bounds x="0" y="0" width="2755" height="600"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_3_0_di" bpmnElement="lane_P8_3_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="2725" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_3_1_di" bpmnElement="lane_P8_3_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="2725" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_3_2_di" bpmnElement="lane_P8_3_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="2725" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_3_3_di" bpmnElement="lane_P8_3_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="2725" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P8_3_4_di" bpmnElement="lane_P8_3_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="2725" height="120"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P8_3_start_di" bpmnElement="P8_3_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P8_3_t1_di" bpmnElement="P8_3_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P8_3_t2_di" bpmnElement="P8_3_t2"><dc:Bounds x="355" y="145" width="120" height="70"/></bpmndi:BPMNShape>
@@ -143,14 +147,15 @@ BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 
       <bpmndi:BPMNShape id="P8_3_t5_di" bpmnElement="P8_3_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P8_3_t6_di" bpmnElement="P8_3_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="P8_3_t7_di" bpmnElement="P8_3_t7"><dc:Bounds x="1180" y="145" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t8_di" bpmnElement="P8_3_t8"><dc:Bounds x="1345" y="625" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t9_di" bpmnElement="P8_3_t9"><dc:Bounds x="1510" y="265" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t10_di" bpmnElement="P8_3_t10"><dc:Bounds x="1675" y="505" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t11_di" bpmnElement="P8_3_t11"><dc:Bounds x="1840" y="385" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t12_di" bpmnElement="P8_3_t12"><dc:Bounds x="2005" y="385" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t13_di" bpmnElement="P8_3_t13"><dc:Bounds x="2170" y="385" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_t14_di" bpmnElement="P8_3_t14"><dc:Bounds x="2335" y="385" width="120" height="70"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="P8_3_end_di" bpmnElement="P8_3_end"><dc:Bounds x="2510" y="402" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t8_di" bpmnElement="P8_3_t8"><dc:Bounds x="1345" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t9_di" bpmnElement="P8_3_t9"><dc:Bounds x="1510" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t10_di" bpmnElement="P8_3_t10"><dc:Bounds x="1675" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t11_di" bpmnElement="P8_3_t11"><dc:Bounds x="1840" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t12_di" bpmnElement="P8_3_t12"><dc:Bounds x="2005" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t13_di" bpmnElement="P8_3_t13"><dc:Bounds x="2170" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t14_di" bpmnElement="P8_3_t14"><dc:Bounds x="2335" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_t15_di" bpmnElement="P8_3_t15"><dc:Bounds x="2500" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_3_end_di" bpmnElement="P8_3_end"><dc:Bounds x="2675" y="522" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="P8_3_f1_di" bpmnElement="P8_3_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="P8_3_f2_di" bpmnElement="P8_3_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="180"/><di:waypoint x="355" y="180"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="P8_3_f3_di" bpmnElement="P8_3_f3"><di:waypoint x="475" y="180"/><di:waypoint x="520" y="180"/></bpmndi:BPMNEdge>
@@ -158,14 +163,15 @@ BPD: BPD-07 Water Quality, Backflow and Regulatory Cases · Process area: CS-12 
       <bpmndi:BPMNEdge id="P8_3_f5_di" bpmnElement="P8_3_f5"><di:waypoint x="805" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="P8_3_f6_di" bpmnElement="P8_3_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="P8_3_f7_di" bpmnElement="P8_3_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1180" y="180"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f8_di" bpmnElement="P8_3_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1322" y="180"/><di:waypoint x="1322" y="660"/><di:waypoint x="1345" y="660"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f9_di" bpmnElement="P8_3_f9"><di:waypoint x="1465" y="660"/><di:waypoint x="1488" y="660"/><di:waypoint x="1488" y="300"/><di:waypoint x="1510" y="300"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f10_di" bpmnElement="P8_3_f10"><di:waypoint x="1630" y="300"/><di:waypoint x="1652" y="300"/><di:waypoint x="1652" y="540"/><di:waypoint x="1675" y="540"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f11_di" bpmnElement="P8_3_f11"><di:waypoint x="1795" y="540"/><di:waypoint x="1818" y="540"/><di:waypoint x="1818" y="420"/><di:waypoint x="1840" y="420"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f12_di" bpmnElement="P8_3_f12"><di:waypoint x="1960" y="420"/><di:waypoint x="2005" y="420"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f13_di" bpmnElement="P8_3_f13"><di:waypoint x="2125" y="420"/><di:waypoint x="2170" y="420"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f14_di" bpmnElement="P8_3_f14"><di:waypoint x="2290" y="420"/><di:waypoint x="2335" y="420"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="P8_3_f15_di" bpmnElement="P8_3_f15"><di:waypoint x="2455" y="420"/><di:waypoint x="2510" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f8_di" bpmnElement="P8_3_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1322" y="180"/><di:waypoint x="1322" y="300"/><di:waypoint x="1345" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f9_di" bpmnElement="P8_3_f9"><di:waypoint x="1465" y="300"/><di:waypoint x="1488" y="300"/><di:waypoint x="1488" y="420"/><di:waypoint x="1510" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f10_di" bpmnElement="P8_3_f10"><di:waypoint x="1630" y="420"/><di:waypoint x="1652" y="420"/><di:waypoint x="1652" y="300"/><di:waypoint x="1675" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f11_di" bpmnElement="P8_3_f11"><di:waypoint x="1795" y="300"/><di:waypoint x="1840" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f12_di" bpmnElement="P8_3_f12"><di:waypoint x="1960" y="300"/><di:waypoint x="1982" y="300"/><di:waypoint x="1982" y="540"/><di:waypoint x="2005" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f13_di" bpmnElement="P8_3_f13"><di:waypoint x="2125" y="540"/><di:waypoint x="2170" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f14_di" bpmnElement="P8_3_f14"><di:waypoint x="2290" y="540"/><di:waypoint x="2335" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f15_di" bpmnElement="P8_3_f15"><di:waypoint x="2455" y="540"/><di:waypoint x="2500" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P8_3_f16_di" bpmnElement="P8_3_f16"><di:waypoint x="2620" y="540"/><di:waypoint x="2675" y="540"/></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </definitions>

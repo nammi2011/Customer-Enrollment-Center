@@ -4,7 +4,7 @@
     <participant id="pool_P6_4" name="Newport News Waterworks – 6.4 Budget billing" processRef="proc_P6_4"/>
   </collaboration>
   <process id="proc_P6_4" name="6.4 Budget billing" isExecutable="false">
-    <documentation>isu_c4c_v2_budget_bill_plan: simulate, create, edit, delete
+    <documentation>isu_c4c_v2_budget_bill_plan: simulate, create, edit, delete. Customers can also join or change budget billing in MiPortal, which writes to S/4 through outside SvC. Fit to standard: Fit – standard. Replaces legacy objects #56.
 Fit to standard: Standard. Replaces legacy objects: #56.
 SAP standard object / process: Payment Arrangements – budget billing
 BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08 Handle Billing Inquiries and Bill Corrections · Owner: Billing</documentation>
@@ -28,12 +28,12 @@ BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08
     </laneSet>
     <startEvent id="P6_4_start" name="Start"><outgoing>P6_4_f1</outgoing></startEvent>
     <task id="P6_4_t1" name="10 Customer asks to join budget billing">
-      <documentation>Customer asks to join budget billing (level payment) or to change / leave an existing plan.; System: SCv2; SAP object: Budget billing card; Also offered in SEW self-service.</documentation>
+      <documentation>Customer asks to join budget billing (level payment) or to change / leave an existing plan.; System: SCv2; SAP object: Budget billing card; Also offered in MiPortal self-service, which reads and writes the budget billing plan in S/4 through outside SvC.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#F1F2F1"/></extensionElements>
       <incoming>P6_4_f1</incoming><outgoing>P6_4_f2</outgoing>
     </task>
-    <userTask id="P6_4_t2" name="20 Check eligibility: active residential account, no arrears">
-      <documentation>Check eligibility: active residential account, no arrears (or arrears on an instalment plan), at least 6 months billing history at the premise [confirm].; System: SCv2; SAP object: Account balance, open items, billing history; Eligibility check can be enforced by S/4 BRFplus in the request exit.</documentation>
+    <userTask id="P6_4_t2" name="20 Check eligibility: monthly-billed residential account with a single meter">
+      <documentation>Check eligibility: monthly-billed residential account with a single meter; active water and sewer (or water only) contract; water installation not disconnected; 12 months of consumption history; clean dunning history; no returned payments. The agent checks Collection Analysis and Payment Behavior on the contract account, and Service Status and Billed Consumption Details (12 cycles) on the premise (optional G12 alert).; System: SCv2; SAP object: Account balance, open items, billing history; Eligibility check can be enforced by S/4 BRFplus in the request exit.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P6_4_f2</incoming><outgoing>P6_4_f3</outgoing>
     </userTask>
@@ -43,7 +43,7 @@ BPD: BPD-04 Billing Inquiries, Corrections and Exceptions · Process area: CS-08
       <incoming>P6_4_f3</incoming><outgoing>P6_4_f4</outgoing>
     </userTask>
     <userTask id="P6_4_t4" name="40 Create the plan; start month aligned with the next bill">
-      <documentation>Create the plan; start month aligned with the next bill.; System: SCv2; SAP object: isu_c4c_v2_budget_bill_plan – create (S/4 EA61); Customer confirmation captured on the interaction.</documentation>
+      <documentation>Create the plan; start month aligned with the next bill.; System: SCv2; SAP object: Payment Plan card – create (isu_c4c_v2_payment_plan; S/4 payment plan procedure = CA budget billing procedure 3, payment plan category BBP, EK92). The add-on supports only category BBP (not AMB). Budget Billing card (isu_c4c_v2_budget_bill_plan, EA61) only if classic budget billing plans are used [confirm procedure 3 / BBP on NNWW contract accounts].; Customer confirmation captured on the interaction.</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P6_4_f4</incoming><outgoing>P6_4_f5</outgoing>
     </userTask>

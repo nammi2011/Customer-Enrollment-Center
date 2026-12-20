@@ -4,7 +4,7 @@
     <participant id="pool_P4_4" name="Newport News Waterworks – 4.4 Move date change and move reversal" processRef="proc_P4_4"/>
   </collaboration>
   <process id="proc_P4_4" name="4.4 Move date change and move reversal" isExecutable="false">
-    <documentation>Move-in / move-out date change and reversal from the Moving In &amp; Out card; validations in S/4
+    <documentation>Move-in / move-out date change and reversal from the Moving In &amp; Out card; validations in S/4. Fit to standard: Fit – standard + extension; development D1. Replaces legacy objects #73, #74, #76, #77, #210.
 Fit to standard: Standard. Development / extension: D1. Replaces legacy objects: #73, #74, #76, #77, #210.
 SAP standard object / process: Premise – Moving In &amp; Out (date change, reversal)
 BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfers and Move Changes · Owner: Customer Service</documentation>
@@ -29,7 +29,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfe
     </laneSet>
     <startEvent id="P4_4_start" name="Start"><outgoing>P4_4_f1</outgoing></startEvent>
     <userTask id="P4_4_t1" name="10 Receive request to change the move-in / move-out date or to cancel a move">
-      <documentation>Receive request to change the move-in / move-out date or to cancel a move (customer change of plans, wrong premise, duplicate); System: SCv2; SAP object: Moving In &amp; Out card – move history</documentation>
+      <documentation>Receive request to change the move-in / move-out date or to cancel a move (customer change of plans, wrong premise, duplicate); a MiPortal move change request arrives as a ZMOV case through G15; System: SCv2; SAP object: Moving In &amp; Out card – move history</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_4_f1</incoming><outgoing>P4_4_f2</outgoing>
     </userTask>
@@ -38,8 +38,8 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfe
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_4_f2</incoming><outgoing>P4_4_f3</outgoing>
     </userTask>
-    <userTask id="P4_4_t3" name="30 Select Change Date or Reverse and enter the new date / reason">
-      <documentation>Select Change Date or Reverse and enter the new date / reason; System: SCv2; SAP object: Move-in / move-out date change, reversal; Migrated contracts cannot be changed from SCv2 – route to back office</documentation>
+    <userTask id="P4_4_t3" name="30 Select Change Date or Reverse and enter the new date / reason. CSRs may reverse …">
+      <documentation>Select Change Date or Reverse and enter the new date / reason. CSRs may reverse future-dated moves where no field work is done [confirm]; same-day or past-dated reversals, and reversals of a move-in that forced a prior customer out, are sent as a ZMOV case (category Move reversal) to the Supervisor / Senior team, who reverse from the Moving In &amp; Out card (replaces the e-mail to the supervisor and senior groups). When a move-out and move-in are both reversed, the move-in is reversed first; if a final bill exists, the back office reverses it first.; System: SCv2; SAP object: Move-in / move-out date change, reversal; Migrated contracts cannot be changed from SCv2 – route to back office</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P4_4_f3</incoming><outgoing>P4_4_f4</outgoing>
     </userTask>
@@ -59,7 +59,7 @@ BPD: BPD-02 Move-In, Move-Out and Transfer · Process area: CS-05 Handle Transfe
       <incoming>P4_4_f6</incoming><outgoing>P4_4_f7</outgoing>
     </serviceTask>
     <serviceTask id="P4_4_t7" name="70 Align field orders: future order re-dated or cancelled automatically">
-      <documentation>Align field orders: future order re-dated or cancelled automatically; same-day or past orders flagged for CSR review; System: Integration Suite; SAP object: Service order update to Clevest; See date-change matrix in business rules</documentation>
+      <documentation>Align field orders: future order re-dated or cancelled automatically (orders created by the move-in get status Not executed or Technically completed; orders created by the order rule are cancelled by that rule; the CSR no longer sets CANC and TECO on the order by hand); move-in charges and unpaid deposit requests are reversed automatically; same-day or past orders flagged for CSR review and sent to Field Dispatch as a ZFLD case; a same-day move-out cancel after the water is off creates a turn-on (SPTO) order with the restore fee and trip fee, and for an AMI meter the customer must be home [confirm amounts]; System: Integration Suite; SAP object: Service order update to Clevest; See date-change matrix in business rules</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
       <incoming>P4_4_f7</incoming><outgoing>P4_4_f8</outgoing>
     </serviceTask>
