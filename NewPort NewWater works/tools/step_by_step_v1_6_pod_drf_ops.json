@@ -1,0 +1,46 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v1.5 (18 December 2026)",
+    "new": "v1.6 (20 December 2026)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.6",
+     "Points of delivery now replicate with their own DRF model (business object ISU_POD, model ZSC_INIT_POD), not with the premise report – SAP's current procedure (SAP Utilities Integration guide §8.4; Initial Load and Code Lists Guide v1.1, L4.5–L4.6). Changed: object table, step B3, delta step B7 (SWE2 linkage ISUPOD) and its check. Cutover Runbook v1.7 task C031 matches"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R3C2P0",
+    "old": "Replication – ISU_C4C_V2_TECH_OBJECTS_REPL, then delta",
+    "new": "Replication – premises and connection objects by ISU_C4C_V2_TECH_OBJECTS_REPL; points of delivery by DRF (BO ISU_POD); then deltas (SWE2)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R3C2P0",
+    "old": "Same report, object type Point of Delivery – only after B2 has finished without errors",
+    "new": "DRF, not the premise report: DRFIMG › BO type ISU_POD, outbound implementation ISU_POD, replication model ZSC_INIT_POD (PACK_SIZE_BULK 20) › DRFOUT › pilot 50 PODs (Manual), then Initialization – only after B2 has finished without errors (Initial Load Guide v1.1, L4.5–L4.6)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R7C2P0",
+    "old": "SWE2 event linkage for premise / connection-object events",
+    "new": "SWE2 event linkages for premise / connection-object events (class CL_ISU_C4C_V2_TECH_OBJ_REP) and for the POD event ISUPOD (class CL_ISU_C4C_V2_POD_DRF_OUT)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R7C3P0",
+    "old": "Change a test BP and a test contract account in S/4",
+    "new": "Change a test BP, contract account and premise, and create a test POD, in S/4"
+   }
+  ]
+ }
+]
