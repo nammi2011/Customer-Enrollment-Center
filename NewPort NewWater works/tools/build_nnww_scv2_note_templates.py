@@ -82,8 +82,9 @@ D.h("1. What SAP Supports – Read This First", 1)
 D.body("SAP's Solution Guide describes note templates for notes in Cases: 'You can use the note template while creating notes in Cases.' The Interaction Log "
        "(the right-hand panel of the Agent Desktop) is not named. In the screenshot from the test tenant, the Interaction Log notes editor shows no 'Add Template' "
        "icon. It is also the older editor (font family and size lists); SAP has announced a new e-mail and notes editor with AI functions (Release Watch v1.2).")
-D.body("So: set up the templates (they work for Case notes at once), then check in the test tenant whether the Interaction Log offers them (step T1). If it does "
-       "not, use the fallback in section 5 – no development.", bold_lead="Approach.")
+D.body("Checked in the test tenant on 19 December 2026: in Note Templates the Object Type list offers only Case and the Channel Type list only Note. "
+       "So the Interaction Log cannot use note templates in the current release. Decision: the 15 templates are created for Case notes, and the Interaction Log "
+       "uses the fallback in section 5 (no development). Check again when SAP's new notes editor is switched on (Release Watch).", bold_lead="Result.")
 
 D.h("2. Prerequisites", 1)
 D.table(["Step", "What", "How"], [
@@ -100,8 +101,9 @@ D.table(["Step", "What", "How"], [
     ["S1", "Open the settings", f"{SET} › Data Administration › Note Template."],
     ["S2", "Create", "Choose Create at the top of the Templates list."],
     ["S3", "Name", "Template Name = the name in table 4 (for example 'NT-HBL High bill'). The NT code first keeps the list in the same order as the contact reasons."],
-    ["S4", "Type fields", "Template Type, Object Type and Channel Type are defaulted by SAP. Note which Object Types the list offers – this answers step T1 "
-                          "(if an interaction or phone-call object is offered, the Interaction Log can use templates)."],
+    ["S4", "Type fields", "Template Type = Response Template; Object Type = Case; Channel Type = Note. Checked in the test tenant on 19 December 2026: Object Type "
+                          "offers only Case and Channel Type only Note. There is no assignment step: a saved template is offered in every Case note to agents "
+                          "with the template app (limit it only with Business Restrictions)."],
     ["S5", "Layout file", "Documents tab: upload the HTML file (for example NT-HBL.html). Check it in the Viewer tab."],
     ["S6", "Placeholders (optional)", "Placeholder tab lists the fields of the object, written as {{technicalName}}. The NNWW files have none, so they work on "
                                       "every object. Add a placeholder only after testing it."],
@@ -127,8 +129,8 @@ for t in ["Facts only, short. No opinions about the customer.",
 
 D.h("5. Interaction Log – Test and Fallback", 1)
 D.table(["Step", "Check", "Result and action"], [
-    ["T1", "Interaction Log offers templates", "Agent Desktop › Interaction Log › Notes › Add. Look for the 'Add Template' icon. Do it after P1 and once more after the "
-                                              "new notes editor is switched on. If the icon is there, the 15 templates work – go to T3."],
+    ["T1", "Interaction Log offers templates", "Result 19 December 2026: no – Object Type offers only Case. Repeat the check after each SAP release and when the new "
+                                              "notes editor is switched on: Note Templates › Create › Object Type list, and Interaction Log › Notes › 'Add Template' icon."],
     ["T2", "Not offered – fallback (no development)", "a) Put the 15 templates as one Knowledge Base article 'Note templates' and pin it in the Knowledge tab next to "
                                                      "the Interaction Log; the agent copies the block for the reason into the note. "
                                                      "b) Capture the most important lines as fields on the Interaction Log form (adaptation): Identity checked "
