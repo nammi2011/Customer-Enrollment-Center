@@ -1,0 +1,172 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Configuration_Guide_v2.0.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Configuration Guide v1.9",
+    "new": "Configuration Guide v2.0"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v2.0",
+     "Interaction Log fields (2.4.2): three extension fields on the interactions the Interaction Log creates – Identity check, Contact outcome and Callback date – with custom code lists ZIL_IDCHK and ZIL_OUTCOME, the create-form adaptation, role-based mandatory rules and reporting (steps 16–18, table 'Interaction Log fields'); note templates for Case notes (step 19: Response Template / Case / Note are the only values the test tenant offers, checked 19 December 2026) with knowledge article KB-NT-001 as the fallback for Interaction Log notes; tests AD-16 to AD-21; decision AD-D6"
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P72",
+    "style_from": "P67",
+    "runs": [
+     "Interaction Log fields: ",
+     "The Interaction Log records why the customer called (contact reason, step 13). Three fields record how the contact was handled, so contacts can be counted by outcome without reading note text. Notes stay free text; their structure comes from note templates (step 19). Same labels and code lists on every interaction entity, so one report covers phone, in-person and the other logged channels. Proposal – confirm in the BPD-09 workshop (AD-D6)."
+    ]
+   },
+   {
+    "kind": "add_table",
+    "unit_id": "P72",
+    "table": "T21",
+    "header": [
+     "ID",
+     "Field",
+     "Type",
+     "Values and use",
+     "Required"
+    ],
+    "rows": [
+     [
+      "IL-1",
+      "Identity check",
+      "Code – custom code list ZIL_IDCHK",
+      "01 Account number and name; 02 Service address and name; 03 Security PIN or question; 04 Authorized person on the account; 09 Not verified – general information only\nSame rule as the contact reason (step 14). Report: account-specific contact reasons with 09",
+      "Z_CSR"
+     ],
+     [
+      "IL-2",
+      "Contact outcome",
+      "Code – custom code list ZIL_OUTCOME",
+      "01 Resolved during the contact; 02 Case created; 03 Field visit or service order requested; 04 Transferred to another team; 05 Callback promised; 06 Information given only\nReport: first-contact resolution = share of 01 and 06 per contact reason and channel",
+      "Z_CSR"
+     ],
+     [
+      "IL-3",
+      "Callback date",
+      "Date",
+      "Date promised to the customer\nFilled when the outcome is 05. Mandatory only if a role-based rule can use the outcome as a condition (AD-18); else a training rule. Report: open callbacks (date ≤ today)",
+      "No (AD-18)"
+     ]
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T21R15C0P0",
+    "cells": [
+     "16",
+     "Interaction Log code lists",
+     "Settings › Extensibility › Custom Code Lists",
+     "Create ZIL_IDCHK 'Identity check' and ZIL_OUTCOME 'Contact outcome' with the codes in the Interaction Log fields table; sort by code. Admin role needs business service customCodeListService (limits: 100 lists, 2,000 values each)",
+     "SG 17.6"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T21R15C0P0",
+    "cells": [
+     "17",
+     "Interaction Log extension fields",
+     "Settings › Extensibility › Extensibility Administration › Extendable › interaction entities › Custom Fields › Add",
+     "On each entity the Interaction Log creates – Phone Call and In-Person Interaction (letter or chat only if logged there): 'Identity check' (String, Code, Custom, ZIL_IDCHK), 'Contact outcome' (String, Code, Custom, ZIL_OUTCOME), 'Callback date' (Date). Same labels on every entity; confirm the entity names in TEST (AD-16)",
+     "SG 17.6"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T21R15C0P0",
+    "cells": [
+     "18",
+     "Fields on the form, mandatory",
+     "Agent Desktop › Start Adaptation › Interaction Log › create form; Settings › Extensibility › Dynamic Property Rules › Role-Based Attributes",
+     "Add the three fields below the contact reason. Identity check and Contact outcome mandatory for Z_CSR (as step 14); Callback date optional (AD-18). Widget interactions may ignore the form (KBA 3573613): the agent completes the fields on the interaction record; report R4 lists gaps",
+     "SG 19.1.9"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T21R15C0P0",
+    "cells": [
+     "19",
+     "Note templates",
+     "Settings › Data Administration › Note Templates",
+     "Template Type Response Template, Object Type Case, Channel Type Note – the only values offered (test tenant, 19 December 2026). 15 templates NT-BILL … NT-OTH, one per contact reason. No assignment step: every Case note offers them to roles with app sap.crm.templateservice.uiapp.template (limit with Business Restrictions). Interaction Log notes have no template: agents copy from knowledge article KB-NT-001",
+     "Solution Guide 18.3–18.4"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R15C0P0",
+    "cells": [
+     "AD-16",
+     "Admin: Extensibility Administration – list the entities behind the Interaction Log (phone call, in-person …) and add the three fields",
+     "Entity names recorded; the fields exist on every entity"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R15C0P0",
+    "cells": [
+     "AD-17",
+     "Z_CSR: Interaction Log › Phone › contact reason, Identity check 01, Contact outcome 05, Callback date › Save; open the phone call",
+     "Values saved and shown on the record and the timeline"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R15C0P0",
+    "cells": [
+     "AD-18",
+     "Save with Contact outcome empty; then outcome 05 without a callback date",
+     "First blocked (mandatory). Second blocked only if the conditional rule works – else recorded as a training rule"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R15C0P0",
+    "cells": [
+     "AD-19",
+     "Phone widget call: end the call without filling the fields",
+     "Shows whether the form rule applies to widget interactions (KBA 3573613); gaps listed in report R4"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R15C0P0",
+    "cells": [
+     "AD-20",
+     "Analytics: interaction model › add the three extension fields to a story; count by contact outcome and contact reason",
+     "Fields available for reporting; else add to the Analytics open points"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T22R15C0P0",
+    "cells": [
+     "AD-21",
+     "Case › Notes › Add › Add Template › NT-HBL; then Interaction Log › Notes",
+     "Template text inserted in the case note; Interaction Log notes show no template icon (copy from KB-NT-001)"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T23R5C0P0",
+    "cells": [
+     "AD-D6 Interaction Log fields: identity check and outcome codes, callback rule",
+     "BPD-09 workshop"
+    ]
+   }
+  ]
+ }
+]
