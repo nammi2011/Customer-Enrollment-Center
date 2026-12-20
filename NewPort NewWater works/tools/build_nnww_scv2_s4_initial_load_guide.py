@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nnww_docx_style import BrandedDoc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER, DATE = "v1.0", "19 December 2026"
+VER, DATE = "v1.1", "20 December 2026"
 OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs", "Data Migration",
                    f"NNWW_SCv2_S4_Initial_Load_and_Code_Lists_Guide_{VER}.docx")
 
@@ -280,6 +280,36 @@ DELTA = [
     ("L8.5", "Code lists", "No delta – re-import (L1.8) after every S/4 customizing change", "Change procedure includes the re-import"),
 ]
 
+# Contracts and move documents: not loaded (Add-On guide §1.5.9; Utilities Integration guide ch. 8 replicates only CA, technical objects, POD, BP)
+NOT_LOADED = [
+    ("Utility contracts (S/4 EVER) – active and historical", "Not loaded",
+     "Read live from S/4 when the agent opens the customer, contract account or premise (isu_c4c_v2_contracts_get; locks and active contracts after Note 3664153)",
+     "Contract list on 10 customers = S/4 (L9)"),
+    ("Move-in and move-out documents – completed", "Not loaded",
+     "Read live. Central tab › Moving In & Out shows the S/4 move documents; Change Move-In edits the S/4 document directly",
+     "Move documents on 10 premises = S/4"),
+    ("New move-ins, move-outs and transfers after go-live", "Not applicable",
+     "Created in S/4 by the SCv2 move wizard (isu_c4c_v2_move_create); S/4 creates the contract, SCv2 shows it live",
+     "Smoke tests: move-in, move-in without meter, move-out"),
+    ("CRM 7.0 contract items (the CRM side of the utility contract)", "Not migrated",
+     "Not needed: S/4 stays the master of the contract. The CRM item ends with CRM", "—"),
+    ("Moves started in CRM but not yet posted in S/4", "Not migrated as moves",
+     "Post in S/4 before the CRM freeze, or re-enter in SCv2 after go-live (freeze rule below)",
+     "Open-move list empty at C025"),
+    ("Move history in CRM (interaction records, notes about moves)", "Migrated as history",
+     "Interaction history of 24 months: phone calls, tasks, e-mails and notes (note type ZMIG) (Step-by-Step Guide v1.5, Part D); open follow-ups as open ZMOV cases (M10)",
+     "Runbook C036"),
+]
+
+FREEZE = [
+    ("Day −7 (C022)", "List all CRM move requests not yet posted in S/4 (status open or in process). Owner: CRM lead with the move team."),
+    ("Day −7 to −4", "Post each one in S/4 (move-in / move-out document and the service order), or close it with the reason recorded. "
+                     "A request that cannot be finished is flagged as an open ZMOV case for migration (M10)."),
+    ("Day −4 (C025)", "CRM master-data freeze: no new moves in CRM. Urgent move requests are logged by hand (date, customer, premise, move type)."),
+    ("After go-live", "Agents enter each logged request in the SCv2 move wizard on day 1. S/4 does not allow two contracts on one installation for the same period, so a move entered twice is rejected."),
+    ("Check", "Count of open CRM moves at C025 = moves posted + open ZMOV cases + manual log entries; 0 lost."),
+]
+
 TENANTS = [
     ("Development", "Build", "Pilot sizes only (L3.4, L4.3, L4.6, L5.2); all code lists", "S/4 development client"),
     ("Test", "Mock 1 and mock 2", "Full load; timing measured; deltas on after mock", "S/4 test (QA) client"),
@@ -305,6 +335,7 @@ ISSUES = [
     ("'Value mapping not found'", "Add the code to group NNWW_S4 (L1.7) or to the BP code list (L1.6); restart the failed messages"),
     ("'Message … not supported (interface … binding key …)' in a live screen", "Delete and re-create the SOAMANAGER binding of that isu_c4c_v2_* service"),
     ("Duplicate accounts after a re-run", "External ID Mapping shows two SCv2 IDs for one S/4 ID: keep one, merge or delete the other, fix the mapping (L7.4)"),
+    ("Contract list or Moving In & Out empty for a loaded customer", "Not a load error: check the contract service binding (L0.6) and Note 3664153, then the External ID Mapping of the CA and premise (L7.4)"),
     ("Load slower than planned", "Raise parallel tasks or package size within the agreed message volume; split by number range"),
 ]
 
@@ -348,6 +379,8 @@ D.table(["Item", "Detail"], [
                     f"Utilities' (2026-11-03), §1.1.1–1.1.3, §1.4.4–1.4.5, §1.5.4, §1.5.8 and the SAP Notes tables. {SG}: 'Set Up Guide for SAP Service Cloud Version 2' "
                     "(2026-11-03), ch. 6 and §27.7–27.9. SAP Utilities V2 service list (April 2026)."],
     ["NNWW sources", "Data Migration Design v1.4 (objects M01–M19), Configuration Guide v1.9 (S130–S139), BPD-02, BPD-04, BPD-05 and BPD-06 drafts (lock, block and reading reasons)"],
+    ["Change in v1.1", "New section 11.1: utility contracts and move documents are not loaded. They are read live from S/4. Includes the cutover rule for moves still "
+                       "open in CRM (runbook C022, C025, C036), plus one checklist item and one problem row."],
     ["Notation", "[confirm] = value proposed in a BPD, to be confirmed by the S/4 team. [x] = measured in mock 1. Paths use › between menu levels."],
 ], [1.6, 5.4], size=8.3)
 
@@ -425,6 +458,15 @@ D.h("11. Phase 9 – Transactional Data: Prove It Shows Live", 1)
 D.body("Nothing is loaded here. Each row shows where agents see the data, which S/4 service reads it, which code list it needs, and the check after the load.")
 D.table(["Data", "Where in SCv2", "S/4 service (isu_c4c_v2_*)", "Code list", "Check"], [list(r) for r in TX], [1.25, 1.25, 1.9, 1.0, 1.6], size=6.6)
 
+D.h("11.1 Utility Contracts and Move Documents Are Not Loaded", 2)
+D.body("S/4HANA holds every utility contract and every move-in and move-out document. SCv2 has no contract or move object of its own to load. SAP's initial load covers only "
+       f"contract accounts, technical objects, points of delivery and business partners ({UG} ch. 8). Agents see contracts and moves live ({AO} §1.5.9).")
+D.table(["Data", "Loaded?", "How SCv2 gets it", "Check"], [list(r) for r in NOT_LOADED], [1.8, 0.9, 3.0, 1.3], size=7.0)
+D.body("Contracts and moves show correctly only when the contract account, premise, POD and business partner are loaded and mapped (L7.3, L7.4), and the contract service "
+       "binding works (L0.6, Note 3664153).", bold_lead="Dependency.")
+D.h("11.2 Cutover Rule for Moves Still Open in CRM", 2)
+D.table(["When", "What"], [list(r) for r in FREEZE], [1.3, 5.7], size=7.2)
+
 D.h("12. Tenants, Cutover and Cross-Reference", 1)
 D.table(["Tenant", "Run", "Scope", "S/4 source"], [list(r) for r in TENANTS], [1.0, 1.2, 3.4, 1.4], size=7.4)
 D.table(["This guide", "Step-by-Step Guide v1.5", "Cutover Runbook v1.6"], [list(r) for r in XREF], [2.3, 2.3, 2.4], size=7.6)
@@ -441,7 +483,8 @@ for t in ["L0 prerequisites done in this tenant; all notes implemented; old tech
           "Contract accounts, premises / connection objects, PODs, business partners and products loaded in order, each with 0 failed messages.",
           "L7 reconciliation signed; External ID Mapping exported; code lists in use all present.",
           "Deltas switched on and tested (cutover and test tenants after mocks).",
-          "Phase 9 checks passed: locks, reads, invoices, balances, dunning, plans, deposits, disconnection documents."]:
+          "Phase 9 checks passed: locks, reads, invoices, balances, dunning, plans, deposits, disconnection documents.",
+          "Contracts and move documents show live on 10 customers; open CRM moves at C025 fully accounted for (11.2)."]:
     D.bullet(t)
 
 D.h("Appendix A – SAP Notes for Code Lists, Locks and Technical Objects", 1)
