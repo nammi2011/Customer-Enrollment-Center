@@ -1,0 +1,66 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.3.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "v2.2 – 18 December 2026",
+    "new": "v2.3 – 20 December 2026"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v2.3",
+     "20 December 2026: migrated CRM history corrected to match the migration documents (Step-by-Step Guide v1.7 Part D, Consolidated Migration Document v1.6): the last 24 months of interaction history are loaded as completed Phone Calls, Emails and Tasks on the timeline with ZMIG notes and the CRM Reference extension field – not as closed cases. Open CRM requests at freeze (any age) become open cases; closed requests are not migrated as cases (to confirm in BPD-03). Attachments stay in the Laserfiche archive and are linked (ZLFC). Rows changed: SC-C01 (development register table) and the CRM history and open follow-up rows of the migration table. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R22C2P0",
+    "old": "Interaction history – 24 months as closed cases with note type ZMIG / Legacy case ID (5.0.0R)",
+    "new": "Interaction history – last 24 months as completed Phone Calls, Emails and Tasks on the timeline (not cases), with notes of type ZMIG and the CRM Reference extension field (5.0.0R). Open CRM requests at freeze (any age) become open cases; closed requests are not migrated as cases (to confirm in BPD-03). Attachments are linked from the Laserfiche archive (ZLFC), and older history goes to the archive"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T35R2C1P0",
+    "old": "24 months migrated as SCv2 interactions / notes (data migration); older history archived read-only",
+    "new": "24 months migrated as completed SCv2 phone calls, e-mails and tasks with ZMIG notes (data migration); older history archived read-only in Laserfiche"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T35R3C1P0",
+    "old": "Closed or re-created as SCv2 cases before cutover",
+    "new": "Closed in CRM where possible before freeze; those still open (any age) imported as open SCv2 cases on the cutover weekend; closed requests are not migrated as cases (to confirm in BPD-03)"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Register_v1.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Register v1.6",
+    "new": "Register v1.7"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v1.7",
+     "20 December 2026: migrated CRM history corrected to match the migration documents (Step-by-Step Guide v1.7 Part D, Consolidated Migration Document v1.6): the last 24 months of interaction history are loaded as completed Phone Calls, Emails and Tasks on the timeline with ZMIG notes and the CRM Reference extension field – not as closed cases. Open CRM requests at freeze (any age) become open cases; closed requests are not migrated as cases (to confirm in BPD-03). Attachments stay in the Laserfiche archive and are linked (ZLFC). Row changed: SC-C01 (section 4). Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R21C2P0",
+    "old": "Interaction history – 24 months as closed cases with note type ZMIG / Legacy case ID (5.0.0R); data workstream",
+    "new": "Interaction history – last 24 months as completed Phone Calls, Emails and Tasks on the timeline (not cases), with notes of type ZMIG and the CRM Reference extension field (5.0.0R). Open CRM requests at freeze (any age) become open cases; closed requests are not migrated as cases (to confirm in BPD-03). Attachments are linked from the Laserfiche archive (ZLFC), and older history goes to the archive; data workstream"
+   }
+  ]
+ }
+]
