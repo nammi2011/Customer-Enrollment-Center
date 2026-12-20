@@ -1,0 +1,124 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Workshop_Pack_v2.0.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Workshop Pack v1.9",
+    "new": "Workshop Pack v2.0"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R3C1P0",
+    "old": "Questionnaires_v1.6.xlsx",
+    "new": "Questionnaires_v1.8.xlsx"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R3C0P0",
+    "cells": [
+     "Change in v2.0",
+     "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8 – deceased and bankruptcy evidence use the legal-document attachment type ZLEG (sensitive, restricted access) instead of ZDTH / ZBNK. Companion questionnaire is now v1.8 (same change). Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R15C2P0",
+    "old": "attachment types ZDTH / ZBNK, not separate case types (Configuration Guide v1.4 / reference 5.0.0H, 4.7)",
+    "new": "the legal-document attachment type ZLEG, not separate case types (Configuration Guide v2.1, 5.0.0H and 4.7)"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Guide v1.6 (20 December 2026)",
+    "new": "Guide v1.7 (20 December 2026)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.7",
+     "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8 – deceased and bankruptcy evidence use the legal-document attachment type ZLEG (sensitive, restricted access) instead of ZDTH / ZBNK. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R1C2P0",
+    "old": "evidence as ZDTH / ZBNK",
+    "new": "evidence as attachment type ZLEG"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R4C2P0",
+    "old": "link type ZLFC with attachment types ZDTH / ZBNK",
+    "new": "link type ZLFC with attachment type ZLEG"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R12C2P0",
+    "old": "carry attachment types ZDTH / ZBNK (BPD-01)",
+    "new": "carry the legal-document attachment type ZLEG (BPD-01; Configuration Guide v2.1 section 4.7)"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v1.5 – 18 December 2026",
+    "new": "v1.6 – 20 December 2026"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v1.6",
+     "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8 – deceased and bankruptcy evidence use the legal-document attachment type ZLEG (sensitive, restricted access) instead of ZDTH / ZBNK. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P86",
+    "old": "death certificates use attachment type ZDTH and bankruptcy notices ZBNK.",
+    "new": "death certificates and bankruptcy notices use the legal-document attachment type ZLEG (Configuration Guide v2.1 section 4.7)."
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Security_Roles_Design_v1.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Design v1.3",
+    "new": "Design v1.4"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.4",
+     "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8 – deceased and bankruptcy evidence use the legal-document attachment type ZLEG (sensitive, restricted access) instead of ZDTH / ZBNK. Nothing else changed"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P36",
+    "old": "Death certificates (ZDTH) and bankruptcy orders (ZBNK) are attachment types on the case:",
+    "new": "Death certificates and bankruptcy orders use the legal-document attachment type ZLEG on the case (Configuration Guide v2.1 section 4.7):"
+   }
+  ]
+ }
+]
