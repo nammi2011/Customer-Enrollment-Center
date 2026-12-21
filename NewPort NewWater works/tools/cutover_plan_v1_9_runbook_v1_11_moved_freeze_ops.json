@@ -1,0 +1,60 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Plan_v1.9.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T6R11C2P0",
+    "old": "import only after BPs exist in PRD – decision C-D1",
+    "new": "import only after BPs exist in PRD – decision C-D1. The bulk run uses the planned freeze date; if the CRM freeze date moves, follow the moved-freeze rule in the Data Migration Step-by-Step Guide v1.10, section 5 (proposal, to be confirmed by the NNWW data owner)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R5C3P0",
+    "old": "import only after BPs exist in PRD – decision C-D1",
+    "new": "import only after BPs exist in PRD – decision C-D1. The bulk run uses the planned freeze date; if the CRM freeze date moves, follow the moved-freeze rule in the Data Migration Step-by-Step Guide v1.10, section 5 (proposal, to be confirmed by the NNWW data owner)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T6R1C2P0",
+    "old": "Cutover plan v1.8 approved",
+    "new": "Cutover plan v1.9 approved"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P32",
+    "old": "Data Migration Step-by-Step Guide v1.3",
+    "new": "Data Migration Step-by-Step Guide v1.10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P32",
+    "old": "Data Migration Run Sheet v1.3",
+    "new": "Data Migration Run Sheet v1.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R4C1P0",
+    "old": "Data Migration Step-by-Step Guide and Run Sheet v1.3",
+    "new": "Data Migration Step-by-Step Guide v1.10 and Run Sheet v1.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R10C0P0",
+    "old": "1.9",
+    "new": "1.10"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R9C0P0",
+    "cells": [
+     "1.9",
+     "Task C008 points to the rule for a moved CRM freeze date (Data Migration Step-by-Step Guide v1.10, section 5; proposal, to be confirmed by the NNWW data owner), in the task list and in the migration task table of section 5. References to the migration guides updated to the Step-by-Step Guide v1.10 and the Run Sheet v1.7. Task C001 names this plan v1.9. Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ }
+]
