@@ -1,0 +1,60 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-04_Case_Management_v1.2.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Case Management v1.1",
+    "new": "Case Management v1.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T63R1C2P0",
+    "old": "BPD-05 / 07 / 08 / 10",
+    "new": "BPD-03 (catalogue and CLM) with BPD-02 (MOV), BPD-04 (ADJ, HBL), BPD-05 (PAY, COL), BPD-06 (INC), BPD-07 (WQ, BKF) and BPD-10 (NSV)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T65R1C1P0",
+    "old": "BPD-05 / 07 / 08 / 10",
+    "new": "BPD-03 (catalogue and CLM) with BPD-02 (MOV), BPD-04 (ADJ, HBL), BPD-05 (PAY, COL), BPD-06 (INC), BPD-07 (WQ, BKF) and BPD-10 (NSV)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.2",
+     "20 December 2026: the form-catalogue owner rows of 5.0.0IA (step 11 and the decision 'Final form catalogue') name the BPD that owns each form's case type (BPD Catalogue v2.5): BPD-03 owns the catalogue and the damage-claim form, BPD-02 the move-in form, BPD-04 the leak-adjustment and high-bill forms, BPD-05 the payment and collections forms, BPD-06 the main-break form, BPD-07 the water-quality and backflow forms and BPD-10 the new-service form. BPD-08 had been listed but owns no form. Nothing else changed"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-00_Index_Landscape_and_Go-Live_v1.2.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Go-Live v1.1",
+    "new": "Go-Live v1.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P13",
+    "old": "Owner references in CG-04 follow BPD Catalogue v2.4 from CG-04 v1.1 (field-service items are BPD-06).",
+    "new": "Owner references in CG-04 follow BPD Catalogue v2.4 from CG-04 v1.1 (field-service items are BPD-06); from CG-04 v1.2 the form catalogue (5.0.0IA) names the BPD that owns each form."
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.2",
+     "20 December 2026: CG-04 issued as v1.2 (form-catalogue owner rows of 5.0.0IA by the BPD that owns each form; BPD-03 owns the catalogue). The note under 0.2 updated. Current versions: CG-00 v1.2, CG-04 v1.2, all other volumes v1.0"
+    ]
+   }
+  ]
+ }
+]
