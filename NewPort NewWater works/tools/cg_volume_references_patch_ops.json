@@ -1,0 +1,1618 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 01 Customer and Account Master Data v0.9.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.8",
+    "new": "Version 0.9"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "v0.8",
+    "new": "v0.9"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R9C0P0",
+    "old": "0.9",
+    "new": "0.10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P75",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P76",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-04 and CG-03 that"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P76",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R2C1P0",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R15C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0H, 4.7",
+    "new": "Configuration Guide CG-04 / reference 5.0.0H, CG-03 / reference 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R16C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0R, 5.0.0RA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0R, 5.0.0RA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R17C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0O, 5.0.0OA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0O, 5.0.0OA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R19C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0JA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0JA"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R8C0P0",
+    "cells": [
+     "0.9",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "v0.5",
+    "new": "v0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P79",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04, CG-06 and CG-05"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P80",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-04, CG-06 and CG-05 that"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P80",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R17C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0H",
+    "new": "Configuration Guide CG-04 / reference 5.0.0H"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R18C1P0",
+    "old": "Configuration Guide v1.4 / reference D1, D2",
+    "new": "Configuration Guide CG-06 / reference D1, D2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R19C1P0",
+    "old": "Configuration Guide v1.4 / reference 6 (mashups)",
+    "new": "Configuration Guide CG-05 / reference 6 (mashups)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R20C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0JA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0JA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R21C1P0",
+    "old": "Configuration Guide v1.4 / reference Solution Design v1.2 §6.0",
+    "new": "Configuration Guide CG-04 and CG-06 / reference Solution Design v1.2 §6.0"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R5C0P0",
+    "cells": [
+     "0.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 03 Case Management and Complaints v0.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.6",
+    "new": "Version 0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "v0.6",
+    "new": "v0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R7C0P0",
+    "old": "0.7",
+    "new": "0.8"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P63",
+    "old": "Configuration Guide v1.6",
+    "new": "Configuration Guide CG-04 and CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P64",
+    "old": "Configuration Guide v1.6 that",
+    "new": "Configuration Guide volumes CG-04 and CG-03 that"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P64",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R12C1P0",
+    "old": "Configuration Guide 5.0.0N",
+    "new": "Configuration Guide CG-04 5.0.0N"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R5C1P0",
+    "old": "Configuration Guide 5.0.0NA",
+    "new": "Configuration Guide CG-04 5.0.0NA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R12C1P0",
+    "old": "Configuration Guide v1.4 / reference Inventory v2.0 §3",
+    "new": "Configuration Guide CG-03 / reference Inventory v2.0 §3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R13C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0M, 5.0.0MA, 5.0.0SA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0M, 5.0.0MA, 5.0.0SA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R14C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0N, 5.0.0NA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0N, 5.0.0NA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R15C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0P, 5.0.0PA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0P, 5.0.0PA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R16C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0QA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0QA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R17C1P0",
+    "old": "Configuration Guide v1.4 / reference D4",
+    "new": "Configuration Guide CG-04 / reference D4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T23R18C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0QA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0QA"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R6C0P0",
+    "cells": [
+     "0.7",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.5",
+    "new": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P59",
+    "old": "(Configuration Guide 5.0.0D, 5.0.0QA)",
+    "new": "(Configuration Guide CG-04 / 5.0.0D, 5.0.0QA)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P66",
+    "old": "Configuration Guide v1.4)",
+    "new": "Configuration Guide CG-03 and CG-04)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P67",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-03 and CG-04 that"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P67",
+    "old": "the Configuration Guide 5.0.0H / 5.0.0Q build sheet.",
+    "new": "the 5.0.0H / 5.0.0Q build sheet in Configuration Guide CG-04."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C1P0",
+    "old": "Configuration Guide categories BP_ADJ_FEE",
+    "new": "Configuration Guide CG-04 categories BP_ADJ_FEE"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R4C2P0",
+    "old": "(Configuration Guide 5.0.0D)",
+    "new": "(Configuration Guide CG-04 / 5.0.0D)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R13C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R14C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R15C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R16C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R5C0P0",
+    "cells": [
+     "0.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.5",
+    "new": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P76",
+    "old": "Configuration Guide v1.4)",
+    "new": "Configuration Guide CG-03, CG-04 and CG-06)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P77",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-03, CG-04 and CG-06 that"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P77",
+    "old": "the Configuration Guide 5.0.0H / 5.0.0Q build sheet.",
+    "new": "the 5.0.0H / 5.0.0Q build sheet in Configuration Guide CG-04."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R11C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R12C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R13C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R14C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R15C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03 and CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R16C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-06"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T24R17C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03 and CG-06"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R5C0P0",
+    "cells": [
+     "0.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "BPD 06 Metering, AMI and Field Service Orders v0.5",
+    "new": "BPD 06 Metering, AMI and Field Service Orders v0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P86",
+    "old": "Configuration Guide v1.4)",
+    "new": "Configuration Guide CG-04, CG-06 and CG-07)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P87",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-04, CG-06 and CG-07 that"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P87",
+    "old": "the Configuration Guide 5.0.0H / 5.0.0Q build sheet.",
+    "new": "the 5.0.0H / 5.0.0Q build sheet in Configuration Guide CG-04."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R13C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R14C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-07 and CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R15C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R16C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R17C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-06"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R5C0P0",
+    "cells": [
+     "0.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "v0.5",
+    "new": "v0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P50",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03, CG-04 and CG-05"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P51",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-03, CG-04 and CG-05)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P51",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R6C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R7C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R8C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R9C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R5C0P0",
+    "cells": [
+     "0.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 08 Customer Communications and Self-Service v0.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "v0.5",
+    "new": "v0.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P60",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03, CG-04 and CG-08"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P61",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-03, CG-04 and CG-08)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P61",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R8C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R9C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R10C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R11C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-08"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R5C0P0",
+    "cells": [
+     "0.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts\\BPD 09 Agent Desktop, Channels and Contact Center v0.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "Version 0.6",
+    "new": "Version 0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R0C1P0",
+    "old": "v0.6",
+    "new": "v0.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R7C0P0",
+    "old": "0.7",
+    "new": "0.8"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P104",
+    "old": "Configuration Guide 2.4.2",
+    "new": "Configuration Guide CG-01 section 2.4.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P115",
+    "old": "Configuration Guide 2.4.2",
+    "new": "Configuration Guide CG-01 section 2.4.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P136",
+    "old": "Configuration Guide 4.2.4",
+    "new": "Configuration Guide CG-03 section 4.2.4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P140",
+    "old": "Configuration Guide v1.6 sections",
+    "new": "Configuration Guide CG-03 sections"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P153",
+    "old": "Configuration Guide v1.6",
+    "new": "Configuration Guide CG-03, CG-04 and CG-09"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P154",
+    "old": "Configuration Guide v1.6",
+    "new": "Configuration Guide (volumes CG-03, CG-04 and CG-09)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T37R20C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T3R6C0P0",
+    "cells": [
+     "0.7",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_BPD_Catalogue_v2.5.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v2.4",
+    "new": "v2.5"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R8C1P0",
+    "old": "Configuration Guide v1.8",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T29R3C1P0",
+    "old": "Configuration Guide v1.5",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0; index in CG-00)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v2.5",
+     "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v1.6 – 20 December 2026",
+    "new": "v1.7 – 20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P86",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v1.7",
+     "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_SCv2_Conversion_Technical_Design_v1.5.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R6C0P0",
+    "old": "1.5",
+    "new": "1.6"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R3C0P0",
+    "old": "CG v1.4",
+    "new": "CG-04 v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R3C1P0",
+    "old": "Configuration Guide (BPD",
+    "new": "Configuration Guide CG-04 Case Management (BPD"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R5C0P0",
+    "cells": [
+     "1.5",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_SCv2_Data_Migration_Design_v1.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Design v1.5 –",
+    "new": "Design v1.6 –"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P16",
+    "old": "Configuration Guide v1.4 decisions",
+    "new": "Configuration Guide decisions (volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "Configuration Guide v1.4 (BPD decisions)",
+    "new": "Configuration Guide volumes CG-02 v1.0, CG-03 v1.0 and CG-04 v1.1 (BPD decisions)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R12C6P0",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R3C0P0",
+    "cells": [
+     "Change in v1.6",
+     "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.9.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Guide v1.8 (20",
+    "new": "Guide v1.9 (20"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P16",
+    "old": "Configuration Guide v1.4 decisions",
+    "new": "Configuration Guide decisions (volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R3C1P0",
+    "old": "Configuration Guide v1.4 (BPD decisions)",
+    "new": "Configuration Guide volumes CG-02 v1.0, CG-03 v1.0 and CG-04 v1.1 (BPD decisions)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R4C2P0",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide CG-04)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R12C2P0",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T9R3C2P0",
+    "old": "Configuration Guide §4.4",
+    "new": "Configuration Guide CG-03 §4.4"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.9",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Cutover_Plan_v1.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T6R1C2P0",
+    "old": "Cutover plan v1.6 approved",
+    "new": "Cutover plan v1.7 approved"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R8C0P0",
+    "old": "1.7",
+    "new": "1.8"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P47",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R1C1P0",
+    "old": "Configuration Guide v1.4 (42 decisions across BPD-01 to BPD-08)",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0; 42 decisions across BPD-01 to BPD-08, BPD map in CG-00 section 0.2)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R3C2P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R5C2P0",
+    "old": "(42 decisions, Configuration Guide v1.4)",
+    "new": "(42 decisions, Configuration Guide volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R7C0P0",
+    "cells": [
+     "1.7",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P3",
+    "old": "v1.3  |  18 December 2026",
+    "new": "v1.4  |  20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "Configuration Guide v1.4 (BPD decisions)",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0; BPD decisions, BPD map in CG-00 section 0.2)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R3C2P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "1.4",
+     "20 December 2026",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "Nammiai Solution Team"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Test_Strategy_v1.5.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "NNWW SCv2 Test Strategy v1.4",
+    "new": "NNWW SCv2 Test Strategy v1.5"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P9",
+    "old": "every Configuration Guide v1.4 decision",
+    "new": "every Configuration Guide decision (volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P21",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide volumes CG-00 to CG-09)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R5C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v1.5",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_End_User_Training_Plan_v1.5.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T1R6C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R6C1P0",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide CG-03, CG-04 and CG-06)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R5C0P0",
+    "cells": [
+     "1.5",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "v2.3 – 20 December 2026",
+    "new": "v2.4 – 20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P66",
+    "old": "(Configuration Guide 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0JA)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R15C1P0",
+    "old": "Configuration Guide v2.0;",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R5C3P0",
+    "old": "(Configuration Guide 5.0.0D, 5.0.0QA)",
+    "new": "(Configuration Guide CG-04 5.0.0D, 5.0.0QA)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R3C2P0",
+    "old": "(Configuration Guide 5.0.0J / 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0J / 5.0.0JA)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R11C2P0",
+    "old": "(Configuration Guide 8.1, 5.0.0AH)",
+    "new": "(Configuration Guide CG-07 8.1, CG-04 5.0.0AH)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R17C2P0",
+    "old": "Configuration Guide uses",
+    "new": "Configuration Guide CG-04 uses"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R19C2P0",
+    "old": "(Configuration Guide 6)",
+    "new": "(Configuration Guide CG-05, chapter 6)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T18R20C2P0",
+    "old": "(Configuration Guide 6.1)",
+    "new": "(Configuration Guide CG-05, 6.1)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v2.4",
+     "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Development_Register_v1.8.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Development Register v1.7",
+    "new": "Development Register v1.8"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P6",
+    "old": "(Configuration Guide v1.6)",
+    "new": "(Configuration Guide volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R0C2P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R14C2P0",
+    "old": "(Configuration Guide v1.5)",
+    "new": "(Configuration Guide CG-03)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T2R15C2P0",
+    "old": "(Configuration Guide v1.5)",
+    "new": "(Configuration Guide CG-03)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R15C1P0",
+    "old": "Configuration Guide v2.0, 2.4.2",
+    "new": "Configuration Guide CG-01, 2.4.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R3C2P0",
+    "old": "(Configuration Guide 5.0.0J / 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0J / 5.0.0JA)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R11C2P0",
+    "old": "(Configuration Guide 8.1, 5.0.0AH)",
+    "new": "(Configuration Guide CG-07 8.1, CG-04 5.0.0AH)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R16C2P0",
+    "old": "Configuration Guide uses",
+    "new": "Configuration Guide CG-04 uses"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R18C2P0",
+    "old": "(Configuration Guide 6)",
+    "new": "(Configuration Guide CG-05, chapter 6)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R19C2P0",
+    "old": "(Configuration Guide 6.1)",
+    "new": "(Configuration Guide CG-05, 6.1)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R27C2P0",
+    "old": "Configuration Guide v2.0, 2.4.2 steps",
+    "new": "Configuration Guide CG-01, 2.4.2 steps"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v1.8",
+     "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Security_Roles_Design_v1.5.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Identity Design v1.4",
+    "new": "Identity Design v1.5"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P21",
+    "old": "From Configuration Guide v1.4 §5.0.0QA",
+    "new": "From Configuration Guide CG-04 §5.0.0QA"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P24",
+    "old": "Proposal from Configuration Guide v1.4 §5.0.0D",
+    "new": "Proposal from Configuration Guide CG-04 §5.0.0D"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P36",
+    "old": "(Configuration Guide v2.1 section 4.7)",
+    "new": "(Configuration Guide CG-03 section 4.7)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R2C1P0",
+    "old": "Configuration Guide v1.4 (BPD decisions, §2.4 roles)",
+    "new": "Configuration Guide volumes CG-01 v1.0, CG-03 v1.0 and CG-04 v1.1 (BPD decisions, §2.4 roles)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R5C0P0",
+    "cells": [
+     "Change in v1.5",
+     "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Integration_Design_v1.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v1.3 – 18 December 2026",
+    "new": "v1.4 – 20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R5C1P0",
+    "old": "Configuration Guide v1.4,",
+    "new": "Configuration Guide volumes CG-03 v1.0, CG-04 v1.1, CG-06 v1.0 and CG-08 v1.0,"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R1C1P0",
+    "old": "in the Configuration Guide,",
+    "new": "in the Configuration Guide CG-04,"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T11R19C1P0",
+    "old": "the Configuration Guide a custom service",
+    "new": "the Configuration Guide CG-03 (4.5.2A) a custom service"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R1C0P0",
+    "cells": [
+     "Change in v1.4",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_CTI_Phone_Integration_Setup_Guide_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P3",
+    "old": "Version 1.0  |  17 December 2026",
+    "new": "Version 1.1  |  20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P47",
+    "old": "layout of the Configuration Guide v1.4.",
+    "new": "layout of the Configuration Guide CG-03, section 4.2."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P69",
+    "old": "Configuration Guide v1.4,",
+    "new": "Configuration Guide volume CG-03 v1.0,"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R9C1P0",
+    "old": "Configuration Guide v1.4, section 4.2.",
+    "new": "Configuration Guide CG-03, section 4.2."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P3",
+    "text": "Change in v1.1 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "style_from": "P9"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Component_Scope_and_Rationale_v1.2.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P96",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (index in CG-00 v1.1)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P100",
+    "old": "in the Configuration Guide still lists Service Orders as a decision, while its detailed chapter",
+    "new": "in Configuration Guide CG-00 (section 13.0) still lists Service Orders as a decision, while the detailed chapter in CG-07"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P3",
+    "text": "Change in v1.2 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "style_from": "P4"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Portal_Contract_Requests_with_Case_Management_Design_v1.2.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Draft v1.1 (18 December 2026)",
+    "new": "Draft v1.2 (20 December 2026)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P85",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-04 v1.1, CG-06 v1.0 and CG-08 v1.0"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T1R2C0P0",
+    "cells": [
+     "1.2",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SCv2_Release_Watch_v1.3.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P3",
+    "old": "Version 1.2  |  18 December 2026",
+    "new": "Version 1.3  |  20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P31",
+    "old": "Configuration Guide v1.4, section 1.0,",
+    "new": "Configuration Guide CG-00, section 1.0,"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R13C3P0",
+    "old": "Configuration Guide v1.4 links",
+    "new": "Configuration Guide CG-00 (section 1.0) links"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T3R4C2P0",
+    "old": "as the guide says",
+    "new": "as Configuration Guide CG-04 says"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P4",
+    "text": "Change in v1.3 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "style_from": "P5"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\NNWW_SOP_to_SCv2_BPD_Alignment_v1.2.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T9R3C1P0",
+    "old": "(Configuration Guide v1.3 screens as a starting point)",
+    "new": "(Configuration Guide screens as a starting point; volumes CG-00 to CG-09, index in CG-00)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P4",
+    "text": "Change in v1.2 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "style_from": "P5"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\Utility_Client_SCv2_Application_Architecture_v1.2.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P3",
+    "old": "Utility Client  |  v1.1  |  18 December 2026",
+    "new": "Utility Client  |  v1.2  |  20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R2C1P0",
+    "old": "v1.1",
+    "new": "v1.2"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T40R3C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T1R2C0P0",
+    "old": "SCv2 Configuration Guide v1.2",
+    "new": "SCv2 Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "v1.2",
+     "20 December 2026",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+     "Nammiai Solution Team"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs\\Utility_Client_SCv2_Solution_Document_v1.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "SCv2 Solution Document v1.5, 18 December 2026",
+    "new": "SCv2 Solution Document v1.6, 20 December 2026"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C1P0",
+    "old": "; Configuration Guide v1.4;",
+    "new": "; Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0);"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R4C1P0",
+    "old": "; SCv2 Configuration Guide v1.3 and CDD-01",
+    "new": "; CDD-01"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P141",
+    "old": "SCv2 Configuration Guide v1.3, chapters 10 and 14",
+    "new": "SCv2 Configuration Guide CG-09, chapters 10 and 14"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R5C3P0",
+    "old": "(Configuration Guide 5.0.0D, 5.0.0QA)",
+    "new": "(Configuration Guide CG-04 / 5.0.0D, 5.0.0QA)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T42R4C1P0",
+    "old": "per CDD and Configuration Guide v1.3",
+    "new": "per CDD and Configuration Guide (volumes CG-00 to CG-09; index in CG-00)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.6",
+     "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+    ]
+   }
+  ]
+ }
+]

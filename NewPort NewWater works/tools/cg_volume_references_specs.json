@@ -1,0 +1,2629 @@
+[
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 01 Customer and Account Master Data v0.8.docx",
+  "kind": "docx",
+  "new_filename": "BPD 01 Customer and Account Master Data v0.9.docx",
+  "edits": [
+   {
+    "unit": "P75",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-03",
+    "note": "Heading; the decisions below are case type, number ranges, party roles, alerts (CG-04 5.0.0x) and attachment types (CG-03 4.7)"
+   },
+   {
+    "unit": "P76",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-04 and CG-03 that",
+    "note": "Same scope as heading"
+   },
+   {
+    "unit": "P76",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H",
+    "note": "5.0.0H / 5.0.0Q case types and build sheet are in CG-04"
+   },
+   {
+    "unit": "T7R2C1P0",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7",
+    "note": "4.7 Data Administration – attachments, MIME types and audit logs is in CG-03 (ZLEG listed there)"
+   },
+   {
+    "unit": "T24R15C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0H, 4.7",
+    "new": "Configuration Guide CG-04 / reference 5.0.0H, CG-03 / reference 4.7",
+    "note": "5.0.0H case types in CG-04; 4.7 attachments in CG-03"
+   },
+   {
+    "unit": "T24R16C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0R, 5.0.0RA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0R, 5.0.0RA",
+    "note": "Number ranges 5.0.0R / 5.0.0RA headings in CG-04"
+   },
+   {
+    "unit": "T24R17C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0O, 5.0.0OA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0O, 5.0.0OA",
+    "note": "Party roles 5.0.0O / 5.0.0OA in CG-04"
+   },
+   {
+    "unit": "T24R19C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0JA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0JA",
+    "note": "Business alerts 5.0.0JA in CG-04"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.8",
+    "new": "Version 0.9",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "v0.8",
+    "new": "v0.9",
+    "note": "File Name row"
+   },
+   {
+    "unit": "T3R9C0P0",
+    "old": "0.9",
+    "new": "0.10",
+    "note": "Placeholder row '[NNWW review comments incorporated]' carried 0.9; renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R8C0P0",
+   "cells": [
+    "0.9",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.8",
+   "new": "Version 0.9"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, ...)",
+    "reason": "Version-history row (v0.2)"
+   },
+   {
+    "unit": "T3R8C1P0",
+    "text": "Attachment codes aligned with Configuration Guide v2.1 section 4.7 ...",
+    "reason": "Version-history row (v0.8)"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without version; section IDs in the column are unchanged and the volumes are named in the heading P75/P76"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "text": "20 December 2026",
+    "reason": "Version Saved already 20 December 2026; no change needed"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 02 Move-In, Move-Out and Transfer v0.5.docx",
+  "kind": "docx",
+  "new_filename": "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+  "edits": [
+   {
+    "unit": "P79",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04, CG-06 and CG-05",
+    "note": "Heading; decisions are case type, alerts and divisions (CG-04), move defaults (CG-06 Move Config Guide), owner-allocation mashup (CG-05 chapter 6)"
+   },
+   {
+    "unit": "P80",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-04, CG-06 and CG-05 that",
+    "note": "Same scope as heading"
+   },
+   {
+    "unit": "P80",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H",
+    "note": "5.0.0H / 5.0.0Q in CG-04"
+   },
+   {
+    "unit": "T24R17C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0H",
+    "new": "Configuration Guide CG-04 / reference 5.0.0H",
+    "note": "Case type ZMOV, 5.0.0H in CG-04"
+   },
+   {
+    "unit": "T24R18C1P0",
+    "old": "Configuration Guide v1.4 / reference D1, D2",
+    "new": "Configuration Guide CG-06 / reference D1, D2",
+    "note": "D1/D2 are developments (not in a volume); topic is move defaults -> CG-06 13.6 Guide – Move Config Guide"
+   },
+   {
+    "unit": "T24R19C1P0",
+    "old": "Configuration Guide v1.4 / reference 6 (mashups)",
+    "new": "Configuration Guide CG-05 / reference 6 (mashups)",
+    "note": "Chapter 6 Extensibility is CG-05; its mashup row lists the S/4 Fiori owner-allocation deep link"
+   },
+   {
+    "unit": "T24R20C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0JA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0JA",
+    "note": "Business alerts 5.0.0JA in CG-04"
+   },
+   {
+    "unit": "T24R21C1P0",
+    "old": "Configuration Guide v1.4 / reference Solution Design v1.2 §6.0",
+    "new": "Configuration Guide CG-04 and CG-06 / reference Solution Design v1.2 §6.0",
+    "note": "CHANGED from CG-06 alone: the sewer / solid-waste move-wizard division handling and G13 (contingent) options are in CG-04 5.0.0U Worked example – divisions; the move wizard itself is CG-06. Solution Design reference kept"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "v0.5",
+    "new": "v0.6",
+    "note": "File Name row"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Version Saved"
+   },
+   {
+    "unit": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7",
+    "note": "Placeholder row '[NNWW review comments incorporated]' carried 0.6; renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R5C0P0",
+   "cells": [
+    "0.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.5",
+   "new": "Version 0.6"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, ...)",
+    "reason": "Version-history row (v0.2)"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without version; volumes named in heading P79/P80"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 03 Case Management and Complaints v0.6.docx",
+  "kind": "docx",
+  "new_filename": "BPD 03 Case Management and Complaints v0.7.docx",
+  "edits": [
+   {
+    "unit": "P63",
+    "old": "Configuration Guide v1.6",
+    "new": "Configuration Guide CG-04 and CG-03",
+    "note": "Heading; decisions are case routing, statuses, priorities, case types (CG-04) and interactions vs cases (CG-03 4.10)"
+   },
+   {
+    "unit": "P64",
+    "old": "Configuration Guide v1.6 that",
+    "new": "Configuration Guide volumes CG-04 and CG-03 that",
+    "note": "Same scope as heading"
+   },
+   {
+    "unit": "P64",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H",
+    "note": "5.0.0H / 5.0.0Q in CG-04"
+   },
+   {
+    "unit": "T7R12C1P0",
+    "old": "Configuration Guide 5.0.0N",
+    "new": "Configuration Guide CG-04 5.0.0N",
+    "note": "Status schemas 5.0.0N / build sheet 5.0.0Q in CG-04"
+   },
+   {
+    "unit": "T12R5C1P0",
+    "old": "Configuration Guide 5.0.0NA",
+    "new": "Configuration Guide CG-04 5.0.0NA",
+    "note": "5.0.0NA Case status – customer view in CG-04"
+   },
+   {
+    "unit": "T23R12C1P0",
+    "old": "Configuration Guide v1.4 / reference Inventory v2.0 §3",
+    "new": "Configuration Guide CG-03 / reference Inventory v2.0 §3",
+    "note": "Inventory reference kept; topic interactions vs cases -> CG-03 4.10 Interactions"
+   },
+   {
+    "unit": "T23R13C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0M, 5.0.0MA, 5.0.0SA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0M, 5.0.0MA, 5.0.0SA",
+    "note": "Routing and business units in CG-04"
+   },
+   {
+    "unit": "T23R14C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0N, 5.0.0NA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0N, 5.0.0NA",
+    "note": "Statuses in CG-04"
+   },
+   {
+    "unit": "T23R15C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0P, 5.0.0PA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0P, 5.0.0PA",
+    "note": "Priorities in CG-04"
+   },
+   {
+    "unit": "T23R16C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0QA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0QA",
+    "note": "Case types 5.0.0QA in CG-04"
+   },
+   {
+    "unit": "T23R17C1P0",
+    "old": "Configuration Guide v1.4 / reference D4",
+    "new": "Configuration Guide CG-04 / reference D4",
+    "note": "D4 is a development; topic ZBPM case type -> CG-04 (CG-00 0.2 maps ZBPM to CG-04)"
+   },
+   {
+    "unit": "T23R18C1P0",
+    "old": "Configuration Guide v1.4 / reference 5.0.0QA",
+    "new": "Configuration Guide CG-04 / reference 5.0.0QA",
+    "note": "Complaint case type ZCMP, 5.0.0QA in CG-04"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.6",
+    "new": "Version 0.7",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "v0.6",
+    "new": "v0.7",
+    "note": "File Name row"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Version Saved"
+   },
+   {
+    "unit": "T3R7C0P0",
+    "old": "0.7",
+    "new": "0.8",
+    "note": "Placeholder row '[NNWW review comments incorporated]' carried 0.7; renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R6C0P0",
+   "cells": [
+    "0.7",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.6",
+   "new": "Version 0.7"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 and the development master list ...",
+    "reason": "Version-history row (v0.2)"
+   },
+   {
+    "unit": "T3R3C1P0",
+    "text": "BPD Catalogue v2.0: ... Configuration Guide v1.6",
+    "reason": "Version-history row (v0.3)"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without version; volumes named in heading P63/P64"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 04 Billing Inquiries, Corrections and Exceptions v0.5.docx",
+  "kind": "docx",
+  "new_filename": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+  "edits": [
+   {
+    "unit": "P59",
+    "old": "(Configuration Guide 5.0.0D, 5.0.0QA)",
+    "new": "(Configuration Guide CG-04 / 5.0.0D, 5.0.0QA)",
+    "note": "Approvals 5.0.0D and 5.0.0QA are in CG-04 (cg_index)"
+   },
+   {
+    "unit": "P66",
+    "old": "Configuration Guide v1.4)",
+    "new": "Configuration Guide CG-03 and CG-04)",
+    "note": "Heading: the T5 decisions are 5.0.0H, 5.0.1, 5.0.0D, 5.0.0QA, 5.0.0JA (CG-04) and the D3 / D7 letters in 4.5.2A (CG-03)"
+   },
+   {
+    "unit": "P67",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-03 and CG-04 that",
+    "note": "Same scope as the heading"
+   },
+   {
+    "unit": "P67",
+    "old": "the Configuration Guide 5.0.0H / 5.0.0Q build sheet.",
+    "new": "the 5.0.0H / 5.0.0Q build sheet in Configuration Guide CG-04.",
+    "note": "5.0.0H and 5.0.0Q are in CG-04"
+   },
+   {
+    "unit": "T11R1C1P0",
+    "old": "Configuration Guide categories BP_ADJ_FEE",
+    "new": "Configuration Guide CG-04 categories BP_ADJ_FEE",
+    "note": "BP_ADJ_FEE / BP_ADJ_COURT are in CG-04 (5.0.1 ZADJ worked example, tables T38 / T310)"
+   },
+   {
+    "unit": "T11R4C2P0",
+    "old": "(Configuration Guide 5.0.0D)",
+    "new": "(Configuration Guide CG-04 / 5.0.0D)",
+    "note": "Approvals 5.0.0D are in CG-04"
+   },
+   {
+    "unit": "T21R13C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Case types 5.0.0H and 5.0.1 are in CG-04"
+   },
+   {
+    "unit": "T21R14C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Approvals 5.0.0D and 5.0.0QA are in CG-04; D9 kept"
+   },
+   {
+    "unit": "T21R15C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03",
+    "note": "Letters D3 / D7 are in CG-03 section 4.5.2A"
+   },
+   {
+    "unit": "T21R16C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Business alerts 5.0.0JA are in CG-04"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.5",
+    "new": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6",
+    "note": "Control table File Name"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Control table Version Saved"
+   },
+   {
+    "unit": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7",
+    "note": "Placeholder row '[NNWW review comments incorporated]' renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R5C0P0",
+   "cells": [
+    "0.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.5",
+   "new": "Version 0.6"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, routing, statuses, priorities, approvals, alerts) ...",
+    "reason": "Revision history row for v0.2"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without a version. The section numbers in the rows keep their numbers in the volumes, and the heading P66 names the volumes."
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 05 Payments, Collections and Third-Party Jurisdictions v0.5.docx",
+  "kind": "docx",
+  "new_filename": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+  "edits": [
+   {
+    "unit": "P76",
+    "old": "Configuration Guide v1.4)",
+    "new": "Configuration Guide CG-03, CG-04 and CG-06)",
+    "note": "Heading: case types, approvals, priority, alerts, business units (CG-04); mailbox 4.3 and G11 (CG-03); PromisePay D6 and card payment (CG-06)"
+   },
+   {
+    "unit": "P77",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-03, CG-04 and CG-06 that",
+    "note": "Same scope as the heading"
+   },
+   {
+    "unit": "P77",
+    "old": "the Configuration Guide 5.0.0H / 5.0.0Q build sheet.",
+    "new": "the 5.0.0H / 5.0.0Q build sheet in Configuration Guide CG-04.",
+    "note": "5.0.0H and 5.0.0Q are in CG-04"
+   },
+   {
+    "unit": "T24R11C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Case types 5.0.0H are in CG-04"
+   },
+   {
+    "unit": "T24R12C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "5.0.0QA is in CG-04"
+   },
+   {
+    "unit": "T24R13C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Priorities 5.0.0PA are in CG-04; Intake Forms Design v1.2 kept"
+   },
+   {
+    "unit": "T24R14C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Alerts 5.0.0JA and the G12 external alerts are in CG-04"
+   },
+   {
+    "unit": "T24R15C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03 and CG-04",
+    "note": "4.3 E-mail is in CG-03; 5.0.0SA business units are in CG-04"
+   },
+   {
+    "unit": "T24R16C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-06",
+    "note": "D6 is a development ID that no volume indexes. The topic, PromisePay plan status on the contract account, is in CG-06 (Guide – Payment Arrangement Guide, P4 Promise to pay; Contract Account Guide)."
+   },
+   {
+    "unit": "T24R17C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03 and CG-06",
+    "note": "G11 and the single payment processor (MP-D05) are named in CG-03 (phone channel T7, decisions T10). The PCI one-time payment handling is in CG-06 (T13 / T24)."
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.5",
+    "new": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6",
+    "note": "Control table File Name"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Control table Version Saved"
+   },
+   {
+    "unit": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7",
+    "note": "Placeholder row '[NNWW review comments incorporated]' renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R5C0P0",
+   "cells": [
+    "0.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.5",
+   "new": "Version 0.6"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, routing, statuses, priorities, approvals, alerts) ...",
+    "reason": "Revision history row for v0.2"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without a version. The section numbers in the rows keep their numbers in the volumes, and the heading P76 names the volumes."
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 06 Metering, AMI and Field Service Orders v0.5.docx",
+  "kind": "docx",
+  "new_filename": "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+  "edits": [
+   {
+    "unit": "P86",
+    "old": "Configuration Guide v1.4)",
+    "new": "Configuration Guide CG-04, CG-06 and CG-07)",
+    "note": "Heading: case types, sub-cases, D5 (CG-04); service orders 8.1 (CG-07); AMI (CG-06 Premise Config Guide)"
+   },
+   {
+    "unit": "P87",
+    "old": "Configuration Guide v1.4 that",
+    "new": "Configuration Guide volumes CG-04, CG-06 and CG-07 that",
+    "note": "Same scope as the heading"
+   },
+   {
+    "unit": "P87",
+    "old": "the Configuration Guide 5.0.0H / 5.0.0Q build sheet.",
+    "new": "the 5.0.0H / 5.0.0Q build sheet in Configuration Guide CG-04.",
+    "note": "5.0.0H and 5.0.0Q are in CG-04"
+   },
+   {
+    "unit": "T25R13C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "Case types 5.0.0H are in CG-04"
+   },
+   {
+    "unit": "T25R14C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-07 and CG-04",
+    "note": "8.1 SCv2 service order configuration is in CG-07 (P6); 5.0.0AH is in CG-04 and CG-07. The order follows the cited references."
+   },
+   {
+    "unit": "T25R15C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "D5 is a development ID. The case-API use of D5 and the Cityworks work-order review points are in CG-04; no other configuration volume mentions Cityworks."
+   },
+   {
+    "unit": "T25R16C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "5.0.0QA is in CG-04"
+   },
+   {
+    "unit": "T25R17C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-06",
+    "note": "Solution Design v1.2 §6.0 kept. AMI and meter reading are in CG-06 (13.6 Guide – Premise Config Guide), per the CG-00 0.2 map for BPD-06."
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "BPD 06 Metering, AMI and Field Service Orders v0.5",
+    "new": "BPD 06 Metering, AMI and Field Service Orders v0.6",
+    "note": "Control table File Name"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Control table Version Saved"
+   },
+   {
+    "unit": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7",
+    "note": "Placeholder row '[NNWW review comments incorporated]' renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R5C0P0",
+   "cells": [
+    "0.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.5",
+   "new": "Version 0.6"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, routing, statuses, priorities, approvals, alerts) ...",
+    "reason": "Revision history row for v0.2"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without a version. The section numbers in the rows (5.0.0H, 8.1, 5.0.0AH, 5.0.0QA) keep their numbers in the volumes, and the heading P86 names the volumes."
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 07 Water Quality, Backflow and Regulatory Cases v0.5.docx",
+  "kind": "docx",
+  "new_filename": "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx",
+  "edits": [
+   {
+    "unit": "P50",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03, CG-04 and CG-05",
+    "note": "Heading over the decisions table; its rows cite 4.3 (CG-03), 5.0.0H/5.0.0L/5.0.0LA/5.0.0JA/5.0.0Q/5.0.0E (CG-04) and 6.1 (CG-05)"
+   },
+   {
+    "unit": "P51",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-03, CG-04 and CG-05)",
+    "note": "Decisions span the three volumes"
+   },
+   {
+    "unit": "P51",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H",
+    "note": "5.0.0H / 5.0.0Q case types and build sheet are in CG-04"
+   },
+   {
+    "unit": "T16R6C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "5.0.0H case types in CG-04"
+   },
+   {
+    "unit": "T16R7C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "5.0.0L / 5.0.0LA service levels in CG-04"
+   },
+   {
+    "unit": "T16R8C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03",
+    "note": "4.3 E-mail in CG-03"
+   },
+   {
+    "unit": "T16R9C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04",
+    "note": "5.0.0JA business alerts in CG-04"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "v0.5",
+    "new": "v0.6",
+    "note": "File Name row"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Version Saved date"
+   },
+   {
+    "unit": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7",
+    "note": "Renumber placeholder row '[NNWW review comments incorporated]' because the new row takes 0.6 (same pattern as v0.4 -> v0.5)"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R5C0P0",
+   "cells": [
+    "0.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.5",
+   "new": "Version 0.6"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, ...)",
+    "reason": "Version-history row (v0.2)"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without version or section number; section numbers in the rows (5.0.0H, 5.0.0L, 5.0.0LA, 4.3, 5.0.0JA, 5.0.0Q, 6.1, 5.0.0E) keep their numbers in the volumes"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 08 Customer Communications and Self-Service v0.5.docx",
+  "kind": "docx",
+  "new_filename": "BPD 08 Customer Communications and Self-Service v0.6.docx",
+  "edits": [
+   {
+    "unit": "P60",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03, CG-04 and CG-08",
+    "note": "Heading over decisions (4.3, 4.8.2, letters D3/D7 in 4.5.2A: CG-03; G15 MiPortal request to case: CG-08) and case types (CG-04)"
+   },
+   {
+    "unit": "P61",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-03, CG-04 and CG-08)",
+    "note": "Decisions span these volumes"
+   },
+   {
+    "unit": "P61",
+    "old": "Configuration Guide 5.0.0H",
+    "new": "Configuration Guide CG-04 5.0.0H",
+    "note": "5.0.0H / 5.0.0Q in CG-04"
+   },
+   {
+    "unit": "T19R8C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03",
+    "note": "Letters D3 / D7 are developments; topic is 4.5.2A S/4HANA correspondence and the letter request (D3 / D7) in CG-03"
+   },
+   {
+    "unit": "T19R9C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03",
+    "note": "4.3 E-mail in CG-03"
+   },
+   {
+    "unit": "T19R10C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03",
+    "note": "4.8.2 Surveys in CG-03"
+   },
+   {
+    "unit": "T19R11C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-08",
+    "note": "Reference is Solution Design §6.0 (not a volume ID); topic is MiPortal / G15 integration; CG-08 lists 'MiPortal request to case (G15)'"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.5",
+    "new": "Version 0.6",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "v0.5",
+    "new": "v0.6",
+    "note": "File Name row"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Version Saved date"
+   },
+   {
+    "unit": "T3R6C0P0",
+    "old": "0.6",
+    "new": "0.7",
+    "note": "Renumber placeholder row '[NNWW review comments incorporated]' because the new row takes 0.6"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R5C0P0",
+   "cells": [
+    "0.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.5",
+   "new": "Version 0.6"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 (16 case types, ...)",
+    "reason": "Version-history row (v0.2)"
+   },
+   {
+    "unit": "T5R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without version or section number"
+   },
+   {
+    "unit": "T6R3C1P0",
+    "text": "Routing and service levels per the Configuration Guide.",
+    "reason": "Generic reference without version or section number; left unchanged"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/BPD Drafts/BPD 09 Agent Desktop, Channels and Contact Center v0.6.docx",
+  "kind": "docx",
+  "new_filename": "BPD 09 Agent Desktop, Channels and Contact Center v0.7.docx",
+  "edits": [
+   {
+    "unit": "P104",
+    "old": "Configuration Guide 2.4.2",
+    "new": "Configuration Guide CG-01 section 2.4.2",
+    "note": "2.4.2 Agent Desktop role settings (search, Create menu) is in CG-01"
+   },
+   {
+    "unit": "P115",
+    "old": "Configuration Guide 2.4.2",
+    "new": "Configuration Guide CG-01 section 2.4.2",
+    "note": "2.4.2 and fallback decision AD-D3 (PL_BACK_OFFICE) are in CG-01"
+   },
+   {
+    "unit": "P136",
+    "old": "Configuration Guide 4.2.4",
+    "new": "Configuration Guide CG-03 section 4.2.4",
+    "note": "4.2.4 In-person interactions in CG-03"
+   },
+   {
+    "unit": "P140",
+    "old": "Configuration Guide v1.6 sections",
+    "new": "Configuration Guide CG-03 sections",
+    "note": "4.2.0, 4.2.1, 4.2.2, 4.2.4, 4.2.5 and 4.10 are all in CG-03 with the same numbers"
+   },
+   {
+    "unit": "P153",
+    "old": "Configuration Guide v1.6",
+    "new": "Configuration Guide CG-03, CG-04 and CG-09",
+    "note": "Decisions table cites 4.x (CG-03), 5.0.0J / 5.0.0JA (CG-04) and 10.12.1 (CG-09)"
+   },
+   {
+    "unit": "P154",
+    "old": "Configuration Guide v1.6",
+    "new": "Configuration Guide (volumes CG-03, CG-04 and CG-09)",
+    "note": "Decisions span these volumes"
+   },
+   {
+    "unit": "T37R20C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-03",
+    "note": "D8 is a development; topic CTI (4.2.0 phone calls, D8 connector review point) is in CG-03"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P9",
+    "old": "Version 0.6",
+    "new": "Version 0.7",
+    "note": "Title page version"
+   },
+   {
+    "unit": "T0R0C1P0",
+    "old": "v0.6",
+    "new": "v0.7",
+    "note": "File Name row"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Version Saved date"
+   },
+   {
+    "unit": "T3R7C0P0",
+    "old": "0.7",
+    "new": "0.8",
+    "note": "Renumber placeholder row '[NNWW review comments incorporated]' because the new row takes 0.7"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T3R6C0P0",
+   "cells": [
+    "0.7",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "Version 0.6",
+   "new": "Version 0.7"
+  },
+  "skipped": [
+   {
+    "unit": "T3R2C1P0",
+    "text": "Aligned with Configuration Guide v1.4 and the development master list (inside BPD-03 v0.2)",
+    "reason": "Version-history row (v0.2)"
+   },
+   {
+    "unit": "T3R3C1P0",
+    "text": "... Configuration Guide v1.6; Agent Desktop front-office activities ...",
+    "reason": "Version-history row (v0.3)"
+   },
+   {
+    "unit": "T15R0C1P0",
+    "text": "Decision (Configuration Guide section)",
+    "reason": "Column header without version or section number; row section numbers keep their numbers in the volumes"
+   },
+   {
+    "unit": "T7R5C2P0",
+    "text": "NNWW: remove Installed Bases (Configuration Guide)",
+    "reason": "Generic reference without version or section number; left unchanged"
+   },
+   {
+    "unit": "P79",
+    "text": "the D8 design and the CTI configuration guide",
+    "reason": "Reference to a different document (CTI configuration guide), not the Configuration Guide"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Catalogue_v2.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_BPD_Catalogue_v2.5.docx",
+  "edits": [
+   {
+    "unit": "T0R8C1P0",
+    "old": "Configuration Guide v1.8",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)",
+    "note": "'Basis' sources list with document versions; whole-guide reference"
+   },
+   {
+    "unit": "T29R3C1P0",
+    "old": "Configuration Guide v1.5",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0; index in CG-00)",
+    "note": "Document list (SDD-02) with versions; whole-guide reference"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "v2.4",
+    "new": "v2.5",
+    "note": "Control table 'Document' row: NNWW SCv2 BPD Catalogue v2.4 – final for approval"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R1C0P0",
+   "cells": [
+    "Change in v2.5",
+    "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed"
+   ]
+  },
+  "footer": {
+   "old": "v2.4",
+   "new": "v2.5"
+  },
+  "skipped": [
+   {
+    "unit": "T0R2C1P0",
+    "text": "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 ...",
+    "reason": "'Change in v2.4' history row (dated record of a past change)"
+   },
+   {
+    "unit": "P8",
+    "text": "the D8 design and the CTI configuration guide",
+    "reason": "Reference to a different document (CTI configuration guide)"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.6.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.7.docx",
+  "edits": [
+   {
+    "unit": "P86",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7",
+    "note": "CG-03 4.7 Data Administration – attachments, MIME types and audit logs holds ZLEG (legal document, bankruptcy / estate, restricted access) and the ZDTH/ZBNK -> ZLEG mapping"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "v1.6 – 20 December 2026",
+    "new": "v1.7 – 20 December 2026",
+    "note": "Control table Version / date"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R2C0P0",
+   "cells": [
+    "Change in v1.7",
+    "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.6",
+   "new": "v1.7"
+  },
+  "skipped": [
+   {
+    "unit": "T0R3C1P0",
+    "text": "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8 ...",
+    "reason": "Change in v1.6 history row"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Conversion_Technical_Design_v1.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Conversion_Technical_Design_v1.5.docx",
+  "edits": [
+   {
+    "unit": "T1R3C0P0",
+    "old": "CG v1.4",
+    "new": "CG-04 v1.1",
+    "note": "Reference table (Reference | Document) gives versions; case types, statuses, priorities, routing and business alerts (5.0.0H/N/P/M/J, alert catalogue A01–A12) are in CG-04 Case Management v1.1"
+   },
+   {
+    "unit": "T1R3C1P0",
+    "old": "Configuration Guide (BPD",
+    "new": "Configuration Guide CG-04 Case Management (BPD",
+    "note": "Names the volume in the Document column"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R6C0P0",
+    "old": "1.5",
+    "new": "1.6",
+    "note": "Renumber the [Approved] placeholder row, which carries the next number"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R5C0P0",
+   "cells": [
+    "1.5",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "v1.4",
+   "new": "v1.5"
+  },
+  "skipped": [
+   {
+    "unit": "T0R4C1P0",
+    "text": "Attachment codes aligned with Configuration Guide v2.1 section 4.7 and BPD-01 v0.8 ...",
+    "reason": "Version 1.3 history row"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Design_v1.5.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Data_Migration_Design_v1.6.docx",
+  "edits": [
+   {
+    "unit": "P16",
+    "old": "Configuration Guide v1.4 decisions",
+    "new": "Configuration Guide decisions (volumes CG-00 to CG-09; index in CG-00)",
+    "note": "BPD decisions across many areas (number ranges, party roles, attachments, alerts, routing, case types, DQM, service orders), so the whole-guide form is used"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "Configuration Guide v1.4 (BPD decisions)",
+    "new": "Configuration Guide volumes CG-02 v1.0, CG-03 v1.0 and CG-04 v1.1 (BPD decisions)",
+    "note": "Basis list gives versions. Landlord / authorised-party relationship types in CG-02; note type ZMIG (4.4), attachment type ZLEG (4.7) and Business Alerts settings in CG-03; case types, statuses, priorities, routing, party roles Z01–Z04 and alert catalogue in CG-04"
+   },
+   {
+    "unit": "T1R12C6P0",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7",
+    "note": "Attachment types section 4.7 (ZLEG) is in CG-03"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Design v1.5 –",
+    "new": "Design v1.6 –",
+    "note": "Control table Document row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R3C0P0",
+   "cells": [
+    "Change in v1.6",
+    "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.5",
+   "new": "v1.6"
+  },
+  "skipped": [
+   {
+    "unit": "T0R4C1P0",
+    "text": "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 ...",
+    "reason": "Change in v1.5 history row"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Run_Sheet_v1.5.xlsx",
+  "kind": "xlsx",
+  "new_filename": "NNWW_SCv2_Data_Migration_Run_Sheet_v1.6.xlsx",
+  "edits": [
+   {
+    "unit": "Run Sheet!D9",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide CG-04)",
+    "note": "Follows the clause about case types, status schemas, priorities and routing rule tables, which are in CG-04 (5.0.0H, 5.0.0N, 5.0.0P, 5.0.0M)"
+   },
+   {
+    "unit": "Run Sheet!D9",
+    "old": "attachment types ZDTH / ZBNK",
+    "new": "attachment type ZLEG",
+    "note": "attachment codes aligned with Configuration Guide v2.1 §4.7 / CG-03"
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "set_cell",
+   "cell": "Run Sheet!A2",
+   "value": "Built from the Data Migration Step-by-Step Guide v1.5 (18 December 2026). Run Sheet v1.6 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). The link-type note in D9 uses the legal-document attachment type ZLEG (replaces ZDTH / ZBNK). One copy of this sheet per run: right-click the tab › Move or Copy › Create a copy.",
+   "style_from": "Run Sheet!A2"
+  },
+  "footer": null,
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Data Migration/NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.8.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.9.docx",
+  "edits": [
+   {
+    "unit": "P16",
+    "old": "Configuration Guide v1.4 decisions",
+    "new": "Configuration Guide decisions (volumes CG-00 to CG-09; index in CG-00)",
+    "note": "BPD decisions across many areas (table 1A), so the whole-guide form is used"
+   },
+   {
+    "unit": "T0R3C1P0",
+    "old": "Configuration Guide v1.4 (BPD decisions)",
+    "new": "Configuration Guide volumes CG-02 v1.0, CG-03 v1.0 and CG-04 v1.1 (BPD decisions)",
+    "note": "Basis list gives versions. Relationship types in CG-02; notes (4.4) and attachments (4.7) in CG-03; case types, statuses, priorities, routing, party roles Z01/Z02 and alerts in CG-04"
+   },
+   {
+    "unit": "T3R4C2P0",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide CG-04)",
+    "note": "Follows the clause about case types, status schemas, priorities and routing rule tables (CG-04)"
+   },
+   {
+    "unit": "T8R12C2P0",
+    "old": "Configuration Guide v2.1 section 4.7",
+    "new": "Configuration Guide CG-03 section 4.7",
+    "note": "Attachment types section 4.7 (ZLEG) is in CG-03"
+   },
+   {
+    "unit": "T9R3C2P0",
+    "old": "Configuration Guide §4.4",
+    "new": "Configuration Guide CG-03 §4.4",
+    "note": "Points to the single guide without a volume. Note type assignment rules (4.4 / 4.4.1, incl. ZRES) are in CG-03"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Guide v1.8 (20",
+    "new": "Guide v1.9 (20",
+    "note": "Control table Document row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R4C0P0",
+   "cells": [
+    "Change in v1.9",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.8",
+   "new": "v1.9"
+  },
+  "skipped": [
+   {
+    "unit": "T0R6C1P0",
+    "text": "20 December 2026: attachment codes aligned with Configuration Guide v2.1 section 4.7 ...",
+    "reason": "Change in v1.7 history row"
+   },
+   {
+    "unit": "T0R10C1P0",
+    "text": "Aligned with the latest BPD details (Data Migration Design v1.2, Configuration Guide v1.4) ...",
+    "reason": "Change in v1.3 history row"
+   },
+   {
+    "unit": "T0R11C1P0",
+    "text": "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4) ...",
+    "reason": "Change in v1.2 history row"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Plan_v1.6.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Cutover_Plan_v1.7.docx",
+  "edits": [
+   {
+    "unit": "P47",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05",
+    "note": "Rules and autoflows (case management, CG-04 5.0.0E autoflow) and validation rules / custom logic not transported (CG-05 6.1)"
+   },
+   {
+    "unit": "T2R1C1P0",
+    "old": "Configuration Guide v1.4 (42 decisions across BPD-01 to BPD-08)",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0; 42 decisions across BPD-01 to BPD-08, BPD map in CG-00 section 0.2)",
+    "note": "Basis / Version table: a sources list with versions, so the volume versions are given; BPD decisions span all volumes; CG-00 0.2 is 'Which volumes each BPD uses'"
+   },
+   {
+    "unit": "T7R3C2P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05",
+    "note": "Rules, autoflows (CG-04) and validations (CG-05 6.1 custom logic, not transported) re-keyed"
+   },
+   {
+    "unit": "T7R5C2P0",
+    "old": "(42 decisions, Configuration Guide v1.4)",
+    "new": "(42 decisions, Configuration Guide volumes CG-00 to CG-09; index in CG-00)",
+    "note": "BPD decisions across many areas (case types, routing, service levels, alerts, channels, approvals, surveys, Sentryx links), so the whole-guide form is used"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T6R1C2P0",
+    "old": "Cutover plan v1.6 approved",
+    "new": "Cutover plan v1.7 approved",
+    "note": "Runbook task in this plan that names the plan's own current version"
+   },
+   {
+    "unit": "T0R8C0P0",
+    "old": "1.7",
+    "new": "1.8",
+    "note": "Placeholder row '[Timings from mock 3]' carried the next number; renumbered"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R7C0P0",
+   "cells": [
+    "1.7",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "v1.6  |  18 December 2026",
+   "new": "v1.7  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R4C1P0",
+    "text": "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4)",
+    "reason": "Version-history row (v1.3)"
+   },
+   {
+    "unit": "T0R5C1P0",
+    "text": "BPD readiness per BPD (section 5A – case types, 42 Configuration Guide v1.4 decisions, ...)",
+    "reason": "Version-history row (v1.4)"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.3.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Cutover_Rehearsal_Checklist_v1.4.docx",
+  "edits": [
+   {
+    "unit": "P6",
+    "old": "Configuration Guide v1.4 (BPD decisions)",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0; BPD decisions, BPD map in CG-00 section 0.2)",
+    "note": "Sources sentence giving document versions; BPD decisions span all volumes"
+   },
+   {
+    "unit": "T3R3C2P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05",
+    "note": "Rules, autoflows (CG-04) and validations (CG-05 6.1 custom logic, not transported)"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P3",
+    "old": "v1.3  |  18 December 2026",
+    "new": "v1.4  |  20 December 2026",
+    "note": "Title-block line giving the document version and date"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R4C0P0",
+   "cells": [
+    "1.4",
+    "20 December 2026",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "Nammiai Solution Team"
+   ]
+  },
+  "footer": {
+   "old": "v1.3  |  18 December 2026",
+   "new": "v1.4  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R2C2P0",
+    "text": "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4)",
+    "reason": "Version-history row (v1.1)"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.3.xlsx",
+  "kind": "xlsx",
+  "new_filename": "NNWW_SCv2_Cutover_Rehearsal_Workbook_v1.4.xlsx",
+  "edits": [
+   {
+    "unit": "M2 checklist!C5",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05",
+    "note": "Rules, autoflows (CG-04) and validations (CG-05 6.1 custom logic, not transported)"
+   },
+   {
+    "unit": "M3 checklist!C5",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05",
+    "note": "Same check as M2 checklist!C5"
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "set_cell",
+   "cell": "Rehearsal plan!A7",
+   "value": "Version 1.4 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+   "style_from": "Rehearsal plan!A5"
+  },
+  "footer": null,
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Runbook_v1.8.xlsx",
+  "kind": "xlsx",
+  "new_filename": "NNWW_SCv2_Cutover_Runbook_v1.9.xlsx",
+  "edits": [
+   {
+    "unit": "Start!A6",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09",
+    "note": "BPD readiness and smoke tests rest on the BPD decisions across the whole guide"
+   },
+   {
+    "unit": "Runbook!F17",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide CG-04 and CG-05",
+    "note": "Rules, autoflows (CG-04) and validations (CG-05 6.1 custom logic, not transported)"
+   },
+   {
+    "unit": "Runbook!F19",
+    "old": "(42 decisions, Configuration Guide v1.4)",
+    "new": "(42 decisions, Configuration Guide volumes CG-00 to CG-09; index in CG-00)",
+    "note": "BPD decisions across many areas; whole-guide form"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "Start!A1",
+    "old": "NNWW SCv2 – Cutover Runbook v1.8",
+    "new": "NNWW SCv2 – Cutover Runbook v1.9",
+    "note": "Title cell"
+   }
+  ],
+  "change_record": {
+   "mode": "set_cell",
+   "cell": "Start!A10",
+   "value": "Version 1.9 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+   "style_from": "Start!A9"
+  },
+  "footer": null,
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Test_Strategy_v1.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Test_Strategy_v1.5.docx",
+  "edits": [
+   {
+    "unit": "P9",
+    "old": "every Configuration Guide v1.4 decision",
+    "new": "every Configuration Guide decision (volumes CG-00 to CG-09; index in CG-00)",
+    "note": "Decisions of all signed BPDs span the whole guide"
+   },
+   {
+    "unit": "P21",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide volumes CG-00 to CG-09)",
+    "note": "Heading 4.1 Decision coverage; whole guide, short form for a heading"
+   },
+   {
+    "unit": "T0R5C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)",
+    "note": "Basis row lists document versions"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "NNWW SCv2 Test Strategy v1.4",
+    "new": "NNWW SCv2 Test Strategy v1.5",
+    "note": "Control table 'Document' row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R1C0P0",
+   "cells": [
+    "Change in v1.5",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.4  |  18 December 2026",
+   "new": "v1.5  |  20 December 2026"
+  },
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_End_User_Training_Plan_v1.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_End_User_Training_Plan_v1.5.docx",
+  "edits": [
+   {
+    "unit": "T1R6C1P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)",
+    "note": "Sources row lists document versions"
+   },
+   {
+    "unit": "T21R6C1P0",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide CG-03, CG-04 and CG-06)",
+    "note": "Case types, categories, routing rules, service levels: CG-04; knowledge articles: CG-03 (4.11); code lists: CG-06 (7.3)"
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R5C0P0",
+   "cells": [
+    "1.5",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "v1.4  |  18 December 2026",
+   "new": "v1.5  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R3C1P0",
+    "text": "Curriculum on the latest BPD details: Configuration Guide v1.4 decisions and case types per module, ...",
+    "reason": "Version-history row (v1.2)"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Training_Tracker_v1.3.xlsx",
+  "kind": "xlsx",
+  "new_filename": "NNWW_SCv2_Training_Tracker_v1.4.xlsx",
+  "edits": [
+   {
+    "unit": "Curriculum!I16",
+    "old": "(Configuration Guide v1.4)",
+    "new": "(Configuration Guide CG-03, CG-04 and CG-06)",
+    "note": "Same as the Training Plan M14 text: case types, routing, service levels CG-04; knowledge CG-03; code lists CG-06"
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "set_cell",
+   "cell": "Start!A1",
+   "value": "NNWW SCv2 – End-User Training Tracker v1.4 (20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 – the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes; nothing else changed. 18 December 2026: MiPortal replaces SEW – MiPortal support added to M02, M07, M11, M12, M14 and M15; curriculum on the latest BPD details)",
+   "style_from": "Start!A1"
+  },
+  "footer": null,
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.3.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Solution_Design_Processes_Developments_Integration_v2.4.docx",
+  "edits": [
+   {
+    "unit": "P66",
+    "old": "(Configuration Guide 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0JA)",
+    "note": "5.0.0JA Business alerts – placement, catalogue and governance is in CG-04 (P148)"
+   },
+   {
+    "unit": "T0R15C1P0",
+    "old": "Configuration Guide v2.0;",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0);",
+    "note": "Companion-documents list with versions; whole guide. Volume versions confirmed from the volume file names"
+   },
+   {
+    "unit": "T11R5C3P0",
+    "old": "(Configuration Guide 5.0.0D, 5.0.0QA)",
+    "new": "(Configuration Guide CG-04 5.0.0D, 5.0.0QA)",
+    "note": "5.0.0D Worked example – approvals and 5.0.0QA Case types are in CG-04"
+   },
+   {
+    "unit": "T18R3C2P0",
+    "old": "(Configuration Guide 5.0.0J / 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0J / 5.0.0JA)",
+    "note": "5.0.0J / 5.0.0JA business alerts are in CG-04"
+   },
+   {
+    "unit": "T18R11C2P0",
+    "old": "(Configuration Guide 8.1, 5.0.0AH)",
+    "new": "(Configuration Guide CG-07 8.1, CG-04 5.0.0AH)",
+    "note": "8.1 SCv2 service order configuration is in CG-07; 5.0.0AH Worked example – service orders is in CG-04"
+   },
+   {
+    "unit": "T18R17C2P0",
+    "old": "Configuration Guide uses",
+    "new": "Configuration Guide CG-04 uses",
+    "note": "Case approval step 5.0.0D / 5.0.0QA in CG-04"
+   },
+   {
+    "unit": "T18R19C2P0",
+    "old": "(Configuration Guide 6)",
+    "new": "(Configuration Guide CG-05, chapter 6)",
+    "note": "Chapter 6 Extensibility Configuration is CG-05"
+   },
+   {
+    "unit": "T18R20C2P0",
+    "old": "(Configuration Guide 6.1)",
+    "new": "(Configuration Guide CG-05, 6.1)",
+    "note": "6.1 Worked example – extensibility is in CG-05"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R2C1P0",
+    "old": "v2.3 – 20 December 2026",
+    "new": "v2.4 – 20 December 2026",
+    "note": "Control table Version / date row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R2C0P0",
+   "cells": [
+    "Change in v2.4",
+    "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v2.3",
+   "new": "v2.4"
+  },
+  "skipped": [
+   {
+    "unit": "T0R7C1P0",
+    "text": "Change in v1.5 row: 'Companions: Integration Register v1.2, Configuration Guide v1.5, Development Register v1.2.'",
+    "reason": "Version-history row"
+   },
+   {
+    "unit": "T0R10C1P0",
+    "text": "Change in v1.2 row: 'Aligned on 11 December 2026 with ... Configuration Guide v1.4 (16 case types ...)' and '(Configuration Guide 5.0.0JA)'",
+    "reason": "Version-history row / dated past statement"
+   },
+   {
+    "unit": "P63",
+    "text": "'... in the D8 design and the CTI configuration guide.'",
+    "reason": "Refers to the separate CTI Phone Integration Setup Guide, not the Configuration Guide"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Register_v1.7.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Development_Register_v1.8.docx",
+  "edits": [
+   {
+    "unit": "P6",
+    "old": "(Configuration Guide v1.6)",
+    "new": "(Configuration Guide volumes CG-00 to CG-09; index in CG-00)",
+    "note": "Whole-guide reference (everything that is configuration)"
+   },
+   {
+    "unit": "T2R0C2P0",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-00 to CG-09; index in CG-00)",
+    "note": "Column header; column cites 4.x (CG-03), 5.0.0x (CG-04), 6 (CG-05), 7 (CG-06), 2.x (CG-01)"
+   },
+   {
+    "unit": "T2R14C2P0",
+    "old": "(Configuration Guide v1.5)",
+    "new": "(Configuration Guide CG-03)",
+    "note": "4.2.2 SMS is in CG-03"
+   },
+   {
+    "unit": "T2R15C2P0",
+    "old": "(Configuration Guide v1.5)",
+    "new": "(Configuration Guide CG-03)",
+    "note": "4.2.5 Automatic interaction from case (SC-I08) is in CG-03"
+   },
+   {
+    "unit": "T3R15C1P0",
+    "old": "Configuration Guide v2.0, 2.4.2",
+    "new": "Configuration Guide CG-01, 2.4.2",
+    "note": "2.4.2 Agent Desktop role settings is in CG-01; Interaction Log fields ZIL_IDCHK / ZIL_OUTCOME are in its table T16"
+   },
+   {
+    "unit": "T4R3C2P0",
+    "old": "(Configuration Guide 5.0.0J / 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0J / 5.0.0JA)",
+    "note": "Business alerts in CG-04"
+   },
+   {
+    "unit": "T4R11C2P0",
+    "old": "(Configuration Guide 8.1, 5.0.0AH)",
+    "new": "(Configuration Guide CG-07 8.1, CG-04 5.0.0AH)",
+    "note": "8.1 in CG-07, 5.0.0AH in CG-04"
+   },
+   {
+    "unit": "T4R16C2P0",
+    "old": "Configuration Guide uses",
+    "new": "Configuration Guide CG-04 uses",
+    "note": "Approval step 5.0.0D / 5.0.0QA in CG-04"
+   },
+   {
+    "unit": "T4R18C2P0",
+    "old": "(Configuration Guide 6)",
+    "new": "(Configuration Guide CG-05, chapter 6)",
+    "note": "Chapter 6 Extensibility is CG-05"
+   },
+   {
+    "unit": "T4R19C2P0",
+    "old": "(Configuration Guide 6.1)",
+    "new": "(Configuration Guide CG-05, 6.1)",
+    "note": "6.1 in CG-05"
+   },
+   {
+    "unit": "T4R27C2P0",
+    "old": "Configuration Guide v2.0, 2.4.2 steps",
+    "new": "Configuration Guide CG-01, 2.4.2 steps",
+    "note": "Steps 16–18 (ZIL_IDCHK / ZIL_OUTCOME, extension fields) are in CG-01 2.4.2 (T16R16/T16R17)"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Development Register v1.7",
+    "new": "Development Register v1.8",
+    "note": "Control table Document row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R1C0P0",
+   "cells": [
+    "Change in v1.8",
+    "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.7",
+   "new": "v1.8"
+  },
+  "skipped": [
+   {
+    "unit": "T0R3C1P0",
+    "text": "Change in v1.6 row: '(Configuration Guide v2.0, 2.4.2 steps 16–18)'",
+    "reason": "Version-history row"
+   },
+   {
+    "unit": "T0R7C1P0",
+    "text": "Change in v1.2 row: '(Integration Register v1.2, Configuration Guide v1.5)'",
+    "reason": "Version-history row"
+   },
+   {
+    "unit": "T0R8C1P0",
+    "text": "Basis: 'Aligned on 11 December 2026 with ... Configuration Guide v1.4 (16 case types and configuration decisions)'",
+    "reason": "Dated statement of a past alignment"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Development_Build_Tracker_v1.7.xlsx",
+  "kind": "xlsx",
+  "new_filename": "NNWW_SCv2_Development_Build_Tracker_v1.8.xlsx",
+  "edits": [
+   {
+    "unit": "Register!H1",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide (volumes CG-00 to CG-09; index in CG-00)",
+    "note": "Column header; column cites sections across several volumes"
+   },
+   {
+    "unit": "Register!H15",
+    "old": "(Configuration Guide v1.5)",
+    "new": "(Configuration Guide CG-03)",
+    "note": "4.2.2 SMS in CG-03"
+   },
+   {
+    "unit": "Register!H16",
+    "old": "(Configuration Guide v1.5)",
+    "new": "(Configuration Guide CG-03)",
+    "note": "4.2.5 in CG-03"
+   },
+   {
+    "unit": "Earlier IDs!C4",
+    "old": "(Configuration Guide 5.0.0J / 5.0.0JA)",
+    "new": "(Configuration Guide CG-04 5.0.0J / 5.0.0JA)",
+    "note": "Business alerts in CG-04"
+   },
+   {
+    "unit": "Earlier IDs!C12",
+    "old": "(Configuration Guide 8.1, 5.0.0AH)",
+    "new": "(Configuration Guide CG-07 8.1, CG-04 5.0.0AH)",
+    "note": "8.1 in CG-07, 5.0.0AH in CG-04"
+   },
+   {
+    "unit": "Earlier IDs!C17",
+    "old": "Configuration Guide uses",
+    "new": "Configuration Guide CG-04 uses",
+    "note": "Approval step in CG-04"
+   },
+   {
+    "unit": "Earlier IDs!C19",
+    "old": "(Configuration Guide 6)",
+    "new": "(Configuration Guide CG-05, chapter 6)",
+    "note": "Extensibility chapter 6 is CG-05"
+   },
+   {
+    "unit": "Earlier IDs!C20",
+    "old": "(Configuration Guide 6.1)",
+    "new": "(Configuration Guide CG-05, 6.1)",
+    "note": "6.1 in CG-05"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "Superseded docs!B5",
+    "old": "Development Build Tracker v1.7",
+    "new": "Development Build Tracker v1.8",
+    "note": "The tracker's only self-version (v1.3 in v1.6, raised to v1.7 in the last version – confirmed by diffing v1.6 and v1.7)"
+   }
+  ],
+  "change_record": {
+   "mode": "set_cell"
+  },
+  "footer": null,
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Security_Roles_Design_v1.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Security_Roles_Design_v1.5.docx",
+  "edits": [
+   {
+    "unit": "P21",
+    "old": "From Configuration Guide v1.4 §5.0.0QA",
+    "new": "From Configuration Guide CG-04 §5.0.0QA",
+    "note": "5.0.0QA case types and 5.0.0SA business units are both in CG-04"
+   },
+   {
+    "unit": "P24",
+    "old": "Proposal from Configuration Guide v1.4 §5.0.0D",
+    "new": "Proposal from Configuration Guide CG-04 §5.0.0D",
+    "note": "5.0.0D approvals in CG-04"
+   },
+   {
+    "unit": "P36",
+    "old": "(Configuration Guide v2.1 section 4.7)",
+    "new": "(Configuration Guide CG-03 section 4.7)",
+    "note": "4.7 Data Administration – attachments (ZLEG, P173 / T86) is in CG-03"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "Configuration Guide v1.4 (BPD decisions, §2.4 roles)",
+    "new": "Configuration Guide volumes CG-01 v1.0, CG-03 v1.0 and CG-04 v1.1 (BPD decisions, §2.4 roles)",
+    "note": "Basis list with versions; §2.4 roles in CG-01, attachments 4.7 in CG-03, case decisions in CG-04"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Identity Design v1.4",
+    "new": "Identity Design v1.5",
+    "note": "Control table Document row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R5C0P0",
+   "cells": [
+    "Change in v1.5",
+    "20 December 2026: Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.4",
+   "new": "v1.5"
+  },
+  "skipped": [
+   {
+    "unit": "T0R5C1P0",
+    "text": "Change in v1.4 row: 'attachment codes aligned with Configuration Guide v2.1 section 4.7 ...'",
+    "reason": "Version-history row"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Integration_Design_v1.3.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Integration_Design_v1.4.docx",
+  "edits": [
+   {
+    "unit": "T0R5C1P0",
+    "old": "Configuration Guide v1.4,",
+    "new": "Configuration Guide volumes CG-03 v1.0, CG-04 v1.1, CG-06 v1.0 and CG-08 v1.0,",
+    "note": "'Based on' list with versions; CG-03 added because the body cites it (letter request 4.5.2A, CTI 4.2); CG-04 case types (ZBPM), CG-06 utilities add-on, CG-08 integration"
+   },
+   {
+    "unit": "T11R1C1P0",
+    "old": "in the Configuration Guide,",
+    "new": "in the Configuration Guide CG-04,",
+    "note": "ZBPM case type (T2R16 in CG-04) and its categories are case management"
+   },
+   {
+    "unit": "T11R19C1P0",
+    "old": "the Configuration Guide a custom service",
+    "new": "the Configuration Guide CG-03 (4.5.2A) a custom service",
+    "note": "'Request Letter' custom service is in CG-03 4.5.2A (T65R3 / T70R4)"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "v1.3 – 18 December 2026",
+    "new": "v1.4 – 20 December 2026",
+    "note": "Control table Version / date row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R1C0P0",
+   "cells": [
+    "Change in v1.4",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.3  |  18 December 2026",
+   "new": "v1.4  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "P13/P21/P22/P24/P48/T1R7C0P0/T0R6C1P0",
+    "text": "'(v1.3)' / 'In v1.3' / 'Changes in v1.3' labels in the body",
+    "reason": "Labels of the version that introduced the content, not the current document version"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_CTI_Phone_Integration_Setup_Guide_v1.0.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_CTI_Phone_Integration_Setup_Guide_v1.1.docx",
+  "edits": [
+   {
+    "unit": "P47",
+    "old": "layout of the Configuration Guide v1.4.",
+    "new": "layout of the Configuration Guide CG-03, section 4.2.",
+    "note": "IVR call attached data layout (ANI, CustomerID, Custom_1 contract account, Custom_2 intent, Custom_3 auth flag) is in CG-03 4.2 (T2R4, T137R5)"
+   },
+   {
+    "unit": "P69",
+    "old": "Configuration Guide v1.4,",
+    "new": "Configuration Guide volume CG-03 v1.0,",
+    "note": "Project documents list with versions"
+   },
+   {
+    "unit": "T8R9C1P0",
+    "old": "Configuration Guide v1.4, section 4.2.",
+    "new": "Configuration Guide CG-03, section 4.2.",
+    "note": "Call results (Settings > Phone Calls > Call Results, 7 call results) are in CG-03 4.2"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P3",
+    "old": "Version 1.0  |  17 December 2026",
+    "new": "Version 1.1  |  20 December 2026",
+    "note": "Title line version and date"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "fallback_anchor": "P3",
+   "fallback_text": "Change in v1.1 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+   "style_from": "P9"
+  },
+  "footer": {
+   "old": "Version 1.0  |  17 December 2026",
+   "new": "Version 1.1  |  20 December 2026"
+  },
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Case_Management_and_Extensibility_Design_v1.3.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Case_Management_and_Extensibility_Design_v1.4.docx",
+  "edits": [],
+  "version_ops": [
+   {
+    "unit": "T0R2C1P0",
+    "old": "v1.3 – 18 December 2026",
+    "new": "v1.4 – 20 December 2026",
+    "note": "Control table Version / date row (only if a new version is made)"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R2C0P0",
+   "cells": [
+    "Change in v1.4",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.3  |  18 December 2026",
+   "new": "v1.4  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R4C1P0",
+    "text": "Change in v1.2 row: '... Case types, service levels and priorities per Configuration Guide v1.4'",
+    "reason": "Version-history row; the only Configuration Guide mention in the document"
+   }
+  ],
+  "no_live_refs": true
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Component_Scope_and_Rationale_v1.1.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Component_Scope_and_Rationale_v1.2.docx",
+  "edits": [
+   {
+    "unit": "P96",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-00 to CG-09 (index in CG-00 v1.1)",
+    "note": "Sources list with versions; the document covers all components, so the whole-guide form is used."
+   },
+   {
+    "unit": "P100",
+    "old": "in the Configuration Guide still lists Service Orders as a decision, while its detailed chapter",
+    "new": "in Configuration Guide CG-00 (section 13.0) still lists Service Orders as a decision, while the detailed chapter in CG-07",
+    "note": "Verified: CG-00 13.0 settings card 'Service Order' has Applicability 'Decision' (T14R51C1); chapter 8 Service Orders is in CG-07. The statement stays true."
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "P3",
+   "cells": [
+    "Change in v1.2 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ],
+   "style_from": "P4"
+  },
+  "footer": {
+   "old": "v1.1  |  18 December 2026",
+   "new": "v1.2  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "P4",
+    "text": "Change in v1.1 (18 December 2026): Address validation confirmed ...",
+    "reason": "Change record paragraph (history); no Configuration Guide reference."
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Functional_Scope_by_Model_v1.2.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Functional_Scope_by_Model_v1.3.docx",
+  "edits": [],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Functional Scope by Model v1.1",
+    "new": "Functional Scope by Model v1.3",
+    "note": "Document row is stale (says v1.1 although the file is v1.2). Set it to the new version only if a new version is made."
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T1R3C0P0",
+   "cells": [
+    "v1.3",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.2  |  11 December 2026",
+   "new": "v1.3  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T1R2C1P0",
+    "text": "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4)",
+    "reason": "Version-history row (v1.2 change); records what was done at that time."
+   }
+  ],
+  "no_live_refs": true
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.0.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_NSI_Process_Mapping_and_FRICEW_v1.1.docx",
+  "edits": [],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "FRICE-W v1.0",
+    "new": "FRICE-W v1.1",
+    "note": "Document row"
+   },
+   {
+    "unit": "T0R2C1P0",
+    "old": "v1.0 – 18 December 2026",
+    "new": "v1.1 – 20 December 2026",
+    "note": "Version / date row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R2C0P0",
+   "cells": [
+    "Change in v1.1",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.0  |  18 December 2026",
+   "new": "v1.1  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R5C1P0",
+    "text": "Updated with this document: BPD-10 ... v0.2, Solution Design v2.2, Configuration Guide v1.9, Development Register v1.5, Integration Register v1.4",
+    "reason": "Records which document versions were updated together with v1.0 (past event). The volumes were not updated with this document."
+   }
+  ],
+  "no_live_refs": true
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Portal_Contract_Requests_with_Case_Management_Design_v1.1.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Portal_Contract_Requests_with_Case_Management_Design_v1.2.docx",
+  "edits": [
+   {
+    "unit": "P85",
+    "old": "Configuration Guide v1.4",
+    "new": "Configuration Guide volumes CG-04 v1.1, CG-06 v1.0 and CG-08 v1.0",
+    "note": "Sources list with versions. Verified with CG-00 0.2 (T2R2): BPD-02 main volume CG-06 (move guides), CG-04 (case type ZMOV, autoflow), CG-08 9.3 (G15 MiPortal request to case)."
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Draft v1.1 (18 December 2026)",
+    "new": "Draft v1.2 (20 December 2026)",
+    "note": "Status row in control table"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T1R2C0P0",
+   "cells": [
+    "1.2",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "v1.1 draft",
+   "new": "v1.2 draft"
+  },
+  "skipped": [
+   {
+    "unit": "P9",
+    "text": "Version 1.1. On 18 December 2026 NNWW decided to decommission the SEW portal ...",
+    "reason": "Dated statement of the v1.1 change; not a Configuration Guide reference."
+   },
+   {
+    "unit": "T0R3C1P0",
+    "text": "from v1.1 also 2.1 complaints ...",
+    "reason": "States scope added in v1.1 (history); not a Configuration Guide reference."
+   },
+   {
+    "unit": "T3R4C0P0",
+    "text": "From v1.1 also service requests, complaints ...",
+    "reason": "States scope added in v1.1 (history); not a Configuration Guide reference."
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Project_Plan_v1.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Project_Plan_v1.5.docx",
+  "edits": [],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "Project Plan v1.4",
+    "new": "Project Plan v1.5",
+    "note": "Document row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R1C0P0",
+   "cells": [
+    "Change in v1.5",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ]
+  },
+  "footer": {
+   "old": "v1.4  |  18 December 2026",
+   "new": "v1.5  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R4C1P0",
+    "text": "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4)",
+    "reason": "'Change in v1.2' history row."
+   },
+   {
+    "unit": "T15R9C0P0",
+    "text": "Configuration design CDD-01 … CDD-09, Configuration Guide",
+    "reason": "SOW deliverable name, with no version or section number; not an old-version reference."
+   }
+  ],
+  "no_live_refs": true
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Sprint_Plan_v1.4.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Sprint_Plan_v1.5.docx",
+  "edits": [],
+  "version_ops": [],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R5C0P0",
+   "cells": [
+    "1.5",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "20 December 2026",
+    "Nammiai"
+   ]
+  },
+  "footer": {
+   "old": "v1.4  |  18 December 2026",
+   "new": "v1.5  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R3C1P0",
+    "text": "Development references restated on the master list D1–D9, G10–G12 (Development Register v1.0, Configuration Guide v1.4)",
+    "reason": "Version-history row 1.2."
+   }
+  ],
+  "no_live_refs": true
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Release_Watch_v1.2.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SCv2_Release_Watch_v1.3.docx",
+  "edits": [
+   {
+    "unit": "P31",
+    "old": "Configuration Guide v1.4, section 1.0,",
+    "new": "Configuration Guide CG-00, section 1.0,",
+    "note": "Verified: CG-00 P28 '1.0 Release alignment – SAP What's New'."
+   },
+   {
+    "unit": "T1R13C3P0",
+    "old": "Configuration Guide v1.4 links",
+    "new": "Configuration Guide CG-00 (section 1.0) links",
+    "note": "Verified: CG-00 1.0 release table T5R2, 'Validations for Utilities Sales Process', applies it to move-in / move-out / transfer and the test with G13."
+   },
+   {
+    "unit": "T3R4C2P0",
+    "old": "as the guide says",
+    "new": "as Configuration Guide CG-04 says",
+    "note": "Added. This table follows P31, so 'the guide' would now point to CG-00. The ZADJ approval lock is in CG-04 (T171R2 'Lock cases awaiting approval: ZADJ, ZCOL, ZCMP'; T167R6). Optional: drop it if only old-version references are to change."
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P3",
+    "old": "Version 1.2  |  18 December 2026",
+    "new": "Version 1.3  |  20 December 2026",
+    "note": "Subtitle version line"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "P4",
+   "cells": [
+    "Change in v1.3 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ],
+   "style_from": "P5"
+  },
+  "footer": {
+   "old": "Version 1.2  |  18 December 2026",
+   "new": "Version 1.3  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "P4",
+    "text": "Version 1.2 (18 December 2026) records the G10 decision of 17 December 2026",
+    "reason": "Dated statement of what v1.2 recorded (history)."
+   },
+   {
+    "unit": "P4",
+    "text": "NNWW_SCv2_Release_Watch_v1.2.xlsx",
+    "reason": "File name of the companion workbook. Change it to v1.3 only if the orchestrator releases the workbook as v1.3 in the same run (it is in this batch)."
+   },
+   {
+    "unit": "P5",
+    "text": "Change in v1.2 (18 December 2026): ...",
+    "reason": "Change record paragraph (history)."
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Release_Watch_v1.2.xlsx",
+  "kind": "xlsx",
+  "new_filename": "NNWW_SCv2_Release_Watch_v1.3.xlsx",
+  "edits": [
+   {
+    "unit": "Builds!F14",
+    "old": "Configuration Guide v1.4 links",
+    "new": "Configuration Guide CG-00 (section 1.0) links",
+    "note": "Same as docx T1R13C3P0. Verified in CG-00 1.0 T5R2."
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "set_cell",
+   "cell": "Read me!B15",
+   "value": "Change in v1.3 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+   "style_from": "Read me!B14"
+  },
+  "footer": null,
+  "skipped": [],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/NNWW_SOP_to_SCv2_BPD_Alignment_v1.1.docx",
+  "kind": "docx",
+  "new_filename": "NNWW_SOP_to_SCv2_BPD_Alignment_v1.2.docx",
+  "edits": [
+   {
+    "unit": "T9R3C1P0",
+    "old": "(Configuration Guide v1.3 screens as a starting point)",
+    "new": "(Configuration Guide screens as a starting point; volumes CG-00 to CG-09, index in CG-00)",
+    "note": "SOP rewrite plan step 3: work instructions span all areas, so the whole-guide form is used"
+   }
+  ],
+  "version_ops": [],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "P4",
+   "cells": [
+    "Change in v1.2 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ],
+   "style_from": "P5"
+  },
+  "footer": {
+   "old": "v1.1  |  18 December 2026",
+   "new": "v1.2  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R3C1P0",
+    "text": "NNWW_SOP_to_SCv2_BPD_Alignment_v1.1.xlsx – one row per SOP ...",
+    "reason": "File name of another document (the xlsx register); not a Configuration Guide reference"
+   },
+   {
+    "unit": "P5",
+    "text": "Change in v1.1 (18 December 2026): Address validation confirmed ...",
+    "reason": "Change-history paragraph"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Application_Architecture_v1.1.docx",
+  "kind": "docx",
+  "new_filename": "Utility_Client_SCv2_Application_Architecture_v1.2.docx",
+  "edits": [
+   {
+    "unit": "T1R2C0P0",
+    "old": "SCv2 Configuration Guide v1.2",
+    "new": "SCv2 Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0)",
+    "note": "References table that gives versions; it covers every architecture component, so all volumes are named, with versions. Result: '... the others v1.0) and CDD-01 to CDD-09 v0.1'"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "P3",
+    "old": "Utility Client  |  v1.1  |  18 December 2026",
+    "new": "Utility Client  |  v1.2  |  20 December 2026",
+    "note": "Title-page version line"
+   },
+   {
+    "unit": "T40R2C1P0",
+    "old": "v1.1",
+    "new": "v1.2",
+    "note": "Document Control table, Version"
+   },
+   {
+    "unit": "T40R3C1P0",
+    "old": "18 December 2026",
+    "new": "20 December 2026",
+    "note": "Document Control table, Date"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R2C0P0",
+   "cells": [
+    "v1.2",
+    "20 December 2026",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed.",
+    "Nammiai Solution Team"
+   ],
+   "style_from": "T0R2C0P0"
+  },
+  "footer": {
+   "old": "Application Architecture v1.1",
+   "new": "Application Architecture v1.2"
+  },
+  "skipped": [
+   {
+    "unit": "T1R6C0P0",
+    "text": "SCv2 System Settings Configuration Workbook v1.15 / Reference v1.16",
+    "reason": "Configuration Workbook is another document"
+   },
+   {
+    "unit": "T0R2C2P0",
+    "text": "v1.1 history row (Address validation confirmed ...)",
+    "reason": "Version-history row"
+   },
+   {
+    "unit": "T1R1C0P0",
+    "text": "Solution Design – Processes, Developments and Integration v1.1",
+    "reason": "Another document's version, not the document's own version"
+   }
+  ],
+  "no_live_refs": false
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.5.docx",
+  "kind": "docx",
+  "new_filename": "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.6.docx",
+  "edits": [],
+  "version_ops": [],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "P3",
+   "cells": [
+    "v2.6 (20 December 2026): Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ],
+   "style_from": "P4"
+  },
+  "footer": {
+   "old": "v2.5  |  18 December 2026",
+   "new": "v2.6  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "P8",
+    "text": "v2.1 (11 December 2026): G12 added – S/4HANA logic for the external alert catalogue A01–A08 (Configuration Guide v1.4).",
+    "reason": "Version-history entry (dated record of the v2.1 change)"
+   }
+  ],
+  "no_live_refs": true
+ },
+ {
+  "path": "C:/Users/jnamm/OneDrive/Documents/Service Cloud for Utilities/NewPort NewWater works/Solution Design/Service Cloud/Latest Docs/Utility_Client_SCv2_Solution_Document_v1.5.docx",
+  "kind": "docx",
+  "new_filename": "Utility_Client_SCv2_Solution_Document_v1.6.docx",
+  "edits": [
+   {
+    "unit": "T0R4C1P0",
+    "old": "; Configuration Guide v1.4;",
+    "new": "; Configuration Guide volumes CG-00 to CG-09 (CG-00 and CG-04 v1.1, the others v1.0);",
+    "note": "Design-basis list that gives versions; the whole guide is used, so all volumes are named, with versions"
+   },
+   {
+    "unit": "T0R4C1P0",
+    "old": "; SCv2 Configuration Guide v1.3 and CDD-01",
+    "new": "; CDD-01",
+    "note": "The same list names the guide a second time with an older version (v1.3). The duplicate is dropped because the volumes are already listed earlier in the same cell. Alternative that keeps it: '; SCv2 Configuration Guide (volumes CG-00 to CG-09; index in CG-00) and CDD-01'"
+   },
+   {
+    "unit": "P141",
+    "old": "SCv2 Configuration Guide v1.3, chapters 10 and 14",
+    "new": "SCv2 Configuration Guide CG-09, chapters 10 and 14",
+    "note": "CG-09 holds chapter 10 (AI and Analytics) and chapter 14 (AI Configuration Detail – proposed models and agents), both keeping their numbers"
+   },
+   {
+    "unit": "T16R5C3P0",
+    "old": "(Configuration Guide 5.0.0D, 5.0.0QA)",
+    "new": "(Configuration Guide CG-04 / 5.0.0D, 5.0.0QA)",
+    "note": "No version, but it points to the frozen single guide. 5.0.0D (Worked example – approvals) and 5.0.0QA (Case types) are in CG-04"
+   },
+   {
+    "unit": "T42R4C1P0",
+    "old": "per CDD and Configuration Guide v1.3",
+    "new": "per CDD and Configuration Guide (volumes CG-00 to CG-09; index in CG-00)",
+    "note": "Build in the Deliver phase covers the whole guide"
+   }
+  ],
+  "version_ops": [
+   {
+    "unit": "T0R1C1P0",
+    "old": "SCv2 Solution Document v1.5, 18 December 2026",
+    "new": "SCv2 Solution Document v1.6, 20 December 2026",
+    "note": "Control table, Document row"
+   }
+  ],
+  "change_record": {
+   "mode": "add_row",
+   "anchor": "T0R4C0P0",
+   "cells": [
+    "Change in v1.6",
+    "Configuration Guide references point to the split volumes CG-00 to CG-09 (the single Configuration Guide v2.1 is frozen; CG-00 lists the volumes). Nothing else changed."
+   ],
+   "style_from": "T0R5C0P0"
+  },
+  "footer": {
+   "old": "v1.5  |  18 December 2026",
+   "new": "v1.6  |  20 December 2026"
+  },
+  "skipped": [
+   {
+    "unit": "T0R8C1P0",
+    "text": "... case types, priorities and alerts per Configuration Guide v1.4; ...",
+    "reason": "'Change in v1.2' history row"
+   },
+   {
+    "unit": "T0R5C0P0..T0R9C1P0",
+    "text": "Change in v1.5 / v1.4 / v1.3 / v1.2 / v1.1 rows",
+    "reason": "Version-history rows"
+   },
+   {
+    "unit": "P47",
+    "text": "All SCv2 design documents, the Configuration Guide and the CDDs carry S/4HANA 2025 as the target release",
+    "reason": "Unversioned general statement about the guide, still true of the volumes; no old version to rewrite"
+   }
+  ],
+  "no_live_refs": false
+ }
+]
