@@ -1,0 +1,101 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Cutover_Plan_v1.8.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T6R1C2P0",
+    "old": "Cutover plan v1.7 approved",
+    "new": "Cutover plan v1.8 approved"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R9C0P0",
+    "old": "1.8",
+    "new": "1.9"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "1.8",
+     "Decision C-D1 options added to section 5: a comparison of option A (customers replicated about T-5 weeks, bulk history imported at T-4 weeks) and option B (bulk and delta imported on cutover Saturday, current plan), with the customer source, weekend window, extra work, rollback, fallback, owner and deadline, and a proposed way to decide from the mock 2 timings. The plan still follows option B. Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P39",
+    "old": "Note: Decision C-D1 (open, from the Conversion Technical Design): the bulk history import needs the business partners in SCv2 PRD. Option A – replicate BPs to PRD about T-5 weeks with deltas active and import the bulk history at T-4 weeks (the guide's preferred timing: shorter weekend). Option B – import bulk and delta history on the weekend (current plan, task C035; mock 3 must prove it fits the window).",
+    "new": "Note: Decision C-D1 is open. The bulk history can be imported into SCv2 PRD only after the customers exist there. The two options are compared below. This plan follows option B until the decision is taken."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P39",
+    "text": "Decision C-D1 – when the bulk history is imported",
+    "style_from": "P37"
+   },
+   {
+    "kind": "add_table",
+    "unit_id": "P39",
+    "table": "T12",
+    "header": [
+     "Point",
+     "Option A – early import (T-4 weeks)",
+     "Option B – weekend import (current plan)"
+    ],
+    "rows": [
+     [
+      "What happens",
+      "Business partners, contract accounts and premises replicate to SCv2 PRD about T-5 weeks, with deltas switched on. The staged bulk history is imported at T-4 weeks. On cutover Saturday only the delta D1 → freeze is imported (C035).",
+      "Nothing is imported into SCv2 PRD before the weekend. On cutover Saturday, after the production ID mapping is checked (C034), bulk and delta are imported together (C035); open cases follow (C036)."
+     ],
+     [
+      "Source of the customers",
+      "Needs a production source with the final customer numbers about T-5 weeks. S/4HANA production is converted only on the cutover Friday (C027), so the S/4HANA programme must name this source and confirm that the numbers do not change at conversion [to confirm with the S/4HANA programme].",
+      "S/4HANA production after the conversion (C027). No extra source."
+     ],
+     [
+      "Cutover weekend",
+      "Shorter Saturday: only the delta history is imported. Less risk for checkpoint CP3 (Saturday 20:00).",
+      "Longest load on Saturday. Mocks 2 and 3 must prove that bulk and delta fit before CP3."
+     ],
+     [
+      "Extra work and risk",
+      "Customer data sits in SCv2 PRD weeks before go-live: only the migration and integration users may open it until go-live [to confirm with Security]. Deltas run and are monitored for five weeks. The ID mapping is checked twice (before the early import and again in C034).",
+      "No customer data in PRD before the weekend. Same steps as in mocks 2 and 3."
+     ],
+     [
+      "Rollback before CP4",
+      "PRD already holds customers and history from before the weekend; the rollback must also reset them [to confirm].",
+      "Only the data loaded on the weekend is reset (section 10)."
+     ],
+     [
+      "If the import is too slow",
+      "Not expected: the large load is outside the weekend.",
+      "Load the rest of the history later under rule 10.1 of the Consolidated Migration Document: NNWW approves in writing, current work is complete in SCv2, agents can read the old history, and every late batch has an owner and a date."
+     ],
+     [
+      "Owner and deadline",
+      "Data migration lead with the S/4HANA programme. Decide before mock 3, so the dress rehearsal runs the chosen option.",
+      "Data migration lead with the S/4HANA programme. Decide before mock 3, so the dress rehearsal runs the chosen option."
+     ]
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P39",
+    "text": "How to decide (proposal): measure the bulk import in mock 2. If bulk and delta fit before CP3 with time to spare, keep option B. Choose option A only if the import does not fit and the S/4HANA programme confirms, by T-6 weeks, a production source with the final customer numbers.",
+    "style_from": "P41"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T21R2C1P0",
+    "old": "bulk history before the weekend if decision C-D1 allows",
+    "new": "bulk history before the weekend if decision C-D1 allows (options in section 5)"
+   }
+  ]
+ }
+]
