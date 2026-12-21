@@ -1,0 +1,228 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_SCv2_Data_Migration_Step_by_Step_Guide_v1.10.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "add_par",
+    "unit_id": "P38",
+    "text": "If the CRM freeze date moves (proposal, to be confirmed by the NNWW data owner): the 24 months always count back from the freeze that is actually used (CRM read-only, Friday 18:00, C026); the bulk run at T-28 (C008) uses the planned freeze date. If the freeze moves by up to [4] weeks after the bulk run, keep the staged bulk. Later freeze: the delta (D13, P_DELTA = X, D1 → new freeze) covers the longer period; staged bulk rows created before the new window start (new freeze date − 24 months) are not imported and stay in the archive like all older history (D12). Earlier freeze: run a top-up extract (ZSC_MIG_IR_EXTRACT, P_FROM = new freeze date − 24 months, P_TO = the original P_FROM), transform it and stage it with the bulk before the cutover weekend. If the freeze moves by more than [4] weeks, repeat the bulk run (C008) with the new freeze date and a new cut-off D1, and check volumes and import timing against the mock results. Record the freeze date used, the window start and the record counts in the cutover Run Sheet and in the reconciliation evidence (R1, R6); the NNWW data owner signs them.",
+    "style_from": "P38"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R1C2P0",
+    "old": "P_TEST = X (counts only)",
+    "new": "P_TEST = X (counts only). If the freeze moves, see section 5, Load order inside Part D"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T8R13C2P0",
+    "old": "so no record can be missed",
+    "new": "so no record can be missed. If the freeze moves, see section 5, Load order inside Part D"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T12R1C1P0",
+    "old": "Nothing is imported into SCv2 production yet",
+    "new": "Nothing is imported into SCv2 production yet. If the freeze moves, see section 5, Load order inside Part D"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Step-by-Step Guide v1.9",
+    "new": "Step-by-Step Guide v1.10"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R4C0P0",
+    "cells": [
+     "Change in v1.10",
+     "Rule for a moved CRM freeze date added (section 5, Load order inside Part D; pointers in steps D1 and D13 and the T-28 row of Part G): the 24 months count back from the freeze actually used; up to [4] weeks the staged bulk is kept (later freeze: rows before the new window start are not imported; earlier freeze: top-up extract); more than [4] weeks: bulk run repeated; freeze date, window start and counts recorded. Proposal, to be confirmed by the NNWW data owner. Nothing else changed."
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_SCv2_Conversion_Technical_Design_v1.6.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "add_par",
+    "unit_id": "P37",
+    "text": "Moved CRM freeze date (proposal, to be confirmed by the NNWW data owner): the 24 months always count back from the CRM freeze that is actually used (CRM read-only, Friday 18:00, C026); the bulk run at T-28 (C008) uses the planned freeze date. If the freeze moves by up to [4] weeks after the bulk run, the staged bulk is kept. Later freeze: the delta (P_DELTA = X, D1 → new freeze) simply covers the longer period; staged bulk rows created before the new window start (new freeze date − 24 months) are not imported – they stay in the archive like all older history (M17). Earlier freeze: a top-up extract (ZSC_MIG_IR_EXTRACT, P_FROM = new freeze date − 24 months, P_TO = the original P_FROM) is run, transformed and staged with the bulk before the weekend. If the freeze moves by more than [4] weeks, the bulk run (C008) is repeated with the new freeze date and a new cut-off D1, and volumes and import timing are checked against the mock results. The freeze date used, the window start and the record counts are written in the Data Migration Run Sheet and in the reconciliation evidence (section 6); the data owner signs them.",
+    "style_from": "P37"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T5R1C2P0",
+    "old": "ignored when P_OPEN = X",
+    "new": "ignored when P_OPEN = X. If the freeze moves, see section 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R1C1P0",
+    "old": "nothing imported into PRD",
+    "new": "nothing imported into PRD. If the freeze moves, see section 4.7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T25R7C1P0",
+    "old": "(D1 → freeze, P_DELTA = X)",
+    "new": "(D1 → freeze, P_DELTA = X; if the freeze moved, see section 4.7)"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P82",
+    "text": "Rule for a moved CRM freeze date (section 4.7), including the [4]-week threshold: proposed; to be confirmed by the NNWW data owner",
+    "style_from": "P82"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C0P0",
+    "old": "1.6",
+    "new": "1.7"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R6C0P0",
+    "cells": [
+     "1.6",
+     "Rule for a moved CRM freeze date added (section 4.7, with pointers in the 4.1 parameter table, the section 10 run sheet steps and open point 13.1): the 24 months count back from the freeze actually used; up to [4] weeks the staged bulk is kept (later freeze: rows before the new window start are not imported; earlier freeze: top-up extract); more than [4] weeks: bulk run repeated; freeze date, window start and counts recorded. Proposal, to be confirmed by the NNWW data owner. Nothing else changed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_SCv2_Data_Migration_Design_v1.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v1.6",
+    "new": "v1.7"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R3C0P0",
+    "cells": [
+     "Change in v1.7",
+     "20 December 2026: Rule for a moved CRM freeze date added (§10, with pointers in §4, §7 and open decision 1 in §15): the 24 months count back from the freeze actually used; up to [4] weeks the staged bulk is kept (later freeze: rows before the new window start are not imported; earlier freeze: top-up extract); more than [4] weeks: bulk run repeated; freeze date, window start and counts recorded. Proposal, to be confirmed by the NNWW data owner. Nothing else changed."
+    ]
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P44",
+    "text": "Moved CRM freeze date (proposal, to be confirmed by the NNWW data owner; the value in [brackets] is to confirm). The 24 months always count back from the CRM freeze that is actually used (CRM read-only, Friday 18:00, C026); the bulk run at T-28 (C008) uses the planned freeze date. If the freeze moves by up to [4] weeks after the bulk run, the staged bulk is kept. Later freeze: the delta (D1 → new freeze) simply covers the longer period; staged bulk records created before the new window start (new freeze date minus 24 months) are not imported – they stay in the archive like all older history (M17). Earlier freeze: a top-up extract from the new window start to the original window start is run, transformed and staged with the bulk before the weekend. If the freeze moves by more than [4] weeks, the bulk run (C008) is repeated with the new freeze date and a new cut-off D1, and volumes and import timing are checked against the mock results (§8). The freeze date used, the window start and the record counts are written in the Run Sheet and in the reconciliation evidence (§9); the data owner signs them.",
+    "style_from": "P44"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T4R1C2P0",
+    "old": "Full extract to cut-off D1 and delta to freeze",
+    "new": "Full extract to cut-off D1 and delta to freeze; if the freeze moves, see §10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T13R10C1P0",
+    "old": "only after the ID mapping is complete",
+    "new": "only after the ID mapping is complete; if the freeze moves, see §10"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R1C1P0",
+    "old": "Nothing is imported into SCv2 production yet",
+    "new": "Nothing is imported into SCv2 production yet. If the freeze moves, see the rule above the table"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T16R7C1P0",
+    "old": "delta extract (D1 → freeze)",
+    "new": "delta extract (D1 → freeze); if the freeze moves, see the rule above the table"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R1C1P0",
+    "old": "Confirm 24-month history window and archive format",
+    "new": "Confirm 24-month history window and archive format; the rule for a moved CRM freeze date (§10) is proposed and is to be confirmed by the NNWW data owner, including the [4]-week threshold"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R1C2P0",
+    "old": "NNWW Customer Service + Records",
+    "new": "NNWW Customer Service + Records; NNWW data owner (moved-freeze rule)"
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Data Migration\\NNWW_CRM7_to_SCv2_Consolidated_Migration_Document_v1.8.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "v1.7 – 20 December 2026",
+    "new": "v1.8 – 20 December 2026"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R2C0P0",
+    "cells": [
+     "Change in v1.8",
+     "20 December 2026: Rule for a moved CRM freeze date added (section 10.1, with pointers in section 10, the cutover table and open decision 1): the 24 months count back from the freeze actually used; up to [4] weeks the staged bulk is kept (later freeze: rows before the new window start are not imported; earlier freeze: top-up extract); more than [4] weeks: bulk run repeated; freeze date, window start and counts recorded. Proposal, to be confirmed by the NNWW data owner. Nothing else changed."
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P118",
+    "old": "The 24 months count back from the CRM freeze on Friday 18:00.",
+    "new": "The 24 months count back from the CRM freeze on Friday 18:00. If the freeze moves, see 10.1."
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P124",
+    "text": "Moved freeze date (proposal, to be confirmed by the NNWW data owner; the [4]-week limit is to confirm). The 24 months always count back from the CRM freeze that is actually used (CRM read-only, Friday 18:00, C026). The bulk run at T-28 (C008) uses the planned freeze date.",
+    "style_from": "P123"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P124",
+    "text": "If the freeze moves by up to [4] weeks after the bulk run, the staged bulk is kept. Later freeze: the delta from D1 to the new freeze covers the longer period; staged bulk rows created before the new window start (new freeze date minus 24 months) are not imported and stay in the archive like all older history (M17). Earlier freeze: a top-up extract from the new window start to the original window start is run, transformed and staged with the bulk before the weekend.",
+    "style_from": "P123"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P124",
+    "text": "If the freeze moves by more than [4] weeks, the bulk run (C008) is repeated with the new freeze date and a new cut-off D1. Volumes and import time are checked against the mock results.",
+    "style_from": "P123"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P124",
+    "text": "The freeze date used, the window start and the record counts are written in the Run Sheet and in the reconciliation evidence. The data owner signs them.",
+    "style_from": "P123"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R1C1P0",
+    "old": "Nothing goes to SvC yet",
+    "new": "Nothing goes to SvC yet. If the freeze moves, see 10.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T22R10C1P0",
+    "old": "Then a pilot batch, then bulk and delta history",
+    "new": "Then a pilot batch, then bulk and delta history. If the freeze moved, see 10.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T27R1C1P0",
+    "old": "considering that SvC production keeps timeline events for 2 years",
+    "new": "considering that SvC production keeps timeline events for 2 years. The rule for a moved freeze date (10.1) is proposed; the NNWW data owner confirms it and the [4]-week limit"
+   }
+  ]
+ }
+]
