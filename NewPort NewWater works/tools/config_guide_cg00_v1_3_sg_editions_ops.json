@@ -1,0 +1,112 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-00_Index_Landscape_and_Go-Live_v1.3.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Go-Live v1.2",
+    "new": "Go-Live v1.3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2 in two editions: page numbers and most section numbers refer to the January 2026 edition (824 pages), some section numbers to the November 2026 edition (1,112 pages) – see the table at the end of 1.0; this applies to every volume;"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.3",
+     "22 December 2026: Solution Guide (SG) references corrected. The 'SAP references' row now says that page numbers and most section numbers refer to the January 2026 edition and some section numbers to the November 2026 edition; the note under 1.0 is corrected and a table of SG references by edition is added at the end of 1.0. This row and the table apply to every volume; the 'SAP references' rows of the other volumes are not changed. No configuration content changed. Current versions: CG-00 v1.3, CG-04 v1.2, all other volumes v1.0"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P29",
+    "old": "The Solution Guide and Add-On guide editions used elsewhere are January 2026;",
+    "new": "The Add-On guide edition used elsewhere is January 2026. Solution Guide references use the January 2026 edition, except the November 2026 sections listed at the end of 1.0;"
+   },
+   {
+    "kind": "add_par",
+    "unit_id": "P33",
+    "style_from": "P29",
+    "text": "Solution Guide editions: the two editions number their chapters differently – for example §19 is Cases in January 2026 and Agent Desktop in November 2026, and §46 is Library in January and Data Administration in November. Use the edition named in the table. Page numbers without a section number always refer to the January 2026 edition."
+   },
+   {
+    "kind": "add_table",
+    "unit_id": "P33",
+    "table": "T11",
+    "header": [
+     "SG reference",
+     "Edition",
+     "Used in"
+    ],
+    "rows": [
+     [
+      "Page numbers, for example SG 541",
+      "January 2026",
+      "All volumes"
+     ],
+     [
+      "§7.1, §9, §9.1, §11.2.7, §11.4, §11.5, §13.2, §13.2.1, §13.2.2",
+      "Both editions (same number and topic)",
+      "CG-01, CG-04, CG-05"
+     ],
+     [
+      "ch. 33 Number Range, §46 Library, §53 Rule Table",
+      "January 2026",
+      "CG-00, CG-04"
+     ],
+     [
+      "§18.3.6 Letter Interactions",
+      "January 2026",
+      "CG-03"
+     ],
+     [
+      "§44.3–44.4 Design Stories, §44.6 Usage Statistics",
+      "January 2026",
+      "CG-09"
+     ],
+     [
+      "§51.5 Change Project",
+      "January 2026",
+      "CG-05"
+     ],
+     [
+      "§11.13.2.4.1 Agent Desktop Search, §13.1.6.1 Service-Specific Details",
+      "November 2026",
+      "CG-01"
+     ],
+     [
+      "§19.1.1–19.1.10 Configure Agent Desktop (interaction services, channels, Interaction Log)",
+      "November 2026",
+      "CG-01"
+     ],
+     [
+      "§34.7 Search for Utilities Objects",
+      "November 2026",
+      "CG-01"
+     ],
+     [
+      "§46.1–46.4 Data Administration (attachment and link types, MIME types)",
+      "November 2026",
+      "CG-03"
+     ],
+     [
+      "§56.5.24 Users and Control (transport of business roles)",
+      "November 2026",
+      "CG-01, CG-05"
+     ],
+     [
+      "§5.3.2 Home page mobile cards, §17.6 Interaction Log code lists",
+      "Verify – not found in the table of contents of either edition",
+      "CG-01, CG-03"
+     ]
+    ]
+   }
+  ]
+ }
+]
