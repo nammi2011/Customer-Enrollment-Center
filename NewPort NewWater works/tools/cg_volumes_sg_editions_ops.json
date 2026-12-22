@@ -1,0 +1,277 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-01_Tenant_Foundation_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Tenant Foundation v1.0",
+    "new": "Tenant Foundation v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: page and section numbers refer to the January 2026 edition (824 pages), except §11.13.2.4.1, §13.1.6.1, §19.1.1–19.1.10 (Agent Desktop and Interaction Log), §34.7 and §56.5.24, which refer to the November 2026 edition (1,112 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026, with November 2026 for §11.13.2.4.1, §13.1.6.1, §19.1.1–19.1.10 (Agent Desktop and Interaction Log), §34.7 and §56.5.24). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-02_Customer_Model_and_Master_Data_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Customer Model and Master Data v1.0",
+    "new": "Customer Model and Master Data v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: all page and section numbers in this volume refer to the January 2026 edition (824 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026 for all references in this volume). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-03_Agent_Desktop_Channels_Notes_and_Knowledge_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Agent Desktop, Channels, Notes and Knowledge v1.0",
+    "new": "Agent Desktop, Channels, Notes and Knowledge v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: page and section numbers refer to the January 2026 edition (824 pages), except §46 and §46.1–46.8 (Data Administration and notes), which refer to the November 2026 edition (1,112 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026, with November 2026 for §46 and §46.1–46.8 (Data Administration and notes)). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-04_Case_Management_v1.3.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Case Management v1.2",
+    "new": "Case Management v1.3"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: all page and section numbers in this volume refer to the January 2026 edition (824 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.3",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026 for all references in this volume). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-05_Extensibility_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Extensibility v1.0",
+    "new": "Extensibility v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: page and section numbers refer to the January 2026 edition (824 pages), except §56.5.24, which refers to the November 2026 edition (1,112 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026, with November 2026 for §56.5.24). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-06_Utilities_Add-On_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Utilities Add-On v1.0",
+    "new": "Utilities Add-On v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: all page and section numbers in this volume refer to the January 2026 edition (824 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026 for all references in this volume). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-07_Service_Orders_and_Products_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Service Orders and Products v1.0",
+    "new": "Service Orders and Products v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: all page and section numbers in this volume refer to the January 2026 edition (824 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026 for all references in this volume). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-08_Integration_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Integration v1.0",
+    "new": "Integration v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: all page and section numbers in this volume refer to the January 2026 edition (824 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026 for all references in this volume). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-09_AI_and_Analytics_v1.1.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "AI and Analytics v1.0",
+    "new": "AI and Analytics v1.1"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "SG = Solution Guide for SAP Service Cloud Version 2 (Jan 2026);",
+    "new": "SG = Solution Guide for SAP Service Cloud Version 2: all page and section numbers in this volume refer to the January 2026 edition (824 pages); the two editions number their chapters differently (see CG-00, end of 1.0);"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.1",
+     "22 December 2026: the 'SAP references' row names the Solution Guide edition used (January 2026 for all references in this volume). No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/Configuration Guide Volumes/Utility_Client_SCv2_CG-00_Index_Landscape_and_Go-Live_v1.4.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T0R1C1P0",
+    "old": "Go-Live v1.3",
+    "new": "Go-Live v1.4"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R7C1P0",
+    "old": "– see the table at the end of 1.0; this applies to every volume;",
+    "new": "– see the table at the end of 1.0 and the 'SAP references' row of each volume;"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R8C0P0",
+    "cells": [
+     "Change in v1.4",
+     "22 December 2026: CG-01, CG-02, CG-03, CG-05, CG-06, CG-07, CG-08 and CG-09 issued as v1.1 and CG-04 as v1.3 – each 'SAP references' row now names the Solution Guide edition its references use (January 2026; November 2026 exceptions in CG-01, CG-03 and CG-05). The SG table at the end of 1.0 completed: CG-03 §46–46.8 and the chapter references of CG-02 to CG-04 added. No configuration content changed. Current versions: CG-00 v1.4, CG-04 v1.3, all other volumes v1.1"
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T7R6C0P0",
+    "cells": [
+     "Chapter references, for example §18 Agent Desktop, §19 and §19.1.x Cases, §20 Service Categories, §34.1–34.3 Business Flow, §35 Business Alerts, §36 Emails, §39 Output Management, §52 Duplicate Check",
+     "January 2026",
+     "CG-02, CG-03, CG-04"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T7R10C0P0",
+    "old": "§46.1–46.4 Data Administration (attachment and link types, MIME types)",
+    "new": "§46 and §46.1–46.8 Data Administration (attachment and link types, MIME types, notes and note types)"
+   }
+  ]
+ }
+]
