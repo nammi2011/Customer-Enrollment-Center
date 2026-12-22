@@ -1,0 +1,92 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Workshop_Plan_by_Sprint_v1.7.docx",
+  "inplace": true,
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "T172R8C1P0",
+    "old": "Bulk history before go-live requires BPs in SCv2 PRD at T-4 weeks – confirm approach (early BP load with deltas, or move bulk history to T-0 and size the window)",
+    "new": "Decision C-D1 (when the bulk history is imported): explain option A (customers replicated about T-5 weeks, bulk history imported at T-4 weeks) and option B (bulk and delta imported on cutover Saturday, current plan) – Cutover Plan v1.9, section 5; the decision is taken in WS-S21-05 from the mock 2 timings"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T225R1C0P0",
+    "old": "45",
+    "new": "40"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T225R2C0P0",
+    "old": "20",
+    "new": "15"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T225R3C0P0",
+    "old": "25",
+    "new": "20"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T225R2C0P0",
+    "cells": [
+     "15",
+     "Decision C-D1 (bulk history timing)"
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T224R3C1P0",
+    "old": "NNWW data owner",
+    "new": "NNWW data owner, S/4HANA programme lead (C-D1)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T224R4C1P0",
+    "old": "Data migration lead",
+    "new": "Data migration lead, cutover manager"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T224R5C1P0",
+    "old": "Confirm mock 2 as UAT data",
+    "new": "Confirm mock 2 as UAT data · Decide C-D1 (bulk history import timing) from the mock 2 import timings"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T224R6C1P0",
+    "old": "Mock 2 reports",
+    "new": "Mock 2 reports · Cutover Plan v1.9, section 5 (C-D1 options)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T224R7C1P0",
+    "old": "UAT data accepted",
+    "new": "UAT data accepted · Decision C-D1: keep option B if bulk and delta history fit before checkpoint CP3 with time to spare; choose option A only if they do not fit and the S/4HANA programme confirms, by T-6 weeks, a production source with the final customer numbers"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T224R8C1P0",
+    "old": "Signed reconciliation",
+    "new": "Signed reconciliation · C-D1 decision recorded in the decision log and the Cutover Plan"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T20R5C5P0",
+    "old": "NNWW data owner",
+    "new": "NNWW data owner, S/4HANA programme lead (C-D1)"
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T0R7C0P0",
+    "cells": [
+     "1.7",
+     "Decision C-D1 (when the bulk history is imported) added to WS-S21-05 Mock 2 reconciliation review: objective, agenda slot, Cutover Plan v1.9 section 5 as pre-read, decision rule from the mock 2 timings, S/4HANA programme lead and cutover manager invited. WS-S12-01 now explains the two options instead of the old wording. No workshop or question was added or removed.",
+     "20 December 2026",
+     "Nammiai"
+    ]
+   }
+  ]
+ }
+]
