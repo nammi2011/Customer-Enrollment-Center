@@ -1,0 +1,88 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts/BPD 03 Case Management and Complaints v0.7.docx",
+  "new_version": "0.8",
+  "change": "Service catalog model aligned with the Service Catalog Scope and Configuration v1.0: four case catalogs (NNWW_BP, NNWW_CA, NNWW_MF, NNWW_RG) chosen by case type, and a one-level Contact Reasons catalog (NNWW_CR) for interactions, instead of one consolidated two-level catalogue (proposal, SC-D01). Save validation: category / sub-category on the case, contact reason on the interaction (SC-D02).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P19",
+    "old": "All NNWW groups use a single consolidated catalogue of interaction reasons and case categories: contact centre, billing, collections, field service dispatch, meter services, water quality and cross-connection/backflow. Categorisation has two levels (category and sub-category) enforced by dependent code lists, so reporting on contact reasons, repeat contacts and first-contact resolution is consistent.",
+    "new": "All NNWW groups use one service catalog model with two families (proposal, decision SC-D01). Cases use four case catalogs, chosen by the case type: Billing & Payments (NNWW_BP), Customer & Account (NNWW_CA), Metering & Field (NNWW_MF) and Regulatory (NNWW_RG, including water quality and cross-connection/backflow), with category and sub-category (up to four levels). Interactions (phone, chat and e-mail) use the one-level Contact Reasons catalog (NNWW_CR, 15 reasons) whose names follow the case level-1 categories, so reporting on contact reasons, repeat contacts and first-contact resolution is consistent (Service Catalog Scope and Configuration v1.0)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T15R1C1P0",
+    "old": "Preventive – Save validation blocks interactions and cases without category / sub-category.",
+    "new": "Preventive – A case cannot be saved without category / sub-category and an interaction cannot be saved without a contact reason (method and SAP support ticket per decision SC-D02; fallback report 'Contacts without a reason')."
+   }
+  ]
+ },
+ {
+  "path": "Solution Design/Service Cloud/BPD Drafts/BPD 09 Agent Desktop, Channels and Contact Center v0.7.docx",
+  "new_version": "0.8",
+  "change": "Service catalog model aligned with the Service Catalog Scope and Configuration v1.0: interactions use the one-level Contact Reasons catalog (NNWW_CR, 15 reasons); category and sub-category are set on the case through the four case catalogs (NNWW_BP, NNWW_CA, NNWW_MF, NNWW_RG). Rules, wrap-up step, save validation and reporting changed to match (proposal, SC-D01 / SC-D02).",
+  "ops": [
+   {
+    "kind": "replace",
+    "unit_id": "P19",
+    "old": "All NNWW groups use a single consolidated catalogue of interaction reasons and case categories: contact centre, billing, collections, field service dispatch, meter services, water quality and cross-connection/backflow. Categorisation has two levels (category and sub-category) enforced by dependent code lists, so reporting on contact reasons, repeat contacts and first-contact resolution is consistent.",
+    "new": "All NNWW groups use one service catalog model with two families (proposal, decision SC-D01). Cases use four case catalogs, chosen by the case type: Billing & Payments (NNWW_BP), Customer & Account (NNWW_CA), Metering & Field (NNWW_MF) and Regulatory (NNWW_RG, including water quality and cross-connection/backflow), with category and sub-category (up to four levels). Interactions (phone, chat and e-mail) use the one-level Contact Reasons catalog (NNWW_CR, 15 reasons) whose names follow the case level-1 categories, so reporting on contact reasons, repeat contacts and first-contact resolution is consistent (Service Catalog Scope and Configuration v1.0)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P158",
+    "old": "create the catalog 'Contact Reasons' with the 15 IDs (one level)",
+    "new": "create the catalog 'Contact Reasons' (NNWW_CR) with the 15 IDs (one level)"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P265",
+    "old": "An interaction cannot be saved without channel, direction, category and sub-category.",
+    "new": "An interaction cannot be saved without channel, direction and contact reason (Contact Reasons catalog NNWW_CR, one level). Category and sub-category are set on the case."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "P295",
+    "old": "Interaction category / sub-category is one consolidated catalogue for all NNWW groups; S/4 contact class / action is mapped 1:n to it for replicated BP contacts.",
+    "new": "Interactions use the one-level Contact Reasons catalog (NNWW_CR) for all NNWW groups; cases use the four case catalogs (NNWW_BP, NNWW_CA, NNWW_MF, NNWW_RG). S/4 contact class / action is mapped 1:n to the contact reasons for replicated BP contacts."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T17R10C1P0",
+    "old": "call result, interaction category / sub-category and notes",
+    "new": "call result, contact reason and notes"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R2C1P0",
+    "old": "and reason category and sub-category from the dependent list.",
+    "new": "and the contact reason from the Contact Reasons catalog (one level)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R2C1P1",
+    "old": "[SCv2; Consolidated catalogue in CDD-03.]",
+    "new": "[SCv2; Contact Reasons catalog NNWW_CR – Service Catalog Scope and Configuration v1.0, 3.4.]"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T19R7C1P1",
+    "old": "Contact class / action mapped to interaction category (CDD-03).",
+    "new": "Contact class / action mapped to the contact reason (CDD-03)."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T28R1C1P0",
+    "old": "Preventive – Save validation blocks interactions and cases without category / sub-category.",
+    "new": "Preventive – A case cannot be saved without category / sub-category and an interaction cannot be saved without a contact reason (method and SAP support ticket per decision SC-D02; fallback report 'Contacts without a reason')."
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T29R1C1P0",
+    "old": "Volume of interactions by category, sub-category and channel",
+    "new": "Volume of interactions by contact reason and channel; cases by category and sub-category"
+   }
+  ]
+ }
+]

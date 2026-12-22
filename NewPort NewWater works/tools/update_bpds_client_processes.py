@@ -31,7 +31,7 @@ import update_g10_references as G
 ROOT = os.path.dirname(HERE)
 BD = os.path.join(ROOT, "Solution Design", "Service Cloud", "BPD Drafts")
 CHECK = "--check" in sys.argv
-G.DAY = "18 December 2026"
+G.DAY = os.environ.get("BPD_DAY", "18 December 2026")
 SPEC_FILE = sys.argv[sys.argv.index("--spec") + 1] if "--spec" in sys.argv else os.path.join(HERE, "bpd_client_corrections.json")
 SPEC = json.load(open(SPEC_FILE, encoding="utf-8"))
 
