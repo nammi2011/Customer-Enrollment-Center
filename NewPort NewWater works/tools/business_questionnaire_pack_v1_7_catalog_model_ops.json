@@ -1,0 +1,145 @@
+[
+ {
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Business_Questionnaire_Pack_v1.6.docx",
+  "new_version": "1.7",
+  "change": "Service catalog model (Service Catalog Scope and Configuration v1.0, BPD-03 / BPD-09 v0.8): new questions 03.41 and 03.42 in WS-S02-08 Case framework I – Customer Service (Lead); Billing, Credit & Collections, Field Services and Water Quality & Cross-Connection (Contribute). This pack has no BPD-09 contact-reason questions (09.29 and 09.46); they are asked in the BPD Workshop Pack and the pre-workshop questionnaires.",
+  "ops": [
+   {
+    "kind": "add_row",
+    "unit_id": "T8R3C0P0",
+    "cells": [
+     "03.41",
+     "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR) for phone, chat and e-mail (Service Catalog Scope and Configuration v1.0, decision SC-D01; BPD-03 v0.8). If not, what should change?",
+     "Lead",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T8R3C0P0",
+    "cells": [
+     "03.42",
+     "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal (Service Catalog Scope and Configuration v1.0, section 3.3), and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing (SC-D04 to SC-D06). Category IDs cannot be changed after activation.",
+     "Lead",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T56R3C0P0",
+    "cells": [
+     "03.41",
+     "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR) for phone, chat and e-mail (Service Catalog Scope and Configuration v1.0, decision SC-D01; BPD-03 v0.8). If not, what should change?",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T56R3C0P0",
+    "cells": [
+     "03.42",
+     "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal (Service Catalog Scope and Configuration v1.0, section 3.3), and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing (SC-D04 to SC-D06). Category IDs cannot be changed after activation.",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T73R3C0P0",
+    "cells": [
+     "03.41",
+     "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR) for phone, chat and e-mail (Service Catalog Scope and Configuration v1.0, decision SC-D01; BPD-03 v0.8). If not, what should change?",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T73R3C0P0",
+    "cells": [
+     "03.42",
+     "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal (Service Catalog Scope and Configuration v1.0, section 3.3), and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing (SC-D04 to SC-D06). Category IDs cannot be changed after activation.",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T98R3C0P0",
+    "cells": [
+     "03.41",
+     "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR) for phone, chat and e-mail (Service Catalog Scope and Configuration v1.0, decision SC-D01; BPD-03 v0.8). If not, what should change?",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T98R3C0P0",
+    "cells": [
+     "03.42",
+     "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal (Service Catalog Scope and Configuration v1.0, section 3.3), and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing (SC-D04 to SC-D06). Category IDs cannot be changed after activation.",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T106R3C0P0",
+    "cells": [
+     "03.41",
+     "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR) for phone, chat and e-mail (Service Catalog Scope and Configuration v1.0, decision SC-D01; BPD-03 v0.8). If not, what should change?",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "add_row",
+    "unit_id": "T106R3C0P0",
+    "cells": [
+     "03.42",
+     "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal (Service Catalog Scope and Configuration v1.0, section 3.3), and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing (SC-D04 to SC-D06). Category IDs cannot be changed after activation.",
+     "Contribute",
+     ""
+    ]
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T0R8C3P0",
+    "old": "5",
+    "new": "7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T51R5C3P0",
+    "old": "5",
+    "new": "7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T70R3C3P0",
+    "old": "5",
+    "new": "7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T96R2C3P0",
+    "old": "5",
+    "new": "7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "T105R1C3P0",
+    "old": "5",
+    "new": "7"
+   },
+   {
+    "kind": "replace",
+    "unit_id": "S0FP0",
+    "old": "v1.6  |  18 December 2026",
+    "new": "v1.7  |  22 December 2026"
+   }
+  ]
+ }
+]

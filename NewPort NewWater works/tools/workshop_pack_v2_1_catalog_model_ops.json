@@ -1,0 +1,20 @@
+[
+ {
+  "_note": "Workshop Pack v2.1 (22 December 2026): service catalog model. Run: copy NNWW_SCv2_BPD_Workshop_Pack_v2.0.docx to NNWW_SCv2_BPD_Workshop_Pack_v2.1.docx, then python tools/update_bpds_client_processes.py --spec tools/workshop_pack_v2_1_catalog_model_ops.json (inplace on the copy; unit ids are those of v2.0; the change-history row is added by the add_row op on T0).",
+  "path": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_BPD_Workshop_Pack_v2.1.docx",
+  "inplace": true,
+  "ops": [
+   {"kind": "replace", "unit_id": "T0R1C1P0", "old": "Workshop Pack v2.0", "new": "Workshop Pack v2.1"},
+   {"kind": "replace", "unit_id": "T0R3C1P0", "old": "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.8.xlsx", "new": "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.9.xlsx"},
+   {"kind": "add_row", "unit_id": "T0R3C0P0", "cells": ["Change in v2.1", "22 December 2026: Service catalog model (Service Catalog Scope and Configuration v1.0, BPD-03 / BPD-09 v0.8): new questions 03.41, 03.42 and 09.46; 09.29 now names the Contact Reasons catalog NNWW_CR. BPD-03 now 21 questions, BPD-09 36, total 177. Companion questionnaire is now v1.9 (same change)"]},
+   {"kind": "replace", "unit_id": "T4R3C8P0", "old": "19", "new": "21"},
+   {"kind": "replace", "unit_id": "T4R9C8P0", "old": "35", "new": "36"},
+   {"kind": "replace", "unit_id": "T4R10C8P0", "old": "174", "new": "177"},
+   {"kind": "add_row", "unit_id": "T32R19C0P0", "cells": ["03.41", "1", "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR) for phone, chat and e-mail (Service Catalog Scope and Configuration v1.0, decision SC-D01; BPD-03 v0.8). If not, what should change?"]},
+   {"kind": "add_row", "unit_id": "T32R19C0P0", "cells": ["03.42", "1", "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal (Service Catalog Scope and Configuration v1.0, section 3.3), and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing (SC-D04 to SC-D06). Category IDs cannot be changed after activation."]},
+   {"kind": "replace", "unit_id": "T91R29C2P0", "_whole": true, "old": "Contact reasons:", "new": "Contact reasons: please confirm the proposed one-level Contact Reasons catalog NNWW_CR with CR_BILL … CR_OTH (Service Catalog Scope and Configuration v1.0, section 3.4; Contact Reporting and Agent Activity Setup Guide v1.0) and that a reason is mandatory at wrap-up."},
+   {"kind": "add_row", "unit_id": "T91R35C0P0", "cells": ["09.46", "5", "Mandatory contact reason: making the reason mandatory needs an SAP support ticket (Dynamic Properties). Please confirm that a reason is mandatory for Z_CSR, Z_CSR_SENIOR and Z_SUPERVISOR, and that report 'Contacts without a reason' is used until the rule works (SC-D02). Should wrong-number, silent and vendor calls get their own reason CR_NOSVC (SC-D07)?"]},
+   {"kind": "replace", "unit_id": "S0FP0", "old": "v2.0  |  20 December 2026", "new": "v2.1  |  22 December 2026"}
+  ]
+ }
+]

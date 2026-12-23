@@ -107,7 +107,7 @@ def doc_control(dst, old, new, change, old_name):
         rows = G.history(dict(dst=dst, old=old, new=new, change=change))
         d = docx.Document(dst)
     nver = 0
-    parts = [d.element.body] + [hf._element for s in d.sections for hf in (s.header, s.footer, s.first_page_header, s.first_page_footer)]
+    parts = [d.element.body] + [hf._element for s in d.sections for hf in (s.header, s.footer, s.first_page_header, s.first_page_footer) if not hf.is_linked_to_previous]  # no empty first-page parts
     for part in parts:
         for t in part.iter(docx.oxml.ns.qn("w:t")):
             if t.text and re.search(r"Version 0\.\d+", t.text):
