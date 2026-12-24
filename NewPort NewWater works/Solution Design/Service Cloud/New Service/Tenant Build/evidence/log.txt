@@ -1,0 +1,181 @@
+C05_VAL-NSV-02_saved.jpg|Validation NSVValCompleteMoveIn (VAL-NSV-02) saved: 3 OR groups (NSI/SDF/SPDE) x (lifecycle COMPLETED, NSVMoveInDate Is Null = True, categoryLevel2 displayId), Error message
+C06_Validations_list_1.jpg|Validations list: NSVValCompleteMoveIn active, sync OK
+C07_VAL-NSV-03_saved.jpg|VAL-NSV-03 NSVValCategory: If case type ZNSV and category level 1 is not MF_NSV, show a warning. Saved and activated (Code Blocks editor).
+C08_VAL-NSV-01_conditions.jpg|VAL-NSV-01 NSVValFeeSent conditions: stage = FSN Fee sent, deviation amount > 0.00, approval reason Is Null = True
+C09_VAL-NSV-01_saved.jpg|VAL-NSV-01 saved with Error message: 'Enter the approval reason and get approval for the deviation before you set the stage to Fee sent.'
+F01_DET-NSV-02_forms_code_error.jpg|Finding: Forms determination rejects {extensions/NSVStage} = 'RCV' ('RCV' is not a compatible Code Value), although RCV is an active code. Not saved.
+F02_DET-NSV-02_codeblocks_type_conflict.jpg|Finding: Code Blocks determination Set NSVStage = Value RCV gives 'type conflict error in if assignment block'. Not saved.
+F03_DET_functions_no_date_add.jpg|Finding: determination Functions list has no add-days function (CONCATENATE, COUNT, CURRENT_DATE_TIME, CURRENT_DATE_IN_UTC, SUM, LENGTH, LOGGED_IN_EMPLOYEE_ID). DET-NSV-01 date offsets cannot be built as designed.
+F04_NSVStage_no_default_value.jpg|Finding: the NSVStage field editor (code list RCV..CAN) has no default-value setting; Field Attributes offers only Multi Value, Creatable, Updatable, Required
+C10_Autoflow_list_before.jpg|System Settings > Business Flow > Autoflow: custom rules list before NSV rules (4 rules of other users)
+C11_Autoflow_create_options.jpg|Autoflow + menu: Create rule and Create scheduled rule are both offered
+C12_Autoflow_event_types.jpg|Case event types: Create Case, Update Case, Explicit Trigger
+F05_Autoflow_actions_no_update_field.png|Finding: autoflow actions are Send Email, Send Event Notification and Send Info Notification only; no Update Field action
+C13_Autoflow_role_recipients.jpg|Role based recipients are case roles (01 Approver, 02 Processor, 03 Responsible for account, 04 Reported by, 06 Responsible team, 07 Manager of processor, 08 Employee reporting, 11 Manager of responsible team)
+C14_AF-NSV-09_action.jpg|AF-NSV-09: Case, Create Case, Case Type = ZNSV; Send Info Notification 'New service request' to 06 Responsible team for case
+C15_AF-NSV-09_saved.jpg|AF-NSV-09 saved (inactive; Activate offered)
+C16_Autoflow_operators_IsChanged.jpg|Autoflow condition operators: Equal to, Not equal to, Contains, Does not contain, Is Null, Is Not Null, Is Changed
+F06_Email_templates_no_NSV.jpg|Finding: Send Email > Email Templates lists only standard templates (Case Creation/Update/Resolution B2B/B2C, KB Response, Qualtrics Survey); the NSV e-mail templates must be created first
+C17_AF-NSV-07_saved.jpg|AF-NSV-07 saved: Case, Update Case, Case Type = ZNSV AND Status Is Changed AND Status = Z8 Cancelled; Send Info Notification 'New service case cancelled' to 06 Responsible team for case (e-mail action to be added once templates exist)
+F07_Autoflow_category_field_only.png|Finding: autoflow conditions offer Category Level 1-4 ID only, and the value type for them is 'Field' only (no fixed value); category filters (NSI/SDF/SPDE, not FLOWTEST) cannot be built in autoflow
+C18_AF-NSV-02_saved.jpg|AF-NSV-02 saved: Update Case, Case Type = ZNSV AND New service stage Is Changed AND stage = PAD Paid; Send Info Notification 'Paid - release the order / send the sewer request' to 06 Responsible team for case
+F08_Autoflow_events_no_bulk_switch.png|Finding: no 'Enable for Bulk Operations' switch in this tenant's autoflow editor (event types Create Case, Update Case, Explicit Trigger only)
+C19_AF-NSV-04_saved.jpg|AF-NSV-04 saved: Update Case, Case Type = ZNSV AND stage Is Changed AND stage = INS Installed; Send Info Notification 'Move-in due' to 06 Responsible team for case (meter programming e-mail to be added once templates exist)
+C20_Scheduled_rule_actions_UpdateField.jpg|Scheduled rule action menu: Send Email, Send Info Notification and Update Field (Update Field exists only on scheduled rules)
+C21_Scheduled_rule_scheduling_step.png|Scheduled rule Update Field step 1 Scheduling: date field (NSV date fields available), Before/After/On, offset in Hours/Days/Months
+C22_UpdateField_expression_help.jpg|Update Field step 2 expression help: [Total] = 10 + 50; [TextField] = 'StringValue'; [Text] = $CONCATENATE([Id], 'name')
+C23_UpdateField_NSVStage_CAN_accepted_draft.jpg|Draft only (not saved): expression {extensions/NSVStage} = 'CAN' accepted with no error; draft discarded
+C24_Autoflow_list_after_NSV_rules.jpg|Autoflow list: NSV rules 183 AF-NSV-04, 174 AF-NSV-02, 173 AF-NSV-07, 178 AF-NSV-09 saved, all Inactive
+C25_Template_types_list.jpg|E-mail template types: Response, Signature, Branding, Campaign, Approval, Approval Response, Feedback, Autoflow Response Template (used for NSV)
+C26_Template_placeholders.jpg|Template Placeholder tab: 297 placeholders incl. {{displayId}}, {{subject}}, {{account.name}} and the {{extensions.NSV...}} placeholders of the NSV fields
+F09_Template_language_mandatory.jpg|Finding: template save fails with 'Language is mandatory' until the uploaded HTML document is given a language (Documents tab)
+C27_Template_NSV_Acknowledgement_viewer.jpg|Template 31 NSV - Acknowledgement saved: Autoflow Response Template, Case, Email, HTML document in English
+C28_Autoflow_picker_lists_NSV_template.jpg|Autoflow Send Email template picker lists NSV - Acknowledgement (Autoflow Response Template type is selectable)
+C29_Templates_six_NSV_saved.jpg|Six NSV templates saved: Acknowledgement, Payment received / next steps, Meter programming, Service active, Flow test fee paid, Cancellation (44)
+C30_Email_role_recipients_list.jpg|Send Email role-based recipients include 05 Account contact or individual customer of case, 09 Supplier contact, 10 Email address of the sender (more roles than Info Notification)
+F10_Email_invalid_sender.jpg|Finding: saving AF-NSV-07 with a Send Email action gives 'Invalid email sender' (rule header saved)
+F11_Email_sender_list_empty.jpg|Finding: Sender Name and Email picker shows No Data - no outbound e-mail sender is configured in this training tenant
+C31_AF-NSV-08_scheduling_1day_after_fee_valid.jpg|AF-NSV-08 scheduled rule: Case, ZNSV; Update Field scheduled 1 Days After Fee valid until (extensions/NSVFeeValidUntil)
+C32_AF-NSV-08_saved_stage_CAN.jpg|AF-NSV-08 update step {extensions/NSVStage} = 'CAN'; Autoflow rule saved (inactive)
+C33_Autoflow_list_with_AF-NSV-08_175.jpg|Autoflow list: 175 AF-NSV-08 Inactive Scheduled=Yes, plus 183, 174, 173, 178 Inactive
+NOTE|BLOCKED (user decision 23 Dec 2026): customer e-mail actions for AF-NSV-01, 03, 04, 05, 07 not built - tenant has no outbound e-mail sender (Invalid email sender; sender list No Data). Templates 31,37,41,42,43,44 ready. Build once an admin configures an e-mail sender. AF-NSV-06 not built (no category filter).
+C34_Approval_list_before.jpg|Business Flow > Approval: 2 processes of other users (APPR-0002, APPR-0011), both Active
+C35_Approval_header_form.jpg|New approval: Process Name, Business Entity, Run All Steps, Language, Task Subject, Task Description, Email Notifications (left off: no e-mail sender)
+C36_Approval_reason_codes.jpg|Approval reason (extensions/NSVApprovalReason) codes: NONE, FDV, ROV, RFD, VEX, DEX
+C37_AP-NSV-01_step1_created.jpg|AP-NSV-01 step 1 'Supervisor approval': Case Type = ZNSV AND Approval reason = FDV; Responsible 07 Manager of processor for case; All Approvals Required off; Automatic Approval off. 'Approval rule created'
+F12_Approval_saved_as_Active.jpg|Finding: approval process saves straight to Active (17 AP-NSV-01); no inactive/draft state or separate Activate button. Impact limited to ZNSV cases (draft case type, no cases yet)
+NOTE|AP-NSV-01 step 2 (Accounting, Deviation amount > threshold) not built: threshold open with Finance and no Accounting user in the training tenant
+C38_AP-NSV-02_created.jpg|AP-NSV-02 Release override (13): Case Type = ZNSV AND Approval reason = ROV; Responsible 07 Manager of processor; Automatic Approval off; created
+C39_AP-NSV-03_created_amount_gt_0.jpg|AP-NSV-03 Refund or fee reversal (22): ZNSV AND RFD AND Deviation amount Greater than 0.00; Responsible 07; created
+C40_AP-NSV-04_created.jpg|AP-NSV-04 Fee validity exception (18): ZNSV AND VEX; Responsible 07; created
+C41_AP-NSV-05_created_category_filter.jpg|AP-NSV-05 Demo disconnect exception (14): ZNSV AND DEX AND Category Level 2 Display ID = MF_NSV_DEMO (approvals accept a fixed category value, unlike autoflow); Responsible 07; created
+C42_Approval_list_five_NSV_active.jpg|Approval list: 17, 13, 22, 18, 14 AP-NSV-01..05 all Active; other users' APPR-0002, APPR-0011 untouched
+NOTE|Second approvers not built (no Accounting / CS supervisor users in training tenant; thresholds open): AP-NSV-01 step 2, AP-NSV-02/03/05 All Approvals Required with Accounting or CS supervisor. E-mail notifications off on all five (no sender).
+C43_Mashup_Authoring_list.jpg|Extensibility > Mashup Authoring: 10 existing mashups (CM5001-CM5010) of the tenant, incl. ServiceOrder - S4HANA, S4 Transaction Search Preview
+C44_Mashup_types_and_S4_example.jpg|New mashup types: HTML Mashup, URL Mashup, Analytics Mashup. Example CM5007 uses a demo S/4 launchpad URL (headerless, #ServiceOrder-create) with parameter binding (field or constant)
+C45_MSH-NSV-01_extract_parameters.jpg|MSH-NSV-01: HTML mashup, URL https://my300047.s4hana.ondemand.com/ui?sap-ushell-config=headerless#Shell-startGUI?sap-ui2-tcode=CAA1&BusinessPartner={BusinessPartner}; Extract Parameters splits sap-ui2-tcode (Constant CAA1) and BusinessPartner; BusinessPartner set to Field Binding
+C46_MSH-NSV-01_saved_CM5011.jpg|MSH-NSV-01 saved as CM5011, Active. Placeholder host (training-tenant demo S/4, not IS-U): swap to the NNWW S/4 launchpad host when confirmed
+NOTE|Mashup save created a duplicate BusinessPartner binding row; removed in edit and saved again ("Entries saved"). Check bindings after every save.
+C47_MSH-NSV-03_saved_CM5012.jpg|MSH-NSV-03 Display or release NSI order: CM5012, HTML mashup, #Shell-startGUI tcode IW33 (Constant), OrderNumber Field Binding; duplicate row removed
+C48_MSH-NSV-04_saved_CM5013.jpg|MSH-NSV-04 Display premise: CM5013, tcode ES62 (Constant), Premise Field Binding; duplicate row removed
+C49_MSH-NSV-05_saved_CM5014_list.jpg|MSH-NSV-05 BP Financial Overview F2429: CM5014, intent #BusinessPartner-displayFinancialOverview (to confirm), BusinessPartner Field Binding. List shows CM5011-CM5014 all Active
+NOTE|Mashups on placeholder host my300047 (tenant demo S/4, not IS-U): swap to NNWW S/4 launchpad host; confirm F2429 intent; confirm GUI parameter names for CAA1/IW33/ES62 (screen field mapping may need sap-ui2-tcode + *field=value syntax). Not built: MSH-NSV-02 (S4-NSV-01 custom tile intent unknown), MSH-NSV-06 GIS and MSH-NSV-07 Cityworks (URLs not confirmed). Field bindings get linked to case fields when the mashup is placed on the ZNSV layout (after activation, adaptation).
+C50_znsv_flow_original_inqy.jpg|ZNSV Case Flow before change: 3 INQY phases copied from the template
+C51_step_type_menu.jpg|Create Step menu: To-Do, Autoflow, Approval, Mashup, Assignment, Input, Feedback, Action
+C52_five_phases.jpg|Phases renamed Intake, Fee, Payment and new Construction, Move-in added at the end
+C53_inqy_steps_deleted.jpg|INQY steps removed (supplier data, severity, invoice, survey, notification, resolution); autoflow warning gone
+C54_assignment_step_form.jpg|Step 3 Assign research: Assignment step with Set Assignment Actions
+C55_assignment_status_values.jpg|Assignment action Status values (generic statuses only; stage not offered)
+C56_approval_rule_list.jpg|Step 5 approval rule list shows AP-NSV-01..05
+C57_mashup_list_in_step.jpg|Step 8 Mashup step: mashup list shows CM5011..CM5014
+C58_mashup_bp_binding.jpg|Step 8 MSH-NSV-01 BusinessPartner bound to Account Default External BP ID
+C59_fee_phase_complete.jpg|Fee phase complete: steps 5-8
+C60_action_types.jpg|Action step types: opportunity, task, quote, lead, service order, subcase, appointment (no utilities actions)
+C61_step9_precondition.jpg|Step 9 precondition Contract Account External ID Not equal to (empty)
+C62_step12_release_override_rule.jpg|Step 12 Approval step with AP-NSV-02 Release override
+C63_step13_match_any.jpg|Step 13 payment gate: Match Any - stage Paid OR Approval reason Release override
+C64_construction_complete.jpg|Construction phase complete: steps 13-16
+C65_date_operators.jpg|Date field operators: Greater/Less than, Equal, Not equal, Between, Is Null (no Is not null)
+C66_flow_final_right.jpg|Final Case Flow (right): Fee, Payment, Construction, Move-in with steps 17-20
+C67_flow_final_left.jpg|Final Case Flow (left): Intake, Fee, Payment, Construction
+C68_znsv_still_draft.jpg|Editor closed without Activate: ZNSV version 1 still DRAFT
+NOTE|ZNSV steps: 20 of 21 built (5 phases: Intake 1-4, Fee 5-8, Payment 9-12, Construction 13-16, Move-in 17-20). Not activated.
+NOTE|Step 21 autoflow (case complete notification) not added: needs AF-NSV-05 active, else activation fails. Gap.
+NOTE|Step 1 is a To-Do (INQY step kept), not an Input step. Steps 9 and 18 are To-Do: Action types have no posting or move-in.
+NOTE|Assignment actions set only Status, Service Team, Processor, Priority, Escalation; not extension fields such as stage.
+NOTE|No "is not empty" operator for text; used Not equal to (empty) on steps 9 and 10 - verify in testing. Date fields have Is Null only; step 19 uses Move-in date Greater than 12/01/2002 as "is filled".
+NOTE|Step 13 uses Match Any: stage Paid OR Approval reason Release override. Conditions cannot test that the approval was granted - control relies on AP-NSV-02 outcome. Verify in testing.
+NOTE|New phases can only be added at the end. Step delete has no confirmation. Typed dates in conditions are not parsed - use the date picker.
+T01_znsv_activated.jpg|ZNSV version 1 activated: status ACTIVE, Case Flow read-only with 5 phases
+T02_case277_created.jpg|Test case 277 (type New service, demo account, category New service > New service installation): Intake step 1 of 4; category warning shown
+T03_no_nsv_fields_on_layout.jpg|Case 277 General tab: New Service extension fields not on the case layout (needs UI adaptation)
+T04_step3_precondition_blocks_empty.png|Step 3 Assign research blocked: Complete preconditions (purpose empty does not pass Not equal to Information only)
+T05_movein_phase_locked.jpg|Move-in phase preview: Complete all required steps in the previous phase and select Finish
+T06_step1_done.jpg|Step 1 set to Done, flow moves to step 2; category warning banner cleared
+T07_finish_blocked_mandatory.jpg|Finish on Intake blocked: Phase can be completed only if all required steps are completed (step 4 mandatory open)
+T08_step4_done.jpg|Step 4 done; Finish enabled; optional step 3 left open
+T09_fee_phase_approval_step.jpg|Intake finished, Fee phase open: step 5 approval AP-NSV-01 Supervisor approval NOT STARTED, blocked by precondition (Approval reason empty)
+NOTE|TEST RESULTS case 277: PASS phase/step display; PASS mandatory step blocks Finish; PASS phase lock; PASS approval step shows AP-NSV-01 and is precondition-gated.
+NOTE|FINDING: empty field FAILS "Not equal to X" (step 3 blocked while purpose empty). So "Not equal to (empty)" on steps 9/10 likely means "is filled" - to confirm once fields can be set.
+NOTE|FINDING: category warning "New service cases should use a MF_NSV category" shown at create although category New service > New service installation was chosen; cleared after first save/step. Check VAL condition (category ID vs code) - possibly evaluated before category saved.
+NOTE|BLOCKER: NSV extension fields are not on the case UI; testing stage/approval reason/CA/fee doc/move-in preconditions needs a UI adaptation of the case page (new kind of tenant change - user approval needed).
+T10_adaptation_started.jpg|Adaptation mode started on case 277 (main case layout)
+T11_create_section.jpg|Create Section dialog on the master layout: default name, header not shown, Add Fields
+T12_extension_fields_list.jpg|Add Field > Case > Extensions: the 12 New Service fields
+T13_12_fields_applied.jpg|All 12 extension fields placed in the new section and applied
+T14_after_end_session_no_section.jpg|After End Session and reload: the section is gone (not saved)
+T15_change_projects_none.jpg|System Settings > Change Project: no projects (0), no create option
+T16_page_layouts_0_of_25.jpg|System Settings > Extensibility > Page Layouts: 0 of 25, none exist
+NOTE|FINDING: adaptation changes on the master case layout were not kept after End Session (tried twice; no save call seen). No change project exists. Fix: create a Page Layout for Case and assign it (Assignment Rules), then adapt that layout. Awaiting user approval (new kind of tenant change, shared tenant).
+NOTE|Stray Home navigation during the first attempt added nothing (only the 20-card message).
+T17_page_layout_saved.jpg|Page layout NewServiceCaseLayout saved (name without spaces)
+T18_assignment_rule_created.jpg|Assignment rule NewServiceLayoutTest created (description: case layout for the training user only); condition User Name = SERVICE_MAN_0006 entered in the rule
+T19_rule_assigned_to_layout.jpg|Rule assigned to NewServiceCaseLayout
+T20_adaptation_on_named_layout.jpg|Adaptation opens on NewServiceCaseLayout
+T21_create_section_new_service.jpg|Create Section: New Service, header shown; applied empty first
+T22_first_6_fields.jpg|Section editor: first 6 extension fields added
+T23_last_6_fields.jpg|Section editor: last 6 extension fields added
+T24_all_12_fields_adaptation.jpg|All 12 fields in the New Service section before End Session
+T25_after_reload_section_kept.jpg|PASS: after End Session and reload, case 277 General tab shows the New Service section with all 12 fields
+NOTE|Page layout names allow no spaces or special characters.
+NOTE|Assignment rule values must be committed with Enter, then a click elsewhere, before Save; typed text + Tab saves an empty value.
+NOTE|Adaptation changes are kept only on a named page layout assigned by rule; the master layout did not keep them.
+NOTE|The Add Field panel closes after 9 picks. Fields added in the Create Section dialog were lost twice after End Session. Reliable method: create and apply the section empty, then add fields through the section editor (pencil > Section Items > add field) in batches of 6, Apply after each batch.
+T26_request_purpose_values.jpg|Inline edit: Request purpose list (Information only, Irrigation, Relocation, Adjustment, Replacement)
+T27_request_purpose_relocation_warning.jpg|Request purpose = Relocation saved; category warning VAL shown (category is New service > New service installation)
+T28_step3_signed_fee_sheet_shown.jpg|Fee phase step 3 of 4 (step 7) 'Signed fee sheet received' with Request purpose = Relocation (step 7 has no precondition)
+T29_step_misc_ca_precondition.jpg|PASS: 'Create miscellaneous contract account' shows 'Complete preconditions' (stage not Fee accepted); mashup loads
+T30_approval_reason_values.jpg|Approval reason list: None, Fee deviation, Release override, Refund, Validity exception
+T31_approval_reason_fee_deviation.jpg|Approval reason = Fee deviation saved
+T32_fee_phase_approval_step.jpg|Fee phase step 1 of 4: Request fee deviation approval, AP-NSV-01 Not started
+NOTE|Mashup MSH-NSV-01 opens the placeholder host sign-in page inside the step; no credentials entered (expected with demo placeholder host).
+T33_deviation_amount_entry.jpg|Deviation amount dialog: 50, US Dollar (value committed with Enter)
+T34_submit_approval_note.jpg|Submit Approval Request: note dialog
+T35_approval_in_process.jpg|PASS: AP-NSV-01 Fee deviation In process; requestor John Smith-0006
+T36_approver_timmy_hardy.jpg|Approver determined: Timmy Hardy (demo manager persona), Not started
+T37_val01_negative_no_block.jpg|PASS (negative): stage Fee sent saved; VAL-NSV-01 does not fire because Approval reason is set
+T38_val01_error_blocks.jpg|PASS: clearing Approval reason with stage Fee sent and deviation USD 50 raises VAL-NSV-01 error; change rejected
+T39_misc_ca_step_unlocked.jpg|PASS: after stage Fee accepted, 'Create miscellaneous contract account' precondition met; Set Step to Done enabled
+T40_stage_fee_accepted.jpg|Stage = Fee accepted saved
+NOTE|Deviation amount (amount field) needs Enter after typing; without it the save stored only the currency (USD, no value).
+NOTE|AP-NSV-01 approver is Timmy Hardy; approval cannot be completed as the test user. Approval remains In process (case 277).
+NOTE|FINDING (repeat): VAL-NSV-03 category warning shows although category is New service > New service installation.
+T41_withdraw_note.jpg|Withdraw approval: note dialog for AP-NSV-01
+T42_approval_withdrawn.jpg|AP-NSV-01 status WITHDRAWN; Resubmit option shown
+T43_reason_none.jpg|Approval reason set to None
+T44_deviation_zero.jpg|Deviation amount set to USD 0.00
+T45_fee_step4_done.jpg|Fee phase step 4 set to Done
+T46_fee_phase_finished.jpg|Fee phase finished (FINDING: phase finished while approval only withdrawn); Payment step 1 needs Contract Account
+T47_pay_step2_locked.jpg|Payment step 2 'Send payment link' locked (no FI-CA fee document)
+T48_pay_step3.jpg|Payment step 3 'Confirm payment'
+T49_pay_step4_locked.jpg|Payment step 4 'Request release override' (AP-NSV-02) locked: Approval reason is not Release override
+T50_fica_doc.jpg|FI-CA fee document TEST-FICA-0001 saved
+T51_pay_step2_unlocked.jpg|PASS: Payment step 2 unlocked after FI-CA fee document entered
+T52_mandatory_block.jpg|PASS: Finish blocked - 'Phase can be completed only if all required steps are completed'
+T53_release_override.jpg|PASS: Payment step 4 'Request release override' (AP-NSV-02) unlocked with Approval reason = Release override; Submit Approval Request offered
+T54_stage_paid.jpg|Stage = Paid saved
+T55_construction_step1.jpg|PASS: Payment phase finished; Construction step 1 'Release NSI order (payment gate)' enabled by stage Paid (Match Any)
+T56_construction_step2.jpg|Construction step 2 'Tap data complete'
+T57_construction_step3.jpg|Construction step 3 'Forward coordination meeting request'
+T58_construction_step4.jpg|Construction step 4 'Cityworks work order number on the case' with Finish
+T59_construction_finished.jpg|FINDING: Construction phase finished with no step done (no mandatory step); Move-in step 1 locked
+T60_movein_mandatory_block.jpg|PASS: Move-in Finish blocked while mandatory step 4 not done
+T61_stage_installed.jpg|Stage = Installed - ready for move-in saved
+T62_firstbill_locked.jpg|PASS: Move-in step 3 'First-bill check' locked (no Move-in date)
+T63_movein_step2_unlocked.jpg|PASS: Move-in step 2 'Move-in for the End Customer' unlocked by stage Installed
+T64_meter_programmed_unlocked.jpg|PASS: Move-in step 1 'Meter programmed' unlocked by stage Installed
+T65_movein_steps_done.jpg|Move-in steps 1 and 2 set to Done
+T66_step4_done.jpg|Move-in step 4 'Add Resolution Details, Classify and Complete' set to Done
+T67_all_phases_done.jpg|All five phases finished; case still Open
+T68_status_list.jpg|Status schema YF values on case header
+T69_val02_negative.jpg|PASS VAL-NSV-02: Completed blocked - 'Enter the move-in date before you complete this new service case'
+T70_movein_date_picker.jpg|Move-in date picker
+T71_movein_date_saved.jpg|Move-in date Dec 23, 2026 saved
+T72_case_completed.jpg|PASS VAL-NSV-02 positive: case 277 status Completed
+NOTE|FINDING: Fee phase finished while AP-NSV-01 was only withdrawn (not approved). Phase finish does not check approval status.
+NOTE|GAP: Payment step 1 'Post fee and record numbers' needs Contract Account External ID; no Contract Account field on the layout, so step stays locked. Add Contract Account to the layout and give the test account a CA.
+NOTE|Payment step 3 'Confirm payment' showed Done unexpectedly after step 2 was set Done; reopened and re-done during the mandatory test.
+NOTE|FINDING: Construction phase has no mandatory step, so it can be finished with no step done. Consider making 'Release NSI order' mandatory.
+NOTE|FINDING: Case completed while New service stage was still 'Installed - ready for move-in'. Add a validation or autoflow to set stage 'Moved in / Certified / Completed' on completion.
+NOTE|Move-in step 3 'First-bill check' is not mandatory; the phase finished while it was still locked.
+NOTE|Read-only API check after completion: status 05 Completed, lifeCycleStatus COMPLETED, NSVMoveInDate 2026-12-23.
