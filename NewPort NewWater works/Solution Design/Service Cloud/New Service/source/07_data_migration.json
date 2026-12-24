@@ -1,0 +1,2370 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_Data_Migration_Steps_v1.0.docx",
+ "title": "New Services - Data Migration Steps",
+ "subtitle": "Moving in-flight New Services requests into ZNSV cases in SAP Service Cloud Version 2 (DOC-NSV-12)",
+ "header": "NNWW  |  SCv2 New Services Data Migration Steps",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "This document is the New Services add-on to the programme migration run book. It covers what moves (open requests as ZNSV cases with stage, notes and document links; references to accounts, contract accounts, fee items, NSI orders, Cityworks work orders, taps and premises; Library documents) and what stays in S/4. It gives the steps to extract, map, load, check, cut over, rehearse and roll back."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version. New Services steps added to the Data Migration Step-by-Step Guide v1.10, Run Sheet v1.7 and S/4HANA Initial Load and Code Lists Guide v1.4. IDs from the New Services Solution Design v1.0."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. Purpose, scope and how to use this document",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This document is DOC-NSV-12 of the New Services pack. It gives the steps to move the New Services requests that are still open at go-live into SAP Service Cloud Version 2 (SCv2) as ZNSV cases. It is an add-on to the programme migration run book. It does not repeat the generic steps. It names them by their step number in the programme documents below, and adds the New Services steps MIG-NSV-01 to -30 and the checks MIG-NSV-R1 to -R13 [propose]."
+    },
+    {
+     "t": "p",
+     "text": "All IDs come from the New Services End-to-End Solution Design v1.0 (DOC-NSV-01, 'SD' below). New Services cutover tasks are also in the Cutover Plan (DOC-NSV-13). The full field mapping is in the Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'CRM to SCv2 migration'. Section 5 of this document is its summary."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Document",
+      "Version",
+      "What this document uses from it"
+     ],
+     "rows": [
+      [
+       "Data Migration Step-by-Step Guide",
+       "v1.10, 20 Dec 2026",
+       "Parts A to G. The New Services steps hook into A1, A3, A4, A4a, A7, B1, B4, B6, D3, D5, D6, D11, D12, D13 and R1 to R6."
+      ],
+      [
+       "Data Migration Run Sheet",
+       "v1.7, 20 Dec 2026",
+       "Sheets Run Sheet, Cutover Timeline, Issue Log (MI-nnn) and Known Fixes. The MIG-NSV rows of Appendix A are added to the copy of the Run Sheet for each run."
+      ],
+      [
+       "S/4HANA Initial Load and Code Lists Guide",
+       "v1.4, 20 Dec 2026",
+       "Phases L3 (contract accounts), L4 (premises), L5 (business partners), L7 (reconcile, External ID Mapping) and 11.1 (contracts and moves are not loaded)."
+      ],
+      [
+       "Data Migration Design",
+       "v1.7",
+       "Objects M01 to M19. ZNSV is a target case type of M10 (section 5A: queue Engineering / New Service, Cityworks work order number carried)."
+      ],
+      [
+       "Consolidated Migration Document",
+       "v1.8",
+       "Cutover tasks C007 to C056, checkpoints CP3 and CP4, go / no-go and failure rules (sections 10 and 11)."
+      ],
+      [
+       "DOC-NSV-01 Solution Design",
+       "v1.0, 23 Dec 2026",
+       "Stages (5.3), statuses and tenant code map (5.3), categories (5.2), extension fields (5.9), autoflows (5.5), S/4 objects (6), IDs (Appendix D)."
+      ]
+     ],
+     "widths": [
+      2.1,
+      1.2,
+      3.7
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Marks and sources"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**[propose]** = our design proposal. **[confirm]** = needs a check in the tenant, in a mock or with the owner named. **[x]** = value measured in mock 1.",
+      "SG p.N = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05. SG2026 p.N = the same guide, edition 2026-11-25 (chapter 45 'Data Import and Export' is cited from this edition). FU p.N = SAP Help 'Fiori for SAP Utilities'. NNWW design items are not SAP facts.",
+      "Roles are R-NSV IDs of SD Appendix D.1; R-NSV-05 New Services Supervisor is the data owner for New Services. 'Integrator' and 'Migration lead' are programme run book roles.",
+      "Examples use fictitious data only: 'TEST Developer LLC', '100 Test Avenue', numbers starting 999."
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "New IDs in this document [propose]",
+     "lines": [
+      "Objects M20 'In-flight New Services requests' and M21 'New Services Library documents' (next free after M19). Steps MIG-NSV-01 to -30 and checks MIG-NSV-R1 to -R13 (local labels).",
+      "Staging tables in schema MIG_SC: MIG_NSV_REG (register), MIG_NSV_TGT (load rows and SCv2 case IDs), MIG_NSV_ERR (rejects), ZMIG_NSV_STAGE, ZMIG_NSV_CAT, ZMIG_NSV_STATUS (mapping tables). Register row IDs NSV-MIG-nnnn.",
+      "Rules NS1-NS10, NS-X1-NS-X5, NS-D (section 4) and NT01 (as rule T01). Open decisions OD-NSV-31 to -34, test scripts TS-NSV-41, -42 and screenshots SS-NSV-78, -79 are proposed numbers after the last ones in SD v1.0 and in the other pack documents (TS-NSV-38 to -40 are taken by the Test Scripts workbook; SS-NSV-65 to -77 by other pack documents). Other pack documents take OD-NSV-35 to -43 and SS-NSV-80 to -84. All these numbers are registered in SD Appendix D.6 [propose]; the design owner moves them to SD section 10 and Appendix C when agreed [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. What moves and what stays",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The base rule of the programme stays: S/4HANA is the system of record. Business partners, contract accounts and premises reach SCv2 only by standard replication. Utilities transactional data is read live. Only data that SCv2 owns is imported. For New Services, SCv2 owns the request: the ZNSV case with its stage, dates, references and notes."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 What moves"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Obj.",
+      "What",
+      "Source",
+      "Target in SCv2",
+      "Method",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "M20 [propose]",
+       "In-flight New Services requests of all variants (NSI, SDF, ADJ, DEMO, FLOWTEST, SPDE)",
+       "Register MIG_NSV_REG, built from CRM open items, the New Services and demolition mailboxes, the R-drive fee sheet folders, the demolition spreadsheet and S/4 NSI orders (section 3)",
+       "Open ZNSV case: category MF_NSV_*, stage, status, extension fields of SD 5.9",
+       "SCv2 Data Import, entity Case, complete entity (SG2026 p.843-845); Initial Load on",
+       "Part of M10 (Design 5A)"
+      ],
+      [
+       "M11",
+       "Notes: CRM contact notes on the applicant, research text, register status note",
+       "CRM texts; register",
+       "Case Notes with note type ZMIG (read-only)",
+       "Notes sub-entity with parent_external_key (SG2026 p.845); after A4a",
+       "Step guide A4a, D10"
+      ],
+      [
+       "M12",
+       "Attachments: request form, unsigned and signed fee sheet, site plan, permit, demolition application, payment confirmation",
+       "R-drive folder; mailbox items; CRM content server",
+       "Archive link (link type ZLFC). Working copies uploaded by hand with attachment types ZNRQ, ZFEE, ZPLN, ZDMO, ZPAY [propose] (SD 5.11)",
+       "Data Import cannot import attachments (SG2026 p.814): link file (D12) and upload by hand (MIG-NSV-22)",
+       "Step guide D12; OD-NSV-33"
+      ],
+      [
+       "M01, M02",
+       "Applicant and End Customer accounts, contact persons",
+       "S/4 BP after CVI",
+       "Account, Individual Customer, Contact; Account on the case",
+       "Replication B4 (not imported). The case only points to them",
+       "L5"
+      ],
+      [
+       "M03",
+       "Miscellaneous contract accounts of applicants",
+       "S/4 FI-CA",
+       "Contract Account; value in the case field 'Contract account'",
+       "Replication B1. The DRF filter must include CA category Miscellaneous, also without a contract [confirm] (MIG-NSV-06)",
+       "L3.3"
+      ],
+      [
+       "M20",
+       "References to open fee items",
+       "S/4 FI-CA",
+       "Case fields 'FI-CA fee document' and 'Fee amount'",
+       "Reference values in the case file; the item itself stays in FI-CA",
+       "SD 6.3"
+      ],
+      [
+       "M20",
+       "Open NSI orders and Cityworks status",
+       "S/4 PM order; Cityworks",
+       "Case fields 'S/4 order number', 'S/4 order status', 'Cityworks work order', 'Installation date'",
+       "Reference values; D5 updates them after go-live",
+       "SD 6.4"
+      ],
+      [
+       "M20",
+       "Tap and premise references",
+       "S/4 IS-U and PM equipment",
+       "Case fields Premise, Installation, Tap number, Device location, Lot / subdivision, Meter size requested",
+       "Reference values; the premise object comes by replication B2",
+       "SD 6.2"
+      ],
+      [
+       "M21 [propose]",
+       "Fee sheet templates, request and demolition forms, installation guidelines",
+       "Current New Services forms (shared drive)",
+       "Library folder 'New Services' (SG p.289-292); guidelines also as standard attachment of 'NSV - Payment received / next steps'",
+       "Upload by hand in each tenant (up to 6 files per upload, SG p.292)",
+       "SD 5.11; CFG-NSV-07"
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.2,
+      1.3,
+      1.3,
+      1.6,
+      0.8
+     ],
+     "ref_col": 5
+    },
+    {
+     "t": "h2",
+     "text": "2.2 What stays in S/4 or in the source and is not migrated"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Data",
+      "Stays in",
+      "How users see it in the to-be",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Technical master data: connection object, premise, installations, device location, device, tap equipment and its classification (SDF agreement number, SDC paid date, amount, status)",
+       "S/4 IS-U and PM",
+       "Premise by replication (B2); detail by Enterprise Search and the ES62, ES57 tiles (FU p.29-33); tap equipment by IE03 [confirm tile]",
+       "S/4 is the system of record (SD 6.2)"
+      ],
+      [
+       "FI-CA documents: fee items, payments, payment lots, clearing, reversals, refunds",
+       "S/4 FI-CA",
+       "Contract Account Financials on the case (SG p.157); F2429 (FU p.36)",
+       "Read live, never copied (M19)"
+      ],
+      [
+       "NSI PM orders (created, released, technically completed), operations, settlement",
+       "S/4 PM",
+       "Order number and status on the case; MSH-NSV-03; IW33 tile",
+       "No SCv2 service order for New Services (SD decision 2)"
+      ],
+      [
+       "Cityworks work orders and field results",
+       "Cityworks",
+       "Work order number on the case; D5 after go-live",
+       "Field system of record"
+      ],
+      [
+       "Contracts and move-in documents of finished requests",
+       "S/4 IS-U",
+       "Read live (Initial Load Guide 11.1)",
+       "Not loaded by SAP's initial load"
+      ],
+      [
+       "Closed requests (completed or cancelled before the freeze)",
+       "R-drive (read-only), mailbox archive, CRM archive (M17)",
+       "Archive",
+       "Closed items are not migrated as cases (Design 5A)"
+      ],
+      [
+       "Historic fee sheets",
+       "R-drive, read-only",
+       "-",
+       "BPD-10 master data rule"
+      ],
+      [
+       "CRM interaction history about New Services (24 months)",
+       "Migrated by the generic M09 load",
+       "Phone Calls, Emails, Tasks on the account timeline",
+       "History is never a case (Step guide Part D)"
+      ],
+      [
+       "Federal Tax ID on fee sheets",
+       "Attached fee sheet only",
+       "-",
+       "Never copied into case fields or notes (BPD-10 rule)"
+      ],
+      [
+       "InvoiceCloud payment sheets",
+       "Not migrated",
+       "Replaced by 'NSV - Payment link'",
+       "SD decision 14; OD-NSV-25"
+      ]
+     ],
+     "widths": [
+      2.4,
+      1.2,
+      2.0,
+      1.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Load order and tool"
+    },
+    {
+     "t": "p",
+     "text": "The objects are loaded in this order. Section 6 gives the steps."
+    },
+    {
+     "t": "table",
+     "widths": [
+      0.45,
+      1.75,
+      1.85,
+      1.5,
+      1.45
+     ],
+     "headers": [
+      "#",
+      "What is loaded",
+      "Tool",
+      "Source",
+      "Steps"
+     ],
+     "rows": [
+      [
+       "1",
+       "Business partners, contacts, miscellaneous contract accounts, premises (M01-M04)",
+       "S/4 replication (DRFOUT, ISU_C4C_V2_TECH_OBJECTS_REPL); not imported",
+       "S/4",
+       "B1-B6; MIG-NSV-06"
+      ],
+      [
+       "2",
+       "Org unit Engineering / New Service, employees, users (M07)",
+       "SCv2 Data Import (Organizational Unit, Employee, User)",
+       "NNWW directory",
+       "C2-C4; MIG-NSV-07"
+      ],
+      [
+       "3",
+       "ZNSV cases with notes (M20, M11) as one complete-entity zip",
+       "SCv2 Data Import, entity Case, Import Create, Initial Load on, simulation first (SG2026 p.814-815)",
+       "Register MIG_NSV_REG via MIG_NSV_TGT",
+       "D11; MIG-NSV-18, -20"
+      ],
+      [
+       "4",
+       "Case IDs back to staging",
+       "SCv2 Data Export, entity Case (SG2026 p.818)",
+       "SCv2",
+       "MIG-NSV-21"
+      ],
+      [
+       "5",
+       "Archive links (M12)",
+       "ZLFC link file",
+       "R-drive archive copies; CRM content server",
+       "D12; MIG-NSV-22"
+      ],
+      [
+       "6",
+       "Working documents and End Customer parties",
+       "By hand on the case",
+       "Register DOC_LINKS, END_CUST_BP",
+       "MIG-NSV-22, -23"
+      ],
+      [
+       "7",
+       "Library documents (M21)",
+       "Library upload by hand (SG p.292)",
+       "Current New Services forms",
+       "MIG-NSV-24"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. Sources of in-flight requests and the New Services register",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "In the as-is process there is no single record of a New Services request (SD 3.10). A request lives in the mailbox, in an R-drive folder with the fee sheet, in CRM contact notes and business agreements, and in the R3 New Service objects and NSI order. A CRM extract alone does not find these requests. The migration therefore first builds one register row per open request in MIG_NSV_REG [propose]. The register is the source of the case load and of every check."
+    },
+    {
+     "t": "h2",
+     "text": "3.1 Sources"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source",
+      "What it gives",
+      "How it is extracted",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "S1",
+       "CRM 7.0 open items",
+       "Open service requests or follow-ups for New Services, if any; CRM object ID; BP",
+       "ZSC_MIG_IR_EXTRACT with P_OPEN = X and S_PROCTY = the New Services transaction types [confirm which types New Services uses] (Step guide D3)",
+       "Integrator"
+      ],
+      [
+       "S2",
+       "CRM contact notes and business agreements",
+       "Applicant BP, miscellaneous business agreement (= FI-CA contract account), contact notes (SOP p.34-38)",
+       "Notes file of the same extract, selected by the applicant BPs of the register",
+       "Integrator"
+      ],
+      [
+       "S3",
+       "New Services mailbox and demolition mailbox",
+       "Requests not yet answered or waiting for the requestor; signed fee sheets received",
+       "The team lists every open thread in the register template (one row per request)",
+       "R-NSV-01"
+      ],
+      [
+       "S4",
+       "R-drive fee sheet folders (by year and jurisdiction; codes INFO, IRR, REL, ADJ, REPL; SDF)",
+       "Fee sheet date, amounts, code, lots, signed or not",
+       "The team adds the fee sheet data to the row; path of each file in DOC_LINKS",
+       "R-NSV-01, R-NSV-02"
+      ],
+      [
+       "S5",
+       "Demolition spreadsheet",
+       "Open DEMO requests and sever status",
+       "Rows copied into the register",
+       "R-NSV-01"
+      ],
+      [
+       "S6",
+       "S/4 NSI orders not technically completed",
+       "Order number, system status, premise, partners NewService Applicant and NewService Customer, dates",
+       "IW38 variant by NSI order type and planner group, status not TECO and not closed (RPT-NSV-11) [confirm order type, OD-NSV-30]; S4-NSV-03 for orders closed in the last [30] days without a move-in (RPT-NSV-12)",
+       "Integrator"
+      ],
+      [
+       "S7",
+       "S/4 FI-CA items on miscellaneous contract accounts",
+       "Fee document, amount, open, partly or fully cleared",
+       "FI-CA list by CA category [confirm transaction] (RPT-NSV-10); FPL9 per account for a sample",
+       "R-NSV-04"
+      ],
+      [
+       "S8",
+       "Cityworks open work orders",
+       "Work order number and status for NSI, SDF, ADJ, SPDE and sever work",
+       "Cityworks export with the S/4 order or reference [confirm format]",
+       "R-NSV-06"
+      ],
+      [
+       "S9",
+       "Flow test requests at Strategic Governance",
+       "Requests waiting for the fee or the test",
+       "List from the engineer",
+       "R-NSV-08"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.4,
+      1.75,
+      2.6,
+      0.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Register columns (MIG_NSV_REG)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Column",
+      "Content",
+      "Source",
+      "Used for"
+     ],
+     "rows": [
+      [
+       "REG_ID",
+       "NSV-MIG-nnnn [propose]",
+       "Generated",
+       "external_key of the case"
+      ],
+      [
+       "CRM_REF",
+       "CRM object ID, if the request is in CRM",
+       "S1",
+       "Extension field CRM Reference; external_key if present (rule T09)"
+      ],
+      [
+       "VARIANT, PURPOSE",
+       "NSI, SDF, ADJ, DEMO, FLOWTEST, SPDE, OTH; INFO, IRR, REL, ADJ, REPL",
+       "S3, S4, S5, S9",
+       "Category and Request purpose (4.3)"
+      ],
+      [
+       "APPLICANT_BP, CONTACT_BP, END_CUST_BP",
+       "S/4 BP numbers",
+       "S2, S6 partners",
+       "Account, Contact, End Customer (rule NT01)"
+      ],
+      [
+       "MISC_CA",
+       "Miscellaneous contract account",
+       "S2, S7",
+       "Contract account"
+      ],
+      [
+       "SERVICE_ADDR, LOT, JURISDICTION",
+       "Service address or lot / subdivision; jurisdiction",
+       "S4",
+       "Subject, Lot / subdivision, Jurisdiction"
+      ],
+      [
+       "PREMISE, INSTALLATION, DEVICE_LOC, TAP, METER_SIZE",
+       "S/4 IDs and requested size",
+       "S4, S6",
+       "Extension fields of the same name"
+      ],
+      [
+       "FEE_SHEET_DATE, SIGNED, FEE_AMOUNT, DEVIATION_AMT",
+       "Date; Y / N; total; credit or non-schedule amount",
+       "S4",
+       "Fee fields and dates (rule NS-D)"
+      ],
+      [
+       "FICA_DOC, FEE_STATUS",
+       "Document number; NONE, OPEN, PARTIAL, CLEARED",
+       "S7",
+       "FI-CA fee document; stage"
+      ],
+      [
+       "S4_ORDER, ORDER_STATUS, INSTALL_DATE",
+       "Order; CRTD, REL, TECO [confirm codes]; date from #18",
+       "S6",
+       "S/4 order fields; stage"
+      ],
+      [
+       "CW_WO, CW_STATUS",
+       "Cityworks number and status",
+       "S8",
+       "Cityworks work order; stage"
+      ],
+      [
+       "SITE_PLAN, EASEMENT, CERT_DATE",
+       "Y / N; demolition certification date",
+       "S4, S5",
+       "Extension fields"
+      ],
+      [
+       "OWNER, RECEIVED_DATE",
+       "Technician who works the request; date of the first e-mail",
+       "S3",
+       "Processor; Reported on; Original Date / Agent"
+      ],
+      [
+       "DOC_LINKS",
+       "R-drive paths or archive document IDs",
+       "S3, S4",
+       "ZLFC links; upload list"
+      ],
+      [
+       "DECISION, NOTE",
+       "MIGRATE, CLOSE IN LEGACY, REJECT; short status text without Federal Tax ID or card data",
+       "R-NSV-05; team",
+       "Load selection; ZMIG note"
+      ]
+     ],
+     "widths": [
+      1.9,
+      2.1,
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.3 Register rules"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "One register row is one request and one case. An SDF fee sheet with up to 5 lots is one row (SD 5.2).",
+      "Rows from different sources are merged by these keys, in this order: S/4 order number; miscellaneous contract account; premise; applicant BP plus service address or lot.",
+      "Every S/4 NSI order of S6 that is not technically completed must have a register row or a written close decision (check MIG-NSV-R6).",
+      "The register lives on the secured migration share with named access (Step guide A3). It holds personal data of requestors: no copies on local drives or in e-mail.",
+      "Federal Tax ID, card data and bank data are never typed into the register. The signed fee sheet is referenced by its path only."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Mapping: stage, status, category and code lists",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "4.1 Stage derivation (table ZMIG_NSV_STAGE) [propose]"
+    },
+    {
+     "t": "p",
+     "text": "The stage is derived from the evidence in the register. Rules are checked from top to bottom; the first rule that matches sets the stage. The stage codes, statuses and phases are those of SD 5.3."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Rule",
+      "Evidence in the register",
+      "Stage",
+      "Status",
+      "Phase",
+      "Note"
+     ],
+     "rows": [
+      [
+       "NS1",
+       "Move-in done (active contract for the End Customer in S/4)",
+       "Not migrated",
+       "-",
+       "-",
+       "Finish in legacy before C026: SWC note, completion message; then close"
+      ],
+      [
+       "NS2",
+       "ORDER_STATUS = TECO or CW_STATUS closed; no move-in",
+       "INS",
+       "Z5",
+       "Move-in",
+       "Shows in work list 'NSV - installed' (AL-NSV-21); AF-NSV-04 does not run on import"
+      ],
+      [
+       "NS3",
+       "VARIANT ADJ or DEMO; field work done (Cityworks closed or sever done); completion or certification not sent",
+       "WCP",
+       "Z5",
+       "Construction",
+       "Technician sends the completion or certification and completes"
+      ],
+      [
+       "NS4",
+       "ORDER_STATUS = REL, or DEMO sever request sent",
+       "CON",
+       "Z2",
+       "Construction",
+       "Cityworks work order number in CW_WO if it exists"
+      ],
+      [
+       "NS5",
+       "FEE_STATUS = CLEARED for all fee items",
+       "PAD",
+       "Z1",
+       "Payment",
+       "Shows in 'NSV - paid not released' after 2 business days (AL-NSV-20)"
+      ],
+      [
+       "NS6",
+       "FEE_STATUS = OPEN or PARTIAL (fee posted, payment request sent)",
+       "AWP",
+       "04",
+       "Payment",
+       "Dates loaded, so 'NSV - payment due' works (AL-NSV-06)"
+      ],
+      [
+       "NS7",
+       "SIGNED = Y; no fee posted",
+       "FAC",
+       "02",
+       "Fee",
+       "Next step: contract account (MSH-NSV-01) and fee"
+      ],
+      [
+       "NS8",
+       "FEE_SHEET_DATE filled; SIGNED = N",
+       "FSN",
+       "04",
+       "Fee",
+       "Dates loaded, so 'NSV - fee expiring' works (AL-NSV-07)"
+      ],
+      [
+       "NS9",
+       "Research started (owner, notes or draft fee sheet)",
+       "RES",
+       "02",
+       "Intake",
+       "-"
+      ],
+      [
+       "NS10",
+       "None of the above",
+       "RCV",
+       "01",
+       "Intake",
+       "Status 01 Open"
+      ]
+     ],
+     "widths": [
+      0.5,
+      2.4,
+      0.8,
+      0.55,
+      0.85,
+      1.9
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Rule",
+      "Exception",
+      "Handling"
+     ],
+     "rows": [
+      [
+       "NS-X1",
+       "Fee sheet older than 30 days and not paid (E2)",
+       "Decide in legacy before C022: new fee sheet or close. If still open at freeze, migrate at FSN or AWP with the real dates; the case appears in 'NSV - fee expired' (AL-NSV-08) and the technician follows E2 after go-live."
+      ],
+      [
+       "NS-X2",
+       "Order released but fee not cleared (E8)",
+       "Migrate at CON with the note 'Released without Paid in legacy'. The Supervisor reviews it in the first T30 view (AL-NSV-25) and decides on AP-NSV-02 after go-live [propose]."
+      ],
+      [
+       "NS-X3",
+       "Fee deviation approval still open in legacy",
+       "Decide before C022. If still open, migrate at RES or FAC with Approval reason = Fee deviation and the Deviation amount. Status is not Pending Approval at load. The technician requests AP-NSV-01 in week 1 (T22)."
+      ],
+      [
+       "NS-X4",
+       "Purpose INFO",
+       "Answer and close in legacy. Migrate only if the research is still open (stage RES)."
+      ],
+      [
+       "NS-X5",
+       "Request cancelled after payment, refund not finished",
+       "Not migrated as a case. Accounting finishes the reversal and refund in S/4 under BPD-05 [propose] [confirm]."
+      ]
+     ],
+     "widths": [
+      0.6,
+      2.0,
+      4.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Status codes by tenant (table ZMIG_NSV_STATUS)"
+    },
+    {
+     "t": "p",
+     "text": "NNWW's own tenants use the design codes. The shared training tenant uses free Y codes (SD 5.3 box; OD-NSV-01). The load file takes the code of the target tenant."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Stage",
+      "Status",
+      "NNWW tenants (test, production)",
+      "Shared training tenant",
+      "Lifecycle / assignment (SG p.126)"
+     ],
+     "rows": [
+      [
+       "RCV",
+       "Open",
+       "01",
+       "01",
+       "Open / Processor Action"
+      ],
+      [
+       "RES, FAC",
+       "In Process",
+       "02",
+       "02",
+       "In Process / Processor Action"
+      ],
+      [
+       "FSN, AWP",
+       "Customer Action",
+       "04",
+       "04",
+       "In Process / Requestor Action"
+      ],
+      [
+       "PAD",
+       "Pending Back Office",
+       "Z1",
+       "Y1 [confirm free]",
+       "In Process / Processor Action"
+      ],
+      [
+       "CON",
+       "Field Order Created",
+       "Z2",
+       "Y2 [confirm free]",
+       "In Process / Processor Action"
+      ],
+      [
+       "INS, WCP",
+       "Field Work Completed",
+       "Z5",
+       "Z5",
+       "In Process / Processor Action"
+      ],
+      [
+       "Not loaded",
+       "Pending Approval, Cancelled, Completed, Closed",
+       "Z3, Z8, 05, 06",
+       "Y3, Z8, 05, 06",
+       "Migrated cases are open; approvals restart in SCv2 (NS-X3)"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.5,
+      1.5,
+      1.4,
+      1.7
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Category and request purpose (table ZMIG_NSV_CAT)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Evidence",
+      "Level 1",
+      "Level 2",
+      "Request purpose"
+     ],
+     "rows": [
+      [
+       "NSI fee sheet with code INFO, IRR, REL or REPL",
+       "MF_NSV",
+       "MF_NSV_NSI",
+       "INFO, IRR, REL, REPL (relocation over 5 ft = REL)"
+      ],
+      [
+       "NSI fee sheet with code ADJ (move under 5 ft)",
+       "MF_NSV",
+       "MF_NSV_ADJ",
+       "ADJ"
+      ],
+      [
+       "SDF fee sheet (meter set on an existing tap)",
+       "MF_NSV",
+       "MF_NSV_SDF",
+       "-"
+      ],
+      [
+       "Demolition mailbox or demolition spreadsheet",
+       "MF_NSV",
+       "MF_NSV_DEMO",
+       "-"
+      ],
+      [
+       "Request forwarded by Strategic Governance (flow test)",
+       "MF_NSV",
+       "MF_NSV_FLOWTEST",
+       "-"
+      ],
+      [
+       "NSI with SPDE installation type (2-inch sprinkler)",
+       "MF_NSV",
+       "MF_NSV_SPDE",
+       "-"
+      ],
+      [
+       "Not clear from the evidence",
+       "MF_NSV",
+       "MF_NSV_OTH",
+       "Supervisor reviews before load"
+      ]
+     ],
+     "widths": [
+      2.6,
+      0.9,
+      1.4,
+      2.1
+     ]
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The load file carries both the category ID and the display ID of each level (template columns, SG2026 p.844). Use the IDs of the catalog in the target tenant: UC_MF in the shared tenant, NNWW_MF in NNWW's own tenants (SD 5.2) [confirm]. The catalog must be active before the load (SG p.145) and set 'Used With' Case [confirm in tenant].",
+      "MF_NSV_HYDRANT and MF_NSV_TAP are not migration targets (SD 2.1; OD-NSV-03)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.4 Other values"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Value at load",
+      "Source / rule"
+     ],
+     "rows": [
+      [
+       "Case Type",
+       "ZNSV",
+       "Fixed"
+      ],
+      [
+       "Priority Code",
+       "Normal",
+       "Design 5A priority map; no urgent path for New Services (SD 6.4)"
+      ],
+      [
+       "Language",
+       "EN",
+       "Fixed"
+      ],
+      [
+       "Jurisdiction",
+       "NNWW code list",
+       "Register JURISDICTION; no hit -> MIG_NSV_ERR"
+      ],
+      [
+       "Meter size requested",
+       "Code list of SD 5.9 [confirm list]",
+       "Register METER_SIZE"
+      ],
+      [
+       "Site plan required, Easement required",
+       "Yes / No",
+       "Register; blank if unknown"
+      ],
+      [
+       "Approval reason",
+       "None (default); Fee deviation only by NS-X3",
+       "SD 5.9"
+      ],
+      [
+       "Note type",
+       "ZMIG (Internal on, Updatable By None, Deletable By None)",
+       "Step guide A4a"
+      ],
+      [
+       "Fee valid until, Payment due, Fee reminder date",
+       "Fee sheet date + 30, + 14, + 21 days (rule NS-D)",
+       "Same logic as DET-NSV-01; computed in staging, because the load must not depend on a determination at import [confirm in mock 1]"
+      ]
+     ],
+     "widths": [
+      2.0,
+      2.4,
+      2.6
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Field mapping summary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "One row per target field of the Case import template (SG2026 p.843-845) and of the ZNSV extension fields (SD 5.9). The full mapping with field lengths, formats and test values is in DOC-NSV-20, sheet 'CRM to SCv2 migration'. Extension fields appear in the downloaded template once they exist; download a fresh template for every run (SG2026 p.810-811)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "SCv2 target (template column or extension field)",
+      "Type",
+      "Source (register / CRM / S/4)",
+      "Rule",
+      "Mandatory"
+     ],
+     "rows": [
+      [
+       "external_key",
+       "Text",
+       "REG_ID; CRM_REF if present",
+       "NSV-MIG-nnnn, or the CRM object ID (rule T09). Mandatory for a complete-entity import (SG2026 p.815)",
+       "Yes"
+      ],
+      [
+       "Case Type",
+       "Code",
+       "-",
+       "ZNSV",
+       "Yes"
+      ],
+      [
+       "Subject",
+       "Text",
+       "VARIANT, SERVICE_ADDR or LOT, applicant name",
+       "'<variant> - <address or lot> - <applicant>'; cut to the field length (rule T04)",
+       "Yes"
+      ],
+      [
+       "Status Code",
+       "Code",
+       "Stage",
+       "Table 4.2 for the target tenant",
+       "Yes"
+      ],
+      [
+       "Priority Code; Language",
+       "Code",
+       "-",
+       "Normal; EN",
+       "Yes"
+      ],
+      [
+       "Account_Account ID or Individual Customer_Individual Customer ID",
+       "ID",
+       "APPLICANT_BP (S/4 BP number)",
+       "Rule NT01: SCv2 ID from MIG_IDMAP (Step guide B6). Organisation -> Account; person -> Individual Customer. No hit -> MIG_NSV_ERR",
+       "Yes"
+      ],
+      [
+       "Contact_Contact ID",
+       "ID",
+       "CONTACT_BP",
+       "MIG_IDMAP; blank if none",
+       "No"
+      ],
+      [
+       "Service Team_Service Team ID",
+       "ID",
+       "-",
+       "Org unit Engineering / New Service by external key (Step guide C2; SD 5.8)",
+       "Yes"
+      ],
+      [
+       "Processor_Processor ID",
+       "ID",
+       "OWNER",
+       "Employee by external key (Step guide C3); blank = team pick-up",
+       "No"
+      ],
+      [
+       "Case Category Level 1 and Level 2 (ID and Display ID)",
+       "Code",
+       "VARIANT, PURPOSE",
+       "Table 4.3",
+       "Yes"
+      ],
+      [
+       "Description_Note ID_HTML_CONTENT",
+       "HTML",
+       "NOTE",
+       "Short request summary; no Federal Tax ID",
+       "No"
+      ],
+      [
+       "TimePoints_Reported on",
+       "Date-time",
+       "RECEIVED_DATE",
+       "Date of the first request e-mail [confirm time zone handling]",
+       "No"
+      ],
+      [
+       "New service stage",
+       "Code list",
+       "Rules NS1-NS10",
+       "RCV, RES, FSN, FAC, AWP, PAD, CON, INS, WCP (never DON or CAN at load)",
+       "Yes"
+      ],
+      [
+       "Request purpose; Jurisdiction",
+       "Code list",
+       "PURPOSE; JURISDICTION",
+       "Tables 4.3 and 4.4",
+       "NSI: yes"
+      ],
+      [
+       "Contract account",
+       "Text",
+       "MISC_CA",
+       "Miscellaneous CA; must exist in SCv2 after B1 (check MIG-NSV-R4)",
+       "From FAC"
+      ],
+      [
+       "Premise; Installation",
+       "Text",
+       "PREMISE; INSTALLATION",
+       "S/4 IDs as text with leading zeros (SG2026 p.820)",
+       "When known"
+      ],
+      [
+       "S/4 order number; S/4 order status",
+       "Text",
+       "S4_ORDER; ORDER_STATUS",
+       "Status text Created, Released, Completed (SD 6.4)",
+       "NSI, SDF, ADJ, SPDE from FAC"
+      ],
+      [
+       "Meter / device number; Installation date",
+       "Text; Date",
+       "#18 result in S/4",
+       "Only at INS",
+       "INS"
+      ],
+      [
+       "Meter size requested; Tap number; Device location; Lot / subdivision",
+       "Code list; Text",
+       "METER_SIZE; TAP; DEVICE_LOC; LOT",
+       "As in the register",
+       "No"
+      ],
+      [
+       "Fee sheet date; Fee amount",
+       "Date; Amount (USD)",
+       "FEE_SHEET_DATE; FEE_AMOUNT",
+       "Total of the latest fee sheet",
+       "From FSN"
+      ],
+      [
+       "Fee valid until; Payment due; Fee reminder date",
+       "Date",
+       "FEE_SHEET_DATE",
+       "Rule NS-D: + 30, + 14, + 21 days",
+       "From FSN"
+      ],
+      [
+       "FI-CA fee document",
+       "Text",
+       "FICA_DOC",
+       "Document of the open or cleared fee item",
+       "From AWP"
+      ],
+      [
+       "Approval reason; Deviation amount",
+       "Code list; Amount",
+       "DEVIATION_AMT",
+       "None, or Fee deviation with the amount (NS-X3)",
+       "No"
+      ],
+      [
+       "Cityworks work order",
+       "Text",
+       "CW_WO",
+       "From the Cityworks export",
+       "CON (NSI)"
+      ],
+      [
+       "Site plan required; Easement required; Date certification sent",
+       "Code list; Date",
+       "SITE_PLAN; EASEMENT; CERT_DATE",
+       "Yes / No; DEMO date only",
+       "No"
+      ],
+      [
+       "Move-in date",
+       "Date",
+       "-",
+       "Empty: requests with a move-in are not migrated (NS1)",
+       "-"
+      ],
+      [
+       "End Customer (party Z05, or field 'End Customer BP' if OP-02 drops Z05)",
+       "Party or Text",
+       "END_CUST_BP",
+       "Z05 only if the import template offers custom party roles [confirm, OD-NSV-34]; else the field (OD-NSV-18) or by hand (MIG-NSV-23)",
+       "NSI, SDF, SPDE when known"
+      ],
+      [
+       "CRM Reference; Original Date; Original Agent",
+       "Text; Date; Text",
+       "CRM_REF; RECEIVED_DATE; OWNER",
+       "Migration fields on Case (Step guide A4). Created by / on are the import user and time (SG2026 p.811)",
+       "Yes"
+      ],
+      [
+       "Case Notes: parent_external_key, Note ID_HTML_CONTENT, Note ID_NOTE_TYPE",
+       "HTML",
+       "CRM texts; register NOTE",
+       "ZMIG; first line '[CRM <text ID> <description>]' or '[Register <source>]' (rule T06); Federal Tax ID and card data removed",
+       "No"
+      ],
+      [
+       "Attachments",
+       "-",
+       "DOC_LINKS",
+       "Not in the import (SG2026 p.814). ZLFC link (D12) and upload by hand (MIG-NSV-22)",
+       "-"
+      ]
+     ],
+     "widths": [
+      2.3,
+      0.9,
+      1.7,
+      3.6,
+      1.0
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "6. Step by step",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Run the steps in this order in every mock and at cutover. A step starts only when the steps it depends on are done (Run Sheet column 'Depends on'). Log every error or reject as MI-nnn in the Run Sheet Issue Log. Paths use '>' between menu levels."
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Prepare"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What",
+      "How (system, report, path, settings)",
+      "Who",
+      "Done when",
+      "Guide / task"
+     ],
+     "rows": [
+      [
+       "MIG-NSV-01",
+       "Confirm the approach and the scope",
+       "The New Services Supervisor confirms OD-NSV-31: requests open at freeze become ZNSV cases; only requests that finish before C026 are finished in legacy. Scope count by variant recorded in the migration tracker",
+       "R-NSV-05; migration lead",
+       "Signed scope with counts by variant",
+       "A1"
+      ],
+      [
+       "MIG-NSV-02",
+       "Check the ZNSV configuration in the target tenant",
+       "Case type ZNSV active; status schema with the codes of 4.2; stage code list; the 20 new and 7 existing extension fields of SD 5.9; catalog with MF_NSV_*; ZMIG assigned to Case; link type ZLFC; attachment types of SD 5.11. Download the Case template: User Menu > System Settings > All Settings > Data Import and Export > Import and Export Data > Download Template > Case > CSV > Complete Entity on (SG2026 p.811)",
+       "R-NSV-11",
+       "Template shows every target of section 5",
+       "A4, A4a; C017"
+      ],
+      [
+       "MIG-NSV-03",
+       "Keep autoflows silent during the import",
+       "Business Flow > Autoflow: AF-NSV-01 and AF-NSV-09 (On create) with 'Enable for Bulk Operations' off, so the import sends no acknowledgement and no team notice; a disabled action is skipped in Data Import (SG2026 p.726). AF-NSV-02 and AF-NSV-04 keep the switch off until MIG-NSV-25. In mock 1, record whether VAL-NSV-01 to -03 and DET-NSV-01, -02 run on import with Initial Load on [confirm, OD-NSV-34]",
+       "R-NSV-11",
+       "Mock 1: no e-mail, no notice, Rule Logs clean (SG p.199)",
+       "A4"
+      ],
+      [
+       "MIG-NSV-04",
+       "Create the staging tables and the register template",
+       "Schema MIG_SC: MIG_NSV_REG, MIG_NSV_TGT, MIG_NSV_ERR, ZMIG_NSV_STAGE, ZMIG_NSV_CAT, ZMIG_NSV_STATUS [propose]. Register template (xlsx, columns of 3.2) on the secured share with named access",
+       "Integrator",
+       "Tables created; template shared with R-NSV-01, -02",
+       "A3"
+      ],
+      [
+       "MIG-NSV-05",
+       "Sign the mapping tables",
+       "ZMIG_NSV_STAGE (4.1), ZMIG_NSV_STATUS (4.2), ZMIG_NSV_CAT (4.3). Add the ZNSV rows to the generic ZMIG_CASETYPE, ZMIG_STATUS and ZMIG_PRIO",
+       "R-NSV-05; integrator",
+       "Signed by the BPD-10 owner",
+       "A7"
+      ],
+      [
+       "MIG-NSV-06",
+       "Make sure miscellaneous CAs and one-off applicants replicate",
+       "B1: the DRF filter (DRFF) of model ZSC_INIT_CA includes CA category Miscellaneous, also accounts without a contract [confirm, OD-NSV-11]. B4: the BP filter includes the grouping of one-off developers and End Customers without a contract",
+       "Integrator; R-NSV-04",
+       "20 register CAs and BPs found in SCv2 after B1 and B4",
+       "B1, B4; L3.3"
+      ],
+      [
+       "MIG-NSV-07",
+       "Prepare team, users and internal contacts",
+       "Org unit Engineering / New Service and the employees who own requests exist (C2, C3); users of R-NSV-01, -02, -05 log on (C4). Meter group and Strategic Governance contacts for AF-NSV-04 and -06 exist [confirm Q14]",
+       "R-NSV-11",
+       "Owners of all register rows exist as employees",
+       "C2-C4"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.5,
+      3.45,
+      1.1,
+      1.65,
+      0.95
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Extract and build the register"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What",
+      "How (system, report, path, settings)",
+      "Who",
+      "Done when",
+      "Guide / task"
+     ],
+     "rows": [
+      [
+       "MIG-NSV-08",
+       "Extract CRM open New Services items and notes",
+       "CRM: SE38 > ZSC_MIG_IR_EXTRACT, P_OPEN = X, S_PROCTY = New Services types [confirm]; notes file for the applicant BPs listed in the register. Items are selected by status at freeze, whatever their age",
+       "Integrator",
+       "Counts equal SE16 on CRMD_ORDERADM_H",
+       "D3"
+      ],
+      [
+       "MIG-NSV-09",
+       "Extract the S/4 order and fee lists",
+       "IW38 variant: NSI order type, New Services planner group, status not TECO and not closed (RPT-NSV-11) [confirm]; S4-NSV-03 for closures in the last [30] days (RPT-NSV-12); FI-CA items on CA category Miscellaneous (RPT-NSV-10) [confirm transaction]",
+       "Integrator; R-NSV-04",
+       "Files in staging with run ID",
+       "New (no generic step)"
+      ],
+      [
+       "MIG-NSV-10",
+       "Extract open Cityworks work orders",
+       "Cityworks export of open NSI, SDF, ADJ, SPDE and sever work orders with the S/4 order or reference [confirm format]",
+       "R-NSV-06",
+       "File in staging",
+       "New"
+      ],
+      [
+       "MIG-NSV-11",
+       "The team fills the register",
+       "Mailboxes (S3), R-drive (S4), demolition spreadsheet (S5) and the flow test list (S9): one row per open request; DOC_LINKS; NOTE. No Federal Tax ID, card or bank data",
+       "R-NSV-01, -02, -08",
+       "Every open thread and open fee sheet has a row or a close decision",
+       "D3"
+      ],
+      [
+       "MIG-NSV-12",
+       "Merge and remove duplicates",
+       "Merge rows by the keys of 3.3. S6 orders without a row go to the orphan list; rows without any S/4 or CRM evidence are checked with the owner",
+       "Integrator; R-NSV-01",
+       "Orphan list empty or each item decided",
+       "New"
+      ],
+      [
+       "MIG-NSV-13",
+       "Close in legacy what can be closed",
+       "Supervisor review of every row: INFO answered (NS-X4); moved-in (NS1); expired without reply (NS-X1); cancelled (NS-X5). DECISION = MIGRATE or CLOSE IN LEGACY, with reason",
+       "R-NSV-05",
+       "Every row has a decision",
+       "D3; C022"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.5,
+      3.45,
+      1.1,
+      1.65,
+      0.95
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "6.3 Map and transform"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What",
+      "How (system, report, path, settings)",
+      "Who",
+      "Done when",
+      "Guide / task"
+     ],
+     "rows": [
+      [
+       "MIG-NSV-14",
+       "Resolve accounts and contacts (rule NT01)",
+       "APPLICANT_BP, CONTACT_BP, END_CUST_BP through MIG_IDMAP (Step guide B6). Run again on the cutover Saturday with the production ID mapping (C035). No hit -> MIG_NSV_ERR",
+       "Integrator",
+       "MIG_NSV_REG (MIGRATE) = MIG_NSV_TGT + MIG_NSV_ERR",
+       "D5 (rule T01)"
+      ],
+      [
+       "MIG-NSV-15",
+       "Derive stage, status and category",
+       "ZMIG_NSV_STAGE, ZMIG_NSV_STATUS for the target tenant, ZMIG_NSV_CAT; rules NS1-NS10 and NS-X1-NS-X5",
+       "Integrator",
+       "Every row has stage, status and category",
+       "D5 (rules T12-T14)"
+      ],
+      [
+       "MIG-NSV-16",
+       "Compute dates and check amounts",
+       "Rule NS-D: Fee valid until, Payment due, Fee reminder date. FEE_AMOUNT compared with the FI-CA open item for stage AWP; differences to R-NSV-04",
+       "Integrator; R-NSV-04",
+       "10-row sample correct; no unexplained amount difference",
+       "D5"
+      ],
+      [
+       "MIG-NSV-17",
+       "Build notes and archive links",
+       "Rule T06: ZMIG note as HTML with the first line '[CRM ...]' or '[Register ...]'; text checked for Federal Tax ID and card numbers; ZLFC link rows for the archive copies of the R-drive documents (D12)",
+       "Integrator",
+       "10-row sample correct; no sensitive number in notes",
+       "D5, D12"
+      ],
+      [
+       "MIG-NSV-18",
+       "Build the load file",
+       "Zip of the Case complete entity: Case.csv and Case Notes.csv, UTF-8, blank attachment template kept; select the files, not the folder (SG2026 p.814). One file is enough below 50,000 rows",
+       "Integrator",
+       "Simulation without errors",
+       "D5, D11"
+      ],
+      [
+       "MIG-NSV-19",
+       "Decide the rejects",
+       "Supervisor reviews MIG_NSV_ERR: link to another BP, create the BP in S/4 after go-live and add the case by hand, or close in legacy",
+       "R-NSV-05",
+       "Every reject decided in writing",
+       "D6; C009"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.5,
+      3.45,
+      1.1,
+      1.65,
+      0.95
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "6.4 Load and complete the cases"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What",
+      "How (system, report, path, settings)",
+      "Who",
+      "Done when",
+      "Guide / task"
+     ],
+     "rows": [
+      [
+       "MIG-NSV-20",
+       "Import the ZNSV cases",
+       "User Menu > System Settings > All Settings > Data Import and Export > Import and Export Data > Import > Create > Case > Complete Entity > Initial Load on > Simulation Mode on > upload > Import Data; then the same with Simulation off (SG2026 p.814-815). Run with the generic open cases (D11) or right after them",
+       "Integrator",
+       "Task Completed; error file empty or fixed",
+       "D11; C036"
+      ],
+      [
+       "MIG-NSV-21",
+       "Capture the case IDs",
+       "Export > Case, filter Case Type = ZNSV and CRM Reference or created on = load date (SG2026 p.818) -> MIG_NSV_TGT (case ID, technical ID). Case has no ID mapping (SG2026 p.823), so every later Import Update uses this export (SG2026 p.818-819). Download task logs: they are kept about one month (SG2026 p.810)",
+       "Integrator",
+       "100 % of rows have a case ID; logs saved",
+       "D11; R6"
+      ],
+      [
+       "MIG-NSV-22",
+       "Link documents and upload working files",
+       "ZLFC links from the D12 file. The New Services team uploads on each case the latest fee sheet (signed if received) and the request form, with attachment types ZFEE and ZNRQ; DEMO also ZDMO [propose, OD-NSV-33]",
+       "Integrator; R-NSV-01",
+       "Each case has its fee sheet or an archive link",
+       "D12; C041"
+      ],
+      [
+       "MIG-NSV-23",
+       "Add End Customer parties if the import did not carry them",
+       "Open the case > Parties > add New Service Customer (Z05) from END_CUST_BP; list from MIG_NSV_TGT",
+       "R-NSV-01",
+       "List done for NSI, SDF, SPDE",
+       "New"
+      ],
+      [
+       "MIG-NSV-24",
+       "Load the Library documents (M21)",
+       "Library > folder 'New Services' > upload Field Installation Request 06-2023, NSI fee sheet template 07-01-2024, SDF fee sheet template 05-2023, demo application 11-15-2024, NNWW Guidelines for New Service Installation; restrict access to the New Services role holders (SG p.289-292) [confirm team restriction]. Fee values checked against the current schedule [confirm]",
+       "R-NSV-11; R-NSV-05",
+       "Five files; access tested (SS-NSV-22)",
+       "C017"
+      ],
+      [
+       "MIG-NSV-25",
+       "Set the autoflow switches back",
+       "AF-NSV-02 and AF-NSV-04: 'Enable for Bulk Operations' on, as SD 5.5 needs for D5, SC-I10 and SC-I11 (OD-NSV-08). AF-NSV-01 and -09 stay off",
+       "R-NSV-11",
+       "Done after CP3 and before C044",
+       "C044"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.5,
+      3.45,
+      1.1,
+      1.65,
+      0.95
+     ],
+     "landscape": true
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-78",
+     "caption": "Data Import and Export: Case import task for the ZNSV load, status Completed [propose] - Import and Export Data (SG2026 p.814-815) - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Data Import and Export > Import and Export Data",
+     "landscape": true
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-79",
+     "caption": "Migrated ZNSV case: stage, extension fields, ZMIG note and ZLFC link [propose] - Agent: Cases > case detail - R-NSV-01",
+     "path": "Agent: Cases > case detail",
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "6.5 After go-live"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What",
+      "How (system, report, path, settings)",
+      "Who",
+      "Done when",
+      "Guide / task"
+     ],
+     "rows": [
+      [
+       "MIG-NSV-26",
+       "Give every requestor the case number",
+       "From each migrated case, the technician sends 'NSV - Acknowledgement' by hand in days 1 and 2, so later replies reach the case [propose]. How SCv2 links a reply to an existing case is [confirm in tenant]",
+       "R-NSV-01",
+       "Every migrated requestor has the case number",
+       "New"
+      ],
+      [
+       "MIG-NSV-27",
+       "Work the freeze-window mail",
+       "Mails received between Fri 18:00 and Sun 17:00 stay in the old mailbox. New requests become ZNSV cases by hand; replies on migrated requests go to the case as note and attachment",
+       "R-NSV-01",
+       "Freeze folder empty",
+       "C044-C047"
+      ],
+      [
+       "MIG-NSV-28",
+       "Catch up closures during the freeze",
+       "Run S4-NSV-03 (RPT-NSV-12) from the freeze date; set INS on the matching cases; check #27, #18 and D5 messages queued during the conversion [confirm]",
+       "R-NSV-01; R-NSV-12",
+       "T30 views without a gap",
+       "T17; T27"
+      ],
+      [
+       "MIG-NSV-29",
+       "First weekly reconciliation",
+       "T30 views (AL-NSV-20, -21, -25, -26) and RPT-NSV-18 on the migrated cases",
+       "R-NSV-05",
+       "Each gap has an owner",
+       "T30"
+      ],
+      [
+       "MIG-NSV-30",
+       "Archive the register and the evidence",
+       "Register, mapping tables, logs and sign-offs to the migration folder; staging data deleted within 90 days (C056)",
+       "Integrator",
+       "Evidence complete",
+       "R6; C056"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.5,
+      3.45,
+      1.1,
+      1.65,
+      0.95
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "7. Reconciliation and checks",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "These checks run at CP3 with the generic checks R1 to R4 and are signed at CP4. Targets in square brackets are measured in mock 1. The volume of open New Services requests is small, so most checks cover every case, not a sample."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Check",
+      "What",
+      "Method",
+      "Target",
+      "Guide"
+     ],
+     "rows": [
+      [
+       "MIG-NSV-R1",
+       "Counts",
+       "Register rows with DECISION = MIGRATE = cases imported + rejects with a decision; compare MIG_NSV_REG, MIG_NSV_TGT and the task log",
+       "100 %",
+       "R1"
+      ],
+      [
+       "MIG-NSV-R2",
+       "Category and stage",
+       "Count by MF_NSV_* category and stage in a ZNSV case export (RPT-NSV-01) against the register",
+       "100 %",
+       "R3b"
+      ],
+      [
+       "MIG-NSV-R3",
+       "Field check",
+       "All cases (or 200 if more) field by field against the register",
+       "100 % mandatory; >= [99] % all",
+       "R2"
+      ],
+      [
+       "MIG-NSV-R4",
+       "Account and contract account",
+       "Case account = partner of the contract account; CA and account found in External ID Mapping",
+       "100 %",
+       "R3, R3a"
+      ],
+      [
+       "MIG-NSV-R5",
+       "Order status against stage",
+       "CON <-> REL; INS <-> TECO; FAC, AWP, PAD <-> created or no order (IW38, RPT-NSV-11). NS-X2 cases listed apart",
+       "0 unexplained",
+       "New"
+      ],
+      [
+       "MIG-NSV-R6",
+       "Orphan orders",
+       "Every NSI order not technically completed has a migrated case or a close decision",
+       "0 orphans",
+       "New"
+      ],
+      [
+       "MIG-NSV-R7",
+       "Fee items",
+       "AWP: open item on the CA with amount = Fee amount; PAD: item cleared (F2429 or FPL9; RPT-NSV-10)",
+       "100 %",
+       "New"
+      ],
+      [
+       "MIG-NSV-R8",
+       "Cityworks",
+       "CON cases with a work order number match the Cityworks open list",
+       "100 %",
+       "New"
+      ],
+      [
+       "MIG-NSV-R9",
+       "Dates",
+       "Fee valid until, Payment due, Fee reminder date = fee sheet date + 30, + 14, + 21",
+       "100 %",
+       "New"
+      ],
+      [
+       "MIG-NSV-R10",
+       "Work lists",
+       "Saved searches 'NSV - payment due', 'NSV - fee expiring', 'NSV - fee expired', 'NSV - paid not released', 'NSV - installed' show the expected migrated cases (SD 5.8; control views RPT-NSV-08)",
+       "As register",
+       "New"
+      ],
+      [
+       "MIG-NSV-R11",
+       "No messages at load",
+       "No outbound e-mail and no autoflow run for migrated cases: Rule Logs with Log All Rules in the mock (SG p.199); case timelines without sent e-mail",
+       "0",
+       "New"
+      ],
+      [
+       "MIG-NSV-R12",
+       "Business validation",
+       "Supervisor and technicians open every migrated case (or 50 if more) and compare with the register, S/4 and Cityworks",
+       "Signed by R-NSV-05",
+       "R5; C042"
+      ],
+      [
+       "MIG-NSV-R13",
+       "Evidence",
+       "Register, mapping tables, simulation and import logs, error files, export of case IDs, sign-offs in the migration folder",
+       "Complete",
+       "R6"
+      ]
+     ],
+     "widths": [
+      1.0,
+      1.25,
+      3.0,
+      1.0,
+      0.75
+     ],
+     "ref_col": 4
+    }
+   ]
+  },
+  {
+   "h": "8. Cutover timing and freeze",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The New Services tasks follow the programme cutover tasks (Consolidated Migration Document 10; Run Sheet 'Cutover Timeline'). Offsets count back from go-live Monday."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "When (task)",
+      "New Services activity",
+      "Owner",
+      "Steps"
+     ],
+     "rows": [
+      [
+       "T-28 (C007, C008)",
+       "Mock 3 signed. Register snapshot 1 (all open requests); transform; nothing imported into production",
+       "Integrator; R-NSV-01",
+       "MIG-NSV-08 to -18"
+      ],
+      [
+       "T-21 (C009)",
+       "Rejects decided",
+       "R-NSV-05",
+       "MIG-NSV-19"
+      ],
+      [
+       "T-9 (C017)",
+       "ZNSV configuration, catalog and Library checked in production",
+       "R-NSV-11",
+       "MIG-NSV-02, -24"
+      ],
+      [
+       "T-7 (C022)",
+       "Every open request: close in legacy or MIGRATE; open deviation approvals and expired fee sheets decided",
+       "R-NSV-05",
+       "MIG-NSV-13"
+      ],
+      [
+       "T-5 (C023)",
+       "Daily register update starts (new requests, stage changes)",
+       "R-NSV-01",
+       "MIG-NSV-11"
+      ],
+      [
+       "T-4 17:00 (C025)",
+       "No new BP or business agreement in CRM. New requests go into the register as RCV or RES only; the applicant BP is created after go-live",
+       "R-NSV-01",
+       "-"
+      ],
+      [
+       "Fri 12:00 [propose]",
+       "Last New Service run (S4-NSV-01), last fee posting and last order release in legacy [confirm with the S/4 programme, OD-NSV-32]",
+       "R-NSV-01",
+       "-"
+      ],
+      [
+       "Fri 18:00 (C026)",
+       "CRM read-only; S/4 conversion starts. Final register snapshot (stages as at freeze) signed",
+       "R-NSV-05",
+       "MIG-NSV-11, -13"
+      ],
+      [
+       "Sat (C029-C034)",
+       "B1 to B6 incl. miscellaneous CAs, premises and BPs; ID mapping exported",
+       "Integrator",
+       "MIG-NSV-06"
+      ],
+      [
+       "Sat (C035)",
+       "Final register transformed with the production ID mapping",
+       "Integrator",
+       "MIG-NSV-14 to -18"
+      ],
+      [
+       "Sat (C036)",
+       "ZNSV cases and notes imported; case IDs captured; ZLFC links",
+       "Integrator",
+       "MIG-NSV-20 to -22"
+      ],
+      [
+       "Sat 20:00 (CP3)",
+       "MIG-NSV-R1 to -R11 with the generic R1 to R4",
+       "Integrator",
+       "Section 7"
+      ],
+      [
+       "Sun (C041, C042)",
+       "Business validation MIG-NSV-R12; document uploads; End Customer parties",
+       "R-NSV-05; R-NSV-01",
+       "MIG-NSV-22, -23"
+      ],
+      [
+       "Sun 16:00 (CP4)",
+       "Go / no-go includes the New Services checks",
+       "Steering committee",
+       "Section 10"
+      ],
+      [
+       "Sun 17:00 (C044)",
+       "New Services and demolition mailboxes switched to the SCv2 e-mail channels (IF-NSV-14); autoflow switches set",
+       "Integration lead; R-NSV-11",
+       "MIG-NSV-25"
+      ],
+      [
+       "Mon 08:00 (C047)",
+       "Go-live; acknowledgements by hand; freeze-window mail",
+       "R-NSV-01",
+       "MIG-NSV-26, -27"
+      ],
+      [
+       "Mon-Tue",
+       "Closures during the freeze; #27 and #18 backlog checked",
+       "R-NSV-01; R-NSV-12",
+       "MIG-NSV-28"
+      ],
+      [
+       "T+5 business days",
+       "First weekly reconciliation on migrated cases",
+       "R-NSV-05",
+       "MIG-NSV-29"
+      ],
+      [
+       "T+60 (C056)",
+       "Register and evidence archived; staging data deleted",
+       "Integrator",
+       "MIG-NSV-30"
+      ]
+     ],
+     "widths": [
+      1.3,
+      3.4,
+      1.2,
+      1.1
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Freeze rules for the New Services team",
+     "lines": [
+      "From C025: no new business partner or business agreement in CRM. Requests that need one wait in the register.",
+      "From Fri 12:00 [propose]: no New Service run, no fee posting, no order release. Research, fee sheets and e-mails can go on; stage changes go into the register.",
+      "Cityworks keeps working. Closures made during the conversion are posted by #18 after go-live [confirm with the S/4 programme]. MIG-NSV-28 catches them up.",
+      "Payments made during the freeze reach FI-CA after go-live (OS-P02, or Customer Service for cheques). The technician sets Paid from Contract Account Financials (T11).",
+      "Mail received after Fri 18:00 stays in the old mailbox until the switch at C044 and is worked on Monday (MIG-NSV-27)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "9. Mock loads",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "New Services runs in the same three mocks as the programme (Step guide A8). Each mock uses the register as it is on that date."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Mock",
+      "When and tenant",
+      "New Services scope",
+      "Passed when"
+     ],
+     "rows": [
+      [
+       "Mock 1",
+       "Build phase; SCv2 test, S/4 QAS, CRM copy",
+       "Register prototype with [15-20] requests that cover all six variants and the stages RCV to INS. One import. Check of the template, the tenant status codes, autoflow silence (MIG-NSV-03) and the open questions of OD-NSV-34",
+       "All columns of section 5 map; no e-mail sent; issues logged as MI-nnn; [x] values recorded"
+      ],
+      [
+       "Mock 2",
+       "Before UAT; SCv2 test",
+       "Full register of that date; timed. UAT runs TS-NSV-41 and TS-NSV-42 [propose] on migrated cases (in the Test Scripts workbook, sheet Steps 41-42 Migration)",
+       "MIG-NSV-R1 to -R12 met; import time recorded"
+      ],
+      [
+       "Mock 3",
+       "T-4 weeks; SCv2 production, then reset",
+       "Full register; timed with the runbook. Data Import cannot delete cases (SG2026 p.843), so the mock cases leave production only with the programme tenant reset [confirm with SAP and the programme]",
+       "Fits the C036 window; CP1 approved"
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.5,
+      2.8,
+      1.9
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Test script",
+      "What it proves",
+      "Steps",
+      "Expected result"
+     ],
+     "rows": [
+      [
+       "TS-NSV-41 [propose]",
+       "A migrated case at AWP finishes in SCv2",
+       "Pay the fee item; set Paid; release; #27; closure #18; D5; move-in; complete",
+       "AF-NSV-02, -03, -04, -05 fire after go-live settings; same result as NSV-E2E-01 from step T09"
+      ],
+      [
+       "TS-NSV-42 [propose]",
+       "A migrated case at CON closes and moves in",
+       "Close the Cityworks work order; D5 or S4-NSV-03 sets INS; move-in",
+       "Stage INS; AF-NSV-04 fires; move-in done; case completed"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.7,
+      2.2,
+      1.8
+     ]
+    }
+   ]
+  },
+  {
+   "h": "10. Rollback and fallback",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Rollback is possible only before CP4 (Consolidated Migration Document 10.1). After CP4 problems are fixed in SCv2. For New Services the register is the fallback: it holds the state of every request at freeze."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Situation",
+      "Action",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "No-go before CP4",
+       "Mailboxes stay on Outlook (C044 not done). CRM writes reopen only by steering decision. New Services work goes on in legacy from the final register. Imported ZNSV cases cannot be deleted by Data Import (SG2026 p.843). Take them out of use with an Import Update of the root entity from the MIG-NSV-21 export: stage CAN, status Z8 and, if it means 'not relevant', Irrelevant Indicator = true (template field, SG2026 p.844) [confirm meaning, OD-NSV-34]. Keep the case IDs for the next attempt",
+       "Steering committee; integrator"
+      ],
+      [
+       "Case import fails in part",
+       "Stop dependent steps; save job ID, log and counts; fix the rows; import only the missing rows by external key. If only notes failed, repeat only the notes",
+       "Integrator"
+      ],
+      [
+       "Case on the wrong account",
+       "Correct on the case before go-live (Consolidated Migration Document 11); check MIG-NSV-R4 again",
+       "R-NSV-01"
+      ],
+      [
+       "Wrong stage or status",
+       "Correct on the case by hand. Before MIG-NSV-25 no autoflow runs on bulk updates; a manual correction after C044 can fire AF-NSV-02 or -04 on purpose",
+       "R-NSV-01"
+      ],
+      [
+       "Note wrong",
+       "Updating an existing note is not supported (SG2026 p.819): add a correcting note",
+       "R-NSV-01"
+      ],
+      [
+       "After CP4",
+       "Fix forward in SCv2. The register stays the reference until T+60",
+       "R-NSV-05"
+      ]
+     ],
+     "widths": [
+      1.5,
+      4.4,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. Common problems and fixes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Problem",
+      "Fix"
+     ],
+     "rows": [
+      [
+       "Contract account of the register not in SCv2",
+       "Check the B1 filter for CA category Miscellaneous (MIG-NSV-06); replicate the CA (DRFOUT, mode Manual); run rule NT01 again"
+      ],
+      [
+       "Applicant BP not in SCv2",
+       "Row stays in MIG_NSV_ERR; check B4 and the BP grouping filter; re-replicate and re-run the row"
+      ],
+      [
+       "Category rejected",
+       "Use the category ID and display ID of the target tenant catalog; catalog active (SG p.145) and Used With Case (SD 5.13 row 2)"
+      ],
+      [
+       "Status not allowed",
+       "Use the tenant column of 4.2; status schema of ZNSV built (SD 5.13 row 1)"
+      ],
+      [
+       "Extension field missing in the template",
+       "Field not created, or label with a comma or semicolon (SG2026 p.814); fix, then download a new template"
+      ],
+      [
+       "Leading zeros lost in premise, CA or order number",
+       "Format the columns as text (SG2026 p.820)"
+      ],
+      [
+       "Acknowledgement e-mails sent during the import",
+       "AF-NSV-01 had 'Enable for Bulk Operations' on: switch it off (SG2026 p.726); Supervisor decides on a short correction message from the case"
+      ],
+      [
+       "Case in the wrong team",
+       "Service Team in the load file; routing row ZNSV -> Engineering / New Service (SD 5.8)"
+      ],
+      [
+       "Requestor replies to an old thread and a second case is created",
+       "Link the mail to the migrated case, close the duplicate with a note (MIG-NSV-26 lowers the risk)"
+      ],
+      [
+       "'Operation failed. Please contact the support team'",
+       "Import again; if it persists, raise a support ticket (SG2026 p.815)"
+      ]
+     ],
+     "widths": [
+      2.6,
+      4.4
+     ]
+    }
+   ]
+  },
+  {
+   "h": "12. Open decisions and points to confirm",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Question",
+      "Owner",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "OD-NSV-31 [propose]",
+       "Migrate open requests as ZNSV cases, and finish in legacy only what ends before the freeze? (BPD-10 'to confirm')",
+       "R-NSV-05; steering committee",
+       "2, 6.1"
+      ],
+      [
+       "OD-NSV-32 [propose]",
+       "Legacy cut-off for New Service runs, fee postings and order releases (Fri 12:00); #27, #18 and Cityworks during the S/4 conversion",
+       "S/4 programme; R-NSV-05",
+       "8"
+      ],
+      [
+       "OD-NSV-33 [propose]",
+       "Attachments: archive link only, or also upload of the working documents; attachment types",
+       "R-NSV-05; records owner",
+       "2.1, 6.4"
+      ],
+      [
+       "OD-NSV-34 [propose]",
+       "Import behaviour in the tenant: validations, determinations and SLA on imported cases; custom party Z05 in the template; meaning of Irrelevant Indicator for retiring cases",
+       "R-NSV-11 (mock 1)",
+       "6.1, 10"
+      ],
+      [
+       "OD-NSV-01",
+       "Tenant status codes Y1, Y2, Y3",
+       "SCv2 lead",
+       "4.2"
+      ],
+      [
+       "OD-NSV-08",
+       "Autoflow on API and bulk updates",
+       "SCv2 lead",
+       "6.1, 6.4"
+      ],
+      [
+       "OD-NSV-11",
+       "Miscellaneous CA category ID (for the B1 filter)",
+       "FI-CA workstream",
+       "6.1"
+      ],
+      [
+       "OD-NSV-18",
+       "End Customer as party Z05 or field",
+       "New Services; SCv2 lead",
+       "5"
+      ],
+      [
+       "OD-NSV-30",
+       "NSI order type and planner group (for the IW38 extract)",
+       "S/4 programme",
+       "3.1"
+      ]
+     ],
+     "widths": [
+      1.3,
+      3.5,
+      1.4,
+      0.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.1 Points to confirm"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "CRM transaction types used by New Services, if any (MIG-NSV-08).",
+      "Transaction or report for FI-CA items by CA category; Cityworks export format.",
+      "Order system status codes for created, released and technically completed (CRTD, REL, TECO).",
+      "Whether the Case import template lists all ZNSV extension fields and custom party roles.",
+      "Whether imported cases start SLA milestones and case-flow steps; whether steps already done in legacy must be ticked by hand.",
+      "How SCv2 links an e-mail reply to an existing case (MIG-NSV-26).",
+      "Library access restriction by team; meter group and engineer contacts (Q14).",
+      "Tenant reset after mock 3, as cases cannot be deleted by Data Import."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. Cross-reference to the programme migration documents",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Add these rows to the copy of the Run Sheet v1.7 for each run, under the phase named. The Run Sheet has no New Services rows yet."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "MIG-NSV step",
+      "Step-by-Step Guide v1.10",
+      "Run Sheet v1.7 phase / row",
+      "Initial Load Guide v1.4",
+      "Cutover task"
+     ],
+     "rows": [
+      [
+       "01",
+       "A1",
+       "A Preparation / after A1",
+       "-",
+       "-"
+      ],
+      [
+       "02, 03",
+       "A4, A4a",
+       "A Preparation / after A4a",
+       "-",
+       "C017"
+      ],
+      [
+       "04",
+       "A3",
+       "A Preparation / after A3",
+       "-",
+       "-"
+      ],
+      [
+       "05",
+       "A7",
+       "A Preparation / after A7",
+       "-",
+       "-"
+      ],
+      [
+       "06",
+       "B1, B4",
+       "B S/4 master data – replication / before B1",
+       "L3.3, L5.3",
+       "C029, C032"
+      ],
+      [
+       "07",
+       "C2-C4",
+       "C SCv2-owned master data / after C4",
+       "-",
+       "C005, C006"
+      ],
+      [
+       "08",
+       "D3",
+       "D CRM transactional data / with D3",
+       "-",
+       "C008"
+      ],
+      [
+       "09, 10, 11, 12",
+       "D3 (new sources)",
+       "D / after D3",
+       "-",
+       "C008, C023"
+      ],
+      [
+       "13",
+       "D3",
+       "D / after D3",
+       "-",
+       "C022"
+      ],
+      [
+       "14, 15, 16, 17, 18",
+       "D5",
+       "D / with D5",
+       "L7.4 (ID mapping)",
+       "C035"
+      ],
+      [
+       "19",
+       "D6",
+       "D / with D6",
+       "-",
+       "C009"
+      ],
+      [
+       "20, 21",
+       "D11",
+       "D / after D11",
+       "-",
+       "C036"
+      ],
+      [
+       "22",
+       "D12",
+       "D / with D12",
+       "-",
+       "C036, C041"
+      ],
+      [
+       "23, 24, 25",
+       "-",
+       "D / after D13",
+       "-",
+       "C041, C017, C044"
+      ],
+      [
+       "26-30",
+       "-",
+       "F Reconciliation / after R6",
+       "-",
+       "C047, C056"
+      ],
+      [
+       "R1-R13",
+       "R1-R6",
+       "F Reconciliation / with R1-R6",
+       "L7",
+       "CP3, C042"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.4,
+      2.0,
+      1.2,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Worked example (fictitious data)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "An NSI request at stage 'Awaiting payment' at freeze. All values are test values."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Register value",
+      "Load value"
+     ],
+     "rows": [
+      [
+       "REG_ID / external_key",
+       "NSV-MIG-0007",
+       "NSV-MIG-0007"
+      ],
+      [
+       "VARIANT, PURPOSE",
+       "NSI, IRR",
+       "Category MF_NSV / MF_NSV_NSI; Request purpose IRR"
+      ],
+      [
+       "APPLICANT_BP",
+       "9990001001 (TEST Developer LLC)",
+       "Account ID from MIG_IDMAP"
+      ],
+      [
+       "SERVICE_ADDR",
+       "100 Test Avenue",
+       "Subject 'NSI - 100 Test Avenue - TEST Developer LLC'"
+      ],
+      [
+       "MISC_CA",
+       "999000200001",
+       "Contract account 999000200001"
+      ],
+      [
+       "FEE_SHEET_DATE, SIGNED, FEE_AMOUNT",
+       "01 Dec 2026, Y, 4,820.00",
+       "Fee sheet date 01 Dec 2026; Fee valid until 31 Dec 2026; Payment due 15 Dec 2026; Fee reminder date 22 Dec 2026; Fee amount 4,820.00"
+      ],
+      [
+       "FICA_DOC, FEE_STATUS",
+       "999000300001, OPEN",
+       "FI-CA fee document 999000300001; rule NS6 -> stage AWP"
+      ],
+      [
+       "S4_ORDER, ORDER_STATUS",
+       "999000400001, CRTD",
+       "S/4 order number 999000400001; S/4 order status Created"
+      ],
+      [
+       "Status",
+       "-",
+       "04 Customer Action (both tenant types)"
+      ],
+      [
+       "NOTE",
+       "Signed sheet received 03 Dec; payment link sent 04 Dec",
+       "ZMIG note '[Register S3] Signed sheet received 03 Dec; payment link sent 04 Dec'"
+      ],
+      [
+       "DOC_LINKS",
+       "R-drive path of the signed fee sheet",
+       "ZLFC link; signed sheet uploaded as ZFEE (MIG-NSV-22)"
+      ]
+     ],
+     "widths": [
+      1.9,
+      2.2,
+      2.9
+     ]
+    },
+    {
+     "t": "p",
+     "text": "After go-live the case is in the work list 'NSV - payment due' because Payment due is past. The technician checks Contract Account Financials, sends 'NSV - Payment reminder' if needed (E1) and sets Paid when the item is cleared (T11)."
+    }
+   ]
+  }
+ ]
+}

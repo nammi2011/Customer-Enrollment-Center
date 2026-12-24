@@ -1,0 +1,4689 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_Reports_and_Dashboards_v1.0.docx",
+ "title": "SCv2 New Services - Reports and Dashboards",
+ "subtitle": "Specifications of RPT-NSV-01 to RPT-NSV-19 and the end-to-end KPI dashboard",
+ "header": "NNWW  |  SCv2 New Services Reports and Dashboards",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "Document DOC-NSV-17 of the New Services delivery pack. Audience: New Services Supervisor (R-NSV-05), Accounting (R-NSV-04), Billing back office (R-NSV-09), Integration support (R-NSV-12) and the SCv2 and S/4 build teams.",
+  "Source: NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), KPIs in 4.4, alerts and work lists in 5.7 and 5.8, Appendix D.3. The report field mapping is in DOC-NSV-20, sheet 'Report field mapping'."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version, from the End-to-End Solution Design v1.0 (Appendix D.3, RPT-NSV-01 to -19)."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this document",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This document specifies the reports and dashboards of the New Services process at Newport News Waterworks (NNWW). It gives one specification for each report RPT-NSV-01 to RPT-NSV-19 of the master design, Appendix D.3. Each specification states the purpose, the audience role, the source system and tool, filters, dimensions and measures, calculation rules, refresh, the KPI of design 4.4 it supports, and a mockup layout."
+    },
+    {
+     "t": "p",
+     "text": "The source is the 'NNWW SCv2 New Services End-to-End Solution Design v1.0' (DOC-NSV-01). It is the master for all IDs (T, E, AF-NSV, AP-NSV, AL-NSV, R-NSV, IF-NSV, RPT-NSV, SS-NSV, OD-NSV). If this document and the design differ, the design wins."
+    },
+    {
+     "t": "p",
+     "text": "The field-level mapping of every report (report column, SCv2 or S/4 field, technical name, object, data type, transformation) is in the Data Model and Field Mapping workbook (DOC-NSV-20), sheet **'Report field mapping'**, with the same RPT-NSV IDs. This document names the fields in business terms; the workbook holds the technical names."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Marks and references"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Mark",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "[propose]",
+       "Our proposal. Needs agreement by NNWW or the design owner."
+      ],
+      [
+       "[confirm]",
+       "Needs a check by NNWW, the S/4 programme or in the SCv2 tenant before build."
+      ],
+      [
+       "SG p.N",
+       "Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05 (the edition of the design)."
+      ],
+      [
+       "SG2026 p.N",
+       "The same guide, edition 2026-11-25 (current edition). Page numbers differ from SG p.N."
+      ],
+      [
+       "FU p.N",
+       "SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01)."
+      ],
+      [
+       "Design n.n",
+       "Section of DOC-NSV-01."
+      ],
+      [
+       "K1-K14",
+       "Local labels of this document for the 14 KPIs of design 4.4, in the row order of 4.4."
+      ],
+      [
+       "CR-nn",
+       "Local labels of this document for the calculation rules of section 4."
+      ],
+      [
+       "G-nn",
+       "Local labels of this document for data gaps (section 11)."
+      ]
+     ],
+     "widths": [
+      1.3,
+      5.7
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Audience"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Reports used"
+     ],
+     "rows": [
+      [
+       "R-NSV-05 New Services Supervisor / Approver",
+       "Owner of the T30 controls and the KPI dashboard: RPT-NSV-01 to -09, -11, -17, -18; reads -15, -16"
+      ],
+      [
+       "R-NSV-01 New Services Administrative Technician",
+       "Daily work: RPT-NSV-01, -08, -11, -12, -13, -18"
+      ],
+      [
+       "R-NSV-02 New Services Engineering Specialist",
+       "RPT-NSV-14 (taps)"
+      ],
+      [
+       "R-NSV-04 Accounting (FI-CA) Specialist",
+       "RPT-NSV-04, -09, -10, -16"
+      ],
+      [
+       "R-NSV-09 Billing back office",
+       "RPT-NSV-13, -15"
+      ],
+      [
+       "R-NSV-12 Integration support",
+       "RPT-NSV-19"
+      ],
+      [
+       "R-NSV-11 SCv2 administrator",
+       "Builds the reports (10.3); Rule Logs for RPT-NSV-06, -19"
+      ],
+      [
+       "Steering group (programme)",
+       "RPT-NSV-17 monthly pack"
+      ]
+     ],
+     "widths": [
+      2.6,
+      4.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Related documents"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "DOC-NSV-01 End-to-End Solution Design v1.0: KPIs (4.4), alerts and work lists (5.7), saved searches (5.8), extension fields (5.9), S/4 objects (6), Appendix D.3.",
+      "DOC-NSV-20 Data Model and Field Mapping workbook: sheet 'Report field mapping' (same RPT IDs).",
+      "DOC-NSV-10 User Manual Supervisor / Approver: how the supervisor uses the work lists and the KPIs.",
+      "DOC-NSV-03 Test Scripts: scripts that check the reports (for example TS-NSV-01, -08, -10, -16, -19).",
+      "DOC-NSV-14 GoLive and Hypercare Plan: daily use of RPT-NSV-19 in hypercare."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Reporting approach and tools",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "New Services data lives in two systems. The ZNSV case in SCv2 holds the request, the stage, the dates and the approvals. S/4HANA Utilities holds the fee documents, payments, the NSI order, the technical master data, the move-in and billing. Most KPIs need both. The approach uses the tool closest to the data and joins the two systems only in the end-to-end dashboard RPT-NSV-17."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Tools"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Tool",
+      "What it gives",
+      "Limits that matter here",
+      "Used for",
+      "Source"
+     ],
+     "rows": [
+      [
+       "SCv2 case list with saved search",
+       "Advanced search on the case list, saved as a named search; recent saved searches in a popover; edit and delete (SG p.19-21; SG2026 p.66-70)",
+       "Filters on extension fields (stage, dates) [confirm in tenant] (design 5.8). Export of the case list to a spreadsheet is not described for Cases [confirm in tenant]. Data Import and Export: SG 2023 does not list Case as an entity (SG p.219); SG2026 documents the case entity (SG2026 p.843) and Export Data for entities, at most 50,000 records per task (SG2026 p.815-816) [confirm case export with extension fields in tenant]",
+       "RPT-NSV-01, -02, -04 (SCv2 part), -05, -06, -08, -09, -18 (SCv2 part)",
+       "SG p.19-21; design 5.8"
+      ],
+      [
+       "SCv2 home page KPI card",
+       "Card on the home page for Cases; filter = a saved advanced filter; KPI metric; date filter and range; graph Donut, Horizontal Bar, Funnel, Vertical Bar or Radial (SG2026 p.44-45)",
+       "Refresh on reload or after 10 minutes away; KPI metrics offered [confirm in tenant]; grouping by an extension field [confirm]. Current edition only (OD-NSV-28)",
+       "Tiles of RPT-NSV-01, -08 on the R-NSV-01 and R-NSV-05 home page [propose]",
+       "SG2026 p.44-45"
+      ],
+      [
+       "SCv2 home page filtered list card",
+       "Card with the top 30 cases of a filter, a primary and two secondary fields (SG2026 p.45-46)",
+       "Top 30 rows only; current edition only [confirm in tenant]",
+       "Control views of RPT-NSV-08 [propose]",
+       "SG2026 p.45-46"
+      ],
+      [
+       "Embedded SAP Analytics Cloud (SAC) stories",
+       "Stories designed in Settings > Analytics > Design Stories; assigned to business roles; viewed in Analytical Stories (SG p.261-266; SG2026 p.950-959)",
+       "SG 2023: standard models only; no extension fields; no date or time difference; no user time zone conversion (SG p.261). SG2026 still says stories are built on standard analytical models (SG2026 p.950), but extension fields come in as extension data sources joined by Free Joins (SG2026 p.956); only code values (no descriptions); no currency code in Amount fields (SG2026 p.955-956, p.960-961)",
+       "Standard-field reports RPT-NSV-03, -07; optional SAC version of RPT-NSV-01, -04, -17 if the tenant release has extension data sources [confirm, OD-NSV-28]",
+       "SG p.261-266; SG2026 p.950-961"
+      ],
+      [
+       "SAP standard stories",
+       "Standard stories (names start with SAP_): Case Insights, Agents Performance Metrics, Case Escalation Metrics, SLA Compliance Metrics; copy before change (SG2026 p.962-966)",
+       "SAP updates override changes in the originals; save a private copy",
+       "RPT-NSV-01 (channel counts), -03, -07",
+       "SG2026 p.962-966"
+      ],
+      [
+       "Embedded SAC widgets",
+       "Single visualization from a widget model; on the home page or in a mashup; interactive filters at run time (SG2026 p.966-969)",
+       "Maximum 5 widgets on the home page (SG2026 p.967)",
+       "Optional KPI tiles of RPT-NSV-17 [propose]",
+       "SG2026 p.966-969"
+      ],
+      [
+       "SCv2 monitoring",
+       "Rule Logs (14 days, Log All Rules for 5 minutes, retry), Message Monitoring (Retry), Event Monitoring (Resend) (SG p.199, p.299-300; SG2026 p.733-735)",
+       "Operational lists, not trend reports; counts are taken by hand or by export [confirm]",
+       "RPT-NSV-19",
+       "SG p.199, p.299-300"
+      ],
+      [
+       "S/4 Fiori apps (SAP)",
+       "F2429, F3133, F3134, F7255, F7256 and others with filters, KPIs on tiles and 'Save as Tile' (FU p.17-27, p.36)",
+       "Portion and scheduled billing date are mandatory filters in F3133 (FU p.17); F3134 needs the portion (FU p.22)",
+       "RPT-NSV-10, -13, -15",
+       "FU p.17-27, p.36"
+      ],
+      [
+       "S/4 classic reports and custom tiles",
+       "IW38 order list with saved variant; S4-NSV-03 NSI close-date report; FI-CA lists (NNWW design)",
+       "Not SAP Fiori apps; Fiori equivalents [confirm, OD-NSV-22]",
+       "RPT-NSV-10, -11, -12, -14, -18",
+       "Design 6.4, 6.7, Appendix B"
+      ],
+      [
+       "Cross-system reporting tool",
+       "Joins the SCv2 case export with S4-NSV-03, FI-CA clearing and F3133 counts",
+       "Tool and licence not decided [confirm, OD-NSV-43 propose]",
+       "RPT-NSV-17",
+       "Design D.3"
+      ]
+     ],
+     "widths": [
+      1.15,
+      1.75,
+      1.85,
+      1.35,
+      0.9
+     ],
+     "size": 7
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Edition note: analytics on extension fields",
+     "lines": [
+      "Design 4.4 says embedded analytics does not support extension fields (SG p.261, edition 2023-05-05). That is why the base design uses case queries and exports for KPIs that need the stage and the date fields.",
+      "The current edition of the guide (SG2026 p.955-956, p.960-961) describes extension data sources: user-defined extension fields can be joined with standard data sources in the Query Designer. Restrictions: only code values are shown (for example 'PAD', not 'Paid'), no label translation, no currency code in Amount fields, no multi-select code lists.",
+      "[propose] Version 1 keeps saved searches and exports as the base, as in the design. If the NNWW tenant release offers extension data sources (OD-NSV-28) [confirm in tenant], build the SAC stories of RPT-NSV-01, -04 and the SCv2 part of RPT-NSV-17 on the case plus the case extension data source. The short stage codes of design 5.3 (RCV ... CAN) are readable without descriptions.",
+      "SG 2023 also lists 'Calculate date or time difference' as not supported (SG p.261). SG2026 p.950 no longer lists it [confirm in tenant]. Until confirmed, day counts (CR-02 to CR-14) are calculated in the export or the cross-system tool, not in the story."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Design principles"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**One report, one question.** Each report answers one operational or KPI question. Work lists for daily action stay in SCv2 (AL-NSV work lists of design 5.7); trend reports and KPIs are weekly or monthly.",
+      "**Same definitions everywhere.** All reports use the calculation rules CR-01 to CR-21 and CR-05a (section 4). A KPI value in RPT-NSV-17 must equal the value of the source report for the same period.",
+      "**Stage codes, not text.** Filters and groupings use the stage codes of design 5.3 (RCV, RES, FSN, FAC, AWP, PAD, CON, INS, WCP, DON, CAN). Statuses use the design codes; the shared test tenant uses Y1, Y2, Y3 for Z1, Z2, Z3 (design 5.3) and reports there must use the tenant codes.",
+      "**Case ID is the join key.** The ZNSV case ID on the NSI order header (request R1, design 6.2) joins the S/4 reports to the case. Second keys: S/4 order number, contract account, FI-CA fee document and premise (case extension fields of design 5.9).",
+      "**No customer data outside the systems.** Exports are kept in the restricted New Services folder [confirm location] and deleted after the monthly pack. No card data exists in SCv2 (design 2.1).",
+      "**Test data.** All examples in this document are fictitious (for example 'TEST Developer LLC', '100 Test Avenue', account numbers starting 999)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. Report catalogue",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "All 19 reports and dashboards of design Appendix D.3. Names, systems, KPIs and audiences are the design's; tool details and refresh are specified here. K-labels are the KPIs of design 4.4 (section 4.1)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Report / dashboard",
+      "Type",
+      "System and tool",
+      "KPI",
+      "Audience",
+      "Refresh",
+      "Use"
+     ],
+     "rows": [
+      [
+       "RPT-NSV-01",
+       "Open ZNSV cases by stage and category",
+       "Work list / KPI",
+       "SCv2 saved search 'NSV - open by stage' [propose]; KPI card; standard story Case Insights (copy)",
+       "K1; backlog",
+       "R-NSV-05, R-NSV-01",
+       "Live",
+       "Daily"
+      ],
+      [
+       "RPT-NSV-02",
+       "Open cases by jurisdiction",
+       "Report",
+       "SCv2 saved search 'NSV - open by jurisdiction' [propose]; export",
+       "Backlog",
+       "R-NSV-05",
+       "Live",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-03",
+       "Case ageing and SLA (initial review due / overdue)",
+       "Report / story",
+       "Copy of the standard story SLA Compliance Metrics filtered to ZNSV; saved searches of AL-NSV-18, -19",
+       "K2, K3",
+       "R-NSV-05",
+       "Live",
+       "Daily, weekly"
+      ],
+      [
+       "RPT-NSV-04",
+       "Fee sheet to payment time",
+       "Report",
+       "SCv2 export (Fee sheet date, Payment due, Fee valid until, FI-CA fee document) + S/4 clearing date",
+       "K4, K5, K6",
+       "R-NSV-05, R-NSV-04",
+       "Weekly extract",
+       "Weekly, monthly"
+      ],
+      [
+       "RPT-NSV-05",
+       "Approvals pending and turnaround",
+       "Work list / report",
+       "SCv2 saved search 'NSV - approval pending' (AL-NSV-28); approval timeline",
+       "K14",
+       "R-NSV-05",
+       "Live",
+       "Daily, monthly"
+      ],
+      [
+       "RPT-NSV-06",
+       "Alerts raised and followed up",
+       "Control report",
+       "Weekly counts of the AL-NSV work lists; Rule Logs (14 days)",
+       "K5, K6 (follow-up)",
+       "R-NSV-05",
+       "Weekly",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-07",
+       "Workload per role and processor",
+       "Story / report",
+       "Copy of the standard story Agents Performance Metrics filtered to ZNSV; case list by processor",
+       "Capacity",
+       "R-NSV-05",
+       "Live",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-08",
+       "Control views: paid not released, released without paid, installed without move-in",
+       "Work list",
+       "SCv2 saved searches of AL-NSV-20, -21, -25 (T30); filtered list cards",
+       "K7, K10",
+       "R-NSV-05, R-NSV-01",
+       "Live",
+       "Weekly (T30)"
+      ],
+      [
+       "RPT-NSV-09",
+       "Deviation without approval",
+       "Work list",
+       "SCv2 saved search of AL-NSV-26 'NSV - deviation no approval' [propose]",
+       "K12",
+       "R-NSV-05, R-NSV-04",
+       "Live",
+       "Weekly (T30)"
+      ],
+      [
+       "RPT-NSV-10",
+       "Fee open items and payments on miscellaneous contract accounts",
+       "Report",
+       "S/4: F2429 per BP; FI-CA list by CA category [confirm transaction]",
+       "K5, K12",
+       "R-NSV-04",
+       "Live",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-11",
+       "NSI orders by status",
+       "Report",
+       "S/4: IW38 saved variant by order type and planner group [confirm Fiori app]",
+       "K7, K8",
+       "R-NSV-01, R-NSV-05",
+       "Live",
+       "Daily"
+      ],
+      [
+       "RPT-NSV-12",
+       "NSI installations completed (close date)",
+       "Report",
+       "S/4: S4-NSV-03 custom tile",
+       "K9, K10",
+       "R-NSV-01",
+       "Daily job [propose]",
+       "Daily"
+      ],
+      [
+       "RPT-NSV-13",
+       "Move-ins done and billing readiness",
+       "Fiori apps",
+       "S/4: F3133, F3134; move-in list [confirm]",
+       "K11",
+       "R-NSV-09, R-NSV-01",
+       "Live",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-14",
+       "Taps updated and released",
+       "Report",
+       "S/4: IE02 change documents; IW38 release list [confirm report]",
+       "SOP F, G",
+       "R-NSV-02",
+       "Live",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-15",
+       "BPEM move-in and billing exceptions",
+       "Fiori app",
+       "S/4: F7255 (drill-down to F7256)",
+       "K11",
+       "R-NSV-09",
+       "Live",
+       "Daily"
+      ],
+      [
+       "RPT-NSV-16",
+       "Interim payment e-mails to Accounting",
+       "Count",
+       "SCv2: count of 'NSV - Payment confirmation to Accounting'",
+       "K13",
+       "R-NSV-04",
+       "Monthly",
+       "Monthly"
+      ],
+      [
+       "RPT-NSV-17",
+       "End-to-end KPI dashboard",
+       "Dashboard",
+       "SCv2 case export + S4-NSV-03 + FI-CA clearing + F3133 counts in one tool [confirm tool, OD-NSV-43]",
+       "K1-K14",
+       "R-NSV-05; steering",
+       "Weekly extract",
+       "Monthly"
+      ],
+      [
+       "RPT-NSV-18",
+       "Weekly reconciliation: closed NSI orders against open cases",
+       "Reconciliation",
+       "S4-NSV-03 against SCv2 saved search (T30)",
+       "K10; E11",
+       "R-NSV-01, R-NSV-05",
+       "Weekly",
+       "Weekly (T30)"
+      ],
+      [
+       "RPT-NSV-19",
+       "Interface and autoflow monitoring",
+       "Monitoring",
+       "Message Monitoring, Event Monitoring, Rule Logs, Integration Suite monitor",
+       "K8, K9",
+       "R-NSV-12",
+       "Live",
+       "Daily"
+      ]
+     ],
+     "widths": [
+      0.85,
+      2.0,
+      0.9,
+      2.55,
+      0.85,
+      1.0,
+      0.75,
+      0.6
+     ],
+     "landscape": true,
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "4. KPIs, common definitions and calculation rules",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "4.1 KPIs of design 4.4"
+    },
+    {
+     "t": "p",
+     "text": "Targets in square brackets are proposals from BPD-10 v0.3 and need NNWW agreement [confirm] (design 4.4)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "K",
+      "KPI",
+      "Target",
+      "Measure / source (design 4.4)",
+      "Rule",
+      "Reports"
+     ],
+     "rows": [
+      [
+       "K1",
+       "Requests recorded as ZNSV cases",
+       "100 %",
+       "Cases by channel vs mailbox count",
+       "CR-17, CR-18",
+       "RPT-NSV-01, -17"
+      ],
+      [
+       "K2",
+       "Case created from e-mail",
+       "Under 5 minutes",
+       "E-mail monitor time vs case create time (SG p.95-96)",
+       "CR-16",
+       "RPT-NSV-03, -17"
+      ],
+      [
+       "K3",
+       "Initial review (triage done)",
+       "[1 business day]",
+       "Service level milestone Due Date for Initial Review (SG p.128)",
+       "CR-15",
+       "RPT-NSV-03, -17"
+      ],
+      [
+       "K4",
+       "Fee sheet sent after research",
+       "[5 business days]",
+       "Stage Fee sent date vs create date",
+       "CR-05a",
+       "RPT-NSV-04, -17"
+      ],
+      [
+       "K5",
+       "Cases waiting for payment over 14 days",
+       "Trend down; each one followed up",
+       "T23 work list",
+       "CR-07",
+       "RPT-NSV-04, -06, -10, -17"
+      ],
+      [
+       "K6",
+       "Fee older than 30 days without payment",
+       "0 open without action",
+       "T23 work list",
+       "CR-08",
+       "RPT-NSV-04, -06, -17"
+      ],
+      [
+       "K7",
+       "Paid but not released",
+       "0 over 2 business days",
+       "T30 weekly view",
+       "CR-11",
+       "RPT-NSV-08, -11, -17"
+      ],
+      [
+       "K8",
+       "Release to Cityworks WO number on the case",
+       "Within the #27 run cycle [confirm Q16]",
+       "D5 timestamp",
+       "CR-12",
+       "RPT-NSV-11, -19, -17"
+      ],
+      [
+       "K9",
+       "Closure on the case",
+       "Within 15 minutes if D5 is agreed",
+       "D5 / SC-I11 timestamp vs Cityworks close",
+       "CR-13",
+       "RPT-NSV-12, -19, -17"
+      ],
+      [
+       "K10",
+       "Closed NSI orders moved in",
+       "95 % within [5] business days",
+       "T30 reconciliation with S4-NSV-03",
+       "CR-10",
+       "RPT-NSV-08, -12, -18, -17"
+      ],
+      [
+       "K11",
+       "Installed meter without billing order",
+       "0",
+       "F3133 (FU p.17-18)",
+       "CR-19",
+       "RPT-NSV-13, -15, -17"
+      ],
+      [
+       "K12",
+       "Double charges for new-service fees",
+       "0",
+       "FI-CA reversals with reason",
+       "CR-20",
+       "RPT-NSV-09, -10, -17"
+      ],
+      [
+       "K13",
+       "Payment-posting e-mails to Accounting",
+       "0 after OS-P02 is live",
+       "Interim template use count",
+       "CR-21",
+       "RPT-NSV-16, -17"
+      ],
+      [
+       "K14",
+       "Approval turnaround",
+       "[2 business days]",
+       "Approval request vs response time",
+       "CR-14",
+       "RPT-NSV-05, -17"
+      ]
+     ],
+     "widths": [
+      0.4,
+      1.6,
+      1.15,
+      1.85,
+      0.75,
+      1.25
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Calculation rules"
+    },
+    {
+     "t": "p",
+     "text": "These rules apply to every report. A report that shows a number defined here must use the rule. Dates are dates of the case or the S/4 document; times in embedded SAC may not be converted to the user time zone (SG p.261) [confirm in tenant], so time-based rules (CR-12, CR-13, CR-16) are calculated in the export in Eastern time."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Rule",
+      "Name",
+      "Definition",
+      "Used in"
+     ],
+     "rows": [
+      [
+       "CR-01",
+       "Business day",
+       "Monday to Friday on the NNWW working-day calendar, Eastern time, without NNWW holidays. Same calendar as service level SL-NSV (design 5.8; SG p.128-129). Holiday list [confirm].",
+       "All business-day rules"
+      ],
+      [
+       "CR-02",
+       "Case age (calendar days)",
+       "Report date minus the date part of case 'Created On'.",
+       "RPT-NSV-01, -02, -03"
+      ],
+      [
+       "CR-03",
+       "Case age (business days)",
+       "Number of business days (CR-01) after 'Created On' up to the report date. Spreadsheet: NETWORKDAYS(Created On, report date, holidays) - 1.",
+       "RPT-NSV-01, -03"
+      ],
+      [
+       "CR-04",
+       "Days in stage",
+       "Report date minus the date the current stage was set. No stage-change date exists in design 5.9 (gap G-01). Version 1 proxies: FSN and AWP = 'Fee sheet date'; PAD = FI-CA clearing date of the fee item; CON = S/4 order release date [confirm field]; INS = 'Installation date'; DON = 'Move-in date'. Other stages: case 'Changed On' as a proxy [propose].",
+       "RPT-NSV-01, -08"
+      ],
+      [
+       "CR-05",
+       "Fee sheet to payment (days)",
+       "FI-CA clearing date of the fee document (case field 'FI-CA fee document') minus 'Fee sheet date', in calendar days. Only cases with both values.",
+       "RPT-NSV-04, -17"
+      ],
+      [
+       "CR-05a",
+       "Research to fee sheet (business days)",
+       "Business days from 'Created On' to 'Fee sheet date' (KPI K4 'Stage Fee sent date vs create date'). Excludes request purpose INFO.",
+       "RPT-NSV-04, -17"
+      ],
+      [
+       "CR-06",
+       "Fee conversion rate",
+       "Cohort by month of 'Fee sheet date': cases whose fee item is cleared within 30 days of 'Fee sheet date' divided by all cases with a 'Fee sheet date' in that month. A cohort is final 31 days after month end.",
+       "RPT-NSV-04, -17"
+      ],
+      [
+       "CR-07",
+       "Payment overdue",
+       "Stage AWP and 'Payment due' before the report date. Days overdue = report date minus 'Payment due'. 'Payment due' = 'Fee sheet date' + 14 days (DET-NSV-01).",
+       "RPT-NSV-04, -06, -17"
+      ],
+      [
+       "CR-08",
+       "Fee expired",
+       "Stage FSN or AWP and 'Fee valid until' before the report date ('Fee sheet date' + 30 days, DET-NSV-01). 'Without action' = no AP-NSV-04 approval, no new 'Fee sheet date' and no Cancelled status.",
+       "RPT-NSV-04, -06, -17"
+      ],
+      [
+       "CR-09",
+       "Request to installation (days)",
+       "'Installation date' minus 'Created On', calendar and business days. Categories MF_NSV_NSI, MF_NSV_SDF, MF_NSV_SPDE only.",
+       "RPT-NSV-17"
+      ],
+      [
+       "CR-10",
+       "Installation to move-in (business days)",
+       "Business days from 'Installation date' to 'Move-in date'. K10 = closed NSI orders of the period (S4-NSV-03 close date) whose case has 'Move-in date' within 5 business days, divided by all closed NSI orders of the period.",
+       "RPT-NSV-12, -18, -17"
+      ],
+      [
+       "CR-11",
+       "Paid to release (business days)",
+       "Business days from the paid date (CR-04 proxy for PAD) to the S/4 order release date. Open check K7: stage PAD and more than 2 business days since the paid date.",
+       "RPT-NSV-08, -11, -17"
+      ],
+      [
+       "CR-12",
+       "Release to WO number (hours)",
+       "Time of the D5 update of 'Cityworks work order' on the case (timeline or change history [confirm reportable]) minus the S/4 release time. Compared with the #27 run cycle [confirm Q16, OD-NSV-20].",
+       "RPT-NSV-19, -17"
+      ],
+      [
+       "CR-13",
+       "Closure latency (minutes)",
+       "Time the stage INS is set by D5 or SC-I11 minus the Cityworks close time carried in the D5 message [confirm field]. Only cases set by the interface, not by hand.",
+       "RPT-NSV-19, -17"
+      ],
+      [
+       "CR-14",
+       "Approval turnaround (business days)",
+       "Business days from the approval request to the final response (approve, reject or return) in the approval timeline [confirm reportable, G-03]. Proxy: the day status leaves Pending Approval.",
+       "RPT-NSV-05, -17"
+      ],
+      [
+       "CR-15",
+       "Initial review on time",
+       "Case left status 01 Open on or before 'Initial Review Due On' (service level milestone, SG p.128; SG2026 p.966). Rate = on time / all ZNSV cases created in the period.",
+       "RPT-NSV-03, -17"
+      ],
+      [
+       "CR-16",
+       "E-mail to case time (minutes)",
+       "Case 'Created On' minus the e-mail received time in the Email Monitor (SG p.95-96). Weekly sample of 20 cases [propose].",
+       "RPT-NSV-03, -17"
+      ],
+      [
+       "CR-17",
+       "Backlog",
+       "ZNSV cases with status not 05 Completed, 06 Closed or Z8 Cancelled at the report date, counted by stage code.",
+       "RPT-NSV-01, -02, -17"
+      ],
+      [
+       "CR-18",
+       "Capture rate (K1)",
+       "New ZNSV cases from the two e-mail channels divided by new request e-mails received in the two mailboxes (replies to existing cases excluded). Mailbox count from the mail server [confirm owner, G-07].",
+       "RPT-NSV-01, -17"
+      ],
+      [
+       "CR-19",
+       "Installed meter without billing order",
+       "Count of items in F3133 for contracts of New Services move-ins (portion and scheduled billing date of the period, FU p.17) plus F3134 items with status 'Outsorted' or 'Billed with Errors' (FU p.22).",
+       "RPT-NSV-13, -17"
+      ],
+      [
+       "CR-20",
+       "Double charge",
+       "Two fee items with the same main / sub transaction on the same miscellaneous contract account for the same case, where one is reversed with a duplicate reason [confirm reason code].",
+       "RPT-NSV-10, -17"
+      ],
+      [
+       "CR-21",
+       "Interim payment e-mail count",
+       "Number of outbound case e-mails with subject starting 'NSV - Payment confirmation to Accounting' in the period [confirm search by subject].",
+       "RPT-NSV-16, -17"
+      ]
+     ],
+     "widths": [
+      0.55,
+      1.35,
+      3.85,
+      1.25
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Standard filters"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Filter",
+      "Value",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Case type",
+       "ZNSV",
+       "All SCv2 reports. Saved searches start with this condition."
+      ],
+      [
+       "Category",
+       "MF_NSV_NSI, MF_NSV_SDF, MF_NSV_ADJ, MF_NSV_DEMO, MF_NSV_FLOWTEST, MF_NSV_SPDE",
+       "MF_NSV_HYDRANT is out of scope (design 2.1). MF_NSV_OTH is shown as 'Other'."
+      ],
+      [
+       "Open cases",
+       "Status not 05, 06, Z8",
+       "Same as CR-17."
+      ],
+      [
+       "Request purpose",
+       "INFO, IRR, REL, ADJ, REPL",
+       "INFO cases are excluded from fee and installation KPIs (K4 to K10)."
+      ],
+      [
+       "Period",
+       "Created On, Fee sheet date, Installation date or S4-NSV-03 close date, as stated per report",
+       "Calendar month for the monthly pack; Monday to Sunday for weekly views."
+      ],
+      [
+       "S/4 order type and planner group",
+       "NSI PM order type; New Services planner group [confirm ids, OD-NSV-30]",
+       "RPT-NSV-11, -12, -14."
+      ]
+     ],
+     "widths": [
+      1.4,
+      2.8,
+      2.8
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Report specifications - SCv2 (RPT-NSV-01 to -09)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "SCv2 reports RPT-NSV-01 to RPT-NSV-09. Saved searches are built after the case type is active (design 5.13 row 12; CFG-NSV-08). Saved search names follow design 5.8; names not in 5.8 are [propose]."
+    },
+    {
+     "t": "h2",
+     "text": "5.1 RPT-NSV-01 Open ZNSV cases by stage and category"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show the open New Services backlog by stage and category, so the team sees where cases wait and the supervisor sees the trend."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor (owner); R-NSV-01 Administrative Technician (daily)."
+      ],
+      [
+       "Source and tool",
+       "SCv2 case list, saved search 'NSV - open by stage' [propose] with stage and category columns; export [confirm case list export, G-06] (design D.3). Home page KPI card 'NSV backlog' (Funnel or Horizontal Bar) on the saved filter (SG2026 p.44-45) [propose]. Channel counts for K1: private copy of the standard story Case Insights filtered to case type ZNSV, by source (SG2026 p.962-963). Optional SAC story on the case extension data source (SG2026 p.955-956) [confirm, OD-NSV-28]."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; status not 05, 06, Z8; optional: category, request purpose, team Engineering / New Service, processor."
+      ],
+      [
+       "Dimensions",
+       "Stage code (RCV ... WCP); category; request purpose; status; processor."
+      ],
+      [
+       "Measures",
+       "Number of open cases (CR-17); average and maximum case age in business days (CR-03); cases per stage older than 10 business days [propose]."
+      ],
+      [
+       "Calculation rules",
+       "CR-02, CR-03, CR-04, CR-17. K1 capture rate CR-18 (with the mailbox count)."
+      ],
+      [
+       "Refresh",
+       "Saved search: live when opened. KPI card: on page reload or after 10 minutes (SG2026 p.45). Export: weekly, Monday 08:00 [propose]."
+      ],
+      [
+       "KPI (4.4)",
+       "K1 Requests recorded as ZNSV cases; backlog trend for RPT-NSV-17."
+      ],
+      [
+       "Related IDs",
+       "AL-NSV-01; saved search 'NSV - new' (design 5.8); SS-NSV-23; SS-NSV-65 [propose]."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-01."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-01 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Grouped by stage, then category. One row per stage and category with open cases; a total row at the end. 'bd' = business days (CR-01)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Stage",
+      "Category",
+      "Open cases",
+      "Avg age (bd)",
+      "Max age (bd)",
+      "> 10 bd",
+      "Oldest case"
+     ],
+     "rows": [
+      [
+       "RES Researching",
+       "MF_NSV_NSI",
+       "6",
+       "4.2",
+       "9",
+       "0",
+       "9990105"
+      ],
+      [
+       "FSN Fee sent",
+       "MF_NSV_NSI",
+       "4",
+       "8.0",
+       "13",
+       "1",
+       "9990101"
+      ],
+      [
+       "AWP Awaiting payment",
+       "MF_NSV_SDF",
+       "3",
+       "11.3",
+       "17",
+       "2",
+       "9990112"
+      ],
+      [
+       "PAD Paid",
+       "MF_NSV_DEMO",
+       "1",
+       "15.0",
+       "15",
+       "1",
+       "9990120"
+      ],
+      [
+       "INS Installed - ready for move-in",
+       "MF_NSV_NSI",
+       "2",
+       "41.5",
+       "47",
+       "2",
+       "9990090"
+      ],
+      [
+       "Total",
+       "All",
+       "16",
+       "-",
+       "47",
+       "6",
+       "-"
+      ]
+     ],
+     "widths": [
+      1.75,
+      1.15,
+      0.8,
+      0.85,
+      0.85,
+      0.6,
+      1.0
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-65",
+     "caption": "Home page cards 'NSV backlog' (KPI card) and 'NSV - paid not released' (filtered list card) [propose] - Home page adaptation - R-NSV-05",
+     "path": "Home Page > User Menu > Start Adaptation > My Cards > Create Card (SG2026 p.44-46)"
+    }
+   ]
+  },
+  {
+   "h": "5.2 RPT-NSV-02 Open cases by jurisdiction",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show open cases by jurisdiction so work with each jurisdiction (permits, pavement repair) can be planned and the coordination meetings grouped."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor."
+      ],
+      [
+       "Source and tool",
+       "SCv2 saved search 'NSV - open by jurisdiction' [propose] with column Jurisdiction (existing extension field, design 5.9); export (design D.3) [confirm case list export, G-06]."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; status not 05, 06, Z8; Jurisdiction (code list per NNWW list); optional category."
+      ],
+      [
+       "Dimensions",
+       "Jurisdiction; category; stage code."
+      ],
+      [
+       "Measures",
+       "Open cases (CR-17); cases in CON In construction; cases waiting for payment (AWP); oldest case age (CR-03)."
+      ],
+      [
+       "Calculation rules",
+       "CR-03, CR-17."
+      ],
+      [
+       "Refresh",
+       "Live when opened; weekly export for the supervisor meeting."
+      ],
+      [
+       "KPI (4.4)",
+       "Backlog (no own 4.4 KPI); input to RPT-NSV-17 page 1."
+      ],
+      [
+       "Related IDs",
+       "Extension field Jurisdiction (design 5.9); SS-NSV-23."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-02."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-02 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Jurisdiction values are placeholders; the NNWW code list is [confirm]. Counts by category in columns."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Jurisdiction",
+      "Open",
+      "NSI",
+      "SDF",
+      "Other categories",
+      "In construction",
+      "Awaiting payment",
+      "Oldest (bd)"
+     ],
+     "rows": [
+      [
+       "JUR-01 (test value)",
+       "7",
+       "5",
+       "1",
+       "1",
+       "2",
+       "2",
+       "17"
+      ],
+      [
+       "JUR-02 (test value)",
+       "5",
+       "3",
+       "2",
+       "0",
+       "1",
+       "1",
+       "13"
+      ],
+      [
+       "JUR-03 (test value)",
+       "4",
+       "2",
+       "0",
+       "2",
+       "0",
+       "0",
+       "47"
+      ]
+     ],
+     "widths": [
+      1.4,
+      0.6,
+      0.6,
+      0.6,
+      1.0,
+      0.95,
+      1.0,
+      0.85
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.3 RPT-NSV-03 Case ageing and SLA (initial review due / overdue)",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show whether new requests are triaged within the intake service level SL-NSV, and how old open cases are."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor."
+      ],
+      [
+       "Source and tool",
+       "Standard service level fields of the case ('Initial Review Due On', 'Initial Response Due On', SG2026 p.966; milestones SG p.128). Private copy of the standard story SLA Compliance Metrics filtered to case type ZNSV (SG2026 p.966) [propose]; it uses standard fields only, so it also works without extension data sources. Work lists: saved searches 'NSV - initial review due' and 'NSV - initial review overdue' (AL-NSV-18, -19; design 5.8) [confirm standard report]. E-mail timing: Email Monitor sample (SG p.95-96)."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; created in period; status; team Engineering / New Service."
+      ],
+      [
+       "Dimensions",
+       "Week of creation; channel (e-mail New Services mailbox, e-mail demolition mailbox, phone, MiPortal G15); processor; age band (0-1, 2-5, 6-10, 11-20, over 20 business days)."
+      ],
+      [
+       "Measures",
+       "Cases created; initial review on time and late (CR-15); % on time; cases now overdue for initial review; average e-mail-to-case minutes from the sample (CR-16); open cases per age band (CR-03)."
+      ],
+      [
+       "Calculation rules",
+       "CR-03, CR-15, CR-16. SL-NSV milestones use the NNWW working-day calendar (design 5.8). Whether SLA time stops in 04 Customer Action is [confirm in tenant] (design 5.8)."
+      ],
+      [
+       "Refresh",
+       "Story and saved searches: live when opened. E-mail sample: weekly."
+      ],
+      [
+       "KPI (4.4)",
+       "K2 Case created from e-mail (under 5 minutes); K3 Initial review (1 business day)."
+      ],
+      [
+       "Related IDs",
+       "SL-NSV [propose]; AL-NSV-18, -19; AF-NSV-12, -13 (optional, OD-NSV-05); SS-NSV-67 [propose]."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-03."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-03 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Week",
+      "Created",
+      "Review on time",
+      "Review late",
+      "% on time",
+      "Overdue now",
+      "E-mail to case (min, sample)",
+      "Open > 20 bd"
+     ],
+     "rows": [
+      [
+       "2026-W50",
+       "14",
+       "13",
+       "1",
+       "93 %",
+       "0",
+       "2.1",
+       "1"
+      ],
+      [
+       "2026-W51",
+       "11",
+       "11",
+       "0",
+       "100 %",
+       "1",
+       "1.8",
+       "2"
+      ],
+      [
+       "2026-W52",
+       "9",
+       "8",
+       "1",
+       "89 %",
+       "1",
+       "3.4",
+       "2"
+      ]
+     ],
+     "widths": [
+      0.85,
+      0.7,
+      0.9,
+      0.8,
+      0.75,
+      0.85,
+      1.3,
+      0.85
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-67",
+     "caption": "Copy of the standard story SLA Compliance Metrics filtered to case type ZNSV [propose] - Analytical Stories - R-NSV-05",
+     "path": "Navigation > Analytical Stories (SG2026 p.959, p.966)"
+    }
+   ]
+  },
+  {
+   "h": "5.4 RPT-NSV-04 Fee sheet to payment time",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Measure how fast fee sheets are sent after the request, how fast fees are paid, and how many fees pass 14 and 30 days without payment."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor; R-NSV-04 Accounting."
+      ],
+      [
+       "Source and tool",
+       "SCv2 export of ZNSV cases with 'Fee sheet date', 'Payment due', 'Fee reminder date', 'Fee valid until', 'Fee amount', 'Contract account', 'FI-CA fee document', stage (design 5.9). S/4 clearing date and amount of the fee item per FI-CA document from F2429 or the FI-CA open item list [confirm transaction or CDS view; no SAP CDS view is named in the SAP material held]. Join on 'FI-CA fee document', then 'Contract account'. Tool: spreadsheet in version 1; RPT-NSV-17 tool later. Optional SAC story for the SCv2 part [confirm, OD-NSV-28]."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; 'Fee sheet date' in period; category; request purpose not INFO."
+      ],
+      [
+       "Dimensions",
+       "Month of 'Fee sheet date' (cohort); category; jurisdiction; result (paid by day 14, paid day 15-30, expired, cancelled, open)."
+      ],
+      [
+       "Measures",
+       "Fee sheets sent; research-to-fee business days (CR-05a, K4); fee sheet to payment days, average and 90th percentile (CR-05); % paid within 14 days; conversion rate within 30 days (CR-06); cases overdue now (CR-07); cases expired without action (CR-08); fee amount sent and paid (USD)."
+      ],
+      [
+       "Calculation rules",
+       "CR-05, CR-05a, CR-06, CR-07, CR-08. Revised fee sheet: the newest 'Fee sheet date' counts and the case stays in the first cohort [propose]."
+      ],
+      [
+       "Refresh",
+       "Weekly extract, Monday [propose]; monthly cohort close."
+      ],
+      [
+       "KPI (4.4)",
+       "K4 Fee sheet sent after research; K5 Cases waiting for payment over 14 days; K6 Fee older than 30 days without payment."
+      ],
+      [
+       "Related IDs",
+       "DET-NSV-01; AL-NSV-06, -07, -08; T23; E1, E2; AP-NSV-04; saved searches 'NSV - payment due', 'NSV - fee expiring', 'NSV - fee expired'; SS-NSV-32."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-04."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-04 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "One row per fee month and category. 'open' = cohort not final yet (CR-06). Detail sheet: one row per case with case ID, account, contract account, FI-CA fee document, fee amount, the three dates, clearing date and result."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Fee month",
+      "Category",
+      "Fee sheets",
+      "Research to fee (bd)",
+      "Fee to pay (days, avg)",
+      "Paid <= 14 d",
+      "Paid in 30 d",
+      "Expired",
+      "Overdue now"
+     ],
+     "rows": [
+      [
+       "2026-10",
+       "MF_NSV_NSI",
+       "12",
+       "4.1",
+       "11.5",
+       "9",
+       "11",
+       "1",
+       "0"
+      ],
+      [
+       "2026-11",
+       "MF_NSV_NSI",
+       "10",
+       "5.6",
+       "9.8",
+       "7",
+       "9",
+       "0",
+       "1"
+      ],
+      [
+       "2026-11",
+       "MF_NSV_SDF",
+       "6",
+       "3.0",
+       "6.2",
+       "6",
+       "6",
+       "0",
+       "0"
+      ],
+      [
+       "2026-12",
+       "All",
+       "8",
+       "4.4",
+       "-",
+       "3",
+       "open",
+       "-",
+       "2"
+      ]
+     ],
+     "widths": [
+      0.65,
+      1.0,
+      0.65,
+      0.85,
+      0.95,
+      0.7,
+      0.7,
+      0.65,
+      0.85
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.5 RPT-NSV-05 Approvals pending and turnaround",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show open approval requests and how long approvers take, by approval process."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor (also approver)."
+      ],
+      [
+       "Source and tool",
+       "SCv2 saved search 'NSV - approval pending' (AL-NSV-28; design 5.8): status Pending Approval (design Z3, tenant Y3 [confirm, OD-NSV-01]). Columns 'Approval reason' and 'Deviation amount' (design 5.9). Turnaround from the approval request and response in the case timeline [confirm reportable, G-03]; proxy: the day the status leaves Pending Approval ('Changed On')."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; status Pending Approval (work list); for turnaround: approval response in period."
+      ],
+      [
+       "Dimensions",
+       "Approval reason (Fee deviation, Release override, Refund, Validity exception, Demo exception) = AP-NSV-01 to -05; approver; result (approved, rejected, returned)."
+      ],
+      [
+       "Measures",
+       "Open approvals; open over 2 business days (AL-NSV-28); requests in period; average and maximum turnaround in business days (CR-14); % within 2 business days; rejected and returned counts; sum of 'Deviation amount' approved (USD)."
+      ],
+      [
+       "Calculation rules",
+       "CR-14. A returned request that is sent again counts as a new request [propose]."
+      ],
+      [
+       "Refresh",
+       "Work list live; turnaround monthly."
+      ],
+      [
+       "KPI (4.4)",
+       "K14 Approval turnaround [2 business days]."
+      ],
+      [
+       "Related IDs",
+       "AP-NSV-01 to -05; AL-NSV-04, -05, -28; E3, E4; T22, T25; SS-NSV-29, -30."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-05."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-05 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Approval reason (process)",
+      "Open",
+      "Open > 2 bd",
+      "Requests (month)",
+      "Avg turnaround (bd)",
+      "Within 2 bd",
+      "Rejected",
+      "Returned"
+     ],
+     "rows": [
+      [
+       "Fee deviation (AP-NSV-01)",
+       "2",
+       "1",
+       "6",
+       "1.5",
+       "5",
+       "0",
+       "1"
+      ],
+      [
+       "Release override (AP-NSV-02)",
+       "0",
+       "0",
+       "1",
+       "1.0",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "Refund (AP-NSV-03)",
+       "1",
+       "0",
+       "1",
+       "2.0",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "Validity exception (AP-NSV-04)",
+       "0",
+       "0",
+       "2",
+       "0.5",
+       "2",
+       "1",
+       "0"
+      ],
+      [
+       "Demo exception (AP-NSV-05)",
+       "0",
+       "0",
+       "0",
+       "-",
+       "-",
+       "-",
+       "-"
+      ]
+     ],
+     "widths": [
+      1.85,
+      0.5,
+      0.75,
+      0.85,
+      0.95,
+      0.75,
+      0.65,
+      0.7
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.6 RPT-NSV-06 Alerts raised and followed up",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Prove that every work-list alert is acted on, and see whether alerts go up or down."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor."
+      ],
+      [
+       "Source and tool",
+       "Weekly count of the cases in each AL-NSV work list (saved searches of design 5.7 and 5.8), recorded in the weekly control log [propose]. Rule Logs (14 days) for the autoflow alerts AF-NSV-01 to -07, -09 (SG p.199; SG2026 p.733-735). 'Followed up' = the case has a note, an e-mail or a stage change after it entered the list [confirm measurable from the timeline]."
+      ],
+      [
+       "Filters",
+       "Week; alert ID."
+      ],
+      [
+       "Dimensions",
+       "Alert ID and work list; week; owner role."
+      ],
+      [
+       "Measures",
+       "Cases in the list at the weekly run; new since last week; followed up within 1 business day; still open without action; autoflow runs and failed runs per rule (Rule Logs)."
+      ],
+      [
+       "Calculation rules",
+       "CR-07 (AL-NSV-06), CR-08 (AL-NSV-08), CR-11 (AL-NSV-20). Follow-up rate = followed up / new in week."
+      ],
+      [
+       "Refresh",
+       "Weekly at the T30 control meeting; Rule Logs must be read within 14 days."
+      ],
+      [
+       "KPI (4.4)",
+       "K5 and K6 'each one followed up'; supports K7 and K14."
+      ],
+      [
+       "Related IDs",
+       "AL-NSV-06, -07, -08, -18, -19, -20, -21, -25, -26, -27, -28, -34; E12; SS-NSV-12, -32."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-06."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-06 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Alert / work list",
+      "Owner",
+      "In list",
+      "New",
+      "Followed up <= 1 bd",
+      "Open no action",
+      "Failed rule runs"
+     ],
+     "rows": [
+      [
+       "AL-NSV-06 'NSV - payment due'",
+       "R-NSV-01",
+       "3",
+       "2",
+       "2",
+       "0",
+       "-"
+      ],
+      [
+       "AL-NSV-08 'NSV - fee expired'",
+       "R-NSV-01",
+       "1",
+       "1",
+       "1",
+       "0",
+       "-"
+      ],
+      [
+       "AL-NSV-20 'NSV - paid not released'",
+       "R-NSV-05",
+       "1",
+       "1",
+       "0",
+       "1",
+       "-"
+      ],
+      [
+       "AL-NSV-28 'NSV - approval pending'",
+       "R-NSV-05",
+       "1",
+       "1",
+       "1",
+       "0",
+       "-"
+      ],
+      [
+       "AF-NSV-02 (Rule Logs)",
+       "R-NSV-11",
+       "-",
+       "-",
+       "-",
+       "-",
+       "0"
+      ]
+     ],
+     "widths": [
+      2.15,
+      0.75,
+      0.6,
+      0.55,
+      1.15,
+      0.95,
+      0.85
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.7 RPT-NSV-07 Workload per role and processor",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Balance the work across the New Services team and see capacity gaps."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor."
+      ],
+      [
+       "Source and tool",
+       "Private copy of the standard story Agents Performance Metrics (open and closed cases per agent, by priority; SG2026 p.964) filtered to case type ZNSV and team Engineering / New Service [propose]. Fallback: case list grouped by processor and team (standard fields; design D.3)."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; team Engineering / New Service; period for completed cases."
+      ],
+      [
+       "Dimensions",
+       "Processor; role (R-NSV-01, R-NSV-02); priority; phase of the open case (stage group: Intake RCV, RES; Fee FSN, FAC; Payment AWP, PAD; Construction CON, WCP; Move-in INS)."
+      ],
+      [
+       "Measures",
+       "Open cases per processor; cases completed in period; open cases in the processor's action (status 01, 02, Z1, Z2, Z3, Z5) versus waiting for the requestor (04) (lifecycle of design 5.3) [propose]."
+      ],
+      [
+       "Calculation rules",
+       "CR-17. Stage group needs the extension field; in the standard story use status only [confirm extension data source, OD-NSV-28]."
+      ],
+      [
+       "Refresh",
+       "Live when opened; reviewed weekly."
+      ],
+      [
+       "KPI (4.4)",
+       "None directly (capacity); supports K3 and K4."
+      ],
+      [
+       "Related IDs",
+       "Org structure Engineering / New Service (design 5.8); R-NSV-01, -02."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-07."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-07 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "This document shows test users only. The live report shows the employee names of the team."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Processor (role)",
+      "Open",
+      "Processor action",
+      "Requestor action",
+      "Completed (month)",
+      "High priority open"
+     ],
+     "rows": [
+      [
+       "Technician A (R-NSV-01) [test user]",
+       "9",
+       "6",
+       "3",
+       "7",
+       "0"
+      ],
+      [
+       "Technician B (R-NSV-01) [test user]",
+       "7",
+       "4",
+       "3",
+       "5",
+       "1"
+      ],
+      [
+       "Specialist A (R-NSV-02) [test user]",
+       "5",
+       "5",
+       "0",
+       "6",
+       "0"
+      ]
+     ],
+     "widths": [
+      2.2,
+      0.6,
+      1.1,
+      1.1,
+      1.1,
+      0.9
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.8 RPT-NSV-08 Control views: paid not released, released without paid, installed without move-in",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Find cases that break the payment gate or stop after installation, for the weekly reconciliation T30."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor (owner); R-NSV-01 Administrative Technician (fixes)."
+      ],
+      [
+       "Source and tool",
+       "Three SCv2 saved searches (design 5.7, 5.8): 'NSV - paid not released' (AL-NSV-20: stage PAD for more than 2 business days); 'NSV - released without paid' [propose name] (AL-NSV-25: step 13 done AND stage not PAD AND no AP-NSV-02 approval); 'NSV - installed' (AL-NSV-21: stage INS for more than 5 business days). Filtered list card on the supervisor home page for each view [propose] (top 30 rows, SG2026 p.45-46). Whether a saved search can filter on a step being done is [confirm in tenant]; fallback: S/4 released orders from RPT-NSV-11 compared with case stage."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; per view as above."
+      ],
+      [
+       "Dimensions",
+       "View; category; processor."
+      ],
+      [
+       "Measures",
+       "Cases per view; days in stage (CR-04); paid-to-release business days (CR-11)."
+      ],
+      [
+       "Calculation rules",
+       "CR-04, CR-10, CR-11. 'More than 2 business days' uses the paid date proxy of CR-04 until G-01 is closed."
+      ],
+      [
+       "Refresh",
+       "Live; reviewed weekly at T30 and on the home page daily."
+      ],
+      [
+       "KPI (4.4)",
+       "K7 Paid but not released; K10 Closed NSI orders moved in."
+      ],
+      [
+       "Related IDs",
+       "T30; E7, E8, E11; AL-NSV-20, -21, -25; AP-NSV-02; step 13 (design 5.4); SS-NSV-23, -65 [propose]."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-08."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-08 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "View",
+      "Case",
+      "Account",
+      "Category",
+      "Stage",
+      "Days in stage",
+      "S/4 order",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Paid not released",
+       "9990120",
+       "TEST Developer LLC",
+       "MF_NSV_NSI",
+       "PAD",
+       "4 bd",
+       "999400020",
+       "Release (T12)"
+      ],
+      [
+       "Released without paid",
+       "9990118",
+       "TEST Builder Inc",
+       "MF_NSV_SDF",
+       "AWP",
+       "-",
+       "999400018",
+       "E8: hold WO; AP-NSV-02"
+      ],
+      [
+       "Installed without move-in",
+       "9990090",
+       "TEST Homes LP",
+       "MF_NSV_NSI",
+       "INS",
+       "7 bd",
+       "999400090",
+       "Move-in (T19)"
+      ]
+     ],
+     "widths": [
+      1.15,
+      0.65,
+      1.15,
+      0.9,
+      0.5,
+      0.75,
+      0.8,
+      1.1
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.9 RPT-NSV-09 Deviation without approval",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Catch fee sheets with a deviation that were sent without an approved AP-NSV-01, the fallback control of VAL-NSV-01."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor; R-NSV-04 Accounting."
+      ],
+      [
+       "Source and tool",
+       "SCv2 saved search 'NSV - deviation no approval' [propose name] (AL-NSV-26): 'Deviation amount' > 0 AND no approval in the timeline. Whether a saved search can test 'no approval' is [confirm in tenant]; fallback: list all cases with 'Deviation amount' > 0 and check the timeline by hand weekly [propose]."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; 'Deviation amount' > 0; stage FSN or later."
+      ],
+      [
+       "Dimensions",
+       "Approval reason; category; processor."
+      ],
+      [
+       "Measures",
+       "Cases with a deviation; of which with approved AP-NSV-01; without approval; sum of 'Deviation amount' without approval (USD)."
+      ],
+      [
+       "Calculation rules",
+       "Approved = approval process result 'Approved' in the timeline for Approval reason Fee deviation."
+      ],
+      [
+       "Refresh",
+       "Live; reviewed weekly (T30)."
+      ],
+      [
+       "KPI (4.4)",
+       "K12 Double charges for new-service fees (control of wrong fees, design D.3)."
+      ],
+      [
+       "Related IDs",
+       "AP-NSV-01; VAL-NSV-01; AL-NSV-26; T22, T30; E3."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-09."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-09 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case",
+      "Account",
+      "Category",
+      "Approval reason",
+      "Deviation amount (USD)",
+      "Stage",
+      "Approval found",
+      "Processor"
+     ],
+     "rows": [
+      [
+       "9990131",
+       "TEST Developer LLC",
+       "MF_NSV_NSI",
+       "Fee deviation",
+       "500.00",
+       "AWP",
+       "Yes",
+       "R-NSV-01 test user"
+      ],
+      [
+       "9990134",
+       "TEST Builder Inc",
+       "MF_NSV_ADJ",
+       "None",
+       "250.00",
+       "FSN",
+       "No",
+       "R-NSV-01 test user"
+      ]
+     ],
+     "widths": [
+      0.65,
+      1.2,
+      0.9,
+      0.95,
+      0.95,
+      0.5,
+      0.8,
+      1.05
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "6. Report specifications - S/4HANA (RPT-NSV-10 to -15)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "S/4HANA Utilities reports RPT-NSV-10 to RPT-NSV-15. Fiori app IDs and SAP business roles are given only where the SAP material (FU) shows them; others are [confirm]. Classic transactions and custom tiles are NNWW design (design 6.7, Appendix B). No SAP CDS view names are given in the SAP material held; any CDS view is [confirm]."
+    },
+    {
+     "t": "h2",
+     "text": "6.1 RPT-NSV-10 Fee open items and payments on miscellaneous contract accounts"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show unpaid, paid and reversed New Services fees on the miscellaneous contract accounts, and find wrong or double postings."
+      ],
+      [
+       "Audience",
+       "R-NSV-04 Accounting (FI-CA) Specialist."
+      ],
+      [
+       "Source and tool",
+       "Per business partner: Business Partner Financial Overview F2429 (FU p.36), facet IS-U Invoicing Documents needs switch ISU_UTIL_1 and BAdI implementation ISU_INVOICE_BPFO_EXT (FU p.36). Across all accounts: FI-CA list of items by contract account category Miscellaneous and the fee main / sub transactions [confirm transaction or CDS view; ids OD-NSV-11]. FPL9 per account (classic, [confirm]). Payment lot items from OS-P02 (FP05 / FPCPL [confirm])."
+      ],
+      [
+       "Filters",
+       "Contract account category Miscellaneous [confirm id]; main / sub transactions of the New Services fees (design 6.3) [confirm ids]; posting date in period; clearing status."
+      ],
+      [
+       "Dimensions",
+       "Fee type (meter, service, SDF, adjustment, relocation, abandonment, permit, pavement / VDOT, demo, flow test, credit); clearing status (open, cleared, reversed); posting source (S4-NSV-01, Manual Posting); payment method (processor payment lot, cheque)."
+      ],
+      [
+       "Measures",
+       "Open fee amount and items; open over 14 and 30 days from posting; cleared amount in period; reversals with reason; double charges (CR-20); clarification items from the payment lot (E13)."
+      ],
+      [
+       "Calculation rules",
+       "CR-07 (days open from the posting date in S/4), CR-20. Fees must not be dunned or charge interest in the 14 / 30 days [confirm OD-NSV-12]."
+      ],
+      [
+       "Refresh",
+       "Live; weekly review by Accounting."
+      ],
+      [
+       "KPI (4.4)",
+       "K5 waiting for payment; K12 Double charges for new-service fees."
+      ],
+      [
+       "Related IDs",
+       "OS-P02 (IF-NSV-10); E13, E14, E17; AP-NSV-03; SS-NSV-44, -45, -52."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-10."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-10 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Amounts are examples; the SDF example uses the 5/8 inch amount of design 2. Demo fee 150.00 is [confirm] (OD-NSV-24)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Contract account",
+      "Business partner",
+      "FI-CA document",
+      "Fee type",
+      "Amount (USD)",
+      "Posted",
+      "Status",
+      "Cleared / reversed on"
+     ],
+     "rows": [
+      [
+       "999200011",
+       "999100011 TEST Developer LLC",
+       "999500011",
+       "Service (tap) fee",
+       "3,150.00",
+       "2026-11-03",
+       "Cleared",
+       "2026-11-12"
+      ],
+      [
+       "999200012",
+       "999100012 TEST Builder Inc",
+       "999500012",
+       "SDF",
+       "2,520.00",
+       "2026-12-01",
+       "Open",
+       "-"
+      ],
+      [
+       "999200013",
+       "999100013 TEST Homes LP",
+       "999500013",
+       "Demo fee",
+       "150.00",
+       "2026-12-04",
+       "Reversed (duplicate)",
+       "2026-12-05"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.4,
+      0.8,
+      0.95,
+      0.75,
+      0.7,
+      0.75,
+      0.8
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-52",
+     "caption": "Business Partner Financial Overview with IS-U Invoicing Documents facet - F2429 - R-NSV-04",
+     "path": "F2429 (FU p.36)"
+    }
+   ]
+  },
+  {
+   "h": "6.2 RPT-NSV-11 NSI orders by status",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "List NSI orders by status (created, released, technically completed) to check the payment gate and the hand-off to Cityworks."
+      ],
+      [
+       "Audience",
+       "R-NSV-01 Administrative Technician; R-NSV-05 Supervisor."
+      ],
+      [
+       "Source and tool",
+       "S/4 order list IW38 (classic tile, NNWW design) with a saved variant 'NSV orders' [propose]: NSI order type and the New Services planner group [confirm ids, OD-NSV-30]; Fiori equivalent [confirm, OD-NSV-22]. Columns include the case ID header field (R1) [confirm field]."
+      ],
+      [
+       "Filters",
+       "Order type = NSI PM order type; planner group = New Services; system status CRTD, REL, TECO (display codes [confirm]); created or released in period; 'Completed and historical' orders included when needed (SOP G as-is)."
+      ],
+      [
+       "Dimensions",
+       "System status; planning plant 1001; main work centre; jurisdiction (case); month."
+      ],
+      [
+       "Measures",
+       "Orders created unreleased; released in period; released without a Cityworks WO number after the #27 cycle; technically completed; average days created-to-released."
+      ],
+      [
+       "Calculation rules",
+       "CR-11 (with the clearing date from RPT-NSV-10), CR-12. Release date = date of system status REL [confirm field in the list]."
+      ],
+      [
+       "Refresh",
+       "Live when run; daily check by the technician."
+      ],
+      [
+       "KPI (4.4)",
+       "K7 Paid but not released; K8 Release to Cityworks WO number on the case."
+      ],
+      [
+       "Related IDs",
+       "S4-NSV-01, -02; IF-NSV-04, -11; #27; D5; step 13; E7, E8, E9; SS-NSV-41."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-11."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-11 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "S/4 order",
+      "Case ID",
+      "Status",
+      "Created",
+      "Released",
+      "Cityworks WO",
+      "Premise",
+      "Planner group"
+     ],
+     "rows": [
+      [
+       "999400011",
+       "9990101",
+       "TECO",
+       "2026-11-05",
+       "2026-11-13",
+       "CW-TEST-0011",
+       "999300011",
+       "NSV [confirm]"
+      ],
+      [
+       "999400020",
+       "9990120",
+       "CRTD",
+       "2026-12-08",
+       "-",
+       "-",
+       "999300020",
+       "NSV [confirm]"
+      ],
+      [
+       "999400018",
+       "9990118",
+       "REL",
+       "2026-12-02",
+       "2026-12-03",
+       "CW-TEST-0018",
+       "999300018",
+       "NSV [confirm]"
+      ]
+     ],
+     "widths": [
+      0.8,
+      0.7,
+      0.6,
+      0.85,
+      0.85,
+      1.0,
+      0.85,
+      1.35
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-41",
+     "caption": "NSI order release (single and multi-select) - IW32 / IW38 - R-NSV-01",
+     "path": "IW32 / IW38 (classic; Fiori app [confirm])"
+    }
+   ]
+  },
+  {
+   "h": "6.3 RPT-NSV-12 NSI installations completed (close date)",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "List NSI work orders closed in a date range so every installation reaches the case and the move-in (fallback of D5 and SC-I11, and input to the weekly reconciliation)."
+      ],
+      [
+       "Audience",
+       "R-NSV-01 Administrative Technician."
+      ],
+      [
+       "Source and tool",
+       "S/4 custom report S4-NSV-03 'NSI Work Order Details' by close date (custom tile, no SAP app ID; design 6.7, Appendix B). Daily background job with output to the New Services role [propose]; on-demand run for a date range."
+      ],
+      [
+       "Filters",
+       "Close date from / to (default: yesterday); order type NSI; planner group New Services."
+      ],
+      [
+       "Dimensions",
+       "Close date; category from the case (through case ID); jurisdiction."
+      ],
+      [
+       "Measures",
+       "Orders closed; with case ID on the order; with case at stage INS or later; installation date; device posted by #18."
+      ],
+      [
+       "Calculation rules",
+       "Case match: case ID on the order (R1); else premise. CR-10 starts at 'Installation date'."
+      ],
+      [
+       "Refresh",
+       "Daily job early morning [propose]; weekly run for T30."
+      ],
+      [
+       "KPI (4.4)",
+       "K9 Closure on the case (fallback check); K10 Closed NSI orders moved in."
+      ],
+      [
+       "Related IDs",
+       "S4-NSV-03; T17, T30; E11; IF-NSV-12 (#18); SS-NSV-49."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-12."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-12 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Close date",
+      "S/4 order",
+      "Cityworks WO",
+      "Case ID",
+      "Premise",
+      "New Service Customer BP",
+      "Device",
+      "Case stage"
+     ],
+     "rows": [
+      [
+       "2026-12-21",
+       "999400011",
+       "CW-TEST-0011",
+       "9990101",
+       "999300011",
+       "999100021",
+       "TEST-MTR-0011",
+       "INS"
+      ],
+      [
+       "2026-12-21",
+       "999400031",
+       "CW-TEST-0031",
+       "(none)",
+       "999300031",
+       "999100031",
+       "TEST-MTR-0031",
+       "Not found (E11)"
+      ]
+     ],
+     "widths": [
+      0.75,
+      0.8,
+      0.95,
+      0.65,
+      0.8,
+      1.15,
+      0.95,
+      0.95
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-49",
+     "caption": "NSI close-date report - S4-NSV-03 custom tile - R-NSV-01, R-NSV-05",
+     "path": "S4-NSV-03 custom tile (S/4 Fiori launchpad)"
+    }
+   ]
+  },
+  {
+   "h": "6.4 RPT-NSV-13 Move-ins done and billing readiness",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Check that every New Services move-in has a billing order and no stuck billing item, so the first bill goes out."
+      ],
+      [
+       "Audience",
+       "R-NSV-09 Billing back office (owner); R-NSV-01 Administrative Technician (read [confirm])."
+      ],
+      [
+       "Source and tool",
+       "Process Missing Billing Orders F3133: worklist of missing billing orders; filters Portion and Scheduled Billing Date are mandatory; fields include contract, contract account, business partner, rate category (FU p.17-18). Display Outstanding Billing Items F3134: open billing items by status Billable, Billed with Errors, Incomplete Meter Reading, Outsorted; filters portion (mandatory), contract, contract account; field Move-In / Move-Out (FU p.22). Role SAP_BR_BILLING_SPECIALIST_ISU, catalog SAP_ISU_BC_BIL_SPECIALIST (FU p.17, p.22). New Services move-in list (contracts created by T19 in period) [confirm transaction or CDS view]. Optional analysis: Periodic Billing and Invoicing Analysis F3424 (FU p.23) [propose]."
+      ],
+      [
+       "Filters",
+       "Portion and scheduled billing date of the period; contract accounts of the New Services move-ins (list from the cases' 'Move-in date' and installation) [propose]."
+      ],
+      [
+       "Dimensions",
+       "Billing status; portion; rate category; category of the case."
+      ],
+      [
+       "Measures",
+       "Move-ins in period (cases with 'Move-in date'); with billing order; missing billing orders (F3133); outstanding items by status (F3134); first bill created [confirm source]."
+      ],
+      [
+       "Calculation rules",
+       "CR-19. A move-in is 'ready' when it has a billing order and no F3134 item in status Outsorted or Billed with Errors."
+      ],
+      [
+       "Refresh",
+       "Live; weekly review and before each portion's billing date."
+      ],
+      [
+       "KPI (4.4)",
+       "K11 Installed meter without billing order (target 0)."
+      ],
+      [
+       "Related IDs",
+       "T29; AL-NSV-27 'NSV - moved in, first-bill check'; step 19; E6; SS-NSV-54, -55, -56."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-13."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-13 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case ID",
+      "Contract",
+      "Contract account",
+      "Move-in date",
+      "Portion",
+      "Billing order",
+      "F3134 status",
+      "Ready"
+     ],
+     "rows": [
+      [
+       "9990088",
+       "999600088",
+       "999200088",
+       "2026-12-01",
+       "P-TEST-01",
+       "Yes",
+       "Billable",
+       "Yes"
+      ],
+      [
+       "9990092",
+       "999600092",
+       "999200092",
+       "2026-12-07",
+       "P-TEST-02",
+       "Missing (F3133)",
+       "-",
+       "No"
+      ],
+      [
+       "9990095",
+       "999600095",
+       "999200095",
+       "2026-12-10",
+       "P-TEST-02",
+       "Yes",
+       "Outsorted",
+       "No"
+      ]
+     ],
+     "widths": [
+      0.7,
+      0.85,
+      1.0,
+      0.85,
+      0.8,
+      1.05,
+      0.95,
+      0.8
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-54",
+     "caption": "Process Missing Billing Orders - F3133 - SAP_BR_BILLING_SPECIALIST_ISU - R-NSV-09, R-NSV-01",
+     "path": "F3133 (FU p.17-18)"
+    }
+   ]
+  },
+  {
+   "h": "6.5 RPT-NSV-14 Taps updated and released",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show the tap data work of SOP F and the tap releases of SOP G, so bulk subdivision work is tracked without an own case."
+      ],
+      [
+       "Audience",
+       "R-NSV-02 Engineering Specialist."
+      ],
+      [
+       "Source and tool",
+       "S/4: change documents of the tap equipment (IE02; classification: agreement number yyI####, SDC paid date, amount, status) and of the connection object (ES56) [confirm report]; IW38 list of NSI orders released in period (RPT-NSV-11 variant). Event 'Utilities Connection Object - Changed' exists (EV p.2-3) but is not used for reporting."
+      ],
+      [
+       "Filters",
+       "Change date in period; subdivision / lot (connection object); tap equipment category A [confirm]; changed by New Services users."
+      ],
+      [
+       "Dimensions",
+       "Subdivision; change type (address, lot, size, classification); release status."
+      ],
+      [
+       "Measures",
+       "Taps updated; taps released; released taps without address or size [confirm check 10.19]; taps updated with an open ZNSV case (step 14 done)."
+      ],
+      [
+       "Calculation rules",
+       "A tap counts once per period even with several changes."
+      ],
+      [
+       "Refresh",
+       "Live when run; weekly."
+      ],
+      [
+       "KPI (4.4)",
+       "None in 4.4 (SOP F, G workload)."
+      ],
+      [
+       "Related IDs",
+       "Step 14 'Tap data complete'; 4.3.5, 4.3.6; F10-G40 (design 6.6); SS-NSV-47."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-14."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-14 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Subdivision",
+      "Tap (equipment)",
+      "Connection object",
+      "Change",
+      "Changed on",
+      "Order released",
+      "Case ID"
+     ],
+     "rows": [
+      [
+       "TEST Meadows Sec. 1",
+       "999700011",
+       "999800011",
+       "Lot and house number",
+       "2026-12-09",
+       "2026-12-10",
+       "9990140"
+      ],
+      [
+       "TEST Meadows Sec. 1",
+       "999700012",
+       "999800012",
+       "Tap size",
+       "2026-12-09",
+       "Not yet",
+       "9990140"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.0,
+      1.05,
+      1.15,
+      0.85,
+      0.9,
+      0.75
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "6.6 RPT-NSV-15 BPEM move-in and billing exceptions",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show open BPEM clarification cases from New Services move-ins and first bills, so none blocks billing."
+      ],
+      [
+       "Audience",
+       "R-NSV-09 Billing back office; R-NSV-05 Supervisor (read)."
+      ],
+      [
+       "Source and tool",
+       "BPEM Clarification Case Overview F7255: KPIs by status, priority, case category, business process and process area on cards and donut charts; drill-down to Manage BPEM Clarification Cases F7256; 'Save as Tile' for a saved view (FU p.25-26). Role SAP_BR_OPERATIONS_SPEC_ISU, catalog SAP_ISU_BC_OPER_SPECIALIST (FU p.25-27). Customer fields can be added as filters (FU p.26) [propose: case ID if NNWW wants it]."
+      ],
+      [
+       "Filters",
+       "Status New and In Process (FU p.26); case categories of move-in and billing exceptions [confirm ids]; due date; processor."
+      ],
+      [
+       "Dimensions",
+       "Case category; status; priority; business process area; processor."
+      ],
+      [
+       "Measures",
+       "Open clarification cases; overdue (due date passed); created in period; completed in period."
+      ],
+      [
+       "Calculation rules",
+       "Overdue = due date before today and status New or In Process."
+      ],
+      [
+       "Refresh",
+       "Live; daily check; saved tile 'NSV open BPEM' [propose]."
+      ],
+      [
+       "KPI (4.4)",
+       "K11 Installed meter without billing order (supporting)."
+      ],
+      [
+       "Related IDs",
+       "E6; AL-NSV-23; T19, T29; SS-NSV-57, -58."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-15."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-15 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case category",
+      "Business process",
+      "New",
+      "In process",
+      "Overdue",
+      "Completed (month)"
+     ],
+     "rows": [
+      [
+       "Move-in exception [confirm id]",
+       "Move-in",
+       "1",
+       "0",
+       "0",
+       "3"
+      ],
+      [
+       "Billing outsorting [confirm id]",
+       "Billing",
+       "0",
+       "1",
+       "1",
+       "2"
+      ]
+     ],
+     "widths": [
+      2.2,
+      1.4,
+      0.6,
+      0.85,
+      0.75,
+      1.2
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-57",
+     "caption": "BPEM Clarification Case Overview - F7255 - SAP_BR_OPERATIONS_SPEC_ISU - R-NSV-09, R-NSV-05",
+     "path": "F7255 (FU p.25-26)"
+    }
+   ]
+  },
+  {
+   "h": "7. Monitoring and reconciliation reports (RPT-NSV-16, -18, -19)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Monitoring and reconciliation reports RPT-NSV-16, -18 and -19."
+    },
+    {
+     "t": "h2",
+     "text": "7.1 RPT-NSV-16 Interim payment e-mails to Accounting"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Count the manual payment-posting e-mails to Accounting, which must stop when OS-P02 is live."
+      ],
+      [
+       "Audience",
+       "R-NSV-04 Accounting (FI-CA) Specialist; R-NSV-05 Supervisor."
+      ],
+      [
+       "Source and tool",
+       "SCv2 outbound case e-mails with the template 'NSV - Payment confirmation to Accounting' (design 5.11). Count by searching e-mails or the case timeline by subject [confirm search by subject or template in tenant]; fallback: count in the Accounting mailbox by subject [propose]."
+      ],
+      [
+       "Filters",
+       "Sent date in period; subject starts 'NSV - Payment confirmation to Accounting'."
+      ],
+      [
+       "Dimensions",
+       "Month; category of the case."
+      ],
+      [
+       "Measures",
+       "E-mails sent; cases concerned; e-mails after the OS-P02 go-live date."
+      ],
+      [
+       "Calculation rules",
+       "CR-21."
+      ],
+      [
+       "Refresh",
+       "Monthly."
+      ],
+      [
+       "KPI (4.4)",
+       "K13 Payment-posting e-mails to Accounting (0 after OS-P02 is live)."
+      ],
+      [
+       "Related IDs",
+       "AL-NSV-10; T10; OS-P02 (IF-NSV-10); N15."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-16."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-16 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Month",
+      "E-mails sent",
+      "Cases",
+      "After OS-P02 go-live",
+      "Comment"
+     ],
+     "rows": [
+      [
+       "2026-11",
+       "14",
+       "13",
+       "n/a",
+       "OS-P02 not live"
+      ],
+      [
+       "2027-02",
+       "0",
+       "0",
+       "0",
+       "Target met [example]"
+      ]
+     ],
+     "widths": [
+      1.0,
+      1.1,
+      0.9,
+      1.4,
+      2.6
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "7.2 RPT-NSV-18 Weekly reconciliation: closed NSI orders against open cases",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Make sure every closed NSI order has a ZNSV case at stage Installed or later and is moved in, and every case at Installed has a closed order."
+      ],
+      [
+       "Audience",
+       "R-NSV-01 Administrative Technician (works the gaps); R-NSV-05 Supervisor (owner)."
+      ],
+      [
+       "Source and tool",
+       "S4-NSV-03 output for the last 7 days and the open backlog of closed orders (RPT-NSV-12) compared with the SCv2 saved searches 'NSV - installed' and the case export of stages CON, INS, DON (T30). Spreadsheet comparison in version 1 [propose]; RPT-NSV-17 tool later."
+      ],
+      [
+       "Filters",
+       "S4-NSV-03 close date last 7 days plus earlier unmatched rows; case type ZNSV, categories NSI, SDF, SPDE."
+      ],
+      [
+       "Dimensions",
+       "Match result; category; age of the gap."
+      ],
+      [
+       "Measures",
+       "Closed orders; matched with case at INS / DON; closed order without case (E11); case not set to INS (D5 / SC-I11 gap); case INS without closed order; closed orders moved in within 5 business days (K10)."
+      ],
+      [
+       "Calculation rules",
+       "Match on case ID on the order (R1), then premise. CR-10 for K10. Result codes: M1 matched and moved in; M2 matched, move-in open; G1 closed order without case; G2 case not at INS; G3 case INS without closed order [propose local codes]."
+      ],
+      [
+       "Refresh",
+       "Weekly, before the T30 meeting."
+      ],
+      [
+       "KPI (4.4)",
+       "K10 Closed NSI orders moved in (95 % within 5 business days); K9 (gap G2 counts closure failures)."
+      ],
+      [
+       "Related IDs",
+       "T30; E11; S4-NSV-03; D5; SC-I11; AL-NSV-21; SS-NSV-49."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-18."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-18 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "S/4 order",
+      "Close date",
+      "Case ID",
+      "Case stage",
+      "Installation date",
+      "Move-in date",
+      "Result",
+      "Action"
+     ],
+     "rows": [
+      [
+       "999400011",
+       "2026-12-14",
+       "9990101",
+       "DON",
+       "2026-12-14",
+       "2026-12-17",
+       "M1",
+       "-"
+      ],
+      [
+       "999400090",
+       "2026-12-11",
+       "9990090",
+       "INS",
+       "2026-12-11",
+       "-",
+       "M2",
+       "Move-in (T19)"
+      ],
+      [
+       "999400031",
+       "2026-12-21",
+       "(none)",
+       "-",
+       "-",
+       "-",
+       "G1",
+       "Link or create case (E11)"
+      ],
+      [
+       "999400044",
+       "2026-12-18",
+       "9990144",
+       "CON",
+       "-",
+       "-",
+       "G2",
+       "Set INS; check D5 (RPT-NSV-19)"
+      ]
+     ],
+     "widths": [
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.9,
+      0.8,
+      0.55,
+      1.75
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "7.3 RPT-NSV-19 Interface and autoflow monitoring",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show failed or late interface messages and autoflow actions for New Services, so no step fails without notice."
+      ],
+      [
+       "Audience",
+       "R-NSV-12 Integration support; R-NSV-11 SCv2 administrator (Rule Logs)."
+      ],
+      [
+       "Source and tool",
+       "SCv2 Message Monitoring (Retry) and Event Monitoring (Resend) (SG p.299-300); autoflow Rule Logs, 14 days, with retry of failed actions (SG p.199; SG2026 p.733-735); Integration Suite message monitor for D5, SC-I10, SC-I11, G15 flows; S/4 programme monitoring for #27 and #18. Daily check list in version 1; counts recorded in the hypercare log (DOC-NSV-14) [propose]."
+      ],
+      [
+       "Filters",
+       "Date; interface (IF-NSV ID); status error, retry, resent; autoflow rule AF-NSV-nn."
+      ],
+      [
+       "Dimensions",
+       "Interface IF-NSV-01 to -16; FRICE ID; error type; day."
+      ],
+      [
+       "Measures",
+       "Messages in error; retried or resent successfully; open errors older than 1 business day; D5 release-to-WO-number hours (CR-12); closure latency minutes (CR-13); failed autoflow actions per rule (AL-NSV-34)."
+      ],
+      [
+       "Calculation rules",
+       "CR-12, CR-13. A message that succeeds after retry counts as one error, resolved."
+      ],
+      [
+       "Refresh",
+       "Live; daily in hypercare, then weekly."
+      ],
+      [
+       "KPI (4.4)",
+       "K8 Release to Cityworks WO number on the case; K9 Closure on the case."
+      ],
+      [
+       "Related IDs",
+       "AL-NSV-22, -29 to -34; E5, E9, E10, E12, E16; T27; IF-NSV-01 to -16; SS-NSV-12, -36."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-19."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-19 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Columns in display order. Example rows use fictitious test data only."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Interface",
+      "FRICE",
+      "Messages",
+      "Errors",
+      "Resolved",
+      "Open > 1 bd",
+      "Latency (avg)"
+     ],
+     "rows": [
+      [
+       "IF-NSV-06 Cityworks WO number and closure",
+       "D5",
+       "38",
+       "1",
+       "1",
+       "0",
+       "Closure 6 min"
+      ],
+      [
+       "IF-NSV-11 NSI work order to Cityworks",
+       "#27",
+       "19",
+       "0",
+       "0",
+       "0",
+       "WO number 3.5 h"
+      ],
+      [
+       "IF-NSV-12 Cityworks closure to S/4",
+       "#18",
+       "17",
+       "1",
+       "0",
+       "1",
+       "-"
+      ],
+      [
+       "IF-NSV-10 Payment postings",
+       "OS-P02",
+       "4 files",
+       "0",
+       "0",
+       "0",
+       "-"
+      ],
+      [
+       "Autoflow AF-NSV-02, -04 (Rule Logs)",
+       "CFG-NSV-05",
+       "25 runs",
+       "0",
+       "0",
+       "0",
+       "-"
+      ]
+     ],
+     "widths": [
+      2.45,
+      0.8,
+      0.75,
+      0.6,
+      0.7,
+      0.75,
+      0.95
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-36",
+     "caption": "Message Monitoring and Event Monitoring for ZNSV messages - Settings: Message Monitoring / Event Monitoring - R-NSV-12",
+     "path": "User Menu > System Settings > All Settings > Message Monitoring / Event Monitoring (SG p.299-300) [confirm path]"
+    }
+   ]
+  },
+  {
+   "h": "8. End-to-end KPI dashboard (RPT-NSV-17)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "RPT-NSV-17 is the end-to-end KPI dashboard: request to installation time, fee sheet to payment conversion, backlog by stage and move-in rate, plus all KPIs K1-K14 of design 4.4 (design D.3). It joins SCv2 case data with S/4 data. The tool and licence are open (design D.3 [confirm]); this section specifies the content so it can be built in any of the options."
+    },
+    {
+     "t": "h2",
+     "text": "8.1 Specification"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "One monthly view of New Services performance for the supervisor and the steering group, with the trend of the last 12 months."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor (owner, weekly); steering group (monthly pack)."
+      ],
+      [
+       "Sources",
+       "S1 SCv2 case export (all ZNSV cases changed in the last 13 months; case fields and extension fields of design 5.9). S2 S4-NSV-03 close-date output (RPT-NSV-12). S3 FI-CA clearing of the fee documents (RPT-NSV-10). S4 F3133 / F3134 counts for New Services move-ins (RPT-NSV-13). S5 approval responses (RPT-NSV-05). S6 interface latency (RPT-NSV-19). S7 mailbox counts (CR-18)."
+      ],
+      [
+       "Join keys",
+       "Case ID (on the NSI order, R1); S/4 order number; FI-CA fee document; contract account; premise."
+      ],
+      [
+       "Tool options",
+       "A: Embedded SAC story on the case and the case extension data source (SG2026 p.955-961) for the SCv2 measures; S/4 measures typed in from the S/4 reports. B: Spreadsheet workbook fed by the exports S1-S7 (version 1 fallback, no licence). C: A reporting tool that reads SCv2 and S/4 together, for example SAP Analytics Cloud enterprise edition (integration with SCv2 is a restricted release, SG2026 p.976) or S/4 embedded analytics [confirm licence]. [propose] Version 1 = B with the SCv2 pages also built as A where the tenant allows; decide C in OD-NSV-43 [propose]."
+      ],
+      [
+       "Filters",
+       "Period (month; last 12 months); category; jurisdiction; request purpose."
+      ],
+      [
+       "Refresh",
+       "Weekly extract Monday [propose]; monthly snapshot frozen on the 3rd business day for the steering pack."
+      ],
+      [
+       "Access",
+       "Story assigned to the business role of R-NSV-05 (Assign / Unassign Roles, SG p.265); viewers need the Analytical Stories business service (SG p.266; SG2026 p.959). Workbook in the restricted New Services folder [confirm]."
+      ],
+      [
+       "KPI (4.4)",
+       "All, K1-K14."
+      ],
+      [
+       "Field mapping",
+       "Field mapping: Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-17."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.2 Dashboard layout"
+    },
+    {
+     "t": "p",
+     "text": "Four pages. Each tile shows the value of the period, the target and the change against the previous period. Colours: green = target met, amber = within 10 % of target, red = worse [propose]."
+    },
+    {
+     "t": "h3",
+     "text": "Page 1 - Overview"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Tile",
+      "Value shown",
+      "Rule",
+      "Target",
+      "Visual"
+     ],
+     "rows": [
+      [
+       "Backlog by stage",
+       "Open cases by stage code RCV ... INS",
+       "CR-17",
+       "Trend down",
+       "Horizontal bar, stage order"
+      ],
+      [
+       "New requests",
+       "Cases created by channel; capture rate",
+       "CR-18",
+       "K1 100 %",
+       "Column by month; number tile"
+      ],
+      [
+       "Initial review on time",
+       "% on time",
+       "CR-15",
+       "K3 [1 bd]",
+       "Number tile with trend"
+      ],
+      [
+       "Request to installation",
+       "Median and 90th percentile days (NSI, SDF, SPDE)",
+       "CR-09",
+       "Monitor [propose: set after 3 months]",
+       "Line by month"
+      ],
+      [
+       "Fee conversion",
+       "% fee paid within 30 days by fee month",
+       "CR-06",
+       "Monitor",
+       "Column by cohort"
+      ],
+      [
+       "Move-in rate",
+       "% closed orders moved in within 5 bd",
+       "CR-10",
+       "K10 95 %",
+       "Number tile; line by month"
+      ]
+     ],
+     "widths": [
+      1.45,
+      2.05,
+      0.65,
+      1.4,
+      1.45
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Page 2 - Flow times"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Chart",
+      "Measure",
+      "Rule",
+      "Target",
+      "Visual"
+     ],
+     "rows": [
+      [
+       "Research to fee sheet",
+       "Average business days, by category",
+       "CR-05a",
+       "K4 [5 bd]",
+       "Bar by category"
+      ],
+      [
+       "Fee sheet to payment",
+       "Average and 90th percentile days",
+       "CR-05",
+       "K5 trend down",
+       "Box or bar by month"
+      ],
+      [
+       "Paid to release",
+       "Average business days; count over 2 bd",
+       "CR-11",
+       "K7 0 over 2 bd",
+       "Bar by month"
+      ],
+      [
+       "Release to WO number",
+       "Average hours",
+       "CR-12",
+       "K8 #27 cycle [confirm]",
+       "Line by week"
+      ],
+      [
+       "Cityworks close to case",
+       "Average minutes (D5 / SC-I11)",
+       "CR-13",
+       "K9 15 min",
+       "Line by week"
+      ],
+      [
+       "Installation to move-in",
+       "Average business days",
+       "CR-10",
+       "K10",
+       "Bar by month"
+      ],
+      [
+       "Approval turnaround",
+       "Average business days by approval reason",
+       "CR-14",
+       "K14 [2 bd]",
+       "Bar by reason"
+      ]
+     ],
+     "widths": [
+      1.5,
+      2.1,
+      0.65,
+      1.35,
+      1.4
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Page 3 - Controls"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Tile",
+      "Value shown",
+      "Rule",
+      "Target",
+      "Source report"
+     ],
+     "rows": [
+      [
+       "Payment overdue",
+       "Cases past 'Payment due'; followed up %",
+       "CR-07",
+       "K5 each followed up",
+       "RPT-NSV-04, -06"
+      ],
+      [
+       "Fee expired",
+       "Cases past 'Fee valid until' without action",
+       "CR-08",
+       "K6 0",
+       "RPT-NSV-04, -06"
+      ],
+      [
+       "Paid not released",
+       "Cases over 2 bd",
+       "CR-11",
+       "K7 0",
+       "RPT-NSV-08"
+      ],
+      [
+       "Released without paid",
+       "Cases (E8)",
+       "AL-NSV-25",
+       "0 [propose]",
+       "RPT-NSV-08"
+      ],
+      [
+       "Deviation without approval",
+       "Cases (AL-NSV-26)",
+       "-",
+       "0 [propose]",
+       "RPT-NSV-09"
+      ],
+      [
+       "Double charges",
+       "Count (CR-20)",
+       "CR-20",
+       "K12 0",
+       "RPT-NSV-10"
+      ],
+      [
+       "Reconciliation gaps",
+       "G1, G2, G3 counts",
+       "-",
+       "0 open over 1 week [propose]",
+       "RPT-NSV-18"
+      ]
+     ],
+     "widths": [
+      1.6,
+      2.05,
+      0.7,
+      1.35,
+      1.3
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "Page 4 - Billing and Accounting"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Tile",
+      "Value shown",
+      "Rule",
+      "Target",
+      "Source report"
+     ],
+     "rows": [
+      [
+       "Installed meter without billing order",
+       "F3133 items for New Services move-ins",
+       "CR-19",
+       "K11 0",
+       "RPT-NSV-13"
+      ],
+      [
+       "Outstanding billing items",
+       "F3134 items Outsorted or Billed with Errors",
+       "CR-19",
+       "0 [propose]",
+       "RPT-NSV-13"
+      ],
+      [
+       "Open BPEM cases",
+       "F7255 New and In Process",
+       "-",
+       "0 overdue [propose]",
+       "RPT-NSV-15"
+      ],
+      [
+       "Interim payment e-mails",
+       "Count per month",
+       "CR-21",
+       "K13 0 after OS-P02",
+       "RPT-NSV-16"
+      ],
+      [
+       "Fees open",
+       "Open amount over 30 days (USD)",
+       "CR-07",
+       "Trend down",
+       "RPT-NSV-10"
+      ]
+     ],
+     "widths": [
+      1.75,
+      2.1,
+      0.65,
+      1.3,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.3 Data set of the case export (S1)"
+    },
+    {
+     "t": "p",
+     "text": "One row per ZNSV case. Technical names are in DOC-NSV-20, sheet 'Report field mapping', rows RPT-NSV-17."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Column",
+      "SCv2 field",
+      "Type",
+      "Use"
+     ],
+     "rows": [
+      [
+       "Case ID",
+       "Case ID (standard)",
+       "Text",
+       "Join key"
+      ],
+      [
+       "Created On",
+       "Created On (standard)",
+       "Date-time",
+       "CR-02, CR-03, CR-05a, CR-09, CR-16"
+      ],
+      [
+       "Channel",
+       "Origin / source (standard) [confirm field]",
+       "Code",
+       "K1, CR-18"
+      ],
+      [
+       "Category",
+       "Category (MF_NSV_*)",
+       "Code",
+       "Filter"
+      ],
+      [
+       "Request purpose",
+       "Request purpose (extension)",
+       "Code",
+       "Filter"
+      ],
+      [
+       "Jurisdiction",
+       "Jurisdiction (extension)",
+       "Code",
+       "Filter"
+      ],
+      [
+       "Status",
+       "Status (standard)",
+       "Code",
+       "CR-17"
+      ],
+      [
+       "Stage",
+       "New service stage (extension)",
+       "Code",
+       "CR-17, CR-04"
+      ],
+      [
+       "Initial Review Due On",
+       "Service level milestone (standard)",
+       "Date-time",
+       "CR-15"
+      ],
+      [
+       "Fee sheet date; Payment due; Fee valid until",
+       "Extension dates (DET-NSV-01)",
+       "Date",
+       "CR-05 to CR-08"
+      ],
+      [
+       "Fee amount; Deviation amount",
+       "Extension amounts",
+       "Amount (USD)",
+       "RPT-NSV-04, -09"
+      ],
+      [
+       "Approval reason",
+       "Extension code list",
+       "Code",
+       "RPT-NSV-05, -09"
+      ],
+      [
+       "Contract account; FI-CA fee document",
+       "Extension texts",
+       "Text",
+       "Join to S3"
+      ],
+      [
+       "S/4 order number; Cityworks work order",
+       "Extension texts",
+       "Text",
+       "Join to S2; K8"
+      ],
+      [
+       "Installation date; Move-in date",
+       "Extension dates",
+       "Date",
+       "CR-09, CR-10"
+      ],
+      [
+       "Processor; Team",
+       "Standard",
+       "Text",
+       "RPT-NSV-07"
+      ]
+     ],
+     "widths": [
+      2.1,
+      2.3,
+      0.95,
+      1.65
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-66",
+     "caption": "SAC story 'NSV - End-to-end KPI dashboard' page 1 Overview [propose] - Analytical Stories - R-NSV-05",
+     "path": "System Settings > All Settings > Analytics > Design Stories; Navigation > Analytical Stories (SG2026 p.955-959)"
+    }
+   ]
+  },
+  {
+   "h": "9. KPI coverage matrix",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "P = primary source of the KPI value; S = supporting view or the dashboard. Every KPI of design 4.4 has one primary report. RPT-NSV-02, -07 and -14 support capacity and workload and have no 4.4 KPI."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "KPI (design 4.4) / RPT-NSV-",
+      "01",
+      "03",
+      "04",
+      "05",
+      "06",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+     ],
+     "rows": [
+      [
+       "K1 Requests recorded as ZNSV cases",
+       "P",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K2 Case created from e-mail",
+       "",
+       "P",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K3 Initial review (triage done)",
+       "",
+       "P",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K4 Fee sheet sent after research",
+       "",
+       "",
+       "P",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K5 Cases waiting for payment over 14 days",
+       "",
+       "",
+       "P",
+       "",
+       "S",
+       "",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K6 Fee older than 30 days without payment",
+       "",
+       "",
+       "P",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K7 Paid but not released",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "P",
+       "",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K8 Release to Cityworks WO number on the case",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       "P"
+      ],
+      [
+       "K9 Closure on the case",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "S",
+       "S",
+       "P"
+      ],
+      [
+       "K10 Closed NSI orders moved in",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       "",
+       "",
+       "S",
+       "P",
+       ""
+      ],
+      [
+       "K11 Installed meter without billing order",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "P",
+       "S",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K12 Double charges for new-service fees",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "P",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K13 Payment-posting e-mails to Accounting",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "P",
+       "S",
+       "",
+       ""
+      ],
+      [
+       "K14 Approval turnaround",
+       "",
+       "",
+       "",
+       "P",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "S",
+       "",
+       ""
+      ]
+     ],
+     "widths": [
+      2.3,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ],
+     "landscape": true,
+     "size": 7
+    }
+   ]
+  },
+  {
+   "h": "10. Refresh, distribution, access and build",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "10.1 Refresh and distribution"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Cycle",
+      "Reports",
+      "When",
+      "Who",
+      "Output"
+     ],
+     "rows": [
+      [
+       "Live / daily",
+       "RPT-NSV-01, -03, -05, -08, -09, -11, -12, -15, -19",
+       "Start of day",
+       "R-NSV-01, R-NSV-05, R-NSV-09, R-NSV-12",
+       "Work in SCv2 and S/4; no file"
+      ],
+      [
+       "Weekly (T30)",
+       "RPT-NSV-02, -04, -06, -07, -08, -09, -10, -13, -14, -18",
+       "Monday; T30 meeting [propose day]",
+       "R-NSV-05 with R-NSV-01, R-NSV-04",
+       "Weekly control log; actions on cases"
+      ],
+      [
+       "Monthly",
+       "RPT-NSV-16, -17 (snapshot)",
+       "3rd business day [propose]",
+       "R-NSV-05",
+       "Steering pack (PDF of the dashboard)"
+      ],
+      [
+       "Hypercare",
+       "RPT-NSV-19, -18, -12",
+       "Daily for the hypercare period (DOC-NSV-14)",
+       "R-NSV-12, R-NSV-01",
+       "Hypercare log"
+      ]
+     ],
+     "widths": [
+      1.0,
+      2.2,
+      1.3,
+      1.35,
+      1.15
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.2 Access"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Need",
+      "SCv2",
+      "S/4"
+     ],
+     "rows": [
+      [
+       "Run saved searches and work lists",
+       "Z_NEW_SERVICE, Z_NSV_SUPERVISOR [propose] with ZNSV case read (design 5.12, D.1)",
+       "-"
+      ],
+      [
+       "View SAC stories",
+       "Business service analyticsBusinessUserStoriesService and the Analytical Stories app (SG p.266; SG2026 p.959); story assigned to the business role (SG p.265)",
+       "-"
+      ],
+      [
+       "Design stories and widgets",
+       "R-NSV-11 with analyticsUserStoriesService (SG p.264; SG2026 p.955, p.967-968)",
+       "-"
+      ],
+      [
+       "Home page cards",
+       "Set by R-NSV-11 in adaptation mode (SG2026 p.44-46)",
+       "-"
+      ],
+      [
+       "Billing apps F3133, F3134",
+       "-",
+       "SAP_BR_BILLING_SPECIALIST_ISU copy in the NNWW Z role (FU p.17, p.22) [confirm OD-NSV-29]"
+      ],
+      [
+       "BPEM F7255, F7256",
+       "-",
+       "SAP_BR_OPERATIONS_SPEC_ISU copy (FU p.25-27) [confirm OD-NSV-29]"
+      ],
+      [
+       "F2429, FI-CA lists",
+       "-",
+       "FI-CA template role [confirm] (design Appendix B)"
+      ],
+      [
+       "IW38, S4-NSV-03",
+       "-",
+       "Z_NSV_S4_ADMIN_TECH [propose] (design D.1)"
+      ]
+     ],
+     "widths": [
+      1.75,
+      2.9,
+      2.35
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.3 Build steps"
+    },
+    {
+     "t": "p",
+     "text": "CFG-NSV-11 'Reports, home page cards and SAC stories for New Services' is a new configuration item [propose]; the design's CFG-NSV-08 covers the saved searches."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Object",
+      "Action",
+      "After",
+      "Config item"
+     ],
+     "rows": [
+      [
+       "1",
+       "Saved searches",
+       "Create the saved searches of design 5.8 plus 'NSV - open by stage', 'NSV - open by jurisdiction', 'NSV - released without paid', 'NSV - deviation no approval' [propose]; share with the team [confirm sharing]",
+       "Case type active (design 5.13 row 12)",
+       "CFG-NSV-08"
+      ],
+      [
+       "2",
+       "Home page cards",
+       "KPI card 'NSV backlog'; filtered list cards for AL-NSV-20, -21, -25 on the R-NSV-05 home page [propose]",
+       "Step 1",
+       "CFG-NSV-11 [propose]"
+      ],
+      [
+       "3",
+       "Standard story copies",
+       "Save private copies of the standard stories SLA Compliance Metrics, Agents Performance Metrics and Case Insights with filter case type ZNSV; assign to the R-NSV-05 business role",
+       "SAC single sign-on set up (SG p.262-264)",
+       "CFG-NSV-11 [propose]"
+      ],
+      [
+       "4",
+       "SAC story with extension data source",
+       "Only if OD-NSV-28 confirms extension data sources: story 'NSV - End-to-end KPI dashboard' SCv2 pages",
+       "Step 3",
+       "CFG-NSV-11 [propose]"
+      ],
+      [
+       "5",
+       "S/4 variants and jobs",
+       "IW38 variant 'NSV orders'; S4-NSV-03 daily job; F7255 saved tile",
+       "S/4 programme build",
+       "S4-NSV-03; CFG-NSV-10"
+      ],
+      [
+       "6",
+       "Workbook (option B)",
+       "Build the RPT-NSV-04, -17, -18 workbook with the rules of section 4",
+       "Steps 1 and 5",
+       "CFG-NSV-11 [propose]"
+      ],
+      [
+       "7",
+       "Test",
+       "Check each report with the test cases of the test scripts (for example TS-NSV-01, -08, -10, -16, -19) and fictitious data",
+       "Steps 1-6",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.3,
+      1.35,
+      3.05,
+      1.35,
+      0.95
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. Data gaps, proposals and open points",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "11.1 Data gaps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Gap",
+      "Description",
+      "Impact",
+      "Proposal"
+     ],
+     "rows": [
+      [
+       "G-01",
+       "No date field for the stage change (when Paid, In construction were set). Design 5.9 has no such field.",
+       "CR-04, CR-11 use proxies; K7 is less exact",
+       "Add one extension field 'Stage changed on' (date) set by a determination DET-NSV-03 when the stage is updated [propose] [confirm date function, SG p.57]; or use the case change history [confirm export]. Uses one more field and one more determination (budget design 5.9, OD-NSV-27). Decision OD-NSV-37 [propose]."
+      ],
+      [
+       "G-02",
+       "FI-CA clearing date is not on the case.",
+       "K4-K6 need the S/4 join",
+       "If SC-I10 is agreed (OD-NSV-17), write the clearing date to a case field 'Paid date' [propose]; else join S3 by FI-CA document."
+      ],
+      [
+       "G-03",
+       "Approval request and response times may not be reportable.",
+       "K14 uses a proxy",
+       "Check approval data in SAC data sources and the timeline [confirm in tenant]."
+      ],
+      [
+       "G-04",
+       "Analytics on extension fields depends on the tenant release.",
+       "SCv2 stories with stage and dates",
+       "OD-NSV-28; fallback saved searches and export."
+      ],
+      [
+       "G-05",
+       "Tool and licence for the cross-system dashboard.",
+       "RPT-NSV-17 option A, B or C",
+       "OD-NSV-43 [propose]; version 1 option B."
+      ],
+      [
+       "G-06",
+       "Case list export to a spreadsheet is not described for Cases in SG. SG 2023 Data Import and Export has no Case entity (SG p.219); SG2026 documents the case entity (SG2026 p.843) and Export Data (SG2026 p.815-816).",
+       "Exports for RPT-NSV-01, -02, -04, -17, -18",
+       "Check Data Import and Export of cases in the tenant [confirm]; fallback case API read by Integration Suite [propose]."
+      ],
+      [
+       "G-07",
+       "Mailbox counts for K1 come from the mail server.",
+       "K1 capture rate",
+       "Owner of the mailboxes provides a monthly count [confirm owner]."
+      ],
+      [
+       "G-08",
+       "S/4 release date and Cityworks close time in the lists.",
+       "CR-11, CR-12, CR-13",
+       "Confirm the IW38 status date field and the D5 payload field [confirm]."
+      ]
+     ],
+     "widths": [
+      0.5,
+      2.0,
+      1.45,
+      3.05
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.2 New IDs proposed in this document"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "What",
+      "Status"
+     ],
+     "rows": [
+      [
+       "OD-NSV-37",
+       "Stage-change date field 'Stage changed on' and determination DET-NSV-03 for report day counts (G-01)",
+       "[propose]; same open point as OD-NSV-37 of the Data Model workbook (DOC-NSV-20); registered in design Appendix D.6"
+      ],
+      [
+       "OD-NSV-43",
+       "Tool and licence of the end-to-end KPI dashboard RPT-NSV-17 (option A, B or C)",
+       "[propose]"
+      ],
+      [
+       "DET-NSV-03",
+       "Determination: stage updated -> 'Stage changed on' = today",
+       "[propose]; only if OD-NSV-37 = yes"
+      ],
+      [
+       "CFG-NSV-11",
+       "Reports, home page cards and SAC stories for New Services",
+       "[propose]"
+      ],
+      [
+       "SS-NSV-65",
+       "Home page cards 'NSV backlog' and 'NSV - paid not released'",
+       "[propose]"
+      ],
+      [
+       "SS-NSV-66",
+       "SAC story 'NSV - End-to-end KPI dashboard'",
+       "[propose]"
+      ],
+      [
+       "SS-NSV-67",
+       "Copy of SLA Compliance Metrics filtered to ZNSV",
+       "[propose]"
+      ],
+      [
+       "Saved searches",
+       "'NSV - open by stage', 'NSV - open by jurisdiction', 'NSV - released without paid', 'NSV - deviation no approval'",
+       "[propose] names, in addition to design 5.8"
+      ]
+     ],
+     "widths": [
+      1.2,
+      4.0,
+      1.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.3 Open points"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Point",
+      "Owner",
+      "Reports"
+     ],
+     "rows": [
+      [
+       "1",
+       "KPI targets in square brackets (K3, K4, K10, K14) and the #27 cycle (K8) [confirm]",
+       "NNWW New Services Supervisor; S/4 programme",
+       "RPT-NSV-17"
+      ],
+      [
+       "2",
+       "Saved search filters on extension fields and on 'step done' / 'no approval' conditions [confirm in tenant]",
+       "SCv2 lead",
+       "RPT-NSV-01, -08, -09"
+      ],
+      [
+       "3",
+       "Case list export to a spreadsheet for Cases [confirm in tenant] (G-06)",
+       "SCv2 lead",
+       "RPT-NSV-01, -02, -04, -17, -18"
+      ],
+      [
+       "4",
+       "Extension data sources and date difference in embedded SAC in the NNWW release [confirm, OD-NSV-28]",
+       "SCv2 lead",
+       "RPT-NSV-01, -04, -17"
+      ],
+      [
+       "5",
+       "FI-CA list or CDS view for fee items by CA category; main / sub transaction ids [confirm, OD-NSV-11]",
+       "FI-CA workstream",
+       "RPT-NSV-04, -10"
+      ],
+      [
+       "6",
+       "IW38 Fiori equivalent; order type, planner group and status date field [confirm, OD-NSV-22, OD-NSV-30]",
+       "S/4 programme",
+       "RPT-NSV-11, -14"
+      ],
+      [
+       "7",
+       "S4-NSV-03 output columns (case ID, BP, premise, device) and daily job [confirm]",
+       "S/4 programme",
+       "RPT-NSV-12, -18"
+      ],
+      [
+       "8",
+       "Move-in list for New Services contracts and BPEM case category ids [confirm]",
+       "Billing back office; S/4 programme",
+       "RPT-NSV-13, -15"
+      ],
+      [
+       "9",
+       "Search of sent case e-mails by subject or template [confirm in tenant]",
+       "SCv2 lead",
+       "RPT-NSV-16"
+      ],
+      [
+       "10",
+       "Restricted folder for exports and retention [confirm]",
+       "NNWW IT / New Services",
+       "RPT-NSV-04, -17, -18"
+      ],
+      [
+       "11",
+       "NNWW holiday list for the working-day calendar [confirm]",
+       "NNWW",
+       "All business-day rules (CR-01)"
+      ],
+      [
+       "12",
+       "Jurisdiction code list values [confirm]",
+       "New Services",
+       "RPT-NSV-02"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.5,
+      1.75,
+      1.45
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. Source fields used by the reports",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Summary of the fields the reports read. Technical names, data types and transformations per report column are in DOC-NSV-20, sheet 'Report field mapping' (same RPT IDs). RPT numbers are shown without the prefix RPT-NSV-."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field(s)",
+      "Object",
+      "RPT-NSV"
+     ],
+     "rows": [
+      [
+       "Case ID, Created On, Changed On, Status, Category, Priority, Processor, Team",
+       "SCv2 case (standard)",
+       "01-09, 16-18"
+      ],
+      [
+       "Origin / source channel [confirm field]",
+       "SCv2 case (standard)",
+       "01, 03, 17"
+      ],
+      [
+       "Initial Review Due On, Initial Response Due On",
+       "SCv2 case service level (standard; SG2026 p.966)",
+       "03, 17"
+      ],
+      [
+       "New service stage",
+       "SCv2 case extension (code list)",
+       "01, 02, 04, 06-09, 17, 18"
+      ],
+      [
+       "Request purpose, Jurisdiction",
+       "SCv2 case extension (code lists)",
+       "01, 02, 04, 17"
+      ],
+      [
+       "Fee sheet date, Payment due, Fee reminder date, Fee valid until",
+       "SCv2 case extension (dates; DET-NSV-01)",
+       "04, 06, 17"
+      ],
+      [
+       "Fee amount, Deviation amount",
+       "SCv2 case extension (amounts)",
+       "04, 05, 09, 17"
+      ],
+      [
+       "Approval reason",
+       "SCv2 case extension (code list)",
+       "05, 09, 17"
+      ],
+      [
+       "Contract account, FI-CA fee document",
+       "SCv2 case extension (texts)",
+       "04, 10, 17"
+      ],
+      [
+       "S/4 order number, S/4 order status, Cityworks work order",
+       "SCv2 case extension (texts)",
+       "08, 11, 12, 17, 18, 19"
+      ],
+      [
+       "Premise, Installation, Meter / device number",
+       "SCv2 case extension (texts)",
+       "12, 13, 18"
+      ],
+      [
+       "Installation date, Move-in date",
+       "SCv2 case extension (dates)",
+       "08, 13, 17, 18"
+      ],
+      [
+       "Approval request and response",
+       "SCv2 approval / timeline [confirm reportable]",
+       "05, 17"
+      ],
+      [
+       "Rule Logs, Message Monitoring, Event Monitoring entries",
+       "SCv2 monitoring",
+       "06, 19"
+      ],
+      [
+       "FI-CA items: document, CA, main / sub transaction, amount, posting date, clearing date, reversal reason",
+       "S/4 FI-CA [confirm source]",
+       "04, 10, 17"
+      ],
+      [
+       "NSI order: number, type, planner group, system status, release date, case ID header field",
+       "S/4 PM order (IW38) [confirm fields]",
+       "11, 14, 17"
+      ],
+      [
+       "S4-NSV-03 columns: order, Cityworks WO, close date, premise, New Service Customer BP, device",
+       "S/4 custom report [confirm columns]",
+       "12, 18"
+      ],
+      [
+       "Billing order, outstanding billing item status, portion",
+       "S/4 F3133, F3134 (FU p.17-22)",
+       "13, 17"
+      ],
+      [
+       "BPEM clarification case: category, status, priority, due date, processor",
+       "S/4 F7255, F7256 (FU p.25-27)",
+       "15, 17"
+      ],
+      [
+       "Tap equipment and connection object change documents",
+       "S/4 (IE02, ES56) [confirm report]",
+       "14"
+      ]
+     ],
+     "widths": [
+      3.6,
+      2.2,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Screenshots for this document",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Screenshots are taken after the real configuration with fictitious test data (design Appendix C). SS-NSV-65 to -67 are new [propose]; the others are in design Appendix C."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Screen",
+      "Path / app",
+      "Role",
+      "Section"
+     ],
+     "rows": [
+      [
+       "SS-NSV-23",
+       "Saved searches 'NSV - ...' on the case list",
+       "Agent: Cases list > Save search (SG p.20; SG2026 p.70)",
+       "R-NSV-01, R-NSV-05",
+       "5"
+      ],
+      [
+       "SS-NSV-32",
+       "Work list 'NSV - payment due' (AL-NSV-06)",
+       "Agent: Cases > saved search",
+       "R-NSV-01",
+       "5 (RPT-NSV-04)"
+      ],
+      [
+       "SS-NSV-12",
+       "Autoflow Rule Logs with Log All Rules on",
+       "Business Flow > Autoflow > More > Rule Logs (SG2026 p.734)",
+       "R-NSV-11, R-NSV-12",
+       "5, 7"
+      ],
+      [
+       "SS-NSV-36",
+       "Message Monitoring and Event Monitoring",
+       "SG p.299-300 [confirm path]",
+       "R-NSV-12",
+       "7"
+      ],
+      [
+       "SS-NSV-41",
+       "NSI order release / order list",
+       "IW32 / IW38",
+       "R-NSV-01",
+       "6"
+      ],
+      [
+       "SS-NSV-49",
+       "NSI close-date report",
+       "S4-NSV-03 custom tile",
+       "R-NSV-01, R-NSV-05",
+       "6, 7"
+      ],
+      [
+       "SS-NSV-52",
+       "Business Partner Financial Overview",
+       "F2429 (FU p.36)",
+       "R-NSV-04",
+       "6"
+      ],
+      [
+       "SS-NSV-54",
+       "Process Missing Billing Orders",
+       "F3133 (FU p.17-18)",
+       "R-NSV-09",
+       "6"
+      ],
+      [
+       "SS-NSV-55",
+       "Display Outstanding Billing Items",
+       "F3134 (FU p.22-23)",
+       "R-NSV-09",
+       "6"
+      ],
+      [
+       "SS-NSV-57",
+       "BPEM Clarification Case Overview",
+       "F7255 (FU p.25-26)",
+       "R-NSV-09, R-NSV-05",
+       "6"
+      ],
+      [
+       "SS-NSV-65",
+       "Home page KPI card and filtered list card [propose]",
+       "Home Page > Start Adaptation (SG2026 p.44-46)",
+       "R-NSV-05",
+       "5"
+      ],
+      [
+       "SS-NSV-66",
+       "SAC story 'NSV - End-to-end KPI dashboard' [propose]",
+       "Analytics > Design Stories; Analytical Stories (SG2026 p.955-959)",
+       "R-NSV-05",
+       "8"
+      ],
+      [
+       "SS-NSV-67",
+       "Copy of SLA Compliance Metrics for ZNSV [propose]",
+       "Analytical Stories (SG2026 p.959, p.966)",
+       "R-NSV-05",
+       "5"
+      ]
+     ],
+     "widths": [
+      0.85,
+      2.0,
+      2.35,
+      1.1,
+      0.7
+     ]
+    }
+   ]
+  }
+ ]
+}

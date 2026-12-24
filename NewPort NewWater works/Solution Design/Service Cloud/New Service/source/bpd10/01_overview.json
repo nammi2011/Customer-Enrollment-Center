@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "bid": "BPD-10",
+    "title": "New Services and Development Requests",
+    "version": "0.4",
+    "file": "BPD 10 New Services and Development Requests v0.4",
+    "created": "18 December 2026",
+    "saved": "23 December 2026",
+    "author": "Nammiai Solution Team [author name]",
+    "functional_area": "New Services - SAP Service Cloud V2 and S/4HANA Utilities",
+    "history": [
+      [
+        "0.4",
+        "Aligned with the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01). Process steps now carry the to-be step ids T01-T30 in the BPD unit numbering of 10.2 and 10.2.1-10.2.9; new steps T21-T30 (acknowledgement and team notice, fee deviation approval, fee validity work list, release notice, release override, coordination meeting, interface monitoring, meter confirmation, first-bill check, weekly reconciliation) [propose]. Fee posted before the payment link and one 'NSV - Payment link' template for every variant [propose]. Payment gate: step 13 'Release NSI order' is gated by its precondition and is no longer mandatory, and it applies to SDF, ADJ and SPDE too [propose]. New sections for roles and systems, stage / status / phase map with the Y1 / Y2 / Y3 tenant mapping, case flow steps 1-21, autoflow rules AF-NSV-01 to -13, approvals AP-NSV-01 to -05, alerts AL-NSV-01 to -34, extension fields, validations and determinations, mashups MSH-NSV-01 to -07, e-mail templates, NSI order and notification details, SAP Fiori apps with IDs and launchpad roles, KPIs, exceptions E1-E17, test scenarios NSV-E2E-01 to -22 and open decisions OD-NSV-01 to -30. Status 04 Customer Action replaces Z7; stage and template names use a plain hyphen; SAP Fiori launchpad replaces 'Work Zone' (Work Zone only if licensed); mailbox addresses and phone numbers replaced by role names; SG references re-cited to the 2023-05-05 edition. Flow diagrams redrawn from the new step tables.",
+        "23 December 2026",
+        "Nammiai"
+      ],
+      [
+        "0.5",
+        "[NNWW review comments incorporated]",
+        "[Date]",
+        "[Author]"
+      ],
+      [
+        "1.0",
+        "[Final - approved]",
+        "[Date]",
+        "[Author]"
+      ]
+    ],
+    "responsible": [
+      [
+        "NNWW Business Process Owner",
+        "[Name] - New Services Supervisor, Asset Sustainability / Linear Assets branch (Engineering / New Service unit) [to confirm]; role R-NSV-05"
+      ],
+      [
+        "NNWW Lead",
+        "[Name] - Distribution Services, co-approver (Cityworks field execution and closure); WW Accounting consulted for fee transactions, payment posting and the approval thresholds (OD-NSV-02) [to confirm]"
+      ],
+      [
+        "Nammiai Functional Lead",
+        "[Name]"
+      ],
+      [
+        "Subject Matter Experts",
+        "[NNWW and Nammiai SMEs]"
+      ],
+      [
+        "Key User Group",
+        "New Services Administrative Technician (R-NSV-01: case owner, fee sheet, BP and contract account, fee posting, New Service function and NSI order release, tap update and release, NSI move-in); New Services Engineering Specialist (R-NSV-02: research, tap and device location, fee proposal for adjustments); New Services Supervisor (R-NSV-05: approvals AP-NSV-01 to -05, control views); Customer Service Agent (R-NSV-03: cheques, ZMOV move-out sub-cases); WW Accounting (R-NSV-04: payment lot clarification, approvals above the threshold, refunds); Distribution Services and Distribution Administration (R-NSV-06: Cityworks NSI, adjustment and sever work); Metering & AMI (R-NSV-07: meter programming); Strategic Governance Senior Engineer (R-NSV-08: flow tests); Billing back office (R-NSV-09: first-bill checks and BPEM); SCv2 administrator (R-NSV-11) and Integration support (R-NSV-12). Demolition intake: New Services per the SOP or Engineering Services per the current-state Visio [to confirm, 10.08]"
+      ]
+    ]
+  },
+  "blocks": [
+    {
+      "t": "h1",
+      "text": "Business Process Overview"
+    },
+    {
+      "t": "p",
+      "text": "BPD-10 describes how Newport News Waterworks (NNWW) will take in, charge, build and hand over new water services and related development requests in SAP Service Cloud Version 2 (SCv2, Utilities add-on) with SAP S/4HANA Utilities and FI-CA. It covers the end-to-end process 10.2 'New service and development requests' (moved from BPD-06) and nine variants 10.2.1 to 10.2.9. They follow the client's New Services SOP & Workflows (06-2025), sections A to I. The sections are New Service Installation (NSI), System Development Fee (SDF), service adjustments, demo disconnects, hydrant field tests, updating tap information, releasing taps, the NSI report and move-in, and the 2-inch sprinkler with detector check (SPDE)."
+    },
+    {
+      "t": "p",
+      "text": "The process owner is New Services in the Asset Sustainability / Linear Assets branch (Administrative Technician, Engineering Specialist and the New Services Supervisor). After go-live, processor payments reach FI-CA through OS-P02, so WW Accounting only works clarification items. Customer Service posts cheque payments and closes accounts through a ZMOV sub-case. Distribution Services executes and closes NSI work in Cityworks. Distribution Administration creates and closes the demolition sever work order in Cityworks. The Strategic Governance Senior Engineer asks New Services to charge hydrant field tests. Metering & AMI programs the new meter. The current-state demolition Visio shows the demo intake in an 'Engineering Services' lane, while the SOP gives it to the New Services Administrative Technician [to confirm which unit owns demolitions, 10.08]."
+    },
+    {
+      "t": "p",
+      "text": "Role of each system. SCv2 is the request record: one ZNSV case per request, created by the e-mail channels of the New Services mailbox and the demolition mailbox (SG p.87-88), by an agent for phone requests, or by G15 from a MiPortal contractor / developer request. The case carries the stage, the fee dates, the approvals, the e-mails, the attachments and the payment view (Contract Account Financials, SG p.157). SCv2 also runs the customer search / create with SAP DQM (G10), the miscellaneous contract account (CAA1 mashup MSH-NSV-01), standard Manual Posting of single fees, and the move-in / move-out wizards (SG p.165). S/4HANA is the system of record for technical master data (connection object, premise, water / sewer / solid-waste installations, device location, tap as IS-U connection), for fee and payment documents in FI-CA, for the NSI order (S/4 PM order) and for the move-in document. Staff open S/4 from SAP Fiori launchpad tiles and SAP Fiori apps (FU p.2-3, p.4-37). Cityworks executes NSI, adjustment and sever work. The S/4 interfaces #27 (SAP to Cityworks NSI work order) and #18 (Cityworks to SAP NSI detail update) are re-platformed by the S/4 programme."
+    },
+    {
+      "t": "p",
+      "text": "Key design choice. New Services fees are charged up front on a miscellaneous contract account from a fixed fee sheet. In every variant the fee is posted before the payment link is sent, so the payment clears an open item [propose]. Payment is made through the one selected payment processor (MP-D05; InvoiceCloud today and preferred) or by cheque. There is no SCv2 service order and no SCv2 service quote for New Services: the NSI order is an S/4 PM order created unreleased by the S/4 New Service function (S4-NSV-01) and released only when the case is 'Paid'. Scheduled fees need no internal approval; only exceptions (fee deviation, release before full payment, refund, fee validity exception, demo exception) go through the SCv2 approval processes AP-NSV-01 to AP-NSV-05 (SG p.190-192) [propose]. Autoflow rules send the acknowledgement, the team notices and the customer e-mails (SG p.193-198). The 14-day and 30-day limits are watched with work lists and date fields set by a determination (SG p.57); no time-based autoflow is assumed (SG p.193-194). D1 (S/4 workstream, required) holds the NSI and demolition move rules. D5 (Cityworks work-order number and closure to the case) is recommended (Track 3, needs agreement); SC-I10 (fee cleared to the case) and SC-I11 (S/4 event 'Utilities Installation - DeviceInstalled' to the case, EV p.7) are optional proposals, not counted in the builds until agreed. The S4-NSV-03 close-date report is the fallback. No SCv2 core change is proposed."
+    },
+    {
+      "t": "p",
+      "text": "Customer portal. The SEW customer portal is being decommissioned. Avertra MiPortal on the MiCustomer Digital Experience Platform replaces it (decision MP-D01; see 'NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0'). Contractors and developers can submit a request with documents in MiPortal; G15 creates the ZNSV case and the portal reads the case status. The New Services mailboxes stay. MiLine, Avertra's separate contractor product, is not assumed. Fees are paid through one payment processor for all channels (MP-D05). A customer can close the account at a demolition premise with the MiPortal stop-service function (SC-I06). The contractor persona in MiPortal is [to confirm with Avertra]; the go-live scope of contractor intake is [to confirm with NNWW]."
+    },
+    {
+      "t": "p",
+      "text": "Why a separate BPD. Process 10.2 sat in BPD-06 (Field Services / Metering). The SOP shows a different approving owner (New Services, Linear Assets branch) and a different lifecycle (fee sheet, signature, up-front payment, construction, move-in or certification). It also shows different channels (New Services mailboxes, City web forms and MiPortal) and different systems (S/4 NSI order and Cityworks, not SCv2 service orders and Clevest). The BPD Catalogue rule 'one BPD per approving owner' therefore puts it in its own BPD-10. BPD-06 keeps customer field orders, metering and main breaks."
+    },
+    {
+      "t": "p",
+      "text": "All of the utility specific functions of S/4HANA (S/4), in concert with the Control Center component of Service Cloud V2, are collectively referred to in this document as the SAP Customer Relationship and Billing solution, or simply CRB."
+    },
+    {
+      "t": "p",
+      "italic": true,
+      "text": "New BPD in the BPD Catalogue v2.2: process 10.2 'New service and development requests' moves here from BPD-06 Metering, AMI and Field Service Orders; the variants 10.2.1 to 10.2.9 follow the sections of the New Services SOP (June 2025). Version 0.4 is aligned with the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), which is the master for all IDs used here. Marks: [propose] = Nammiai proposal; [confirm] or [to confirm] = needs an NNWW, S/4 programme or tenant check. SG p.N = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05; SG2026 p.N = edition 2026-11-25; FU p.N = SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01); EV p.N = SAP Help 'Business Events for Utilities'."
+    },
+    {
+      "t": "h2",
+      "text": "Current Pain Points for NNWW"
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "Requests arrive in Outlook (the New Services mailbox or a staff member's own mailbox), by phone to Customer Service or New Services, and in the demolition mailbox. There is no single record, no status and no service level.",
+        "Fee sheets, signed forms and InvoiceCloud sheets live on the R-drive, filed by year / jurisdiction with a name suffix (INFO, IRR, REL, ADJ, REPL). Screen prints of the 'Create New Service' result (and a Word capture for SPDE) are kept on paper for the later move-in.",
+        "Every SOP section repeats the same manual chain: search or create the BP in CRM, create a 'Miscellaneous Billing Account' business agreement, fill a PDF, e-mail it, post a fee, check FLP9, then forward the payment confirmation to Accounting.",
+        "Fees are posted three different ways: the custom 'Create New Service' program, CRM 'Post Charge Credit Contract Account' (charge category NC NSI-SDF Fee), and the custom transaction ZFPE1M (with a warning message the user must click through).",
+        "Online payments are posted only when New Services forwards the InvoiceCloud confirmation to the Accounting mailbox. A mistyped contract account number must be corrected by e-mail. Cheques are passed to Customer Service by e-mail.",
+        "Credits and fee deviations are agreed informally; there is no recorded approval and no threshold.",
+        "The 14-day payment promise and the 30-day fee validity are not tracked; expired fee sheets are found by chance.",
+        "The tap number is linked to the SDF only by a free-text FI-CA document note entered through the Finance Dashboard.",
+        "The CRM Tech Master Data, Service Order and Finance dashboards are custom launchers into ECC. They disappear with CRM 7.0.",
+        "Nothing stops an NSI or SDF order from being released before the fee is paid (SOP section B releases right after creation).",
+        "Demo disconnect customers with an open account are told to call Customer Service or use the SEW portal (SEW is being decommissioned and replaced by MiPortal). Distribution Administration tracks demolitions in a spreadsheet and is reached by e-mail to named staff.",
+        "After Cityworks closure, Distribution waits 15 minutes and checks EC20 / IE03 by hand. Meter data is e-mailed to the meter group mailbox for AMI programming with no tracking.",
+        "The NSI move-in worklist is an R3 report exported to Excel, plus a Cityworks 'Move-Ins inbox'. The CRM move-in needs a custom NSI pop-up and a replication check (checkered flags). Nobody checks that the first bill is created.",
+        "Customers and developers cannot get status without calling New Services, and neither as-is flow sends a completion message."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Key Process Steps Covered"
+    },
+    {
+      "t": "p",
+      "text": "The processes covered here will be detailed in the process flow section below. The to-be step ids T01 to T30 of the End-to-End Solution Design are shown in the step tables; the table below gives the coverage."
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "10.2 New service and development request - end to end (SOP sections A-I overview; workflow page 'New Services Initiation'; NSI Visio flows). To-be steps T01-T30, units 10-140.",
+        "10.2.1 New Service Installation (NSI) (SOP section A, steps 1-24; NSI New Service Install Work Orders Visio 1.0-23.0). T01-T14 and T21-T26, units 10-210.",
+        "10.2.2 System Development Fee (SDF) - meter set on an existing tap (SOP section B, steps 1-65; SDF fee sheet template 05-2023). Variant of T01-T14, units 10-100.",
+        "10.2.3 Service adjustment (service moved less than 5 feet) (SOP section C, steps 1-21). Variant of T01-T14, units 10-100.",
+        "10.2.4 Demo disconnect - water service disconnection before demolition (SOP section D, steps 1-24; Demolition Request Visio 1.0-16.0). Variant, units 10-110.",
+        "10.2.5 Hydrant field (flow) test charge (SOP section E, steps 1-19). Variant, units 10-80.",
+        "10.2.6 Updating tap information (lot and address) (SOP section F, steps 1-11). S/4 work, units 10-60 (S/4 steps F10-F40).",
+        "10.2.7 Releasing taps (SOP section G, steps 1-4). S/4 work, units 10-50 (S/4 steps G10-G40).",
+        "10.2.8 NSI work order closure, NSI report and move-in (SOP section H, steps 1-28; NSI Work Order Closure Visio 1.0-5.0). T15-T20 and T27-T30, units 10-100.",
+        "10.2.9 2-inch sprinkler with detector check (SPDE) (SOP section I, steps 1-11). As NSI, units 10-80."
+      ]
+    },
+    {
+      "t": "h3",
+      "text": "Associated SAP Model Processes"
+    },
+    {
+      "t": "p",
+      "text": "NNWW does not use the SAP Model Company; the SAP standard SCv2 / S/4 objects each process is associated with are listed instead."
+    },
+    {
+      "t": "table",
+      "proto": "code",
+      "header": [
+        "Process",
+        "SAP standard object / process"
+      ],
+      "rows": [
+        [
+          "10.2",
+          "ZNSV case (catalog NNWW_MF, L1 MF_NSV), e-mail channels and MiPortal intake (G15); Individual Customer / Account with DQM (G10); CAA1 contract-account mashup; Contract Account Financials and Manual Posting; approvals, autoflow, work lists; S/4 TMD, FI-CA, NSI (PM) order; Cityworks interfaces #27 / #18; move-in wizard (isu_c4c_v2_move); SAP Fiori launchpad"
+        ],
+        [
+          "10.2.1",
+          "ZNSV / MF_NSV_NSI; CAA1 mashup (MSH-NSV-01); S/4 New Service function S4-NSV-01 (TMD, fee lines, unreleased NSI order) through MSH-NSV-02; gated step 13 'Release NSI order'; interface #27; D5; AF-NSV-01 to -03, -09; AP-NSV-01, -02"
+        ],
+        [
+          "10.2.2",
+          "ZNSV / MF_NSV_SDF; Manual Posting (isu_c4c_v2_manual_posting); IE02 / IE03 tap (IS-U connection); meter-set NSI order (S4-NSV-02 or S4-NSV-01 SDF variant); gated step 13"
+        ],
+        [
+          "10.2.3",
+          "ZNSV / MF_NSV_ADJ; Manual Posting; ZMOV sub-case if the account must close; S/4 adjustment order with case id; interface #27 [confirm path]"
+        ],
+        [
+          "10.2.4",
+          "ZNSV / MF_NSV_DEMO; ZMOV sub-case with the guided move-out and D1 (no turn-off order); Manual Posting; 'NSV - Demo sever request'; Cityworks sever work order; S/4 premise note; AP-NSV-05"
+        ],
+        [
+          "10.2.5",
+          "ZNSV / MF_NSV_FLOWTEST; Manual Posting; AF-NSV-06 'NSV - Flow test fee paid'"
+        ],
+        [
+          "10.2.6",
+          "Enterprise Search premise with filter Connection Object (FU p.29-30); connection object change (ES56); tap size (IE02); event 'Utilities Connection Object - Changed' (EV p.2-3); premise replication"
+        ],
+        [
+          "10.2.7",
+          "PM order list and release (IW38 / IW32 tiles) [confirm Fiori app, OD-NSV-22]; interface #27"
+        ],
+        [
+          "10.2.8",
+          "Interface #18; D5 or SC-I11 on event 'Utilities Installation - DeviceInstalled' (EV p.7); S4-NSV-03 close-date report; AF-NSV-04, -05; move-in wizard with D1; Fiori F3133, F3134, F3339, F2185, F7255 / F7256 (FU p.4-27)"
+        ],
+        [
+          "10.2.9",
+          "ZNSV / MF_NSV_SPDE; CAA1 mashup; S4-NSV-01 with SPDE installation type; NSI order; gated step 13; interface #27; BPD-07 hand-off"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Benefits of New Services and Development Requests"
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "One ZNSV case per request from the first e-mail to move-in or certification: full history, attachments, approvals and e-mails in one place.",
+        "Requests from the New Services mailboxes become cases automatically, are acknowledged by autoflow (AF-NSV-01) and the team is told in-app (AF-NSV-09). The case lands in the Engineering / New Service team with an intake service level.",
+        "Contractors and developers can submit requests with documents in MiPortal and see the status there (G15). They no longer need to call New Services for status [go-live scope to confirm].",
+        "Fees are posted once, up front, from the fee sheet, in every variant before the payment link. No double charge at order completion.",
+        "Fee deviations, release overrides, refunds and validity or demo exceptions are approved in SCv2 with a record on the case (AP-NSV-01 to -05). Scheduled fees need no approval.",
+        "Standard Manual Posting replaces the custom ZFPE1M and the CRM Post Charge screen, with role-restricted transactions and an audit trail.",
+        "New Services sees the payment in SCv2 Contract Account Financials instead of waiting for a reply from Accounting. Online payments post through the processor payment lot (OS-P02), so Accounting no longer posts them by hand.",
+        "One 'NSV - Payment link' e-mail with the contract account number and the amount due replaces the InvoiceCloud sheet PDFs and their Word template [propose, 10.35].",
+        "The 14-day, 21-day and 30-day dates are case fields set by a determination (DET-NSV-01); work lists show every case that needs a reminder or a new fee sheet.",
+        "Premise, tap, order and fee document numbers are case fields, not screen prints.",
+        "The order release is tied to the payment: step 13 'Release NSI order' can be done only at stage Paid or with AP-NSV-02 approved, for NSI, SDF, ADJ and SPDE. A weekly view finds any order released without payment.",
+        "The 'Installed - ready for move-in' stage (set by D5 at Cityworks closure, or SC-I11 on the S/4 event, or from the S4-NSV-03 report) replaces the Excel export, and autoflow tells New Services and Metering & AMI.",
+        "Distribution no longer waits 15 minutes and checks EC20 / IE03 after each closure. Interface #18 is monitored, and the check is done only on error or as a sample.",
+        "The standard Utilities add-on move-in wizard replaces the CRM move-in and the custom NSI pop-up. The NSI rule lives in the existing D1 rule set. SAP Fiori apps F3133 and F3134 check that the first bill is on track.",
+        "Demolition customers are not sent back to Customer Service: a move-out sub-case goes to the Customer Service queue. The demolition spreadsheet is replaced by the case and its e-mail thread with Distribution Administration.",
+        "The requestor gets the next-steps e-mail at order release and a 'Service active' e-mail at the end, both sent by autoflow (AF-NSV-03, AF-NSV-05).",
+        "No SCv2 core change and no new BPD-10 development in the build count: configuration, S/4 standard and the planned D1; D5 recommended (Track 3, needs agreement); optional proposals SC-I10 and SC-I11, not counted in the builds until agreed. MiPortal intake reuses G15 and payment posting uses OS-P02."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "Responsible Parties"
+    },
+    {
+      "t": "responsible"
+    },
+    {
+      "t": "h2",
+      "text": "Document Control"
+    },
+    {
+      "t": "history"
+    },
+    {
+      "t": "h2",
+      "text": "Terminology"
+    },
+    {
+      "t": "terms"
+    }
+  ]
+}

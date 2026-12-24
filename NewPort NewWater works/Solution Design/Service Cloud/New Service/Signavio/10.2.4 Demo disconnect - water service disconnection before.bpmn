@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P10_2_4" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P10_2_4">
+    <participant id="pool_P10_2_4" name="Newport News Waterworks – 10.2.4 Demo disconnect - water service disconnection before demolition" processRef="proc_P10_2_4"/>
+  </collaboration>
+  <process id="proc_P10_2_4" name="10.2.4 Demo disconnect - water service disconnection before demolition" isExecutable="false">
+    <documentation>SOP D. Demolition mailbox creates the MF_NSV_DEMO case. Account closed first by a ZMOV sub-case (D1: no turn-off order), demo fee paid, then the sever request to Distribution Administration (payment gate step 13), device removal and certification. AP-NSV-05 for a sever before account close. Units 10-110 of design 4.3.3. Test NSV-E2E-13. Sources: NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0 (DOC-NSV-01) sections 4-7; BPD 10 v0.4 (DOC-NSV-02). Linear step sequence: alternatives and exceptions are in the step text and task documentation. [propose] = design proposal; [confirm] = open point.
+Fit to standard: Configuration. Development / extension: D1 (move-out rule); D3 only if required. Replaces legacy objects: CRM demolition request handling.
+SAP standard object / process: ZNSV / MF_NSV_DEMO; ZMOV sub-case; move-out wizard; Manual Posting; case e-mail; Cityworks sever WO; S/4 premise note
+BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage New Service and Development Requests · Owner: Engineering (New Services)</documentation>
+    <laneSet id="ls_P10_2_4">
+      <lane id="lane_P10_2_4_0" name="Requestor">
+        <flowNodeRef>P10_2_4_start</flowNodeRef>
+        <flowNodeRef>P10_2_4_t1</flowNodeRef>
+        <flowNodeRef>P10_2_4_t15</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_4_1" name="Administrative Technician">
+        <flowNodeRef>P10_2_4_t5</flowNodeRef>
+        <flowNodeRef>P10_2_4_t6</flowNodeRef>
+        <flowNodeRef>P10_2_4_t7</flowNodeRef>
+        <flowNodeRef>P10_2_4_t10</flowNodeRef>
+        <flowNodeRef>P10_2_4_t11</flowNodeRef>
+        <flowNodeRef>P10_2_4_t13</flowNodeRef>
+        <flowNodeRef>P10_2_4_t14</flowNodeRef>
+        <flowNodeRef>P10_2_4_t17</flowNodeRef>
+        <flowNodeRef>P10_2_4_t19</flowNodeRef>
+        <flowNodeRef>P10_2_4_t22</flowNodeRef>
+        <flowNodeRef>P10_2_4_t23</flowNodeRef>
+        <flowNodeRef>P10_2_4_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_4_2" name="Customer Service">
+        <flowNodeRef>P10_2_4_t8</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_4_3" name="Supervisor">
+        <flowNodeRef>P10_2_4_t9</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_4_4" name="Field and Operations">
+        <flowNodeRef>P10_2_4_t20</flowNodeRef>
+        <flowNodeRef>P10_2_4_t21</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_4_5" name="SAP Service Cloud V2">
+        <flowNodeRef>P10_2_4_t2</flowNodeRef>
+        <flowNodeRef>P10_2_4_t3</flowNodeRef>
+        <flowNodeRef>P10_2_4_t4</flowNodeRef>
+        <flowNodeRef>P10_2_4_t12</flowNodeRef>
+        <flowNodeRef>P10_2_4_t18</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_4_6" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P10_2_4_t16</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P10_2_4_start" name="Start"><outgoing>P10_2_4_f1</outgoing></startEvent>
+    <userTask id="P10_2_4_t1" name="10 T01 Submit the request to the demolition mailbox, by phone or in MiPortal">
+      <documentation>T01 Submit the request to the demolition mailbox, by phone or in MiPortal; System: E-mail; phone; MiPortal (G15); SAP object: Request form; Form attached (Field Installation Request 06-2023). IF-NSV-14 e-mail intake. By phone the agent creates the case. MiPortal requests come through G15 (IF-NSV-13) when the SOW change is agreed [confirm]. Category MF_NSV_DEMO.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f1</incoming><outgoing>P10_2_4_f2</outgoing>
+    </userTask>
+    <serviceTask id="P10_2_4_t2" name="10 T01 E-mail channel creates the ZNSV case: status 01 Open, stage RCV Received">
+      <documentation>T01 E-mail channel creates the ZNSV case: status 01 Open, stage RCV Received; System: SCv2; SAP object: ZNSV case; Channel sets case type ZNSV and the default account (SG p.87-88). Default category MF_NSV_DEMO per channel [confirm OD-NSV-04]; else set at triage. DET-NSV-02 Pre Hook sets stage RCV when empty (SG p.57) [propose]. Email Monitor (SG p.95-96).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_4_f2</incoming><outgoing>P10_2_4_f3</outgoing>
+    </serviceTask>
+    <serviceTask id="P10_2_4_t3" name="10 T21 AF-NSV-01 sends 'NSV - Acknowledgement' to a known sender">
+      <documentation>T21 AF-NSV-01 sends 'NSV - Acknowledgement' to a known sender; System: SCv2; SAP object: Autoflow rule AF-NSV-01; On create; case type ZNSV AND account is not the channel default account [propose] [confirm operator] (SG p.193, p.196). Alert AL-NSV-02. Unknown sender: technician sends the template by hand at T02.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_4_f3</incoming><outgoing>P10_2_4_f4</outgoing>
+    </serviceTask>
+    <serviceTask id="P10_2_4_t4" name="10 T21 AF-NSV-09 sends in-app notice 'New service request' to the New Services role">
+      <documentation>T21 AF-NSV-09 sends in-app notice 'New service request' to the New Services role; System: SCv2; SAP object: Autoflow rule AF-NSV-09; On create; case type ZNSV. Send Info Notification, Role based (SG p.198) [confirm role list in tenant]. Alert AL-NSV-01.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_4_f4</incoming><outgoing>P10_2_4_f5</outgoing>
+    </serviceTask>
+    <userTask id="P10_2_4_t5" name="20 Completeness check; send 'NSV - Demo application' if the form is missing">
+      <documentation>Completeness check; send 'NSV - Demo application' if the form is missing; System: SCv2; SAP object: Demo application 11-15-2024; SOP p.70-71. Attachment type ZDMO [propose].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f5</incoming><outgoing>P10_2_4_f6</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t6" name="30 Check active contracts and owner allocation, record the premise">
+      <documentation>Check active contracts and owner allocation, record the premise; System: SCv2 premise workspace; SAP object: Premise; SG p.161-164. SOP p.71.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f6</incoming><outgoing>P10_2_4_f7</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t7" name="40 Account active: create the ZMOV sub-case to Customer Service">
+      <documentation>Account active: create the ZMOV sub-case to Customer Service; System: SCv2; SAP object: ZMOV sub-case; Or the customer stops service in MiPortal (outside SvC, outside SCv2; S/4 integration workstream and Avertra).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f7</incoming><outgoing>P10_2_4_f8</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t8" name="40 Guided move-out with the demolition date, D1 no turn-off order">
+      <documentation>Guided move-out with the demolition date, D1 no turn-off order; System: SCv2 move wizard; SAP object: Move-out document; Sub-case completion rule (Case Hierarchy On).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f8</incoming><outgoing>P10_2_4_f9</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t9" name="40 AP-NSV-05 only if the sever must go before the account is closed">
+      <documentation>AP-NSV-05 only if the sever must go before the account is closed; System: SCv2 approvals; SAP object: Approval AP-NSV-05; Supervisor and Customer Service supervisor [confirm OD-NSV-26]; All Approvals Required. [propose] [confirm 10.08].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f9</incoming><outgoing>P10_2_4_f10</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t10" name="50 T06 Requestor and miscellaneous CA">
+      <documentation>T06 Requestor and miscellaneous CA; System: SCv2; MSH-NSV-01 (CAA1); SAP object: Miscellaneous contract account; SOP p.72-76.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f10</incoming><outgoing>P10_2_4_f11</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t11" name="60 T07 Post the demo fee, then send 'NSV - Payment link' variant DEMO">
+      <documentation>T07 Post the demo fee, then send 'NSV - Payment link' variant DEMO; System: SCv2 Manual Posting; SAP object: FI-CA demo fee; Demo fee 150.00 (City Code Chapter 42) [confirm OD-NSV-24]. Waiver for a city project: AP-NSV-01 (T22) [confirm]. SOP p.77-80.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f11</incoming><outgoing>P10_2_4_f12</outgoing>
+    </userTask>
+    <serviceTask id="P10_2_4_t12" name="70 T23 Payment wait: status 04 Customer Action, pay by day 14, fee valid 30 days">
+      <documentation>T23 Payment wait: status 04 Customer Action, pay by day 14, fee valid 30 days; System: SCv2; SAP object: Case dates Payment due, Fee reminder date, Fee valid until; No time-based autoflow in SG 2023 (SG p.193-194); the case waits in 04 Customer Action (Requestor Action). Optional scheduled rules AF-NSV-10 (day 14), AF-NSV-08 (day 21), AF-NSV-11 (day 30) only if the tenant release offers them (SG2026 p.731) [confirm OD-NSV-05, OD-NSV-28].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_4_f12</incoming><outgoing>P10_2_4_f13</outgoing>
+    </serviceTask>
+    <userTask id="P10_2_4_t13" name="70 T23 Daily work list: send day-14 and day-21 reminders, act on day-30 expiry">
+      <documentation>T23 Daily work list: send day-14 and day-21 reminders, act on day-30 expiry; System: SCv2 work list; SAP object: Saved searches 'NSV - payment due', 'NSV - fee expiring', 'NSV - fee expired'; Alerts AL-NSV-06 (day 14, 'NSV - Payment reminder', E1), AL-NSV-07 (day 21, 'NSV - Fee validity reminder'), AL-NSV-08 (day 30, 'NSV - Fee expired', Supervisor copy). [propose]</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f13</incoming><outgoing>P10_2_4_f14</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t14" name="70 E2 Fee expired: new fee sheet, AP-NSV-04 validity exception, or cancel">
+      <documentation>E2 Fee expired: new fee sheet, AP-NSV-04 validity exception, or cancel; System: SCv2; S/4HANA; SAP object: Approval AP-NSV-04; status Z8 Cancelled; Exception only. Keep the old fee only with AP-NSV-04 (Manager of processor) [propose]; DET-NSV-01 recalculates the dates from the new fee sheet date. Cancel: reverse the open fee item; for NSI cancel the unreleased order and clean the TMD with the S/4 programme [confirm OD-NSV-16]; status Z8; AF-NSV-07 'NSV - Cancellation' (AL-NSV-17).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f14</incoming><outgoing>P10_2_4_f15</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t15" name="70 T09 Pay the demolition fee online against the contract account or by cheque">
+      <documentation>T09 Pay the demolition fee online against the contract account or by cheque; System: Payment processor (MP-D05); cashier; SAP object: Payment; Hosted processor page (MP-D05); no card data in SCv2. Cheque at Customer Service. Convenience fee charged by the processor [confirm].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f15</incoming><outgoing>P10_2_4_f16</outgoing>
+    </userTask>
+    <serviceTask id="P10_2_4_t16" name="70 T10 OS-P02 posts the processor file as a payment lot and clears the fee item">
+      <documentation>T10 OS-P02 posts the processor file as a payment lot and clears the fee item; System: S/4HANA; SAP object: FI-CA payment lot; IF-NSV-10. Cheques: Customer Service posts at the cash desk or in a check lot [confirm transaction]. Wrong CA or partial payment: clarification by WW Accounting (E13, E14). Interim e-mail 'NSV - Payment confirmation to Accounting' (AL-NSV-10) until OS-P02 is live. File failure: AL-NSV-33.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_4_f16</incoming><outgoing>P10_2_4_f17</outgoing>
+    </serviceTask>
+    <userTask id="P10_2_4_t17" name="70 T11 Check CA Financials, set stage PAD Paid and status Z1 Pending Back Office">
+      <documentation>T11 Check CA Financials, set stage PAD Paid and status Z1 Pending Back Office; System: SCv2 (CA Financials); SAP object: Contract Account Financials; Case step 11 (mandatory). Open items and payments on the CA (SG p.157); MSH-NSV-05 F2429 (FU p.36) optional. Optional SC-I10 [propose] sets PAD when the item is cleared (IF-NSV-08, OD-NSV-17). Partial payment: no release (E14).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f17</incoming><outgoing>P10_2_4_f18</outgoing>
+    </userTask>
+    <serviceTask id="P10_2_4_t18" name="80 T24 AF-NSV-02 in-app notice 'Paid - release the order / send the sever request'">
+      <documentation>T24 AF-NSV-02 in-app notice 'Paid - release the order / send the sever request'; System: SCv2; SAP object: Autoflow rule AF-NSV-02; On update; stage updated to PAD, category not MF_NSV_FLOWTEST (SG p.194, p.198). Alert AL-NSV-09. 'Enable for Bulk Operations' so SC-I10 updates fire it (SG2026 p.726) [confirm OD-NSV-08, OD-NSV-28].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_4_f18</incoming><outgoing>P10_2_4_f19</outgoing>
+    </serviceTask>
+    <userTask id="P10_2_4_t19" name="80 T12 Step 13 gate: S/4 premise note and 'NSV - Demo sever request'">
+      <documentation>T12 Step 13 gate: S/4 premise note and 'NSV - Demo sever request'; System: SCv2 case e-mail; SAP object: Case step 13; S/4 premise note; Gated at PAD [propose]. To Distribution Administration (AL-NSV-13). No reply within the service level: reminder and Supervisor escalation (work list).</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f19</incoming><outgoing>P10_2_4_f20</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t20" name="90 Distribution Administration creates and closes the sever WO, replies to the case">
+      <documentation>Distribution Administration creates and closes the sever WO, replies to the case; System: Cityworks; e-mail; SAP object: Cityworks sever work order; WO carries the case ID. Reply attaches to the case.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f20</incoming><outgoing>P10_2_4_f21</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t21" name="100 Device removal, installation and premise status, AMI endpoint removed">
+      <documentation>Device removal, installation and premise status, AMI endpoint removed; System: S/4HANA; SAP object: Device removal; installation status; S/4 back office and Metering &amp; AMI [confirm owner, 10.09].</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f21</incoming><outgoing>P10_2_4_f22</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t22" name="110 Send 'NSV - Demolition certification', set the date and stage WCP">
+      <documentation>Send 'NSV - Demolition certification', set the date and stage WCP; System: SCv2; SAP object: Case field 'Date certification sent'; D3 letter only if required.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f22</incoming><outgoing>P10_2_4_f23</outgoing>
+    </userTask>
+    <userTask id="P10_2_4_t23" name="110 T20 Complete the case: stage DON, status 05">
+      <documentation>T20 Complete the case: stage DON, status 05; System: SCv2; SAP object: Case steps 20-21; AF-NSV-05 does not apply to DEMO.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_4_f23</incoming><outgoing>P10_2_4_f24</outgoing>
+    </userTask>
+    <endEvent id="P10_2_4_end" name="End"><incoming>P10_2_4_f24</incoming></endEvent>
+    <sequenceFlow id="P10_2_4_f1" sourceRef="P10_2_4_start" targetRef="P10_2_4_t1"/>
+    <sequenceFlow id="P10_2_4_f2" sourceRef="P10_2_4_t1" targetRef="P10_2_4_t2"/>
+    <sequenceFlow id="P10_2_4_f3" sourceRef="P10_2_4_t2" targetRef="P10_2_4_t3"/>
+    <sequenceFlow id="P10_2_4_f4" sourceRef="P10_2_4_t3" targetRef="P10_2_4_t4"/>
+    <sequenceFlow id="P10_2_4_f5" sourceRef="P10_2_4_t4" targetRef="P10_2_4_t5"/>
+    <sequenceFlow id="P10_2_4_f6" sourceRef="P10_2_4_t5" targetRef="P10_2_4_t6"/>
+    <sequenceFlow id="P10_2_4_f7" sourceRef="P10_2_4_t6" targetRef="P10_2_4_t7"/>
+    <sequenceFlow id="P10_2_4_f8" sourceRef="P10_2_4_t7" targetRef="P10_2_4_t8"/>
+    <sequenceFlow id="P10_2_4_f9" sourceRef="P10_2_4_t8" targetRef="P10_2_4_t9"/>
+    <sequenceFlow id="P10_2_4_f10" sourceRef="P10_2_4_t9" targetRef="P10_2_4_t10"/>
+    <sequenceFlow id="P10_2_4_f11" sourceRef="P10_2_4_t10" targetRef="P10_2_4_t11"/>
+    <sequenceFlow id="P10_2_4_f12" sourceRef="P10_2_4_t11" targetRef="P10_2_4_t12"/>
+    <sequenceFlow id="P10_2_4_f13" sourceRef="P10_2_4_t12" targetRef="P10_2_4_t13"/>
+    <sequenceFlow id="P10_2_4_f14" sourceRef="P10_2_4_t13" targetRef="P10_2_4_t14"/>
+    <sequenceFlow id="P10_2_4_f15" sourceRef="P10_2_4_t14" targetRef="P10_2_4_t15"/>
+    <sequenceFlow id="P10_2_4_f16" sourceRef="P10_2_4_t15" targetRef="P10_2_4_t16"/>
+    <sequenceFlow id="P10_2_4_f17" sourceRef="P10_2_4_t16" targetRef="P10_2_4_t17"/>
+    <sequenceFlow id="P10_2_4_f18" sourceRef="P10_2_4_t17" targetRef="P10_2_4_t18"/>
+    <sequenceFlow id="P10_2_4_f19" sourceRef="P10_2_4_t18" targetRef="P10_2_4_t19"/>
+    <sequenceFlow id="P10_2_4_f20" sourceRef="P10_2_4_t19" targetRef="P10_2_4_t20"/>
+    <sequenceFlow id="P10_2_4_f21" sourceRef="P10_2_4_t20" targetRef="P10_2_4_t21"/>
+    <sequenceFlow id="P10_2_4_f22" sourceRef="P10_2_4_t21" targetRef="P10_2_4_t22"/>
+    <sequenceFlow id="P10_2_4_f23" sourceRef="P10_2_4_t22" targetRef="P10_2_4_t23"/>
+    <sequenceFlow id="P10_2_4_f24" sourceRef="P10_2_4_t23" targetRef="P10_2_4_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P10_2_4" name="10.2.4 Demo disconnect - water service disconnection before demolition">
+    <bpmndi:BPMNPlane id="plane_P10_2_4" bpmnElement="collab_P10_2_4">
+      <bpmndi:BPMNShape id="pool_P10_2_4_di" bpmnElement="pool_P10_2_4" isHorizontal="true"><dc:Bounds x="0" y="0" width="4075" height="840"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_0_di" bpmnElement="lane_P10_2_4_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_1_di" bpmnElement="lane_P10_2_4_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_2_di" bpmnElement="lane_P10_2_4_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_3_di" bpmnElement="lane_P10_2_4_3" isHorizontal="true"><dc:Bounds x="30" y="360" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_4_di" bpmnElement="lane_P10_2_4_4" isHorizontal="true"><dc:Bounds x="30" y="480" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_5_di" bpmnElement="lane_P10_2_4_5" isHorizontal="true"><dc:Bounds x="30" y="600" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_4_6_di" bpmnElement="lane_P10_2_4_6" isHorizontal="true"><dc:Bounds x="30" y="720" width="4045" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_start_di" bpmnElement="P10_2_4_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t1_di" bpmnElement="P10_2_4_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t2_di" bpmnElement="P10_2_4_t2"><dc:Bounds x="355" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t3_di" bpmnElement="P10_2_4_t3"><dc:Bounds x="520" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t4_di" bpmnElement="P10_2_4_t4"><dc:Bounds x="685" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t5_di" bpmnElement="P10_2_4_t5"><dc:Bounds x="850" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t6_di" bpmnElement="P10_2_4_t6"><dc:Bounds x="1015" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t7_di" bpmnElement="P10_2_4_t7"><dc:Bounds x="1180" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t8_di" bpmnElement="P10_2_4_t8"><dc:Bounds x="1345" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t9_di" bpmnElement="P10_2_4_t9"><dc:Bounds x="1510" y="385" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t10_di" bpmnElement="P10_2_4_t10"><dc:Bounds x="1675" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t11_di" bpmnElement="P10_2_4_t11"><dc:Bounds x="1840" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t12_di" bpmnElement="P10_2_4_t12"><dc:Bounds x="2005" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t13_di" bpmnElement="P10_2_4_t13"><dc:Bounds x="2170" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t14_di" bpmnElement="P10_2_4_t14"><dc:Bounds x="2335" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t15_di" bpmnElement="P10_2_4_t15"><dc:Bounds x="2500" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t16_di" bpmnElement="P10_2_4_t16"><dc:Bounds x="2665" y="745" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t17_di" bpmnElement="P10_2_4_t17"><dc:Bounds x="2830" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t18_di" bpmnElement="P10_2_4_t18"><dc:Bounds x="2995" y="625" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t19_di" bpmnElement="P10_2_4_t19"><dc:Bounds x="3160" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t20_di" bpmnElement="P10_2_4_t20"><dc:Bounds x="3325" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t21_di" bpmnElement="P10_2_4_t21"><dc:Bounds x="3490" y="505" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t22_di" bpmnElement="P10_2_4_t22"><dc:Bounds x="3655" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_t23_di" bpmnElement="P10_2_4_t23"><dc:Bounds x="3820" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_4_end_di" bpmnElement="P10_2_4_end"><dc:Bounds x="3995" y="162" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P10_2_4_f1_di" bpmnElement="P10_2_4_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f2_di" bpmnElement="P10_2_4_f2"><di:waypoint x="310" y="60"/><di:waypoint x="332" y="60"/><di:waypoint x="332" y="660"/><di:waypoint x="355" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f3_di" bpmnElement="P10_2_4_f3"><di:waypoint x="475" y="660"/><di:waypoint x="520" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f4_di" bpmnElement="P10_2_4_f4"><di:waypoint x="640" y="660"/><di:waypoint x="685" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f5_di" bpmnElement="P10_2_4_f5"><di:waypoint x="805" y="660"/><di:waypoint x="828" y="660"/><di:waypoint x="828" y="180"/><di:waypoint x="850" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f6_di" bpmnElement="P10_2_4_f6"><di:waypoint x="970" y="180"/><di:waypoint x="1015" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f7_di" bpmnElement="P10_2_4_f7"><di:waypoint x="1135" y="180"/><di:waypoint x="1180" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f8_di" bpmnElement="P10_2_4_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1322" y="180"/><di:waypoint x="1322" y="300"/><di:waypoint x="1345" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f9_di" bpmnElement="P10_2_4_f9"><di:waypoint x="1465" y="300"/><di:waypoint x="1488" y="300"/><di:waypoint x="1488" y="420"/><di:waypoint x="1510" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f10_di" bpmnElement="P10_2_4_f10"><di:waypoint x="1630" y="420"/><di:waypoint x="1652" y="420"/><di:waypoint x="1652" y="180"/><di:waypoint x="1675" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f11_di" bpmnElement="P10_2_4_f11"><di:waypoint x="1795" y="180"/><di:waypoint x="1840" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f12_di" bpmnElement="P10_2_4_f12"><di:waypoint x="1960" y="180"/><di:waypoint x="1982" y="180"/><di:waypoint x="1982" y="660"/><di:waypoint x="2005" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f13_di" bpmnElement="P10_2_4_f13"><di:waypoint x="2125" y="660"/><di:waypoint x="2148" y="660"/><di:waypoint x="2148" y="180"/><di:waypoint x="2170" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f14_di" bpmnElement="P10_2_4_f14"><di:waypoint x="2290" y="180"/><di:waypoint x="2335" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f15_di" bpmnElement="P10_2_4_f15"><di:waypoint x="2455" y="180"/><di:waypoint x="2478" y="180"/><di:waypoint x="2478" y="60"/><di:waypoint x="2500" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f16_di" bpmnElement="P10_2_4_f16"><di:waypoint x="2620" y="60"/><di:waypoint x="2642" y="60"/><di:waypoint x="2642" y="780"/><di:waypoint x="2665" y="780"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f17_di" bpmnElement="P10_2_4_f17"><di:waypoint x="2785" y="780"/><di:waypoint x="2808" y="780"/><di:waypoint x="2808" y="180"/><di:waypoint x="2830" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f18_di" bpmnElement="P10_2_4_f18"><di:waypoint x="2950" y="180"/><di:waypoint x="2972" y="180"/><di:waypoint x="2972" y="660"/><di:waypoint x="2995" y="660"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f19_di" bpmnElement="P10_2_4_f19"><di:waypoint x="3115" y="660"/><di:waypoint x="3138" y="660"/><di:waypoint x="3138" y="180"/><di:waypoint x="3160" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f20_di" bpmnElement="P10_2_4_f20"><di:waypoint x="3280" y="180"/><di:waypoint x="3302" y="180"/><di:waypoint x="3302" y="540"/><di:waypoint x="3325" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f21_di" bpmnElement="P10_2_4_f21"><di:waypoint x="3445" y="540"/><di:waypoint x="3490" y="540"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f22_di" bpmnElement="P10_2_4_f22"><di:waypoint x="3610" y="540"/><di:waypoint x="3632" y="540"/><di:waypoint x="3632" y="180"/><di:waypoint x="3655" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f23_di" bpmnElement="P10_2_4_f23"><di:waypoint x="3775" y="180"/><di:waypoint x="3820" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_4_f24_di" bpmnElement="P10_2_4_f24"><di:waypoint x="3940" y="180"/><di:waypoint x="3995" y="180"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,2542 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Customer_Service_Agent_v1.0.docx",
+ "title": "New Services - User Manual: Customer Service Agent",
+ "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - job reference for role R-NSV-03 in the New Services process (BPD-10)",
+ "header": "NNWW  |  SCv2 New Services User Manual Customer Service Agent",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "This manual is the job reference for the Customer Service Agent (R-NSV-03) in New Services: first contact, status questions, cheque payments for New Services fees, the ZMOV move-out sub-case for demolitions and service adjustments, and calls from the End Customer at move-in time.",
+  "It follows the master design NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx (DOC-NSV-01) and uses its IDs. Marks: **[propose]** = design proposal, **[confirm]** = to be confirmed with NNWW or in the system. Screenshots are placeholders; they are taken after the real configuration is built."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version for review: role overview, access, eight tasks with numbered steps, alerts and approvals, errors, quick reference, glossary, ID list and open points."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This manual is the job reference for the **Customer Service Agent** (role R-NSV-03) in the New Services process at Newport News Waterworks (NNWW). It tells you what you do, in which system and screen, which fields to fill and what happens after you save. It is not a training course. Training is in the Training Guide (DOC-NSV-04) and the training slides (DOC-NSV-05)."
+    },
+    {
+     "t": "p",
+     "text": "New Services handles every request for a new water service, a meter set, a service adjustment, a demolition disconnect, a hydrant flow test fee and a 2-inch sprinkler service. Each request is one **ZNSV 'New service' case** in SAP Service Cloud Version 2 (SCv2), from the first contact to the first bill. The New Services team owns the case. Customer Service supports it at four points: the first contact, cheque payments, the move-out of an active account (ZMOV sub-case) and calls from customers about their request."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 How to use this manual"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Chapter 2 explains your role and what you do not do.",
+      "Chapter 3 lists the system access you need. Ask your supervisor if a screen in this manual is missing.",
+      "Chapter 4 explains the stages of a New Services case, so you can read a case and answer the caller.",
+      "Chapters 5 to 12 are your tasks (Tasks 1 to 8). Each task has numbered steps and a 'Links to the design' box with the design step IDs (T01-T30), the SOP sub-process (A-I) and the test script (TS-NSV).",
+      "Chapter 13 covers the alerts you see and the approvals around your work. Chapter 14 lists common errors and fixes. Chapter 15 is a one-page quick reference. Chapter 16 is the glossary.",
+      "Appendix A lists every ID this manual uses. Appendix B lists the open points."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Marks and references"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Mark",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "[propose]",
+       "A design proposal. It is the planned way of working, but NNWW has not agreed it yet."
+      ],
+      [
+       "[confirm]",
+       "Needs a check with NNWW, the S/4 programme or in the SCv2 tenant before go-live. Follow the step as written until your supervisor tells you otherwise."
+      ],
+      [
+       "SG p.N",
+       "Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05, page N. SG2026 p.N is the 2026-11-25 edition."
+      ],
+      [
+       "FU p.N",
+       "SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01), page N."
+      ],
+      [
+       "T01-T30, E1-E17",
+       "To-be steps and exceptions of the master design (DOC-NSV-01, sections 4.2 and 4.5)."
+      ],
+      [
+       "AL-NSV, AP-NSV, AF-NSV",
+       "Alerts, approval processes and autoflow rules of the master design (sections 5.5-5.7)."
+      ],
+      [
+       "SS-NSV-nn",
+       "Screenshot placeholder. Screenshots are taken after the real configuration is built."
+      ],
+      [
+       "SOP p.N",
+       "Page of the New Services SOP & Workflows (June 2025)."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use for this role"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx",
+       "Master design: all IDs, statuses, stages and rules"
+      ],
+      [
+       "DOC-NSV-02",
+       "BPD 10 New Services and Development Requests v0.4.docx",
+       "Business process definition"
+      ],
+      [
+       "DOC-NSV-04",
+       "NNWW_SCv2_New_Services_Training_Guide_v1.0.docx",
+       "Training for all roles"
+      ],
+      [
+       "DOC-NSV-06",
+       "NNWW_SCv2_New_Services_User_Manual_Administrative_Technician_v1.0.docx",
+       "What the New Services technician does with your hand-offs"
+      ],
+      [
+       "DOC-NSV-09",
+       "NNWW_SCv2_New_Services_User_Manual_Accounting_v1.0.docx",
+       "Payment lot, clarification and refunds (WW Accounting)"
+      ],
+      [
+       "DOC-NSV-15",
+       "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.0.docx",
+       "Your roles and authorisations"
+      ],
+      [
+       "BPD-02",
+       "BPD 02 Move-In, Move-Out and Transfer v0.6",
+       "Standard guided move-out rules (process 4.2) used in the ZMOV sub-case"
+      ]
+     ],
+     "widths": [
+      1.0,
+      3.6,
+      2.4
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Data protection",
+     "lines": [
+      "Use roles, not personal names, when you write notes. Never write card data, bank data or a Federal Tax ID in a case note or field. The Federal Tax ID stays only in the attached fee sheet (design 5.11).",
+      "All examples in this manual use fictitious test data, for example 'TEST Developer LLC', '100 Test Avenue' and account numbers that start with 999."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Your role in New Services",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Role ID **R-NSV-03 Customer Service Agent**. You work in the NNWW Customer Service centre and at the cashier counter. In New Services you are a supporting role: you start or route the request, post cheques, close the old account when a building is demolished or a service must be closed, and answer callers. You do not build the new service and you do not change the ZNSV case flow."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Responsibilities"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Responsibility",
+      "Design step / exception",
+      "SOP sub-process"
+     ],
+     "rows": [
+      [
+       "1",
+       "Recognise a new-service request on a call or at the counter. Create the ZNSV case, or tell the caller how to send the request.",
+       "T01, T21",
+       "A (p.6); D (p.70); BPD-02 exception 'premise not found'"
+      ],
+      [
+       "2",
+       "Answer status questions on an open ZNSV case from the requestor or the End Customer. Read the case; do not change the stage.",
+       "T02-T20 (read only)",
+       "A-I"
+      ],
+      [
+       "3",
+       "Take change, cancel and complaint requests and pass them to New Services with a note.",
+       "E2, E15, E17",
+       "A-I"
+      ],
+      [
+       "4",
+       "Post cheque payments for New Services fees on the miscellaneous contract account.",
+       "T09, T10",
+       "A (p.18); C (p.56); D (p.69); E (p.82)"
+      ],
+      [
+       "5",
+       "Handle a returned cheque, a partial payment or a cheque for the wrong account.",
+       "E13, E14",
+       "A-E"
+      ],
+      [
+       "6",
+       "Work the ZMOV move-out sub-case for a demolition (DEMO): guided move-out of the active account before the sever.",
+       "4.3.3 unit 40",
+       "D (p.69, p.71)"
+      ],
+      [
+       "7",
+       "Work the ZMOV move-out sub-case for a service adjustment (ADJ) when the account must close.",
+       "4.3.2 unit 70",
+       "C (p.56)"
+      ],
+      [
+       "8",
+       "Answer the End Customer at move-in and first-bill time. Do not run the move-in for a new service; New Services does it.",
+       "T19, T20, T29",
+       "H (p.102-114)"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.4,
+      1.4,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 What you do not do"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "You do not set the stage of a ZNSV case (for example 'Paid'). The New Services Administrative Technician (R-NSV-01) sets it, or an interface (SC-I10, D5, SC-I11) if agreed.",
+      "You do not run the move-in for a new installation. The move-in for the End Customer is done by New Services in the move-in wizard with the D1 NSI rule (design 6.5, Part A decision 11; T19).",
+      "You do not send fee sheets, payment links or other 'NSV - ...' templates. These come from New Services or from autoflow rules.",
+      "You do not post online payments. They come from the payment processor (MP-D05) as a payment lot through OS-P02. WW Accounting works the clarification items (E13).",
+      "You do not approve fee deviations, release overrides, refunds or exceptions (AP-NSV-01 to -05). See chapter 13.",
+      "You do not take card data. Online payment is only on the processor page (design 2.1). [propose] Do not use 'Make Payment' on the Open Items card (SG p.157) for New Services fees [confirm]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Who you work with"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "ID",
+      "What they do for you",
+      "How you reach them"
+     ],
+     "rows": [
+      [
+       "New Services Administrative Technician",
+       "R-NSV-01",
+       "Owns the ZNSV case; triage, fees, payment check, release, move-in; creates your ZMOV sub-case",
+       "Case note on the ZNSV case [confirm note access]; New Services team"
+      ],
+      [
+       "New Services Engineering Specialist",
+       "R-NSV-02",
+       "Research, tap and site data",
+       "Through the technician"
+      ],
+      [
+       "New Services Supervisor",
+       "R-NSV-05",
+       "Approves AP-NSV-01 to -05; follows up delays",
+       "Through the technician or your supervisor"
+      ],
+      [
+       "Customer Service supervisor",
+       "- (inside R-NSV-03 team)",
+       "Second approver of AP-NSV-05 demo exception [confirm, OD-NSV-26]",
+       "Your own supervisor"
+      ],
+      [
+       "WW Accounting",
+       "R-NSV-04",
+       "Payment lot clarification, transfers, refunds",
+       "Accounting team work list or mailbox [confirm]"
+      ],
+      [
+       "Distribution Administration",
+       "R-NSV-06",
+       "Sever work order for DEMO; field work",
+       "Through the technician"
+      ],
+      [
+       "Requestor (applicant)",
+       "R-NSV-10",
+       "Owner, developer, builder or engineer who asks for the service and pays the fee",
+       "Phone, e-mail, MiPortal"
+      ],
+      [
+       "End Customer (New Service Customer)",
+       "- (party Z05 [confirm OP-02])",
+       "Future account holder at the new premise",
+       "Phone, e-mail"
+      ]
+     ],
+     "widths": [
+      1.75,
+      0.9,
+      2.45,
+      1.9
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. System access you need",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You use SCv2 for cases, accounts, premises and moves, and the SAP Fiori launchpad of S/4HANA Utilities for cheque posting and read-only displays. The role names below come from the master design, Appendix D.1 (R-NSV-03). Ask your supervisor if you miss an access."
+    },
+    {
+     "t": "h2",
+     "text": "3.1 SCv2"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Access",
+      "Value",
+      "Why you need it",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "SCv2 business role",
+       "NNWW Customer Service agent role [confirm existing id]",
+       "Accounts, contract accounts, premises, interactions, guided move-out",
+       "D.1 R-NSV-03"
+      ],
+      [
+       "ZNSV cases",
+       "Read; create from phone [propose] [confirm create access]; notes write [propose] [confirm]",
+       "Start a request by phone; answer status questions; leave a note for New Services",
+       "D.1; 5.12"
+      ],
+      [
+       "ZMOV cases",
+       "Create, edit, complete (Customer Service queue)",
+       "Move-out sub-case for DEMO and ADJ",
+       "5.12; BPD-02"
+      ],
+      [
+       "Guided move-out",
+       "Premise workspace > Customers tab > Move-Out (SG2026 p.622-623)",
+       "Close the active account before a demolition or an adjustment",
+       "SG2026 p.622"
+      ],
+      [
+       "Contract Account Financials",
+       "Read (Open Items, Payment) (SG p.157)",
+       "Check the open New Services fee before you post a cheque",
+       "SG p.157"
+      ],
+      [
+       "Account alerts",
+       "Alerts section on contract account and premise (SG2026 p.627-628)",
+       "See 'New service in progress' (AL-NSV-24) [propose]",
+       "G12; AL-NSV-24"
+      ],
+      [
+       "Contact reason",
+       "CR_NSV 'New service or backflow' (maps to MF_NSV and RG_BKF)",
+       "Classify the interaction of a new-service call",
+       "Design 5.2"
+      ]
+     ],
+     "widths": [
+      1.5,
+      2.35,
+      2.35,
+      0.8
+     ],
+     "ref_col": 3
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Not in your role",
+     "lines": [
+      "Z_NEW_SERVICE (New Services role), Manual Posting, the CAA1 contract account mashup (MSH-NSV-01), the New Service function (S4-NSV-01) and the move-in wizard for a new installation belong to R-NSV-01 (design 5.12).",
+      "Segregation rule: New Services does not post payments; Customer Service does not change New Services fees (design 5.12). If you see a New Services screen you should not have, tell your supervisor (test TS-NSV-34)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 SAP Fiori launchpad (S/4HANA Utilities)"
+    },
+    {
+     "t": "p",
+     "text": "NNWW builds its own launchpad roles from the SAP roles and catalogs (FU p.3). The S/4 role for this job is a cash desk / check lot role plus Enterprise Search read; its name is open [confirm, OD-NSV-29]. Classic transactions open from launchpad tiles through SAP technical catalogs (FU p.2-3)."
+    },
+    {
+     "t": "p",
+     "text": "No SAP Fiori app for FI-CA cheque posting is named in the SAP material held; the tile is a classic transaction [confirm, OD-NSV-22]. Billing apps F3133, F3134 and BPEM apps F7255 / F7256 belong to New Services and the billing back office (R-NSV-01, R-NSV-09); you do not need them."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "App / transaction",
+      "App ID",
+      "SAP launchpad role",
+      "Use in your tasks",
+      "Screenshot"
+     ],
+     "rows": [
+      [
+       "Enterprise Search: premise (forward to Display Premise ES62)",
+       "Search model ESH_S_IEPREMISES",
+       "SAP_BR_METERDATA_SPEC_ISU, SAP_BR_BILLING_SPECIALIST_ISU (FU p.28-30); NNWW Z role [confirm]",
+       "Find the premise of a new service or demolition",
+       "SS-NSV-51"
+      ],
+      [
+       "Enterprise Search: contract (ES21, ES22)",
+       "Search model ESH_S_IECONTS",
+       "As above (FU p.34-36)",
+       "DEMO and ADJ move-out: find the active contract",
+       "SS-NSV-51"
+      ],
+      [
+       "Display connection object, premise, installation",
+       "ES57, ES62, ES32, EALZ (classic; FU p.29-33)",
+       "Technical catalog SAP_TC_ISU_MD_BE_APPS in the NNWW Z role (FU p.2-3) [confirm]",
+       "Answer 'does my premise exist yet?'",
+       "SS-NSV-46"
+      ],
+      [
+       "NSI order display",
+       "IW33 (classic) [confirm Fiori app]",
+       "NNWW Z role [confirm]",
+       "Read only: order status for a caller",
+       "SS-NSV-39"
+      ],
+      [
+       "Move-in document display",
+       "Transaction [confirm]",
+       "Technical catalog SAP_TC_ISU_CS_BE_APPS (FU p.2-3) [confirm]",
+       "Check that the End Customer is moved in",
+       "SS-NSV-48"
+      ],
+      [
+       "Cash desk / check lot posting",
+       "Transaction [confirm] (check lot FP25 named in the prior NNWW design; not proven in SAP material held)",
+       "FI-CA cash desk role [confirm]",
+       "Post a cheque for a New Services fee",
+       "SS-NSV-75 [propose]"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.6,
+      2.45,
+      2.2,
+      1.35
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "4. Reading a New Services case",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "A ZNSV case has a **category** that tells the request type, a **stage** (extension field 'New service stage') that tells where the work is, and a **status** for the lifecycle and service level. Read the stage first. The timeline shows every e-mail the customer got."
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Categories"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Category",
+      "Request",
+      "SOP",
+      "Where you come in"
+     ],
+     "rows": [
+      [
+       "MF_NSV_NSI",
+       "New service installation (purposes INFO, IRR, REL, REPL)",
+       "A, H",
+       "First contact; cheque; status calls; End Customer calls"
+      ],
+      [
+       "MF_NSV_SDF",
+       "System development fee - meter set on an existing tap",
+       "B, H",
+       "Cheque; status calls"
+      ],
+      [
+       "MF_NSV_ADJ",
+       "Service adjustment (moved less than 5 ft)",
+       "C",
+       "ZMOV sub-case if the account must close; cheque"
+      ],
+      [
+       "MF_NSV_DEMO",
+       "Demolition disconnect",
+       "D",
+       "ZMOV sub-case for the active account; cheque; status calls"
+      ],
+      [
+       "MF_NSV_FLOWTEST",
+       "Hydrant field (flow) test fee",
+       "E",
+       "Cheque"
+      ],
+      [
+       "MF_NSV_SPDE",
+       "2-inch sprinkler with detector check",
+       "I, H",
+       "As NSI"
+      ],
+      [
+       "MF_NSV_OTH",
+       "Other new service (catch-all)",
+       "-",
+       "First contact if nothing else fits"
+      ]
+     ],
+     "widths": [
+      1.4,
+      2.7,
+      0.6,
+      2.3
+     ]
+    },
+    {
+     "t": "p",
+     "text": "MF_NSV_HYDRANT (hydrant meter rental) is not part of New Services. It stays a BPD-06 order (design 2.1). The name MF_NSV_ADJ can be confused with the adjustment case type ZADJ: ZADJ is a billing adjustment, MF_NSV_ADJ is a physical service move."
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Status codes in the shared test tenant",
+     "lines": [
+      "Design codes Z1, Z2 and Z3 are used by other teams in the shared training tenant. There the codes are Y1 Pending Back Office, Y2 Field Order Created and Y3 Pending Approval [propose] [confirm, OD-NSV-01]. Z5 and Z8 are the same in all tenants. NNWW's own tenants use the design codes."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Stages: what they mean and what to tell the caller"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Code",
+      "Stage",
+      "Status (design / tenant)",
+      "What it means",
+      "What you tell the caller",
+      "Who acts next"
+     ],
+     "rows": [
+      [
+       "RCV",
+       "Received",
+       "01 Open",
+       "Request is in. Acknowledgement sent if the sender was known (AL-NSV-02).",
+       "We have your request; New Services will review it. Give the case ID.",
+       "Technician (triage T02)"
+      ],
+      [
+       "RES",
+       "Researching",
+       "02 In Process",
+       "Engineering research of the site and services (T03).",
+       "Engineering is reviewing the site. The fee sheet follows.",
+       "Engineering Specialist"
+      ],
+      [
+       "(approval)",
+       "-",
+       "Pending Approval (Z3 / Y3 [confirm])",
+       "A fee deviation or an exception waits for approval (AP-NSV-nn).",
+       "The request is under internal review. No date to give.",
+       "Supervisor; Accounting"
+      ],
+      [
+       "FSN",
+       "Fee sent",
+       "04 Customer Action",
+       "Fee sheet e-mailed (AL-NSV-03). Valid 30 days; payment promise 14 days.",
+       "Please sign and return the fee sheet by replying to the same e-mail.",
+       "Requestor"
+      ],
+      [
+       "FAC",
+       "Fee accepted",
+       "02 In Process",
+       "Signed sheet received; account and fee being set up (T06, T07).",
+       "We are preparing your payment request.",
+       "Technician"
+      ],
+      [
+       "AWP",
+       "Awaiting payment",
+       "04 Customer Action",
+       "'NSV - Payment link' sent with contract account and amount (T08).",
+       "Pay online with the link, or by cheque at Customer Service (chapter 8).",
+       "Requestor"
+      ],
+      [
+       "PAD",
+       "Paid",
+       "Z1 / Y1 Pending Back Office",
+       "Fee cleared; order release or sever request is next (T24).",
+       "Payment received; the work order is being released.",
+       "Technician"
+      ],
+      [
+       "CON",
+       "In construction",
+       "Z2 / Y2 Field Order Created",
+       "Order released to Cityworks (T12, T13). Next-steps e-mail sent (AL-NSV-11).",
+       "Ask for the coordination meeting by replying to the next-steps e-mail. Field timing is set at that meeting.",
+       "Distribution; requestor"
+      ],
+      [
+       "INS",
+       "Installed - ready for move-in",
+       "Z5 Field Work Completed",
+       "Meter installed; move-in due (T17, T18).",
+       "New Services will start the account for the End Customer.",
+       "Technician (move-in T19)"
+      ],
+      [
+       "WCP",
+       "Work completed",
+       "Z5 Field Work Completed",
+       "Field work done for ADJ or DEMO.",
+       "Work is done; final confirmation follows.",
+       "Technician"
+      ],
+      [
+       "DON",
+       "Moved in / Certified / Completed",
+       "05 Completed",
+       "Done. 'NSV - Service active' or demolition certification sent (AL-NSV-16).",
+       "Service is active / demolition certified.",
+       "-"
+      ],
+      [
+       "CAN",
+       "Cancelled",
+       "Z8 Cancelled",
+       "Request ended (E2, E17). 'NSV - Cancellation' sent (AL-NSV-17).",
+       "The request was closed. A new request needs a new contact.",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.55,
+      1.15,
+      1.35,
+      2.2,
+      2.6,
+      1.65
+     ],
+     "landscape": true,
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Dates on the case"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Rule",
+      "Use when a caller asks"
+     ],
+     "rows": [
+      [
+       "Fee sheet date",
+       "Date the fee sheet was sent",
+       "Start of the 14 and 30 days"
+      ],
+      [
+       "Payment due",
+       "Fee sheet date + 14 days (DET-NSV-01)",
+       "'When must I pay?'"
+      ],
+      [
+       "Fee reminder date",
+       "Fee sheet date + 21 days (DET-NSV-01)",
+       "Reminder date for the technician"
+      ],
+      [
+       "Fee valid until",
+       "Fee sheet date + 30 days (DET-NSV-01)",
+       "After this date the fee sheet expires (E2). Do not take a cheque for an expired fee without checking with New Services."
+      ],
+      [
+       "Fee amount; Contract account",
+       "From the payment link",
+       "Amount and account for a cheque"
+      ],
+      [
+       "Cityworks work order; Installation date; Move-in date",
+       "Set by D5 or New Services",
+       "'Is my meter in?' 'Is my account started?'"
+      ]
+     ],
+     "widths": [
+      1.9,
+      2.3,
+      2.8
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-25",
+     "caption": "ZNSV case detail: stage, category, dates and timeline - Agent: Cases > case detail - R-NSV-03 (read)",
+     "path": "Agent: Cases > case detail"
+    }
+   ]
+  },
+  {
+   "h": "5. Task 1 - Take a new-service request by phone or at the counter",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: T01 (request), T21 (acknowledgement and team notice), T02 (triage by New Services)",
+      "SOP sub-process: A New Service Installation, step A1 (SOP p.6); D Demo disconnect (SOP p.70); BPD-02 exception 'Premise / technical master data not found'",
+      "Tested in: TS-NSV-01 (NSI happy path), TS-NSV-23 (wrong category warning), TS-NSV-24 (duplicate BP and DQM)"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** A caller or visitor asks for a new water service, a meter on a new lot, a meter set, a service move, a demolition disconnect, a flow test or a fire sprinkler service. It also applies when a customer wants to start service at an address that has no premise in S/4 yet (new construction): that is a New Services request, not a normal move-in (BPD-02 exception)."
+    },
+    {
+     "t": "p",
+     "text": "**Two ways.** (a) The caller can send the request by e-mail to the New Services mailbox (demolition: the demolition mailbox) or through MiPortal. The e-mail channel creates the ZNSV case. (b) You create the ZNSV case yourself while the caller is on the line [propose] [confirm create access on ZNSV for R-NSV-03]. Use (b) when the caller has no e-mail or asks you to start it."
+    },
+    {
+     "t": "h2",
+     "text": "5.1 Identify the caller and check for an open request"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 - Agent desktop or account search",
+       "Identify the caller. Search the account by name, phone or e-mail. If the caller is an organisation (developer, builder), search the organisation, for example 'TEST Developer LLC'.",
+       "Account found: open it. Not found: step 2.",
+       "SG p.121"
+      ],
+      [
+       "2",
+       "SCv2 - Customer create",
+       "Only if no account exists: create the account with the standard duplicate check. Enter the address; the SAP DQM check (G10) proposes the valid address. Do not create a second BP when a match is shown.",
+       "BP replicates to S/4 (IF-NSV-01). If replication fails: E5 (chapter 14).",
+       "G10; E5"
+      ],
+      [
+       "3",
+       "SCv2 - Account > Alerts section",
+       "Check the alert 'New service in progress' (AL-NSV-24) and the account's open cases. If a ZNSV case is already open for the same address, do not create a new one: go to Task 2.",
+       "No duplicate request.",
+       "AL-NSV-24 [propose]"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "h2",
+     "text": "5.2 Create the ZNSV case"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "4",
+       "SCv2 - Create > Case (agent desktop or case list)",
+       "Subject: 'New service - 100 Test Avenue' (service address or lot). Type: **ZNSV**. Account: the caller. Source: **Phone** (or counter channel if configured [confirm]). Category: the MF_NSV_* of chapter 4.1; if unsure, MF_NSV_OTH.",
+       "Case saved. Stage = **Received** (RCV) by DET-NSV-02. Status 01 Open.",
+       "SG p.135; DET-NSV-02"
+      ],
+      [
+       "5",
+       "SCv2 - Case > Input step 1 'Capture request details'",
+       "Fill what the caller knows: Request purpose (INFO, IRR, REL, ADJ, REPL; leave empty if unsure), Jurisdiction, address or Lot / subdivision, Meter size requested, End Customer name if known. Leave fee and order fields empty.",
+       "Technician completes the rest at triage (T02).",
+       "Design 5.4 step 1; 5.9"
+      ],
+      [
+       "6",
+       "SCv2 - Case > Notes",
+       "Write a short note: who called (role: owner, developer, builder, engineer), call-back phone, what they want, best time. No personal data beyond what the case needs.",
+       "New Services has the call context.",
+       "-"
+      ],
+      [
+       "7",
+       "System (no action)",
+       "-",
+       "AF-NSV-09 sends the in-app notice 'New service request' to the New Services role (AL-NSV-01). AF-NSV-01 sends 'NSV - Acknowledgement' with the case ID to the account (AL-NSV-02), because the account is a real customer, not the channel default account.",
+       "T21; AF-NSV-01, -09"
+      ],
+      [
+       "8",
+       "Phone",
+       "Give the caller the case ID. Explain: New Services reviews the request (target 1 business day [confirm]), engineering may research the site, then a fee sheet comes by e-mail. Forms (Field Installation Request, demolition application) come from New Services by e-mail.",
+       "Caller knows what happens next.",
+       "SL-NSV [propose]"
+      ],
+      [
+       "9",
+       "SCv2 - Interaction",
+       "Close the interaction with contact reason **CR_NSV** 'New service or backflow'.",
+       "Interaction linked to the account and case.",
+       "Design 5.2"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-73",
+     "caption": "Create case from the agent desktop: type ZNSV, source Phone, category MF_NSV_NSI - Agent: Agent Desktop > Create > Case (SG p.135) - R-NSV-03 [propose]",
+     "path": "Agent: Agent Desktop > Create > Case"
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Rules"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Only Account is mandatory in the case party schema (design 5.1). Do not add the End Customer as a party unless you know the business partner; New Services does it at triage.",
+      "If you pick a category outside MF_NSV, the system warns you (VAL-NSV-03). Change it to an MF_NSV_* category.",
+      "Do not quote a fee. Fees come only from the signed fee sheet. Demo fee and flow test fee amounts are still open [confirm, OD-NSV-24].",
+      "Information only (purpose INFO): still create the case; New Services answers with 'NSV - Information only' and no business partner is created for INFO requests at triage.",
+      "If you cannot create ZNSV cases in your tenant [confirm], give the caller the New Services mailbox address (or the demolition mailbox) and note the call on the account interaction."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.4 If something goes wrong"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Problem",
+      "What you see",
+      "What to do",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Duplicate business partner shown",
+       "Duplicate check lists a match",
+       "Use the existing BP. Do not create a second one (E5 rule).",
+       "E5; G10"
+      ],
+      [
+       "Address not found by DQM",
+       "DQM gives no valid address (new construction)",
+       "Enter the lot and subdivision in the case field Lot / subdivision; New Services creates a lot-based premise later (BPD-01 DQM exception rule) [confirm].",
+       "6.2"
+      ],
+      [
+       "Acknowledgement not received by the caller",
+       "Timeline shows no 'NSV - Acknowledgement'",
+       "Check the account e-mail. Tell New Services in a note; they send it by hand (E12).",
+       "E12"
+      ]
+     ],
+     "widths": [
+      1.4,
+      1.6,
+      3.2,
+      0.8
+     ],
+     "ref_col": 3
+    }
+   ]
+  },
+  {
+   "h": "6. Task 2 - Answer a status question on an open request",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: T02-T20 (read only); T23 work list (owned by New Services); T26 coordination meeting",
+      "SOP sub-process: A-I (all sub-processes)",
+      "Tested in: TS-NSV-01 (stage sequence), TS-NSV-06 (day 14 reminder)"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** A requestor, a contractor or an End Customer calls and asks 'where is my request?', 'have you got my payment?', 'when will the meter be set?' or 'did you get my signed fee sheet?'."
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 - Case search",
+       "Search by case ID, or open the account and its cases, or open the premise > Recent Cases card (SG2026 p.612). Filter Type = ZNSV.",
+       "Case found.",
+       "SG2026 p.612"
+      ],
+      [
+       "2",
+       "SCv2 - Case header",
+       "Read Category, **New service stage**, Status and Processor. Use the table in chapter 4.2 to explain the stage.",
+       "You know who acts next.",
+       "Design 5.3"
+      ],
+      [
+       "3",
+       "SCv2 - Case > Timeline",
+       "Check which e-mails went out and when: 'NSV - Fee sheet', 'NSV - Payment link', 'NSV - Payment received / next steps'. Check whether the customer's reply (signed fee sheet) is attached.",
+       "You can confirm what the customer got.",
+       "SG p.88; timeline SG p.96 [confirm]"
+      ],
+      [
+       "4",
+       "SCv2 - Case fields",
+       "For payment questions read Fee amount, Contract account, Payment due and Fee valid until. Then open the contract account > Contract Account Financials: Open Items and Payment (latest posted payment and date) (SG p.157).",
+       "You see whether the fee is still open.",
+       "SG p.157"
+      ],
+      [
+       "5",
+       "S/4 launchpad - IW33 NSI order display (read) [confirm Fiori app]",
+       "Only if the caller asks about the field order: enter the S/4 order number from the case field. Read the system status (created, released, technically completed) [confirm display codes].",
+       "Order progress; field date is set at the coordination meeting (T26), not by you.",
+       "6.4"
+      ],
+      [
+       "6",
+       "Phone",
+       "Answer with the stage text of chapter 4.2. Do not promise dates that are not on the case.",
+       "Caller informed.",
+       "-"
+      ],
+      [
+       "7",
+       "SCv2 - Case > Notes",
+       "If the caller gives new information or asks for a call-back, write a note on the ZNSV case [confirm note access] for the technician. Do not change the stage, status or fields.",
+       "Technician sees the note.",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-28",
+     "caption": "Contract Account Financials on the miscellaneous contract account: Open Items and Payment - Agent: account > Contract Account Financials (SG p.157) - R-NSV-03 read",
+     "path": "Agent: account > Contract Account Financials"
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Typical questions"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Question",
+      "Where to look",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "'I paid online, why is it not Paid?'",
+       "CA Financials Payment; stage",
+       "Online payments post in a payment lot from the processor file (OS-P02). The technician sets Paid after it clears. If the payment shows but the stage is not Paid after 1 business day, note it on the case."
+      ],
+      [
+       "'I paid by cheque.'",
+       "CA Financials Payment",
+       "If you posted it, the payment shows. If not, check with the counter (chapter 8)."
+      ],
+      [
+       "'My fee sheet is 30 days old.'",
+       "Fee valid until",
+       "It has expired (E2). New Services will offer a new fee sheet or close. Note the call; do not take payment for the old fee."
+      ],
+      [
+       "'When will the crew come?'",
+       "Stage CON; Cityworks work order",
+       "The field date is agreed at the coordination meeting. Reply to the next-steps e-mail to ask for it (T26)."
+      ],
+      [
+       "'The meter is in, when is my account started?'",
+       "Stage INS",
+       "New Services runs the move-in for the End Customer (T19). Do not start a move-in yourself (Task 8)."
+      ],
+      [
+       "'Did you get my signed sheet?'",
+       "Timeline; stage FAC",
+       "If the reply is in the timeline, yes. If not, ask the caller to reply to the same fee sheet e-mail, so it attaches to the case."
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.5,
+      3.6
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Task 3 - Pass on a change, cancel or complaint request",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: E2 (fee expired), E15 (field condition differs), E17 (cancelled after payment), T26 (coordination meeting)",
+      "SOP sub-process: A-I",
+      "Tested in: TS-NSV-08 (expiry and cancel), TS-NSV-21 (refund after payment)"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** The caller wants to change the request (size, address, End Customer), cancel it, ask for a refund, or complain. These change the fee, the order or the money, so New Services decides. You record the request and hand it on."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 - ZNSV case",
+       "Open the case (Task 2, steps 1-2). Check the stage.",
+       "-",
+       "-"
+      ],
+      [
+       "2",
+       "SCv2 - Case > Notes",
+       "Write what the caller wants: 'Requestor asks to cancel'; 'Requestor asks to change meter size to 1 inch'; 'Complaint: no reply since ...'. Add the call-back phone.",
+       "Technician sees the request.",
+       "-"
+      ],
+      [
+       "3",
+       "Phone - cancel before payment",
+       "Tell the caller New Services will close the request and confirm by e-mail ('NSV - Cancellation', AL-NSV-17).",
+       "Technician sets Cancelled; AF-NSV-07 sends the e-mail.",
+       "E2; AF-NSV-07"
+      ],
+      [
+       "4",
+       "Phone - cancel or refund after payment",
+       "Tell the caller a refund needs an internal approval and follows the refund rules (BPD-05). Do not promise an amount or a date.",
+       "Technician requests AP-NSV-03 (refund); Accounting refunds after approval.",
+       "E17; AP-NSV-03"
+      ],
+      [
+       "5",
+       "Phone - change",
+       "Tell the caller a change may need a revised fee sheet. If a fee is already paid and the change costs more, the extra fee must be paid before work goes on (E15).",
+       "Technician revises the fee sheet on the same case.",
+       "E15"
+      ],
+      [
+       "6",
+       "SCv2 - Complaint",
+       "A complaint about the New Services process is logged as a note on the ZNSV case and, if NNWW policy requires, as a complaint case under the complaint process [confirm complaint case type].",
+       "Supervisor follows up.",
+       "[confirm]"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Do not",
+     "lines": [
+      "Do not set status Cancelled or stage CAN yourself. The cancellation e-mail and the fee reversal depend on the technician's steps (E2, E17).",
+      "Do not reverse or transfer a New Services fee. Fee reversals and refunds need AP-NSV-03 and are done by Accounting."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Task 4 - Post a cheque payment for a New Services fee",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: T09 (requestor pays), T10 (FI-CA posting: cheque by Customer Service), T11 (technician sets Paid)",
+      "SOP sub-process: A step A21 (SOP p.18); C (SOP p.56); D step D12 (SOP p.69); E step E7 (SOP p.82)",
+      "Tested in: TS-NSV-01 (payment), TS-NSV-22 (wrong contract account), TS-NSV-28 (partial or returned cheque)",
+      "Design decision: cheques are posted by Customer Service at receipt against the contract account number; no e-mail from New Services is needed (NSI Mapping O07)."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** A requestor pays a New Services fee by cheque at the counter or by mail. New Services fees are on a **miscellaneous contract account** of the applicant (one per applicant), not on a consumption account. The account number and amount are in the 'NSV - Payment link' e-mail and on the case fields Contract account and Fee amount."
+    },
+    {
+     "t": "h2",
+     "text": "8.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Paper",
+       "Check the cheque: payee NNWW, amount in words and figures, signature, date. Ask for the case ID or the payment link e-mail.",
+       "-",
+       "-"
+      ],
+      [
+       "2",
+       "SCv2 - Case search",
+       "Find the ZNSV case by case ID or applicant account. Read the case fields **Contract account** (for example 999000123401) and **Fee amount**, and the stage. Expected stage: AWP Awaiting payment.",
+       "You have the right account and amount.",
+       "Design 5.9"
+      ],
+      [
+       "3",
+       "SCv2 - Contract account > Contract Account Financials",
+       "Open the miscellaneous contract account. Check Open Items: the New Services fee item is open and the amount matches.",
+       "Ready to post.",
+       "SG p.157"
+      ],
+      [
+       "4",
+       "Check",
+       "If stage is not AWP, or 'Fee valid until' has passed, or no open item exists: do not post yet. Note the cheque on the case and ask New Services (chapter 14).",
+       "No wrong posting.",
+       "E2"
+      ],
+      [
+       "5",
+       "S/4 launchpad - cash desk or check lot tile [confirm transaction]",
+       "Post the payment: Contract account = the miscellaneous CA from step 2; Amount = cheque amount; Payment method = cheque; Cheque number; Value / posting date = today; Reference / note = 'ZNSV case <case ID>' [confirm field]. Clear the open New Services fee item.",
+       "FI-CA payment document created; fee item cleared (fully or in part).",
+       "T10; 6.3"
+      ],
+      [
+       "6",
+       "Paper",
+       "Give the customer the receipt from the cash desk [confirm receipt]. Keep the cheque for the daily deposit as per the cashier procedure.",
+       "-",
+       "-"
+      ],
+      [
+       "7",
+       "SCv2 - Contract Account Financials",
+       "Refresh. Payment shows the posted amount and date (SG p.157).",
+       "Posting confirmed.",
+       "SG p.157"
+      ],
+      [
+       "8",
+       "SCv2 - ZNSV case > Notes",
+       "[propose] Note: 'Cheque <number> posted, <amount>, <date>, payment document <number>'. Do not change the stage.",
+       "Technician checks Financials and sets **Paid** (T11), or SC-I10 sets it if agreed. AF-NSV-02 then tells New Services to release the order (AL-NSV-09).",
+       "T11; AF-NSV-02"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-75",
+     "caption": "Cash desk / check lot posting of a cheque on the miscellaneous contract account 999000123401 - S/4 cash desk or check lot transaction [confirm] - R-NSV-03 [propose]",
+     "path": "S/4 Fiori launchpad > cash desk / check lot tile [confirm]"
+    },
+    {
+     "t": "h2",
+     "text": "8.2 Rules"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Post on the **miscellaneous** contract account of the case. Never on the End Customer's consumption account and never on another account of the same BP.",
+      "Post the amount on the cheque, even if it differs from the fee. A partial payment leaves an open item and the order is not released (E14). Tell the caller the rest is still due.",
+      "An overpayment stays as a credit on the miscellaneous account. New Services and Accounting handle the refund with AP-NSV-03.",
+      "One cheque for several fee sheets (for example an SDF sheet with up to 5 lots) is posted once against the one account; check the total on the case.",
+      "The processor convenience fee applies only online; it is not posted in FI-CA (prior BPD-10 rule) [confirm].",
+      "Cash payments for New Services fees: follow the cashier procedure [confirm whether cash is accepted]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "9. Task 5 - Returned cheque, partial payment or wrong account",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: E13 (payment to the wrong contract account), E14 (partial payment or returned cheque)",
+      "SOP sub-process: A-E (payment steps)",
+      "Tested in: TS-NSV-22 (wrong contract account), TS-NSV-28 (partial or returned cheque)"
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case",
+      "What you do",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Cheque returned by the bank",
+       "Process the return as per the FI-CA returns procedure of BPD-05 [confirm transaction and owner]. Write a note on the ZNSV case: 'Cheque <number> returned on <date>'.",
+       "Fee item is open again. If the stage is already Paid, New Services must not release the order; if it is released, the Supervisor follows E8. Technician contacts the requestor.",
+       "E14; BPD-05"
+      ],
+      [
+       "Partial payment",
+       "Post the amount received (Task 4). Note on the case: 'Partial payment <amount>; <amount> still open'. Tell the caller the remaining amount.",
+       "No release until the item is fully cleared (payment gate, step 13).",
+       "E14"
+      ],
+      [
+       "Cheque posted to the wrong contract account (by you)",
+       "Do not reverse a New Services fee or a payment on your own if your procedure does not allow it. Ask WW Accounting to transfer the payment; note the case.",
+       "Accounting transfers the payment (E13). Technician checks Financials again.",
+       "E13"
+      ],
+      [
+       "Online payment to the wrong account (customer called)",
+       "Note on the ZNSV case with the date and amount the customer gives. Tell the caller Accounting corrects it.",
+       "Clarification item in the payment lot; Accounting transfers it.",
+       "E13"
+      ],
+      [
+       "Cheque for an expired fee (after 'Fee valid until')",
+       "Do not post. Note on the case; tell the caller New Services will send a new fee sheet or ask for an exception (AP-NSV-04).",
+       "New fee sheet date or exception approval; then post.",
+       "E2; AP-NSV-04"
+      ]
+     ],
+     "widths": [
+      1.5,
+      2.6,
+      2.1,
+      0.8
+     ],
+     "ref_col": 3
+    }
+   ]
+  },
+  {
+   "h": "10. Task 6 - ZMOV move-out sub-case for a demolition",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: 4.3.3 units 30-40 (premise check; ZMOV sub-case; guided move-out; D1 no turn-off order); unit 80 (sever only after Paid); AP-NSV-05 (demo exception)",
+      "SOP sub-process: D Demo disconnect, steps D4 and overview (SOP p.69, p.71)",
+      "Tested in: TS-NSV-13 (demo disconnect)",
+      "As-is pain point removed: the customer is no longer sent away to call Customer Service. New Services creates the ZMOV sub-case for you."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** A demolition request (MF_NSV_DEMO) was received and the premise still has an active account. The New Services technician creates a **ZMOV sub-case** under the ZNSV case and routes it to the Customer Service queue. The parent ZNSV case cannot complete while the ZMOV sub-case is open (Case Hierarchy On; completion rule [confirm option])."
+    },
+    {
+     "t": "h2",
+     "text": "10.1 Prepare"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 - Customer Service queue / team work list",
+       "Open the new ZMOV sub-case. Read the parent ZNSV case ID, the premise and the demolition date from the parent case and its attached demolition application.",
+       "-",
+       "SG p.20, p.137"
+      ],
+      [
+       "2",
+       "SCv2 - ZMOV case",
+       "Set yourself as processor and the status to In Process.",
+       "Others see you work it.",
+       "-"
+      ],
+      [
+       "3",
+       "SCv2 - Premise workspace > Customers tab",
+       "Check the account: Active, Moving Out or Inactive (SG2026 p.610-612). If the customer already stopped service in MiPortal (SC-I06), the status is Moving Out or Inactive: go to step 10.",
+       "You know whether a move-out is needed.",
+       "SG2026 p.610-612; SC-I06"
+      ],
+      [
+       "4",
+       "Phone / e-mail",
+       "Contact the account holder or an authorised contact. Move-outs are done only for them or a person with documented legal authority (BPD-02 rule). If the account holder is a tenant who cannot be reached, stop and tell your supervisor and the technician (AP-NSV-05 path).",
+       "Authorised request.",
+       "BPD-02 4.2 step 10"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "h2",
+     "text": "10.2 Run the guided move-out"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "5",
+       "SCv2 - Premise > Customers tab > Active > Move-Out",
+       "Launch the guided move-out. Choose the contract account in the pop-over.",
+       "Move-out wizard opens.",
+       "SG2026 p.622"
+      ],
+      [
+       "6",
+       "Move-out wizard - Customer and Premise",
+       "When: move-out date = the date the account holder stops service before the demolition [confirm rule: demolition date or earlier]. Move-out reason: demolition [confirm reason code].",
+       "Dry run checks the date (SG2026 p.626).",
+       "SG2026 p.622-623"
+      ],
+      [
+       "7",
+       "Move-out wizard - Service",
+       "Activate Service = on for water and for the sewer / solid-waste services shown. Meter reading: Estimate (AMI read for the move-out date is the default for communicating meters) or Validate a customer read.",
+       "Dependent sewer / solid waste are added by S/4 if the wizard does not show them (BPD-02).",
+       "SG2026 p.623; BPD-02 4.2 step 40"
+      ],
+      [
+       "8",
+       "Move-out wizard - Contract Account",
+       "Mailing: **New Mailing Address** = the forwarding address for the final bill. Do not use the premise address: the building is being demolished.",
+       "Final bill goes to the right address.",
+       "SG2026 p.623; BPD-02 4.2 step 50"
+      ],
+      [
+       "9",
+       "Move-out wizard - Review",
+       "Check the alerts of the dry run. Agree to the terms if shown. Submit.",
+       "S/4 creates the move-out document and ends the contracts. **No turn-off order** is created for a demolition (D1); the sever order from the ZNSV case does the shut-off. Final bill by S/4.",
+       "D1; BPD-02 4.2 steps 60-90"
+      ],
+      [
+       "10",
+       "SCv2 - ZMOV case > Notes",
+       "Note: move-out date, move-out document number [confirm display], forwarding address captured, who authorised.",
+       "-",
+       "-"
+      ],
+      [
+       "11",
+       "SCv2 - ZMOV case",
+       "Complete the ZMOV sub-case.",
+       "Parent ZNSV case can continue: New Services posts the demo fee, sends the payment link and, after Paid, the sever request (AL-NSV-13).",
+       "4.3.3 units 50-80"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-76",
+     "caption": "ZMOV sub-case under the ZNSV demolition case (case hierarchy, relationship) - Agent: Cases > ZMOV case detail - R-NSV-03 [propose]",
+     "path": "Agent: Cases > ZMOV case > Related cases [confirm tab name]"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-77",
+     "caption": "Guided move-out from the premise Customers tab for 100 Test Avenue (demolition) - Agent: Premise > Customers > Move-Out (SG2026 p.622-623) - R-NSV-03 [propose]",
+     "path": "Agent: Premise > Customers tab > Active > Move-Out"
+    },
+    {
+     "t": "h2",
+     "text": "10.3 Owner allocation and other blockers"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Situation",
+      "What you do",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Owner (landlord) allocation exists on the premise",
+       "Do not submit the move-out yet: the owner would be moved in from the next day automatically (BPD-02 4.2 step 80). End or change the owner allocation per BPD-02 process 4.6 first [confirm], or note the case and tell the technician. The technician can request **AP-NSV-05** (sever before the account is closed or with an open owner allocation).",
+       "AP-NSV-05; BPD-02 4.6"
+      ],
+      [
+       "Account holder refuses or cannot be reached",
+       "Note the case with dates of contact. Tell your supervisor. The technician may request AP-NSV-05.",
+       "AP-NSV-05 [confirm, OD-NSV-26]"
+      ],
+      [
+       "Future move-in by a new customer exists",
+       "Do not move out. Note the case and tell the technician; the demolition date may be wrong.",
+       "-"
+      ],
+      [
+       "Dry run shows a high-severity alert",
+       "Read the alert text (SG2026 p.626-627). Fix the date or data; if you cannot, stop and note the alert on the ZMOV case.",
+       "SG2026 p.626"
+      ],
+      [
+       "Open balance on the account",
+       "Move-out goes ahead; the final bill and final-account dunning follow BPD-02 4.2 (steps 90-100). Tell the customer.",
+       "BPD-02 4.2"
+      ]
+     ],
+     "widths": [
+      2.0,
+      4.1,
+      0.9
+     ],
+     "ref_col": 2
+    }
+   ]
+  },
+  {
+   "h": "11. Task 7 - ZMOV move-out sub-case for a service adjustment",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: 4.3.2 unit 70 (ZMOV sub-case only if the account must close)",
+      "SOP sub-process: C Service adjustment, step C4 'close customer account if still active' (SOP p.56)",
+      "Tested in: TS-NSV-12 (service adjustment with account close)"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** A service adjustment (MF_NSV_ADJ, service moved less than 5 ft) needs the current account closed. When this is needed is still open [confirm, BPD-10 question 10.10]. The technician creates the ZMOV sub-case to the Customer Service queue."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 - Customer Service queue",
+       "Open the ZMOV sub-case; read the parent ZNSV case and the reason in the note.",
+       "-",
+       "-"
+      ],
+      [
+       "2",
+       "SCv2 - Premise > Customers tab",
+       "Check the active account and contract account.",
+       "-",
+       "SG2026 p.612"
+      ],
+      [
+       "3",
+       "Phone",
+       "Contact the account holder or authorised contact; agree the move-out date with the technician's planned work date.",
+       "-",
+       "BPD-02 4.2"
+      ],
+      [
+       "4",
+       "Move-out wizard",
+       "Run the guided move-out as in Task 6, steps 5-9. Mailing address: as the customer asks. Turn-off order: D1 decides; whether D1 suppresses it for ADJ is [confirm].",
+       "Move-out document; contracts ended.",
+       "SG2026 p.622-623; D1"
+      ],
+      [
+       "5",
+       "Phone",
+       "If the same customer stays after the adjustment, tell them New Services or Customer Service will start the account again after the work [confirm who, BPD-10 question 10.10].",
+       "-",
+       "[confirm]"
+      ],
+      [
+       "6",
+       "SCv2 - ZMOV case",
+       "Note the result; complete the sub-case.",
+       "Parent ZNSV case continues: adjustment order, release after Paid, completion e-mail by hand (ADJ).",
+       "4.3.2 units 80-100"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    }
+   ]
+  },
+  {
+   "h": "12. Task 8 - End Customer calls at move-in and first bill",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Links to the design",
+     "lines": [
+      "Design steps: T17 (stage Installed), T18 (move-in due notice), T19 (move-in by New Services), T20 ('NSV - Service active'), T29 (first-bill check)",
+      "SOP sub-process: H Installation report and move-in (SOP p.102-114)",
+      "Tested in: TS-NSV-01 (move-in), TS-NSV-19 (move-in error)"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**When.** The future account holder of a new building (End Customer) calls to start service, asks why there is no bill yet, or asks about the deposit. For a new installation the move-in is always done by New Services in the move-in wizard with the D1 NSI rule (no turn-on order, no vacancy rule) (design 6.5, Part A decision 11)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System and screen (app ID)",
+      "What you do: fields and values",
+      "What happens next",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 - Premise search / Enterprise Search premise (ESH_S_IEPREMISES)",
+       "Find the premise by address. Before move-in a new installation has no contract, so contract and installation searches may not find it; search by premise (FU p.30, p.35).",
+       "Premise found or not.",
+       "FU p.29-30, p.35; SS-NSV-51"
+      ],
+      [
+       "2",
+       "SCv2 - Premise > Alerts and Recent Cases",
+       "Look for 'New service in progress' (AL-NSV-24) or an open ZNSV case.",
+       "If yes: New Services owns the move-in.",
+       "AL-NSV-24; SG2026 p.612"
+      ],
+      [
+       "3",
+       "SCv2 - ZNSV case",
+       "Read the stage. CON: the meter is not installed yet. INS: installed, move-in due. DON: moved in.",
+       "-",
+       "4.2"
+      ],
+      [
+       "4",
+       "Phone",
+       "Stage CON or INS: tell the caller New Services starts the account after installation, with the installation date as move-in date [confirm, OD-NSV-23]. Take mailing address and deposit questions as a note for New Services.",
+       "Technician runs the move-in (T19).",
+       "T19"
+      ],
+      [
+       "5",
+       "Phone",
+       "Stage DON: the account is active. Answer billing questions as for any customer. First bill checks are done by New Services and billing (T29).",
+       "-",
+       "T29"
+      ],
+      [
+       "6",
+       "SCv2 - ZNSV case > Notes",
+       "Note the call and any mailing address or contact change the caller gives.",
+       "Technician uses it in the wizard.",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.35,
+      2.85,
+      1.65,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Do not start a move-in for a new installation",
+     "lines": [
+      "If no ZNSV case is found and the premise does not exist in S/4, the request is a new service: go to Task 1 (BPD-02 exception 'premise not found').",
+      "If the premise exists and a ZNSV case is open (stage up to INS), do not run the guided move-in: it would bypass the D1 NSI rule and the technician's checks. Note the case instead.",
+      "If the move-in ends in a BPEM clarification case, New Services and billing work it in F7256 (E6). You do not need to act."
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-34",
+     "caption": "Premise workspace: Recent Cases with the open ZNSV case, service orders card and work orders tab - Agent: premise (SG p.163-164; SG2026 p.526, p.612) - R-NSV-03",
+     "path": "Agent: premise workspace"
+    }
+   ]
+  },
+  {
+   "h": "13. Alerts, notifications and approvals",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "13.1 Alerts you receive"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID / source",
+      "What you see",
+      "Meaning",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "AL-NSV-24 [propose] [confirm]",
+       "Account or premise alert 'New service in progress' in the Alerts section (G12; SG2026 p.627-628)",
+       "The account has an open ZNSV case",
+       "Open the case before you act (Task 2). Do not create a second request (Task 1 step 3). Do not start a move-in at that premise (Task 8)."
+      ],
+      [
+       "ZMOV sub-case in the Customer Service queue (no AL-NSV ID)",
+       "New ZMOV case in the team work list (SG p.20, p.137)",
+       "New Services needs the active account closed (DEMO or ADJ)",
+       "Work it the same or next business day [confirm target] (Task 6 or 7)."
+      ],
+      [
+       "Move-out dry-run alerts",
+       "Alerts in the move-out wizard (SG2026 p.626-627)",
+       "S/4 validation message for the move",
+       "Fix or stop; note on the ZMOV case (chapter 10.3)."
+      ]
+     ],
+     "widths": [
+      1.7,
+      2.0,
+      1.5,
+      1.8
+     ]
+    },
+    {
+     "t": "p",
+     "text": "You do not receive the in-app notices of the New Services team (AL-NSV-01, -09, -14) or the integration alerts (AL-NSV-22, -29 to -33). These go to New Services and Integration support."
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-74",
+     "caption": "Account alert 'New service in progress' (AL-NSV-24) in the Alerts section of the account and premise - Agent: Account / Premise > Alerts section (SG2026 p.627-628) - R-NSV-03 [propose]",
+     "path": "Agent: Contract account or premise > Alerts section"
+    },
+    {
+     "t": "h2",
+     "text": "13.2 Messages the customer may ask about"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Message the customer got",
+      "Sent by",
+      "When"
+     ],
+     "rows": [
+      [
+       "AL-NSV-02",
+       "'NSV - Acknowledgement' with the case ID",
+       "AF-NSV-01 (known sender); technician by hand otherwise",
+       "Request created"
+      ],
+      [
+       "AL-NSV-03",
+       "'NSV - Fee sheet' with the sheet attached; 30-day validity, 14-day payment",
+       "Technician",
+       "Stage FSN"
+      ],
+      [
+       "- (T08)",
+       "'NSV - Payment link' with link, contract account and amount",
+       "Technician",
+       "Stage AWP"
+      ],
+      [
+       "AL-NSV-06",
+       "'NSV - Payment reminder' (day 14)",
+       "Technician from the work list",
+       "Payment due passed"
+      ],
+      [
+       "AL-NSV-07",
+       "'NSV - Fee validity reminder' (day 21)",
+       "Technician from the work list (AF-NSV-08, if built, only notifies New Services in-app)",
+       "Fee reminder date"
+      ],
+      [
+       "AL-NSV-08",
+       "'NSV - Fee expired' (day 30): new sheet or close",
+       "Technician",
+       "Fee valid until passed"
+      ],
+      [
+       "AL-NSV-11",
+       "'NSV - Payment received / next steps' with the installation guidelines",
+       "AF-NSV-03",
+       "Stage CON (NSI, SDF, SPDE)"
+      ],
+      [
+       "AL-NSV-16",
+       "'NSV - Service active'",
+       "AF-NSV-05 (NSI, SDF, SPDE); by hand for ADJ",
+       "Case completed"
+      ],
+      [
+       "AL-NSV-17",
+       "'NSV - Cancellation'",
+       "AF-NSV-07",
+       "Status Cancelled"
+      ],
+      [
+       "- (DEMO)",
+       "'NSV - Demolition certification'",
+       "Technician",
+       "DEMO completed"
+      ]
+     ],
+     "widths": [
+      0.95,
+      3.0,
+      1.9,
+      1.15
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.3 Approvals"
+    },
+    {
+     "t": "p",
+     "text": "**You give no approvals and you request none.** Approvals in New Services are only for exceptions and are requested by the New Services technician on the ZNSV case (design 5.6). Your part is to give the facts the approver needs, as a note on the case."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Approval",
+      "What it is",
+      "Your part"
+     ],
+     "rows": [
+      [
+       "AP-NSV-05 Demo exception [propose]",
+       "Sever before the account is closed, or with an open owner allocation. Approvers: New Services Supervisor and Customer Service supervisor, all approvals required [confirm, OD-NSV-26].",
+       "Note why the ZMOV move-out cannot be done (owner allocation, account holder unreachable). Your supervisor may be the second approver."
+      ],
+      [
+       "AP-NSV-03 Refund [propose]",
+       "Refund or fee reversal after payment. Approvers: Supervisor and WW Accounting.",
+       "Record the customer's refund request (Task 3). Do not refund."
+      ],
+      [
+       "AP-NSV-04 Validity exception [propose]",
+       "Keep an expired fee after 30 days.",
+       "Do not post a cheque for an expired fee until New Services confirms (Task 5)."
+      ],
+      [
+       "AP-NSV-02 Release override",
+       "Release the order before full payment.",
+       "None. Tell a caller with a partial payment that the rest is due."
+      ],
+      [
+       "AP-NSV-01 Fee deviation",
+       "Credit, waiver or non-schedule amount.",
+       "None. Do not discuss discounts; refer to New Services."
+      ]
+     ],
+     "widths": [
+      1.7,
+      3.0,
+      2.3
+     ]
+    }
+   ]
+  },
+  {
+   "h": "14. Common errors and fixes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Error",
+      "Cause",
+      "Fix",
+      "Design ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Second business partner created for the same developer",
+       "Duplicate check ignored at Task 1",
+       "Stop. Tell New Services; the duplicate is merged or blocked by the BP owner. Do not use it on the case.",
+       "E5; G10"
+      ],
+      [
+       "2",
+       "Account or BP not visible in S/4 after create",
+       "Replication failed",
+       "Do not create again. Note the case; Integration support retries in Message Monitoring.",
+       "E5; AL-NSV-29"
+      ],
+      [
+       "3",
+       "Second ZNSV case for the same request",
+       "Open case not checked; or MiPortal and phone both used",
+       "Note the duplicate on both cases; New Services closes one. MiPortal duplicates are handled by Integration support.",
+       "E16; AL-NSV-24"
+      ],
+      [
+       "4",
+       "Category outside MF_NSV warning on save",
+       "Wrong category picked",
+       "Pick an MF_NSV_* category (chapter 4.1).",
+       "VAL-NSV-03"
+      ],
+      [
+       "5",
+       "Cheque posted on the consumption account",
+       "Wrong contract account",
+       "Ask WW Accounting to transfer it to the miscellaneous account; note the case.",
+       "E13"
+      ],
+      [
+       "6",
+       "Cheque less than the fee",
+       "Partial payment",
+       "Post as received; note the open amount; tell the customer.",
+       "E14"
+      ],
+      [
+       "7",
+       "Cheque returned",
+       "Bank return",
+       "Returns procedure (BPD-05); note the case; New Services holds the release.",
+       "E14"
+      ],
+      [
+       "8",
+       "Customer says no e-mail received",
+       "Wrong e-mail on the account, or the autoflow did not send",
+       "Check the timeline and the account e-mail. Note the case; New Services sends the template by hand.",
+       "E12"
+      ],
+      [
+       "9",
+       "Move-out would move the owner in",
+       "Owner allocation on the premise",
+       "Do not submit; follow chapter 10.3.",
+       "AP-NSV-05"
+      ],
+      [
+       "10",
+       "Move-out creates a turn-off order for a demolition",
+       "D1 rule not applied [confirm]",
+       "Note the ZMOV case; tell the technician and your supervisor so the order is cancelled; report a defect.",
+       "D1"
+      ],
+      [
+       "11",
+       "Agent ran a move-in for a new installation",
+       "ZNSV case not checked",
+       "Do not reverse on your own. Tell the technician at once; they decide with BPD-02 whether to reverse the move-in (SG2026 p.611).",
+       "Design 6.5; T19"
+      ],
+      [
+       "12",
+       "ZNSV case cannot be created or edited",
+       "Role has read only on ZNSV [confirm]",
+       "Use the mailbox route (Task 1 rules) and ask your supervisor about access.",
+       "D.1 R-NSV-03"
+      ]
+     ],
+     "widths": [
+      0.3,
+      1.9,
+      1.7,
+      2.3,
+      0.8
+     ],
+     "ref_col": 4
+    }
+   ]
+  },
+  {
+   "h": "15. Quick reference",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Situation",
+      "Task",
+      "System and screen",
+      "Key field / value",
+      "Design ref"
+     ],
+     "rows": [
+      [
+       "Caller wants a new service, meter set, demo, flow test or sprinkler",
+       "1",
+       "SCv2 Create > Case",
+       "Type ZNSV; Source Phone; Category MF_NSV_*",
+       "T01, T21"
+      ],
+      [
+       "Start service at an address with no premise",
+       "1",
+       "SCv2 Create > Case",
+       "Type ZNSV; MF_NSV_NSI",
+       "BPD-02 exception"
+      ],
+      [
+       "'Where is my request?'",
+       "2",
+       "SCv2 case header and timeline",
+       "New service stage (chapter 4.2)",
+       "T02-T20"
+      ],
+      [
+       "'Did you get my payment?'",
+       "2",
+       "Contract Account Financials",
+       "Open Items; Payment",
+       "SG p.157"
+      ],
+      [
+       "Cancel, change, refund, complaint",
+       "3",
+       "ZNSV case > Notes",
+       "Note only; no status change",
+       "E2, E15, E17"
+      ],
+      [
+       "Cheque for a New Services fee",
+       "4",
+       "S/4 cash desk / check lot [confirm]",
+       "Miscellaneous CA from the case; cheque amount; note case ID",
+       "T10"
+      ],
+      [
+       "Returned or partial cheque, wrong account",
+       "5",
+       "FI-CA returns [confirm]; ZNSV note",
+       "Open amount; Accounting transfer",
+       "E13, E14"
+      ],
+      [
+       "ZMOV sub-case for a demolition",
+       "6",
+       "Premise > Customers > Move-Out",
+       "Date before demolition; new mailing address; no turn-off (D1)",
+       "4.3.3"
+      ],
+      [
+       "ZMOV sub-case for an adjustment",
+       "7",
+       "Premise > Customers > Move-Out",
+       "Date agreed with New Services",
+       "4.3.2"
+      ],
+      [
+       "End Customer wants to start service at a new building",
+       "8",
+       "Premise > Alerts, Recent Cases",
+       "Do not move in; note for New Services",
+       "T19"
+      ],
+      [
+       "Alert 'New service in progress'",
+       "13",
+       "Account / premise Alerts",
+       "Open the ZNSV case first",
+       "AL-NSV-24"
+      ]
+     ],
+     "widths": [
+      2.1,
+      0.45,
+      1.6,
+      1.85,
+      1.0
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "h2",
+     "text": "15.1 Five rules to remember"
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "One request, one ZNSV case. Check for an open case before you create one.",
+      "Fees are on the miscellaneous contract account. Post cheques there, nowhere else.",
+      "Do not change the stage. Write a note; New Services acts.",
+      "No move-in for a new installation. New Services does it with the D1 NSI rule.",
+      "Demolition move-out: new mailing address, no turn-off order, check owner allocation first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "16. Glossary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Term",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "Applicant / Requestor",
+       "The owner, developer, builder or engineer who asks for the new service, signs the fee sheet and pays."
+      ],
+      [
+       "End Customer (New Service Customer)",
+       "The future account holder at the new premise; moved in by New Services after installation. Party Z05 if OP-02 is confirmed."
+      ],
+      [
+       "ZNSV case",
+       "SCv2 case type 'New service'. One case per request, from first contact to first bill."
+      ],
+      [
+       "ZMOV case",
+       "SCv2 case type for move exceptions. Here: the move-out sub-case under a ZNSV case for DEMO or ADJ, worked by Customer Service."
+      ],
+      [
+       "Stage",
+       "Extension field 'New service stage' on the case (RCV ... CAN). It drives the autoflow e-mails and notices."
+      ],
+      [
+       "Miscellaneous contract account",
+       "Stand-alone FI-CA contract account of the applicant for New Services fees. Not the consumption account."
+      ],
+      [
+       "Fee sheet",
+       "Document with the New Services fees, sent from the SCv2 Library. Valid 30 days; payment promise 14 days."
+      ],
+      [
+       "Payment link",
+       "E-mail 'NSV - Payment link' with the processor link, contract account and amount."
+      ],
+      [
+       "Payment lot",
+       "FI-CA batch of payments from the processor file (OS-P02)."
+      ],
+      [
+       "Cash desk / check lot",
+       "FI-CA posting of a payment received at the counter, or of a batch of cheques."
+      ],
+      [
+       "NSI order",
+       "S/4 PM order for the new service installation, created unreleased and released only after payment."
+      ],
+      [
+       "Cityworks work order",
+       "Field work order created from the released NSI order (#27); its number comes back to the case (D5)."
+      ],
+      [
+       "Guided move-out",
+       "SCv2 Utilities wizard that creates the S/4 move-out document (SG2026 p.622-623)."
+      ],
+      [
+       "D1",
+       "S/4 move rule enhancement: NSI move-in without turn-on order or vacancy rule; demolition move-out without turn-off order."
+      ],
+      [
+       "Owner allocation",
+       "Landlord agreement: the owner is moved in automatically after a tenant moves out (BPD-02 4.6)."
+      ],
+      [
+       "Autoflow (AF-NSV)",
+       "SCv2 rule that sends an e-mail or in-app notice when a case is created or updated (SG p.193-198)."
+      ],
+      [
+       "Approval (AP-NSV)",
+       "SCv2 approval process on the case for exceptions only (SG p.190-192)."
+      ],
+      [
+       "Account alert",
+       "Alert shown in the Alerts section of a contract account or premise, sourced from S/4 (SG2026 p.627-628; G12)."
+      ],
+      [
+       "DQM",
+       "SAP Data Quality Management: address validation when an account is created (G10)."
+      ],
+      [
+       "MiPortal",
+       "Avertra customer portal; new-service requests come through G15, stop service through SC-I06."
+      ],
+      [
+       "BPEM",
+       "S/4 Business Process Exception Management: clarification cases for move-in and billing errors (F7255, F7256)."
+      ],
+      [
+       "INFO, IRR, REL, ADJ, REPL",
+       "Request purpose codes: information only, irrigation, relocation, adjustment, replacement."
+      ]
+     ],
+     "widths": [
+      2.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. IDs used in this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "All IDs come from the master design (DOC-NSV-01), Appendix D and sections 4-11. New IDs proposed by this manual are marked [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Series",
+      "IDs used",
+      "Source"
+     ],
+     "rows": [
+      [
+       "Role",
+       "R-NSV-03 (this role); R-NSV-01, -02, -04, -05, -06, -09, -10, -12 (others)",
+       "D.1"
+      ],
+      [
+       "To-be steps",
+       "T01, T02, T03, T06, T07, T08, T09, T10, T11, T12, T13, T17, T18, T19, T20, T21, T23, T24, T26, T29",
+       "4.2"
+      ],
+      [
+       "Sub-process units",
+       "4.3.2 units 70-100 (ADJ); 4.3.3 units 30-80 (DEMO)",
+       "4.3"
+      ],
+      [
+       "Exceptions",
+       "E2, E5, E6, E8, E12, E13, E14, E15, E16, E17",
+       "4.5"
+      ],
+      [
+       "Autoflow rules",
+       "AF-NSV-01, -02, -03, -05, -07, -08, -09",
+       "5.5"
+      ],
+      [
+       "Approvals",
+       "AP-NSV-01, -02, -03, -04, -05",
+       "5.6"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-01, -02, -03, -06, -07, -08, -09, -11, -13, -14, -16, -17, -22, -24, -29 to -33",
+       "5.7"
+      ],
+      [
+       "Validations / determinations",
+       "VAL-NSV-03; DET-NSV-01, DET-NSV-02",
+       "5.9"
+      ],
+      [
+       "Mashups",
+       "MSH-NSV-01 (named as not in this role)",
+       "5.10"
+      ],
+      [
+       "FRICE-W and interfaces",
+       "G10, G12, G15, D1, D5, SC-I06, SC-I10, SC-I11, OS-P02, #27, S4-NSV-01; IF-NSV-01",
+       "8; D.2"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, -06, -08, -12, -13, -19, -21, -22, -23, -24, -28, -34",
+       "D.4"
+      ],
+      [
+       "Open decisions",
+       "OD-NSV-01, -22, -23, -24, -26, -29",
+       "10"
+      ],
+      [
+       "Documents",
+       "DOC-NSV-01, -02, -04, -05, -06, -09, -15",
+       "D.5"
+      ],
+      [
+       "Screenshots (existing)",
+       "SS-NSV-25, -28, -34, -39, -46, -48, -51",
+       "Appendix C"
+      ],
+      [
+       "Screenshots (new) [propose]",
+       "SS-NSV-73 case create from phone; SS-NSV-74 account alert AL-NSV-24; SS-NSV-75 cheque posting (cash desk / check lot); SS-NSV-76 ZMOV sub-case under ZNSV; SS-NSV-77 guided move-out for a demolition",
+       "Next free numbers in the pack (SS-NSV-65 to -72 are taken by other pack documents); registered in design Appendix D.6; to add to Appendix C"
+      ]
+     ],
+     "widths": [
+      1.6,
+      4.0,
+      1.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "A.1 New screenshots to add to Appendix C [propose]"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "System",
+      "Screen",
+      "Path / transaction",
+      "Role",
+      "Capture after"
+     ],
+     "rows": [
+      [
+       "SS-NSV-73",
+       "SCv2",
+       "Create case: type ZNSV, source Phone, category MF_NSV_NSI",
+       "Agent desktop > Create > Case (SG p.135)",
+       "R-NSV-03",
+       "Build step 12; test NSV-E2E-01"
+      ],
+      [
+       "SS-NSV-74",
+       "SCv2",
+       "Account / premise alert 'New service in progress'",
+       "Contract account or premise > Alerts section (SG2026 p.627-628)",
+       "R-NSV-03",
+       "After G12 entry is built"
+      ],
+      [
+       "SS-NSV-75",
+       "S/4",
+       "Cheque posting on the miscellaneous contract account",
+       "Cash desk / check lot tile [confirm transaction]",
+       "R-NSV-03",
+       "After FI-CA cash desk set-up; test NSV-E2E-22"
+      ],
+      [
+       "SS-NSV-76",
+       "SCv2",
+       "ZMOV sub-case under the ZNSV case",
+       "Cases > ZMOV case > related cases [confirm]",
+       "R-NSV-03",
+       "Test NSV-E2E-13"
+      ],
+      [
+       "SS-NSV-77",
+       "SCv2",
+       "Guided move-out for a demolition",
+       "Premise > Customers > Move-Out (SG2026 p.622-623)",
+       "R-NSV-03",
+       "Test NSV-E2E-13"
+      ]
+     ],
+     "widths": [
+      0.85,
+      0.55,
+      2.0,
+      1.9,
+      0.7,
+      1.0
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Open points for this role",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Open point",
+      "Owner",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 business role id of the NNWW Customer Service agent; create and notes-write access on ZNSV for R-NSV-03 [confirm]",
+       "SCv2 lead; security",
+       "D.1; 5.12"
+      ],
+      [
+       "2",
+       "S/4 launchpad role for cash desk / check lot and Enterprise Search read; cheque posting transaction and note / reference field [confirm]",
+       "S/4 programme security; FI-CA workstream",
+       "OD-NSV-29; OD-NSV-22"
+      ],
+      [
+       "3",
+       "Returned cheque procedure and owner for New Services fees (BPD-05) [confirm]",
+       "FI-CA workstream; WW Accounting",
+       "E14"
+      ],
+      [
+       "4",
+       "Whether cash is accepted for New Services fees; receipt from the cash desk [confirm]",
+       "Customer Service; Finance",
+       "6.3"
+      ],
+      [
+       "5",
+       "Whether the counter can be a case source; default category per e-mail channel [confirm]",
+       "SCv2 lead",
+       "OD-NSV-04"
+      ],
+      [
+       "6",
+       "Demolition move-out: move-out date rule, move-out reason code, handling of owner allocation before the sever [confirm]",
+       "Customer Service; BPD-02 owner",
+       "4.3.3; BPD-02 4.6"
+      ],
+      [
+       "7",
+       "Second approver of AP-NSV-05 on the Customer Service side [confirm]",
+       "Customer Service",
+       "OD-NSV-26"
+      ],
+      [
+       "8",
+       "When an ADJ needs the account closed; whether D1 suppresses the turn-off for ADJ; who starts the account again after the adjustment [confirm]",
+       "New Services; BPD-02 owner",
+       "BPD-10 Q10.10; D1"
+      ],
+      [
+       "9",
+       "Account alert 'New service in progress' (AL-NSV-24) through G12: catalogue entry id [confirm]",
+       "G12 owner",
+       "AL-NSV-24"
+      ],
+      [
+       "10",
+       "Completion rule: parent ZNSV case not completed while the ZMOV sub-case is open [confirm option]",
+       "SCv2 lead",
+       "5.1"
+      ],
+      [
+       "11",
+       "Target time for working a ZMOV sub-case in the Customer Service queue [confirm]",
+       "Customer Service supervisor",
+       "-"
+      ],
+      [
+       "12",
+       "Complaint about New Services: note only, or own complaint case [confirm]",
+       "Customer Service; New Services Supervisor",
+       "-"
+      ],
+      [
+       "13",
+       "Use of 'Make Payment' on the Open Items card (SG p.157) for New Services fees: not used [propose] [confirm]",
+       "Finance; SCv2 lead",
+       "SG p.157"
+      ],
+      [
+       "14",
+       "Fee amounts for demo and flow test fees [confirm]",
+       "New Services; Legal",
+       "OD-NSV-24"
+      ]
+     ],
+     "widths": [
+      0.3,
+      4.1,
+      1.7,
+      0.9
+     ],
+     "ref_col": 3
+    }
+   ]
+  }
+ ]
+}

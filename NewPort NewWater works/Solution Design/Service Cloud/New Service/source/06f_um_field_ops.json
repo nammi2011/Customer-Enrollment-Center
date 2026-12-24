@@ -1,0 +1,3172 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Field_Operations_v1.0.docx",
+ "title": "SCv2 New Services - User Manual: Field / Distribution Operations",
+ "subtitle": "Roles R-NSV-06, R-NSV-07 and R-NSV-08 - job reference for field work, closure, demolition severs, meter programming and flow tests in the New Services process",
+ "header": "NNWW  |  SCv2 New Services User Manual Field Operations",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "Document DOC-NSV-11 of the New Services delivery pack. Audience: Distribution Services, Distribution Administration, Metering & AMI and the Strategic Governance Senior Engineer.",
+  "Source: NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), sections 4-7 and Appendices B-D."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version, from the End-to-End Solution Design v1.0."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This manual is the job reference for **Field / Distribution Operations** in the New Services process of Newport News Waterworks (NNWW). Appendix D.1 of the master design maps three roles to this one manual:"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role ID",
+      "NNWW role",
+      "Units",
+      "Main system for your work"
+     ],
+     "rows": [
+      [
+       "R-NSV-06",
+       "Field / Distribution Operations",
+       "Distribution Services (field crews and closure); Distribution Administration (demolition sever work orders)",
+       "Cityworks"
+      ],
+      [
+       "R-NSV-07",
+       "Metering & AMI (meter group)",
+       "Metering & AMI",
+       "AMI head-end; S/4 Fiori display (if mapped)"
+      ],
+      [
+       "R-NSV-08",
+       "Strategic Governance Senior Engineer",
+       "Strategic Governance",
+       "E-mail; flow test outside SAP"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.8,
+      2.6,
+      1.7
+     ]
+    },
+    {
+     "t": "p",
+     "text": "It is a job reference, not training. Use it at your desk when a task comes in. Training is in the Training Guide (DOC-NSV-04) and the training slides (DOC-NSV-05)."
+    },
+    {
+     "t": "p",
+     "text": "All IDs come from the master design 'NNWW SCv2 New Services End-to-End Solution Design v1.0' (DOC-NSV-01): to-be steps T01-T30, exceptions E1-E17, autoflow rules AF-NSV, approvals AP-NSV, alerts AL-NSV, interfaces IF-NSV, roles R-NSV, screenshots SS-NSV and open decisions OD-NSV. This manual adds no new ID."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Marks and references"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Mark",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "**[propose]**",
+       "A design proposal. It is not yet agreed by NNWW."
+      ],
+      [
+       "**[confirm]**",
+       "Needs a check by NNWW, the S/4 programme, Cityworks owner or in the SCv2 tenant before go-live."
+      ],
+      [
+       "T01-T30",
+       "To-be step of the end-to-end flow (design 4.2)."
+      ],
+      [
+       "Unit nn",
+       "Step of a variant table (design 4.3.1-4.3.8), for example 4.3.3 unit 90."
+      ],
+      [
+       "E1-E17",
+       "Exception of the design (design 4.5)."
+      ],
+      [
+       "SG p.N",
+       "Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05, page N. SG2026 p.N is the 2026-11-25 edition."
+      ],
+      [
+       "FU p.N / EV p.N",
+       "SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01) / 'Business Events for Utilities', page N."
+      ],
+      [
+       "SOP p.N; Visio n.0",
+       "New Services SOP (June 2025) page N; step n.0 of the Visio 'New Services Installation Closure' flow."
+      ]
+     ],
+     "widths": [
+      1.8,
+      5.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 How a task chapter is built"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "A header table: who does it, the trigger, the design step (T.., unit, E..), the SOP sub-process (A-I), the system and the result.",
+      "Numbered steps: system and screen, the fields and the values to enter, and what happens next (interface, autoflow, alert).",
+      "Screenshot placeholders (SS-NSV IDs of design Appendix C) at key steps.",
+      "Boxes for rules you must keep and worked examples with test data."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use it for"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx",
+       "Master design: flow, IDs, decisions"
+      ],
+      [
+       "DOC-NSV-02",
+       "BPD 10 New Services and Development Requests v0.4",
+       "Business process, variants 10.2.1-10.2.9"
+      ],
+      [
+       "DOC-NSV-06",
+       "User Manual Administrative Technician",
+       "Your counterpart: case owner, release, move-in"
+      ],
+      [
+       "DOC-NSV-10",
+       "User Manual Supervisor / Approver",
+       "Escalations, held work orders, approvals"
+      ],
+      [
+       "DOC-NSV-14",
+       "GoLive and Hypercare Plan",
+       "Who to call for interface errors in hypercare"
+      ],
+      [
+       "DOC-NSV-16",
+       "Interface Specifications",
+       "IF-NSV-06 (D5), IF-NSV-07 (SC-I11), IF-NSV-11 (#27), IF-NSV-12 (#18)"
+      ],
+      [
+       "DOC-NSV-19",
+       "Signavio BPMN models",
+       "Process pictures: closure (H), demo (D), flow test (E)"
+      ],
+      [
+       "BPD-06",
+       "Metering, AMI and Field Service Orders",
+       "AMI programming, meter not communicating"
+      ]
+     ],
+     "widths": [
+      1.1,
+      2.9,
+      3.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Screenshots and test data",
+     "lines": [
+      "Screenshots are taken after the real configuration. Each grey box shows the screenshot ID of design Appendix C, the screen and the path.",
+      "Cityworks and AMI head-end screens are not SAP screens. They have no SS-NSV ID. Use the Cityworks and AMI training material of NNWW [confirm].",
+      "Examples use fictitious test data only: 'TEST Developer LLC', '100 Test Avenue', contract account 999000123, premise 999000451, case 9990001, Cityworks work order TEST-WO-0001, meter TEST-MTR-0001."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Your role in New Services",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "2.1 Role overview"
+    },
+    {
+     "t": "p",
+     "text": "Every new service request is one **ZNSV 'New service' case** in SAP Service Cloud Version 2 (SCv2). The case category tells the variant: MF_NSV_NSI (new service installation), MF_NSV_SDF (meter set), MF_NSV_ADJ (service adjustment), MF_NSV_DEMO (demolition disconnect), MF_NSV_FLOWTEST (hydrant flow test) and MF_NSV_SPDE (2-inch sprinkler with detector check). The case owner is the New Services Administrative Technician (R-NSV-01)."
+    },
+    {
+     "t": "p",
+     "text": "Your work happens mostly outside SCv2: in Cityworks for field work, in the AMI head-end for meters, and in the field for flow tests. SCv2 and S/4 tell you when to act. Your result goes back to the case by an interface (#18, D5, SC-I11), by a reply to the case e-mail, or by a note on the case."
+    },
+    {
+     "t": "p",
+     "text": "You do not own ZNSV cases and you do not change case fields. You can read the case and add notes with the proposed SCv2 business role Z_NSV_FIELD_READ [propose]."
+    },
+    {
+     "t": "h2",
+     "text": "2.2 What changes for you"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Topic",
+      "As-is (SOP, Visio)",
+      "To-be (this design)",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Work before payment",
+       "Orders could be released and worked before the fee was posted.",
+       "The S/4 order is released only at stage Paid or with approval AP-NSV-02. A work order that reaches Cityworks is paid or approved.",
+       "T12; E8; N11"
+      ],
+      [
+       "Closure check",
+       "Close in Cityworks, wait 15 minutes, check EC20 / IE03 every time.",
+       "No fixed wait. Interface #18 is monitored. Check EC20 / IE03 only on error or as a sample.",
+       "Visio 4.0; T16; 4.3.7 unit 30"
+      ],
+      [
+       "Meter information",
+       "Distribution e-mails meter data to the meter group mailbox. Not tracked.",
+       "Autoflow AF-NSV-04 sends 'NSV - Meter programming' when the case is Installed. Metering confirms on the case (step 17).",
+       "Visio 5.0; T18; T28"
+      ],
+      [
+       "Move-in trigger",
+       "Close-date report and spreadsheet.",
+       "D5 (recommended) or SC-I11 [propose] sets stage 'Installed - ready for move-in' at closure.",
+       "T17"
+      ],
+      [
+       "Demolition sever",
+       "Request by e-mail to named staff; demolition spreadsheet.",
+       "'NSV - Demo sever request' from the case, sent only at stage Paid. Your reply threads into the case.",
+       "4.3.3 units 80-90"
+      ],
+      [
+       "Flow test",
+       "Engineer e-mails New Services; no view of payment status.",
+       "The e-mail creates a ZNSV case. AF-NSV-06 tells the engineer when the fee is paid.",
+       "4.3.4"
+      ]
+     ],
+     "widths": [
+      1.1,
+      2.0,
+      2.9,
+      1.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Responsibilities"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Responsibility",
+      "Role",
+      "Design step / exception",
+      "SOP sub-process",
+      "How often"
+     ],
+     "rows": [
+      [
+       "1",
+       "Execute NSI, meter-set, adjustment and SPDE work orders from #27",
+       "R-NSV-06 (Distribution Services)",
+       "T13, T15",
+       "A, B, C, I",
+       "Daily"
+      ],
+      [
+       "2",
+       "Verify work and parts, add pick ticket and truck location, close the Cityworks work order",
+       "R-NSV-06",
+       "T15; Visio 1.0-3.0",
+       "A, B, C, I, H",
+       "Per order"
+      ],
+      [
+       "3",
+       "Check the S/4 posting on error or as a sample",
+       "R-NSV-06",
+       "E10; 4.3.7 unit 30",
+       "H",
+       "On error; sample"
+      ],
+      [
+       "4",
+       "Book or attend the coordination meeting when asked from the case",
+       "R-NSV-06",
+       "T26 [confirm who books]",
+       "A, I",
+       "Per order"
+      ],
+      [
+       "5",
+       "Report a field condition that differs from the fee sheet",
+       "R-NSV-06",
+       "E15",
+       "A, B, C, I",
+       "When it happens"
+      ],
+      [
+       "6",
+       "Hold a work order on request of the Supervisor",
+       "R-NSV-06",
+       "E8",
+       "A, B, C, I",
+       "Rare"
+      ],
+      [
+       "7",
+       "Create, work and close the demolition sever work order; reply to the case",
+       "R-NSV-06 (Distribution Administration)",
+       "4.3.3 units 80-90; AL-NSV-13",
+       "D",
+       "Per request"
+      ],
+      [
+       "8",
+       "Program the new meter and confirm on the case",
+       "R-NSV-07",
+       "T18, T28; AL-NSV-15",
+       "H",
+       "Per installation"
+      ],
+      [
+       "9",
+       "Remove the AMI endpoint after a sever",
+       "R-NSV-07",
+       "4.3.3 unit 100",
+       "D",
+       "Per demolition"
+      ],
+      [
+       "10",
+       "Pass flow test requests to New Services; test after payment; confirm on the case",
+       "R-NSV-08",
+       "4.3.4 units 10, 60-70; AL-NSV-12",
+       "E",
+       "Per request"
+      ]
+     ],
+     "widths": [
+      0.3,
+      2.4,
+      1.3,
+      1.3,
+      0.8,
+      0.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.4 What you do not do"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "You do not create, release or change the S/4 NSI order. The Administrative Technician releases it at step 13 (T12).",
+      "You do not type the Cityworks work order number on the case. D5 writes it (T13); without D5 the technician enters it (step 16).",
+      "You do not set the case stage or status. D5, SC-I11 [propose] or the technician does (T17).",
+      "You do not run the move-in, post fees or check payments. These are New Services and Accounting tasks.",
+      "Distribution no longer e-mails the meter group after closure. AF-NSV-04 does it (T18).",
+      "You do not create a Cityworks work order by hand for an NSI order that did not arrive (E9). Integration support reprocesses #27.",
+      "The Strategic Governance engineer does not test before the fee is paid (AL-NSV-12)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.5 Your touchpoints in the end-to-end flow"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What happens",
+      "Your part"
+     ],
+     "rows": [
+      [
+       "T12",
+       "Technician releases the S/4 order at stage Paid (step 13 gate).",
+       "None. This is why your work orders are paid."
+      ],
+      [
+       "T13",
+       "#27 creates the Cityworks work order with the case ID. D5 writes the number to the case.",
+       "R-NSV-06: work order appears in Cityworks (chapter 5)."
+      ],
+      [
+       "T14",
+       "AF-NSV-03 sends 'NSV - Payment received / next steps' to the requestor with the guidelines.",
+       "None. The requestor learns to ask for the coordination meeting."
+      ],
+      [
+       "T26",
+       "Requestor asks for the coordination meeting; technician forwards it from the case.",
+       "R-NSV-06: book or attend (chapter 6) [confirm]."
+      ],
+      [
+       "T15",
+       "Distribution does the work and closes the work order.",
+       "R-NSV-06: chapter 7."
+      ],
+      [
+       "T16",
+       "#18 posts device installation, installation reading and tap data in S/4.",
+       "None, unless it fails (chapter 8, E10)."
+      ],
+      [
+       "T17",
+       "D5 or SC-I11 [propose] sets stage Installed - ready for move-in.",
+       "None. Fallback is the technician."
+      ],
+      [
+       "T18",
+       "AF-NSV-04 notifies New Services (move-in due) and sends 'NSV - Meter programming'.",
+       "R-NSV-07: chapter 12."
+      ],
+      [
+       "T28",
+       "Meter programmed confirmed on the case (step 17).",
+       "R-NSV-07: chapter 12."
+      ],
+      [
+       "4.3.3 units 80-100",
+       "Sever request at Paid; sever work order; device and AMI endpoint removal.",
+       "R-NSV-06 (Distribution Administration): chapter 10. R-NSV-07: chapter 14."
+      ],
+      [
+       "4.3.4 units 10, 60-70",
+       "Flow test request; fee paid notice; test.",
+       "R-NSV-08: chapters 15 and 16."
+      ]
+     ],
+     "widths": [
+      1.2,
+      3.3,
+      2.5
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. System access",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "3.1 Roles you need"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "System",
+      "Role",
+      "For",
+      "What it gives you",
+      "Status"
+     ],
+     "rows": [
+      [
+       "SCv2",
+       "Z_NSV_FIELD_READ",
+       "R-NSV-06, -07, -08",
+       "Read ZNSV cases, attachments and timeline; write notes; Notifications bell. For R-NSV-07 also completing step 17 'Meter programmed'.",
+       "[propose]; write access for step 17 [confirm] (DOC-NSV-15)"
+      ],
+      [
+       "SCv2 master data",
+       "Contact on an account (meter group mailbox; engineer)",
+       "R-NSV-07, R-NSV-08",
+       "Autoflow Send Email reaches only accounts, individual customers, contacts and role-based recipients (SG p.196).",
+       "[confirm] OD-NSV-19; design 4.3.4 exception"
+      ],
+      [
+       "SCv2",
+       "Recipient of Send Info Notification (Role based or Employee, SG p.198)",
+       "R-NSV-07, R-NSV-08",
+       "In-app notice instead of e-mail, if NNWW chooses it.",
+       "[confirm in tenant]"
+      ],
+      [
+       "Cityworks",
+       "Existing NNWW Cityworks roles",
+       "R-NSV-06",
+       "Work orders, comments, close; sever work order create (Distribution Administration).",
+       "Outside SAP [confirm]"
+      ],
+      [
+       "S/4 Fiori launchpad",
+       "None for New Services (design D.1); display of IW33, EC20, IE03 for the error check",
+       "R-NSV-06",
+       "Display only, for chapter 8.",
+       "[confirm] OD-NSV-29"
+      ],
+      [
+       "S/4 Fiori launchpad",
+       "SAP_BR_METERDATA_SPEC_ISU (catalog SAP_ISU_BC_MTRD_SPECIALIST)",
+       "R-NSV-07",
+       "F2185, F2786 and Enterprise Search device (FU p.2, p.28).",
+       "Only if NNWW maps it [confirm]"
+      ],
+      [
+       "AMI head-end",
+       "Existing NNWW AMI roles",
+       "R-NSV-07",
+       "Meter programming and endpoint removal.",
+       "Outside SAP (BPD-06)"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.9,
+      0.9,
+      2.2,
+      1.1
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Apps and screens"
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "No SAP Fiori app is named for PM order display",
+     "lines": [
+      "The SAP material held names no Fiori app for PM order display or release. IW33 is the classic transaction on a launchpad tile (NNWW design) [confirm Fiori app, OD-NSV-22].",
+      "EC20 and IE03 are named in the as-is closure flow (Visio 4.0). Whether Distribution keeps launchpad tiles for them is [confirm] (OD-NSV-29)."
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "App / screen",
+      "App ID / transaction",
+      "Use",
+      "Role",
+      "Chapter",
+      "Screenshot"
+     ],
+     "rows": [
+      [
+       "SCv2 case detail (read)",
+       "Agent: Cases > case detail",
+       "Read stage, fields, fee sheet, notes",
+       "R-NSV-06, -07, -08",
+       "17",
+       "SS-NSV-25"
+      ],
+      [
+       "SCv2 case flow",
+       "Agent: case > case flow",
+       "Step 17 'Meter programmed'",
+       "R-NSV-07",
+       "12",
+       "SS-NSV-26"
+      ],
+      [
+       "SCv2 Notifications",
+       "Bell in the shell bar (SG p.24, p.189)",
+       "In-app notices, if chosen",
+       "R-NSV-07, -08",
+       "18",
+       "SS-NSV-31"
+      ],
+      [
+       "SCv2 case timeline",
+       "Agent: case > timeline",
+       "See D5 / SC-I11 updates and replies",
+       "R-NSV-06",
+       "7, 17",
+       "SS-NSV-35"
+      ],
+      [
+       "SCv2 premise workspace, Work Orders tab",
+       "Agent: premise (SG p.163-164)",
+       "Only if the NSI order is in scope (OD-NSV-21)",
+       "R-NSV-06",
+       "17",
+       "SS-NSV-34"
+      ],
+      [
+       "Enterprise Search: device",
+       "Search model ESH_S_IEDEVICES; forward to IQ03, EG42 (FU p.32-33)",
+       "Find the installed meter",
+       "R-NSV-07, R-NSV-06",
+       "8, 12",
+       "SS-NSV-51"
+      ],
+      [
+       "Enterprise Search: premise",
+       "Search model ESH_S_IEPREMISES; forward to ES62 (FU p.29-30)",
+       "Find the premise",
+       "R-NSV-06, -07",
+       "8",
+       "SS-NSV-51"
+      ],
+      [
+       "NSI order display",
+       "IW33 (classic) [confirm Fiori app, OD-NSV-22]",
+       "System status (TECO)",
+       "R-NSV-06",
+       "8",
+       "SS-NSV-42"
+      ],
+      [
+       "Device installation / tap display",
+       "EC20, IE03 (classic, as named in Visio 4.0) [confirm tiles]",
+       "Check #18 posting",
+       "R-NSV-06",
+       "8",
+       "SS-NSV-46, SS-NSV-47"
+      ],
+      [
+       "Resolve Implausible Meter Readings",
+       "F2185 (FU p.4-6)",
+       "Install read fails validation",
+       "R-NSV-07 (if mapped)",
+       "13",
+       "SS-NSV-53"
+      ],
+      [
+       "Periodic Meter Reading Overview",
+       "F2786 (FU p.12-13)",
+       "Missing reading orders of the new installation",
+       "R-NSV-07 (if mapped)",
+       "13",
+       "SS-NSV-59"
+      ],
+      [
+       "Cityworks work order",
+       "- (not SAP)",
+       "Field work, close, sever",
+       "R-NSV-06",
+       "5-11",
+       "-"
+      ]
+     ],
+     "widths": [
+      1.4,
+      1.6,
+      1.3,
+      0.9,
+      0.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.3 Access check before go-live"
+    },
+    {
+     "t": "p",
+     "text": "Do this once in the test system with the test user of your role. Tick each line. Report gaps to the security lead (DOC-NSV-15)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 sign-in",
+       "Sign in with your test user. Open Cases. Search case 9990001 (test case of category MF_NSV_NSI).",
+       "Case opens. You see stage, fields, attachments and timeline. Fields are read only."
+      ],
+      [
+       "2",
+       "SCv2 case > Notes",
+       "Add the note 'Access test - R-NSV-0x' and save.",
+       "Note shows in the timeline. If save fails: write access for notes is missing [confirm]."
+      ],
+      [
+       "3",
+       "SCv2 case flow (R-NSV-07 only)",
+       "Open phase Move-in. Check that you can mark step 17 'Meter programmed' as done on a test case at stage Installed.",
+       "Step done. If not offered: use a note (chapter 12, step 6) and report the gap."
+      ],
+      [
+       "4",
+       "SCv2 Notifications",
+       "Open the bell. Check that a test info notification (from AF-NSV-04 or AF-NSV-06) is visible, if NNWW chose in-app.",
+       "Notice listed. Five items show; Show All opens the list (SG p.24, p.189)."
+      ],
+      [
+       "5",
+       "E-mail",
+       "Reply to a test 'NSV - Demo sever request' or 'NSV - Flow test fee paid' e-mail without changing the subject.",
+       "The reply appears in the case timeline [confirm threading in tenant]."
+      ],
+      [
+       "6",
+       "S/4 Fiori (R-NSV-06, -07)",
+       "Open Enterprise Search; search device TEST-MTR-0001; forward to IQ03. R-NSV-06: open IW33 with the test order.",
+       "Display works. No change transaction is offered."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Daily and weekly routine",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "These checks keep New Services work moving. Most of them take a few minutes when there is no exception."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "When",
+      "Role",
+      "Check",
+      "Where",
+      "If you find something",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "Daily, start of day",
+       "R-NSV-06 (Distribution Services)",
+       "New NSI, meter-set, adjustment and SPDE work orders from #27",
+       "Cityworks work list",
+       "Missing case ID or data: chapter 5 step 2. Order expected but not there: chapter 11.",
+       "5, 11"
+      ],
+      [
+       "Daily",
+       "R-NSV-06 (Distribution Services)",
+       "Coordination meeting requests forwarded from cases",
+       "Team mailbox",
+       "Book or answer within the agreed time [confirm].",
+       "6"
+      ],
+      [
+       "Daily, end of day",
+       "R-NSV-06 (Distribution Services)",
+       "All finished work orders closed with pick ticket and truck location",
+       "Cityworks",
+       "Close them. Closure drives the case stage (T17).",
+       "7"
+      ],
+      [
+       "Daily",
+       "R-NSV-06 (Distribution Administration)",
+       "New 'NSV - Demo sever request' e-mails; open sever work orders",
+       "Mailbox; Cityworks",
+       "Create the sever work order and reply the same day [confirm service level].",
+       "10"
+      ],
+      [
+       "Daily",
+       "R-NSV-07",
+       "'NSV - Meter programming' e-mails or in-app notices",
+       "Mailbox; SCv2 bell",
+       "Program the meter; confirm step 17.",
+       "12"
+      ],
+      [
+       "On receipt",
+       "R-NSV-08",
+       "'NSV - Flow test fee paid' e-mails",
+       "Mailbox",
+       "Schedule the test; reply when done.",
+       "16"
+      ],
+      [
+       "Weekly",
+       "R-NSV-06 (Distribution Services)",
+       "Sample of closed orders: posting in S/4 is complete",
+       "IW33; EC20 / IE03",
+       "Missing posting: chapter 8 (E10).",
+       "8"
+      ],
+      [
+       "Weekly",
+       "R-NSV-07",
+       "Cases at stage Installed with step 17 still open",
+       "SCv2 case list (filter stage INS) [confirm filter on extension fields]",
+       "Program or add a note why not (meter not communicating).",
+       "12"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.1,
+      1.5,
+      1.1,
+      1.8,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Task: receive and prepare a released work order",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services"
+      ],
+      [
+       "Trigger",
+       "A Cityworks work order created by #27 (IF-NSV-11) from a released S/4 NSI order. #27 picks released orders on a schedule [confirm run frequency, OD-NSV-20]."
+      ],
+      [
+       "Design step",
+       "T13 (T12 before it); 4.3.1 unit 90 (SDF); 4.3.2 unit 80 (ADJ); 4.3.8 unit 60 (SPDE)"
+      ],
+      [
+       "SOP sub-process",
+       "A NSI (SOP p.20), B SDF (SOP p.55), C ADJ (SOP p.56), I SPDE (SOP p.115)"
+      ],
+      [
+       "System",
+       "Cityworks; SCv2 (read only)"
+      ],
+      [
+       "Result",
+       "Work order checked and ready to schedule. The Cityworks number is on the case by D5."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Cityworks > work list",
+       "Open the new work order. Check that it shows the **ZNSV case ID** and the **S/4 order number** (fields mapped by #27) [confirm field names, IN-06; R1].",
+       "The case ID lets D5 and SC-I11 find the case at closure. Never delete or change it."
+      ],
+      [
+       "2",
+       "Cityworks > work order",
+       "Check service address, lot, tap, device location, meter size and the tasks (one per installation type) [confirm #27 task mapping].",
+       "Data is complete: go on. Address or tap size missing: tell the technician by e-mail with the case ID; the technician fixes the tap data in S/4 (step 14, SOP F)."
+      ],
+      [
+       "3",
+       "SCv2 > Cases > search",
+       "Optional. Enter the case ID (for example 9990001). Open the case.",
+       "Case opens read only (SS-NSV-25)."
+      ],
+      [
+       "4",
+       "SCv2 case > header and fields",
+       "Read: category (for example MF_NSV_NSI), **New service stage** = CON 'In construction', Site plan required, Easement required, Meter size requested, Tap number, Device location.",
+       "Stage CON: the order was released after payment. Any other stage: see the box below."
+      ],
+      [
+       "5",
+       "SCv2 case > attachments",
+       "Open the signed fee sheet (attachment type ZFEE) and any site plan or permit (ZPLN) [propose types].",
+       "You see what the requestor paid for. If the field work will differ: chapter 9 (E15)."
+      ],
+      [
+       "6",
+       "Cityworks",
+       "Schedule the work after the coordination meeting (chapter 6). Allow 3-4 weeks after the meeting, 4-6 weeks in counties because of the VDOT right-of-way permit (SOP, next steps e-mail).",
+       "Work order scheduled."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-25",
+     "caption": "ZNSV case created from e-mail: stage Received, category, timeline (same case detail screen, read only for you) - Agent: Cases > case detail - R-NSV-06",
+     "path": "Agent: Cases > case detail"
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Stage is not 'In construction'",
+     "lines": [
+      "Stage PAD 'Paid': the technician has not yet set CON after the release. Go on; no action.",
+      "Stage FSN, FAC or AWP (fee not paid) and no approved AP-NSV-02 on the case timeline: the order was released before payment (E8). Do not start the work. E-mail the New Services Supervisor with the case ID. See chapter 11.",
+      "Status Z8 / stage CAN 'Cancelled': do not start. Ask the technician whether the work order must be cancelled [propose] [confirm]."
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "The Cityworks number on the case",
+     "lines": [
+      "D5 (IF-NSV-06) writes the Cityworks work order number to the case field 'Cityworks work order' (T13). You do not type it on the case.",
+      "Without D5 (OD-NSV-17 open) the technician enters it at step 16 'Cityworks work order number on the case'."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "6. Task: coordination meeting request",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services (scheduling) [confirm who books, T26]"
+      ],
+      [
+       "Trigger",
+       "The requestor replies to 'NSV - Payment received / next steps' to ask for the coordination meeting. The reply attaches to the case. The technician forwards it to Distribution scheduling from the case e-mail."
+      ],
+      [
+       "Design step",
+       "T26 [propose]"
+      ],
+      [
+       "SOP sub-process",
+       "A NSI and I SPDE (Visio 3.3; SOP p.19 next steps e-mail)"
+      ],
+      [
+       "System",
+       "E-mail; Cityworks"
+      ],
+      [
+       "Result",
+       "Meeting date on the case e-mail thread and in the Cityworks work order."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail (team mailbox)",
+       "Open the forwarded e-mail. Note the case ID in the subject, the service address and the requestor contact (role and company only in notes).",
+       "-"
+      ],
+      [
+       "2",
+       "Cityworks",
+       "Find the work order by address or S/4 order number. Check it is not on hold.",
+       "Work order found. Not found: chapter 11."
+      ],
+      [
+       "3",
+       "Calendar / phone",
+       "Agree the meeting date, time and place with the requestor.",
+       "-"
+      ],
+      [
+       "4",
+       "E-mail",
+       "Reply to the forwarded e-mail (Reply all; keep the subject). Text: 'Coordination meeting for case <case ID> on <date> at <place>. Attendee: Distribution Services.'",
+       "The reply threads into the case timeline [confirm threading]. The technician sees it."
+      ],
+      [
+       "5",
+       "Cityworks > work order > comments",
+       "Add 'Coordination meeting <date>'.",
+       "Scheduling uses the meeting date."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Keep the subject line",
+     "lines": [
+      "SCv2 links a reply to the case through the e-mail thread. If you write a new e-mail, put the case ID in the subject and send it to the New Services mailbox [confirm the tenant threading rule]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Task: execute and close the work order in Cityworks",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services"
+      ],
+      [
+       "Trigger",
+       "Field work for a New Services work order is done."
+      ],
+      [
+       "Design step",
+       "T15 (Visio closure 1.0-3.0); then T16 (#18), T17 (stage Installed), T18 (notices)"
+      ],
+      [
+       "SOP sub-process",
+       "A NSI, B SDF, C ADJ, I SPDE; H installation report and move-in (SOP p.102)"
+      ],
+      [
+       "System",
+       "Cityworks"
+      ],
+      [
+       "Result",
+       "Closed Cityworks work order. S/4 and the case update without any e-mail from you."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Cityworks > work order",
+       "Record the work done on each task (tap, service line, yoke, box, meter, as ordered).",
+       "-"
+      ],
+      [
+       "2",
+       "Cityworks > work order > materials",
+       "Verify that all work is entered, including the parts from the materials list in SAP Warehouse (Visio 1.0).",
+       "Parts complete."
+      ],
+      [
+       "3",
+       "Cityworks > work order > comments",
+       "Add the **pick ticket number** and the **truck location** (Visio 2.0).",
+       "-"
+      ],
+      [
+       "4",
+       "Cityworks > work order",
+       "Enter the installed meter number, the installation reading and the tap data in the fields that #18 sends to S/4 [confirm #18 field list]. Example: meter TEST-MTR-0001, reading 0.",
+       "These values become the device installation and the move-in read (T16, T19)."
+      ],
+      [
+       "5",
+       "Cityworks > toolbar",
+       "Click **Close** (Visio 3.0).",
+       "#18 (IF-NSV-12) posts device installation, installation reading and tap data in S/4 and completes the order (TECO) [confirm who sets TECO, OD-NSV-30]."
+      ],
+      [
+       "6",
+       "- (no action)",
+       "Do not wait 15 minutes. Do not check EC20 / IE03. Do not e-mail the meter group.",
+       "D5 (or SC-I11 [propose] on S/4 event 'Utilities Installation - DeviceInstalled', EV p.7) sets stage INS 'Installed - ready for move-in' with the installation date (T17). AF-NSV-04 fires: AL-NSV-14 'Move-in due' to New Services and AL-NSV-15 'NSV - Meter programming' to Metering & AMI (T18)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-35",
+     "caption": "Case timeline with D5 / SC-I11 update (Cityworks WO number, stage Installed) - Agent: case > timeline - R-NSV-06",
+     "path": "Agent: case > timeline"
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Variants"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Category",
+      "Work",
+      "Work order comes from",
+      "After you close"
+     ],
+     "rows": [
+      [
+       "MF_NSV_NSI (A)",
+       "New tap, service line, yoke, box and meter on an undeveloped lot; relocation over 5 ft (purpose REL)",
+       "S/4 NSI order from S4-NSV-01, released at Paid; #27",
+       "#18; stage INS; meter notice; move-in by the technician"
+      ],
+      [
+       "MF_NSV_SDF (B)",
+       "Meter set (yoke, box, meter) where the service line exists; up to 5 lots per fee sheet",
+       "Meter-set order (S4-NSV-02 or S4-NSV-01 SDF variant [confirm]); #27",
+       "As NSI"
+      ],
+      [
+       "MF_NSV_ADJ (C)",
+       "Move the service less than 5 ft",
+       "Adjustment order with case ID; #27 [confirm path, 10.10]",
+       "#18 if the order came from S/4; stage WCP 'Work completed' by D5 or by the technician (chapter 9.2)"
+      ],
+      [
+       "MF_NSV_SPDE (I)",
+       "2-inch fire sprinkler service with detector check",
+       "S/4 NSI order with SPDE type; #27",
+       "As NSI. The technician informs Cross-Connection Control [confirm 10.20]"
+      ],
+      [
+       "MF_NSV_DEMO (D)",
+       "Sever the service before demolition",
+       "Sever work order created in Cityworks by Distribution Administration (not from S/4)",
+       "Chapter 10"
+      ]
+     ],
+     "widths": [
+      1.2,
+      2.2,
+      1.9,
+      1.7
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Rules",
+     "lines": [
+      "Keep the case ID on the work order. Without it D5 and SC-I11 cannot find the case and the technician must find the closure in the S4-NSV-03 report (E11).",
+      "Close the work order on the day the work is done. The KPI 'Closure on the case' is within 15 minutes of the Cityworks close if D5 is agreed (design 4.4).",
+      "If the meter is not communicating, still close the work order. The technician moves in with the installation read; Metering follows BPD-06."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Task: check the S/4 posting on error or as a sample",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services (with the S/4 back office)"
+      ],
+      [
+       "Trigger",
+       "Integration support reports a #18 error (AL-NSV-22 goes to R-NSV-12); the technician asks because the case did not reach stage Installed; or the weekly sample [confirm sample size with the Distribution supervisor]."
+      ],
+      [
+       "Design step",
+       "E10; 4.3.7 unit 30; T16"
+      ],
+      [
+       "SOP sub-process",
+       "H (Visio closure 4.0)"
+      ],
+      [
+       "System",
+       "S/4 Fiori launchpad (display) [confirm access, OD-NSV-29]"
+      ],
+      [
+       "Result",
+       "Device installation, reading and tap data are correct in S/4, or a correction is with the back office."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Cityworks or SCv2 case",
+       "Get the S/4 order number and the meter number (case fields 'S/4 order number' and 'Meter / device number', or the work order).",
+       "-"
+      ],
+      [
+       "2",
+       "S/4 > IW33 Display order",
+       "Enter the order number. Check the system status shows technically completed [confirm status codes, for example TECO].",
+       "TECO: #18 completed the order. Not TECO: #18 may have failed."
+      ],
+      [
+       "3",
+       "S/4 Fiori > Enterprise Search",
+       "Select search model for devices (ESH_S_IEDEVICES). Enter TEST-MTR-0001. The list shows only installed devices (FU p.32-33).",
+       "Device found: it is installed. Forward to IQ03 Display Device to see the details."
+      ],
+      [
+       "4",
+       "S/4 > EC20 / IE03",
+       "Check device installation at the installation and the tap data (as in Visio 4.0).",
+       "Data complete: no action."
+      ],
+      [
+       "5",
+       "E-mail",
+       "If data is missing or wrong: e-mail the S/4 back office and integration support with the order number, the case ID and what is missing. Do not close or re-open the Cityworks order again until support says so [confirm].",
+       "Back office corrects; support reprocesses #18 (E10)."
+      ],
+      [
+       "6",
+       "SCv2 case > Notes",
+       "Add a note: '#18 posting checked <date>: <result>'.",
+       "The technician sets stage Installed after the fix, if D5 or SC-I11 did not (E11)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-42",
+     "caption": "NSI order technically completed (TECO) with system status - IW33 - R-NSV-06",
+     "path": "IW33 (display)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-46",
+     "caption": "Technical master data: connection object, premise, installation, device location - ES57 / ES62 / ES32 / EALZ - R-NSV-06",
+     "path": "ES57 / ES62 / ES32 / EALZ (FU p.29-33)"
+    }
+   ]
+  },
+  {
+   "h": "9. Task: field condition differs, and service adjustments",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "9.1 Report a field condition that differs from the fee sheet (E15)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services"
+      ],
+      [
+       "Trigger",
+       "On site the work needed is not the work on the signed fee sheet. Examples: longer service line, other meter size, pavement repair not on the sheet, for ADJ the existing line is unusable."
+      ],
+      [
+       "Design step",
+       "E15; 4.3.2 exception (ADJ)"
+      ],
+      [
+       "SOP sub-process",
+       "A, B, C, I"
+      ],
+      [
+       "System",
+       "E-mail or SCv2 note; Cityworks"
+      ],
+      [
+       "Result",
+       "Revised fee sheet on the same case. Extra fee paid before the work goes on."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Site",
+       "Stop before the extra work. Do not start work that is not paid.",
+       "-"
+      ],
+      [
+       "2",
+       "SCv2 case > attachments",
+       "Open the signed fee sheet (ZFEE) to see what was ordered.",
+       "-"
+      ],
+      [
+       "3",
+       "E-mail to the New Services mailbox",
+       "Subject: 'Case <case ID> - field condition differs'. Text: what you found, what is needed, size or length. Attach photos if useful.",
+       "The e-mail threads into the case [confirm]. Or add the same text as a case note."
+      ],
+      [
+       "4",
+       "Cityworks > work order",
+       "Put the work order on hold with the comment 'Waiting for revised fee - case <case ID>' [confirm hold status in Cityworks].",
+       "-"
+      ],
+      [
+       "5",
+       "- (wait)",
+       "The technician sends a revised fee sheet on the same case. If the new amount is not from the schedule, AP-NSV-01 is needed (T22). The extra fee is posted and paid.",
+       "The technician tells you by e-mail from the case when the extra fee is paid [propose]."
+      ],
+      [
+       "6",
+       "Cityworks",
+       "Take the work order off hold and finish the work (chapter 7).",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.2 Service adjustment work (MF_NSV_ADJ)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services"
+      ],
+      [
+       "Trigger",
+       "Adjustment work order in Cityworks, after stage Paid (4.3.2 unit 80)."
+      ],
+      [
+       "Design step",
+       "4.3.2 unit 90"
+      ],
+      [
+       "SOP sub-process",
+       "C (SOP p.56)"
+      ],
+      [
+       "System",
+       "Cityworks; e-mail"
+      ],
+      [
+       "Result",
+       "Adjustment done; case stage WCP 'Work completed'."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Cityworks",
+       "Do the adjustment (move of less than 5 ft). Record work and parts as in chapter 7.",
+       "-"
+      ],
+      [
+       "2",
+       "Cityworks",
+       "Close the work order.",
+       "If the order came from S/4, #18 posts the data. D5 sets stage WCP if the work order carries the case ID."
+      ],
+      [
+       "3",
+       "E-mail",
+       "If D5 is not live or the work order has no case ID: reply to the case e-mail or e-mail the New Services mailbox: 'Case <case ID> - adjustment done on <date>, WO <number>'.",
+       "The technician sets stage WCP and sends the completion e-mail by hand (not AF-NSV-05)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Account closure is not yours",
+     "lines": [
+      "If the account at the premise must close, Customer Service works a ZMOV sub-case (4.3.2 unit 70). You do not wait for it unless the technician says so."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "10. Task: demolition sever request",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Administration (creates and closes the sever work order); Distribution Services crew (severs)"
+      ],
+      [
+       "Trigger",
+       "E-mail 'NSV - Demo sever request' from the case (AL-NSV-13). It holds the premise, the case ID and the demolition date. The technician sends it only at stage PAD 'Paid' (step 13 gate)."
+      ],
+      [
+       "Design step",
+       "4.3.3 units 80-90; then unit 100 (device and AMI endpoint removal)"
+      ],
+      [
+       "SOP sub-process",
+       "D Demo disconnect (SOP p.69-81)"
+      ],
+      [
+       "System",
+       "E-mail; Cityworks; SCv2 (read)"
+      ],
+      [
+       "Result",
+       "Service severed; reply on the case; technician sets stage WCP and sends the certification."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail",
+       "Open 'NSV - Demo sever request'. Note the premise (for example 999000451), the address (100 Test Avenue), the case ID and the demolition date.",
+       "-"
+      ],
+      [
+       "2",
+       "SCv2 case (optional)",
+       "Open the case. Check stage PAD 'Paid' or CON 'In construction' (the technician sets CON after sending the sever request, design 5.3). Check the ZMOV sub-case under the case is completed (account closed).",
+       "ZMOV open and no approved AP-NSV-05 on the timeline: do not sever. Reply to ask the technician [confirm 10.08]."
+      ],
+      [
+       "3",
+       "Cityworks > new work order",
+       "Create the sever work order. Enter: service address, premise number, **case ID** in the reference field [confirm field], requested date = demolition date, task 'Sever service'.",
+       "Sever work order created."
+      ],
+      [
+       "4",
+       "E-mail",
+       "Reply to 'NSV - Demo sever request' (keep the subject): 'Sever WO <number> created for case <case ID>, planned <date>.'",
+       "The reply attaches to the case. The supervisor escalation work list no longer counts it as unanswered."
+      ],
+      [
+       "5",
+       "Cityworks (crew)",
+       "Sever the connection. Record the date, the meter removed (meter number) and the final reading [confirm whether a final read is needed]. Close the work order.",
+       "-"
+      ],
+      [
+       "6",
+       "E-mail",
+       "Reply again on the same thread: 'Sever completed on <date>, WO <number>, meter <number> removed.'",
+       "Technician sets stage WCP 'Work completed'. Back office removes the device and sets installation and premise status; Metering removes the AMI endpoint (chapter 14). Technician sends 'NSV - Demolition certification'."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Worked example (test data)",
+     "lines": [
+      "Requestor TEST Developer LLC, 100 Test Avenue, premise 999000451, case 9990001, demolition date 15 February 2027.",
+      "Sever request received 2 February 2027. WO TEST-WO-0001 created the same day; reply sent. Sever done 10 February 2027; second reply sent. Stage WCP set by the technician on 10 February 2027."
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "No reply means escalation",
+     "lines": [
+      "If Distribution Administration does not reply within the service level, the case shows on a supervisor work list and the Supervisor escalates (design 4.3.3). The service level value is [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. Task: held, cancelled or missing work orders",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "11.1 Hold a work order released before payment (E8)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services"
+      ],
+      [
+       "Trigger",
+       "The New Services Supervisor asks you to hold a work order: the order was released at a stage other than Paid and without AP-NSV-02 (T30 view 'Released without Paid', AL-NSV-25). Or you found it yourself (chapter 5 box)."
+      ],
+      [
+       "Design step",
+       "E8; T25 (AP-NSV-02)"
+      ],
+      [
+       "SOP sub-process",
+       "A, B, C, G, I"
+      ],
+      [
+       "System",
+       "Cityworks; e-mail"
+      ],
+      [
+       "Result",
+       "No unpaid work is done."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Cityworks",
+       "Put the work order on hold with the comment 'Hold - payment - case <case ID>' [confirm hold status].",
+       "Crews do not schedule it."
+      ],
+      [
+       "2",
+       "E-mail",
+       "Reply to the Supervisor: 'WO <number> on hold.'",
+       "Supervisor requests AP-NSV-02 with Approval reason = Release override, or waits for payment."
+      ],
+      [
+       "3",
+       "Cityworks",
+       "Take the hold off only when the Supervisor or the technician confirms stage Paid or AP-NSV-02 approved. Add the comment 'Hold released - <reason> - <date>'.",
+       "Work goes on (chapter 7)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.2 Case cancelled while a work order is open"
+    },
+    {
+     "t": "p",
+     "text": "A case can be cancelled after payment (E17, refund by AP-NSV-03) or when the fee expires (E2; normally before release). If the technician tells you a case with an open work order is cancelled, cancel the Cityworks work order with the comment 'Cancelled - case <case ID>' and reply to confirm [propose] [confirm the Cityworks and S/4 cancellation path with the S/4 programme]."
+    },
+    {
+     "t": "h2",
+     "text": "11.3 A released order did not reach Cityworks (E9)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06 Distribution Services"
+      ],
+      [
+       "Trigger",
+       "The technician or the requestor expects a work order, but none is in Cityworks after the #27 run cycle [confirm Q16]."
+      ],
+      [
+       "Design step",
+       "E9; T13; T27"
+      ],
+      [
+       "SOP sub-process",
+       "A, B, C, I"
+      ],
+      [
+       "System",
+       "Cityworks; e-mail"
+      ],
+      [
+       "Result",
+       "Integration support reprocesses #27. No duplicate work order."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Cityworks > search",
+       "Search by S/4 order number and by service address.",
+       "Found: tell the technician the number. Not found: go on."
+      ],
+      [
+       "2",
+       "- (no action)",
+       "Do **not** create the work order by hand.",
+       "A manual work order has no link to the S/4 order and D5 cannot match it."
+      ],
+      [
+       "3",
+       "E-mail",
+       "Tell integration support (R-NSV-12) and the technician: S/4 order number, case ID, date released.",
+       "Support reprocesses #27 (AL-NSV-22). D5 writes the number to the case when the order is created."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "12. Task: program the new meter and confirm on the case",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-07 Metering & AMI (meter group)"
+      ],
+      [
+       "Trigger",
+       "E-mail 'NSV - Meter programming' from AF-NSV-04 (AL-NSV-15) when the case reaches stage INS 'Installed - ready for move-in'. It holds the premise, the device and the installation date. In-app notice instead, if NNWW decides (OD-NSV-19) [confirm]."
+      ],
+      [
+       "Design step",
+       "T18, T28; step 17 'Meter programmed' (phase Move-in, not mandatory)"
+      ],
+      [
+       "SOP sub-process",
+       "H (Visio closure 5.0)"
+      ],
+      [
+       "System",
+       "E-mail; S/4 Fiori Enterprise Search (if mapped); AMI head-end; SCv2"
+      ],
+      [
+       "Result",
+       "Meter programmed; step 17 done or a note on the case."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail or SCv2 bell",
+       "Open 'NSV - Meter programming'. Note premise 999000451, device TEST-MTR-0001, installation date and case ID.",
+       "-"
+      ],
+      [
+       "2",
+       "S/4 Fiori > Enterprise Search",
+       "Choose the device search (ESH_S_IEDEVICES). Enter the device number. Forward to IQ03 Display Device (FU p.32-33).",
+       "Device listed: it is installed. Not listed: #18 has not posted yet; ask the technician (E10)."
+      ],
+      [
+       "3",
+       "AMI head-end",
+       "Program and register the meter endpoint for the device as in BPD-06.",
+       "Meter communicates."
+      ],
+      [
+       "4",
+       "SCv2 > Cases > search",
+       "Enter the case ID. Open the case and the case flow, phase Move-in.",
+       "Case at stage INS (SS-NSV-26)."
+      ],
+      [
+       "5",
+       "SCv2 case flow > step 17",
+       "Mark step 17 **'Meter programmed'** as done.",
+       "Meter status is on the case (T28). The move-in (T19) does not wait for this step."
+      ],
+      [
+       "6",
+       "SCv2 case > Notes (fallback)",
+       "If your role cannot complete the step [confirm]: add the note 'Meter programmed <date> - <device>'.",
+       "Same result for the technician."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-51",
+     "caption": "Enterprise Search: premise, installation, device, contract (for you: connector Utilities Devices, forward to IQ03) - ESH_S_IEDEVICES / IQ03 - R-NSV-07",
+     "path": "Search models ESH_S_IEPREMISES, ESH_S_IEINSTS, ESH_S_IEDEVICES, ESH_S_IECONTS (FU p.28-36)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-26",
+     "caption": "Case flow on the case: phase Fee with steps 5-8 (same case flow screen; for you phase Move-in, step 17 'Meter programmed') - Agent: Cases > case detail > case flow - R-NSV-07",
+     "path": "Agent: Cases > case detail > case flow"
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Meter not communicating",
+     "lines": [
+      "Add a note 'Meter not communicating - <date>' on the case. The technician still moves in with the installation read (design 4.3.7 exceptions). You follow BPD-06 for the meter.",
+      "Do not mark step 17 as done until the meter is programmed."
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "No e-mail received",
+     "lines": [
+      "If a case is at stage INS and you got no 'NSV - Meter programming', the autoflow may have failed (E12) or the meter group mailbox is not a contact (SG p.196). Tell the technician. The technician sends the template by hand and the SCv2 administrator checks the Rule Logs (AL-NSV-34)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "13. Task: implausible install read and missing reading orders",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Only if NNWW maps SAP_BR_METERDATA_SPEC_ISU to Metering & AMI [confirm]. Otherwise the billing back office (R-NSV-09) does this task and you help with the meter facts."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-07 Metering & AMI (with R-NSV-09 Billing back office)"
+      ],
+      [
+       "Trigger",
+       "The installation or move-in read fails validation, or the new installation has no periodic meter reading order."
+      ],
+      [
+       "Design step",
+       "T19, T29; 4.3.7 S/4 and Fiori"
+      ],
+      [
+       "SOP sub-process",
+       "H (SOP p.108-109 install reading check)"
+      ],
+      [
+       "System",
+       "S/4 Fiori: F2185, F2786"
+      ],
+      [
+       "Result",
+       "Read accepted or corrected; reading orders exist for the first bill."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "S/4 Fiori > Resolve Implausible Meter Readings (F2185)",
+       "Filter by portion, meter reading unit or scheduled meter reading date of the new installation. Find device TEST-MTR-0001 in the Device and register column (FU p.4-5).",
+       "The work list shows the implausible read. The object page links installation, contract, contract account, business partner and premise (FU p.4-6)."
+      ],
+      [
+       "2",
+       "F2185 object page",
+       "Compare the read with the installation reading on the Cityworks work order. Release the read, or open expert mode in the back end to correct it, as your BPD-06 rules allow (FU p.5).",
+       "Read accepted: the move-in and the first bill can go on."
+      ],
+      [
+       "3",
+       "S/4 Fiori > Periodic Meter Reading Overview (F2786)",
+       "Check the portion of the new installation for missing meter reading orders (FU p.12-13).",
+       "Missing orders: tell the billing back office."
+      ],
+      [
+       "4",
+       "SCv2 case > Notes",
+       "Add a note with the result.",
+       "The technician sees it at the first-bill check (T29)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-53",
+     "caption": "Resolve Implausible Meter Readings - F2185 - SAP_BR_METERDATA_SPEC_ISU - R-NSV-07",
+     "path": "F2185 - SAP_BR_METERDATA_SPEC_ISU (FU p.4-6)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-59",
+     "caption": "Periodic Meter Reading Overview - F2786 - SAP_BR_METERDATA_SPEC_ISU - R-NSV-07",
+     "path": "F2786 - SAP_BR_METERDATA_SPEC_ISU (FU p.12-13)"
+    }
+   ]
+  },
+  {
+   "h": "14. Task: remove the AMI endpoint after a sever",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-07 Metering & AMI"
+      ],
+      [
+       "Trigger",
+       "The sever is done (Distribution Administration reply on the case, chapter 10). The design names no autoflow for this step; the technician tells you by e-mail from the case [propose] [confirm trigger and owner, 10.09]."
+      ],
+      [
+       "Design step",
+       "4.3.3 unit 100"
+      ],
+      [
+       "SOP sub-process",
+       "D Demo disconnect"
+      ],
+      [
+       "System",
+       "AMI head-end; SCv2 (note)"
+      ],
+      [
+       "Result",
+       "AMI endpoint removed; note on the case."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail",
+       "Read the e-mail: case ID, premise, removed meter number, sever date.",
+       "-"
+      ],
+      [
+       "2",
+       "AMI head-end",
+       "Remove or deactivate the endpoint of the removed meter as in BPD-06.",
+       "No more reads expected from the premise."
+      ],
+      [
+       "3",
+       "SCv2 case > Notes",
+       "Add the note 'AMI endpoint removed <date> - meter <number>'.",
+       "The technician completes the case after the certification e-mail."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The device removal and the installation and premise status in S/4 belong to the S/4 back office, not to Metering & AMI (4.3.3 unit 100) [confirm 10.09]."
+    }
+   ]
+  },
+  {
+   "h": "15. Task: pass a flow test request to New Services",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-08 Strategic Governance Senior Engineer"
+      ],
+      [
+       "Trigger",
+       "A requestor asks you for a hydrant field (flow) test (SOP p.83)."
+      ],
+      [
+       "Design step",
+       "4.3.4 units 10-20; T01"
+      ],
+      [
+       "SOP sub-process",
+       "E Hydrant field (flow) test"
+      ],
+      [
+       "System",
+       "E-mail to the New Services mailbox"
+      ],
+      [
+       "Result",
+       "A ZNSV case MF_NSV_FLOWTEST with you as internal contact."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail",
+       "Send one e-mail per request to the New Services mailbox. Subject: 'Flow test request - <hydrant or site address>'.",
+       "The e-mail channel creates a ZNSV case (IF-NSV-14)."
+      ],
+      [
+       "2",
+       "E-mail body",
+       "Give: requestor company and contact role, billing address, site or hydrant location, purpose of the test, wanted date, any agreed fee note. No card data and no tax IDs in the e-mail.",
+       "The technician has what is needed for the requestor and the miscellaneous contract account (4.3.4 unit 30)."
+      ],
+      [
+       "3",
+       "- (wait)",
+       "The technician sets category MF_NSV_FLOWTEST, adds you as internal contact, posts the flow test fee [confirm amount, OD-NSV-24] and sends 'NSV - Payment link' to the requestor.",
+       "You may get no acknowledgement e-mail: AF-NSV-01 sends it only to a known account (AL-NSV-02)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Do not test yet",
+     "lines": [
+      "Do not schedule or do the test before you get 'NSV - Flow test fee paid' (chapter 16)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "16. Task: do the flow test after payment and confirm",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-08 Strategic Governance Senior Engineer"
+      ],
+      [
+       "Trigger",
+       "E-mail 'NSV - Flow test fee paid' from AF-NSV-06 (AL-NSV-12) when the case stage is PAD 'Paid'. It holds the case ID, the requestor and the paid date. In-app notice instead, if NNWW decides [confirm]."
+      ],
+      [
+       "Design step",
+       "4.3.4 units 60-80"
+      ],
+      [
+       "SOP sub-process",
+       "E Hydrant field (flow) test (SOP p.82)"
+      ],
+      [
+       "System",
+       "E-mail; field test (outside SCv2)"
+      ],
+      [
+       "Result",
+       "Test done; your reply on the case; technician completes the case."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail",
+       "Open 'NSV - Flow test fee paid'. Note the case ID and the requestor.",
+       "The fee is paid. You can schedule."
+      ],
+      [
+       "2",
+       "Phone / e-mail",
+       "Agree the test date with the requestor.",
+       "-"
+      ],
+      [
+       "3",
+       "Field",
+       "Do the flow test as Strategic Governance procedure.",
+       "Test result."
+      ],
+      [
+       "4",
+       "E-mail",
+       "Reply to 'NSV - Flow test fee paid' (keep the subject): 'Flow test done on <date>.' Attach the result summary if NNWW wants it on the case [confirm].",
+       "The reply attaches to the case."
+      ],
+      [
+       "5",
+       "- (technician)",
+       "The technician completes the case (stage DON). A D3 result letter is sent only if NNWW requires it.",
+       "Case completed."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "No e-mail after the requestor paid",
+     "lines": [
+      "If the requestor says they paid and you got nothing: AF-NSV-06 may have failed (E12), or you are not a contact on the account (design 4.3.4 exception). Ask the technician. The technician checks Contract Account Financials and sends the template by hand."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "17. Task: look up a New Services case in SCv2",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Who",
+       "R-NSV-06, R-NSV-07, R-NSV-08"
+      ],
+      [
+       "Trigger",
+       "You need the context of a work order, a meter or a flow test."
+      ],
+      [
+       "Design step",
+       "Any; read only"
+      ],
+      [
+       "System",
+       "SCv2 agent desktop with Z_NSV_FIELD_READ [propose]"
+      ],
+      [
+       "Result",
+       "You know the stage, the scope and the history of the request."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 > Cases",
+       "Search by case ID (from the work order or the e-mail subject). Search by extension fields such as 'Cityworks work order' or 'Premise' only if the tenant offers the filter [confirm].",
+       "Case list."
+      ],
+      [
+       "2",
+       "Case detail > header",
+       "Read category, status and the field **New service stage** (table 17.1).",
+       "-"
+      ],
+      [
+       "3",
+       "Case detail > fields",
+       "Read Premise, S/4 order number, S/4 order status, Cityworks work order, Tap number, Device location, Meter size requested, Meter / device number, Installation date, Site plan required, Easement required.",
+       "-"
+      ],
+      [
+       "4",
+       "Case detail > timeline",
+       "Read e-mails, replies, notes, D5 / SC-I11 updates and approvals.",
+       "You see who did what and when (SS-NSV-35)."
+      ],
+      [
+       "5",
+       "Case detail > attachments",
+       "Open the signed fee sheet (ZFEE), site plan or permit (ZPLN), demolition application (ZDMO) [propose types].",
+       "-"
+      ],
+      [
+       "6",
+       "Premise (optional)",
+       "From the case open the premise. Work Orders tab shows orders only if the NSI order is in scope of the BAdI (OD-NSV-21).",
+       "SS-NSV-34."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-34",
+     "caption": "Premise workspace: service orders card and work orders tab - Agent: premise - R-NSV-06",
+     "path": "Agent: premise (SG p.163-164; SG2026 p.526)"
+    },
+    {
+     "t": "h2",
+     "text": "17.1 Stage values you will see"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Code",
+      "Stage",
+      "Status",
+      "Meaning for you"
+     ],
+     "rows": [
+      [
+       "RCV / RES",
+       "Received / Researching",
+       "01 / 02",
+       "New request. Nothing for you yet."
+      ],
+      [
+       "FSN / FAC",
+       "Fee sent / Fee accepted",
+       "04 / 02",
+       "Fee not paid. No field work."
+      ],
+      [
+       "AWP",
+       "Awaiting payment",
+       "04 Customer Action",
+       "Not paid. A work order at this stage is E8 (chapter 11)."
+      ],
+      [
+       "PAD",
+       "Paid",
+       "Pending Back Office (design Z1, tenant Y1 [confirm])",
+       "Order release or sever request comes next. Flow test may go ahead."
+      ],
+      [
+       "CON",
+       "In construction",
+       "Field Order Created (Z2 / Y2 [confirm])",
+       "Your work order is live. For DEMO: the sever request was sent."
+      ],
+      [
+       "INS",
+       "Installed - ready for move-in",
+       "Field Work Completed (Z5)",
+       "Closure reached the case. Metering programs the meter."
+      ],
+      [
+       "WCP",
+       "Work completed",
+       "Field Work Completed (Z5)",
+       "ADJ or DEMO work reported done."
+      ],
+      [
+       "DON",
+       "Moved in / Certified / Completed",
+       "05 Completed",
+       "Request finished."
+      ],
+      [
+       "CAN",
+       "Cancelled",
+       "Z8 Cancelled",
+       "Stop. Ask the technician about open work orders."
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.6,
+      1.9,
+      2.7
+     ]
+    }
+   ]
+  },
+  {
+   "h": "18. Alerts and notifications you receive",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You do not receive the customer e-mails (fee sheet, payment link, reminders, service active) or the New Services team notices (AL-NSV-01, -09, -14). You can read them in the case timeline."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "What you see",
+      "Channel",
+      "Who",
+      "Meaning",
+      "What to do",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "AL-NSV-13",
+       "E-mail 'NSV - Demo sever request' (premise, case ID, demolition date)",
+       "E-mail (sent by the technician from the case)",
+       "R-NSV-06 Distribution Administration",
+       "Demo fee is paid (stage PAD; CON once the request is sent). Sever can be planned.",
+       "Create the sever work order; reply on the same thread.",
+       "10"
+      ],
+      [
+       "AL-NSV-15",
+       "E-mail 'NSV - Meter programming' (premise, device, installation date)",
+       "E-mail by AF-NSV-04; in-app if chosen (OD-NSV-19)",
+       "R-NSV-07",
+       "Installation reached the case (stage INS).",
+       "Program the meter; step 17 or note.",
+       "12"
+      ],
+      [
+       "AL-NSV-12",
+       "E-mail 'NSV - Flow test fee paid' (case ID, requestor, paid date)",
+       "E-mail by AF-NSV-06; in-app if chosen [confirm]",
+       "R-NSV-08",
+       "Flow test fee is paid.",
+       "Schedule and do the test; reply.",
+       "16"
+      ],
+      [
+       "(case e-mail, no AL ID)",
+       "Forwarded coordination meeting request",
+       "E-mail from the case",
+       "R-NSV-06 Distribution Services",
+       "Requestor wants the meeting (T26).",
+       "Book or attend; reply on the thread.",
+       "6"
+      ],
+      [
+       "(work order)",
+       "New Cityworks work order with case ID",
+       "Cityworks work list (#27)",
+       "R-NSV-06 Distribution Services",
+       "Order released after payment (T13).",
+       "Check and schedule.",
+       "5"
+      ],
+      [
+       "(Supervisor e-mail)",
+       "Request to hold a work order",
+       "E-mail",
+       "R-NSV-06",
+       "Released without Paid (E8, AL-NSV-25 found it).",
+       "Hold; release only after Paid or AP-NSV-02.",
+       "11"
+      ],
+      [
+       "AL-NSV-22",
+       "Integration support asks for a check",
+       "Integration alert (to R-NSV-12, not to you)",
+       "R-NSV-06 (on request)",
+       "#27, #18 or D5 failed (E9, E10).",
+       "Check in Cityworks or S/4; do not create duplicates.",
+       "8, 11"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.8,
+      1.5,
+      1.3,
+      1.6,
+      1.8,
+      0.6
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "18.1 What your actions fire"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Your action",
+      "What fires",
+      "Who gets it",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Close the NSI / SDF / SPDE work order in Cityworks",
+       "#18 posting; D5 or SC-I11 [propose] sets stage INS; AF-NSV-04: AL-NSV-14 'Move-in due' (in-app) and AL-NSV-15 'NSV - Meter programming' (e-mail)",
+       "S/4; New Services role; Metering & AMI",
+       "T15-T18"
+      ],
+      [
+       "Close the ADJ work order",
+       "#18 if the order came from S/4; D5 sets stage WCP if the work order carries the case ID",
+       "Technician",
+       "4.3.2 unit 90"
+      ],
+      [
+       "Reply to the sever request",
+       "Reply in the case timeline; technician sets WCP and sends 'NSV - Demolition certification'",
+       "Technician; requestor",
+       "4.3.3 units 90-110"
+      ],
+      [
+       "Complete step 17 'Meter programmed'",
+       "Nothing automatic; the case shows the meter status",
+       "Technician",
+       "T28"
+      ],
+      [
+       "Reply 'Flow test done'",
+       "Reply in the case timeline; technician completes the case",
+       "Technician",
+       "4.3.4 units 70-80"
+      ]
+     ],
+     "widths": [
+      2.4,
+      3.9,
+      1.8,
+      1.4
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "19. Approvals: your part",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You give no approval in New Services. You request none. Three approvals change what you may do:"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Approval",
+      "What is approved",
+      "Approvers",
+      "What it means for you"
+     ],
+     "rows": [
+      [
+       "AP-NSV-02",
+       "Release before full payment (for example an agreed payment plan or a public project)",
+       "New Services Supervisor and WW Accounting; All Approvals Required",
+       "A work order may reach Cityworks while the case is not Paid. Work it only if the approval shows 'Approved' on the case timeline or the Supervisor confirms. Otherwise E8 (chapter 11)."
+      ],
+      [
+       "AP-NSV-05",
+       "Demo exception: sever before the account is closed or with an open owner allocation [propose]",
+       "Supervisor and Customer Service supervisor [confirm, OD-NSV-26]",
+       "Sever with an open ZMOV sub-case only when AP-NSV-05 is approved (chapter 10, step 2)."
+      ],
+      [
+       "AP-NSV-01",
+       "Fee deviation, for example a revised fee after a field condition (E15)",
+       "Supervisor; WW Accounting above the threshold [confirm, OD-NSV-02]",
+       "You report the condition (chapter 9.1) and wait until the revised fee is paid."
+      ]
+     ],
+     "widths": [
+      0.9,
+      2.0,
+      1.7,
+      2.4
+     ]
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "You can see an approval and its result in the case timeline. Approval notifications go to the approvers, not to you (SG p.190-191).",
+      "Never start unpaid work because a requestor says 'it is approved'. Check the case or ask the Supervisor."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "20. Common errors and fixes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Problem",
+      "Likely cause",
+      "Fix",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Work order has no case ID",
+       "#27 mapping gap or the order was created by hand",
+       "Do not add a guessed ID. Tell the technician; the technician links the case and enters the number (step 16). Closure must then be set by the technician from S4-NSV-03.",
+       "E11; R1"
+      ],
+      [
+       "Released order not in Cityworks",
+       "#27 error or run cycle not reached",
+       "Wait one run cycle [confirm]; then tell integration support. Never create it by hand.",
+       "E9; AL-NSV-22"
+      ],
+      [
+       "Work order arrives but case is not Paid",
+       "Released before payment",
+       "Do not start. Tell the Supervisor; hold the work order.",
+       "E8"
+      ],
+      [
+       "Case did not go to Installed after closure",
+       "D5 / SC-I11 failure, no case ID, or #18 failure",
+       "Check the posting (chapter 8). Tell the technician; the technician sets INS by hand.",
+       "E10, E11"
+      ],
+      [
+       "Device not found in Enterprise Search",
+       "#18 not posted yet; device search shows installed devices only (FU p.32-33)",
+       "Check again after the #18 run; else chapter 8.",
+       "E10"
+      ],
+      [
+       "Meter group got no 'NSV - Meter programming'",
+       "Autoflow failed or mailbox not a contact",
+       "Technician sends it by hand; SCv2 administrator checks Rule Logs.",
+       "E12; OD-NSV-19"
+      ],
+      [
+       "Engineer got no 'NSV - Flow test fee paid'",
+       "Autoflow failed or engineer not a contact",
+       "Ask the technician; template by hand; add the engineer as contact.",
+       "E12; 4.3.4"
+      ],
+      [
+       "Reply did not appear on the case",
+       "Subject changed or new e-mail without case ID",
+       "Reply on the original thread, or e-mail the New Services mailbox with the case ID in the subject.",
+       "[confirm threading]"
+      ],
+      [
+       "Field work differs from the fee sheet",
+       "Site condition",
+       "Stop; report; wait for the revised fee to be paid.",
+       "E15"
+      ],
+      [
+       "Sever request but account still open",
+       "ZMOV sub-case not finished",
+       "Do not sever unless AP-NSV-05 is approved. Reply to the technician.",
+       "4.3.3; AP-NSV-05"
+      ],
+      [
+       "Cannot complete step 17",
+       "Z_NSV_FIELD_READ is read only for steps",
+       "Add a note instead; report the access gap.",
+       "[confirm] DOC-NSV-15"
+      ],
+      [
+       "Install read rejected",
+       "Read not plausible",
+       "F2185 (if mapped) or billing back office; compare with the Cityworks reading.",
+       "E6; FU p.4-6"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.9,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "h": "21. Quick reference",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Task",
+      "Role",
+      "Trigger",
+      "System / app",
+      "Design step",
+      "Alert / approval",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "Prepare a released work order",
+       "R-NSV-06",
+       "Work order from #27",
+       "Cityworks; SCv2 read",
+       "T13",
+       "-",
+       "5"
+      ],
+      [
+       "Coordination meeting",
+       "R-NSV-06",
+       "Forward from the case",
+       "E-mail; Cityworks",
+       "T26",
+       "-",
+       "6"
+      ],
+      [
+       "Execute and close the work order",
+       "R-NSV-06",
+       "Work done",
+       "Cityworks",
+       "T15-T18",
+       "Fires AL-NSV-14, -15",
+       "7"
+      ],
+      [
+       "Check the S/4 posting",
+       "R-NSV-06",
+       "Error or sample",
+       "IW33; Enterprise Search; EC20 / IE03",
+       "E10; T16",
+       "AL-NSV-22 (support)",
+       "8"
+      ],
+      [
+       "Field condition differs",
+       "R-NSV-06",
+       "Site",
+       "E-mail; Cityworks hold",
+       "E15",
+       "AP-NSV-01 (others)",
+       "9.1"
+      ],
+      [
+       "Service adjustment",
+       "R-NSV-06",
+       "ADJ work order",
+       "Cityworks; e-mail",
+       "4.3.2 unit 90",
+       "-",
+       "9.2"
+      ],
+      [
+       "Demolition sever",
+       "R-NSV-06 (Distribution Administration)",
+       "'NSV - Demo sever request'",
+       "E-mail; Cityworks",
+       "4.3.3 units 80-90",
+       "AL-NSV-13; AP-NSV-05",
+       "10"
+      ],
+      [
+       "Hold / cancelled / missing work order",
+       "R-NSV-06",
+       "Supervisor; technician",
+       "Cityworks",
+       "E8, E9, E17",
+       "AP-NSV-02; AL-NSV-25",
+       "11"
+      ],
+      [
+       "Program the meter",
+       "R-NSV-07",
+       "'NSV - Meter programming'",
+       "Enterprise Search / IQ03; AMI; SCv2 step 17",
+       "T18, T28",
+       "AL-NSV-15",
+       "12"
+      ],
+      [
+       "Implausible read; reading orders",
+       "R-NSV-07",
+       "Validation error",
+       "F2185, F2786",
+       "T19, T29",
+       "-",
+       "13"
+      ],
+      [
+       "Remove AMI endpoint",
+       "R-NSV-07",
+       "Sever done",
+       "AMI; SCv2 note",
+       "4.3.3 unit 100",
+       "-",
+       "14"
+      ],
+      [
+       "Pass a flow test request",
+       "R-NSV-08",
+       "Requestor asks",
+       "E-mail",
+       "4.3.4 units 10-20",
+       "-",
+       "15"
+      ],
+      [
+       "Flow test after payment",
+       "R-NSV-08",
+       "'NSV - Flow test fee paid'",
+       "E-mail; field",
+       "4.3.4 units 60-80",
+       "AL-NSV-12",
+       "16"
+      ],
+      [
+       "Look up a case",
+       "All",
+       "Any",
+       "SCv2 read",
+       "-",
+       "-",
+       "17"
+      ]
+     ],
+     "widths": [
+      2.1,
+      1.4,
+      1.5,
+      1.8,
+      1.1,
+      1.0,
+      0.6
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "22. Glossary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Term",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "AMI",
+       "Advanced Metering Infrastructure. The head-end system where Metering & AMI programs meter endpoints."
+      ],
+      [
+       "Autoflow (AF-NSV)",
+       "SCv2 rule that sends an e-mail or an in-app notice when a case is created or changed (SG p.193-198)."
+      ],
+      [
+       "Case ID",
+       "Number of the ZNSV case in SCv2. It is written on the S/4 order and the Cityworks work order."
+      ],
+      [
+       "Cityworks",
+       "Work order system used by Distribution for NSI, adjustment and sever work."
+      ],
+      [
+       "Coordination meeting",
+       "Site meeting with the requestor before installation (T26)."
+      ],
+      [
+       "D5",
+       "Integration flow that writes the Cityworks work order number and the closure to the case (IF-NSV-06)."
+      ],
+      [
+       "End Customer",
+       "Future account holder of the new service. Moved in by the technician (T19)."
+      ],
+      [
+       "Enterprise Search",
+       "S/4 Fiori launchpad search with models for premise, installation, device and contract (FU p.28-36)."
+      ],
+      [
+       "Interface #18",
+       "Cityworks to S/4: device installation, installation reading and tap data at closure (IF-NSV-12)."
+      ],
+      [
+       "Interface #27",
+       "S/4 to Cityworks: released NSI orders become Cityworks work orders with the case ID (IF-NSV-11)."
+      ],
+      [
+       "NSI order",
+       "S/4 PM order for the new service, created unreleased by the New Service function and released after payment."
+      ],
+      [
+       "Pick ticket",
+       "Warehouse pick list number for the parts used, written in the work order comments."
+      ],
+      [
+       "SC-I11",
+       "Proposed flow that sets stage Installed on the S/4 event 'Utilities Installation - DeviceInstalled' (EV p.7) [propose]."
+      ],
+      [
+       "SDF",
+       "System Development Fee. Variant B: meter set on a lot where the service line exists."
+      ],
+      [
+       "SPDE",
+       "2-inch fire sprinkler service with detector check. Variant I."
+      ],
+      [
+       "Stage",
+       "Case field 'New service stage'. Its codes (RCV ... CAN) drive the autoflows."
+      ],
+      [
+       "Step 17",
+       "To-Do step 'Meter programmed' in phase Move-in of the ZNSV case. Not mandatory."
+      ],
+      [
+       "TECO",
+       "Technically completed: S/4 order status after the field work is posted [confirm display code]."
+      ],
+      [
+       "ZMOV",
+       "Move sub-case worked by Customer Service, for example to close the account before a sever."
+      ],
+      [
+       "ZNSV",
+       "SCv2 case type 'New service'. One case per request."
+      ]
+     ],
+     "widths": [
+      1.9,
+      5.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "23. Open points for this role",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Open point",
+      "Owner",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Scope of Z_NSV_FIELD_READ: write notes; complete step 17 for Metering & AMI.",
+       "SCv2 lead; security lead",
+       "D.1; DOC-NSV-15 [confirm]"
+      ],
+      [
+       "2",
+       "S/4 display access for Distribution (IW33, EC20, IE03) although design D.1 lists none.",
+       "S/4 programme security",
+       "OD-NSV-29"
+      ],
+      [
+       "3",
+       "Meter group notice: contact e-mail or in-app role; still needed with #20?",
+       "Metering & AMI",
+       "OD-NSV-19"
+      ],
+      [
+       "4",
+       "Map SAP_BR_METERDATA_SPEC_ISU (F2185, F2786) to Metering & AMI, or leave to billing back office.",
+       "S/4 programme; Metering & AMI",
+       "D.1; FU p.2"
+      ],
+      [
+       "5",
+       "Who books the coordination meeting.",
+       "Distribution; New Services Supervisor",
+       "T26"
+      ],
+      [
+       "6",
+       "Cityworks field for the case ID and the #18 field list (meter, reading, tap).",
+       "S/4 programme; Cityworks owner",
+       "IN-06; R1"
+      ],
+      [
+       "7",
+       "#27 run frequency and whether release triggers it at once.",
+       "S/4 programme",
+       "OD-NSV-20; Q16"
+      ],
+      [
+       "8",
+       "D5 agreed; without D5 the technician sets stages from S4-NSV-03 and your replies.",
+       "Steering",
+       "OD-NSV-17"
+      ],
+      [
+       "9",
+       "Who sets TECO on the NSI order (#18 or technician).",
+       "S/4 programme",
+       "OD-NSV-30"
+      ],
+      [
+       "10",
+       "Cityworks hold and cancel status for E8 and cancelled cases.",
+       "Distribution; Cityworks owner",
+       "E8; E17"
+      ],
+      [
+       "11",
+       "Sever before account close: approver on the Customer Service side.",
+       "Customer Service",
+       "OD-NSV-26; 10.08"
+      ],
+      [
+       "12",
+       "Owner and trigger of device removal and AMI endpoint removal after a sever.",
+       "S/4 back office; Metering & AMI",
+       "10.09"
+      ],
+      [
+       "13",
+       "Service level for the Distribution Administration reply to a sever request.",
+       "New Services Supervisor",
+       "4.3.3"
+      ],
+      [
+       "14",
+       "Engineer as master-data contact or in-app recipient for AF-NSV-06.",
+       "SCv2 lead",
+       "4.3.4 exception"
+      ],
+      [
+       "15",
+       "Reply threading: does a reply to a case e-mail always attach to the case.",
+       "SCv2 lead (tenant check)",
+       "T05, T26"
+      ],
+      [
+       "16",
+       "Adjustment order path through #27.",
+       "S/4 programme",
+       "10.10"
+      ],
+      [
+       "17",
+       "Sample size for the weekly closure check.",
+       "Distribution supervisor",
+       "4.3.7 unit 30"
+      ],
+      [
+       "18",
+       "Cityworks and AMI screens have no SS-NSV ID. Add them to design Appendix C with the next free number if NNWW wants them in this manual.",
+       "Pack lead",
+       "Appendix C [propose]"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.6,
+      1.9,
+      1.2
+     ]
+    }
+   ]
+  }
+ ]
+}

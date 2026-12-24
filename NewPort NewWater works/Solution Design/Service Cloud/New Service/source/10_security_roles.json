@@ -1,0 +1,4584 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.0.docx",
+ "title": "New Services - Security Roles and Authorisations",
+ "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - roles, data restrictions, technical users and segregation of duties for New Services (BPD-10)",
+ "header": "NNWW  |  SCv2 New Services Security Roles and Authorisations",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "This document gives the security design of the New Services process. It covers SCv2 business roles and restriction rules per NNWW role (R-NSV), and the S/4 Fiori launchpad and back-end roles for the apps of the master design Appendix B. It also covers the integration and technical users, segregation of duties, a role-to-user mapping template and the security test checklist.",
+  "It uses only roles, never personal names. Test users are fictitious (TEST_...). SAP capability claims cite SAP material (SG, SG2026, FU, EV, API); all other points are NNWW design and are marked [propose] or [confirm]."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version: SCv2 business roles and services per R-NSV role, ZNSV access matrix, approver set-up, team and jurisdiction restrictions, S/4 launchpad and back-end roles, technical users TU-NSV-01 to -14, SoD rules SOD-NSV-01 to -12, mapping template, security checks SEC-NSV-01 to -31."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this document",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This document sets the security design for New Services (BPD-10). It says who may do what in SAP Service Cloud Version 2 (SCv2), in the SAP S/4HANA Utilities Fiori launchpad and in the S/4 back end. It also names the technical users of the interfaces and the duties that must stay apart. It is DOC-NSV-15 of the New Services pack. All IDs come from the master design, NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx (DOC-NSV-01), Appendix D."
+    },
+    {
+     "t": "p",
+     "text": "Marks: **[propose]** = our design proposal. **[confirm]** = needs a check with NNWW, the S/4 programme, the tenant or SAP. SG p.N = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05. SG2026 p.N = the same guide, edition 2026-11-25 (current). FU p.N = SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01). EV p.N = SAP Help 'Business Events for Utilities'. API p.N = SAP Help 'APIs for Providing Utilities Customer Data to Other Systems'. SD = NNWW Solution Design v2.4 (an NNWW design, not an SAP fact)."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Scope"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "In scope",
+      "Out of scope"
+     ],
+     "rows": [
+      [
+       "SCv2 business roles, page layouts, restriction rules and approver set-up for case type ZNSV, catalog NNWW_MF (MF_NSV_*), approvals AP-NSV-01 to -05, autoflows AF-NSV-01 to -13, mashups MSH-NSV-01 to -07, Library and e-mail templates",
+       "Roles of other case types (ZMTR, ZFLD, ZINC, ZADJ) except where New Services users also hold them"
+      ],
+      [
+       "S/4 Fiori launchpad roles, business and technical catalogs for the apps of design Appendix B; back-end authorisations for the NSI order, FI-CA fee and payment work, technical master data and move-in",
+       "Authorisation object values (they are built by S/4 programme security from this document)"
+      ],
+      [
+       "Technical users and authentication for IF-NSV-01 to -16 where SCv2 or Integration Suite is an end point",
+       "Cityworks, MiPortal, payment processor and GIS internal user administration (owned by Distribution, Avertra, Finance, GIS)"
+      ],
+      [
+       "Segregation of duties (SoD) rules, the role-to-user mapping template and the security test checklist",
+       "User names: this document names roles only. User lists live in the NNWW access tool"
+      ]
+     ],
+     "widths": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Security principles for New Services"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Principle",
+      "How this design applies it",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Least privilege",
+       "Each R-NSV role gets only the business services, apps, tiles and back-end activities its tasks in the user manual need. Read-only roles have no write access on ZNSV.",
+       "SD §9; SG p.62-63"
+      ],
+      [
+       "2",
+       "Roles, not people",
+       "Business roles are assigned to business users linked to employees with a unique e-mail (SG p.62). No shared or generic dialog users.",
+       "SG p.62; SG2026 p.274"
+      ],
+      [
+       "3",
+       "Separate SCv2 and S/4 assignments",
+       "An SCv2 business role and an S/4 launchpad role are two separate assignments; both are needed for most New Services jobs.",
+       "FU p.3; DOC-NSV-06 ch. 3"
+      ],
+      [
+       "4",
+       "More permissive wins",
+       "If one role blocks write access and another allows it, the more permissive role wins (SG p.63). Every combined assignment is checked against the SoD matrix (7.2).",
+       "SG p.63; SG2026 p.273"
+      ],
+      [
+       "5",
+       "No principal propagation",
+       "SCv2 changes in S/4 post under the technical user; the agent is recorded in ISU_C4C_V2_AUDIT / view ISU_C4C_V2_ADT_V (SG2026 p.630). So the SCv2 role is the control for add-on actions (Manual Posting, move-in, contract account).",
+       "SG2026 p.630; SD §9"
+      ],
+      [
+       "6",
+       "Exceptions need a second person",
+       "Fee deviations, release before payment, refunds, validity and demo exceptions go through AP-NSV-01 to -05 with Automatic Approval Off (SG p.192).",
+       "Design 5.6"
+      ],
+      [
+       "7",
+       "System users are not people",
+       "Technical users have no UI access (SG2026 p.267), use certificates or OAuth client credentials, and serve one communication scenario only (SG2026 p.1016).",
+       "SG2026 p.266-268, p.1016"
+      ]
+     ],
+     "widths": [
+      0.3,
+      1.4,
+      4.2,
+      1.1
+     ],
+     "ref_col": 3
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "What it adds to this document"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "End-to-End Solution Design v1.0",
+       "Role IDs R-NSV-01 to -14 (D.1), apps (Appendix B), interfaces (D.2), section 5.12 Roles and access"
+      ],
+      [
+       "DOC-NSV-03",
+       "Test Scripts v1.0",
+       "TS-NSV-34 authorisation negative tests; test users TD-USR-01 to -16"
+      ],
+      [
+       "DOC-NSV-06 to -11",
+       "User manuals per role",
+       "Chapter 3 'System access' and the access check of each role"
+      ],
+      [
+       "DOC-NSV-14",
+       "GoLive and Hypercare Plan",
+       "Access go-live checks and hypercare user support"
+      ],
+      [
+       "DOC-NSV-16",
+       "Interface Specifications",
+       "Message content of IF-NSV-01 to -16; this document gives the users and authentication"
+      ],
+      [
+       "DOC-NSV-21",
+       "UAT sign-off",
+       "Security checks SEC-NSV-01 to -31 are part of the UAT exit criteria [propose]"
+      ]
+     ],
+     "widths": [
+      1.2,
+      2.2,
+      3.6
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "New local labels in this document [propose]",
+     "lines": [
+      "SOD-NSV-01 to -12: segregation of duties rules (chapter 7).",
+      "TU-NSV-01 to -14: technical users and connections (chapter 6).",
+      "SEC-NSV-01 to -31: security test checks (chapter 9).",
+      "Z_NSV_S4_DISPLAY and Z_NSV_S4_ACCOUNTING: two new S/4 launchpad role names next to Z_NSV_S4_ADMIN_TECH and Z_NSV_S4_ENGINEER of design D.1 (OD-NSV-29).",
+      "OD-NSV-38 (self-approval and Manager of processor) and OD-NSV-39 (jurisdiction option A): two new open decisions, next free numbers after those proposed by other pack documents.",
+      "SS-NSV-70 to -72: three new screenshot placeholders. Other pack documents also add SS-NSV numbers; the design owner reconciles Appendix C.",
+      "These are local labels of the pack, not register IDs (design Appendix D)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Role model",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Fourteen roles take part in New Services (design D.1). Ten are people, one is the external requestor and three are administrators or technical users. The table gives the target assignment in each system. Chapters 3 to 6 give the detail."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "NNWW role",
+      "SCv2 business role",
+      "S/4 launchpad role(s)",
+      "Other systems",
+      "User manual"
+     ],
+     "rows": [
+      [
+       "R-NSV-01",
+       "New Services Administrative Technician",
+       "Z_NEW_SERVICE (BPD-10); page layout based on PL_SPECIALIST with CA Financials",
+       "Z_NSV_S4_ADMIN_TECH [propose]; read of F3133, F3134 [confirm]; F7256 catalog [confirm]",
+       "-",
+       "DOC-NSV-06"
+      ],
+      [
+       "R-NSV-02",
+       "New Services Engineering Specialist",
+       "Z_NEW_SERVICE; research page layout [propose]; Manual Posting not used [propose]",
+       "Z_NSV_S4_ENGINEER [propose]",
+       "GIS, property records, AME (read)",
+       "DOC-NSV-07"
+      ],
+      [
+       "R-NSV-03",
+       "Customer Service Agent",
+       "Z_CSR (BPD-10 'Restricted Access to the Data') [confirm existing id] plus ZNSV read, notes, ZMOV process",
+       "Cash desk / check lot role [confirm id]; Z_NSV_S4_DISPLAY [propose]",
+       "-",
+       "DOC-NSV-08"
+      ],
+      [
+       "R-NSV-04",
+       "Accounting (FI-CA) Specialist",
+       "Z_NSV_ACCOUNTING [propose]: ZNSV read, approvals, notes",
+       "Z_NSV_S4_ACCOUNTING [propose] from SAP FI-CA template roles (FU p.2) [confirm ids]",
+       "Payment processor portal (read) [confirm]",
+       "DOC-NSV-09"
+      ],
+      [
+       "R-NSV-05",
+       "New Services Supervisor / Approver",
+       "Z_NSV_SUPERVISOR [propose]: Z_NEW_SERVICE without Manual Posting [propose], plus approvals; manager of the service unit",
+       "Z_NSV_S4_DISPLAY [propose]; F7255 read [confirm]",
+       "-",
+       "DOC-NSV-10"
+      ],
+      [
+       "R-NSV-06",
+       "Field / Distribution Operations",
+       "Z_NSV_FIELD_READ [propose]",
+       "None for New Services; display for error checks (IW33, IE03) only if agreed [confirm]",
+       "Cityworks (existing roles)",
+       "DOC-NSV-11"
+      ],
+      [
+       "R-NSV-07",
+       "Metering & AMI (meter group)",
+       "Z_NSV_FIELD_READ [propose]; step 17 write [confirm]",
+       "NNWW copy of SAP_BR_METERDATA_SPEC_ISU if mapped (FU p.2) [confirm]",
+       "AMI head-end (existing roles)",
+       "DOC-NSV-11"
+      ],
+      [
+       "R-NSV-08",
+       "Strategic Governance Senior Engineer",
+       "Z_NSV_FIELD_READ [propose]; contact for AF-NSV-06",
+       "None",
+       "-",
+       "DOC-NSV-11"
+      ],
+      [
+       "R-NSV-09",
+       "Billing back office",
+       "Z_BILLING (BPD-10 'Restricted Access to the Data') [confirm] plus ZNSV read [propose]",
+       "NNWW copies of SAP_BR_BILLING_SPECIALIST_ISU and SAP_BR_OPERATIONS_SPEC_ISU (FU p.2)",
+       "-",
+       "Training Guide DOC-NSV-04"
+      ],
+      [
+       "R-NSV-10",
+       "Requestor (external)",
+       "None: account or contact only",
+       "None",
+       "MiPortal user (Avertra); only own requests",
+       "-"
+      ],
+      [
+       "R-NSV-11",
+       "SCv2 administrator",
+       "NNWW SCv2 administrator role, Admin switch on (SG p.62) [confirm id]",
+       "None",
+       "-",
+       "This document; design ch. 5"
+      ],
+      [
+       "R-NSV-12",
+       "Integration support",
+       "Integration role (SG2026 p.1011; see 6.4) [confirm id]",
+       "S/4 interface monitoring role [confirm]",
+       "Integration Suite monitoring role [confirm]",
+       "DOC-NSV-14, -16"
+      ],
+      [
+       "R-NSV-13",
+       "Technical user SCv2 - S/4",
+       "Inbound communication user (SG2026 p.1015-1016)",
+       "S/4 technical user for isu_c4c_v2_* web services [confirm]",
+       "Integration Suite credentials",
+       "Chapter 6"
+      ],
+      [
+       "R-NSV-14",
+       "Technical user Integration Suite (case API, events)",
+       "API user, technical role (SG2026 p.267-268) [confirm]",
+       "Event enablement technical user [confirm]",
+       "Event Mesh service key (if used) [confirm]",
+       "Chapter 6"
+      ]
+     ],
+     "widths": [
+      0.7,
+      1.4,
+      2.3,
+      2.3,
+      1.5,
+      1.3
+     ],
+     "landscape": true,
+     "ref_col": 5
+    },
+    {
+     "t": "h2",
+     "text": "2.1 How SCv2 authorisation works"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Element",
+      "What SAP describes",
+      "New Services use",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Business role",
+       "Set of business services and apps; status In Preparation, Active or Obsolete; Admin switch for administrator roles. Apps of the services form the left navigation.",
+       "One role per R-NSV job (3.1).",
+       "SG p.62-63; SG2026 p.272-273"
+      ],
+      [
+       "Business service",
+       "All services have unrestricted read and write by default. Some allow Read / Write Restricted with a restriction rule. Mandatory services (Search, Recent Items, Language) cannot be removed.",
+       "Matrix 3.2.",
+       "SG p.63; SG2026 p.275"
+      ],
+      [
+       "Restriction rule",
+       "Types EMPLOYEE (Myself, Employees Reporting to Me, Specific Employees), ORGANIZATIONAL UNIT (My Service Organization, My Sales Organization, My Organizational Unit, Specific Organizational Unit), TERRITORY (My Territory Hierarchy), SALES AREA (My Sales Data), DISTRIBUTION CHAIN.",
+       "Team-based write on cases (4.2).",
+       "SG2026 p.275-277"
+      ],
+      [
+       "Conflict of roles",
+       "If one role blocks write access and another allows it, the more permissive role wins.",
+       "SoD matrix 7.2; SEC-NSV-03.",
+       "SG p.63"
+      ],
+      [
+       "Org structure",
+       "The manager of an org unit can access the data of the subordinates. Employees need the primary indicator for one org unit.",
+       "Supervisor is manager of Engineering / New Service.",
+       "SG p.38"
+      ],
+      [
+       "Page layout",
+       "Layouts and assignment rules per role control which sections and fields show.",
+       "3.5.",
+       "SG p.49-51; SG2026 p.297"
+      ],
+      [
+       "Approver access",
+       "Direct approvers need access to the task type and the business transaction, read access to its data and write access to its notes.",
+       "3.7.",
+       "SG p.191"
+      ],
+      [
+       "Technical user",
+       "API users have no UI; technical roles; password, certificate or OAuth 2.0 client credentials; Valid Until date.",
+       "Chapter 6.",
+       "SG2026 p.266-268"
+      ],
+      [
+       "Transport",
+       "Business roles are transported by change project, except restriction rules with Specific Employees or Specific Organizational Units and user assignments: maintain them in the target tenant.",
+       "Cutover task; SEC-NSV-24.",
+       "SG2026 p.1091"
+      ],
+      [
+       "Audit",
+       "Audit logs of security-relevant changes; change history; ISU_C4C_V2_AUDIT for S/4 changes from SCv2.",
+       "Detective SoD controls (7.1).",
+       "SG2026 p.630, p.938-940"
+      ]
+     ],
+     "widths": [
+      1.2,
+      3.0,
+      1.6,
+      1.2
+     ],
+     "ref_col": 3
+    },
+    {
+     "t": "h2",
+     "text": "2.2 How S/4 authorisation works"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SAP delivers Fiori business roles with business catalogs for Utilities: Meter Data Specialist (Utilities) SAP_BR_METERDATA_SPEC_ISU with SAP_ISU_BC_MTRD_SPECIALIST; Billing Specialist (Utilities) SAP_BR_BILLING_SPECIALIST_ISU with SAP_ISU_BC_BIL_SPECIALIST; Operations Specialist (Utilities) SAP_BR_OPERATIONS_SPEC_ISU with SAP_ISU_BC_OPER_SPECIALIST; Configuration Expert (Utilities) SAP_BR_BPC_EXPERT_ISU with SAP_ISU_BC_APE_BPC (FU p.2).",
+      "Classic transactions open from launchpad tiles through SAP technical catalogs, for example SAP_TC_ISU_MD_BE_APPS, SAP_TC_ISU_CS_BE_APPS, SAP_TC_ISU_DM_BE_APPS, SAP_TC_ISU_WM_BE_APPS (FU p.2-3).",
+      "For Contract Accounting SAP delivers template business roles ('Business Roles for Contract Accounts Receivable and Payable', FU p.2). Their IDs are not in the SAP material held [confirm].",
+      "'Usually, utilities companies define and configure their own PFCG roles and own business catalogs in the frontend system' (FU p.3). NNWW builds Z roles from the SAP roles and catalogs (chapter 5).",
+      "A launchpad role gives the tile. The back-end PFCG role gives the right to run and change data. Both are needed (5.3). Authorisation object values are set by S/4 programme security [confirm].",
+      "Enterprise Search needs administrator role SAP_ESH_LOCAL_ADMIN for set-up and business roles SAP_BR_METERDATA_SPEC_ISU and SAP_BR_BILLING_SPECIALIST_ISU (FU p.28)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Identity and sign-on"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SAP Identity Authentication federated to the City directory gives single sign-on to SCv2, the launchpad and S/4 Fiori (SD §9) [confirm in each tenant].",
+      "Each person has one business user in SCv2 linked to one employee with a unique e-mail (SG p.62) and one S/4 user. The NNWW user ID is the key in the mapping template (chapter 8).",
+      "Mashups MSH-NSV-01 to -05 open S/4 screens inside SCv2. They run under the user's own S/4 user, so the S/4 roles of chapter 5 apply to them; single sign-on to SAP GUI for HTML is [confirm].",
+      "Security policies set password rules, validity and lock-out for users who log in with a password (SG2026 p.305). With SSO, password login stays off for business users [propose] [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. SCv2 business roles and access",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "3.1 Business role catalogue"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Business role",
+      "Built from",
+      "R-NSV",
+      "Admin",
+      "Status",
+      "Main content"
+     ],
+     "rows": [
+      [
+       "Z_NEW_SERVICE",
+       "Existing NNWW role (BPD-10)",
+       "R-NSV-01, R-NSV-02",
+       "No",
+       "Existing; update (CFG-NSV-10)",
+       "ZNSV cases; customer create; CAA1 mashup; CA Financials read; restricted Manual Posting [confirm 10.05]; move-in wizard; e-mail templates; Library folder 'New Services'"
+      ],
+      [
+       "Z_NSV_SUPERVISOR",
+       "Copy of Z_NEW_SERVICE [propose]",
+       "R-NSV-05",
+       "No",
+       "New [propose]",
+       "As Z_NEW_SERVICE, but Financials write set to No Access (no Manual Posting) [propose]; approvals AP-NSV-01 to -05; change history read"
+      ],
+      [
+       "Z_NSV_ACCOUNTING",
+       "New [propose]",
+       "R-NSV-04",
+       "No",
+       "New [propose]",
+       "ZNSV, accounts and contract accounts read; CA Financials read; approvals AP-NSV-01 step 2, -02, -03; notes write; Reverse action on open items [propose] [confirm]"
+      ],
+      [
+       "Z_NSV_FIELD_READ",
+       "New [propose]",
+       "R-NSV-06, -07, -08",
+       "No",
+       "New [propose]",
+       "ZNSV read (case, attachments, timeline); notes write; notifications; step 17 for R-NSV-07 [confirm]"
+      ],
+      [
+       "Z_CSR",
+       "Existing NNWW agent role (BPD-10 'Restricted Access to the Data') [confirm id]",
+       "R-NSV-03",
+       "No",
+       "Existing; add ZNSV read",
+       "Accounts, contract accounts, premises, interactions, moves; ZNSV read and notes; ZNSV create from phone [confirm]; ZMOV process"
+      ],
+      [
+       "Z_BILLING",
+       "Existing NNWW role (BPD-10 'Restricted Access to the Data') [confirm id]",
+       "R-NSV-09",
+       "No",
+       "Existing; add ZNSV read",
+       "ZNSV read for first-bill checks (T29)"
+      ],
+      [
+       "NNWW SCv2 administrator",
+       "Admin role (SG p.62) [confirm id]",
+       "R-NSV-11",
+       "Yes",
+       "Existing [confirm]",
+       "Case types, catalogs, statuses, extension fields, validations, autoflow, approvals, templates, Library admin, mashup authoring, page layouts, roles"
+      ],
+      [
+       "NNWW integration role",
+       "SG2026 p.1011-1012 [confirm id]",
+       "R-NSV-12",
+       "Yes",
+       "Existing [confirm]",
+       "Communication systems and configurations, Message and Event Monitoring, value mapping"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.5,
+      1.0,
+      0.5,
+      1.2,
+      4.0
+     ],
+     "landscape": true
+    },
+    {
+     "t": "p",
+     "text": "The Engineering Specialist uses Z_NEW_SERVICE with a research page layout. A narrower role is not needed in version 1, but Manual Posting is not used by this job and is checked in the quarterly access review (7.3) [propose] [confirm, DOC-NSV-07 open point 10]."
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Business services per role"
+    },
+    {
+     "t": "p",
+     "text": "Values: **RW** = read and write; **RW (team)** = write restricted by rule 'My Organizational Unit' (4.2); **R** = read only (write No Access); **-** = not assigned. Technical names as printed in SG2026 'List of Business Services' (p.281-305). Services marked * are mandatory or default services (SG2026 p.275)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Business service",
+      "Technical name",
+      "SG2026",
+      "Z_NEW_ SERVICE",
+      "Z_NSV_ SUPER-VISOR",
+      "Z_NSV_ ACCOUN-TING",
+      "Z_NSV_ FIELD_ READ",
+      "Z_CSR",
+      "Z_BILL-ING",
+      "Admin",
+      "Integ-ration"
+     ],
+     "rows": [
+      [
+       "Agent Desktop",
+       "sap.crm.service.agentDeskService",
+       "p.282",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "-"
+      ],
+      [
+       "Case",
+       "sap.crm.service.caseService (app case)",
+       "p.285",
+       "RW (team)",
+       "RW (team)",
+       "R",
+       "R",
+       "RW (team)",
+       "R",
+       "RW",
+       "-"
+      ],
+      [
+       "Case Management (admin); Case Type",
+       "caseService (app caseAdmin); sap.crm.service.caseTypeService",
+       "p.285",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Accounts",
+       "sap.crm.md.service.accountService",
+       "p.281",
+       "RW",
+       "RW",
+       "R",
+       "R",
+       "RW",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Individual Customers",
+       "sap.crm.md.service.individualCustomerService",
+       "p.294",
+       "RW",
+       "RW",
+       "R",
+       "R",
+       "RW",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Contacts",
+       "sap.crm.md.service.contactPersonService",
+       "p.286",
+       "RW",
+       "RW",
+       "R",
+       "R",
+       "RW",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Contract Account",
+       "sap.crm.service.contractAccountService",
+       "p.286",
+       "RW",
+       "R",
+       "R",
+       "-",
+       "RW",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Financials",
+       "financialsService (printed 'ap.crm.servsice.financialsService') [confirm name]",
+       "p.291",
+       "RW (Manual Posting) [confirm]",
+       "R",
+       "R [confirm Reverse]",
+       "-",
+       "Per Z_CSR [confirm]",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Premise",
+       "sap.crm.service.premiseService",
+       "p.298-299",
+       "R",
+       "R",
+       "-",
+       "R",
+       "RW",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Move Process",
+       "sap.crm.service.moveIntegrationService",
+       "p.296",
+       "RW",
+       "RW",
+       "-",
+       "-",
+       "RW",
+       "-",
+       "R",
+       "-"
+      ],
+      [
+       "Approvals",
+       "sap.crm.service.approvalService",
+       "p.283",
+       "RW (request)",
+       "RW",
+       "RW",
+       "-",
+       "RW (AP-NSV-05 only) [confirm]",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Autoflow",
+       "sap.crm.service.workflowService",
+       "p.283",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Note",
+       "sap.crm.service.noteService",
+       "p.297",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "RW",
+       "R",
+       "-"
+      ],
+      [
+       "Attachments",
+       "sap.crm.service.documentService",
+       "p.283",
+       "RW",
+       "RW",
+       "R",
+       "R",
+       "RW",
+       "R",
+       "RW",
+       "-"
+      ],
+      [
+       "Library",
+       "sap.crm.service.libraryService",
+       "SG p.290",
+       "R (folder)",
+       "RW (folder)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW (admin app)",
+       "-"
+      ],
+      [
+       "Email",
+       "sap.crm.service.emailService",
+       "p.289",
+       "RW",
+       "RW",
+       "R",
+       "R",
+       "RW",
+       "-",
+       "R",
+       "-"
+      ],
+      [
+       "Templates / Template Settings",
+       "sap.crm.service.templateService",
+       "p.303-304",
+       "R (use)",
+       "R (use)",
+       "-",
+       "-",
+       "R (use)",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "E-mail Channel",
+       "sap.crm.service.emailChannelService",
+       "p.289",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Timeline",
+       "sap.crm.service.timelineService",
+       "p.304",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "RW",
+       "-"
+      ],
+      [
+       "Service category path / selection *",
+       "sap.crm.service.serviceCategoryService",
+       "p.301",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "RW (catalog admin)",
+       "-"
+      ],
+      [
+       "Service Level",
+       "sap.crm.service.serviceLevelService",
+       "p.301",
+       "R",
+       "R",
+       "-",
+       "-",
+       "R",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Mashups (mashupApp)",
+       "sap.crm.service.mashupService",
+       "p.296",
+       "RW",
+       "RW",
+       "RW (MSH-NSV-05) [confirm]",
+       "-",
+       "-",
+       "-",
+       "RW (authoring)",
+       "-"
+      ],
+      [
+       "Extensibility Admin",
+       "sap.crm.service.extensibilityService",
+       "p.291",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Page Layouts and Assignment Rules",
+       "sap.crm.service.pageLayoutService",
+       "p.297",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Code List Restrictions",
+       "sap.crm.service.codeListRestrictionService",
+       "p.286",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Change History",
+       "sap.crm.service.changeHistoryService",
+       "p.285",
+       "R",
+       "R",
+       "R",
+       "-",
+       "R",
+       "R",
+       "R",
+       "-"
+      ],
+      [
+       "Audit Log",
+       "sap.crm.service.auditService",
+       "p.283",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "R",
+       "-"
+      ],
+      [
+       "Roles; User Settings",
+       "sap.crm.service.roleService; sap.crm.service.userService",
+       "p.300, p.304",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW (security admin)",
+       "-"
+      ],
+      [
+       "Utilities Admin Settings",
+       "sap.crm.service.commonIntegrationService",
+       "p.304",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Shell (Content Security Policy)",
+       "sap.crm.service.shellService",
+       "p.302",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "-"
+      ],
+      [
+       "Settings",
+       "sap.crm.service.adminService",
+       "p.302",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "RW",
+       "RW"
+      ],
+      [
+       "Data connector, inbound / outbound data connector",
+       "sap.crm.service.dataConnectorService; inboundDataConnectorService; outboundDataConnectorService",
+       "p.294, p.297; p.1011",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "R",
+       "RW"
+      ],
+      [
+       "Value Mapping",
+       "sap.crm.service.valueMappingService",
+       "p.304",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "R",
+       "RW"
+      ]
+     ],
+     "widths": [
+      1.45,
+      2.3,
+      0.65,
+      0.75,
+      0.7,
+      0.7,
+      0.6,
+      0.7,
+      0.55,
+      0.55,
+      0.55
+     ],
+     "landscape": true,
+     "ref_col": 2,
+     "size": 7
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Notes on the matrix",
+     "lines": [
+      "Write on Case is restricted by team for all business roles that edit cases (4.2). SAP offers no restriction type by case type (SG2026 p.275-277), so read access to other case types follows each role's existing design [confirm].",
+      "Financials: Manual Posting and Make Payment are actions of the contract account Financials tab (SG2026 p.600). Whether Manual Posting can be limited to the New Services main / sub-transactions in SCv2 or only through the add-on settings in S/4 is open (OD-NSV-14, BPD-10 10.05) [confirm]. Because S/4 changes post under the technical user (SG2026 p.630), the S/4 user roles of the agent do not limit this action.",
+      "The Reverse action on open items needs the hidden Actions column, enabled through adaptation (SG2026 p.601). It is shown only in the Accounting layout [propose] [confirm per-role adaptation].",
+      "Library and template restrictions are by employee, sales area or organizational unit (SG p.290; SG2026 p.756) [confirm in tenant].",
+      "Event Bridge (eventBridgeService, SG2026 p.290) is not assigned: New Services does not use Send Event Notification in version 1 [propose]."
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-21",
+     "caption": "Business role Z_NEW_SERVICE with mashupService and case access - Business Roles - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Users and Control > Business Roles (SG2026 p.156, p.274)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-70",
+     "caption": "Restriction rule 'My Organizational Unit' on the Case service of Z_NEW_SERVICE [propose] - Business Roles > Business Services - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Users and Control > Roles > Z_NEW_SERVICE > Business Services (SG2026 p.275)"
+    },
+    {
+     "t": "h2",
+     "text": "3.3 Access to ZNSV objects by role"
+    },
+    {
+     "t": "p",
+     "text": "What each role may do on the New Services objects. **X** = allowed; **R** = read only; **P** = by procedure only (the system does not block it); **-** = not allowed. Columns are R-NSV IDs (R-NSV-06 to -08 share one column; R-NSV-10, -13, -14 have no SCv2 UI)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Object / action",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06-08",
+      "09",
+      "11",
+      "12",
+      "Enforced by"
+     ],
+     "rows": [
+      [
+       "Create a ZNSV case by hand (phone, counter)",
+       "X",
+       "X",
+       "X [confirm]",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "caseService write"
+      ],
+      [
+       "Read ZNSV case, attachments, timeline",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "-",
+       "caseService read"
+      ],
+      [
+       "Edit ZNSV fields: stage, dates, amounts, Approval reason, Deviation amount",
+       "X",
+       "X",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Write by team (4.2); DET-NSV-01, VAL-NSV-01"
+      ],
+      [
+       "Add a note on a ZNSV case",
+       "X",
+       "X",
+       "X",
+       "X",
+       "X",
+       "X",
+       "X",
+       "-",
+       "-",
+       "noteService"
+      ],
+      [
+       "Change the category (MF_NSV_*)",
+       "X",
+       "X",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Write by team; VAL-NSV-03 warning"
+      ],
+      [
+       "Set status Pending Approval, Cancelled (Z8)",
+       "X",
+       "P",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Procedure (design 5.3); VAL-NSV-02"
+      ],
+      [
+       "Request approval (steps 5, 12)",
+       "X",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Approval step (SG p.132, p.190)"
+      ],
+      [
+       "Approve, return, reject AP-NSV-01 to -05",
+       "-",
+       "-",
+       "AP-NSV-05 [confirm]",
+       "AP-01 step 2, -02, -03",
+       "AP-01 to -05",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Approver set-up (3.7); SOD-NSV-01, -02"
+      ],
+      [
+       "Send case e-mail with 'NSV - ...' templates",
+       "X",
+       "X",
+       "- [confirm]",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "emailService; templateService"
+      ],
+      [
+       "Library folder 'New Services'",
+       "R",
+       "R",
+       "-",
+       "-",
+       "RW",
+       "-",
+       "-",
+       "Admin",
+       "-",
+       "libraryService restriction by employee (SG p.290)"
+      ],
+      [
+       "Use mashups MSH-NSV-01 to -07",
+       "All",
+       "-03, -04, -06",
+       "-",
+       "-05 [confirm]",
+       "All",
+       "-",
+       "-",
+       "-",
+       "-",
+       "mashupService (SG p.185)"
+      ],
+      [
+       "Contract Account Financials: read",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "-",
+       "R",
+       "-",
+       "-",
+       "financialsService read (SG2026 p.291; SG p.157)"
+      ],
+      [
+       "Manual Posting of a New Services fee",
+       "X (fee only)",
+       "- [propose]",
+       "-",
+       "-",
+       "- [propose]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "SOD-NSV-01; OD-NSV-14 [confirm]"
+      ],
+      [
+       "Make Payment on Open Items",
+       "-",
+       "-",
+       "- [propose]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "SOD-NSV-03; DOC-NSV-08 open point 13"
+      ],
+      [
+       "Reverse an open fee item (Actions > Reverse)",
+       "-",
+       "-",
+       "-",
+       "X [propose]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Hidden Actions column (SG2026 p.601); SOD-NSV-04"
+      ],
+      [
+       "Move-in wizard (T19)",
+       "X",
+       "-",
+       "X (moves)",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "moveIntegrationService (SG2026 p.296; SG p.165)"
+      ],
+      [
+       "Process the ZMOV sub-case",
+       "R",
+       "R",
+       "X",
+       "-",
+       "R",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Write by team (Customer Service)"
+      ],
+      [
+       "Complete step 17 'Meter programmed'",
+       "X",
+       "-",
+       "-",
+       "-",
+       "X",
+       "R-NSV-07 only [confirm]",
+       "-",
+       "-",
+       "-",
+       "Write on case needed [confirm]"
+      ],
+      [
+       "Use saved searches 'NSV - ...'",
+       "X",
+       "X",
+       "-",
+       "X",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Saved searches (SG p.20); sharing with the team [confirm]"
+      ],
+      [
+       "Configure case type, catalog, statuses, fields, VAL / DET",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "Admin services (3.2)"
+      ],
+      [
+       "Configure AF-NSV rules, AP-NSV processes, e-mail templates",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "workflowService; approvalService; SOD-NSV-06"
+      ],
+      [
+       "Read Rule Logs; retry failed actions",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "R",
+       "SG p.199; SG2026 p.734-735"
+      ],
+      [
+       "Message and Event Monitoring; Retry / Resend",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "R",
+       "X",
+       "SG p.299-300"
+      ],
+      [
+       "Communication systems and configurations; value mapping",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "SG2026 p.1015-1016"
+      ],
+      [
+       "Business roles, users, restriction rules",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X (security admin)",
+       "-",
+       "roleService; userService; SOD-NSV-07"
+      ]
+     ],
+     "widths": [
+      2.4,
+      0.55,
+      0.6,
+      0.65,
+      0.75,
+      0.6,
+      0.65,
+      0.4,
+      0.6,
+      0.4,
+      1.9
+     ],
+     "landscape": true,
+     "ref_col": 10,
+     "size": 7
+    },
+    {
+     "t": "h2",
+     "text": "3.4 Case flow steps: who completes them"
+    },
+    {
+     "t": "p",
+     "text": "The SAP material held does not describe a role restriction per case flow step [confirm in tenant]. Step ownership is therefore a procedure, backed by preconditions (tenant), validations VAL-NSV-01 / -02 and the weekly T30 control views. Steps come from design 5.4."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "Owner (R-NSV)",
+      "Mand.",
+      "System control",
+      "Detective control"
+     ],
+     "rows": [
+      [
+       "1 Capture request details",
+       "R-NSV-01",
+       "Yes",
+       "Mandatory step",
+       "-"
+      ],
+      [
+       "2 Link applicant and premise",
+       "R-NSV-01",
+       "No",
+       "Duplicate check; DQM (G10)",
+       "-"
+      ],
+      [
+       "3 Assign research",
+       "R-NSV-01",
+       "No",
+       "Precondition purpose not INFO [confirm]",
+       "-"
+      ],
+      [
+       "4 Research done",
+       "R-NSV-02",
+       "Yes",
+       "Mandatory step",
+       "Timeline: who completed it"
+      ],
+      [
+       "5 Request fee deviation approval",
+       "R-NSV-01",
+       "No",
+       "AP-NSV-01 (Automatic Approval Off)",
+       "AL-NSV-26 'Deviation without approval'"
+      ],
+      [
+       "6 Send fee sheet",
+       "R-NSV-01",
+       "Yes",
+       "VAL-NSV-01",
+       "AL-NSV-26"
+      ],
+      [
+       "7-8 Signed sheet; create contract account",
+       "R-NSV-01",
+       "No",
+       "CAA1 under the user's S/4 user (5.3)",
+       "-"
+      ],
+      [
+       "9 Post fee; record numbers",
+       "R-NSV-01",
+       "No",
+       "Manual Posting restricted (OD-NSV-14); S4-NSV-01 authorisations",
+       "ISU_C4C_V2_ADT_V review (SOD-NSV-01)"
+      ],
+      [
+       "10-11 Payment link; confirm payment",
+       "R-NSV-01",
+       "11 Yes",
+       "CA Financials read only",
+       "RPT-NSV-04"
+      ],
+      [
+       "12 Request release override",
+       "R-NSV-01",
+       "No",
+       "AP-NSV-02 (two approvers)",
+       "AL-NSV-25"
+      ],
+      [
+       "13 Release NSI order (payment gate)",
+       "R-NSV-01",
+       "No",
+       "Precondition stage PAD or AP-NSV-02 approved [confirm]; S/4 release authorisation (5.3)",
+       "AL-NSV-25 'Released without Paid'; RPT-NSV-08"
+      ],
+      [
+       "14-16 Tap data, meeting, Cityworks number",
+       "R-NSV-01, -02; D5",
+       "No",
+       "-",
+       "-"
+      ],
+      [
+       "17 Meter programmed",
+       "R-NSV-07",
+       "No",
+       "Write on case for R-NSV-07 [confirm]",
+       "-"
+      ],
+      [
+       "18-19 Move-in; first-bill check",
+       "R-NSV-01; R-NSV-09",
+       "No",
+       "VAL-NSV-02; move wizard",
+       "AL-NSV-27; F3133"
+      ],
+      [
+       "20-21 Complete; Service active e-mail",
+       "R-NSV-01",
+       "20 Yes",
+       "VAL-NSV-02",
+       "RPT-NSV-18"
+      ]
+     ],
+     "widths": [
+      2.0,
+      1.1,
+      0.5,
+      2.0,
+      1.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.5 Page layouts per role"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Layout",
+      "Roles",
+      "Shows",
+      "Hides or read only",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Z_NEW_SERVICE layout (copy of PL_SPECIALIST)",
+       "R-NSV-01",
+       "ZNSV extension fields (design 5.9); CA Financials section; tabs and buttons of MSH-NSV-01 to -05",
+       "Actions column of Open Items (Reverse) stays hidden [propose]; Make Payment hidden if adaptation allows [confirm]",
+       "SG p.49-51; SG2026 p.600-601"
+      ],
+      [
+       "Research layout [propose]",
+       "R-NSV-02",
+       "Research fields: tap number, device location, lot / subdivision, site plan, easement; MSH-NSV-03, -04, -06",
+       "Fee, payment and approval fields read only [propose]",
+       "Design D.1"
+      ],
+      [
+       "Supervisor layout",
+       "R-NSV-05",
+       "As Z_NEW_SERVICE layout plus Approval tab with Actions column",
+       "Manual Posting (no Financials write in the role)",
+       "SG p.192"
+      ],
+      [
+       "Accounting layout [propose]",
+       "R-NSV-04",
+       "Case read; Approval tab with Actions; CA Financials with Open Items Actions (Reverse)",
+       "Case fields read only",
+       "SG p.191; SG2026 p.601"
+      ],
+      [
+       "Field read layout [propose]",
+       "R-NSV-06, -07, -08",
+       "Case header, stage, dates, attachments, timeline, notes; step 17 for R-NSV-07",
+       "All fields read only; no e-mail send",
+       "Design D.1"
+      ],
+      [
+       "Existing CSR and billing layouts",
+       "R-NSV-03, -09",
+       "ZNSV read with stage and dates [propose]",
+       "ZNSV fields read only",
+       "BPD-10 'Restricted Access to the Data'"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.0,
+      3.0,
+      2.2,
+      1.4
+     ],
+     "landscape": true,
+     "ref_col": 4
+    },
+    {
+     "t": "p",
+     "text": "Page layout hiding is not an authorisation. A hidden field can still be changed through other channels if the role has write access. The real control is the business service access and restriction rule of 3.2 and 4.2 [propose]."
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-24",
+     "caption": "Page layout for Z_NEW_SERVICE with CA Financials section shown - Page Layouts - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Users and Control > Page Layouts (SG p.49-51) [confirm path]"
+    },
+    {
+     "t": "h2",
+     "text": "3.6 Catalog, code lists and party roles"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Catalog NNWW_MF (tenant UC_MF) is shared by ZMTR, ZFLD, ZNSV and ZINC. Any user who can edit a case can pick any category of the catalog. VAL-NSV-03 warns when a ZNSV case has a category outside MF_NSV (design 5.2). No per-role category restriction is in the SAP material held [confirm].",
+      "Only R-NSV-11 maintains the catalog (serviceCategoryService catalog admin app, SG2026 p.301). A catalog that is deactivated cannot be activated again (SG p.145), so catalog changes need the change control of 7.1 SOD-NSV-06.",
+      "Party roles Z04 Contractor / Plumber and Z05 New Service Customer are limited to ZNSV by code list restriction (codeListRestrictionService, SG2026 p.286; design 5.1).",
+      "Code lists 'New service stage' and 'Approval reason' are maintained only by R-NSV-11. Approval conditions compare their values, so a new value is a change to AP-NSV-01 to -05 and AF-NSV rules (SG p.191, p.194)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.7 Approvals: approvers and access"
+    },
+    {
+     "t": "p",
+     "text": "Approval processes are on Case only. Approvers are Direct Approvers (named employees with the right access) or Responsibles such as 'Manager of processor for case'. All Approvals Required makes every approver of a step approve; sequential approval is not supported; Automatic Approval approves only when no approver is found (SG p.191-192). All five processes keep Automatic Approval Off (design 5.6)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Process",
+      "Step / condition",
+      "Approver type",
+      "Approver role",
+      "SCv2 access the approver needs",
+      "SoD rule"
+     ],
+     "rows": [
+      [
+       "AP-NSV-01 Fee deviation",
+       "Step 1: Approval reason = Fee deviation",
+       "Responsible: Manager of processor",
+       "R-NSV-05",
+       "Z_NSV_SUPERVISOR; manager of Engineering / New Service (SG p.38)",
+       "SOD-NSV-01, -02"
+      ],
+      [
+       "AP-NSV-01 Fee deviation",
+       "Step 2: Deviation amount > threshold [confirm OD-NSV-02]",
+       "Direct Approver",
+       "R-NSV-04",
+       "Z_NSV_ACCOUNTING: task type, case read, notes write (SG p.191)",
+       "SOD-NSV-01"
+      ],
+      [
+       "AP-NSV-02 Release override",
+       "Approval reason = Release override",
+       "Direct Approvers; All Approvals Required",
+       "R-NSV-05 and R-NSV-04",
+       "As above",
+       "SOD-NSV-05, -08"
+      ],
+      [
+       "AP-NSV-03 Refund / reversal",
+       "Approval reason = Refund AND Deviation amount > 0",
+       "Direct Approvers; All Approvals Required",
+       "R-NSV-05 and R-NSV-04",
+       "As above",
+       "SOD-NSV-04, -08"
+      ],
+      [
+       "AP-NSV-04 Validity exception",
+       "Approval reason = Validity exception",
+       "Responsible: Manager of processor",
+       "R-NSV-05",
+       "Z_NSV_SUPERVISOR",
+       "SOD-NSV-02"
+      ],
+      [
+       "AP-NSV-05 Demo exception",
+       "Category MF_NSV_DEMO AND Approval reason = Demo exception",
+       "Direct Approvers; All Approvals Required",
+       "R-NSV-05 and Customer Service supervisor (R-NSV-03 holder) [confirm OD-NSV-26]",
+       "Existing Z_SUPERVISOR (BPD-10) or Z_CSR, plus approvalService, case read and notes write (SG p.191) [confirm]",
+       "SOD-NSV-02"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.9,
+      1.4,
+      1.3,
+      2.3,
+      1.3
+     ],
+     "landscape": true
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**Deputies.** When the Supervisor is absent, the SCv2 administrator changes the org unit manager or adds a Direct Approver for a fixed period. The change is logged (SG2026 p.938-940) and reviewed (SEC-NSV-13) [propose] [confirm].",
+      "**Direct approvers are named employees** (SG p.191). A leaver must be removed from AP-NSV-01 step 2, -02, -03 and -05 on the leaving day (8.3).",
+      "**Approval templates** 'NSV - Approval request' and 'NSV - Approval response' carry {{uiLink}}; the approver opens the case from the link after logging on (SG p.89). Approvers need read access to the case and write access to its notes (SG p.191)."
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-13",
+     "caption": "Approval process AP-NSV-01: conditions, steps, approvers, Automatic Approval Off - Approval - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Business Flow > Approval (SG2026 p.738)"
+    },
+    {
+     "t": "h2",
+     "text": "3.8 Autoflow, settings and administration"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Area",
+      "Who changes it",
+      "Who reads it",
+      "Control",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Autoflow rules AF-NSV-01 to -13",
+       "R-NSV-11",
+       "R-NSV-11; R-NSV-12 (Rule Logs)",
+       "Change in the development tenant; transport by change project; Log All Rules only in test (switches back after 5 minutes)",
+       "SG p.193-199; SG2026 p.1091"
+      ],
+      [
+       "Recipients of Send Info Notification (Role based, Employee)",
+       "R-NSV-11",
+       "-",
+       "Role list holds only New Services roles [confirm role list content]; a role change changes who is told",
+       "SG p.198"
+      ],
+      [
+       "Approval processes AP-NSV-01 to -05",
+       "R-NSV-11",
+       "R-NSV-05 (review)",
+       "Automatic Approval Off; approver change logged and reviewed monthly (SEC-NSV-13)",
+       "SG p.190-192"
+      ],
+      [
+       "Case type ZNSV, statuses, stage code list, extension fields, VAL / DET",
+       "R-NSV-11",
+       "-",
+       "Active case type version is read-only; changes need a new version (design 5.1)",
+       "SG p.131-132"
+      ],
+      [
+       "E-mail channels and templates",
+       "R-NSV-11",
+       "-",
+       "Restriction of email channel and template service by org unit for non-admin roles (SG2026 p.755-756) [confirm]",
+       "SG p.87-89"
+      ],
+      [
+       "Mashups and Content Security Policy Frame Source",
+       "R-NSV-11",
+       "-",
+       "Only S/4, GIS and Cityworks hosts of design 5.10; no sensitive data in parameters (SG p.186-187)",
+       "SG p.185-188; SG2026 p.156"
+      ],
+      [
+       "Sign In as Another User",
+       "R-NSV-11 only",
+       "-",
+       "Only for support; never to approve or post for another user; each use noted in the support ticket [propose]",
+       "SG2026 p.268"
+      ],
+      [
+       "Business roles and restriction rules",
+       "Security administrator (R-NSV-11 holder named by NNWW Security)",
+       "Internal audit",
+       "Changes reviewed in the role change log (Changes tab, SG2026 p.273)",
+       "SG2026 p.273-275"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.2,
+      1.3,
+      3.6,
+      1.5
+     ],
+     "landscape": true,
+     "ref_col": 4
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-17",
+     "caption": "Content Security Policy: Frame Source hosts (S/4, GIS, Cityworks) - Content Security Policy - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > System Preferences > Content Security Policy (SG2026 p.156)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-22",
+     "caption": "Library folder 'New Services' with fee sheet templates and access restriction - Library - R-NSV-11, R-NSV-01",
+     "path": "Library > folder > More > Manage Access (SG p.289-297) [confirm menu path]"
+    }
+   ]
+  },
+  {
+   "h": "4. Data restrictions by team and jurisdiction",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "4.1 Restriction types SAP offers"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Type",
+      "Rule",
+      "What it gives",
+      "Use for New Services",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "EMPLOYEE",
+       "Myself",
+       "Access based on direct employee assignment",
+       "Not used: technicians pick up team cases",
+       "SG2026 p.275"
+      ],
+      [
+       "EMPLOYEE",
+       "Employees Reporting to Me",
+       "Manager: access based on involvement of employees reporting to the user in an org unit (with subunits)",
+       "Optional for R-NSV-05 read [propose]; the manager already sees subordinate data (SG p.38)",
+       "SG2026 p.275"
+      ],
+      [
+       "EMPLOYEE",
+       "Specific Employees",
+       "Access to named employees",
+       "Not used: not transported (SG2026 p.1091)",
+       "SG2026 p.275"
+      ],
+      [
+       "ORGANIZATIONAL UNIT",
+       "My Service Organization / My Organizational Unit",
+       "Access to the service organization or org unit of the employee",
+       "Write on Case for Z_NEW_SERVICE, Z_NSV_SUPERVISOR and Z_CSR [propose] (4.2)",
+       "SG2026 p.276"
+      ],
+      [
+       "ORGANIZATIONAL UNIT",
+       "Specific Organizational Unit",
+       "Access to named org units the employee does not belong to",
+       "Option for jurisdiction sub-units (4.3, option B); not transported",
+       "SG2026 p.276, p.1091"
+      ],
+      [
+       "TERRITORY",
+       "My Territory Hierarchy",
+       "Access based on the employee's territory (with sub-territories)",
+       "Not used [confirm whether Case supports it]",
+       "SG2026 p.276"
+      ],
+      [
+       "SALES AREA / DISTRIBUTION CHAIN",
+       "My Sales Data and related rules",
+       "Access based on sales org, division, distribution channel",
+       "Not used for cases; Library folders can be restricted by sales area (SG p.290)",
+       "SG2026 p.276-277"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.5,
+      2.4,
+      2.8,
+      1.5
+     ],
+     "landscape": true,
+     "ref_col": 4
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Team restriction [propose]"
+    },
+    {
+     "t": "p",
+     "text": "ZNSV cases are routed to the team Engineering / New Service (design 5.8; SG p.134). Restricting write on the Case service to 'My Organizational Unit' keeps the New Services team as the only editor of ZNSV cases. Customer Service stays the editor of its own cases (ZMOV). Read stays open for the roles that need it."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Business role",
+      "Case read",
+      "Case write",
+      "Effect on ZNSV",
+      "Check"
+     ],
+     "rows": [
+      [
+       "Z_NEW_SERVICE",
+       "Unrestricted",
+       "Restricted: My Organizational Unit (Engineering / New Service)",
+       "Edit ZNSV cases of the team; read other case types",
+       "SEC-NSV-05 [confirm that the rule evaluates the case team]"
+      ],
+      [
+       "Z_NSV_SUPERVISOR",
+       "Unrestricted",
+       "Restricted: My Organizational Unit",
+       "Edit and reassign team cases; manager sees subordinates (SG p.38)",
+       "SEC-NSV-05"
+      ],
+      [
+       "Z_CSR",
+       "Unrestricted",
+       "Restricted: My Organizational Unit (Customer Service)",
+       "ZNSV read only; ZMOV sub-case editable",
+       "SEC-NSV-08 (TS-NSV-34 step 8)"
+      ],
+      [
+       "Z_NSV_ACCOUNTING, Z_NSV_FIELD_READ, Z_BILLING",
+       "Unrestricted",
+       "No Access on Case; notes and approvals through their own services",
+       "Read only; notes; approvals",
+       "SEC-NSV-06, -07, -10"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.0,
+      2.0,
+      1.6,
+      0.8
+     ],
+     "ref_col": 4
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Points to confirm in the tenant",
+     "lines": [
+      "Whether the org unit rule on Case looks at the case team (service team), the processor's org unit, or both [confirm]. Test with a ZNSV case whose processor is empty and whose team is Engineering / New Service.",
+      "Whether Metering & AMI (R-NSV-07) can complete step 17 without case write. If not, R-NSV-07 gets write restricted to 'Myself' with the step assigned, or uses a note (DOC-NSV-11 ch. 12) [confirm].",
+      "The note service must allow write for read-only roles; notes are a separate service (SG2026 p.297) [confirm that a note on a read-only case can be saved]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Jurisdiction"
+    },
+    {
+     "t": "p",
+     "text": "Jurisdiction is a case extension field (design 5.9). SAP restriction rules work on employee, org unit, territory, sales area and distribution chain only (SG2026 p.275-277). There is no restriction rule on an extension field. Three options:"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Option",
+      "How",
+      "Pros",
+      "Cons",
+      "Recommendation"
+     ],
+     "rows": [
+      [
+       "A. No restriction by jurisdiction",
+       "All New Services role holders see and edit all jurisdictions. Saved search per jurisdiction (RPT-NSV-02) for workload.",
+       "Simple; one team works all jurisdictions today (SOP)",
+       "No system limit if NNWW later splits teams",
+       "Recommended for version 1 [propose]"
+      ],
+      [
+       "B. Org sub-units per jurisdiction",
+       "Sub-units under Engineering / New Service; routing rule by jurisdiction [confirm routing on extension field]; rule 'My Organizational Unit'",
+       "Hard limit by jurisdiction",
+       "Routing on an extension field is not proven (SG p.133-135) [confirm]; more org units to maintain; Specific Org Unit rules are not transported (SG2026 p.1091)",
+       "Only if NNWW needs it"
+      ],
+      [
+       "C. Territories",
+       "Territory per jurisdiction; rule 'My Territory Hierarchy'",
+       "Standard rule",
+       "Territories are not part of the case design; case support not proven [confirm]",
+       "Not recommended"
+      ]
+     ],
+     "widths": [
+      1.4,
+      2.6,
+      1.6,
+      2.4,
+      1.5
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "4.4 Accounts, contract accounts and premises"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Account and individual customer read stays unrestricted for service roles: the applicant can be any developer, owner or builder, and the duplicate check needs to see all customers (design T02).",
+      "Do not use the organizational unit restriction on accounts unless the Trusted Authorization Unit field is maintained on the account; if it is, the account cannot be restricted by employee, territory or sales data (SG2026 p.276).",
+      "Contract account create runs in S/4 through MSH-NSV-01 (CAA1) under the user's S/4 user, so the S/4 CA category restriction applies (5.3) [confirm].",
+      "Premise data is read live from S/4 through the Premise communication configuration under the technical user (SD 8.2); SCv2 premise access is the control."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.5 Library, e-mail and attachments"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Library folder 'New Services': read for Z_NEW_SERVICE and Z_NSV_SUPERVISOR role holders; write for the Supervisor (template owner) [propose]. Restriction by employee or sales area; sub-folders inherit (SG p.290). Restricted documents are not listed in Attachments (SG p.290).",
+      "Attachments added from outside the Library (the signed fee sheet, site plans) are not subject to Library restriction (SG p.290). They follow case read access, so the signed fee sheet with the Federal Tax ID (design 5.11) is visible to every role with ZNSV read [confirm acceptable with NNWW Security; option: attachment type ZFEE visible only to New Services roles if the tenant supports it].",
+      "The New Services and demolition mailboxes are e-mail channels; restrict email channel service by org unit for non-admin roles (SG2026 p.755) [confirm]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.6 Data restrictions in S/4"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Area",
+      "Restriction dimension",
+      "Roles",
+      "Status"
+     ],
+     "rows": [
+      [
+       "NSI order (PM)",
+       "Order type NSI, planning plant 1001, New Services planner group (design 6.4)",
+       "Release: Z_NSV_S4_ADMIN_TECH. Display: Z_NSV_S4_ENGINEER, Z_NSV_S4_DISPLAY",
+       "[confirm object values with S/4 security]"
+      ],
+      [
+       "FI-CA postings",
+       "Main / sub-transactions of New Services fees; CA category Miscellaneous (design 6.3)",
+       "Fee posting fallback FPE1: Z_NSV_S4_ADMIN_TECH (only if chosen). Reversal, clarification, refund: Z_NSV_S4_ACCOUNTING",
+       "[confirm, OD-NSV-11, -14]"
+      ],
+      [
+       "Payments",
+       "Cash desk / check lot",
+       "Customer Service cash desk role only",
+       "[confirm]"
+      ],
+      [
+       "Technical master data",
+       "Change connection object (ES56) and tap equipment (IE02)",
+       "Z_NSV_S4_ADMIN_TECH, Z_NSV_S4_ENGINEER",
+       "[confirm]"
+      ],
+      [
+       "Jurisdiction",
+       "None in S/4 [propose]",
+       "-",
+       "Same as 4.3 option A"
+      ]
+     ],
+     "widths": [
+      1.3,
+      2.4,
+      2.2,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. S/4HANA Fiori launchpad roles and back-end authorisations",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "5.1 NNWW launchpad roles"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Launchpad role",
+      "For",
+      "Built from (SAP)",
+      "Content",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Z_NSV_S4_ADMIN_TECH",
+       "R-NSV-01",
+       "Technical catalogs SAP_TC_ISU_MD_BE_APPS, SAP_TC_ISU_CS_BE_APPS, SAP_TC_ISU_DM_BE_APPS (FU p.2-3); NNWW Z catalog for custom tiles",
+       "S4-NSV-01, IW38 / IW32 / IW33 / IW31, IE02 / IE03, ES56 / ES57 / ES62, CAA1, S4-NSV-03, Enterprise Search, F2429, F7256 [confirm], FPE1 only if chosen",
+       "[propose] (design D.1; OD-NSV-29)"
+      ],
+      [
+       "Z_NSV_S4_ENGINEER",
+       "R-NSV-02",
+       "SAP_TC_ISU_MD_BE_APPS, SAP_TC_ISU_DM_BE_APPS (FU p.2-3)",
+       "IE02 / IE03, ES56, ES57 / ES62 / ES32, data environment, Enterprise Search, IW33, IW38 display",
+       "[propose] (design D.1)"
+      ],
+      [
+       "Z_NSV_S4_DISPLAY",
+       "R-NSV-03, R-NSV-05; R-NSV-06 if agreed",
+       "Display transactions of the same catalogs",
+       "Enterprise Search, IW33, IW38 display, IE03, ES57 / ES62 / ES32, IQ03, move-in display, S4-NSV-03, F7255 (R-NSV-05) [confirm]",
+       "New [propose]; replaces 'Z_NSV_S4_ADMIN_TECH read' of D.1"
+      ],
+      [
+       "Z_NSV_S4_ACCOUNTING",
+       "R-NSV-04",
+       "SAP FI-CA template business roles (FU p.2) [confirm ids]",
+       "F2429, FPL9, FP05 / FPCPL, CAA3, FP08, FP07, refund by BPD-05 [confirm]",
+       "New [propose]"
+      ],
+      [
+       "Customer Service cash desk role",
+       "R-NSV-03",
+       "FI-CA cash desk [confirm]",
+       "Cheque posting at the cash desk or check lot",
+       "Existing [confirm id]"
+      ],
+      [
+       "NNWW copy of SAP_BR_BILLING_SPECIALIST_ISU",
+       "R-NSV-09",
+       "SAP_BR_BILLING_SPECIALIST_ISU / SAP_ISU_BC_BIL_SPECIALIST (FU p.2)",
+       "F3133, F3339, F3134, F3358, F2186, F3253, F3131 / F2708; Enterprise Search",
+       "Billing workstream [confirm]"
+      ],
+      [
+       "NNWW copy of SAP_BR_OPERATIONS_SPEC_ISU",
+       "R-NSV-09",
+       "SAP_BR_OPERATIONS_SPEC_ISU / SAP_ISU_BC_OPER_SPECIALIST (FU p.2)",
+       "F7255, F7256",
+       "Billing workstream [confirm]"
+      ],
+      [
+       "NNWW copy of SAP_BR_METERDATA_SPEC_ISU",
+       "R-NSV-07 if mapped",
+       "SAP_BR_METERDATA_SPEC_ISU / SAP_ISU_BC_MTRD_SPECIALIST (FU p.2)",
+       "F2185, F2786; Enterprise Search device",
+       "[confirm] (DOC-NSV-11 open point 4)"
+      ],
+      [
+       "SAP_ESH_LOCAL_ADMIN",
+       "Basis only",
+       "SAP (FU p.28)",
+       "Enterprise Search set-up",
+       "Not for business users"
+      ]
+     ],
+     "widths": [
+      1.7,
+      1.2,
+      2.3,
+      3.0,
+      1.3
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "5.2 Apps and tiles per launchpad role"
+    },
+    {
+     "t": "p",
+     "text": "Every app and transaction of design Appendix B. **X** = in the role; **D** = display only; **-** = not in the role. ADM = Z_NSV_S4_ADMIN_TECH; ENG = Z_NSV_S4_ENGINEER; DSP = Z_NSV_S4_DISPLAY; ACC = Z_NSV_S4_ACCOUNTING; CSR = cash desk role; BIL = billing and operations copies; MTR = meter data copy. App IDs and SAP roles only where FU shows them; all others are [confirm]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "App / transaction",
+      "App ID / transaction",
+      "SAP role or catalog (source)",
+      "ADM",
+      "ENG",
+      "DSP",
+      "ACC",
+      "CSR",
+      "BIL",
+      "MTR"
+     ],
+     "rows": [
+      [
+       "Enterprise Search: premise (to ES62)",
+       "ESH_S_IEPREMISES",
+       "SAP_BR_METERDATA_SPEC_ISU, SAP_BR_BILLING_SPECIALIST_ISU (FU p.28-30)",
+       "X",
+       "X",
+       "X",
+       "-",
+       "X",
+       "X",
+       "X"
+      ],
+      [
+       "Enterprise Search: installation (EALZ, ES32, EC30)",
+       "ESH_S_IEINSTS",
+       "As above (FU p.30-31)",
+       "X",
+       "X",
+       "X",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Enterprise Search: device (ES57, IQ03, EG42)",
+       "ESH_S_IEDEVICES",
+       "As above (FU p.32-33)",
+       "X",
+       "X",
+       "X",
+       "-",
+       "-",
+       "X",
+       "X"
+      ],
+      [
+       "Enterprise Search: contract (ES21, ES22)",
+       "ESH_S_IECONTS",
+       "As above (FU p.34-36)",
+       "X",
+       "-",
+       "X",
+       "-",
+       "X",
+       "X",
+       "-"
+      ],
+      [
+       "Business Partner Financial Overview",
+       "F2429",
+       "FI-CA template role [confirm] (FU p.2, p.36)",
+       "X",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Resolve Implausible Meter Readings",
+       "F2185",
+       "SAP_BR_METERDATA_SPEC_ISU (FU p.4-6)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "X"
+      ],
+      [
+       "Periodic Meter Reading Overview",
+       "F2786",
+       "SAP_BR_METERDATA_SPEC_ISU (FU p.12-13)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "X"
+      ],
+      [
+       "Process Missing Billing Orders",
+       "F3133",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.17-18)",
+       "D [confirm]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Process Billing Orders (simulation)",
+       "F3339",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.16-17)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Display Outstanding Billing Items",
+       "F3134",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.22-23)",
+       "D [confirm]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Process Billing Errors",
+       "F3358",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.24-25)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Resolve Outsorted Billing Documents",
+       "F2186",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.6-9)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Resolve Outsorted Invoicing Documents",
+       "F3253",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.18-21)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Block / Release Blocked Utilities Contracts",
+       "F3131 / F2708",
+       "SAP_BR_BILLING_SPECIALIST_ISU (FU p.11-15)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "BPEM Clarification Case Overview",
+       "F7255",
+       "SAP_BR_OPERATIONS_SPEC_ISU (FU p.25-26)",
+       "-",
+       "-",
+       "D (R-NSV-05) [confirm]",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "Manage BPEM Clarification Cases; EMMAC3",
+       "F7256; EMMAC3",
+       "SAP_BR_OPERATIONS_SPEC_ISU (FU p.26-27)",
+       "X [confirm catalog]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-"
+      ],
+      [
+       "New Service function",
+       "S4-NSV-01 custom tile",
+       "NNWW Z catalog [propose]",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "NSI order list and release",
+       "IW38 / IW32 [confirm Fiori, OD-NSV-22]",
+       "NNWW Z catalog [confirm]",
+       "X",
+       "D (IW38)",
+       "D (IW38)",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "NSI order display",
+       "IW33 [confirm Fiori]",
+       "NNWW Z catalog [confirm]",
+       "X",
+       "X",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Create NSI order (fallback R8)",
+       "IW31 [confirm]",
+       "NNWW Z catalog [confirm]",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "PM notification (only if OD-NSV-21 = yes)",
+       "IW21 / IW23 [confirm]",
+       "NNWW Z catalog [confirm]",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Tap equipment change / display",
+       "IE02 / IE03 [confirm Fiori]",
+       "NNWW Z catalog [confirm]",
+       "X",
+       "X",
+       "D (IE03)",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Connection object change; display CO, premise, installation",
+       "ES56; ES57, ES62, ES32, EALZ (FU p.29-33)",
+       "SAP_TC_ISU_MD_BE_APPS (FU p.2-3) [confirm]",
+       "X",
+       "X",
+       "D",
+       "-",
+       "D",
+       "-",
+       "-"
+      ],
+      [
+       "Device display",
+       "IQ03 / EG42 (FU p.32-33)",
+       "SAP_TC_ISU_DM_BE_APPS (FU p.2-3) [confirm]",
+       "X",
+       "-",
+       "D",
+       "-",
+       "-",
+       "-",
+       "X"
+      ],
+      [
+       "Data environment (technical master data)",
+       "Transaction [confirm]",
+       "NNWW Z catalog [confirm]",
+       "X",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Contract account create / display",
+       "CAA1 / CAA3 [confirm Fiori]",
+       "NNWW Z catalog [confirm]; CAA1 through MSH-NSV-01",
+       "X (CAA1)",
+       "-",
+       "-",
+       "D (CAA3)",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Single fee posting (fallback, only if chosen)",
+       "FPE1 [confirm]",
+       "NNWW Z catalog, restricted [confirm 10.05]",
+       "X (fee only)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "FI-CA account balance / open items",
+       "FPL9 [confirm]",
+       "FI-CA template role [confirm]",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Payment lot and clarification work list",
+       "FP05 / FPCPL [confirm]",
+       "FI-CA template role [confirm]",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "FI-CA reversal; reset clearing; refund",
+       "FP08; FP07; by BPD-05 [confirm] (DOC-NSV-09)",
+       "FI-CA template role [confirm]",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Cash desk / check lot (cheque)",
+       "Transaction [confirm] (DOC-NSV-08)",
+       "FI-CA cash desk role [confirm]",
+       "-",
+       "-",
+       "-",
+       "-",
+       "X",
+       "-",
+       "-"
+      ],
+      [
+       "Move-in document display",
+       "Transaction [confirm]",
+       "SAP_TC_ISU_CS_BE_APPS (FU p.2-3) [confirm]",
+       "X",
+       "-",
+       "D",
+       "-",
+       "D",
+       "-",
+       "-"
+      ],
+      [
+       "NSI close-date report",
+       "S4-NSV-03 custom tile",
+       "NNWW Z catalog [propose]",
+       "X",
+       "-",
+       "X",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Launchpad space / page",
+       "'New Services' (SS-NSV-61); 'New Services - Accounting'; 'New Services - Display' [propose]",
+       "NNWW Z role",
+       "X",
+       "X",
+       "X",
+       "X",
+       "-",
+       "-",
+       "-"
+      ]
+     ],
+     "widths": [
+      2.0,
+      1.6,
+      2.2,
+      0.6,
+      0.5,
+      0.65,
+      0.5,
+      0.45,
+      0.5,
+      0.5
+     ],
+     "landscape": true,
+     "size": 7
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Read-only billing apps for R-NSV-01",
+     "lines": [
+      "F3133 Process Missing Billing Orders and F3134 Display Outstanding Billing Items are in catalog SAP_ISU_BC_BIL_SPECIALIST (FU p.2, p.17-18, p.22-23). Adding the catalog gives all billing apps of the catalog.",
+      "[propose] Add only the two tiles to Z_NSV_S4_ADMIN_TECH and give display-only back-end authorisation, so the technician can check but not process billing orders. Whether F3133 works in display-only mode is [confirm with S/4 security]. Fallback: the billing back office (R-NSV-09) does T29 and notes the result on the case."
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-61",
+     "caption": "Fiori launchpad space / page 'New Services' with the tiles of Appendix B - Z launchpad role of R-NSV-01 [propose] - R-NSV-01, R-NSV-02",
+     "path": "S/4 Fiori launchpad > space 'New Services'"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-71",
+     "caption": "PFCG role Z_NSV_S4_ADMIN_TECH: menu with business and technical catalogs [propose] - PFCG - S/4 programme security",
+     "path": "S/4 transaction PFCG > role Z_NSV_S4_ADMIN_TECH > Menu [confirm]"
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Back-end authorisations"
+    },
+    {
+     "t": "p",
+     "text": "The launchpad role gives the tile; the back-end role gives the right to run it and change data. The SAP material held names no authorisation objects for these activities, so every object and value below is to be set by S/4 programme security [confirm]. The table states what must be allowed and what must be blocked."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Activity",
+      "Transaction / program",
+      "Allowed for",
+      "Must be blocked for",
+      "Restriction",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Run the New Service function (TMD, fee lines, unreleased order)",
+       "S4-NSV-01",
+       "R-NSV-01",
+       "All other roles",
+       "Program authority check inside S4-NSV-01 [confirm with S/4 programme]; R1-R8 of design 6.2",
+       "OD-NSV-10"
+      ],
+      [
+       "Release NSI order",
+       "IW32 / IW38",
+       "R-NSV-01",
+       "R-NSV-02, -03, -05, -06 (display only)",
+       "Order type NSI, plant 1001, New Services planner group; release activity only [confirm]",
+       "SOD-NSV-05; TS-NSV-34 step 9"
+      ],
+      [
+       "Create NSI order by hand (fallback R8)",
+       "IW31",
+       "R-NSV-01",
+       "Others",
+       "Same order type and plant [confirm]",
+       "Design 6.2 R8"
+      ],
+      [
+       "Set technical completion (TECO)",
+       "IW32 / #18",
+       "#18 interface user or R-NSV-01 [confirm OD-NSV-30]",
+       "Field read roles",
+       "[confirm]",
+       "OD-NSV-30"
+      ],
+      [
+       "Display NSI order",
+       "IW33 / IW38",
+       "R-NSV-01, -02, -03, -05; R-NSV-06 if agreed",
+       "-",
+       "Display only",
+       "Design App. B"
+      ],
+      [
+       "Change connection object; tap equipment",
+       "ES56; IE02",
+       "R-NSV-01, -02",
+       "Display roles",
+       "Connection objects and equipment category of taps [confirm]",
+       "Design 6.6"
+      ],
+      [
+       "Create contract account (Miscellaneous)",
+       "CAA1 via MSH-NSV-01",
+       "R-NSV-01",
+       "Others",
+       "CA category Miscellaneous only [confirm id OD-NSV-11]",
+       "Design 6.3"
+      ],
+      [
+       "Post a single New Services fee (fallback)",
+       "FPE1 (only if chosen)",
+       "R-NSV-01",
+       "R-NSV-04, -05 and all others",
+       "New Services main / sub-transactions only; no payment, credit or write-off transactions [confirm]",
+       "SOD-NSV-01; OD-NSV-14"
+      ],
+      [
+       "Post a payment (cheque)",
+       "Cash desk / check lot [confirm]",
+       "R-NSV-03",
+       "R-NSV-01, -02, -05",
+       "Payment transactions",
+       "SOD-NSV-03; TS-NSV-34 step 1"
+      ],
+      [
+       "Process payment lot and clarification",
+       "FP05 / FPCPL [confirm]",
+       "R-NSV-04; OS-P02 batch user",
+       "R-NSV-01, -03",
+       "-",
+       "E13"
+      ],
+      [
+       "Reverse a fee document; reset clearing",
+       "FP08 / FP07 [confirm]",
+       "R-NSV-04",
+       "R-NSV-01, -05",
+       "After AP-NSV-03 or E2",
+       "SOD-NSV-04"
+      ],
+      [
+       "Refund to the requestor",
+       "By BPD-05 [confirm]",
+       "R-NSV-04 (not the same person who approved AP-NSV-03) [propose]",
+       "R-NSV-01, -03, -05",
+       "Payee = payer of record [propose]",
+       "SOD-NSV-04, -09"
+      ],
+      [
+       "Process BPEM move-in and billing cases",
+       "F7256 / EMMAC3",
+       "R-NSV-09; R-NSV-01 [confirm]",
+       "Others",
+       "BPEM case categories of move-in and billing [confirm]",
+       "E6"
+      ],
+      [
+       "Move-in, Manual Posting, CA Financials from SCv2",
+       "isu_c4c_v2_* services",
+       "Technical user R-NSV-13 only",
+       "Dialog users",
+       "S/4 roles do not limit SCv2 users here; the SCv2 role does (SG2026 p.630)",
+       "1.2 #5; 6.2"
+      ]
+     ],
+     "widths": [
+      1.8,
+      1.2,
+      1.4,
+      1.3,
+      2.4,
+      1.4
+     ],
+     "landscape": true,
+     "ref_col": 5
+    }
+   ]
+  },
+  {
+   "h": "6. Integration and technical users",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "6.1 Rules for technical users"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "One technical user per system pair and direction, and a separate user for SAP standard utilities content (R-NSV-13) and for NNWW custom case flows (R-NSV-14) [propose]. A communication user may be used only for the communication scenario it was created for (SG2026 p.1016).",
+      "Inbound to SCv2: password or certificate on the inbound communication system; the display ID becomes the user name and the user appears under Users and Control > Technical Users (SG2026 p.1015-1016). API users authenticate with OAuth 2.0 client credentials; the client secret is shown only once (SG2026 p.266, p.268).",
+      "Outbound from SCv2: Basic Authentication, Client SSL Certificate, OAuth 2.0 Client Credentials, SAML Bearer Assertion or Token Exchange. SAP recommends not to use Basic in productive tenants (SG2026 p.1016). NNWW standard: X.509 client certificates between Cloud Integration, S/4 and partners; OAuth 2.0 for API Management consumers (SD 8.1).",
+      "Technical users have no UI access (SG2026 p.267), a Valid Until date and a security policy (SG2026 p.266). Certificates must come from a certificate authority listed in SAP Note 2801396 (SG2026 p.1016).",
+      "SCv2 does not support principal propagation: S/4 change documents show the technical user; ISU_C4C_V2_ADT_V shows the SCv2 user (SG2026 p.630). NNWW keeps and reports this log for audits (SD §9)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Technical users and connections"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Role",
+      "Interfaces",
+      "From -> To",
+      "User type and where",
+      "Authentication",
+      "Communication set-up",
+      "Least-privilege scope",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "TU-NSV-01",
+       "R-NSV-13",
+       "IF-NSV-01, -02, -03 (inbound replication)",
+       "Integration Suite -> SCv2",
+       "Inbound communication system user for S/4 (SG2026 p.1015)",
+       "Certificate [propose]; password only in test",
+       "Communication configurations of the SCv2 utilities packages (Master Data, Premise, Contract Account) (SD 8.1)",
+       "BP, contract account, premise and connection object inbound only",
+       "SCv2 project"
+      ],
+      [
+       "TU-NSV-02",
+       "R-NSV-13",
+       "IF-NSV-01 outbound; IF-NSV-05 synchronous calls (Financials, Contract Account, Premise, Move, Common)",
+       "SCv2 -> Integration Suite",
+       "Outbound communication system (SG2026 p.1016)",
+       "Client SSL certificate or OAuth 2.0 client credentials [confirm]",
+       "Communication configurations including 'Integrate Service Cloud Utilities with SAP S/4HANA - Move' (SG2026 p.628); target API path = iFlow endpoint (SG p.301)",
+       "Only the activated operations New Services uses [confirm list]",
+       "SCv2 project"
+      ],
+      [
+       "TU-NSV-03",
+       "R-NSV-13",
+       "IF-NSV-01, -02, -03, -05",
+       "Integration Suite -> S/4 (Cloud Connector)",
+       "S/4 technical (system) user [confirm type]",
+       "X.509 client certificate (SD 8.1)",
+       "SOAMANAGER bindings for isu_c4c_v2_* services (SG2026 p.584); Cloud Connector path /sap/bc/srt/ (SD 8.1)",
+       "Web service execution and the IS-U / FI-CA activities behind them; no dialog [confirm]",
+       "S/4 programme security"
+      ],
+      [
+       "TU-NSV-04",
+       "R-NSV-13",
+       "IF-NSV-02, -03 outbound replication (CONTRACTACCOUNTBULKREPLICATEREQUEST_OUT, premise replication)",
+       "S/4 -> Integration Suite",
+       "S/4 logical port credentials [confirm]",
+       "Client certificate [confirm]",
+       "CONTRACTACCOUNTBULKREPLICATEREQUEST_OUT (API p.2); DRF_0036 for contract accounts and DRF 986_3 for BP are NNWW design (SD 8.1) [confirm]",
+       "Outbound only",
+       "S/4 programme security"
+      ],
+      [
+       "TU-NSV-05",
+       "R-NSV-14",
+       "IF-NSV-06 (D5), -07 (SC-I11), -08 (SC-I10), -13 (G15), -09 (D4)",
+       "Integration Suite -> SCv2 case API",
+       "API user with technical role (SG2026 p.267-268)",
+       "OAuth 2.0 client credentials (SG2026 p.268)",
+       "Case API [confirm API name and version, design 6.8]",
+       "Case service only; update of ZNSV stage, Cityworks work order, installation date, S/4 order status; G15 create of ZNSV [confirm whether a technical role can be limited by case type]",
+       "SCv2 project"
+      ],
+      [
+       "TU-NSV-06",
+       "R-NSV-14",
+       "IF-NSV-06 (D5)",
+       "Cityworks -> Integration Suite",
+       "API Management consumer [confirm]",
+       "OAuth 2.0 client or client certificate [confirm]",
+       "REST endpoint -> iFlow (design 7)",
+       "Only the D5 endpoint",
+       "Distribution / Cityworks owner with SCv2 project"
+      ],
+      [
+       "TU-NSV-07",
+       "R-NSV-14",
+       "IF-NSV-13 (G15)",
+       "MiPortal -> Integration Suite",
+       "API Management consumer",
+       "Own OAuth client and scope (SD §9)",
+       "iFlow; case API",
+       "Create and read ZNSV requests of the signed-in portal user only (SD §9) [confirm]",
+       "Avertra with SCv2 project"
+      ],
+      [
+       "TU-NSV-08",
+       "R-NSV-14",
+       "IF-NSV-07 (SC-I11), IF-NSV-09 (D4)",
+       "S/4 -> Event Mesh",
+       "Event enablement channel (SG p.110) and Event Mesh service key client (SG p.108)",
+       "OAuth 2.0 client ID and secret of the service key (SG p.108-109)",
+       "Channel binding and outbound topics on S/4 on-premise (SG p.110) [confirm topics on the Business Accelerator Hub]",
+       "Topics of the Utilities events used (EV p.3, p.7) only",
+       "S/4 programme; Integration support"
+      ],
+      [
+       "TU-NSV-09",
+       "R-NSV-14",
+       "IF-NSV-07, -09",
+       "Event Mesh -> iFlow",
+       "Webhook with authentication (SG p.109)",
+       "OAuth 2.0 or client certificate [confirm]",
+       "Queue with namespace prefix; subscription; webhook to the iFlow endpoint (SG p.108-109)",
+       "One queue for New Services events [propose]",
+       "Integration support"
+      ],
+      [
+       "TU-NSV-10",
+       "-",
+       "IF-NSV-15 (G10)",
+       "SCv2 -> SAP DQM",
+       "Per G10 design [confirm]",
+       "[confirm]",
+       "[confirm]",
+       "Address validation only",
+       "SCv2 project"
+      ],
+      [
+       "TU-NSV-11",
+       "-",
+       "IF-NSV-10 (OS-P02)",
+       "Processor -> S/4",
+       "File transfer user [confirm]",
+       "SFTP key [confirm]",
+       "Payment lot load",
+       "Payment lot only",
+       "Finance; S/4 programme"
+      ],
+      [
+       "TU-NSV-12",
+       "-",
+       "IF-NSV-11 (#27), -12 (#18), -16 (#29)",
+       "S/4 <-> Cityworks / GIS",
+       "S/4 programme interface users",
+       "S/4 programme standard (SD 8.1)",
+       "S/4 programme",
+       "Not changed by New Services",
+       "S/4 programme"
+      ],
+      [
+       "TU-NSV-13",
+       "-",
+       "IF-NSV-04 (MSH-NSV-02) and MSH-NSV-01, -03 to -05",
+       "SCv2 UI -> S/4 UI (mashup)",
+       "No technical user: the agent's own S/4 user",
+       "SSO through Identity Authentication (SD §9) [confirm SSO to SAP GUI for HTML]",
+       "HTML mashups; host in Frame Source (SG p.185); no sensitive data in parameters (SG p.186-187)",
+       "S/4 roles of chapter 5 apply",
+       "SCv2 project; S/4 security"
+      ],
+      [
+       "TU-NSV-14",
+       "-",
+       "IF-NSV-14",
+       "Mailboxes -> SCv2",
+       "E-mail channel (no user in SCv2)",
+       "Mail server set-up [confirm]",
+       "E-mail channels for the New Services and demolition mailboxes (SG p.87-88)",
+       "Case type ZNSV only",
+       "SCv2 project; City IT"
+      ]
+     ],
+     "widths": [
+      0.65,
+      0.55,
+      1.15,
+      0.9,
+      1.2,
+      1.1,
+      1.5,
+      1.45,
+      1.0
+     ],
+     "landscape": true,
+     "size": 7
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Event Mesh or S/4 outbound messages [confirm]",
+     "lines": [
+      "SD 8.1 states that Advanced Event Mesh is not in the Bill of Materials and that D4 uses S/4 outbound messages to Cloud Integration until Event Mesh is confirmed.",
+      "If Event Mesh is not used, TU-NSV-08 and -09 are replaced by an S/4 outbound connection to Cloud Integration with a client certificate (as TU-NSV-04) for SC-I11 and D4 [propose]. Decide with OD-NSV-17."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.3 SAP_COM communication arrangements"
+    },
+    {
+     "t": "p",
+     "text": "The Solution Guide names SAP_COM_0092 (Enterprise Eventing Integration), SAP_COM_0350 (Service Order OData Integration) and SAP_COM_0008 (Business Partner, Customer, and Supplier Integration) for SAP S/4HANA Cloud (SG p.109-110). NNWW runs S/4HANA on-premise / private edition, where the guide describes channels and outbound topic bindings of enterprise event enablement instead (SG p.110). New Services uses no SCv2 service order (design decision 2). So no SAP_COM arrangement is used for New Services [propose] [confirm the S/4 edition with the S/4 programme]."
+    },
+    {
+     "t": "h2",
+     "text": "6.4 Integration support role (R-NSV-12)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Business service",
+      "Apps",
+      "Use",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "sap.crm.service.adminService",
+       "sap.crm.adminservice.uiapp.admin; ...uiapp.adminconsole",
+       "Settings access (Admin switch on)",
+       "SG p.298-299"
+      ],
+      [
+       "sap.crm.service.dataConnectorService",
+       "communicationSystemsApp; dataConnectorConfigApp; monitoringApp",
+       "Communication systems and configurations; Message Monitoring with Retry",
+       "SG p.299-301"
+      ],
+      [
+       "inboundDataConnectorService; outboundDataConnectorService",
+       "eventMonitoringApp (outbound)",
+       "Inbound and outbound configurations; Event Monitoring with Resend",
+       "SG2026 p.1011; p.297"
+      ],
+      [
+       "sap.crm.service.homepageService",
+       "homepage",
+       "Home page",
+       "SG p.299"
+      ],
+      [
+       "sap.crm.service.valueMappingService",
+       "valuemappingApp",
+       "Value mapping (Pass-Through or Raise Error)",
+       "SG p.299, p.302-303"
+      ]
+     ],
+     "widths": [
+      2.0,
+      2.2,
+      1.9,
+      0.9
+     ],
+     "ref_col": 3
+    },
+    {
+     "t": "p",
+     "text": "R-NSV-12 has no write access on Case, Accounts or Financials. A failed message is retried after the data owner fixes the data (E5). Integration support does not change business data to make a message pass (SOD-NSV-07)."
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-72",
+     "caption": "Technical user and inbound communication system for the case API (TU-NSV-05) [propose] - Technical Users / Communication Systems - R-NSV-12",
+     "path": "User Menu > System Settings > All Settings > Users and Control > Users > Technical Users; Integration > Communication Systems (SG2026 p.266-268, p.1015)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-36",
+     "caption": "Message Monitoring and Event Monitoring for ZNSV messages - Message / Event Monitoring - R-NSV-12",
+     "path": "User Menu > System Settings > All Settings > Message Monitoring / Event Monitoring (SG p.299-300) [confirm path]"
+    },
+    {
+     "t": "h2",
+     "text": "6.5 Secrets and certificates"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Rule",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Client secrets of API users and service keys",
+       "Copied once into the Integration Suite security material; never sent by e-mail; regenerated on a leaver of the integration team or yearly [propose] (SG2026 p.266)",
+       "Integration support"
+      ],
+      [
+       "Certificates",
+       "From an SAP-accepted CA (SAP Note 2801396; SG2026 p.1016); expiry alert 30 days before (SD); renewal in test first",
+       "Integration support; S/4 programme"
+      ],
+      [
+       "Passwords of inbound communication users",
+       "Only in test tenants; productive tenants use certificates (SG2026 p.1016) [propose]",
+       "SCv2 project"
+      ],
+      [
+       "Valid Until of technical users",
+       "Set to the certificate end date; reviewed in the quarterly access review (SG2026 p.266)",
+       "SCv2 project"
+      ]
+     ],
+     "widths": [
+      2.0,
+      3.8,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Segregation of duties",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "7.1 SoD rules"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Rule",
+      "Conflicting functions",
+      "Preventive control",
+      "Detective control",
+      "Test",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "SOD-NSV-01",
+       "The person who posts a fee cannot approve a waiver, credit or deviation of that fee",
+       "Fee posting (Manual Posting, S4-NSV-01, FPE1) vs approval of AP-NSV-01",
+       "Approvers are the Supervisor (Manager of processor) and Accounting; Z_NSV_SUPERVISOR has no Financials write [propose]; Z_NSV_ACCOUNTING has no Manual Posting",
+       "Monthly: AP-NSV-01 approvals where the approver is also the processor or the poster in ISU_C4C_V2_ADT_V",
+       "SEC-NSV-02, -11",
+       "Design 5.6; SG2026 p.630"
+      ],
+      [
+       "SOD-NSV-02",
+       "An approver cannot approve their own request",
+       "Request of an approval vs decision on it",
+       "Supervisor is not processor of a ZNSV case that needs approval; if unavoidable, the next manager up approves [confirm 'Manager of processor' logic]. SAP material held does not show a self-approval block [confirm]",
+       "Monthly: approvals where processor = approver (approval timeline export)",
+       "SEC-NSV-12 (TS-NSV-34 step 4)",
+       "SG p.191-192"
+      ],
+      [
+       "SOD-NSV-03",
+       "New Services posts charges, never payments",
+       "Fee posting vs payment posting",
+       "No payment transaction in Z_NSV_S4_ADMIN_TECH; no Make Payment in Z_NEW_SERVICE layout [confirm]; payments only by OS-P02 or cash desk",
+       "Daily processor reconciliation (BPD-10 control)",
+       "SEC-NSV-01 (TS-NSV-34 steps 1-3)",
+       "BPD-10 controls; design 5.12"
+      ],
+      [
+       "SOD-NSV-04",
+       "Refund approval, reversal and payout are not done by one person",
+       "Approval of AP-NSV-03 vs reversal / refund posting",
+       "AP-NSV-03 needs Supervisor and Accounting (All Approvals Required); the refund poster is not the Accounting approver [propose]; small team: Supervisor approval plus monthly review [confirm]",
+       "Monthly list of refunds with approver and poster",
+       "SEC-NSV-14",
+       "Design 5.6; BPD-05"
+      ],
+      [
+       "SOD-NSV-05",
+       "Release before payment needs two people other than the releaser",
+       "Release of the NSI order vs AP-NSV-02 decision",
+       "AP-NSV-02 approvers are Supervisor and Accounting (All Approvals Required); the technician releases",
+       "Weekly view 'Released without Paid' (AL-NSV-25)",
+       "SEC-NSV-15",
+       "Design 5.6, T30"
+      ],
+      [
+       "SOD-NSV-06",
+       "Configuration and business work are apart",
+       "Changing AF-NSV / AP-NSV / approver lists / Automatic Approval vs approving or processing cases",
+       "R-NSV-11 users hold no New Services business role in production [propose]; changes go through the development tenant and change project (SG2026 p.1091)",
+       "Monthly review of the role and configuration change log (SG2026 p.273, p.938-940)",
+       "SEC-NSV-13, -16",
+       "SG2026 p.1091"
+      ],
+      [
+       "SOD-NSV-07",
+       "Integration support does not change business data",
+       "Retry / Resend vs editing cases, accounts, financials",
+       "R-NSV-12 role has no write on Case, Accounts, Financials",
+       "Message log review in hypercare",
+       "SEC-NSV-17 (TS-NSV-34 step 14)",
+       "SG p.298-300"
+      ],
+      [
+       "SOD-NSV-08",
+       "The two approvers of one process are two people",
+       "Supervisor approval vs Accounting approval on AP-NSV-02, -03",
+       "No user holds both Z_NSV_SUPERVISOR and Z_NSV_ACCOUNTING (7.2)",
+       "Quarterly access review",
+       "SEC-NSV-03",
+       "Design 5.6"
+      ],
+      [
+       "SOD-NSV-09",
+       "Account set-up and refund payee are checked",
+       "Contract account or bank data creation by New Services vs refund payout",
+       "Refund only to the payer of record of the original payment (BPD-05) [propose]; New Services does not maintain bank data for refunds",
+       "Monthly refund list against payment source",
+       "SEC-NSV-14",
+       "BPD-05 [confirm]"
+      ],
+      [
+       "SOD-NSV-10",
+       "Nobody acts as another user for business actions",
+       "Sign In as Another User vs approvals and postings",
+       "Only R-NSV-11 has the user and role services (SG2026 p.268); use only for support with a ticket [propose]",
+       "Audit log review (SG2026 p.938)",
+       "SEC-NSV-18",
+       "SG2026 p.268"
+      ],
+      [
+       "SOD-NSV-11",
+       "People do not use technical users",
+       "Technical user credentials vs dialog work",
+       "API users have no UI (SG2026 p.267); secrets only in Integration Suite security material",
+       "Quarterly check of technical user logins and Valid Until",
+       "SEC-NSV-19",
+       "SG2026 p.266-267"
+      ],
+      [
+       "SOD-NSV-12",
+       "Access requester and access approver are different",
+       "Requesting a role vs approving the request",
+       "Line manager requests, role owner approves (8.3); security administrator assigns",
+       "Quarterly access review",
+       "SEC-NSV-20",
+       "SD §9 (SoD review)"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.5,
+      1.4,
+      2.3,
+      1.5,
+      0.95,
+      1.1
+     ],
+     "landscape": true,
+     "ref_col": 6,
+     "size": 7
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Role combinations"
+    },
+    {
+     "t": "p",
+     "text": "The more permissive role wins (SG p.63). A combined assignment can therefore undo a restriction. The table lists which combinations are allowed on one user."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Combination",
+      "Allowed",
+      "Why",
+      "If needed anyway"
+     ],
+     "rows": [
+      [
+       "Z_NEW_SERVICE + Z_NSV_ACCOUNTING",
+       "No",
+       "Fee posting plus approval of AP-NSV-01 step 2, -02, -03 (SOD-NSV-01, -04)",
+       "-"
+      ],
+      [
+       "Z_NEW_SERVICE + Customer Service cash desk role",
+       "No",
+       "Fee posting plus payment posting (SOD-NSV-03)",
+       "-"
+      ],
+      [
+       "Z_NSV_SUPERVISOR + Z_NSV_ACCOUNTING",
+       "No",
+       "Both approvers of AP-NSV-02 and -03 in one person (SOD-NSV-08)",
+       "-"
+      ],
+      [
+       "Z_NSV_SUPERVISOR + Z_NEW_SERVICE",
+       "No",
+       "Z_NEW_SERVICE adds Financials write back (more permissive wins) (SOD-NSV-01)",
+       "Supervisor uses Z_NSV_SUPERVISOR only"
+      ],
+      [
+       "Z_NEW_SERVICE + Z_CSR",
+       "With review",
+       "Z_CSR may add Financials write (Make Payment) [confirm content of Z_CSR]",
+       "Check with SEC-NSV-03 (TS-NSV-34 step 3) before assignment"
+      ],
+      [
+       "SCv2 administrator + any New Services business role (production)",
+       "No",
+       "Change of approvers or rules plus business work (SOD-NSV-06)",
+       "Separate admin user for the same person, logged"
+      ],
+      [
+       "Integration role + any business role",
+       "No",
+       "SOD-NSV-07",
+       "-"
+      ],
+      [
+       "Z_NEW_SERVICE + Z_NSV_FIELD_READ",
+       "Yes",
+       "Read role adds nothing",
+       "-"
+      ],
+      [
+       "Z_NSV_S4_ADMIN_TECH + Z_NSV_S4_ACCOUNTING",
+       "No",
+       "Fee fallback posting plus reversal and refund (SOD-NSV-01, -04)",
+       "-"
+      ],
+      [
+       "Z_NSV_S4_ADMIN_TECH + Z_NSV_S4_ENGINEER",
+       "Yes",
+       "Same team; engineer content is a subset except the data environment",
+       "-"
+      ]
+     ],
+     "widths": [
+      2.3,
+      0.8,
+      2.4,
+      1.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.3 Access reviews"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Review",
+      "Frequency",
+      "Who",
+      "Input",
+      "Output"
+     ],
+     "rows": [
+      [
+       "Role assignment review (SCv2 and S/4)",
+       "Quarterly",
+       "Role owners: New Services Supervisor (R-NSV-01, -02, -05), Accounting lead (R-NSV-04), Customer Service supervisor (R-NSV-03)",
+       "Assigned Business Users tab per role (SG2026 p.273); S/4 user-role list",
+       "Signed list; removals within 5 business days [propose]"
+      ],
+      [
+       "Approver set-up review",
+       "Monthly",
+       "New Services Supervisor; R-NSV-11",
+       "AP-NSV-01 to -05 approver lists and org unit managers; change log",
+       "Confirmed list; Automatic Approval Off"
+      ],
+      [
+       "SoD detective checks SOD-NSV-01, -02, -04, -09",
+       "Monthly",
+       "Accounting lead; internal audit",
+       "Approval timeline export; ISU_C4C_V2_ADT_V; refund list",
+       "Exceptions with follow-up on the case"
+      ],
+      [
+       "Technical users and certificates",
+       "Quarterly",
+       "Integration support",
+       "Technical Users list; certificate expiry list",
+       "Renewed or removed users"
+      ]
+     ],
+     "widths": [
+      1.6,
+      0.8,
+      2.0,
+      1.6,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Role-to-user mapping template",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This template is filled by NNWW Security in its access tool. It holds user IDs, never names, in this document. One row per user. The example rows use the fictitious test users of the Test Scripts (TD-USR, DOC-NSV-03); production rows start empty."
+    },
+    {
+     "t": "h2",
+     "text": "8.1 Part A: identity and SCv2"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "NNWW user ID",
+      "Position (job title)",
+      "SCv2 org unit",
+      "Org unit manager",
+      "R-NSV",
+      "SCv2 business role(s)",
+      "Page layout",
+      "Library 'New Services'",
+      "Valid from / to"
+     ],
+     "rows": [
+      [
+       "1",
+       "TEST_NSV_TECH01",
+       "Administrative Technician (test)",
+       "Engineering / New Service",
+       "No",
+       "R-NSV-01",
+       "Z_NEW_SERVICE",
+       "Z_NEW_SERVICE layout",
+       "Read",
+       "Test cycle"
+      ],
+      [
+       "2",
+       "TEST_NSV_ENG01",
+       "Engineering Specialist (test)",
+       "Engineering / New Service",
+       "No",
+       "R-NSV-02",
+       "Z_NEW_SERVICE",
+       "Research layout",
+       "Read",
+       "Test cycle"
+      ],
+      [
+       "3",
+       "TEST_NSV_SUP01",
+       "New Services Supervisor (test)",
+       "Engineering / New Service",
+       "Yes",
+       "R-NSV-05",
+       "Z_NSV_SUPERVISOR",
+       "Supervisor layout",
+       "Read / write",
+       "Test cycle"
+      ],
+      [
+       "4",
+       "TEST_NSV_ACC01",
+       "Accounting Specialist (test)",
+       "WW Accounting",
+       "No",
+       "R-NSV-04",
+       "Z_NSV_ACCOUNTING",
+       "Accounting layout",
+       "-",
+       "Test cycle"
+      ],
+      [
+       "5",
+       "TEST_NSV_FLD01",
+       "Distribution Operations (test)",
+       "Distribution Administration",
+       "No",
+       "R-NSV-06",
+       "Z_NSV_FIELD_READ",
+       "Field read layout",
+       "-",
+       "Test cycle"
+      ],
+      [
+       "6",
+       "<NNWW user ID>",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "<NNWW user ID>",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "widths": [
+      0.3,
+      1.1,
+      1.3,
+      1.2,
+      0.7,
+      0.7,
+      1.2,
+      1.1,
+      0.8,
+      1.1
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "8.2 Part B: S/4, approvals and sign-off"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "NNWW user ID",
+      "S/4 user ID",
+      "Launchpad role(s)",
+      "Back-end role(s)",
+      "Approver in",
+      "SoD check (7.2)",
+      "Requested by (role)",
+      "Approved by (role)",
+      "Date"
+     ],
+     "rows": [
+      [
+       "1",
+       "TEST_NSV_TECH01",
+       "[test user]",
+       "Z_NSV_S4_ADMIN_TECH",
+       "[confirm]",
+       "-",
+       "Done: no conflict",
+       "Line manager",
+       "Role owner",
+       "-"
+      ],
+      [
+       "2",
+       "TEST_NSV_ENG01",
+       "[test user]",
+       "Z_NSV_S4_ENGINEER",
+       "[confirm]",
+       "-",
+       "Done",
+       "Line manager",
+       "Role owner",
+       "-"
+      ],
+      [
+       "3",
+       "TEST_NSV_SUP01",
+       "[test user]",
+       "Z_NSV_S4_DISPLAY",
+       "[confirm]",
+       "AP-NSV-01 step 1 (manager), -02 to -05",
+       "Done: no Z_NEW_SERVICE",
+       "Line manager",
+       "Role owner",
+       "-"
+      ],
+      [
+       "4",
+       "TEST_NSV_ACC01",
+       "[test user]",
+       "Z_NSV_S4_ACCOUNTING",
+       "[confirm]",
+       "AP-NSV-01 step 2, -02, -03 (Direct Approver)",
+       "Done: no Z_NEW_SERVICE",
+       "Line manager",
+       "Role owner",
+       "-"
+      ],
+      [
+       "5",
+       "TEST_NSV_FLD01",
+       "[test user]",
+       "None or Z_NSV_S4_DISPLAY [confirm]",
+       "-",
+       "-",
+       "Done",
+       "Line manager",
+       "Role owner",
+       "-"
+      ],
+      [
+       "6",
+       "<NNWW user ID>",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "<NNWW user ID>",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "widths": [
+      0.3,
+      1.1,
+      0.9,
+      1.5,
+      1.0,
+      1.5,
+      1.2,
+      0.8,
+      0.8,
+      0.4
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "8.3 Joiner, mover and leaver steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Event",
+      "Steps",
+      "Who",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Joiner",
+       "1. Line manager requests the R-NSV role. 2. Role owner approves. 3. Security creates the SCv2 business user from the employee (SG p.62), assigns the business role and the org unit with the primary indicator (SG p.38). 4. S/4 security assigns the launchpad and back-end roles. 5. User runs the access check of chapter 3 of the role manual.",
+       "Line manager; role owner; security administrators",
+       "Before the first case"
+      ],
+      [
+       "Mover",
+       "Remove old roles first, then add new ones. Check 7.2. If the user was a Direct Approver or org unit manager, update AP-NSV-01 to -05 and the org structure the same day.",
+       "Security; R-NSV-11",
+       "On the move date"
+      ],
+      [
+       "Leaver",
+       "Lock SCv2 and S/4 users; remove from approver lists and org unit manager; reassign open ZNSV cases of the user to the team; check open approvals waiting for the user.",
+       "Security; R-NSV-11; New Services Supervisor",
+       "On the leaving day"
+      ],
+      [
+       "Absence of an approver",
+       "Deputy approach of 3.7; time-limited; logged.",
+       "R-NSV-11; Supervisor",
+       "Before the absence"
+      ]
+     ],
+     "widths": [
+      1.0,
+      4.0,
+      1.2,
+      0.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.4 Expected users per role"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "R-NSV",
+      "Expected number of users",
+      "SCv2 user licence",
+      "Note"
+     ],
+     "rows": [
+      [
+       "R-NSV-01, -02",
+       "[confirm]",
+       "Full user [confirm]",
+       "New Services team"
+      ],
+      [
+       "R-NSV-03",
+       "[confirm]",
+       "Existing CSR licence",
+       "Only ZNSV read added"
+      ],
+      [
+       "R-NSV-04",
+       "[confirm]",
+       "[confirm]",
+       "Approvers and FI-CA work"
+      ],
+      [
+       "R-NSV-05",
+       "[confirm]",
+       "Full user [confirm]",
+       "Plus deputy"
+      ],
+      [
+       "R-NSV-06, -07, -08",
+       "[confirm]",
+       "Lower-cost SKU if NNWW has one [confirm] (Manage SKUs, SG2026 p.274)",
+       "Read and notes only"
+      ],
+      [
+       "R-NSV-09",
+       "[confirm]",
+       "Existing billing licence",
+       "Only ZNSV read added"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.5,
+      2.6,
+      1.6
+     ]
+    },
+    {
+     "t": "p",
+     "text": "SD flags the 50-user SCv2 licence against the user population as a decision (SD §1) [confirm with the licence owner]."
+    }
+   ]
+  },
+  {
+   "h": "9. Security test checklist",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The checks below are run in system integration test and repeated in UAT with the test users of the Test Scripts (TD-USR-01 to -16). Each check links to a TS-NSV script and step, and to the access check in the role manual. Checks marked 'New step [propose]' should be added to TS-NSV-34 or to the go-live checklist (DOC-NSV-14)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Check",
+      "Role / test user",
+      "How",
+      "Expected",
+      "Linked test",
+      "Manual / ref"
+     ],
+     "rows": [
+      [
+       "SEC-NSV-01",
+       "No payment posting for New Services",
+       "R-NSV-01 (TEST_NSV_TECH01)",
+       "Post a cheque or payment on the test CA in S/4; open Make Payment in SCv2",
+       "Authorisation error; Make Payment not offered [confirm]",
+       "TS-NSV-34 step 1",
+       "DOC-NSV-06 3.1"
+      ],
+      [
+       "SEC-NSV-02",
+       "Manual Posting limited to fee transactions",
+       "R-NSV-01",
+       "Open Manual Posting; choose a payment or write-off transaction",
+       "Not offered or denied [confirm 10.05]",
+       "TS-NSV-34 step 2",
+       "DOC-NSV-06 ch. 10"
+      ],
+      [
+       "SEC-NSV-03",
+       "Combined roles do not add rights",
+       "TEST_NSV_TECH03 (R-NSV-01 plus second agent role)",
+       "Repeat SEC-NSV-01 and -02",
+       "Still denied (SG p.63)",
+       "TS-NSV-34 step 3",
+       "7.2"
+      ],
+      [
+       "SEC-NSV-04",
+       "Requester cannot approve own request",
+       "R-NSV-01",
+       "Request AP-NSV-01; open notifications and the case Approval tab",
+       "No approve or reject action for the requester",
+       "TS-NSV-34 step 4",
+       "SOD-NSV-02"
+      ],
+      [
+       "SEC-NSV-05",
+       "Team write restriction works",
+       "R-NSV-01; R-NSV-05",
+       "Edit a ZNSV case of team Engineering / New Service; edit a case of another team",
+       "First allowed; second read only [confirm rule behaviour]",
+       "New step for TS-NSV-34 [propose]",
+       "4.2"
+      ],
+      [
+       "SEC-NSV-06",
+       "Accounting is read only on case fields",
+       "R-NSV-04",
+       "Change stage, Fee amount, Deviation amount on a test case",
+       "Denied; approve and notes allowed",
+       "TS-NSV-34 step 5",
+       "DOC-NSV-09 3.3"
+      ],
+      [
+       "SEC-NSV-07",
+       "Field roles are read only",
+       "R-NSV-06, -07, -08",
+       "Change stage; send case e-mail; open CAA1 tab; R-NSV-07 completes step 17",
+       "Denied except notes and step 17 [confirm]",
+       "TS-NSV-34 step 7",
+       "DOC-NSV-11 3.3"
+      ],
+      [
+       "SEC-NSV-08",
+       "Customer Service is read only on ZNSV",
+       "R-NSV-03",
+       "Complete steps 6, 11, 13 on a ZNSV case; process the ZMOV sub-case",
+       "ZNSV steps denied; ZMOV allowed",
+       "TS-NSV-34 step 8",
+       "DOC-NSV-08 3.1"
+      ],
+      [
+       "SEC-NSV-09",
+       "Engineer cannot release orders",
+       "R-NSV-02",
+       "Release an NSI order in IW32",
+       "Denied",
+       "TS-NSV-34 step 9",
+       "DOC-NSV-07 3.2"
+      ],
+      [
+       "SEC-NSV-10",
+       "Billing apps for billing; ZNSV read only",
+       "R-NSV-09",
+       "Open F3133, F3134; edit a ZNSV case",
+       "Apps open; case read only",
+       "TS-NSV-34 step 10",
+       "5.2"
+      ],
+      [
+       "SEC-NSV-11",
+       "Supervisor has no Manual Posting",
+       "R-NSV-05",
+       "Open the CA Financials Create menu",
+       "Manual Posting not offered [propose]",
+       "New step for TS-NSV-34 [propose]",
+       "SOD-NSV-01"
+      ],
+      [
+       "SEC-NSV-12",
+       "Supervisor as processor: approval goes up",
+       "R-NSV-05 as processor",
+       "Request AP-NSV-01 on a case where the Supervisor is processor",
+       "Approver is the next manager, not the Supervisor [confirm]",
+       "New step for TS-NSV-34 [propose]",
+       "SOD-NSV-02"
+      ],
+      [
+       "SEC-NSV-13",
+       "Supervisor cannot change rules or approvers",
+       "R-NSV-05",
+       "Open Settings > Business Flow > Autoflow and Approval",
+       "No access",
+       "TS-NSV-34 step 6",
+       "DOC-NSV-10 3.4"
+      ],
+      [
+       "SEC-NSV-14",
+       "Refund needs two approvers",
+       "R-NSV-04, -05",
+       "Request AP-NSV-03; only one approves",
+       "Not approved until both approve (All Approvals Required)",
+       "TS-NSV-21; TS-NSV-26 step 3",
+       "SOD-NSV-04"
+      ],
+      [
+       "SEC-NSV-15",
+       "Release override needs two approvers",
+       "R-NSV-04, -05",
+       "Request AP-NSV-02; reject by Accounting",
+       "Step 13 stays blocked",
+       "TS-NSV-10; TS-NSV-26 step 2",
+       "SOD-NSV-05"
+      ],
+      [
+       "SEC-NSV-16",
+       "Automatic Approval Off on all AP-NSV",
+       "R-NSV-11",
+       "Check the five processes; request with no approver",
+       "Nothing approved automatically",
+       "TS-NSV-27",
+       "E4"
+      ],
+      [
+       "SEC-NSV-17",
+       "Integration support cannot edit cases",
+       "R-NSV-12",
+       "Retry a message; try to edit a ZNSV case",
+       "Retry allowed; edit denied",
+       "TS-NSV-34 step 14",
+       "6.4"
+      ],
+      [
+       "SEC-NSV-18",
+       "Sign In as Another User restricted",
+       "Non-admin user; R-NSV-11",
+       "Look for the menu entry as a business user",
+       "Not offered to business users (SG2026 p.268)",
+       "New step [propose]",
+       "SOD-NSV-10"
+      ],
+      [
+       "SEC-NSV-19",
+       "Case API user limited",
+       "TU-NSV-05 (TEST_NSV_API01)",
+       "Call the case API to change a non-ZNSV case or a field outside the agreed list",
+       "Rejected or limited [confirm]",
+       "TS-NSV-34 step 13",
+       "6.2"
+      ],
+      [
+       "SEC-NSV-20",
+       "Access request approved by role owner",
+       "Security",
+       "Sample 5 assignments from the access tool",
+       "Requester and approver differ",
+       "UAT sign-off check [propose]",
+       "8.3"
+      ],
+      [
+       "SEC-NSV-21",
+       "MiPortal user sees own requests only",
+       "R-NSV-10 (TEST Portal Developer)",
+       "Search a request of another developer",
+       "Only own requests visible",
+       "TS-NSV-34 step 12; TS-NSV-30",
+       "TU-NSV-07"
+      ],
+      [
+       "SEC-NSV-22",
+       "Other agents do not see the Library folder",
+       "TEST_OTHER_AGENT01",
+       "Open Library folder 'New Services'",
+       "Hidden or denied [confirm]",
+       "TS-NSV-34 step 11",
+       "4.5"
+      ],
+      [
+       "SEC-NSV-23",
+       "Agent attribution of S/4 changes",
+       "R-NSV-01",
+       "Create a CA by mashup and run a move-in; read ISU_C4C_V2_ADT_V",
+       "Move-in shows the SCv2 user; CAA1 shows the user's own S/4 user",
+       "TS-NSV-01 (move-in step) [propose]",
+       "SG2026 p.630"
+      ],
+      [
+       "SEC-NSV-24",
+       "Restriction rules after transport",
+       "R-NSV-11",
+       "Compare restriction rules and user assignments in the target tenant",
+       "Re-maintained by hand (SG2026 p.1091)",
+       "Cutover check [propose]",
+       "2.1"
+      ],
+      [
+       "SEC-NSV-25",
+       "No Basic authentication in production",
+       "R-NSV-12",
+       "List communication systems by authentication type (SG p.300)",
+       "None with Basic in production",
+       "Go-live check [propose]",
+       "6.1"
+      ],
+      [
+       "SEC-NSV-26",
+       "Certificates valid",
+       "R-NSV-12",
+       "Check certificate end dates of TU-NSV-01 to -09",
+       "More than 90 days left at go-live [propose]",
+       "Go-live check [propose]",
+       "6.5"
+      ],
+      [
+       "SEC-NSV-27",
+       "Frame Source holds only agreed hosts",
+       "R-NSV-11",
+       "Open Content Security Policy > Frame Source",
+       "Only S/4, GIS, Cityworks hosts of design 5.10",
+       "Config check (SS-NSV-17)",
+       "3.8"
+      ],
+      [
+       "SEC-NSV-28",
+       "Mashup parameters carry no sensitive data",
+       "R-NSV-11",
+       "Review MSH-NSV-01 to -07 parameters",
+       "Only IDs (BP, CA, premise, order, WO) (SG p.186-187)",
+       "Config check (SS-NSV-16)",
+       "TU-NSV-13"
+      ],
+      [
+       "SEC-NSV-29",
+       "Leaver removed from approvals",
+       "R-NSV-11",
+       "Lock a test approver; check AP-NSV lists and open approvals",
+       "Removed; open items re-routed",
+       "UAT sign-off check [propose]",
+       "8.3"
+      ],
+      [
+       "SEC-NSV-30",
+       "Replication and event users scoped",
+       "R-NSV-12",
+       "Use TU-NSV-01 credentials to call the case API; use TU-NSV-05 for BP replication",
+       "Both rejected",
+       "TS-NSV-29, TS-NSV-33 (negative step) [propose]",
+       "6.1"
+      ],
+      [
+       "SEC-NSV-31",
+       "Communication user has no dialog logon",
+       "R-NSV-13 (TEST_NSV_COMM01)",
+       "Log on with the communication user to the SCv2 UI and to the S/4 Fiori launchpad",
+       "Logon not possible; the add-on calls of TS-NSV-01 still work",
+       "TS-NSV-34 step 15",
+       "6.1; TU-NSV-01 to -03"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.5,
+      1.15,
+      2.05,
+      1.7,
+      1.15,
+      1.2
+     ],
+     "landscape": true,
+     "ref_col": 6,
+     "size": 7
+    },
+    {
+     "t": "h2",
+     "text": "9.1 Access checks in the role manuals"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Manual",
+      "Role",
+      "Access chapter",
+      "Checks there",
+      "Security checks here"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-06 Administrative Technician",
+       "R-NSV-01",
+       "Ch. 3 System access you need",
+       "Business role, layout, mashupService, Library, team, launchpad tiles",
+       "SEC-NSV-01, -02, -03, -04, -05, -23"
+      ],
+      [
+       "DOC-NSV-07 Engineering Specialist",
+       "R-NSV-02",
+       "Ch. 3.5 Access check",
+       "Case edit, bell, Library, MSH-NSV-04, launchpad page, GIS",
+       "SEC-NSV-09"
+      ],
+      [
+       "DOC-NSV-08 Customer Service Agent",
+       "R-NSV-03",
+       "Ch. 3 System access you need",
+       "ZNSV read, ZMOV, move-out, CA Financials, cash desk",
+       "SEC-NSV-08"
+      ],
+      [
+       "DOC-NSV-09 Accounting",
+       "R-NSV-04",
+       "Ch. 3.3 Access check",
+       "Bell, case read, Approval tab, CA Financials, launchpad page, negative stage change",
+       "SEC-NSV-06, -14, -15"
+      ],
+      [
+       "DOC-NSV-10 Supervisor / Approver",
+       "R-NSV-05",
+       "Ch. 3.4 Access check",
+       "Notifications, team cases, Approval tab, saved searches, tiles, negative settings",
+       "SEC-NSV-11, -12, -13"
+      ],
+      [
+       "DOC-NSV-11 Field Operations",
+       "R-NSV-06 to -08",
+       "Ch. 3.3 Access check",
+       "Case read, note, step 17, notifications, e-mail reply, S/4 display",
+       "SEC-NSV-07"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.0,
+      1.5,
+      3.4,
+      1.7
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "10. Build steps and open points",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "10.1 Build steps (CFG-NSV-10)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Step",
+      "System",
+      "Who",
+      "After design build step (5.13)"
+     ],
+     "rows": [
+      [
+       "1",
+       "Org units: service unit Engineering / New Service with the Supervisor as manager; WW Accounting, Distribution Administration, Metering & AMI as teams (design 5.8)",
+       "SCv2",
+       "R-NSV-11",
+       "Before 7 (autoflow recipients) and 8 (approvers)"
+      ],
+      [
+       "2",
+       "Business roles Z_NEW_SERVICE (update), Z_NSV_SUPERVISOR, Z_NSV_ACCOUNTING, Z_NSV_FIELD_READ; ZNSV read in Z_CSR and Z_BILLING; services and restriction rules of 3.2 and 4.2",
+       "SCv2",
+       "R-NSV-11",
+       "With 9 (mashupService)"
+      ],
+      [
+       "3",
+       "Page layouts and assignment rules of 3.5",
+       "SCv2",
+       "R-NSV-11",
+       "After 10 (case type)"
+      ],
+      [
+       "4",
+       "Library folder access (4.5); template and e-mail channel restrictions",
+       "SCv2",
+       "R-NSV-11",
+       "With 6"
+      ],
+      [
+       "5",
+       "Approvers of AP-NSV-01 to -05 (3.7); Automatic Approval Off",
+       "SCv2",
+       "R-NSV-11",
+       "8"
+      ],
+      [
+       "6",
+       "Technical users and communication systems TU-NSV-01, -02, -05 (6.2)",
+       "SCv2; Integration Suite",
+       "R-NSV-12",
+       "Before integration test"
+      ],
+      [
+       "7",
+       "S/4 launchpad roles of 5.1 and back-end roles of 5.3; technical user TU-NSV-03, -04",
+       "S/4",
+       "S/4 programme security",
+       "Before 13 (test)"
+      ],
+      [
+       "8",
+       "Test users TD-USR-01 to -16 with the target roles",
+       "SCv2; S/4; MiPortal",
+       "Security; Avertra",
+       "Before 13"
+      ],
+      [
+       "9",
+       "Run chapter 9 checks; sign off in UAT (DOC-NSV-21)",
+       "All",
+       "Test lead; role owners",
+       "13"
+      ],
+      [
+       "10",
+       "Production: re-maintain restriction rules and user assignments after transport (SG2026 p.1091)",
+       "SCv2",
+       "R-NSV-11",
+       "Cutover (DOC-NSV-13)"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.6,
+      1.0,
+      1.1,
+      1.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.2 Open points"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Point",
+      "Owner",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 role IDs: Z_NSV_SUPERVISOR, Z_NSV_ACCOUNTING, Z_NSV_FIELD_READ; existing ids of Z_CSR, Z_BILLING, admin and integration roles",
+       "SCv2 lead; NNWW Security",
+       "D.1 [confirm]; OD-NSV-29 covers the S/4 names only"
+      ],
+      [
+       "2",
+       "S/4 launchpad role names Z_NSV_S4_ADMIN_TECH, Z_NSV_S4_ENGINEER, Z_NSV_S4_DISPLAY, Z_NSV_S4_ACCOUNTING; FI-CA template role ids; cash desk role id",
+       "S/4 programme security",
+       "OD-NSV-29"
+      ],
+      [
+       "3",
+       "Back-end authorisation objects and values for NSI order release, FI-CA fee posting fallback, reversal, refund, CA category, TMD change",
+       "S/4 programme security; FI-CA workstream",
+       "5.3; OD-NSV-11, -14"
+      ],
+      [
+       "4",
+       "Can Manual Posting be limited to New Services main / sub-transactions, and where (SCv2 or add-on settings in S/4)?",
+       "FI-CA workstream; SCv2 lead",
+       "OD-NSV-14; BPD-10 10.05"
+      ],
+      [
+       "5",
+       "Can Make Payment and Reverse on Open Items be hidden or blocked per role?",
+       "SCv2 lead (tenant check)",
+       "SG2026 p.600-601"
+      ],
+      [
+       "6",
+       "Does the org unit restriction on Case evaluate the case team? Can R-NSV-07 complete step 17 without case write?",
+       "SCv2 lead (tenant check)",
+       "4.2"
+      ],
+      [
+       "7",
+       "Does SCv2 stop a requester from approving their own request; how does 'Manager of processor' resolve when the processor is the manager?",
+       "SCv2 lead (tenant check)",
+       "SOD-NSV-02; OD-NSV-38 [propose]"
+      ],
+      [
+       "8",
+       "Jurisdiction restriction: option A (none) confirmed?",
+       "New Services Supervisor; NNWW Security",
+       "4.3; OD-NSV-39 [propose]"
+      ],
+      [
+       "9",
+       "Case API technical role: can it be limited to case type ZNSV and the agreed fields?",
+       "SCv2 lead",
+       "TU-NSV-05; SEC-NSV-19"
+      ],
+      [
+       "10",
+       "Event Mesh in the BTP contract, or S/4 outbound messages for SC-I11 and D4 (changes TU-NSV-08, -09)",
+       "Steering; Integration lead",
+       "OD-NSV-17; SD 8.1"
+      ],
+      [
+       "11",
+       "Authentication of DQM (G10), the OS-P02 file transfer and the Cityworks D5 consumer",
+       "SCv2 project; Finance; Cityworks owner",
+       "TU-NSV-06, -10, -11"
+      ],
+      [
+       "12",
+       "SSO to SAP GUI for HTML for the mashups; password login off for business users",
+       "City IT; S/4 programme",
+       "2.3; TU-NSV-13"
+      ],
+      [
+       "13",
+       "Visibility of the signed fee sheet (Federal Tax ID) to all roles with ZNSV read",
+       "NNWW Security; New Services Supervisor",
+       "4.5"
+      ],
+      [
+       "14",
+       "Customer Service approver of AP-NSV-05 and its SCv2 access",
+       "Customer Service",
+       "OD-NSV-26"
+      ],
+      [
+       "15",
+       "Is Manual Posting recorded in ISU_C4C_V2_AUDIT? The service list of SG2026 p.630-631 shows move, one-time payment and contract account create, not manual posting",
+       "SCv2 lead; SAP",
+       "SG2026 p.630-631; SOD-NSV-01"
+      ],
+      [
+       "16",
+       "S/4 edition (on-premise / private edition) so that no SAP_COM arrangement applies",
+       "S/4 programme",
+       "6.3"
+      ],
+      [
+       "17",
+       "Licence type per role and the 50-user SCv2 licence",
+       "Licence owner",
+       "8.4; SD §1"
+      ],
+      [
+       "18",
+       "Screenshot IDs SS-NSV-70 to -72 to add to design Appendix C",
+       "Design owner",
+       "Appendix C [propose]"
+      ]
+     ],
+     "widths": [
+      0.3,
+      4.1,
+      1.5,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. IDs used in this document",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Series",
+      "IDs",
+      "Source"
+     ],
+     "rows": [
+      [
+       "Roles",
+       "R-NSV-01 to -14",
+       "Design D.1"
+      ],
+      [
+       "Approvals",
+       "AP-NSV-01 to -05",
+       "Design 5.6"
+      ],
+      [
+       "Autoflows",
+       "AF-NSV-01 to -13",
+       "Design 5.5"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-25, -26, -27 (controls)",
+       "Design 5.7"
+      ],
+      [
+       "Mashups",
+       "MSH-NSV-01 to -07",
+       "Design 5.10"
+      ],
+      [
+       "Validations, determinations",
+       "VAL-NSV-01 to -03; DET-NSV-01",
+       "Design 5.9"
+      ],
+      [
+       "Interfaces",
+       "IF-NSV-01 to -16",
+       "Design D.2"
+      ],
+      [
+       "FRICE-W",
+       "S4-NSV-01, -03; D4, D5, G10, G15, SC-I10, SC-I11, OS-P02, #18, #27, #29, CFG-NSV-10",
+       "Design 8"
+      ],
+      [
+       "Reports",
+       "RPT-NSV-02, -04, -08, -18",
+       "Design D.3"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, -10, -21, -26, -27, -29, -30, -33, -34; NSV-E2E",
+       "Design D.4; DOC-NSV-03"
+      ],
+      [
+       "Open decisions",
+       "OD-NSV-02, -10, -11, -14, -17, -21, -22, -26, -29, -30; new OD-NSV-38, -39 [propose]",
+       "Design 10"
+      ],
+      [
+       "Screenshots",
+       "SS-NSV-13, -16, -17, -21, -22, -24, -36, -61; new SS-NSV-70 to -72 [propose]",
+       "Design Appendix C"
+      ],
+      [
+       "Pack documents",
+       "DOC-NSV-01, -03, -04, -06 to -11, -13, -14, -16, -21",
+       "Design D.5"
+      ],
+      [
+       "New in this document [propose]",
+       "SOD-NSV-01 to -12; TU-NSV-01 to -14; SEC-NSV-01 to -31; Z_NSV_S4_DISPLAY; Z_NSV_S4_ACCOUNTING",
+       "This document"
+      ]
+     ],
+     "widths": [
+      1.6,
+      3.8,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. SAP references for security features",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Feature",
+      "SG 2023-05-05",
+      "SG2026",
+      "Other SAP"
+     ],
+     "rows": [
+      [
+       "Business users and business roles",
+       "p.61-64",
+       "p.272-278",
+       "-"
+      ],
+      [
+       "Restriction rules and types",
+       "p.63-64 (link only)",
+       "p.275-277",
+       "-"
+      ],
+      [
+       "List of business services",
+       "-",
+       "p.281-305",
+       "-"
+      ],
+      [
+       "Technical users, API users, OAuth client credentials",
+       "-",
+       "p.260, p.266-268",
+       "-"
+      ],
+      [
+       "Sign In as Another User",
+       "-",
+       "p.268",
+       "-"
+      ],
+      [
+       "Security policies",
+       "-",
+       "p.305",
+       "-"
+      ],
+      [
+       "Org units and managers",
+       "p.34-38",
+       "-",
+       "-"
+      ],
+      [
+       "Approvals and approver access",
+       "p.190-192",
+       "p.738-742",
+       "-"
+      ],
+      [
+       "Library access restrictions",
+       "p.289-296",
+       "p.1001-1002",
+       "-"
+      ],
+      [
+       "Mashup prerequisites",
+       "p.185-188",
+       "p.156",
+       "-"
+      ],
+      [
+       "Integration role, communication systems",
+       "p.298-301",
+       "p.1011-1019",
+       "-"
+      ],
+      [
+       "Event Mesh, S/4 event enablement, SAP_COM (Cloud)",
+       "p.107-110",
+       "p.455",
+       "EV p.2-7"
+      ],
+      [
+       "Audit log ISU_C4C_V2_AUDIT; no principal propagation",
+       "-",
+       "p.630-631",
+       "-"
+      ],
+      [
+       "Audit logs and changes",
+       "-",
+       "p.938-940",
+       "-"
+      ],
+      [
+       "Change project: roles transport",
+       "-",
+       "p.1091",
+       "-"
+      ],
+      [
+       "Fiori roles, catalogs, technical catalogs",
+       "-",
+       "-",
+       "FU p.2-3, p.28"
+      ],
+      [
+       "Contract account replication",
+       "-",
+       "-",
+       "API p.2"
+      ]
+     ],
+     "widths": [
+      2.8,
+      1.4,
+      1.4,
+      1.4
+     ]
+    }
+   ]
+  }
+ ]
+}

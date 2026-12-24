@@ -1,0 +1,3388 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Supervisor_Approver_v1.0.docx",
+ "title": "SCv2 New Services - User Manual: Supervisor / Approver",
+ "subtitle": "Role R-NSV-05 - job reference for approvals, controls, service level and KPIs in the New Services process",
+ "header": "NNWW  |  SCv2 New Services User Manual Supervisor",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "Document DOC-NSV-10 of the New Services delivery pack. Audience: the New Services Supervisor and the deputy who hold role R-NSV-05.",
+  "Source: NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), sections 4-6 and Appendices B-D."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version, from the End-to-End Solution Design v1.0."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This manual is the job reference for the **New Services Supervisor / Approver** (role R-NSV-05) in the New Services process of Newport News Waterworks (NNWW). It tells you, task by task, what to do in SAP Service Cloud Version 2 (SCv2) and in SAP S/4HANA Utilities, which fields to read or fill, and what happens next. It is not a training course. Training is in the Training Guide (DOC-NSV-04) and the training slides (DOC-NSV-05)."
+    },
+    {
+     "t": "p",
+     "text": "All IDs come from the master design 'NNWW SCv2 New Services End-to-End Solution Design v1.0' (DOC-NSV-01): to-be steps T01-T30, exceptions E1-E17, autoflows AF-NSV, approvals AP-NSV, alerts AL-NSV, reports RPT-NSV, screenshots SS-NSV, roles R-NSV and open decisions OD-NSV. If this manual and the design differ, the design wins."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Marks and references"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Mark",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "**[propose]**",
+       "Design proposal. It is not yet agreed by NNWW."
+      ],
+      [
+       "**[confirm]**",
+       "Must be checked with NNWW, the S/4 programme or in the SCv2 tenant before go-live."
+      ],
+      [
+       "SG p.N",
+       "Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05, page N."
+      ],
+      [
+       "SG2026 p.N",
+       "Same guide, edition 2026-11-25 (current edition), page N."
+      ],
+      [
+       "FU p.N",
+       "SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01), page N."
+      ],
+      [
+       "SOP p.N",
+       "Page of the New Services SOP & Workflows (June 2025)."
+      ],
+      [
+       "Design x.y",
+       "Section of the End-to-End Solution Design v1.0 (DOC-NSV-01)."
+      ]
+     ],
+     "widths": [
+      1.3,
+      5.7
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use it for"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "End-to-End Solution Design v1.0",
+       "Master design: IDs, rules, configuration"
+      ],
+      [
+       "DOC-NSV-02",
+       "BPD 10 New Services and Development Requests v0.4",
+       "Business process and controls. You are the BPD owner"
+      ],
+      [
+       "DOC-NSV-06",
+       "User Manual Administrative Technician",
+       "Steps of the technician (request approval, release, move-in). You also hold this role"
+      ],
+      [
+       "DOC-NSV-09",
+       "User Manual Accounting",
+       "The Accounting side of AP-NSV-01 step 2, AP-NSV-02 and AP-NSV-03"
+      ],
+      [
+       "DOC-NSV-17",
+       "Reports and Dashboards",
+       "Definition of RPT-NSV-01 to -19"
+      ],
+      [
+       "DOC-NSV-21",
+       "UAT Sign-off template",
+       "Your sign-off of the user acceptance test"
+      ]
+     ],
+     "widths": [
+      1.1,
+      2.6,
+      3.3
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Screenshots and test data",
+     "lines": [
+      "Screenshots are placeholders. They are taken after the real configuration, with the IDs of design Appendix C.",
+      "All examples use fictitious test data only: 'TEST Developer LLC', 'TEST Builder Inc', '100 Test Avenue', contract accounts starting 999. No real customer data."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Your role in New Services",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "2.1 Role overview"
+    },
+    {
+     "t": "p",
+     "text": "New Services fees are fixed by the published fee schedule. The requestor's signature on the fee sheet is the acceptance, so a **scheduled fee needs no internal approval** (design 1.2 #5). You approve only the **exceptions**: fee deviations, a release before full payment, refunds, fee validity exceptions and demo disconnect exceptions. These are the SCv2 approval processes AP-NSV-01 to AP-NSV-05 (design 5.6)."
+    },
+    {
+     "t": "p",
+     "text": "You are also the **manager of the service unit Engineering / New Service** in the SCv2 org structure. The approval processes find you as 'Manager of processor' (SG p.192; design 5.8). As manager you can see the data of your team (SG p.38). You own the weekly controls (T30), the service level follow-up, the workload of the team and the KPIs of BPD-10 (design 4.4)."
+    },
+    {
+     "t": "p",
+     "text": "Your SCv2 role includes the technician role Z_NEW_SERVICE (design 5.12), so you can work a case yourself when you cover for a technician. Then follow the Administrative Technician manual (DOC-NSV-06). Never approve a request on a case where you are the requester (chapter 10.3)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Topic",
+      "As-is (SOP)",
+      "To-be (this design)",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Fee credits and waivers",
+       "Not controlled in a system. The SOP has no approval step (design 1.3)",
+       "AP-NSV-01 with the fields Approval reason and Deviation amount; step 2 to Accounting above a threshold",
+       "T22; design 5.6"
+      ],
+      [
+       "Release of the NSI order",
+       "No gate between payment and work order (SOP p.20, p.55)",
+       "Step 13 gated at stage Paid; AP-NSV-02 for an override; weekly view 'Released without Paid'",
+       "T12, T25; E8"
+      ],
+      [
+       "30-day fee validity",
+       "Not tracked (SOP p.9)",
+       "'Fee valid until' set by DET-NSV-01; work list; AP-NSV-04 for an exception",
+       "T23; E2"
+      ],
+      [
+       "Installed meters not moved in",
+       "Found by a date-range report and a spreadsheet (SOP p.102-104)",
+       "Stage Installed on the case; weekly reconciliation with S4-NSV-03",
+       "T17, T30"
+      ],
+      [
+       "Team workload",
+       "Shared mailbox and shared drive",
+       "One ZNSV case per request; saved searches by stage, processor and service level",
+       "RPT-NSV-01, -07"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.7,
+      2.9,
+      1.1
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Responsibilities"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Responsibility",
+      "Design step / exception",
+      "SOP sub-process",
+      "How often"
+     ],
+     "rows": [
+      [
+       "1",
+       "Approve, return or reject fee deviations (AP-NSV-01 step 1)",
+       "T22; E3",
+       "A, B, C, D, I (fee sheet)",
+       "On notification"
+      ],
+      [
+       "2",
+       "Approve a release before full payment, with Accounting (AP-NSV-02)",
+       "T25; E8",
+       "A, B, C, D, G, I",
+       "On notification"
+      ],
+      [
+       "3",
+       "Approve a refund or fee reversal after payment, with Accounting (AP-NSV-03)",
+       "E17",
+       "A-E, I",
+       "On notification"
+      ],
+      [
+       "4",
+       "Approve or refuse a fee validity exception (AP-NSV-04)",
+       "E2",
+       "A-E, I",
+       "On notification"
+      ],
+      [
+       "5",
+       "Approve a demo disconnect exception, with the Customer Service supervisor (AP-NSV-05)",
+       "4.3.3",
+       "D",
+       "On notification"
+      ],
+      [
+       "6",
+       "Follow up approvals pending over 2 business days and approvals with no approver",
+       "AL-NSV-28; E4",
+       "All",
+       "Daily"
+      ],
+      [
+       "7",
+       "Watch the intake service level; assign and reassign cases",
+       "AL-NSV-18, -19; RPT-NSV-03, -07",
+       "All",
+       "Daily"
+      ],
+      [
+       "8",
+       "Decide on expired fee sheets with the technician",
+       "AL-NSV-08; E2",
+       "A-E, I",
+       "Daily"
+      ],
+      [
+       "9",
+       "Run the weekly control views and the reconciliation",
+       "T30; E7, E8, E11; AL-NSV-20, -21, -25, -26",
+       "A, B, G, H, I",
+       "Weekly"
+      ],
+      [
+       "10",
+       "Escalate demo sever requests without a reply",
+       "4.3.3 unit 90",
+       "D",
+       "Weekly"
+      ],
+      [
+       "11",
+       "Watch move-in and billing exceptions (read)",
+       "E6; AL-NSV-23",
+       "H",
+       "Weekly"
+      ],
+      [
+       "12",
+       "Review KPIs; own BPD-10; request changes; sign off build and UAT",
+       "4.4; 5.13 #11; RPT-NSV-17",
+       "All",
+       "Monthly; per release"
+      ]
+     ],
+     "widths": [
+      0.3,
+      2.9,
+      1.6,
+      1.2,
+      1.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 What you do not do"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "You do not post fees or payments. The technician posts fees (S4-NSV-01 or SCv2 Manual Posting). Payments come from the processor file (OS-P02) or Customer Service (cheques). WW Accounting posts reversals and refunds (design 5.12, 6.3).",
+      "You do not approve scheduled fees. Only a fee sheet with a credit, a waiver or an amount outside the schedule goes to you (design 1.2 #5).",
+      "You do not release NSI orders in S/4 as a routine. The technician does it at step 13 (T12). You check the gate in the weekly views.",
+      "You do not fix interface errors. Integration support (R-NSV-12) works #27, #18, D5, G15, OS-P02 and SC-I10 / SC-I11 errors (T27).",
+      "You do not change configuration (rules, templates, approval processes, thresholds). You ask the SCv2 administrator (R-NSV-11) (chapter 20)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.4 Your touchpoints in the end-to-end flow"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What happens",
+      "Your part"
+     ],
+     "rows": [
+      [
+       "T01, T21",
+       "Request arrives; case created; acknowledgement and team notice (AF-NSV-01, AF-NSV-09)",
+       "Watch the intake lists (chapter 11)"
+      ],
+      [
+       "T02, T03",
+       "Triage and research",
+       "Assign or reassign the processor (chapter 12)"
+      ],
+      [
+       "T22, T04",
+       "Fee sheet with a deviation needs approval before it is sent",
+       "Approver of AP-NSV-01 step 1 (chapter 5)"
+      ],
+      [
+       "T23",
+       "Daily work list for payment due, fee reminder and fee expiry",
+       "Decide on expired fees; AP-NSV-04 (chapters 8, 13)"
+      ],
+      [
+       "T24, T25, T12",
+       "Paid notice; release override if needed; release with step 13",
+       "AP-NSV-02 (chapter 6); control views (chapters 14, 15)"
+      ],
+      [
+       "T15-T18",
+       "Cityworks work done; installation posted; stage Installed; move-in notice",
+       "Weekly reconciliation (chapter 17)"
+      ],
+      [
+       "T19, T29",
+       "Move-in and first-bill check",
+       "BPEM overview (chapter 19)"
+      ],
+      [
+       "T30",
+       "Weekly reconciliation and control views",
+       "Owner (chapters 14-17)"
+      ],
+      [
+       "E17",
+       "Request cancelled after payment",
+       "Approver of AP-NSV-03 (chapter 7)"
+      ],
+      [
+       "4.3.3",
+       "Demo disconnect",
+       "AP-NSV-05 (chapter 9); sever escalation (chapter 18)"
+      ]
+     ],
+     "widths": [
+      1.1,
+      3.4,
+      2.5
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. System access",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "3.1 Roles you need"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "System",
+      "Role",
+      "What it gives you",
+      "Status"
+     ],
+     "rows": [
+      [
+       "SCv2",
+       "Z_NSV_SUPERVISOR [propose] (R-NSV-05)",
+       "Z_NEW_SERVICE content (ZNSV cases, e-mail templates, Library folder, CA Financials read, move-in wizard) plus the approval task for AP-NSV-01 to -05 (design 5.12, D.1)",
+       "To build (CFG-NSV-10); id [propose]"
+      ],
+      [
+       "SCv2 org structure",
+       "Manager of the service unit Engineering / New Service",
+       "'Manager of processor' in AP-NSV-01 step 1 and AP-NSV-04 (SG p.192); view of your team's data (SG p.38)",
+       "Set by the SCv2 administrator (R-NSV-11)"
+      ],
+      [
+       "SCv2 approval processes",
+       "Approver in AP-NSV-02, -03 and -05 (Manager of processor or Direct Approver [confirm])",
+       "Approval notifications and actions. Direct approvers need access to the task type and the case, read access and notes write (SG p.191; SG2026 p.741)",
+       "Set by R-NSV-11"
+      ],
+      [
+       "S/4 Fiori launchpad",
+       "Z_NSV_S4_ADMIN_TECH read [propose]",
+       "Display of NSI orders (IW33, IW38), technical master data and Enterprise Search; tile S4-NSV-03",
+       "Role ids [confirm OD-NSV-29]"
+      ],
+      [
+       "S/4 Fiori launchpad",
+       "Read copy of SAP_BR_OPERATIONS_SPEC_ISU (catalog SAP_ISU_BC_OPER_SPECIALIST, FU p.2, p.25-26) for F7255 [confirm mapping]",
+       "BPEM Clarification Case Overview (FU p.25-26)",
+       "[confirm OD-NSV-29]"
+      ],
+      [
+       "E-mail",
+       "New Services mailbox (read)",
+       "Copies of 'NSV - Approval request' e-mails; replies on cases",
+       "Existing"
+      ]
+     ],
+     "widths": [
+      1.1,
+      1.9,
+      2.8,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Apps and screens"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "App / screen",
+      "App ID / transaction",
+      "Use",
+      "Chapter",
+      "Screenshot"
+     ],
+     "rows": [
+      [
+       "Notifications (bell) and Notifications page, tab Approvals",
+       "SCv2 screen (SG2026 p.29-30)",
+       "Approval requests; Approve / Reject with a note; Show All",
+       "5-10",
+       "SS-NSV-30"
+      ],
+      [
+       "Case Approval tab, column Actions",
+       "SCv2 screen (SG p.192; SG2026 p.741)",
+       "Approval status per step and approver; act from the case",
+       "5-10",
+       "SS-NSV-30"
+      ],
+      [
+       "Case list and saved searches 'NSV - ...'",
+       "SCv2 screen (SG p.20, p.137; SG2026 p.70)",
+       "Control views and work lists",
+       "10-18",
+       "SS-NSV-23"
+      ],
+      [
+       "Case detail: fields, Attachments, Notes, timeline",
+       "SCv2 screen",
+       "Evidence for a decision",
+       "5-18",
+       "SS-NSV-35"
+      ],
+      [
+       "Contract Account Financials on the account",
+       "SCv2 screen (SG p.157)",
+       "Open and Payable, latest Payment, Open Items",
+       "6, 7, 14, 15",
+       "SS-NSV-28"
+      ],
+      [
+       "NSI order display and order list",
+       "IW33 / IW38 (classic) [confirm Fiori app, OD-NSV-22]",
+       "Order status (created, released, technically completed). The screenshot shows the technician's release screen",
+       "14, 15, 17",
+       "SS-NSV-41"
+      ],
+      [
+       "NSI close-date report",
+       "S4-NSV-03 custom tile (no SAP app ID)",
+       "Closed NSI orders for the weekly reconciliation",
+       "17",
+       "SS-NSV-49"
+      ],
+      [
+       "BPEM Clarification Case Overview",
+       "F7255 (FU p.25-26)",
+       "Open move-in and billing exceptions by category and status",
+       "19",
+       "SS-NSV-57"
+      ]
+     ],
+     "widths": [
+      1.75,
+      1.6,
+      2.0,
+      0.7,
+      0.95
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "No SAP Fiori app named for PM order display or release",
+     "lines": [
+      "The SAP Fiori material held names no app for PM order release or display (design Appendix B). Use the classic IW33 / IW38 tiles until a Fiori app is confirmed (OD-NSV-22).",
+      "F7255 is the only S/4 Fiori app in your role. F2429, F3133 and F3134 belong to Accounting and the billing back office; ask them for a check if you need it."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.3 Saved searches you use"
+    },
+    {
+     "t": "p",
+     "text": "The saved searches are set up after activation (design 5.13 #12). Names are from design 5.8 [propose]. Filters on extension fields are [confirm] in the tenant."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Saved search",
+      "Filter",
+      "Alert",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "NSV - new",
+       "Case type ZNSV, status 01 Open",
+       "AL-NSV-01",
+       "11"
+      ],
+      [
+       "NSV - initial review due",
+       "Status 01 AND Due Date for Initial Review = today",
+       "AL-NSV-18",
+       "11"
+      ],
+      [
+       "NSV - initial review overdue",
+       "Status 01 AND Due Date for Initial Review passed",
+       "AL-NSV-19",
+       "11"
+      ],
+      [
+       "NSV - approval pending",
+       "Status Pending Approval (Y3 / Z3) for more than 2 business days",
+       "AL-NSV-28",
+       "10"
+      ],
+      [
+       "NSV - fee expired",
+       "'Fee valid until' before today AND stage not PAD",
+       "AL-NSV-08",
+       "13"
+      ],
+      [
+       "NSV - paid not released",
+       "Stage PAD for more than 2 business days",
+       "AL-NSV-20",
+       "14"
+      ],
+      [
+       "NSV - installed",
+       "Stage INS for more than 5 business days",
+       "AL-NSV-21",
+       "17"
+      ],
+      [
+       "Released without Paid (T30 view)",
+       "Step 13 done AND stage not PAD AND no AP-NSV-02",
+       "AL-NSV-25",
+       "15"
+      ],
+      [
+       "Deviation without approval (T30 view)",
+       "Deviation amount > 0 AND no approval in the timeline",
+       "AL-NSV-26",
+       "16"
+      ]
+     ],
+     "widths": [
+      2.0,
+      3.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-23",
+     "caption": "Saved searches 'NSV - ...' on the case list - Agent: Cases list > Save search - R-NSV-01, R-NSV-05",
+     "path": "Agent: Cases list > Save search (SG p.20; SG2026 p.70)"
+    },
+    {
+     "t": "h2",
+     "text": "3.4 Access check before go-live"
+    },
+    {
+     "t": "p",
+     "text": "Do this once in the test system with the test user of your role (test script TS-NSV-34). Tick each line."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 login",
+       "Log in. Choose the bell. Choose Show All.",
+       "The Notifications page opens with the tabs Info Notifications, Approvals and Reminders (SG2026 p.30)."
+      ],
+      [
+       "2",
+       "SCv2 Cases",
+       "Open the case list. Filter Type = ZNSV. Search the test case of 'TEST Developer LLC'.",
+       "Cases of your team show, including cases of other processors (SG p.38)."
+      ],
+      [
+       "3",
+       "SCv2 case > Approval tab",
+       "Open a test case with an open AP-NSV-01 request.",
+       "The approval item shows with the Actions column (SG p.192) [confirm layout]."
+      ],
+      [
+       "4",
+       "SCv2 saved searches",
+       "Open each saved search of 3.3.",
+       "Each list opens without error [confirm filters on extension fields]."
+      ],
+      [
+       "5",
+       "S/4 launchpad",
+       "Open the New Services page. Open tiles S4-NSV-03, IW33 and F7255.",
+       "Tiles open in display mode [confirm]."
+      ],
+      [
+       "6",
+       "SCv2 (negative)",
+       "Try to open Settings > Business Flow > Approval.",
+       "Not allowed for your role. Configuration stays with R-NSV-11."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Your daily, weekly and monthly routine",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Start every working day with the daily checks. They take about 15 to 20 minutes when there are no exceptions. Do the weekly checks on the first working day of the week."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "When",
+      "Check",
+      "Where",
+      "If you find something",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "Daily, start",
+       "Approval requests (AL-NSV-04)",
+       "SCv2 bell > Approvals",
+       "Decide within 2 business days [propose]",
+       "5-9"
+      ],
+      [
+       "Daily",
+       "Approvals pending too long (AL-NSV-28)",
+       "Saved search 'NSV - approval pending'",
+       "Chase the open approver; fix 'no approver'",
+       "10"
+      ],
+      [
+       "Daily",
+       "New and overdue intake (AL-NSV-18, -19)",
+       "'NSV - new', 'NSV - initial review due', 'NSV - initial review overdue'",
+       "Assign a processor; reassign if overdue",
+       "11, 12"
+      ],
+      [
+       "Daily",
+       "Expired fee sheets (AL-NSV-08)",
+       "'NSV - fee expired'",
+       "Decide with the technician: new sheet, AP-NSV-04 or close",
+       "13"
+      ],
+      [
+       "Weekly",
+       "Paid but not released (AL-NSV-20)",
+       "'NSV - paid not released'",
+       "Technician releases within 2 business days",
+       "14"
+      ],
+      [
+       "Weekly",
+       "Released without Paid (AL-NSV-25)",
+       "T30 view",
+       "Hold the Cityworks WO; AP-NSV-02 or wait",
+       "15"
+      ],
+      [
+       "Weekly",
+       "Deviation without approval (AL-NSV-26)",
+       "T30 view",
+       "Request AP-NSV-01 now or correct the field",
+       "16"
+      ],
+      [
+       "Weekly",
+       "Installed without move-in (AL-NSV-21) and reconciliation (RPT-NSV-18)",
+       "'NSV - installed'; S4-NSV-03",
+       "Move-in within 5 business days; link missing cases",
+       "17"
+      ],
+      [
+       "Weekly",
+       "Demo sever requests without reply",
+       "Case list, category MF_NSV_DEMO, stage CON",
+       "Reminder and escalation",
+       "18"
+      ],
+      [
+       "Weekly",
+       "BPEM move-in and billing exceptions (AL-NSV-23)",
+       "F7255",
+       "Ask the owner to work them in F7256",
+       "19"
+      ],
+      [
+       "Monthly",
+       "KPIs and reports",
+       "RPT-NSV-01 to -09, -17, -18",
+       "Agree actions with the team; change requests",
+       "20"
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.8,
+      1.7,
+      2.0,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Task: approve a fee deviation (AP-NSV-01, step 1)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T22 (exception E3 if you return or reject)"
+      ],
+      [
+       "SOP sub-process",
+       "A fee sheet (SOP p.7-9); B SDF credit (p.22); C adjustment fee not from the schedule (p.57-59); D demo fee waiver for a city project; I SPDE fee lines"
+      ],
+      [
+       "Trigger",
+       "The technician sets **Approval reason** = Fee deviation and the **Deviation amount**, sets status Pending Approval and requests approval at case step 5 (phase Fee)"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04: in-app approval notification and e-mail 'NSV - Approval request' with the case link ({{uiLink}}, SG p.89; SG2026 p.401)"
+      ],
+      [
+       "Approvers",
+       "Step 1: you, as Manager of processor. Step 2: WW Accounting as Direct Approver, only when Deviation amount > threshold [threshold value: confirm OD-NSV-02]"
+      ],
+      [
+       "Target",
+       "Decision within 2 business days [propose] (KPI approval turnaround, design 4.4)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 bell (Notifications), or e-mail 'NSV - Approval request'",
+       "Choose the bell. Open the approval item. If you have more than five notifications, choose **Show All** and open the **Approvals** tab (SG2026 p.29-30). From the e-mail, choose the case link and log in (manual login, SG2026 p.401).",
+       "The ZNSV case opens on the approval step. The approval item stays in the list until you act (SG2026 p.30)."
+      ],
+      [
+       "2",
+       "SCv2 case header",
+       "Check **Type** = ZNSV, **Category** (for example MF_NSV_NSI), **Account** (applicant), **Processor** and **Status** = Pending Approval (Y3 in the shared test tenant, Z3 in NNWW tenants [confirm OD-NSV-01]).",
+       "You know the variant, the applicant and who asks. If the processor is you, stop: see 10.3."
+      ],
+      [
+       "3",
+       "SCv2 case > extension fields",
+       "Read **Approval reason** (must be 'Fee deviation'), **Deviation amount** (USD), **Fee amount**, **Request purpose** (INFO, IRR, REL, ADJ, REPL), **Jurisdiction**, **Meter size requested**, **Lot / subdivision**.",
+       "You know the size and context of the deviation."
+      ],
+      [
+       "4",
+       "SCv2 case > Attachments",
+       "Open the draft fee sheet (attachment type ZFEE [propose]). Compare each line with the published schedule template in the Library folder 'New Services' (NSI fee sheet template 07-01-2024, SDF fee sheet template 05-2023). Find the credit, waiver or non-schedule line.",
+       "The deviation on the sheet equals the Deviation amount."
+      ],
+      [
+       "5",
+       "SCv2 case > Notes and Attachments",
+       "Read the reason of the technician or the Engineering Specialist. Look for the evidence: development agreement, city project letter, research note for a non-schedule ADJ amount (attachment type ZPLN [propose]).",
+       "The reason and the evidence are on the case."
+      ],
+      [
+       "6",
+       "SCv2 Cases (search by account or premise)",
+       "Search other ZNSV cases of the same applicant or premise. Check that the same credit was not given before on another case.",
+       "No double credit."
+      ],
+      [
+       "7",
+       "SCv2 bell item or case Approval tab",
+       "In the bell item, or on the case **Approval** tab (column Actions, SG p.192; SG2026 p.741), choose **Approve** or **Reject**, or return the item for revision (SG p.190) [confirm button names]. Add a note with every decision (SG2026 p.30). If the tenant has approval / rejection reason lists, pick a reason (SG2026 p.739) [confirm].",
+       "Approval Response e-mail 'NSV - Approval response' and an info notification Approved or Rejected go to the technician (AL-NSV-05; SG2026 p.742)."
+      ],
+      [
+       "8",
+       "SCv2 case > Notes",
+       "For a Return or a Reject, add a note: what must change. Example: 'Credit 1,260.00 needs the signed agreement attached'.",
+       "The reason stays on the case for audit."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-30",
+     "caption": "Approver view: approval notification and approve / return / reject - Agent: Notifications > approval item - R-NSV-05, R-NSV-04",
+     "path": "Agent: Notifications > approval item (SG p.190-191)"
+    },
+    {
+     "t": "h2",
+     "text": "5.2 How to decide"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Decision",
+      "When",
+      "What happens next"
+     ],
+     "rows": [
+      [
+       "Approve",
+       "The reason is valid (agreement, ordinance, city project, Engineering research for a non-schedule ADJ fee), the evidence is attached, the amount matches the sheet, no earlier credit",
+       "If Deviation amount > threshold, Accounting decides step 2. Then the technician sets the status back, sends 'NSV - Fee sheet' and sets stage Fee sent (FSN). DET-NSV-01 sets 'Fee valid until' (+30), 'Payment due' (+14), 'Fee reminder date' (+21). VAL-NSV-01 allows stage FSN [confirm]"
+      ],
+      [
+       "Return",
+       "Information is missing, the amount is wrong or the evidence is not attached",
+       "Technician revises the sheet or the Deviation amount and requests again (E3)"
+      ],
+      [
+       "Reject",
+       "The deviation is not allowed",
+       "Technician sends the scheduled sheet without the deviation, or closes the case; the reason is in the note (E3)"
+      ]
+     ],
+     "widths": [
+      0.9,
+      2.7,
+      3.4
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Worked example (test data)",
+     "lines": [
+      "Case for 'TEST Developer LLC', 100 Test Avenue, category MF_NSV_SDF, miscellaneous contract account 999100000101.",
+      "Fee sheet: SDF 5/8 inch 2,520.00 with an SDF credit of 1,260.00 from a test development agreement. Approval reason = Fee deviation; Deviation amount = 1,260.00.",
+      "You check the agreement attached as ZPLN, find no earlier credit for the lot, and choose Approve with the note 'Credit per test agreement 999-01'. With an example threshold of 1,000.00 (test value only) Accounting also decides step 2."
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Approval reason stays until the fee sheet is sent",
+     "lines": [
+      "The technician keeps Approval reason = Fee deviation until stage Fee sent. Only then it is reset to None (design 5.6). Do not ask for an earlier reset: the control view 'Deviation without approval' (chapter 16) needs the field."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "6. Task: approve a release before full payment (AP-NSV-02)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T25; backs the payment gate of step 13 (T12) and exception E8"
+      ],
+      [
+       "SOP sub-process",
+       "A order to Cityworks (SOP p.20); B release (p.55); C adjustment order; D sever request (p.69); G releasing taps (p.99-100); I SPDE"
+      ],
+      [
+       "Trigger",
+       "Technician sets **Approval reason** = Release override and requests approval at case step 12 (phase Payment). Typical reasons: an agreed payment plan, a public project, a partial payment with a written promise"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04 (in-app and 'NSV - Approval request')"
+      ],
+      [
+       "Approvers",
+       "You and WW Accounting; All Approvals Required: both must approve; there is no fixed order (SG p.192)"
+      ],
+      [
+       "Rule",
+       "Release only after full payment is the norm (N11). The override rules are open [confirm OD-NSV-15]"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 bell (Notifications), or e-mail 'NSV - Approval request'",
+       "Choose the bell. Open the approval item. If you have more than five notifications, choose **Show All** and open the **Approvals** tab (SG2026 p.29-30). From the e-mail, choose the case link and log in (manual login, SG2026 p.401).",
+       "The ZNSV case opens on the approval step. The approval item stays in the list until you act (SG2026 p.30)."
+      ],
+      [
+       "2",
+       "SCv2 case > fields",
+       "Check **Approval reason** = Release override, stage (AWP Awaiting payment or FAC Fee accepted), **Fee amount**, **Contract account**, **S/4 order number**, **FI-CA fee document**.",
+       "You know what would be released and what is unpaid."
+      ],
+      [
+       "3",
+       "SCv2 account > contract account > Contract Account Financials",
+       "Read **Open and Payable** and the latest **Payment** with date (SG p.157). Note the unpaid amount.",
+       "Unpaid amount known."
+      ],
+      [
+       "4",
+       "SCv2 case > Attachments and Notes",
+       "Look for the written payment plan, the public project reference or the promise to pay. Check the reason note of the technician.",
+       "Basis for the override is on the case."
+      ],
+      [
+       "5",
+       "SCv2 Cases (search by account)",
+       "Check earlier cases of the applicant for returned payments or open fees (E14).",
+       "Credit risk known. Ask Accounting if unsure."
+      ],
+      [
+       "6",
+       "SCv2 bell item or case Approval tab",
+       "In the bell item, or on the case **Approval** tab (column Actions, SG p.192; SG2026 p.741), choose **Approve** or **Reject**, or return the item for revision (SG p.190) [confirm button names]. Add a note with every decision (SG2026 p.30). If the tenant has approval / rejection reason lists, pick a reason (SG2026 p.739) [confirm]. In the note, state the condition, for example 'Release approved; balance 500.00 due by 31 Jan 2027'.",
+       "When both approve: the technician can do step 13 at a stage other than Paid [confirm precondition] and notes the reason. Rejected: the case waits for payment."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-28",
+     "caption": "Contract Account Financials on the case: open items and payment - Agent: account > Contract Account Financials - R-NSV-01, R-NSV-04",
+     "path": "Agent: account > Contract Account Financials (SG p.157)"
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Watch afterwards",
+     "lines": [
+      "An approved override still leaves an open item. Follow it in RPT-NSV-04 (fee sheet to payment time) with Accounting until it is cleared.",
+      "Every release without Paid and without an approved AP-NSV-02 shows in the view 'Released without Paid' (AL-NSV-25, chapter 15).",
+      "For DEMO the gate is the sever request (step 13). AP-NSV-02 also covers a sever request before full payment. A sever before the account is closed needs AP-NSV-05 (chapter 9)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Task: approve a refund or fee reversal after payment (AP-NSV-03)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "Exception E17 (request cancelled after payment); also overpayment and duplicate fee [propose]"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I. The SOP has no refund step; this is a new control"
+      ],
+      [
+       "Trigger",
+       "Technician sets **Approval reason** = Refund and **Deviation amount** = refund amount (> 0) and requests approval"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04"
+      ],
+      [
+       "Approvers",
+       "You and WW Accounting; All Approvals Required. A threshold for AP-NSV-03 is open [confirm OD-NSV-02]. D9 (Build Process Automation) only if more dual control is needed"
+      ],
+      [
+       "After approval",
+       "Accounting reverses the fee and refunds by BPD-05 (processor refund through OS-P02, or cheque) (design 6.3)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 bell (Notifications), or e-mail 'NSV - Approval request'",
+       "Choose the bell. Open the approval item. If you have more than five notifications, choose **Show All** and open the **Approvals** tab (SG2026 p.29-30). From the e-mail, choose the case link and log in (manual login, SG2026 p.401).",
+       "The ZNSV case opens on the approval step. The approval item stays in the list until you act (SG2026 p.30)."
+      ],
+      [
+       "2",
+       "SCv2 case > fields",
+       "Check **Approval reason** = Refund, **Deviation amount** (refund), **Fee amount**, stage (PAD Paid or later), **S/4 order number**, **S/4 order status**, **Cityworks work order**.",
+       "You know the refund and how far the work went."
+      ],
+      [
+       "3",
+       "SCv2 account > Contract Account Financials",
+       "Check the **Payment** (amount and date) and that the fee item is cleared (SG p.157).",
+       "Payment really received. No refund of money not received."
+      ],
+      [
+       "4",
+       "SCv2 case > Notes, timeline, Attachments",
+       "Read the cancellation request of the requestor or the overpayment / duplicate evidence.",
+       "Reason is documented."
+      ],
+      [
+       "5",
+       "S/4 IW33 tile [confirm Fiori app]",
+       "If an order number exists: check the order status. Released or with a Cityworks WO number means field work may have started.",
+       "If work started: agree with Distribution (R-NSV-06) to stop the WO. Costs already incurred: refund policy [confirm with BPD-05]."
+      ],
+      [
+       "6",
+       "SCv2 bell item or case Approval tab",
+       "In the bell item, or on the case **Approval** tab (column Actions, SG p.192; SG2026 p.741), choose **Approve** or **Reject**, or return the item for revision (SG p.190) [confirm button names]. Add a note with every decision (SG2026 p.30). If the tenant has approval / rejection reason lists, pick a reason (SG2026 p.739) [confirm].",
+       "Approved by both: Accounting reverses and refunds. The technician sets status Cancelled (Z8) if the request ends; AF-NSV-07 sends 'NSV - Cancellation' (AL-NSV-17)."
+      ],
+      [
+       "7",
+       "SCv2 case > Notes",
+       "Record the approved amount and the reason, for example 'Duplicate SDF fee 2,520.00 refunded'.",
+       "Audit trail on the case."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "NSI and SPDE: more clean-up",
+     "lines": [
+      "For NSI and SPDE the New Service function also created technical master data and an unreleased NSI order. The technician cancels the order and the S/4 back office cleans the data [confirm 10.27, OD-NSV-16]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Task: approve a fee validity exception (AP-NSV-04)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "E2 (fee sheet expired after 30 days without payment)"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I: the fee sheet is valid 30 days (SOP p.5, p.9)"
+      ],
+      [
+       "Trigger",
+       "The requestor wants to pay after 'Fee valid until' with the old fee. Technician sets **Approval reason** = Validity exception and requests approval [propose]"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04"
+      ],
+      [
+       "Approver",
+       "You only, as Manager of processor (design 5.6)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 bell (Notifications), or e-mail 'NSV - Approval request'",
+       "Choose the bell. Open the approval item. If you have more than five notifications, choose **Show All** and open the **Approvals** tab (SG2026 p.29-30). From the e-mail, choose the case link and log in (manual login, SG2026 p.401).",
+       "The ZNSV case opens on the approval step. The approval item stays in the list until you act (SG2026 p.30)."
+      ],
+      [
+       "2",
+       "SCv2 case > fields",
+       "Check **Approval reason** = Validity exception, **Fee sheet date**, **Fee valid until**, **Payment due**, stage (FSN or AWP).",
+       "Days past expiry known."
+      ],
+      [
+       "3",
+       "SCv2 case > timeline",
+       "Check the reminders sent: 'NSV - Fee validity reminder' (day 21) and 'NSV - Fee expired' (day 30).",
+       "You see if NNWW followed up on time."
+      ],
+      [
+       "4",
+       "Library folder 'New Services'",
+       "Check whether the fee schedule changed after the fee sheet date (new template version).",
+       "If the schedule changed, the old fee is out of date."
+      ],
+      [
+       "5",
+       "SCv2 bell item or case Approval tab",
+       "In the bell item, or on the case **Approval** tab (column Actions, SG p.192; SG2026 p.741), choose **Approve** or **Reject**, or return the item for revision (SG p.190) [confirm button names]. Add a note with every decision (SG2026 p.30). If the tenant has approval / rejection reason lists, pick a reason (SG2026 p.739) [confirm].",
+       "Approved: the technician enters a new **Fee sheet date**; DET-NSV-01 recalculates 'Fee valid until', 'Payment due' and 'Fee reminder date'. Rejected: the technician sends a new fee sheet at the current schedule, or closes the case (E2)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Approve when [propose]",
+      "Reject when [propose]"
+     ],
+     "rows": [
+      [
+       "The delay was caused by NNWW (late research, late reply, system issue)",
+       "The fee schedule changed after the fee sheet date"
+      ],
+      [
+       "The requestor asked before or within a few days of the expiry date",
+       "The requestor did not answer the day 21 and day 30 reminders"
+      ],
+      [
+       "The schedule is unchanged and the work scope is unchanged",
+       "The scope changed (size, lots, location): a new fee sheet is needed (E15)"
+      ]
+     ],
+     "widths": [
+      3.5,
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "h": "9. Task: approve a demo disconnect exception (AP-NSV-05)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "Variant 4.3.3 D Demo disconnect, unit 80 (sever request = payment gate for DEMO)"
+      ],
+      [
+       "SOP sub-process",
+       "D demo disconnect (SOP p.69-71)"
+      ],
+      [
+       "Trigger",
+       "The sever must happen before the customer account is closed or while an owner allocation is open. Technician sets **Approval reason** = Demo exception on a case with category MF_NSV_DEMO and requests approval [propose]"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04"
+      ],
+      [
+       "Approvers",
+       "You and the Customer Service supervisor; All Approvals Required [confirm OD-NSV-26]"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 bell (Notifications), or e-mail 'NSV - Approval request'",
+       "Choose the bell. Open the approval item. If you have more than five notifications, choose **Show All** and open the **Approvals** tab (SG2026 p.29-30). From the e-mail, choose the case link and log in (manual login, SG2026 p.401).",
+       "The ZNSV case opens on the approval step. The approval item stays in the list until you act (SG2026 p.30)."
+      ],
+      [
+       "2",
+       "SCv2 case header and fields",
+       "Check **Category** = MF_NSV_DEMO, **Approval reason** = Demo exception, **Premise**, stage (should be PAD Paid; else an AP-NSV-02 is also needed).",
+       "You know the premise and the payment state."
+      ],
+      [
+       "3",
+       "SCv2 case > related cases (Case Hierarchy)",
+       "Open the ZMOV sub-case. Check its status and the planned move-out date (D1: no turn-off order).",
+       "You know when the account will close."
+      ],
+      [
+       "4",
+       "SCv2 premise (premise workspace)",
+       "Check the active contracts on the premise (SG p.161-164) and the open owner allocation [confirm where it shows in SCv2].",
+       "You see what is still open."
+      ],
+      [
+       "5",
+       "SCv2 case > Attachments",
+       "Open the demolition application (attachment type ZDMO [propose]); read the demolition date.",
+       "Urgency known."
+      ],
+      [
+       "6",
+       "SCv2 bell item or case Approval tab",
+       "In the bell item, or on the case **Approval** tab (column Actions, SG p.192; SG2026 p.741), choose **Approve** or **Reject**, or return the item for revision (SG p.190) [confirm button names]. Add a note with every decision (SG2026 p.30). If the tenant has approval / rejection reason lists, pick a reason (SG2026 p.739) [confirm].",
+       "Approved by both: the technician sends 'NSV - Demo sever request' to Distribution Administration (AL-NSV-13); the ZMOV sub-case is finished after. Rejected: ZMOV first, then the sever request."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "10. Task: follow up pending approvals and approval errors",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Alert",
+       "AL-NSV-28 Approval pending too long [propose]: status Pending Approval (Y3 / Z3) for more than 2 business days"
+      ],
+      [
+       "Exception",
+       "E4 No approver found; E3 approval returned or rejected"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I (all approvals)"
+      ],
+      [
+       "Report",
+       "RPT-NSV-05 Approvals pending and turnaround"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.1 Steps: pending approvals"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 saved search 'NSV - approval pending'",
+       "Open the list. Sort by changed date, oldest first.",
+       "Cases waiting over 2 business days."
+      ],
+      [
+       "2",
+       "SCv2 case > Approval tab",
+       "For each case, see which step and which approver is open (you, Accounting, Customer Service supervisor).",
+       "You know who must act."
+      ],
+      [
+       "3",
+       "SCv2 bell > Show All > Approvals",
+       "If the open item is yours, decide now (chapters 5-9).",
+       "Item leaves the list."
+      ],
+      [
+       "4",
+       "SCv2 case > e-mail or note",
+       "If another approver is open, send a short reminder from the case to the WW Accounting mailbox or the Customer Service supervisor. Add a note 'Approval reminder sent'.",
+       "Reminder documented."
+      ],
+      [
+       "5",
+       "SCv2 case > Approval tab",
+       "If there is **no approval item** but the status is Pending Approval: the request was not sent, or the condition was not met (Approval reason empty or wrong). Ask the processor to correct the field and request again, or to reset the status.",
+       "Status and approval match again."
+      ],
+      [
+       "6",
+       "SCv2 case > Approval tab",
+       "If the item shows no approver: E4. Automatic Approval is Off, so nothing is approved by default (SG p.192). Ask R-NSV-11 to fix the org structure manager or the Direct Approver list.",
+       "Approval reaches an approver."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-29",
+     "caption": "Request approval from the case; status Pending Approval - Agent: case > approval step > request approval - R-NSV-01",
+     "path": "Agent: case > approval step > request approval (SG p.132, p.190) [confirm button name]"
+    },
+    {
+     "t": "h2",
+     "text": "10.2 Absence cover"
+    },
+    {
+     "t": "p",
+     "text": "The SCv2 material held describes no approval substitute function. Before a planned absence, ask the SCv2 administrator (R-NSV-11) to add your deputy as a Direct Approver to AP-NSV-01 to -05, or to change the manager of the service unit for the period [propose] [confirm]. Open approval items stay with the approver found when the approval started [confirm in tenant]. Remove the deputy after your return."
+    },
+    {
+     "t": "h2",
+     "text": "10.3 Never approve your own request"
+    },
+    {
+     "t": "p",
+     "text": "The requester and the approver must be different users. If you are both, the approval cannot proceed (SG2026 p.741). This happens when you processed the case yourself while covering. Then: withdraw the request (Withdrawal feature, SG2026 p.741) [confirm where in the case], make a technician or your deputy the processor, and let the processor request again. Your own manager may then be found as 'Manager of processor' [confirm]."
+    }
+   ]
+  },
+  {
+   "h": "11. Task: watch intake and the service level",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T01, T21, T02 (first response and triage)"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I (request intake, SOP p.6, p.70, p.83)"
+      ],
+      [
+       "Service level",
+       "SL-NSV 'New service intake' [propose]: Due Date for Initial Review [1 business day], Due Date for Response [2 business days] [confirm] (design 5.8; SG p.128-129)"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-18 SLA warning (initial review due today); AL-NSV-19 SLA breach. Work lists; in-app only if AF-NSV-12 / AF-NSV-13 are built (OD-NSV-05)"
+      ],
+      [
+       "Report",
+       "RPT-NSV-03 Case ageing and SLA"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 saved search 'NSV - new'",
+       "Open the list. Check the column **Processor**.",
+       "Cases without a processor are visible."
+      ],
+      [
+       "2",
+       "SCv2 case header",
+       "For a case without a processor, set **Processor** = a technician of the team Engineering / New Service [confirm field label]. Save.",
+       "Case is assigned. Routing to the team fills the team automatically (design 5.8)."
+      ],
+      [
+       "3",
+       "SCv2 saved search 'NSV - initial review due'",
+       "Check that every case due today has a processor who is at work.",
+       "No breach expected."
+      ],
+      [
+       "4",
+       "SCv2 saved search 'NSV - initial review overdue'",
+       "For each case: open it, read the timeline, call or message the processor. If the processor is absent, reassign (chapter 12).",
+       "Triage done the same day: status 02, stage Researching (RES)."
+      ],
+      [
+       "5",
+       "SCv2 case > Notes",
+       "For a breach, add a note with the cause, for example 'Mailbox backlog after holiday'.",
+       "Cause is visible in RPT-NSV-03."
+      ],
+      [
+       "6",
+       "SCv2 bell (only if AF-NSV-13 is built)",
+       "Read the info notification 'Initial review overdue'. Act as step 4.",
+       "Same as step 4."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Why the service level covers only intake",
+     "lines": [
+      "New Services cases run for weeks. Resolution targets would breach on most cases. The build phases are measured as KPIs, not as SLA (design 1.2 #15, 4.4). While the case waits for the requestor it is in status 04 Customer Action."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "12. Task: manage workload and reassign cases",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T02, T03 (processor and research assignment)"
+      ],
+      [
+       "SOP sub-process",
+       "All"
+      ],
+      [
+       "Reports",
+       "RPT-NSV-07 Workload per role and processor; RPT-NSV-01 Open cases by stage and category; RPT-NSV-02 Open cases by jurisdiction"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 case list",
+       "Filter Type = ZNSV and status not Completed / Closed. Group or sort by **Processor** (RPT-NSV-07).",
+       "Open cases per technician and per Engineering Specialist."
+      ],
+      [
+       "2",
+       "SCv2 case list (RPT-NSV-01)",
+       "Add the columns **New service stage** and **Category** [confirm extension field columns].",
+       "Backlog by stage: how many in RES, FSN, AWP, PAD, CON, INS."
+      ],
+      [
+       "3",
+       "SCv2 case header",
+       "To move a case: open it, change **Processor**, save. Add a short note, for example 'Reassigned - technician absent'.",
+       "New processor sees the case in the team work list."
+      ],
+      [
+       "4",
+       "SCv2 case flow",
+       "For research waiting too long (step 4 open): reassign the research to another Engineering Specialist (step 3 Assignment [confirm step type]).",
+       "Research continues."
+      ],
+      [
+       "5",
+       "SCv2 case list (RPT-NSV-02)",
+       "Monthly: open cases by **Jurisdiction**. Plan field coordination with Distribution for peaks.",
+       "Input for the monthly review (chapter 20)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "13. Task: decide on expired fee sheets",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T23 (daily work list); exception E2"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I: 30-day validity and 14-day payment promise (SOP p.5, p.9)"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-08 Fee expired (technician; copy to you); in-app only if AF-NSV-11 is built. Related: AL-NSV-06 payment due (day 14), AL-NSV-07 fee validity reminder (day 21)"
+      ],
+      [
+       "Owner",
+       "The technician follows E1 and E2. You decide the exceptions"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 saved search 'NSV - fee expired'",
+       "Open the list. For each case read **Fee valid until**, stage (FSN or AWP) and the last note.",
+       "Cases past day 30 without payment."
+      ],
+      [
+       "2",
+       "SCv2 case > timeline",
+       "Check that 'NSV - Fee validity reminder' (day 21) and 'NSV - Fee expired' (day 30) were sent.",
+       "If not: ask the technician to send them now (E1, E2)."
+      ],
+      [
+       "3",
+       "SCv2 case > Notes",
+       "Read the requestor's answer. Three outcomes: new fee sheet, keep the old fee, or close.",
+       "Decision prepared."
+      ],
+      [
+       "4",
+       "SCv2 (technician acts)",
+       "New fee sheet: technician sends a new sheet on the same case with a new **Fee sheet date** (DET-NSV-01 sets the dates again). Keep the old fee: technician requests AP-NSV-04 (chapter 8). Close: see step 5.",
+       "Case continues or closes."
+      ],
+      [
+       "5",
+       "SCv2 and S/4 (technician and back office)",
+       "Close: the open fee item is reversed; for NSI the unreleased order is cancelled and new technical master data cleaned [confirm 10.27; who reverses: OD-NSV-16]. Status Cancelled (Z8).",
+       "AF-NSV-07 sends 'NSV - Cancellation' and a team notice (AL-NSV-17)."
+      ],
+      [
+       "6",
+       "SCv2 case list",
+       "Check that no case stays in the list for more than 5 business days without a note [propose].",
+       "KPI 'fee older than 30 days: 0 open without action' (design 4.4)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "14. Task: control 'Paid but not released' (E7)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T30 weekly control; T24 release notice; T12 release"
+      ],
+      [
+       "SOP sub-process",
+       "A order to Cityworks (SOP p.20); B release (p.55); G releasing taps (p.99-100); I SPDE"
+      ],
+      [
+       "Alert",
+       "AL-NSV-20: stage PAD (Paid) for more than 2 business days"
+      ],
+      [
+       "Exception",
+       "E7 Order not released after payment. Owner: you"
+      ],
+      [
+       "KPI",
+       "Paid but not released: 0 over 2 business days (design 4.4); RPT-NSV-08"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 saved search 'NSV - paid not released'",
+       "Open the list. Note case, processor, category and days in PAD.",
+       "List of late releases."
+      ],
+      [
+       "2",
+       "SCv2 case > timeline",
+       "Check that the notice 'Paid - release the order / send the sever request' was created (AF-NSV-02, AL-NSV-09).",
+       "If missing: E12; tell R-NSV-11 to check the Rule Logs."
+      ],
+      [
+       "3",
+       "SCv2 case > case flow",
+       "Check step 14 'Tap data complete'. A tap without address, lot or size cannot be released (SOP F, 4.3.5) [confirm 10.19].",
+       "If tap data is missing: ask the Engineering Specialist or technician to finish step 14."
+      ],
+      [
+       "4",
+       "S/4 IW33 tile [confirm Fiori app]",
+       "Open the order of the field **S/4 order number**. Read the system status (created, not released) [confirm status codes].",
+       "Order really not released."
+      ],
+      [
+       "5",
+       "SCv2 case > e-mail or note",
+       "Ask the processor to release the order today, complete step 13 'Release NSI order' and set stage In construction (CON). For DEMO: send the sever request.",
+       "Stage CON: AF-NSV-03 sends 'NSV - Payment received / next steps' for NSI, SDF, SPDE (AL-NSV-11)."
+      ],
+      [
+       "6",
+       "SCv2 case > Notes",
+       "If a release must wait (for example a permit), add a note with the reason and the date.",
+       "The case is explained in the next weekly run."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-41",
+     "caption": "NSI order release (single and multi-select) - IW32 / IW38 - R-NSV-01",
+     "path": "IW32 / IW38 (classic; Fiori app [confirm])"
+    }
+   ]
+  },
+  {
+   "h": "15. Task: control 'Released without Paid' (E8)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T30 weekly control; T12 payment gate; T25 release override"
+      ],
+      [
+       "SOP sub-process",
+       "A (SOP p.20); B (p.55); G (p.99-100); I"
+      ],
+      [
+       "Alert",
+       "AL-NSV-25: step 13 done AND stage not PAD AND no AP-NSV-02 [propose]"
+      ],
+      [
+       "Exception",
+       "E8 Order released before payment. Not allowed by procedure. Owner: you"
+      ],
+      [
+       "Why it matters",
+       "S/4 does not block the release (design 1.2 #8). This view is the control behind the procedure gate"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 T30 view 'Released without Paid'",
+       "Open the list. Note case, processor and stage.",
+       "Possible breaches of the gate."
+      ],
+      [
+       "2",
+       "SCv2 case > Approval tab",
+       "Check for an approved AP-NSV-02 (Approval reason Release override). If approved, the case is not a breach [confirm that the view excludes it].",
+       "False hits removed."
+      ],
+      [
+       "3",
+       "SCv2 account > Contract Account Financials",
+       "Check Open and Payable and the latest Payment (SG p.157).",
+       "If now fully paid: ask the technician to set stage PAD and note it. Close the item."
+      ],
+      [
+       "4",
+       "SCv2 case > fields",
+       "Read **S/4 order status** and **Cityworks work order**. A WO number means the work order is in Cityworks (D5).",
+       "You know if field work can start."
+      ],
+      [
+       "5",
+       "SCv2 case > e-mail to Distribution Services (R-NSV-06)",
+       "If unpaid and a WO exists: ask Distribution to hold the Cityworks WO until the case is Paid [confirm how a hold works in Cityworks]. Add a note.",
+       "No work before payment."
+      ],
+      [
+       "6",
+       "SCv2 case (technician)",
+       "Ask the technician to request AP-NSV-02 with Approval reason = Release override (T25), with the reason. Decide as in chapter 6.",
+       "Approved: work goes on. Rejected: WO stays on hold until Paid."
+      ],
+      [
+       "7",
+       "SCv2 case > Notes",
+       "Record the root cause (for example bulk release in IW38 included an unpaid case) and coach the technician.",
+       "Fewer repeats; input for RPT-NSV-08."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Bulk release of taps (SOP G)",
+     "lines": [
+      "A bulk release in IW38 must skip orders of unpaid cases (design 6.6). Most breaches come from a multi-select release. Ask the technicians to check stage Paid on each case before a bulk release."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "16. Task: control 'Deviation without approval'",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T30 weekly control; T22 fee deviation approval; fallback of VAL-NSV-01"
+      ],
+      [
+       "SOP sub-process",
+       "A, B, C, D, I (fee sheet)"
+      ],
+      [
+       "Alert",
+       "AL-NSV-26: Deviation amount > 0 AND no approval in the timeline [propose]. Owner: you"
+      ],
+      [
+       "Report",
+       "RPT-NSV-09 Deviation without approval (with Accounting)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 T30 view 'Deviation without approval'",
+       "Open the list. Note stage and Deviation amount.",
+       "Possible unapproved deviations."
+      ],
+      [
+       "2",
+       "SCv2 case > Approval tab and timeline",
+       "Check for an AP-NSV-01 or AP-NSV-03 approval. If found and approved, mark it in a note as checked.",
+       "False hits removed."
+      ],
+      [
+       "3",
+       "SCv2 case (stage before FSN)",
+       "Fee sheet not sent yet: ask the technician to set Approval reason = Fee deviation and request AP-NSV-01 now.",
+       "Normal path (chapter 5)."
+      ],
+      [
+       "4",
+       "SCv2 case (stage FSN or later)",
+       "Fee sheet already sent with a deviation: the technician requests AP-NSV-01 now. If you reject, the technician sends a corrected sheet at the schedule (new Fee sheet date) and Accounting corrects the posted fee [propose].",
+       "The fee matches an approved decision."
+      ],
+      [
+       "5",
+       "SCv2 case (no real deviation)",
+       "If Deviation amount was filled by mistake: the technician sets it to 0 and Approval reason = None, with a note.",
+       "Case leaves the view."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Why this view exists",
+     "lines": [
+      "VAL-NSV-01 should block stage Fee sent while Deviation amount > 0 and the approval is not approved. Whether a validation can read the approval status is [confirm usable field]. If not, this weekly view is the control (design 5.9)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "17. Task: weekly reconciliation and 'Installed without move-in'",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T30 weekly reconciliation; T17 stage Installed; T19 move-in"
+      ],
+      [
+       "SOP sub-process",
+       "H installation report and move-in (SOP p.102-114)"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-21 Installed without move-in: stage INS for more than 5 business days. AL-NSV-14 'Move-in due' goes to the New Services role"
+      ],
+      [
+       "Exception",
+       "E11 Closure not on the case (D5 / SC-I11 failure or no case ID)"
+      ],
+      [
+       "Reports",
+       "RPT-NSV-18 Weekly reconciliation; RPT-NSV-12 S4-NSV-03; RPT-NSV-11 NSI orders by status"
+      ],
+      [
+       "KPI",
+       "Closed NSI orders moved in: 95 % within [5] business days (design 4.4)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "S/4 launchpad > tile S4-NSV-03",
+       "Enter close date from = Monday of last week, to = Sunday of last week; planner group = New Services [confirm selection fields]. Run.",
+       "List of NSI orders closed last week with premise and New Service Customer."
+      ],
+      [
+       "2",
+       "S4-NSV-03 result",
+       "Export the list to a spreadsheet [confirm export function].",
+       "Working list for the reconciliation."
+      ],
+      [
+       "3",
+       "SCv2 Cases (search)",
+       "For each order, search the ZNSV case by **S/4 order number** [confirm search on extension field].",
+       "Each closed order is matched to a case."
+      ],
+      [
+       "4",
+       "SCv2 case",
+       "Case still in stage CON: closure did not reach the case (E11). Ask the technician to set stage Installed - ready for move-in (INS) and the **Installation date**.",
+       "AF-NSV-04 sends 'Move-in due' and 'NSV - Meter programming' (AL-NSV-14, -15)."
+      ],
+      [
+       "5",
+       "SCv2 (technician)",
+       "Closed order without a case: the technician links or creates the case, then moves in (design 4.3.7 exceptions).",
+       "No installed meter without a customer."
+      ],
+      [
+       "6",
+       "SCv2 saved search 'NSV - installed'",
+       "List cases in INS for more than 5 business days. Ask the processor for the move-in date (T19).",
+       "Move-in planned. VAL-NSV-02 blocks completion of NSI, SDF, SPDE without Move-in date."
+      ],
+      [
+       "7",
+       "SCv2 case > Notes",
+       "Note the reason for any case not moved in (for example 'End Customer not yet known').",
+       "Explained in RPT-NSV-18."
+      ],
+      [
+       "8",
+       "Interface pattern",
+       "If many closed orders lack the closure on the case, tell Integration support (R-NSV-12): D5 or SC-I11 may be failing (AL-NSV-22, AL-NSV-31).",
+       "Root cause fixed (E9, E10, E11)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-49",
+     "caption": "NSI close-date report - S4-NSV-03 custom tile - R-NSV-01, R-NSV-05",
+     "path": "S4-NSV-03 custom tile"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-35",
+     "caption": "Case timeline with D5 / SC-I11 update (Cityworks WO number, stage Installed) - Agent: case > timeline - R-NSV-01",
+     "path": "Agent: case > timeline"
+    }
+   ]
+  },
+  {
+   "h": "18. Task: escalate a demo sever request without reply",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "Variant 4.3.3 units 80-90"
+      ],
+      [
+       "SOP sub-process",
+       "D demo disconnect (SOP p.69, p.81)"
+      ],
+      [
+       "Trigger",
+       "'NSV - Demo sever request' was sent to Distribution Administration (AL-NSV-13) and no completion reply is on the case within the service level [confirm number of days]"
+      ],
+      [
+       "Owner",
+       "New Services with Distribution Administration (BPD-10 exception); you escalate"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "18.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 case list",
+       "Filter Type = ZNSV, Category = MF_NSV_DEMO, stage = CON (In construction). Save it as 'NSV - demo sever open' [propose].",
+       "Open sever requests."
+      ],
+      [
+       "2",
+       "SCv2 case > timeline",
+       "Find the date of 'NSV - Demo sever request' and any reply from Distribution Administration.",
+       "Days without reply."
+      ],
+      [
+       "3",
+       "SCv2 case > e-mail",
+       "Ask the technician to send a reminder on the same thread. Over the service level: reply on the thread to the Distribution Administration lead role with the case ID, premise and demolition date.",
+       "Escalation is in the timeline."
+      ],
+      [
+       "4",
+       "SCv2 case (technician)",
+       "When the reply arrives (sever WO closed), the technician sets stage Work completed (WCP), sends 'NSV - Demolition certification' and fills **Date certification sent**.",
+       "Case completes."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "19. Task: watch move-in and billing exceptions (read)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T19 move-in; T29 first-bill check"
+      ],
+      [
+       "SOP sub-process",
+       "H (SOP p.110-114)"
+      ],
+      [
+       "Alert",
+       "AL-NSV-23 Move-in or billing error: a BPEM clarification case is created (work list in S/4)"
+      ],
+      [
+       "Exception",
+       "E6 Move-in fails or creates a BPEM case. Owners: Administrative Technician; Billing back office (R-NSV-09)"
+      ],
+      [
+       "Report",
+       "RPT-NSV-15 BPEM move-in and billing exceptions"
+      ],
+      [
+       "App",
+       "F7255 BPEM Clarification Case Overview (FU p.25-26). You read; the owners work the cases in F7256 Manage BPEM Clarification Cases (FU p.26-27)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "S/4 launchpad > F7255",
+       "In the filter bar set **Status** = New and In Process (FU p.26). Add the case categories for move-in and billing [confirm category ids].",
+       "Cards and donut charts count open clarification cases by status, priority and category (FU p.26)."
+      ],
+      [
+       "2",
+       "F7255 cards",
+       "Choose the element for the move-in category. The list opens in Manage BPEM Clarification Cases (F7256) (FU p.26).",
+       "List of the cases with due date and processor."
+      ],
+      [
+       "3",
+       "F7256 list",
+       "Check for cases past the **Due Date** or without a **Processor**.",
+       "Late or unassigned exceptions."
+      ],
+      [
+       "4",
+       "SCv2 case > note or e-mail",
+       "Ask the technician or the billing back office to work the case. The ZNSV case stays in stage INS until the move-in works (E6).",
+       "Exception worked; first bill on track."
+      ],
+      [
+       "5",
+       "F7255 'Save as Tile'",
+       "Optional: save the filtered view as a tile on your Home space (FU p.26).",
+       "One click next week."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-57",
+     "caption": "BPEM Clarification Case Overview - F7255 - SAP_BR_OPERATIONS_SPEC_ISU - R-NSV-09, R-NSV-05",
+     "path": "F7255 - SAP_BR_OPERATIONS_SPEC_ISU (FU p.25-26)"
+    }
+   ]
+  },
+  {
+   "h": "20. Task: monthly KPI review and process ownership",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design",
+       "KPIs and service levels (design 4.4); reports RPT-NSV-01 to -19 (design D.3); build order 5.13 #11"
+      ],
+      [
+       "Role",
+       "Owner of BPD-10 and of the New Services KPIs; approver of the build walk-through and of UAT for New Services [propose]"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.1 Monthly KPI review"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Report",
+      "What you look at",
+      "Target (design 4.4)",
+      "Source"
+     ],
+     "rows": [
+      [
+       "RPT-NSV-01",
+       "Open ZNSV cases by stage and category",
+       "Backlog trend down",
+       "SCv2 saved search; export"
+      ],
+      [
+       "RPT-NSV-03",
+       "Initial review due / overdue",
+       "[1 business day]",
+       "SCv2 service level fields"
+      ],
+      [
+       "RPT-NSV-04",
+       "Fee sheet to payment time",
+       "Waiting over 14 days: trend down",
+       "SCv2 + S/4 [propose]"
+      ],
+      [
+       "RPT-NSV-05",
+       "Approvals pending and turnaround",
+       "[2 business days]",
+       "SCv2 Pending Approval; approval timeline"
+      ],
+      [
+       "RPT-NSV-06",
+       "Alerts raised and followed up",
+       "Each payment-due and expiry case followed up",
+       "SCv2 work list counts; Rule Logs"
+      ],
+      [
+       "RPT-NSV-08",
+       "Paid not released; released without Paid; installed without move-in",
+       "0 over 2 business days; 0 breaches",
+       "SCv2 T30 views"
+      ],
+      [
+       "RPT-NSV-09",
+       "Deviation without approval",
+       "0",
+       "SCv2 T30 view"
+      ],
+      [
+       "RPT-NSV-11",
+       "NSI orders by status",
+       "Release to Cityworks within the #27 cycle [confirm Q16]",
+       "S/4 IW38 variant [confirm Fiori app]"
+      ],
+      [
+       "RPT-NSV-17",
+       "End-to-end KPI dashboard",
+       "All KPIs of design 4.4",
+       "Case export with S4-NSV-03 and FI-CA clearing [confirm tool and licence]"
+      ],
+      [
+       "RPT-NSV-18",
+       "Closed NSI orders against open cases",
+       "95 % moved in within [5] business days",
+       "S4-NSV-03 and saved search"
+      ]
+     ],
+     "widths": [
+      1.0,
+      2.3,
+      1.9,
+      1.8
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Embedded analytics does not support extension fields (SG p.261). Reports that use stage or date fields come from saved searches, an export or S/4 reporting (design 4.4) [propose]."
+    },
+    {
+     "t": "h2",
+     "text": "20.2 Changes you request"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "E-mail or ticket to R-NSV-11",
+       "New fee schedule: send the new NSI or SDF fee sheet template for the Library folder 'New Services'. Give the valid-from date.",
+       "Technicians use the new template from that date."
+      ],
+      [
+       "2",
+       "Ticket to R-NSV-11",
+       "Change of an e-mail template text (for example 'NSV - Payment link', 'NSV - Fee expired'). Attach the approved wording.",
+       "New template version; tested with a test case."
+      ],
+      [
+       "3",
+       "Ticket to R-NSV-11, with NNWW Finance",
+       "Approval thresholds of AP-NSV-01 step 2 and AP-NSV-03 (OD-NSV-02).",
+       "Condition 'Deviation amount > threshold' updated."
+      ],
+      [
+       "4",
+       "Ticket to R-NSV-11",
+       "Approvers: your deputy, a new manager, the Customer Service supervisor of AP-NSV-05.",
+       "Approvals reach the right people (E4)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.3 Build walk-through and UAT sign-off"
+    },
+    {
+     "t": "p",
+     "text": "Before ZNSV is activated, the SCv2 administrator walks you through the case type, the approvals and the rules (design 5.13 #11). An active version is read-only, so comment before activation."
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "Check the phases Intake, Fee, Payment, Construction, Move-in and the 21 steps (design 5.4). Check that step 13 is not mandatory and is gated at stage Paid or AP-NSV-02 approved.",
+      "Check AP-NSV-01 to -05: conditions on Approval reason, you as Manager of processor or Direct Approver, Automatic Approval Off (design 5.6).",
+      "Check the e-mail texts of the 18 templates (design 5.11), especially the approval request and response templates.",
+      "In UAT, run TS-NSV-04, -05, -09, -10, -21, -26 and -27 (approval scripts) yourself with test data, plus the AP-NSV-05 script TS-NSV-40 of the Test Scripts document [propose]. Sign the UAT sign-off (DOC-NSV-21) for New Services [propose]."
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-02",
+     "caption": "ZNSV case flow: phases Intake to Move-in and steps 1-21 - Phases / Steps - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Cases > Case Types > ZNSV > Phases / Steps (SG p.132)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-13",
+     "caption": "Approval process AP-NSV-01: conditions, steps, approvers, Automatic Approval Off - Approval - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Business Flow > Approval (SG2026 p.738)"
+    }
+   ]
+  },
+  {
+   "h": "21. Alerts and notifications you receive",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "What you see",
+      "Channel",
+      "Meaning",
+      "What to do",
+      "Ch."
+     ],
+     "rows": [
+      [
+       "AL-NSV-04",
+       "Approval request on a ZNSV case; 'NSV - Approval request' e-mail with the case link",
+       "In-app; e-mail",
+       "A technician asked for AP-NSV-01 to -05",
+       "Review and decide within 2 business days [propose]",
+       "5-9"
+      ],
+      [
+       "AL-NSV-05",
+       "'NSV - Approval response'; info notification Approved / Rejected",
+       "E-mail; in-app",
+       "Only when you were the requester (covering)",
+       "Continue the case as technician",
+       "10.3"
+      ],
+      [
+       "AL-NSV-28",
+       "Line in 'NSV - approval pending' [propose]",
+       "Work list",
+       "Status Pending Approval over 2 business days",
+       "Chase or fix the approval",
+       "10"
+      ],
+      [
+       "AL-NSV-18",
+       "Line in 'NSV - initial review due'; in-app only if AF-NSV-12",
+       "Work list",
+       "Initial review due today",
+       "Check the processor is at work",
+       "11"
+      ],
+      [
+       "AL-NSV-19",
+       "Line in 'NSV - initial review overdue'; in-app 'Initial review overdue' if AF-NSV-13",
+       "Work list; in-app",
+       "SLA breach on intake",
+       "Reassign; note the cause",
+       "11"
+      ],
+      [
+       "AL-NSV-08",
+       "Line in 'NSV - fee expired'; in-app 'Fee expired' if AF-NSV-11",
+       "Work list; in-app",
+       "Fee older than 30 days, not paid",
+       "Decide with the technician",
+       "13"
+      ],
+      [
+       "AL-NSV-20",
+       "Line in 'NSV - paid not released'",
+       "Work list",
+       "Paid over 2 business days, not released",
+       "Release today (E7)",
+       "14"
+      ],
+      [
+       "AL-NSV-25",
+       "Line in 'Released without Paid' [propose]",
+       "Work list",
+       "Gate breach (E8)",
+       "Hold WO; AP-NSV-02",
+       "15"
+      ],
+      [
+       "AL-NSV-26",
+       "Line in 'Deviation without approval' [propose]",
+       "Work list",
+       "Deviation without approval",
+       "Request AP-NSV-01 or correct",
+       "16"
+      ],
+      [
+       "AL-NSV-21",
+       "Line in 'NSV - installed'",
+       "Work list",
+       "Installed over 5 business days, no move-in",
+       "Move-in planned",
+       "17"
+      ],
+      [
+       "AL-NSV-23",
+       "Open BPEM case in F7255",
+       "S/4 work list",
+       "Move-in or billing error",
+       "Owner works it in F7256",
+       "19"
+      ],
+      [
+       "AL-NSV-01, -09, -14, -17",
+       "Team notices 'New service request', 'Paid - release the order', 'Move-in due', cancellation",
+       "In-app",
+       "Sent to the New Services role; you get them only if your role is in the recipient list [confirm]",
+       "Act only when you cover a technician",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.6,
+      0.8,
+      1.45,
+      1.75,
+      0.55
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "p",
+     "text": "You do not receive the integration alerts AL-NSV-22 and AL-NSV-29 to -34. Integration support (R-NSV-12) and the SCv2 administrator (R-NSV-11) work them. You see their effect in the control views (chapters 14-17); report a pattern to R-NSV-12."
+    }
+   ]
+  },
+  {
+   "h": "22. Approvals: your part",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Approval",
+      "What is approved",
+      "Condition",
+      "Approvers",
+      "Your part",
+      "Ch."
+     ],
+     "rows": [
+      [
+       "AP-NSV-01",
+       "Fee deviation: credit, waiver, reduction, amount outside the schedule",
+       "Approval reason = Fee deviation; step 2 when Deviation amount > threshold [confirm]",
+       "Step 1 Manager of processor; step 2 WW Accounting",
+       "Step 1 approver",
+       "5"
+      ],
+      [
+       "AP-NSV-02",
+       "Release before full payment",
+       "Approval reason = Release override",
+       "Supervisor and WW Accounting; All Approvals Required",
+       "Co-approver",
+       "6"
+      ],
+      [
+       "AP-NSV-03",
+       "Refund or fee reversal after payment [propose]",
+       "Approval reason = Refund AND Deviation amount > 0",
+       "Supervisor and WW Accounting; All Approvals Required",
+       "Co-approver",
+       "7"
+      ],
+      [
+       "AP-NSV-04",
+       "Fee validity exception [propose]",
+       "Approval reason = Validity exception",
+       "Manager of processor",
+       "Sole approver",
+       "8"
+      ],
+      [
+       "AP-NSV-05",
+       "Demo disconnect exception [propose]",
+       "Category MF_NSV_DEMO AND Approval reason = Demo exception",
+       "Supervisor and Customer Service supervisor [confirm]",
+       "Co-approver",
+       "9"
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.5,
+      1.6,
+      1.5,
+      1.0,
+      0.6
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "All five processes run on Case with condition Case type = ZNSV (design 5.6). One case can run several approvals one after the other.",
+      "Automatic Approval is Off on all five, so nothing is approved when no approver is found (E4; SG p.192). Auto approve or auto reject after a time limit (SG2026 p.741) is not used [propose].",
+      "Multiple approvers in one step all approve, in any order. Sequential approval is not supported (SG p.192).",
+      "AP-NSV-01 has two steps. In SG2026 a process stops as Not Applicable when a step condition is not met, unless **Run All Steps** is on (SG2026 p.738). Run All Steps must be on for AP-NSV-01, so that a deviation below the threshold ends as Approved after step 1 and not as Not Applicable [propose] [confirm in tenant].",
+      "The technician sets status Pending Approval when the request is sent, and the next status after your decision. The approval does not set a status (design 5.3).",
+      "Approval e-mails use the templates 'NSV - Approval request' and 'NSV - Approval response' (design 5.11)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "23. Common errors and fixes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Problem",
+      "Likely cause",
+      "Fix",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "No approval notification in the bell",
+       "You are not manager of the service unit in the org structure, or your role lacks the task type or case access",
+       "Ask R-NSV-11 to check the org structure and AP-NSV-01 to -05",
+       "E4; SG p.191-192"
+      ],
+      [
+       "Fee deviation below the threshold shows Not Applicable",
+       "Run All Steps is off on AP-NSV-01, so the unmet step 2 ends the process (SG2026 p.738)",
+       "Ask R-NSV-11 to switch on Run All Steps; the technician requests again",
+       "SG2026 p.738 [confirm]"
+      ],
+      [
+       "Approval cannot proceed",
+       "You are requester and approver on the same case (SG2026 p.741)",
+       "Withdraw the request, change the processor, request again",
+       "10.3"
+      ],
+      [
+       "Status Pending Approval but no approval item",
+       "Request not sent, or Approval reason empty or wrong",
+       "Processor corrects the field and requests again, or resets the status",
+       "E3; 10.1"
+      ],
+      [
+       "E-mail link opens a login page",
+       "Normal: e-mail approval needs a manual login (SG2026 p.401)",
+       "Log in; the case opens on the approval step",
+       "SG2026 p.401"
+      ],
+      [
+       "No Actions column on the Approval tab",
+       "Column hidden in the layout (SG p.192)",
+       "Use the bell item, or ask R-NSV-11 to show the column",
+       "SG2026 p.741"
+      ],
+      [
+       "Approval items stuck during your absence",
+       "No deputy approver set",
+       "R-NSV-11 adds a deputy as Direct Approver [propose]",
+       "10.2"
+      ],
+      [
+       "Returned item comes back unchanged",
+       "Technician did not revise",
+       "Reject with a clear note; talk to the technician",
+       "E3"
+      ],
+      [
+       "Technician cannot set Fee sent after your approval",
+       "VAL-NSV-01 cannot read the approval status [confirm]",
+       "Report to R-NSV-11; T30 view 'Deviation without approval' is the fallback",
+       "VAL-NSV-01; AL-NSV-26"
+      ],
+      [
+       "Step 13 cannot be done after AP-NSV-02 is approved",
+       "Step precondition only checks stage Paid [confirm precondition]",
+       "Report to R-NSV-11; technician releases and notes the approval",
+       "T25; E8"
+      ],
+      [
+       "Saved search is empty though cases exist",
+       "Filter on an extension field not supported, or display value used instead of code (PAD, CON, INS)",
+       "Ask R-NSV-11 to fix the filter [confirm]",
+       "Design 5.8"
+      ],
+      [
+       "Approved override case shows in 'Released without Paid'",
+       "The view cannot read approvals [confirm]",
+       "Check the Approval tab; note 'checked - AP-NSV-02 approved'",
+       "15"
+      ],
+      [
+       "Expected e-mail or notice is missing in the timeline",
+       "Autoflow did not run or failed (E12)",
+       "Technician sends the template by hand; R-NSV-11 checks the Rule Logs",
+       "E12; AL-NSV-34"
+      ],
+      [
+       "Closed order has no Cityworks number or stage Installed on the case",
+       "D5, #27 or SC-I11 failed (E9, E11)",
+       "Technician sets the stage by hand; R-NSV-12 reprocesses",
+       "E9, E11"
+      ],
+      [
+       "Move-in creates a BPEM case",
+       "Missing rate category, read or address",
+       "Owner works it in F7256; case stays INS",
+       "E6"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.8,
+      2.5,
+      1.1
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "24. Quick reference",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Task",
+      "Trigger",
+      "Where",
+      "Step / exc.",
+      "Alert / approval",
+      "Ch."
+     ],
+     "rows": [
+      [
+       "Approve fee deviation",
+       "Approval notification",
+       "SCv2 bell / Approval tab",
+       "T22; E3",
+       "AL-NSV-04; AP-NSV-01",
+       "5"
+      ],
+      [
+       "Approve release override",
+       "Approval notification",
+       "SCv2 bell / Approval tab",
+       "T25; E8",
+       "AL-NSV-04; AP-NSV-02",
+       "6"
+      ],
+      [
+       "Approve refund",
+       "Approval notification",
+       "SCv2 bell / Approval tab",
+       "E17",
+       "AL-NSV-04; AP-NSV-03",
+       "7"
+      ],
+      [
+       "Approve validity exception",
+       "Approval notification",
+       "SCv2 bell / Approval tab",
+       "E2",
+       "AL-NSV-04; AP-NSV-04",
+       "8"
+      ],
+      [
+       "Approve demo exception",
+       "Approval notification",
+       "SCv2 bell / Approval tab",
+       "4.3.3",
+       "AL-NSV-04; AP-NSV-05",
+       "9"
+      ],
+      [
+       "Chase pending approvals",
+       "Daily",
+       "'NSV - approval pending'",
+       "E3, E4",
+       "AL-NSV-28",
+       "10"
+      ],
+      [
+       "Intake and SLA",
+       "Daily",
+       "'NSV - new', '... initial review due / overdue'",
+       "T01-T02",
+       "AL-NSV-18, -19",
+       "11"
+      ],
+      [
+       "Reassign cases",
+       "Absence, backlog",
+       "SCv2 case header",
+       "T02, T03",
+       "RPT-NSV-07",
+       "12"
+      ],
+      [
+       "Expired fees",
+       "Daily",
+       "'NSV - fee expired'",
+       "T23; E2",
+       "AL-NSV-08",
+       "13"
+      ],
+      [
+       "Paid not released",
+       "Weekly",
+       "'NSV - paid not released'; IW33",
+       "T30; E7",
+       "AL-NSV-20",
+       "14"
+      ],
+      [
+       "Released without Paid",
+       "Weekly",
+       "T30 view; CA Financials",
+       "T30; E8",
+       "AL-NSV-25",
+       "15"
+      ],
+      [
+       "Deviation without approval",
+       "Weekly",
+       "T30 view",
+       "T30",
+       "AL-NSV-26",
+       "16"
+      ],
+      [
+       "Reconciliation and move-in",
+       "Weekly",
+       "S4-NSV-03; 'NSV - installed'",
+       "T30; E11",
+       "AL-NSV-21",
+       "17"
+      ],
+      [
+       "Demo sever escalation",
+       "Weekly",
+       "Case list MF_NSV_DEMO, stage CON",
+       "4.3.3",
+       "AL-NSV-13",
+       "18"
+      ],
+      [
+       "BPEM exceptions",
+       "Weekly",
+       "F7255 / F7256",
+       "T29; E6",
+       "AL-NSV-23",
+       "19"
+      ],
+      [
+       "KPI review",
+       "Monthly",
+       "RPT-NSV reports",
+       "4.4",
+       "-",
+       "20"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.1,
+      1.75,
+      0.8,
+      1.35,
+      0.5
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "Stage and status values you will see"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Code",
+      "Stage",
+      "Status",
+      "Meaning for you"
+     ],
+     "rows": [
+      [
+       "RCV",
+       "Received",
+       "01 Open",
+       "Not yet triaged; intake service level runs"
+      ],
+      [
+       "RES",
+       "Researching",
+       "02 In Process",
+       "Triage done; research by the Engineering Specialist"
+      ],
+      [
+       "(approval open)",
+       "-",
+       "Pending Approval (Y3 / Z3)",
+       "An AP-NSV request is open; check chapter 10 after 2 business days"
+      ],
+      [
+       "FSN",
+       "Fee sent",
+       "04 Customer Action",
+       "Fee sheet with the requestor; a deviation must be approved before this stage"
+      ],
+      [
+       "FAC",
+       "Fee accepted",
+       "02 In Process",
+       "Signed sheet back; contract account and fee posting follow"
+      ],
+      [
+       "AWP",
+       "Awaiting payment",
+       "04 Customer Action",
+       "Payment link sent; day 14 and day 30 watched"
+      ],
+      [
+       "PAD",
+       "Paid",
+       "Z1 (Y1 in the shared test tenant)",
+       "Release within 2 business days"
+      ],
+      [
+       "CON",
+       "In construction",
+       "Z2 (Y2)",
+       "Order released or sever request sent; must have been Paid or AP-NSV-02"
+      ],
+      [
+       "INS",
+       "Installed - ready for move-in",
+       "Z5",
+       "Move-in within 5 business days"
+      ],
+      [
+       "WCP",
+       "Work completed",
+       "Z5",
+       "ADJ or DEMO field work done"
+      ],
+      [
+       "DON",
+       "Moved in / Certified / Completed",
+       "05 Completed",
+       "Done; 'NSV - Service active' sent for NSI, SDF, SPDE"
+      ],
+      [
+       "CAN",
+       "Cancelled",
+       "Z8",
+       "Ended; open fee reversed; refund only with AP-NSV-03"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.6,
+      1.6,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "h": "25. Glossary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Term",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "AP-NSV",
+       "SCv2 approval process for New Services (AP-NSV-01 to -05)"
+      ],
+      [
+       "AL-NSV",
+       "Alert or notification of the New Services design (AL-NSV-01 to -34)"
+      ],
+      [
+       "AF-NSV",
+       "Autoflow rule on ZNSV cases that sends an e-mail or an info notification"
+      ],
+      [
+       "Approval reason",
+       "Case extension field (code list): None, Fee deviation, Release override, Refund, Validity exception, Demo exception. It drives the approval conditions"
+      ],
+      [
+       "Deviation amount",
+       "Case extension field (USD): size of the credit, waiver or refund. Drives AP-NSV-01 step 2 and AP-NSV-03"
+      ],
+      [
+       "Manager of processor",
+       "Approver found from the org structure: the manager of the unit of the case processor (SG p.192)"
+      ],
+      [
+       "Direct Approver",
+       "Named employee in an approval step (SG p.191)"
+      ],
+      [
+       "All Approvals Required",
+       "Every approver of the step must approve; no fixed order (SG p.192)"
+      ],
+      [
+       "Pending Approval",
+       "Case status while an approval is open (design code Z3; Y3 in the shared test tenant)"
+      ],
+      [
+       "Payment gate",
+       "Case step 13 'Release NSI order' (or sever request for DEMO), allowed only at stage Paid or with AP-NSV-02 approved"
+      ],
+      [
+       "T30 view",
+       "Weekly control saved search: paid not released, released without Paid, installed without move-in, deviation without approval"
+      ],
+      [
+       "ZNSV",
+       "SCv2 case type 'New service'. One case per request, from first e-mail to first bill"
+      ],
+      [
+       "MF_NSV_*",
+       "Service categories: NSI, SDF, ADJ, DEMO, FLOWTEST, SPDE (catalog NNWW_MF, tenant UC_MF)"
+      ],
+      [
+       "ZMOV",
+       "Move sub-case worked by Customer Service (DEMO, ADJ)"
+      ],
+      [
+       "Miscellaneous contract account",
+       "Stand-alone FI-CA contract account of the applicant for New Services fees"
+      ],
+      [
+       "NSI order",
+       "S/4 PM order for the new service, created unreleased by the New Service function S4-NSV-01"
+      ],
+      [
+       "S4-NSV-03",
+       "S/4 NSI Work Order Details report by close date"
+      ],
+      [
+       "BPEM",
+       "Business Process Exception Management: S/4 clarification cases (F7255, F7256)"
+      ],
+      [
+       "SL-NSV",
+       "Intake service level for ZNSV [propose]: initial review and response"
+      ],
+      [
+       "D5",
+       "Interface: Cityworks work order number and closure to the case"
+      ],
+      [
+       "SC-I11",
+       "Interface [propose]: S/4 event 'DeviceInstalled' sets stage Installed on the case"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    }
+   ]
+  },
+  {
+   "h": "26. Open points for this role",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Open point",
+      "Owner",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Approval thresholds for AP-NSV-01 step 2 and AP-NSV-03",
+       "NNWW Finance; New Services Supervisor",
+       "OD-NSV-02"
+      ],
+      [
+       "2",
+       "SCv2 role id Z_NSV_SUPERVISOR and S/4 launchpad roles (Z_NSV_S4_ADMIN_TECH read, F7255 read)",
+       "SCv2 lead; S/4 programme security",
+       "OD-NSV-29; D.1"
+      ],
+      [
+       "3",
+       "Tenant code of Pending Approval (Y3 / Z3)",
+       "SCv2 lead",
+       "OD-NSV-01"
+      ],
+      [
+       "4",
+       "Release override rules; release only after full payment",
+       "New Services Supervisor; Accounting",
+       "OD-NSV-15"
+      ],
+      [
+       "5",
+       "Customer Service approver of AP-NSV-05",
+       "Customer Service",
+       "OD-NSV-26"
+      ],
+      [
+       "6",
+       "Who reverses the fee and cleans TMD on expiry",
+       "S/4 programme; New Services",
+       "OD-NSV-16"
+      ],
+      [
+       "7",
+       "Payment link for all variants",
+       "New Services Supervisor",
+       "OD-NSV-25"
+      ],
+      [
+       "8",
+       "Optional category MF_NSV_TAP before UC_MF activation",
+       "New Services Supervisor",
+       "OD-NSV-03"
+      ],
+      [
+       "9",
+       "Scheduled rules AF-NSV-11, -12, -13 (in-app fee expired and SLA notices)",
+       "SCv2 lead (tenant check)",
+       "OD-NSV-05, -28"
+      ],
+      [
+       "10",
+       "Approval step non-mandatory; approval event types; Run All Steps on AP-NSV-01; Return button name; Withdraw location",
+       "SCv2 lead (tenant check)",
+       "OD-NSV-07; SG2026 p.738, p.741"
+      ],
+      [
+       "11",
+       "Deputy approver approach (Direct Approver or org manager change)",
+       "SCv2 lead; New Services Supervisor",
+       "10.2 [propose]"
+      ],
+      [
+       "12",
+       "Service level for Distribution Administration reply on sever requests",
+       "New Services; Distribution Administration",
+       "4.3.3"
+      ],
+      [
+       "13",
+       "Refund policy when field work already started",
+       "Accounting (BPD-05)",
+       "E17"
+      ],
+      [
+       "14",
+       "Tool and licence for RPT-NSV-17",
+       "Steering",
+       "D.3"
+      ],
+      [
+       "15",
+       "Whether your role is in the recipient list of the team notices AF-NSV-02, -04, -07, -09",
+       "SCv2 lead (tenant check)",
+       "Design 5.5"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.6,
+      2.0,
+      1.1
+     ],
+     "size": 7.5
+    }
+   ]
+  }
+ ]
+}

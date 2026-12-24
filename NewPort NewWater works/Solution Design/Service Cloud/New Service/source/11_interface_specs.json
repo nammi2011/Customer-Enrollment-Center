@@ -1,0 +1,6494 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_Interface_Specifications_v1.0.docx",
+ "title": "SCv2 New Services - Interface Specifications",
+ "subtitle": "IF-NSV-01 to IF-NSV-16: SCv2, S/4HANA Utilities, Integration Suite, Cityworks, MiPortal, payment processor, DQM and GIS",
+ "header": "NNWW  |  SCv2 New Services Interface Specifications",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "Document DOC-NSV-16 of the New Services delivery pack. Audience: integration developers, integration support (R-NSV-12), the SCv2 lead, the S/4 programme, Avertra and the Cityworks owner.",
+  "Source: NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), sections 4-11 and Appendices B-D; Solution Design v2.4 section 8; SAP Solution Guide and SAP Help for Utilities events and APIs. If this document and DOC-NSV-01 differ, DOC-NSV-01 wins."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version: one specification per IF-NSV interface of DOC-NSV-01 Appendix D.2, overview, end-to-end sequence, common standards, value mappings."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. Introduction",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This document holds the interface specifications for the New Services process of Newport News Waterworks (NNWW) in SAP Service Cloud Version 2 (SCv2) with SAP S/4HANA Utilities as back end. It has one specification for each interface IF-NSV-01 to IF-NSV-16 of the master design (DOC-NSV-01, Appendix D.2). It is document DOC-NSV-16 of the New Services delivery pack."
+    },
+    {
+     "t": "p",
+     "text": "Audience: integration developers and integration support (R-NSV-12), the SCv2 lead, the S/4 programme (owner of #27, #18, #29, S4-NSV-01 and OS-P02), Avertra (G15, OS-P02) and the Cityworks owner (D5)."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 What each specification contains"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Part",
+      "Content"
+     ],
+     "rows": [
+      [
+       "Summary",
+       "Purpose, FRICE-W ID, direction, trigger, frequency and volume, message or API, middleware, pattern, build owner, to-be steps, exceptions, alerts and tests."
+      ],
+      [
+       "Process context",
+       "Where the interface sits in the to-be flow (T01-T30) and what the user sees."
+      ],
+      [
+       "Field mapping",
+       "Source field -> target field -> rule. M = mandatory, O = optional, C = conditional. The same rows are in the Data Model and Field Mapping workbook (DOC-NSV-20); if the two differ, raise it and keep both in step."
+      ],
+      [
+       "Error handling and retry",
+       "Error, how it is found, what happens (automatic retry or manual), who owns it. Uses the common rules of section 4.3."
+      ],
+      [
+       "Monitoring",
+       "Where the message is watched and which alert (AL-NSV) fires."
+      ],
+      [
+       "Security",
+       "Technical user, authentication type and authorisation per leg."
+      ],
+      [
+       "Dependencies and open points",
+       "What must exist first; items marked [confirm] or [propose]."
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Marks and references"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**[propose]** = our proposal. **[confirm]** = needs a client, S/4 programme, vendor or tenant check.",
+      "SAP capability claims cite SAP-authored material only: **SG p.N** = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05; **SG2026 p.N** = the same guide, edition 2026-11-25; **EV p.N** = SAP Help 'Business Events for Utilities' (S/4HANA 2025 FPS01); **API p.N** = SAP Help 'APIs for Providing Utilities Customer Data to Other Systems' (S/4HANA 2025 FPS01); **FU p.N** = SAP Help 'Fiori for SAP Utilities'.",
+      "**SD** = NNWW SCv2 Solution Design v2.4 (sections 8.1-8.6, Appendix B). Names of SAP-delivered integration content (iFlows, service operations, reports) are taken from SD v2.4; they are [confirm] against the SAP integration package where no SAP page is given.",
+      "**DEV** = NNWW SCv2 Development Register v1.8. **NSI-M** = NSI Process Mapping and FRICE-W v1.0. Register IDs (D5, G10, G15, SC-I10, SC-I11, #27, #18, #29, OS-P02, S4-NSV-nn) keep their owner.",
+      "IDs IF-NSV, R-NSV, RPT-NSV, TS-NSV, SS-NSV and DOC-NSV are local labels of the pack (DOC-NSV-01 Appendix D). New IDs created in this document are marked [propose] and listed in section 23.",
+      "Test data in examples is fictitious only: 'TEST Developer LLC', '100 Test Avenue', contract accounts and business partners starting 999."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use here"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx",
+       "Master of all IDs: T-steps, E1-E17, AF / AP / AL, extension fields (5.9), stage codes (5.3), section 7 sequence, Appendix D.2 interface list"
+      ],
+      [
+       "DOC-NSV-20",
+       "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.0.xlsx",
+       "Full field-level mapping; same rows as the mapping tables here"
+      ],
+      [
+       "DOC-NSV-14",
+       "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.0.docx",
+       "Hypercare monitoring of IF-NSV interfaces (RPT-NSV-19)"
+      ],
+      [
+       "DOC-NSV-15",
+       "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.0.docx",
+       "Technical users R-NSV-13, R-NSV-14 and the integration roles R-NSV-11, R-NSV-12"
+      ],
+      [
+       "DOC-NSV-03",
+       "NNWW_SCv2_New_Services_Test_Scripts_v1.0.xlsx",
+       "Integration test scripts TS-NSV-17, -18, -29 to -33"
+      ],
+      [
+       "DOC-NSV-13",
+       "NNWW_SCv2_New_Services_Cutover_Plan_v1.0.xlsx",
+       "Activation order of communication systems, iFlows and replication"
+      ]
+     ],
+     "widths": [
+      1.0,
+      3.3,
+      2.7
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Integration landscape and interface overview",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Systems in the New Services integration and the middleware between them. SCv2 does not call Cityworks, MiPortal, the payment processor or GIS. Only D5 (Cityworks), G15 (MiPortal) and the S/4 event flows write into SCv2 through SAP Integration Suite (SD 8.4). Integration Suite is also the runtime of the SAP-delivered SCv2 Utilities content and of the S/4 programme interfaces (#27, #18, #29, OS-P02). The New Services build adds only D5, SC-I10, SC-I11, the NSV part of D4 and the NSI fields of G15 (DOC-NSV-01 section 7 box)."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Systems and middleware"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "System",
+      "Role in New Services",
+      "Connects through",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "SAP Service Cloud Version 2 with Utilities add-on",
+       "ZNSV case, e-mail channels, mashups, Financials, Manual Posting, move-in wizard, case API target",
+       "Cloud Integration (JSON); communication systems and configurations (SG p.300-301)",
+       "SCv2 project"
+      ],
+      [
+       "SAP S/4HANA Utilities 2025 (IS-U, FI-CA, PM)",
+       "BP, contract accounts, technical master data, fee documents, NSI order, move-in, business events",
+       "Cloud Connector to /sap/bc/srt/ (SOAP isu_c4c_v2_*); DRF outbound; enterprise event enablement (SD 8.1, SG p.110)",
+       "S/4 programme"
+      ],
+      [
+       "SAP Integration Suite: Cloud Integration and API Management (DEV, QA, PRD)",
+       "iFlows D5, SC-I10, SC-I11, D4, G15, G10 flow; SAP-delivered SCv2 Utilities packages",
+       "Three tenants; Cloud Connector to S/4 (SD 8.1)",
+       "SCv2 project (integration)"
+      ],
+      [
+       "SAP Event Mesh",
+       "Queue and webhook for S/4 business events (D4, SC-I10, SC-I11)",
+       "Queue with namespace prefix, subscriptions, webhook to the iFlow (SG p.107-109)",
+       "SCv2 project; licence [confirm, OD-NSV-40]"
+      ],
+      [
+       "SAP Data Quality Management (DQM)",
+       "Address validation and type-ahead (G10)",
+       "SAP flow 'Cleanse Address in SAP DQM' in Cloud Integration (SD 8.3)",
+       "SCv2 project (BPD-01)"
+      ],
+      [
+       "Cityworks",
+       "Field execution; WO number and closure",
+       "#27 and #18 (S/4 programme); D5 REST endpoint to Cloud Integration",
+       "Distribution; S/4 programme"
+      ],
+      [
+       "Payment processor (MP-D05)",
+       "Hosted payment page; payment file",
+       "OS-P02 file or API through Integration Suite to an FI-CA payment lot (SD 8.5)",
+       "Finance; Avertra"
+      ],
+      [
+       "Avertra MiPortal",
+       "Contractor and developer request intake and status",
+       "G15: API Management (OAuth 2.0) + Cloud Integration -> SCv2 case and attachment APIs (SD 8.4)",
+       "Avertra; SCv2 project"
+      ],
+      [
+       "City Microsoft 365 mailboxes",
+       "New Services mailbox and demolition mailbox",
+       "SCv2 e-mail channels (SG p.87-88; SG2026 p.787-789)",
+       "City IT"
+      ],
+      [
+       "GIS (ESRI)",
+       "Research; NSI updates",
+       "#29 (S/4 programme); MSH-NSV-06 viewer",
+       "NNWW GIS"
+      ]
+     ],
+     "widths": [
+      1.75,
+      1.95,
+      2.15,
+      1.15
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Interface overview"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "IF ID",
+      "Interface",
+      "Source -> target",
+      "Message / API",
+      "Middleware",
+      "Pattern",
+      "FRICE ID",
+      "Build owner",
+      "Go-live need"
+     ],
+     "rows": [
+      [
+       "IF-NSV-01",
+       "Business partner replication (applicant, End Customer)",
+       "SCv2 <-> S/4",
+       "BP replication, DRF outbound implementation 986_3",
+       "Cloud Integration (SAP master-data package)",
+       "Async, both ways",
+       "Standard (SD)",
+       "SCv2 project",
+       "Required"
+      ],
+      [
+       "IF-NSV-02",
+       "Contract account replication and CAA1 mashup",
+       "S/4 -> SCv2; SCv2 -> S/4 (UI)",
+       "CONTRACTACCOUNTBULKREPLICATEREQUEST_OUT (DRF_0036); MSH-NSV-01",
+       "Cloud Integration; mashup direct",
+       "Async; UI",
+       "Standard; CFG-NSV-09",
+       "SCv2 project",
+       "Required"
+      ],
+      [
+       "IF-NSV-03",
+       "Premise and connection object replication",
+       "S/4 -> SCv2",
+       "UtilitiesPremiseConnectionObjectReplicateRequest_Out",
+       "Cloud Integration (SAP Premise package)",
+       "Async",
+       "Standard (SD)",
+       "SCv2 project",
+       "Required"
+      ],
+      [
+       "IF-NSV-04",
+       "Case -> New Service function: NSI order create (unreleased) and TMD; release by the user",
+       "SCv2 -> S/4 (user launch)",
+       "MSH-NSV-02 launch of the S4-NSV-01 tile; MSH-NSV-03 order",
+       "Direct (browser, SSO)",
+       "UI launch",
+       "S4-NSV-01; S4-NSV-02",
+       "S/4 programme; SCv2 (mashup)",
+       "Required"
+      ],
+      [
+       "IF-NSV-05",
+       "Synchronous add-on calls: CA Financials, Manual Posting, move-in",
+       "SCv2 -> S/4",
+       "Financials, Contract Account, Premise, Move communication configurations (isu_c4c_v2_*)",
+       "Cloud Integration; Cloud Connector",
+       "Sync",
+       "Standard; D1; G13",
+       "SCv2 project; S/4 (D1)",
+       "Required"
+      ],
+      [
+       "IF-NSV-06",
+       "Cityworks WO number and closure to the case",
+       "Cityworks -> SCv2",
+       "REST endpoint -> iFlow -> SCv2 case API",
+       "Cloud Integration (API Management [confirm])",
+       "Async",
+       "D5",
+       "SCv2 project",
+       "Recommended (Track 3)"
+      ],
+      [
+       "IF-NSV-07",
+       "Installation status to the case (DeviceInstalled)",
+       "S/4 -> SCv2",
+       "Event 'Utilities Installation - DeviceInstalled' (EV p.7); case API",
+       "Event Mesh; Cloud Integration",
+       "Async event",
+       "SC-I11 [propose]",
+       "SCv2 project",
+       "Optional"
+      ],
+      [
+       "IF-NSV-08",
+       "Fee cleared to the case (stage Paid)",
+       "S/4 -> SCv2",
+       "Clearing trigger [confirm] or scheduled open-item read; case API",
+       "Cloud Integration (Event Mesh if event)",
+       "Async",
+       "SC-I10 [propose]",
+       "SCv2 project; S/4 programme",
+       "Optional"
+      ],
+      [
+       "IF-NSV-09",
+       "S/4 business events to the case timeline",
+       "S/4 -> SCv2",
+       "Premise, Connection Object, Device Location, Installation 'Created' events (EV p.2-6); external timeline event API (SG2026 p.378-379)",
+       "Event Mesh; Cloud Integration",
+       "Async event",
+       "D4",
+       "SCv2 project",
+       "Optional for NSV"
+      ],
+      [
+       "IF-NSV-10",
+       "Payment processor postings to FI-CA",
+       "Processor -> S/4",
+       "Payment file / API to a payment lot",
+       "Integration Suite (SFTP or API)",
+       "Async batch",
+       "OS-P02",
+       "Finance; Avertra; S/4 programme",
+       "Required (dependency)"
+      ],
+      [
+       "IF-NSV-11",
+       "NSI work order to Cityworks (case id)",
+       "S/4 -> Cityworks",
+       "S/4 programme interface #27",
+       "Integration Suite (S/4 programme)",
+       "Async, scheduled",
+       "#27",
+       "S/4 programme",
+       "Required (dependency)"
+      ],
+      [
+       "IF-NSV-12",
+       "Cityworks closure: device installation, reading, tap data",
+       "Cityworks -> S/4",
+       "S/4 programme interface #18",
+       "Integration Suite (S/4 programme)",
+       "Async",
+       "#18",
+       "S/4 programme",
+       "Required (dependency)"
+      ],
+      [
+       "IF-NSV-13",
+       "MiPortal request to case and status",
+       "MiPortal <-> SCv2",
+       "API Management + iFlow -> SCv2 case and attachment APIs; status GET",
+       "API Management; Cloud Integration",
+       "Sync create; pull status",
+       "G15",
+       "SCv2 project; Avertra",
+       "When SOW change agreed"
+      ],
+      [
+       "IF-NSV-14",
+       "E-mail intake (New Services and demolition mailboxes)",
+       "Mailbox -> SCv2",
+       "SCv2 e-mail channel, case type ZNSV",
+       "None (SCv2 standard)",
+       "Async",
+       "CFG-NSV-07",
+       "SCv2 project",
+       "Required"
+      ],
+      [
+       "IF-NSV-15",
+       "Address validation",
+       "SCv2 -> DQM",
+       "SAP flow 'Cleanse Address in SAP DQM'",
+       "Cloud Integration",
+       "Sync",
+       "G10",
+       "SCv2 project",
+       "Required"
+      ],
+      [
+       "IF-NSV-16",
+       "GIS NSI updates",
+       "S/4 -> GIS",
+       "S/4 programme interface #29 (no change)",
+       "Integration Suite (S/4 programme)",
+       "Async",
+       "#29",
+       "S/4 programme",
+       "Required (dependency, no change)"
+      ]
+     ],
+     "widths": [
+      0.72,
+      1.5,
+      0.92,
+      1.75,
+      1.1,
+      0.72,
+      0.88,
+      0.95,
+      0.96
+     ],
+     "landscape": true,
+     "size": 7
+    }
+   ]
+  },
+  {
+   "h": "3. End-to-end sequence (MF_NSV_NSI)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The sequence follows DOC-NSV-01 section 7 for a new service installation. Variants use the same pieces (3.1). 'Case result' is what changes on the ZNSV case. Steps without an IF-NSV ID are SCv2 autoflow or user steps shown for context."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "T-step",
+      "From -> to",
+      "What happens",
+      "IF ID",
+      "Message / mechanism",
+      "Sync / async",
+      "Case result",
+      "Error path"
+     ],
+     "rows": [
+      [
+       "1",
+       "T01",
+       "Mailbox -> SCv2",
+       "Request e-mail creates the ZNSV case",
+       "IF-NSV-14",
+       "E-mail channel, case type ZNSV",
+       "Async",
+       "Case, status 01, stage RCV (DET-NSV-02)",
+       "Email Monitor; manual case"
+      ],
+      [
+       "2",
+       "T01",
+       "MiPortal -> SCv2",
+       "Portal request creates the case with attachments",
+       "IF-NSV-13",
+       "API Management -> iFlow -> case and attachment APIs",
+       "Sync to the portal",
+       "Case with portal request id",
+       "E16; AL-NSV-32"
+      ],
+      [
+       "3",
+       "T21",
+       "SCv2",
+       "Acknowledgement and team notice",
+       "-",
+       "AF-NSV-01, AF-NSV-09",
+       "-",
+       "E-mail; in-app notice",
+       "E12; Rule Logs"
+      ],
+      [
+       "4",
+       "T02",
+       "SCv2 -> DQM",
+       "Applicant address checked",
+       "IF-NSV-15",
+       "Cleanse Address in SAP DQM",
+       "Sync",
+       "Validated address",
+       "Save with exception rule"
+      ],
+      [
+       "5",
+       "T02",
+       "SCv2 -> S/4",
+       "Applicant BP replicated",
+       "IF-NSV-01",
+       "DRF 986_3",
+       "Async",
+       "Account with S/4 BP",
+       "E5; AL-NSV-29; Retry"
+      ],
+      [
+       "6",
+       "T06",
+       "SCv2 -> S/4 -> SCv2",
+       "Miscellaneous CA created in CAA1 and replicated back",
+       "IF-NSV-02",
+       "MSH-NSV-01; CONTRACTACCOUNTBULKREPLICATEREQUEST_OUT",
+       "UI; async",
+       "Contract account on the case",
+       "E5; Retry"
+      ],
+      [
+       "7",
+       "T07",
+       "SCv2 -> S/4 (user)",
+       "New Service run: TMD, fee, unreleased order with case id",
+       "IF-NSV-04",
+       "MSH-NSV-02; S4-NSV-01",
+       "UI",
+       "Premise, installation, order, tap, FI-CA document on the case (by hand, R7)",
+       "AL-NSV-30; R8 fallback"
+      ],
+      [
+       "8",
+       "T07",
+       "S/4 -> SCv2",
+       "New premise and connection object replicate",
+       "IF-NSV-03",
+       "UtilitiesPremiseConnectionObjectReplicateRequest_Out",
+       "Async",
+       "Premise searchable in SCv2",
+       "Retry; link premise later"
+      ],
+      [
+       "9",
+       "T07",
+       "S/4 -> SCv2",
+       "Created events on the timeline (optional)",
+       "IF-NSV-09",
+       "Business events; external timeline event API",
+       "Async",
+       "Timeline entries",
+       "AL-NSV-31; Resend"
+      ],
+      [
+       "10",
+       "T08-T09",
+       "SCv2 -> requestor; requestor -> processor",
+       "Payment link e-mail; requestor pays",
+       "-",
+       "'NSV - Payment link'; processor page (MP-D05)",
+       "-",
+       "Stage AWP",
+       "Resend by hand"
+      ],
+      [
+       "11",
+       "T10",
+       "Processor -> S/4",
+       "Payment posted and fee item cleared",
+       "IF-NSV-10",
+       "Payment lot (OS-P02)",
+       "Async batch",
+       "-",
+       "E13, E14; AL-NSV-33"
+      ],
+      [
+       "12",
+       "T11",
+       "S/4 -> SCv2",
+       "Fee cleared sets stage Paid (optional)",
+       "IF-NSV-08",
+       "SC-I10 iFlow; case API",
+       "Async",
+       "Stage PAD; AF-NSV-02",
+       "Technician sets Paid"
+      ],
+      [
+       "13",
+       "T11",
+       "SCv2 -> S/4",
+       "Technician reads CA Financials",
+       "IF-NSV-05",
+       "Financials communication configuration",
+       "Sync",
+       "Open items and payments shown",
+       "Error on screen; F2429"
+      ],
+      [
+       "14",
+       "T12",
+       "S/4 (user)",
+       "NSI order released after Paid (step 13)",
+       "IF-NSV-04",
+       "MSH-NSV-03; IW32 / IW38",
+       "UI",
+       "Stage CON; AF-NSV-03",
+       "E7, E8"
+      ],
+      [
+       "15",
+       "T13",
+       "S/4 -> Cityworks",
+       "Cityworks WO created with the case id",
+       "IF-NSV-11",
+       "#27",
+       "Async, scheduled",
+       "-",
+       "E9; AL-NSV-22"
+      ],
+      [
+       "16",
+       "T13",
+       "Cityworks -> SCv2",
+       "WO number written to the case",
+       "IF-NSV-06",
+       "D5",
+       "Async",
+       "Field 'Cityworks work order'",
+       "Manual entry"
+      ],
+      [
+       "17",
+       "T16",
+       "Cityworks -> S/4",
+       "Device installation, reading and tap data posted; order completed",
+       "IF-NSV-12",
+       "#18",
+       "Async",
+       "-",
+       "E10; AL-NSV-22"
+      ],
+      [
+       "18",
+       "T17",
+       "Cityworks or S/4 -> SCv2",
+       "Stage Installed with installation date",
+       "IF-NSV-06 or IF-NSV-07",
+       "D5 closure or SC-I11 on DeviceInstalled",
+       "Async",
+       "Stage INS; AF-NSV-04",
+       "E11; S4-NSV-03 daily list"
+      ],
+      [
+       "19",
+       "T19",
+       "SCv2 -> S/4",
+       "Move-in for the End Customer",
+       "IF-NSV-05 (and IF-NSV-01, -02, -15)",
+       "Move communication configuration (isu_c4c_v2_move); D1",
+       "Sync",
+       "Move-in date; contracts active",
+       "E6; BPEM F7256"
+      ],
+      [
+       "20",
+       "T20",
+       "SCv2 -> requestor, End Customer",
+       "'NSV - Service active'",
+       "-",
+       "AF-NSV-05",
+       "-",
+       "Status 05",
+       "Manual send"
+      ],
+      [
+       "21",
+       "-",
+       "S/4 -> GIS",
+       "NSI data to GIS",
+       "IF-NSV-16",
+       "#29",
+       "Async",
+       "-",
+       "S/4 programme monitoring"
+      ]
+     ],
+     "widths": [
+      0.3,
+      0.45,
+      1.0,
+      1.85,
+      0.8,
+      1.75,
+      0.6,
+      1.55,
+      1.2
+     ],
+     "landscape": true,
+     "size": 6.5
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Order of the interfaces that touch one case",
+     "lines": [
+      "IF-NSV-06 (D5) and IF-NSV-07 (SC-I11) can both set stage INS. Whichever arrives first sets it. The second finds stage INS or later and only adds a timeline or note entry; it never moves the stage back [propose].",
+      "IF-NSV-08 (SC-I10) sets PAD only from stage AWP or FAC. It never overwrites CON, INS, WCP, DON or CAN [propose].",
+      "No interface sets stage DON or CAN and no interface completes or cancels a case. People do that (DOC-NSV-01 5.3)."
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "3.1 Interfaces used per sub-process",
+     "landscape": true
+    },
+    {
+     "t": "table",
+     "headers": [
+      "IF ID",
+      "A NSI",
+      "B SDF",
+      "C ADJ",
+      "D DEMO",
+      "E FLOWTEST",
+      "F Tap update",
+      "G Tap release",
+      "H Closure / move-in",
+      "I SPDE"
+     ],
+     "rows": [
+      [
+       "IF-NSV-01",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "-",
+       "-",
+       "Y (End Customer)",
+       "Y"
+      ],
+      [
+       "IF-NSV-02",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "-",
+       "-",
+       "Y (consumption CA)",
+       "Y"
+      ],
+      [
+       "IF-NSV-03",
+       "Y",
+       "Y (existing)",
+       "Y (existing)",
+       "Y (existing)",
+       "-",
+       "Y",
+       "-",
+       "Y",
+       "Y"
+      ],
+      [
+       "IF-NSV-04",
+       "Y (S4-NSV-01)",
+       "Y (S4-NSV-02 or SDF variant)",
+       "Y (order)",
+       "-",
+       "-",
+       "-",
+       "Y (release)",
+       "-",
+       "Y (S4-NSV-01)"
+      ],
+      [
+       "IF-NSV-05",
+       "Y (Financials, move-in)",
+       "Y (Manual Posting)",
+       "Y (Manual Posting; ZMOV)",
+       "Y (Manual Posting; move-out)",
+       "Y (Manual Posting)",
+       "-",
+       "-",
+       "Y (move-in)",
+       "Y"
+      ],
+      [
+       "IF-NSV-06",
+       "(Y)",
+       "(Y)",
+       "(Y) if the WO carries the case id",
+       "(Y) sever WO with case id",
+       "-",
+       "-",
+       "(Y) WO number",
+       "(Y)",
+       "(Y)"
+      ],
+      [
+       "IF-NSV-07",
+       "(Y)",
+       "(Y)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(Y)",
+       "(Y)"
+      ],
+      [
+       "IF-NSV-08",
+       "(Y)",
+       "(Y)",
+       "(Y)",
+       "(Y)",
+       "(Y)",
+       "-",
+       "-",
+       "-",
+       "(Y)"
+      ],
+      [
+       "IF-NSV-09",
+       "(Y)",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(Y) CO Changed",
+       "-",
+       "-",
+       "(Y)"
+      ],
+      [
+       "IF-NSV-10",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "-",
+       "-",
+       "-",
+       "Y"
+      ],
+      [
+       "IF-NSV-11",
+       "Y",
+       "Y",
+       "Y [confirm path]",
+       "-",
+       "-",
+       "-",
+       "Y",
+       "-",
+       "Y"
+      ],
+      [
+       "IF-NSV-12",
+       "Y",
+       "Y",
+       "Y if from S/4",
+       "-",
+       "-",
+       "-",
+       "-",
+       "Y",
+       "Y"
+      ],
+      [
+       "IF-NSV-13",
+       "(Y)",
+       "(Y)",
+       "(Y)",
+       "(Y)",
+       "(Y) [confirm]",
+       "-",
+       "-",
+       "-",
+       "(Y)"
+      ],
+      [
+       "IF-NSV-14",
+       "Y",
+       "Y",
+       "Y",
+       "Y (demolition mailbox)",
+       "Y",
+       "-",
+       "-",
+       "Y (replies)",
+       "Y"
+      ],
+      [
+       "IF-NSV-15",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "Y",
+       "-",
+       "-",
+       "Y (mailing address)",
+       "Y"
+      ],
+      [
+       "IF-NSV-16",
+       "Y",
+       "Y",
+       "-",
+       "-",
+       "-",
+       "Y",
+       "-",
+       "Y",
+       "Y"
+      ]
+     ],
+     "widths": [
+      0.85,
+      0.85,
+      1.0,
+      1.0,
+      1.0,
+      0.85,
+      0.85,
+      0.85,
+      1.25,
+      1.0
+     ],
+     "landscape": true,
+     "size": 7.5
+    },
+    {
+     "t": "p",
+     "text": "Y = used; (Y) = used if built or agreed; - = not used. Sub-processes A-I as in DOC-NSV-01 section 2.",
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "4. Common integration standards",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "These rules apply to every IF-NSV interface unless its specification says otherwise. They follow SD v2.4 section 8 and the SAP guide."
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Patterns and middleware"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**SAP content first.** The SAP-delivered SCv2 Utilities packages (Master Data, Premise, Contract Account) and the SCv2 - S/4 master-data integration are copied and configured, not edited. NNWW logic goes only into the Custom Exit (asynchronous) and Request / Response Exit (synchronous) extension points, which call local iFlows by ProcessDirect (SD 8.1).",
+      "**Protocols.** SCv2 exchanges JSON with Cloud Integration. Cloud Integration calls S/4 through SOAP web services (isu_c4c_v2_*) over the Cloud Connector, resource path /sap/bc/srt/. External partners use REST through API Management, or SFTP where the partner needs files (SD 8.1).",
+      "**SCv2 case API.** NNWW iFlows write to the ZNSV case through the public SCv2 case service (business service sap.crm.service.caseService, SG2026 p.285; entity sap.ssc.caseservice.entity.case, SG2026 p.123, p.127). Exact API path and version [confirm, OD-NSV-41 [propose]]. Updates use PATCH with merge-patch semantics and the header If-Match = ETag of the case read just before; 412 = the case changed in between, 428 = If-Match missing (SG2026 p.202, p.216-217, p.224).",
+      "**Events.** Target pattern for S/4 business events: enterprise event enablement channel and outbound topic binding on S/4 (SG p.110), Event Mesh queue with the namespace prefix and subscriptions, webhook to the iFlow endpoint (SG p.107-109). SD v2.4 8.1 notes that the Event Mesh capability is not yet confirmed under the BTP Enterprise Agreement; until it is, S/4 sends outbound messages directly to Cloud Integration and Event Mesh is added later without a change in SCv2 [confirm, OD-NSV-40 [propose]].",
+      "**Autoflow after an API update.** AF-NSV-02 (after IF-NSV-08) and AF-NSV-04 (after IF-NSV-06 and IF-NSV-07) must fire when an iFlow sets the stage. The switch 'Enable for Bulk Operations' on the autoflow covers external API-based processing (SG2026 p.726). Set it on both rules and test it (OD-NSV-08) [confirm in tenant].",
+      "**Value mapping.** Code values that differ between systems (stage codes, tenant status codes, category, jurisdiction) use SCv2 value mapping groups with rule Raise Error for a missing value, not Pass-Through (SG p.303) [propose]. The mappings are in Appendix B."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Naming [propose]"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Object",
+      "Pattern",
+      "Example"
+     ],
+     "rows": [
+      [
+       "iFlow (NNWW)",
+       "NNWW_NSV_<FRICE ID>_<short name>",
+       "NNWW_NSV_D5_CityworksToCase; NNWW_NSV_SCI11_DeviceInstalledToCase"
+      ],
+      [
+       "Integration package",
+       "NNWW New Services (SCv2)",
+       "Holds D5, SC-I10, SC-I11 and the NSV part of D4"
+      ],
+      [
+       "Event Mesh queue",
+       "<namespace>/nsv/<event>",
+       "<namespace>/nsv/installation-deviceinstalled"
+      ],
+      [
+       "SCv2 communication system",
+       "Display ID = business system ID of the external system (SG p.300)",
+       "Cloud Integration tenant per landscape (DEV, QA, PRD)"
+      ],
+      [
+       "Credential (security material)",
+       "NNWW_NSV_<target>_<auth>",
+       "NNWW_NSV_SCV2_OAUTH; NNWW_NSV_S4_X509"
+      ]
+     ],
+     "widths": [
+      1.6,
+      2.6,
+      2.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error class",
+      "Examples",
+      "Handling",
+      "Retry rule [propose]"
+     ],
+     "rows": [
+      [
+       "Transient technical",
+       "HTTP 5xx, timeout (iFlow timeout 60000 ms as in SG p.112-113), Cloud Connector down, HTTP 429 daily API limit reached (SG2026 p.947)",
+       "Message stays in the iFlow retry queue (JMS or data store); no data change in the target",
+       "5 attempts after 1, 5, 15, 60 and 240 minutes. For 429 wait until the next 24-hour window or ask SAP for a temporary exception (SG2026 p.947). After the last attempt: alert and dead-letter queue"
+      ],
+      [
+       "Concurrency",
+       "HTTP 412 (ETag changed) on a case PATCH",
+       "Read the case again, re-check the rules (stage order, 4.4), PATCH again",
+       "Up to 3 immediate re-reads; then business error"
+      ],
+      [
+       "Business / data",
+       "Case not found, more than one case found, case in a closed status, unknown code value (Raise Error, SG p.303), mandatory field missing",
+       "No automatic retry. Alert to integration support (R-NSV-12) with the key values. Fix the data, then reprocess",
+       "Manual: Retry in SCv2 Message Monitoring (SG p.299) or restart from the dead-letter queue"
+      ],
+      [
+       "Duplicate",
+       "Same Cityworks WO, event or portal request received twice",
+       "Idempotency key of the interface (4.4); second message is logged and ignored",
+       "None"
+      ],
+      [
+       "Synchronous UI call",
+       "Manual Posting, move-in, Financials read fails",
+       "Error message on the SCv2 screen; the user decides. Never repeat a posting before checking F2429 or CA Financials (double charge)",
+       "By the user only"
+      ]
+     ],
+     "widths": [
+      1.2,
+      2.0,
+      2.0,
+      1.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.4 Idempotency and update rules"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Every inbound message to SCv2 carries an idempotency key: D5 = Cityworks WO id + event (Created / Closed); SC-I11 = installation + validity start date + equipment; SC-I10 = FI-CA fee document + clearing document [confirm]; G15 = MiPortal request id; D4 = S/4 event id [propose].",
+      "Stage order for automatic updates: RCV < RES < FSN < FAC < AWP < PAD < CON < INS / WCP < DON; CAN ends. An iFlow only moves the stage forward and only from the allowed previous values of its specification [propose].",
+      "An iFlow never updates a case in status 05 Completed, 06 Closed or Z8 Cancelled. It logs the message and raises a business error.",
+      "Only these case fields are written by interfaces: New service stage, Cityworks work order, Installation date, S/4 order status, Meter / device number, plus a note or timeline entry. Case status only by IF-NSV-08 and only if OD-NSV-41 allows it [propose]; otherwise people set the status (DOC-NSV-01 5.3). All other ZNSV fields are kept by people (DOC-NSV-01 5.9)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.5 Monitoring"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Where",
+      "What",
+      "Who",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "SCv2 Message Monitoring",
+       "Inbound replication and API messages; status Error; Retry",
+       "R-NSV-12",
+       "SG p.299"
+      ],
+      [
+       "SCv2 Event Monitoring",
+       "Failed and successful events; Resend",
+       "R-NSV-12",
+       "SG p.300"
+      ],
+      [
+       "SCv2 Email Monitor",
+       "E-mails not turned into cases",
+       "R-NSV-11",
+       "SG p.95-96"
+      ],
+      [
+       "SCv2 Rule Logs",
+       "Autoflow runs after API updates (AF-NSV-02, -04); 14 days; retry of failed actions",
+       "R-NSV-11",
+       "SG p.199; SG2026 p.733-735"
+      ],
+      [
+       "Integration Suite message monitoring",
+       "All NNWW iFlows; alert on failed messages to the 24/7 support team; certificate expiry alerts",
+       "R-NSV-12",
+       "SD 8.6"
+      ],
+      [
+       "S/4 SOAMANAGER / SRT logs; DRF log",
+       "Synchronous service calls; replication",
+       "S/4 programme support",
+       "SD 8.6 [confirm transaction names]"
+      ],
+      [
+       "S/4 ISU_C4C_V2_AUDIT (view ISU_C4C_V2_ADT_V)",
+       "S/4 changes made from SCv2, with the agent identity",
+       "S/4 programme; audit",
+       "SD 8.6"
+      ],
+      [
+       "S/4 programme monitoring",
+       "#27, #18, #29, OS-P02",
+       "S/4 programme; Accounting for OS-P02",
+       "SD Appendix B"
+      ],
+      [
+       "RPT-NSV-19",
+       "Interface and autoflow monitoring view for hypercare",
+       "R-NSV-12",
+       "DOC-NSV-01 D.3"
+      ]
+     ],
+     "widths": [
+      1.9,
+      2.6,
+      1.3,
+      1.2
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-36",
+     "caption": "Message Monitoring and Event Monitoring for ZNSV messages - Message Monitoring / Event Monitoring - R-NSV-12",
+     "path": "User Menu > System Settings > All Settings > Message Monitoring / Event Monitoring (SG p.299-300) [confirm path]"
+    },
+    {
+     "t": "h2",
+     "text": "4.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Identity",
+      "Authentication",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "SCv2 -> Cloud Integration -> S/4 (add-on calls, replication)",
+       "R-NSV-13 technical user; no principal propagation; agent identity logged in ISU_C4C_V2_AUDIT",
+       "X.509 client certificate between Cloud Integration and S/4 through the Cloud Connector",
+       "SD 8.1, 8.6"
+      ],
+      [
+       "Cloud Integration -> SCv2 (case API, timeline events)",
+       "R-NSV-14 technical user (business user with an integration role)",
+       "Token from basic credentials or certificate on the SCv2 communication system (inbound: password or certificate, SG p.300); bearer token for repeated calls (SG2026 p.259) [confirm method]",
+       "SG p.300-301; SG2026 p.259"
+      ],
+      [
+       "S/4 -> Event Mesh",
+       "Event Mesh service key",
+       "OAuth 2.0 client credentials of the service key (amqp10ws) on the S/4 communication system (SG p.108-109)",
+       "SG p.108-110"
+      ],
+      [
+       "Event Mesh -> iFlow",
+       "Webhook credential",
+       "Webhook with authentication to the iFlow endpoint; sender role ESBMessaging.send (SG p.109, p.111, p.113)",
+       "SG p.109-113"
+      ],
+      [
+       "Partner -> API Management (MiPortal, Cityworks)",
+       "One OAuth client per partner and interface (G15 own client)",
+       "OAuth 2.0 client credentials; least-privilege scope; X.509 where the partner supports it",
+       "SD 8.1, 8.6"
+      ],
+      [
+       "User mashups (CAA1, S4-NSV-01, IW32)",
+       "The signed-in user",
+       "SSO (SAP Identity Authentication federated to the City directory); S/4 authorisation of the user's own launchpad role",
+       "SD 8.4; SG p.185-187"
+      ]
+     ],
+     "widths": [
+      1.75,
+      1.75,
+      2.6,
+      0.9
+     ]
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "No sensitive data in mashup URL parameters (SG p.186-187). No card data in SCv2 or in any IF-NSV message (MP-D05).",
+      "Certificates and OAuth secrets are stored only in Cloud Integration security material and SCv2 communication systems; expiry is monitored (SD 8.6)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.7 Frequency and volume assumption"
+    },
+    {
+     "t": "p",
+     "text": "No volume figure for New Services is in the client material. Planning assumption [propose] [confirm with the New Services Supervisor]: up to 20 new ZNSV cases per business day across all categories, peaks of 60 in a day when a subdivision is released. Each specification derives its message count from this assumption. All volumes are far below the SCv2 daily API limit (SG2026 p.947), but G15 and D5 share that limit with all other external calls of the tenant."
+    }
+   ]
+  },
+  {
+   "h": "5. IF-NSV-01 Business partner replication (applicant, End Customer)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "5.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-01"
+      ],
+      [
+       "Purpose",
+       "Keep the applicant (payer) and the End Customer (future account holder) the same in SCv2 and S/4, so the miscellaneous contract account, the fee, the NSI order partners and the move-in use one business partner."
+      ],
+      [
+       "FRICE-W ID",
+       "Standard (SD 8.2); no NNWW build. Extension fields on BP through the request / response exits only if the BPD-01 design adds them."
+      ],
+      [
+       "Direction",
+       "SCv2 <-> S/4 (both ways)"
+      ],
+      [
+       "Trigger",
+       "Account or individual customer created or changed in SCv2 at T02 (applicant) or T06 (End Customer); BP created or changed in S/4 (back)."
+      ],
+      [
+       "Frequency / volume",
+       "Near real time per change. About 1-2 BP creates per non-INFO case; up to 40 a day at peak (4.7) [confirm]."
+      ],
+      [
+       "Message / API",
+       "BP replication, DRF outbound implementation 986_3, both ways; iFlow 'SCv2 - S/4HANA master data integration' (SD 8.2). Utilities data on accounts through ISU_C4C_V2_BP_UTIL_DATA (Note 3683175) (SD 3.1)."
+      ],
+      [
+       "Middleware",
+       "Cloud Integration (SAP-delivered master-data package, copied and configured)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (configuration); BPD-01 owns the rules"
+      ],
+      [
+       "To-be steps",
+       "T02, T06; T19 (End Customer for the move-in)"
+      ],
+      [
+       "Exceptions",
+       "E5"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-29"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-24, TS-NSV-33; NSV-E2E-01, -18"
+      ],
+      [
+       "Status",
+       "Standard; in design (BPD-01)"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "At triage the Administrative Technician (R-NSV-01) searches the applicant with the standard duplicate check and creates it if needed (not for INFO). The address is checked by DQM first (IF-NSV-15). The BP is replicated to S/4 and gets an S/4 BP number. The End Customer is created the same way at T06 and is linked as party Z05 'New Service Customer' if OP-02 is confirmed, else in the field 'End Customer BP' (DOC-NSV-01 5.1, 5.9)."
+    },
+    {
+     "t": "p",
+     "text": "No second BP may be created when replication fails (E5): the user waits for the Retry and does not create the BP again."
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Account ID / Individual Customer ID (SCv2)",
+       "BP number (S/4)",
+       "Key mapping kept by the standard integration; S/4 BP number returned and shown on the account [confirm display field]",
+       "M"
+      ],
+      [
+       "2",
+       "Account name (SCv2)",
+       "BP organisation name 1-2 (S/4)",
+       "As entered; 'TEST Developer LLC' style for organisations",
+       "M"
+      ],
+      [
+       "3",
+       "First name, last name (Individual Customer)",
+       "BP person first and last name",
+       "As entered",
+       "M"
+      ],
+      [
+       "4",
+       "Customer type (Account / Individual Customer)",
+       "BP category (organisation / person)",
+       "Standard rule of the package",
+       "M"
+      ],
+      [
+       "5",
+       "Address: street, house number, city, region, postal code, country",
+       "BP standard address",
+       "After DQM (IF-NSV-15). Free-text address lines do not map to S/4 street and house number fields (SD risk 13): use the structured fields",
+       "M"
+      ],
+      [
+       "6",
+       "Phone, mobile, e-mail",
+       "BP communication data",
+       "As entered; no personal data from the SOP in test data",
+       "O"
+      ],
+      [
+       "7",
+       "Account role (customer)",
+       "BP role (for example FI-CA contract partner) [confirm role ids]",
+       "Value mapping of the package",
+       "M"
+      ],
+      [
+       "8",
+       "Relationship (contact person of an account)",
+       "BP relationship",
+       "Standard bidirectional relationship replication",
+       "O"
+      ],
+      [
+       "9",
+       "Utilities data on the account",
+       "ISU_C4C_V2_BP_UTIL_DATA (S/4)",
+       "Only fields of the BPD-01 design",
+       "O"
+      ],
+      [
+       "10",
+       "S/4 BP number (S/4)",
+       "Account external ID (SCv2)",
+       "Return leg; used by MSH-NSV-01 as the CAA1 parameter (IF-NSV-02)",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "BP replication in error",
+       "SCv2 Message Monitoring status Error (SG p.299); account shows no S/4 BP number",
+       "Fix the data (address, mandatory field), then Retry in Message Monitoring. Do not create a second BP (E5). Note on the case",
+       "R-NSV-12; R-NSV-01"
+      ],
+      [
+       "Duplicate BP in S/4",
+       "Duplicate check hit at T02; BPD-01 control",
+       "Use the existing BP; merge only under BPD-01",
+       "R-NSV-01"
+      ],
+      [
+       "S/4 change not in SCv2",
+       "Account data differs after a back-office change",
+       "Check the outbound DRF log in S/4; replicate again [confirm transaction]",
+       "S/4 programme support"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SCv2 Message Monitoring (SG p.299); AL-NSV-29 'Replication failure' (DOC-NSV-01 5.7).",
+      "Integration Suite message monitoring of the master-data iFlow, daily error-queue check (E5).",
+      "S/4 DRF outbound log and SRT logs (SD 8.6) [confirm transaction names]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "SCv2 -> Cloud Integration -> S/4",
+       "R-NSV-13 (communication user of the Utilities integration) [confirm id]",
+       "X.509 client certificate (Cloud Integration - S/4, Cloud Connector)",
+       "S/4 role of the technical user limited to the isu_c4c_v2_* services and DRF inbound [confirm]; changes logged in ISU_C4C_V2_AUDIT"
+      ],
+      [
+       "S/4 -> Cloud Integration -> SCv2",
+       "R-NSV-13; SCv2 inbound communication system of the Utilities integration",
+       "X.509 (S/4 - Cloud Integration); password or certificate on the SCv2 inbound communication system (SG p.300)",
+       "Integration role with dataConnectorService and the replication inbound configurations (SG p.298-301)"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "IF-NSV-15 (DQM) before save of the address.",
+      "BP number ranges and BP roles agreed with the S/4 programme (BPD-01).",
+      "Party role Z05 or field 'End Customer BP' decided (OD-NSV-18)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "BP role ids for applicant and End Customer [confirm with BPD-01].",
+      "Which SCv2 field shows the S/4 BP number to the user [confirm in tenant].",
+      "Do Individual Customers need extra handling for the move-in of the End Customer [confirm with BPD-02]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "6. IF-NSV-02 Contract account replication and CAA1 mashup",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "6.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-02"
+      ],
+      [
+       "Purpose",
+       "Create the stand-alone miscellaneous contract account (CA) for the applicant in S/4 from the case, and bring the CA to SCv2 so CA Financials, Manual Posting and the payment link can use it."
+      ],
+      [
+       "FRICE-W ID",
+       "Standard replication (SD 8.2); MSH-NSV-01 under CFG-NSV-09"
+      ],
+      [
+       "Direction",
+       "SCv2 -> S/4 (user, CAA1 mashup); S/4 -> SCv2 (replication)"
+      ],
+      [
+       "Trigger",
+       "Step 8 'Create miscellaneous contract account' at stage FAC (T06). Replication on CA create or change in S/4. Also the consumption CA created in the move-in wizard (T19)."
+      ],
+      [
+       "Frequency / volume",
+       "One CA per new applicant; reused for later requests of the same applicant [confirm 10.13]. Up to 20 a day (4.7) [confirm]."
+      ],
+      [
+       "Message / API",
+       "Mashup MSH-NSV-01: S/4 CAA1 in SAP GUI for HTML (add-on mashup [confirm add-on guide p.21]). Replication: Contract Account - Bulk Replicate, CONTRACTACCOUNTBULKREPLICATEREQUEST_OUT, SOAP, outbound (API p.2); DRF_0036 / DRF_0036_3; delta by FQEVENTS 1031 (FKK_MDG_OUTBOUND); iFlow 'Replicate Utilities Contract Account from SAP S4HANA' (SD 8.2)."
+      ],
+      [
+       "Middleware",
+       "Mashup: direct browser call (HTML mashup, SG p.185-188). Replication: Cloud Integration (SAP Contract Account package)."
+      ],
+      [
+       "Pattern",
+       "UI launch; asynchronous replication"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (mashup, replication configuration); FI-CA workstream (CA category)"
+      ],
+      [
+       "To-be steps",
+       "T06; T19"
+      ],
+      [
+       "Exceptions",
+       "E5"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-29"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-33; NSV-E2E-01"
+      ],
+      [
+       "Status",
+       "Standard; mashup to build (CFG-NSV-09)"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "The technician opens the case tab 'Contract account' (MSH-NSV-01). CAA1 opens with the business partner of the case account. The technician creates the CA with the miscellaneous CA category [confirm id, OD-NSV-11] and saves. DRF replicates the CA to SCv2. The technician copies the CA id into the case field 'Contract account' (existing text field), which the payment link template, Manual Posting and SC-I10 use."
+    },
+    {
+     "t": "h2",
+     "text": "6.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Case account S/4 BP number (SCv2 out-port)",
+       "CAA1 business partner (S/4)",
+       "Mashup input parameter bound to the account out-port (SG p.186-187). Only the BP number; no other personal data in the URL",
+       "M"
+      ],
+      [
+       "2",
+       "- (user entry in CAA1)",
+       "CA category (S/4)",
+       "Miscellaneous CA category [confirm id, OD-NSV-11]",
+       "M"
+      ],
+      [
+       "3",
+       "- (user entry in CAA1)",
+       "Dunning procedure / dunning lock (S/4)",
+       "No dunning or interest during the 14 / 30 days [confirm Q05 / 10.28, OD-NSV-12]",
+       "C"
+      ],
+      [
+       "4",
+       "Contract account ID (S/4, replication)",
+       "Contract account (SCv2 object)",
+       "Key of the replicated CA",
+       "M"
+      ],
+      [
+       "5",
+       "Business partner of the CA (S/4)",
+       "Account link of the contract account (SCv2)",
+       "Through the BP key mapping of IF-NSV-01",
+       "M"
+      ],
+      [
+       "6",
+       "CA category, description (S/4)",
+       "Contract account category, description (SCv2)",
+       "Code list import (report ISU_C4C_V2_CODE_LIST_MAPPING, SD 8.2) [confirm]",
+       "O"
+      ],
+      [
+       "7",
+       "Contract account ID (SCv2)",
+       "Case field 'Contract account' (SCv2)",
+       "Copied by the technician; 12-digit CA id, test values start 999 [confirm length]",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "CAA1 does not open in the tab",
+       "Blank frame or browser block",
+       "Check the S/4 host in Content Security Policy > Frame Source and mashupService in the user's role (SG p.185); SSO session",
+       "R-NSV-11"
+      ],
+      [
+       "CA created in S/4 but not in SCv2",
+       "Message Monitoring Error; CA not found in SCv2",
+       "Retry after the fix (SG p.299). Do not create a second CA (E5)",
+       "R-NSV-12"
+      ],
+      [
+       "Wrong CA category",
+       "CA Financials / fee posting rejects the CA",
+       "Correct the CA in S/4 (CAA2) [confirm]; replicate again",
+       "R-NSV-01; FI-CA workstream"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SCv2 Message Monitoring; AL-NSV-29.",
+      "Integration Suite monitoring of the Contract Account iFlow.",
+      "S/4 DRF log for DRF_0036 [confirm transaction]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "User mashup SCv2 -> S/4 CAA1",
+       "Signed-in R-NSV-01 user",
+       "SSO (SAP Identity Authentication)",
+       "mashupService in Z_NEW_SERVICE; S/4 CAA1 authorisation in the user's launchpad role (Z_NSV_S4_ADMIN_TECH [propose])"
+      ],
+      [
+       "S/4 -> Cloud Integration -> SCv2",
+       "R-NSV-13; SCv2 inbound communication system of the Utilities integration",
+       "X.509 (S/4 - Cloud Integration); password or certificate on the SCv2 inbound communication system (SG p.300)",
+       "Integration role with dataConnectorService and the replication inbound configurations (SG p.298-301)"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-27",
+     "caption": "CAA1 mashup tab on the case (MSH-NSV-01) - Agent: case > tab 'Contract account' - R-NSV-01",
+     "path": "Agent: case > tab 'Contract account'"
+    },
+    {
+     "t": "h2",
+     "text": "6.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "IF-NSV-01: the applicant must have an S/4 BP number.",
+      "Miscellaneous CA category and its dunning settings in S/4 (OD-NSV-11, OD-NSV-12).",
+      "MSH-NSV-01 built and the S/4 web host in Frame Source (CFG-NSV-09)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Add-on guide page for the CAA1 mashup set-up not re-checked [confirm].",
+      "Fiori app alternative to CAA1 [confirm, OD-NSV-22].",
+      "Can the case field 'Contract account' be filled from the replicated CA automatically [confirm; base: by hand]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. IF-NSV-03 Premise and connection object replication",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "7.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-03"
+      ],
+      [
+       "Purpose",
+       "Bring the new premise and connection object created by the New Service function (and tap address changes) to SCv2, so the technician can link the premise to the case and run the move-in from the premise."
+      ],
+      [
+       "FRICE-W ID",
+       "Standard (SD 8.2)"
+      ],
+      [
+       "Direction",
+       "S/4 -> SCv2"
+      ],
+      [
+       "Trigger",
+       "Premise or connection object created (S4-NSV-01 run, T07) or changed (ES56 house or lot number, F30). Initial load at cutover."
+      ],
+      [
+       "Frequency / volume",
+       "Delta per change: 1 premise and 1 connection object per NSI / SPDE case; subdivision tap updates in bursts of up to 100 objects [confirm]."
+      ],
+      [
+       "Message / API",
+       "UtilitiesPremiseConnectionObjectReplicateRequest_Out; initial load report ISU_C4C_V2_TECH_OBJECTS_REPL; delta by SWE2 event linkage (CL_ISU_C4C_V2_TECH_OBJ_REP); BAdI ISU_C4C_V2_TECH_OBJS_REPL; point of delivery and premise - PoD relationship replicate with the technical objects; iFlow 'Replicate Utilities Premise Connection Object from S4HANA' (SD 8.2) [confirm in the SAP SCv2 integration guide]."
+      ],
+      [
+       "Middleware",
+       "Cloud Integration (SAP Premise package)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (configuration)"
+      ],
+      [
+       "To-be steps",
+       "T07; 4.3.5 units 30 and 50 (F30 ES56 change, then replication)"
+      ],
+      [
+       "Exceptions",
+       "E5"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-29"
+      ],
+      [
+       "Tests",
+       "TS-NSV-15, TS-NSV-33; NSV-E2E-15"
+      ],
+      [
+       "Status",
+       "Standard"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "After the New Service run the premise and connection object replicate. The technician links the premise on the case and enters the premise id in the case field 'Premise' (used by SC-I11, D5 and the mashups). Before move-in the installations have no contract; New Services finds them by premise (DOC-NSV-01 6.2)."
+    },
+    {
+     "t": "h2",
+     "text": "7.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Premise ID (S/4)",
+       "Premise (SCv2 object)",
+       "Key",
+       "M"
+      ],
+      [
+       "2",
+       "Premise type (S/4)",
+       "Premise type (SCv2)",
+       "Code list mapping [confirm]",
+       "O"
+      ],
+      [
+       "3",
+       "Connection object ID (S/4)",
+       "Connection object (SCv2)",
+       "Key; with the premise",
+       "M"
+      ],
+      [
+       "4",
+       "Installation point address: house number, street, postal code, city, region, country, time zone (S/4)",
+       "Premise address (SCv2)",
+       "As in S/4. A new-construction lot address may be a lot-based address until the real address exists (BPD-01 DQM exception rule) [confirm]",
+       "M"
+      ],
+      [
+       "5",
+       "Point of delivery and premise - PoD relationship (S/4)",
+       "PoD on the premise (SCv2)",
+       "Replicated with the technical objects (SD 8.2)",
+       "O"
+      ],
+      [
+       "6",
+       "Premise ID (SCv2)",
+       "Case field 'Premise' (SCv2)",
+       "Copied or linked by the technician at T07 [confirm whether the case premise link fills the field]",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Premise not in SCv2 after the run",
+       "Premise search empty; Message Monitoring Error",
+       "Retry after the fix (SG p.299); link the premise later; case keeps the premise id text",
+       "R-NSV-12; R-NSV-01"
+      ],
+      [
+       "Delta not sent",
+       "Changed lot number not in SCv2",
+       "Check SWE2 event linkage; run ISU_C4C_V2_TECH_OBJECTS_REPL for the object [confirm selection]",
+       "S/4 programme support"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SCv2 Message Monitoring; AL-NSV-29.",
+      "Integration Suite monitoring of the Premise iFlow."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "S/4 -> Cloud Integration -> SCv2",
+       "R-NSV-13; SCv2 inbound communication system of the Utilities integration",
+       "X.509 (S/4 - Cloud Integration); password or certificate on the SCv2 inbound communication system (SG p.300)",
+       "Integration role with dataConnectorService and the replication inbound configurations (SG p.298-301)"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S4-NSV-01 creates the premise and connection object with standard APIs so the change pointers and events run (R6).",
+      "Initial load done at cutover (DOC-NSV-13)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Field list of the SCv2 premise message against the SAP integration guide [confirm]. The SAP bulk premise service UtilitiesPremiseBulkReplicateRequest_Out (API p.2-5) is a different service and is not used here.",
+      "Does linking a premise on the case fill the extension field 'Premise' [confirm in tenant]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. IF-NSV-04 Case to S/4 New Service function: NSI order create (unreleased), TMD and release",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "8.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-04"
+      ],
+      [
+       "Purpose",
+       "Start the S/4 New Service function from the case with the case data, so one run creates the technical master data, the fee documents and the unreleased NSI order with the case id; later open the order to release it after payment."
+      ],
+      [
+       "FRICE-W ID",
+       "S4-NSV-01 (New Service function, requests R1-R8); S4-NSV-02 (Create NSI Order, SDF path); MSH-NSV-02, MSH-NSV-03 under CFG-NSV-09"
+      ],
+      [
+       "Direction",
+       "SCv2 -> S/4 (user launch); results back to the case by the user"
+      ],
+      [
+       "Trigger",
+       "Step 9 'Post fee and record numbers' (T07) for NSI and SPDE (SDF: S4-NSV-02 or the SDF variant); step 13 'Release NSI order' at stage PAD (T12)."
+      ],
+      [
+       "Frequency / volume",
+       "One run per NSI / SPDE case; one release per order; bulk release of subdivision taps (G30). Up to 20 runs a day (4.7) [confirm]."
+      ],
+      [
+       "Message / API",
+       "HTML mashup MSH-NSV-02 with the launchpad intent of the S4-NSV-01 custom tile [confirm the tile takes start parameters, Q11 / 10.31]; MSH-NSV-03 for IW33 / IW32 (SAP GUI for HTML or a Fiori app [confirm, OD-NSV-22]). No API call; S4-NSV-01 is an S/4 custom program."
+      ],
+      [
+       "Middleware",
+       "Direct (browser); no Integration Suite"
+      ],
+      [
+       "Pattern",
+       "User-driven UI launch (synchronous for the user)"
+      ],
+      [
+       "Build owner",
+       "S/4 programme (S4-NSV-01, S4-NSV-02); SCv2 project (mashups)"
+      ],
+      [
+       "To-be steps",
+       "T07, T12; 4.3.1 units 80-90; 4.3.6 G20-G40"
+      ],
+      [
+       "Exceptions",
+       "E7, E8"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-30, AL-NSV-20, AL-NSV-25"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-10, TS-NSV-11, TS-NSV-15, TS-NSV-32; NSV-E2E-01, -10, -11, -15"
+      ],
+      [
+       "Status",
+       "Placeholder (S/4 programme); mashups to build"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "The technician presses 'Open New Service' on the case. The S/4 launchpad opens the S4-NSV-01 tile with the case values filled if the tile accepts start parameters; otherwise the technician types them from the case. S4-NSV-01 builds connection object, premise, installations, device location, tap, fee documents and the NSI order, unreleased, with the ZNSV case id in a header field (R1, R2, R5). The run result screen (R7) shows the numbers; the technician copies them to the case fields. After stage PAD, 'Open NSI order' (MSH-NSV-03) opens the order for release (step 13). The release is the trigger for #27 (IF-NSV-11)."
+    },
+    {
+     "t": "h2",
+     "text": "8.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Case ID (SCv2)",
+       "NSI order header field 'case reference' (S/4)",
+       "R1: written by S4-NSV-01 and passed in #27 [confirm field, IN-06]. Mandatory for D5 and SC-I11",
+       "M"
+      ],
+      [
+       "2",
+       "Case account S/4 BP (applicant)",
+       "Order partner 'NewService Applicant'; BP of the fee documents (S/4)",
+       "From IF-NSV-01",
+       "M"
+      ],
+      [
+       "3",
+       "End Customer (party Z05 or field 'End Customer BP')",
+       "Order partner 'NewService Customer' (S/4)",
+       "From IF-NSV-01",
+       "M"
+      ],
+      [
+       "4",
+       "Case field 'Contract account'",
+       "Fee documents CA; order enhancement tab 'Contract account' (S/4)",
+       "R5: fee lines posted on this CA",
+       "M"
+      ],
+      [
+       "5",
+       "Case field 'Jurisdiction'",
+       "Order jurisdiction (S/4)",
+       "Value mapping case code -> S/4 search help value [confirm list]",
+       "M"
+      ],
+      [
+       "6",
+       "Case field 'Meter size requested'; installation type from the fee sheet",
+       "Size and installation type in the run (S/4)",
+       "5/8 inch ... 2 inch and larger [confirm list]; SPDE type for MF_NSV_SPDE",
+       "M"
+      ],
+      [
+       "7",
+       "Case field 'Device location'; 'Tap number' (SDF)",
+       "Order functional location; equipment (S/4)",
+       "From research (T03)",
+       "C"
+      ],
+      [
+       "8",
+       "Signed fee sheet total (attachment)",
+       "Fee lines and quantities (S/4)",
+       "Technician checks the run total against the signed sheet (T07)",
+       "M"
+      ],
+      [
+       "9",
+       "Run result: premise, installation(s), device location, tap, order, FI-CA document (S/4)",
+       "Case fields 'Premise', 'Installation', 'Device location', 'Tap number', 'S/4 order number', 'FI-CA fee document' (SCv2)",
+       "R7: copied by the technician; 'Installation' = water installation [propose] (SC-I11 lookup)",
+       "M"
+      ],
+      [
+       "10",
+       "Order system status Created (S/4)",
+       "Case field 'S/4 order status' = 'Created' (SCv2)",
+       "By the technician (DOC-NSV-01 6.4)",
+       "M"
+      ],
+      [
+       "11",
+       "Order release (S/4, step 13)",
+       "Case stage CON, field 'S/4 order status' = 'Released' (SCv2)",
+       "Only at stage PAD or with AP-NSV-02 approved (N11, N12). S/4 does not block the release",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "New Service run fails or creates only part of the objects",
+       "Run result screen error (R7); AL-NSV-30",
+       "Fix and rerun if nothing was created; else S/4 programme support completes the objects; fallback classic transactions (R8). Note on the case",
+       "R-NSV-01; S/4 programme support"
+      ],
+      [
+       "Tile does not take the start parameters",
+       "Fields empty on the selection screen",
+       "Technician types the values from the case; raise for Q11 / 10.31",
+       "R-NSV-01"
+      ],
+      [
+       "Order released before Paid",
+       "T30 view 'Released without Paid' (AL-NSV-25, E8)",
+       "Hold the Cityworks WO through Distribution; request AP-NSV-02 (T25)",
+       "R-NSV-05"
+      ],
+      [
+       "Order not released after Paid",
+       "AL-NSV-20 'Paid but not released' (E7)",
+       "Supervisor follows up; release and complete step 13",
+       "R-NSV-05"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "No middleware monitoring (user launch). AL-NSV-30 on the S/4 run result.",
+      "Weekly T30 views AL-NSV-20, AL-NSV-25 and RPT-NSV-08, RPT-NSV-11."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "User mashup SCv2 -> S/4 launchpad",
+       "Signed-in R-NSV-01 user",
+       "SSO (SAP Identity Authentication federated to the City directory)",
+       "Z_NEW_SERVICE with mashupService; S/4 launchpad role Z_NSV_S4_ADMIN_TECH [propose] with the S4-NSV-01 tile, IW32 / IW33 / IW38"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-37",
+     "caption": "New Service function: selection screen - S4-NSV-01 custom tile - R-NSV-01",
+     "path": "S4-NSV-01 custom tile (S/4 Fiori launchpad)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-41",
+     "caption": "NSI order release (single and multi-select) - IW32 / IW38 - R-NSV-01",
+     "path": "IW32 / IW38 (classic; Fiori app [confirm])"
+    },
+    {
+     "t": "h2",
+     "text": "8.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S4-NSV-01 requests R1-R8 accepted by the S/4 programme (OD-NSV-10).",
+      "IF-NSV-01 and IF-NSV-02 done (BP and CA exist).",
+      "MSH-NSV-02 and MSH-NSV-03 built; S/4 launchpad host in Frame Source."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Header field for the case id and its length [confirm, IN-06].",
+      "Does S4-NSV-01 post the fee and leave the order unreleased (Q01, Q02) [confirm, OD-NSV-10].",
+      "SDF path: S4-NSV-02 remediated or S4-NSV-01 SDF variant (O17) [confirm].",
+      "Fiori app equivalents for IW38 / IW32 (OD-NSV-22) [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "9. IF-NSV-05 Synchronous add-on calls: CA Financials, Manual Posting, move-in",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "9.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-05"
+      ],
+      [
+       "Purpose",
+       "Read fee open items and payments on the case account, post single fees (SDF, ADJ, DEMO, FLOWTEST) and run the move-in for the End Customer from SCv2 in real time."
+      ],
+      [
+       "FRICE-W ID",
+       "Standard SCv2 Utilities integration; D1 (move rules: NSI move-in without turn-on order and vacancy rule; demolition move-out without turn-off order); G13 only if sewer and solid waste are missing in the wizard"
+      ],
+      [
+       "Direction",
+       "SCv2 -> S/4 (request / response)"
+      ],
+      [
+       "Trigger",
+       "User opens Contract Account Financials (T11); posts a fee by Manual Posting (4.3.1 unit 50, 4.3.2 unit 50, 4.3.3 unit 60, 4.3.4 unit 40); runs the move-in wizard (T19) or the ZMOV move-out (DEMO, ADJ)."
+      ],
+      [
+       "Frequency / volume",
+       "Financials reads several times per case; 1 posting per single-fee case; 1 move-in per NSI / SDF / SPDE case. Up to 200 calls a day (4.7) [confirm]."
+      ],
+      [
+       "Message / API",
+       "Communication configurations Financials (45 operations), Contract Account (9), Premise (14), Move (14) over S/4 SOAP services isu_c4c_v2_* (SD 8.2). Operations used: Get Financial Amounts (isu_c4c_v2_financial_amount), Get Open Items (isu_c4c_v2_open_items), Get Payment Details (isu_c4c_v2_payments), Create Manual Posting (isu_c4c_v2_manual_posting), Create / Get / Edit Move (isu_c4c_v2_move), Get Rate Category (isu_c4c_v2_rate_category), Calculate Security Deposit (isu_c4c_v2_bp_security_dep), Get Utilities Object IDs (isu_c4c_v2_object_search), Get Active Contracts (isu_c4c_v2_contracts_get) (SD Appendix, SAP-delivered list) [confirm in the SAP package]. Contract Account Financials on the CA (SG p.157); guided move-in from the premise (SG p.165)."
+      ],
+      [
+       "Middleware",
+       "Cloud Integration (SAP Financials, Premise, Move content; Request / Response Exit only if needed); Cloud Connector"
+      ],
+      [
+       "Pattern",
+       "Synchronous"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (configuration); S/4 programme (D1 BRFplus)"
+      ],
+      [
+       "To-be steps",
+       "T07 (single fees), T11, T19; DEMO move-out (4.3.3 unit 40)"
+      ],
+      [
+       "Exceptions",
+       "E6, E13, E14"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-23"
+      ],
+      [
+       "Tests",
+       "TS-NSV-11 to -14, TS-NSV-19, TS-NSV-34; NSV-E2E-11 to -14, -19"
+      ],
+      [
+       "Status",
+       "Standard; Manual Posting for Z_NEW_SERVICE [confirm 10.05, OD-NSV-14]"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "Three uses. (1) T11: the technician opens Contract Account Financials on the case account and sees the open fee item and the payment (SG p.157), then sets stage PAD. (2) Single fees: the technician posts the fee with Manual Posting, restricted to the New Services main / sub transactions, and copies the FI-CA document number to the case. (3) T19: the technician runs the guided move-in from the premise for the End Customer; S/4 creates the move-in document, contracts, the consumption CA and the deposit, with the D1 NSI rule (SG p.165)."
+    },
+    {
+     "t": "h2",
+     "text": "9.3 Field mapping"
+    },
+    {
+     "t": "h3",
+     "text": "9.3.1 Contract Account Financials (T11)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Case account BP; case field 'Contract account'",
+       "Financials request: BP, CA (S/4)",
+       "Read only",
+       "M"
+      ],
+      [
+       "2",
+       "Open items, financial amounts, payments (S/4)",
+       "CA Financials, Open Items card, CA header 'Payment' (SCv2)",
+       "Display only; not stored on the case (SG p.157)",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "9.3.2 Manual Posting (single fees)"
+    },
+    {
+     "t": "p",
+     "text": "Request built by the SCv2 Manual Posting screen; response written to the case by the user."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Case field 'Contract account' (SCv2)",
+       "Contract account (S/4)",
+       "Miscellaneous CA of the applicant",
+       "M"
+      ],
+      [
+       "2",
+       "Case account S/4 BP",
+       "Business partner (S/4)",
+       "From IF-NSV-01",
+       "M"
+      ],
+      [
+       "3",
+       "Transaction picked by the user (restricted list)",
+       "Main / sub transaction (S/4)",
+       "NSI-SDF, adjustment of service, demo fee, flow test fee, credit [confirm ids, OD-NSV-11]",
+       "M"
+      ],
+      [
+       "4",
+       "Amount (user; equals case 'Fee amount')",
+       "Amount (S/4)",
+       "USD; SDF by meter size (for example 2,520.00 for 5/8 inch); demo fee 150.00 [confirm, OD-NSV-24]",
+       "M"
+      ],
+      [
+       "5",
+       "Note text (user)",
+       "Document note / text (S/4)",
+       "Case id and tap number, for example 'Case 999001 / tap 999-T-001' [confirm field]",
+       "M"
+      ],
+      [
+       "6",
+       "FI-CA document number (S/4 response)",
+       "Case field 'FI-CA fee document' (SCv2)",
+       "Copied by the technician; precondition of step 10",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "9.3.3 Move-in (T19)"
+    },
+    {
+     "t": "p",
+     "text": "Wizard fields; S/4 objects created by isu_c4c_v2_move with the D1 rule."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "End Customer (party Z05 / field)",
+       "Move-in BP (S/4)",
+       "From IF-NSV-01",
+       "M"
+      ],
+      [
+       "2",
+       "Case field 'Premise'",
+       "Move-in premise and installations (S/4)",
+       "Water, sewer and solid waste installations; G13 if needed",
+       "M"
+      ],
+      [
+       "3",
+       "Case field 'Installation date'",
+       "Move-in date (S/4)",
+       "Move-in date = installation date [confirm Q20, OD-NSV-23]",
+       "M"
+      ],
+      [
+       "4",
+       "Installation reading (from #18 in S/4)",
+       "Move-in meter reading (S/4)",
+       "Installation read = move-in read (DOC-NSV-01 6.5)",
+       "M"
+      ],
+      [
+       "5",
+       "Rate category (user)",
+       "Rate category (S/4)",
+       "Get Rate Category; real rate chosen by the technician",
+       "M"
+      ],
+      [
+       "6",
+       "New consumption CA, mailing address (user, DQM)",
+       "Contract account and CA address (S/4)",
+       "Created in the wizard; replicates back by IF-NSV-02",
+       "M"
+      ],
+      [
+       "7",
+       "Deposit (wizard)",
+       "Advance fee / cash security deposit (S/4)",
+       "BPD-02 / BPD-05 rules",
+       "C"
+      ],
+      [
+       "8",
+       "Move-in date (wizard result)",
+       "Case field 'Move-in date' (SCv2)",
+       "Entered by the technician; VAL-NSV-02 needs it for NSI, SDF, SPDE",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Manual Posting fails",
+       "Error message on the screen",
+       "Fix (transaction, amount, CA) and post again only after checking F2429 / CA Financials that no document exists (double charge KPI)",
+       "R-NSV-01"
+      ],
+      [
+       "Financials read fails",
+       "Error on the screen",
+       "Check in F2429 (FU p.36); raise to R-NSV-12 if the service is down",
+       "R-NSV-01; R-NSV-12"
+      ],
+      [
+       "Move-in fails or creates a BPEM case",
+       "Wizard error; BPEM case in S/4 (AL-NSV-23)",
+       "Work it in F7256 (FU p.26-27); repeat the move-in; case stays INS (E6)",
+       "R-NSV-01; R-NSV-09"
+      ],
+      [
+       "Sewer / solid waste not offered in the wizard",
+       "Division missing in the wizard",
+       "G13 if built, else back office the same day (4.3.7)",
+       "R-NSV-01"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S/4 SOAMANAGER / SRT logs for the isu_c4c_v2_* calls; ISU_C4C_V2_AUDIT for postings and moves made from SCv2 (SD 8.6).",
+      "Integration Suite message monitoring of the synchronous flows.",
+      "BPEM work lists F7255 / F7256 (AL-NSV-23); RPT-NSV-15."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "SCv2 -> Cloud Integration -> S/4",
+       "R-NSV-13 (communication user of the Utilities integration) [confirm id]",
+       "X.509 client certificate (Cloud Integration - S/4, Cloud Connector)",
+       "S/4 role of the technical user limited to the isu_c4c_v2_* services and DRF inbound [confirm]; changes logged in ISU_C4C_V2_AUDIT"
+      ],
+      [
+       "User in SCv2",
+       "R-NSV-01 (Z_NEW_SERVICE)",
+       "SSO to SCv2",
+       "Restricted Manual Posting for Z_NEW_SERVICE (New Services transactions only) [confirm 10.05]; no payment posting (TS-NSV-34)"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-28",
+     "caption": "Contract Account Financials on the case: open items and payment - Agent: account > Contract Account Financials - R-NSV-01, R-NSV-04",
+     "path": "Agent: account > Contract Account Financials (SG p.157)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-33",
+     "caption": "Move-in wizard from the premise for the End Customer - Agent: premise > Move-in - R-NSV-01",
+     "path": "Agent: premise > Move-in (SG p.165)"
+    },
+    {
+     "t": "h2",
+     "text": "9.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "IF-NSV-01, -02, -03 (BP, CA and premise in SCv2).",
+      "FI-CA main / sub transactions for the fees (OD-NSV-11).",
+      "D1 BRFplus rule entries for BPD-10 (DEV).",
+      "Move Date Threshold covers the time between installation and move-in [confirm 10.21]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Manual Posting from SCv2 for Z_NEW_SERVICE or FPE1 (OD-NSV-14) [confirm].",
+      "Operation list against the SAP package version in the NNWW tenant [confirm].",
+      "Move-in date = installation date (OD-NSV-23) [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "10. IF-NSV-06 Cityworks work order number and closure to the case (D5)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "10.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-06"
+      ],
+      [
+       "Purpose",
+       "Write the Cityworks work order (WO) number to the ZNSV case when the WO is created. When the WO is closed, set the case stage 'Installed - ready for move-in' (or 'Work completed') with the completion date, so autoflow AF-NSV-04 tells New Services and Metering & AMI."
+      ],
+      [
+       "FRICE-W ID",
+       "D5 (Development Register v1.8; recommended for BPD-10, Track 3, built only if agreed)"
+      ],
+      [
+       "Direction",
+       "Cityworks -> SCv2"
+      ],
+      [
+       "Trigger",
+       "Cityworks WO created from #27 (event Created) and WO closed by Distribution (event Closed). Sever WO for DEMO and adjustment WO for ADJ only if the WO carries the case id."
+      ],
+      [
+       "Frequency / volume",
+       "2 messages per NSI / SDF / SPDE case; about 40 a day at peak (4.7) [confirm]. Target latency: WO number within the #27 run cycle; closure within 15 minutes (DOC-NSV-01 4.4)."
+      ],
+      [
+       "Message / API",
+       "Cityworks REST call to an NNWW endpoint (API Management proxy or Cloud Integration HTTPS sender [confirm, OD-NSV-42 [propose]]) -> iFlow NNWW_NSV_D5_CityworksToCase [propose] -> SCv2 case service: query by case id, read with ETag, PATCH (SG2026 p.216-217, p.224)."
+      ],
+      [
+       "Middleware",
+       "SAP Integration Suite (Cloud Integration; API Management [confirm])"
+      ],
+      [
+       "Pattern",
+       "Asynchronous (Cityworks gets HTTP 202 after the message is stored [propose])"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (iFlow); Cityworks owner (outbound call)"
+      ],
+      [
+       "To-be steps",
+       "T13, T17; 4.3.2 unit 90; 4.3.3 unit 90; 4.3.7 unit 40"
+      ],
+      [
+       "Exceptions",
+       "E9, E11"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-22"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-16, TS-NSV-18; NSV-E2E-01, -16, -18"
+      ],
+      [
+       "Status",
+       "Recommended (Track 3); needs agreement (OD-NSV-17)"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "After release, #27 creates the Cityworks WO with the ZNSV case id (IF-NSV-11). Cityworks calls D5 with the WO id. D5 writes it to the case field 'Cityworks work order' and a note; step 16 can then be done. When Distribution closes the WO, Cityworks calls D5 again. D5 sets stage INS with 'Installation date' for NSI, SDF and SPDE, or WCP for ADJ and DEMO, and 'S/4 order status' = 'Completed'. AF-NSV-04 then sends the move-in notice and the meter programming e-mail (AL-NSV-14, AL-NSV-15)."
+    },
+    {
+     "t": "p",
+     "text": "BPD-10 does not depend on D5. Without it the technician enters the WO number by hand and sets INS from the S4-NSV-03 daily list (E11)."
+    },
+    {
+     "t": "h2",
+     "text": "10.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "WO id (Cityworks)",
+       "Case field 'Cityworks work order' (SCv2)",
+       "Created and Closed events. Text, as sent",
+       "M"
+      ],
+      [
+       "2",
+       "SAP case id custom field on the WO (Cityworks; from #27)",
+       "Case lookup key (SCv2 case display id)",
+       "Find the case by display id; case type must be ZNSV. Fallback lookup by 'S/4 order number' if the case id is empty [propose]",
+       "M"
+      ],
+      [
+       "3",
+       "S/4 order number (Cityworks; from #27)",
+       "Check against case field 'S/4 order number' (SCv2)",
+       "Must match; mismatch = business error, no update",
+       "M"
+      ],
+      [
+       "4",
+       "Event type Created / Closed (Cityworks)",
+       "Which update to run",
+       "Created: rows 1, 7. Closed: rows 5-9",
+       "M"
+      ],
+      [
+       "5",
+       "WO status Closed + category of the case",
+       "Case field 'New service stage' (SCv2)",
+       "MF_NSV_NSI, MF_NSV_SDF, MF_NSV_SPDE -> INS. MF_NSV_ADJ, MF_NSV_DEMO -> WCP. Only from stage CON; if stage is INS / WCP or later: no stage change, note only (section 3 box)",
+       "M"
+      ],
+      [
+       "6",
+       "Actual finish / close date (Cityworks)",
+       "Case field 'Installation date' (SCv2)",
+       "Date only, Eastern time; ISO 8601 in the message",
+       "M"
+      ],
+      [
+       "7",
+       "- (constant)",
+       "Case field 'S/4 order status' (SCv2)",
+       "Created event: 'Released'. Closed event: 'Completed'",
+       "M"
+      ],
+      [
+       "8",
+       "WO id, event, time, closing crew comment [confirm]",
+       "Case note or timeline entry (SCv2)",
+       "Text 'Cityworks WO <id> created' / '... closed <date>'; no personal data [confirm note API]",
+       "O"
+      ],
+      [
+       "9",
+       "Meter serial number (Cityworks), if sent",
+       "Case field 'Meter / device number' (SCv2)",
+       "Closed event only; if Cityworks sends it [confirm]. SC-I11 may also fill it (IF-NSV-07)",
+       "O"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Case not found / not ZNSV / closed status",
+       "iFlow lookup returns 0 or a case in 05, 06, Z8",
+       "Business error; no update; alert AL-NSV-22 with WO id and case id; support links the case (E11)",
+       "R-NSV-12; R-NSV-01"
+      ],
+      [
+       "More than one case found (fallback lookup)",
+       "Query on 'S/4 order number' returns more than 1",
+       "Business error; no update; alert",
+       "R-NSV-12"
+      ],
+      [
+       "SCv2 not available / 5xx / 429",
+       "HTTP status in the iFlow",
+       "Retry rule 4.3; Cityworks message kept in the iFlow queue",
+       "R-NSV-12"
+      ],
+      [
+       "ETag conflict (412)",
+       "PATCH response",
+       "Re-read and re-check stage order; up to 3 times (4.3)",
+       "Automatic"
+      ],
+      [
+       "Duplicate Created or Closed call",
+       "Idempotency key WO id + event (4.4)",
+       "Logged and ignored",
+       "Automatic"
+      ],
+      [
+       "No D5 call after #27 cycle",
+       "Case without WO number after the #27 cycle (AL-NSV-22)",
+       "Check #27 (E9) and the Cityworks outbound log; enter the WO number by hand",
+       "R-NSV-12; Distribution"
+      ],
+      [
+       "Autoflow AF-NSV-04 did not fire",
+       "No notice; Rule Logs (SG p.199)",
+       "Check 'Enable for Bulk Operations' (SG2026 p.726); send the notice by hand (E12)",
+       "R-NSV-11"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Integration Suite message monitoring with alert AL-NSV-22 to integration support (SD 8.6).",
+      "SCv2 Message Monitoring for the case API calls (SG p.299); Rule Logs for AF-NSV-04.",
+      "Case timeline shows the D5 update (SS-NSV-35); RPT-NSV-19."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "Cityworks -> API Management / Cloud Integration",
+       "Cityworks integration client (own OAuth client) [confirm, OD-NSV-42]",
+       "OAuth 2.0 client credentials or X.509 client certificate (SD 8.1)",
+       "Scope: D5 endpoint only"
+      ],
+      [
+       "Cloud Integration -> SCv2 case API",
+       "R-NSV-14 technical user (Integration Suite case API)",
+       "Credential on the SCv2 communication system; token then bearer for repeated calls (SG p.300; SG2026 p.259) [confirm method, OD-NSV-41]",
+       "Business role with caseService, read and update of ZNSV cases only [propose]; no delete"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-35",
+     "caption": "Case timeline with D5 / SC-I11 update (Cityworks WO number, stage Installed) - Agent: case > timeline - R-NSV-01",
+     "path": "Agent: case > timeline"
+    },
+    {
+     "t": "h2",
+     "text": "10.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "#27 carries the ZNSV case id and the S/4 order number to Cityworks (R1, IN-06).",
+      "Written agreement for D5 (Track 3, OD-NSV-17) and the Cityworks outbound call on WO create and close.",
+      "'Enable for Bulk Operations' on AF-NSV-04 (OD-NSV-08).",
+      "D4 build in Sprint 1 (DEV: D5 depends on D4)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Cityworks call format, endpoint and authentication (OD-NSV-42 [propose]) [confirm with the Cityworks owner].",
+      "Case API: query by display id and write of extension fields (OD-NSV-41 [propose]) [confirm].",
+      "Is a timeline entry or a note the better trace for the update [confirm in tenant]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. IF-NSV-07 Installation status to the case on DeviceInstalled (SC-I11)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "11.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-07"
+      ],
+      [
+       "Purpose",
+       "Set stage 'Installed - ready for move-in' on the ZNSV case when S/4 posts the device installation from #18, without a Cityworks build. Works with or without D5."
+      ],
+      [
+       "FRICE-W ID",
+       "SC-I11 [propose] (optional, not counted until agreed; can be one more D4 event)"
+      ],
+      [
+       "Direction",
+       "S/4 -> SCv2"
+      ],
+      [
+       "Trigger",
+       "S/4 business event 'Utilities Installation - DeviceInstalled', raised when a device is installed in an installation (EV p.7). Alternative: 'Utilities Device Location - DeviceInstalled' (EV p.3)."
+      ],
+      [
+       "Frequency / volume",
+       "1 event per NSI / SDF / SPDE installation; up to 20 a day (4.7) [confirm]. Other installs (meter exchange) also raise the event; the iFlow drops those with no open ZNSV case."
+      ],
+      [
+       "Message / API",
+       "Event 'Utilities Installation - DeviceInstalled'. Object key UtilitiesInstallation; parameters ValidityStartDate and DeviceInstalled (Equipment, SerialNumber, Material) (EV p.7). Topic of 'Utilities Installation Events' on the SAP Business Accelerator Hub [confirm topic string]. Target: SCv2 case service query and PATCH."
+      ],
+      [
+       "Middleware",
+       "S/4 enterprise event enablement -> SAP Event Mesh queue and webhook -> Cloud Integration iFlow NNWW_NSV_SCI11_DeviceInstalledToCase [propose] (SG p.107-110). Without Event Mesh: S/4 outbound message to Cloud Integration (SD 8.1) [confirm, OD-NSV-40]."
+      ],
+      [
+       "Pattern",
+       "Asynchronous event"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (iFlow); S/4 programme (channel and topic binding)"
+      ],
+      [
+       "To-be steps",
+       "T17; 4.3.7 unit 40"
+      ],
+      [
+       "Exceptions",
+       "E10, E11"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-31"
+      ],
+      [
+       "Tests",
+       "TS-NSV-17, TS-NSV-29; NSV-E2E-17"
+      ],
+      [
+       "Status",
+       "Proposed, optional (OD-NSV-17)"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "#18 posts the device installation in S/4 (IF-NSV-12). S/4 raises DeviceInstalled for the water installation. Event Mesh delivers it to the iFlow. The iFlow finds the open ZNSV case whose field 'Installation' equals the event installation (R7 sets it at T07), sets stage INS, 'Installation date' and 'Meter / device number', and AF-NSV-04 runs. If D5 has already set INS, SC-I11 only adds the device number."
+    },
+    {
+     "t": "h2",
+     "text": "11.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "UtilitiesInstallation (event key)",
+       "Case lookup: field 'Installation' = value, case type ZNSV, stage CON or INS, status not 05 / 06 / Z8",
+       "Primary lookup [propose]. Secondary: read the premise of the installation in S/4 [confirm service] and match field 'Premise' (DOC-NSV-01 box section 7) [confirm]",
+       "M"
+      ],
+      [
+       "2",
+       "ValidityStartDate (event)",
+       "Case field 'Installation date' (SCv2)",
+       "Date; only if empty or D5 did not set it",
+       "M"
+      ],
+      [
+       "3",
+       "DeviceInstalled.SerialNumber (event)",
+       "Case field 'Meter / device number' (SCv2)",
+       "First device of the list; serial number of the meter [confirm that the case field holds the serial and not the equipment]",
+       "O"
+      ],
+      [
+       "4",
+       "DeviceInstalled.Equipment, Material (event)",
+       "Case note (SCv2)",
+       "For the trace only",
+       "O"
+      ],
+      [
+       "5",
+       "- (rule)",
+       "Case field 'New service stage' (SCv2)",
+       "CON -> INS. If INS already: no change. Other stages: business error",
+       "M"
+      ],
+      [
+       "6",
+       "- (constant)",
+       "Case field 'S/4 order status' (SCv2)",
+       "'Completed' only if not set by D5 [propose]",
+       "O"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "No open ZNSV case for the installation",
+       "Lookup returns 0",
+       "Normal for non-NSV installs: log at info level and drop. For a NSI install without a case: shows in the S4-NSV-03 reconciliation (E11, T30)",
+       "R-NSV-01 (weekly)"
+      ],
+      [
+       "Event not delivered",
+       "Event Mesh queue depth; Integration Suite error; SCv2 Event Monitoring (SG p.300)",
+       "Retry rule 4.3; Resend from Event Monitoring; AL-NSV-31",
+       "R-NSV-12"
+      ],
+      [
+       "Device installation not posted (no event)",
+       "#18 error (E10)",
+       "Distribution checks EC20 / IE03 with the back office; event follows the corrected posting",
+       "Distribution; R-NSV-12"
+      ],
+      [
+       "Stage other than CON / INS",
+       "Rule check",
+       "Business error; no update; alert",
+       "R-NSV-12"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Event Mesh queue monitoring; Integration Suite message monitoring; alert AL-NSV-31 (DOC-NSV-01 5.7).",
+      "SCv2 Message Monitoring for the PATCH; Rule Logs for AF-NSV-04.",
+      "RPT-NSV-18 weekly reconciliation against S4-NSV-03."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "S/4 -> Event Mesh",
+       "Event Mesh service key",
+       "OAuth 2.0 client ID and secret of the service key (amqp10ws) on the S/4 communication system (SG p.108-109)",
+       "Publish only to the NNWW namespace (topic rules, SG p.108)"
+      ],
+      [
+       "Event Mesh -> Cloud Integration",
+       "Webhook credential",
+       "Webhook with authentication to the iFlow endpoint (SG p.109)",
+       "Sender role ESBMessaging.send (SG p.111, p.113)"
+      ],
+      [
+       "Cloud Integration -> SCv2 case API",
+       "R-NSV-14 technical user (Integration Suite case API)",
+       "Credential on the SCv2 communication system; token then bearer for repeated calls (SG p.300; SG2026 p.259) [confirm method, OD-NSV-41]",
+       "Business role with caseService, read and update of ZNSV cases only [propose]; no delete"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "#18 posts the device installation with standard IS-U functions so the event is raised (R6) [confirm].",
+      "Event Mesh capability licensed (OD-NSV-40 [propose]) or the direct S/4 outbound alternative.",
+      "Case field 'Installation' filled at T07 (R7).",
+      "'Enable for Bulk Operations' on AF-NSV-04 (OD-NSV-08)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Topic string and event version on the SAP Business Accelerator Hub [confirm].",
+      "Installation vs device location event (EV p.3, p.7): use the installation event for one event per installation [propose].",
+      "SC-I11 as own flow or as one more D4 event (OD-NSV-17)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "12. IF-NSV-08 Fee cleared to the case: stage Paid (SC-I10)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "12.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-08"
+      ],
+      [
+       "Purpose",
+       "Set stage 'Paid' on the ZNSV case when the fee item on the miscellaneous contract account is fully cleared, so the technician does not check CA Financials by hand and AF-NSV-02 tells the team the order can be released."
+      ],
+      [
+       "FRICE-W ID",
+       "SC-I10 [propose] (optional, not counted until agreed; can be one more D4 event)"
+      ],
+      [
+       "Direction",
+       "S/4 -> SCv2"
+      ],
+      [
+       "Trigger",
+       "Clearing of the FI-CA fee document by the OS-P02 payment lot or a cheque posting. Option A: clearing trigger from S/4 [confirm with the S/4 programme]. Option B [propose]: scheduled iFlow every 30 minutes for cases in stage AWP."
+      ],
+      [
+       "Frequency / volume",
+       "1 update per fee case; up to 20 a day (4.7). Option B: one case query and one open-item read per AWP case per run [confirm load]."
+      ],
+      [
+       "Message / API",
+       "Option A: S/4 outbound message or event on clearing [confirm; no FI-CA clearing event is in the SAP material held]. Option B: SCv2 case query (stage AWP) and the Financials operation Get Open Items (isu_c4c_v2_open_items) (SD Appendix) [confirm]. Target: SCv2 case service PATCH."
+      ],
+      [
+       "Middleware",
+       "Cloud Integration (Event Mesh for option A if available)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (iFlow); S/4 programme (option A trigger)"
+      ],
+      [
+       "To-be steps",
+       "T10, T11, T24"
+      ],
+      [
+       "Exceptions",
+       "E13, E14"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-09 (via AF-NSV-02), AL-NSV-31"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-28; NSV-E2E-01, -22"
+      ],
+      [
+       "Status",
+       "Proposed, optional (OD-NSV-17)"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "Without SC-I10 the technician reads CA Financials (IF-NSV-05) and sets PAD by hand. With SC-I10 the iFlow checks that the fee document of the case has no open amount and sets stage PAD. The technician sets status Z1 Pending Back Office (tenant Y1) as in DOC-NSV-01 5.3; the iFlow sets the status only if the case API allows it and OD-NSV-41 agrees [propose]. Partial payments and returned cheques never set PAD (E14)."
+    },
+    {
+     "t": "h2",
+     "text": "12.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Contract account (clearing / open items)",
+       "Case lookup: field 'Contract account' = value, stage AWP or FAC, case type ZNSV",
+       "If several open cases share the CA, match on 'FI-CA fee document' (row 2)",
+       "M"
+      ],
+      [
+       "2",
+       "FI-CA fee document (S/4)",
+       "Check against case field 'FI-CA fee document' (SCv2)",
+       "Only the fee document of this case counts",
+       "M"
+      ],
+      [
+       "3",
+       "Open amount of the fee document (S/4)",
+       "Rule input",
+       "PAD only if open amount = 0 for the whole document; partial: no update (E14)",
+       "M"
+      ],
+      [
+       "4",
+       "- (rule)",
+       "Case field 'New service stage' (SCv2)",
+       "AWP / FAC -> PAD. Other stages: no update",
+       "M"
+      ],
+      [
+       "5",
+       "- (value map, Appendix B)",
+       "Case status (SCv2)",
+       "Base: set by the technician (DOC-NSV-01 5.3). Option: the iFlow sets it if the case API allows a status write (OD-NSV-41) [propose] [confirm]",
+       "C"
+      ],
+      [
+       "6",
+       "Clearing date, clearing document (S/4)",
+       "Case note (SCv2)",
+       "'Fee cleared <date>, clearing doc <n>' [propose]",
+       "O"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Payment on the wrong CA",
+       "Clarification item in the payment lot (E13)",
+       "No update until Accounting transfers the payment; then normal run",
+       "R-NSV-04"
+      ],
+      [
+       "Partial payment or returned cheque",
+       "Open amount > 0 or reversal after clearing (E14)",
+       "No update. If PAD was set and the clearing is reversed: alert to the technician; stage back by hand [propose]",
+       "R-NSV-04; R-NSV-01"
+      ],
+      [
+       "Technical failure",
+       "iFlow error; Message Monitoring",
+       "Retry rule 4.3; fallback: technician sets PAD from CA Financials",
+       "R-NSV-12"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Integration Suite monitoring; AL-NSV-31 for event delivery.",
+      "Rule Logs for AF-NSV-02; RPT-NSV-04 fee sheet to payment time."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "Cloud Integration -> SCv2 case API",
+       "R-NSV-14 technical user (Integration Suite case API)",
+       "Credential on the SCv2 communication system; token then bearer for repeated calls (SG p.300; SG2026 p.259) [confirm method, OD-NSV-41]",
+       "Business role with caseService, read and update of ZNSV cases only [propose]; no delete"
+      ],
+      [
+       "SCv2 -> Cloud Integration -> S/4",
+       "R-NSV-13 (communication user of the Utilities integration) [confirm id]",
+       "X.509 client certificate (Cloud Integration - S/4, Cloud Connector)",
+       "S/4 role of the technical user limited to the isu_c4c_v2_* services and DRF inbound [confirm]; changes logged in ISU_C4C_V2_AUDIT"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "OS-P02 live and posting to the miscellaneous CA (IF-NSV-10, OD-NSV-13).",
+      "Case fields 'Contract account' and 'FI-CA fee document' filled at T06 / T07.",
+      "'Enable for Bulk Operations' on AF-NSV-02 (OD-NSV-08)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "12.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Option A or B [confirm with the S/4 programme]; option A needs a clearing trigger that the SAP material held does not show.",
+      "Can the case API set the status as well as the stage [confirm in tenant]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "13. IF-NSV-09 S/4 business events to the case timeline (D4)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "13.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-09"
+      ],
+      [
+       "Purpose",
+       "Show on the account timeline that the New Service run created the premise, connection object, device location and installations, so agents see progress without opening S/4. Optional for New Services."
+      ],
+      [
+       "FRICE-W ID",
+       "D4 (S/4HANA events to the SvC timeline; required in DEV v1.8 for other processes; NSV entries optional)"
+      ],
+      [
+       "Direction",
+       "S/4 -> SCv2"
+      ],
+      [
+       "Trigger",
+       "S/4 events Utilities Premise - Created (EV p.2), Utilities Connection Object - Created and Changed (EV p.2-3), Utilities Device Location - Created (EV p.3), Utilities Installation - Created (EV p.6), raised by S4-NSV-01 (R6) and by ES56 changes (F30)."
+      ],
+      [
+       "Frequency / volume",
+       "About 6 events per NSI case (1 premise, 1 connection object, 1 device location, up to 3 installations) [confirm]; F30 bursts."
+      ],
+      [
+       "Message / API",
+       "Events as above; payload object keys UtilitiesPremise, UtilitiesConnectionObject, UtilitiesDeviceLocation, UtilitiesInstallation with the listed parameters (EV p.2-6). Target: SCv2 external timeline event POST {{tenanturl}}/sap/c4c/api/v1/inbound-data-connector-service/events (SG2026 p.245, p.378-379), for a custom timeline event of a custom service (SG2026 p.377)."
+      ],
+      [
+       "Middleware",
+       "Event Mesh (or S/4 outbound message, SD 8.1) -> Cloud Integration (D4 iFlow)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous event"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (D4)"
+      ],
+      [
+       "To-be steps",
+       "T07; F30"
+      ],
+      [
+       "Exceptions",
+       "-"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-31"
+      ],
+      [
+       "Tests",
+       "TS-NSV-29; NSV-E2E-17, -18"
+      ],
+      [
+       "Status",
+       "D4 in design; NSV events optional [propose]"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "The iFlow receives the event, finds the ZNSV case by premise or installation (fields 'Premise', 'Installation'), takes the case account id, and posts one custom timeline event per object. Up to 30 custom timeline events per tenant (SG2026 p.378); New Services needs one event type 'NSV technical object created' [propose]. ID mapping is managed outside SCv2 (SG2026 p.379)."
+    },
+    {
+     "t": "h2",
+     "text": "13.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Event id (S/4)",
+       "id (timeline event)",
+       "Unique id of the inbound event (SG2026 p.379); also the idempotency key",
+       "M"
+      ],
+      [
+       "2",
+       "- (constant)",
+       "type",
+       "customer.ssc.<custom service in lower case>.event.<event name> (SG2026 p.379); service and event name [propose] in build",
+       "M"
+      ],
+      [
+       "3",
+       "- (constant)",
+       "source",
+       "Id of the sending system (S/4 business system id)",
+       "M"
+      ],
+      [
+       "4",
+       "Event time (S/4)",
+       "time",
+       "ISO 8601 UTC",
+       "M"
+      ],
+      [
+       "5",
+       "Object key: UtilitiesPremise / UtilitiesConnectionObject / UtilitiesDeviceLocation / UtilitiesInstallation",
+       "data.currentImage fields of the custom service",
+       "Object type and id as strings (only string and static code list values show in the title, SG2026 p.377)",
+       "M"
+      ],
+      [
+       "6",
+       "UtilitiesPremiseType, UtilitiesDivision, UtilitiesInstallationType (event parameters)",
+       "data.currentImage fields",
+       "As text",
+       "O"
+      ],
+      [
+       "7",
+       "Case account id (SCv2, looked up)",
+       "data.currentImage.account.id",
+       "The payload must include the SCv2 id for the timeline event to be created (SG2026 p.379)",
+       "M"
+      ],
+      [
+       "8",
+       "Case display id (SCv2, looked up)",
+       "data.currentImage field 'case id'",
+       "So the agent sees which request [propose]",
+       "O"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "No case found for the object",
+       "Lookup returns 0 (event before the technician filled 'Premise')",
+       "Retry once after 60 minutes [propose]; then drop with info log (timeline entry is optional)",
+       "Automatic"
+      ],
+      [
+       "Timeline API error",
+       "HTTP 4xx / 5xx",
+       "Retry rule 4.3; Event Monitoring Resend (SG p.300); AL-NSV-31",
+       "R-NSV-12"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Integration Suite monitoring; SCv2 Event Monitoring (SG p.300); AL-NSV-31."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "S/4 -> Event Mesh -> Cloud Integration",
+       "As IF-NSV-07",
+       "As IF-NSV-07",
+       "As IF-NSV-07"
+      ],
+      [
+       "Cloud Integration -> SCv2 timeline events",
+       "R-NSV-14",
+       "Communication system mapped to the custom inbound events (SG2026 p.377)",
+       "Custom inbound events enabled for the custom service"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Custom service and custom timeline event configured (SG2026 p.377).",
+      "R6: S4-NSV-01 uses standard APIs so the events are raised [confirm].",
+      "D4 iFlow and the event pattern (OD-NSV-40)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "13.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Are the NSV timeline entries wanted at go-live (OD-NSV-17) [confirm].",
+      "Timeline on the account or on the case as subscriber object [confirm in tenant]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "14. IF-NSV-10 Payment processor postings to FI-CA (OS-P02)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "14.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-10"
+      ],
+      [
+       "Purpose",
+       "Post the requestor's online payment of a New Services fee to FI-CA as a payment lot that clears the fee item on the miscellaneous contract account, so Accounting no longer posts these payments from e-mails."
+      ],
+      [
+       "FRICE-W ID",
+       "OS-P02 (outside SvC; dependency)"
+      ],
+      [
+       "Direction",
+       "Payment processor -> S/4"
+      ],
+      [
+       "Trigger",
+       "Processor settlement run (daily file or API batch) [confirm schedule]; returns and refunds in the same interface (SD 8.5)."
+      ],
+      [
+       "Frequency / volume",
+       "Daily [confirm]; New Services adds up to 20 payments a day (4.7) to the processor volume."
+      ],
+      [
+       "Message / API",
+       "Processor payment file or API through Integration Suite into a standard FI-CA payment lot; returns into a returns lot (SD 8.5, Appendix B rows 42-43 pattern FP05 / FP09) [confirm for the processor]."
+      ],
+      [
+       "Middleware",
+       "SAP Integration Suite (SFTP or API adapter)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous batch"
+      ],
+      [
+       "Build owner",
+       "Finance; Avertra (processor contract, MP-D05); S/4 programme (payment lot)"
+      ],
+      [
+       "To-be steps",
+       "T09, T10"
+      ],
+      [
+       "Exceptions",
+       "E13, E14, E17"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-33, AL-NSV-10 (interim)"
+      ],
+      [
+       "Tests",
+       "TS-NSV-22, TS-NSV-28, TS-NSV-31; NSV-E2E-22"
+      ],
+      [
+       "Status",
+       "Dependency; OS-P02 must cover miscellaneous CAs [confirm Q06, Q07, OD-NSV-13]"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "The requestor pays on the processor page with the contract account and amount from 'NSV - Payment link'. The processor file creates a payment lot item with the contract account as the selection value. FI-CA clears the open fee item. Items that do not match go to clarification and WW Accounting works them (E13). Until OS-P02 is live the technician sends 'NSV - Payment confirmation to Accounting' (AL-NSV-10)."
+    },
+    {
+     "t": "h2",
+     "text": "14.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Account number entered by the payer (processor)",
+       "Payment lot item selection value: contract account (S/4)",
+       "Miscellaneous CA from the payment link; must exist; else clarification (E13)",
+       "M"
+      ],
+      [
+       "2",
+       "Payment amount (processor)",
+       "Payment amount (S/4)",
+       "USD; convenience fee not posted in FI-CA (DOC-NSV-01 6.3) [confirm]",
+       "M"
+      ],
+      [
+       "3",
+       "Payment date, settlement date (processor)",
+       "Value date, posting date (S/4)",
+       "As agreed with Finance [confirm]",
+       "M"
+      ],
+      [
+       "4",
+       "Processor transaction id (processor)",
+       "Payment lot item reference / note to payee (S/4)",
+       "Kept for refunds and reconciliation; idempotency key",
+       "M"
+      ],
+      [
+       "5",
+       "Payment method (card / ACH) (processor)",
+       "Lot type, clearing account (S/4)",
+       "No card data: token or last four digits only, if any [confirm]",
+       "M"
+      ],
+      [
+       "6",
+       "Return / chargeback (processor)",
+       "Returns lot item (S/4)",
+       "Reopens the fee item; E14",
+       "C"
+      ],
+      [
+       "7",
+       "Refund (processor, after AP-NSV-03)",
+       "Refund posting (S/4)",
+       "BPD-05 refund rules (E17)",
+       "C"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "File not received or not posted",
+       "Payment lot missing or in error (AL-NSV-33)",
+       "Accounting and integration support reload the file after the fix; no manual posting of the same payment",
+       "R-NSV-04; R-NSV-12"
+      ],
+      [
+       "Payment to an unknown or wrong CA",
+       "Clarification item (E13)",
+       "Accounting transfers the payment; note on the case",
+       "R-NSV-04"
+      ],
+      [
+       "Duplicate file",
+       "Same file id / transaction ids",
+       "Rejected by the duplicate check of the interface [confirm]",
+       "R-NSV-12"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Payment lot status and clarification work list in S/4 (AL-NSV-33) [confirm transaction, FP05 / FPCPL].",
+      "Integration Suite monitoring of the file flow; RPT-NSV-10."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "Processor -> Integration Suite",
+       "Processor SFTP user or API client",
+       "SSH key or X.509; file encryption [confirm with Finance]",
+       "Write to the inbound folder only"
+      ],
+      [
+       "Integration Suite -> S/4",
+       "S/4 programme technical user [confirm]",
+       "X.509 through the Cloud Connector",
+       "Payment lot creation only"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-45",
+     "caption": "Payment lot from OS-P02 and clarification item - FP05 / FPCPL [confirm] - R-NSV-04",
+     "path": "FP05 / FPCPL [confirm]"
+    },
+    {
+     "t": "h2",
+     "text": "14.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "MP-D05 processor contract; OS-P02 scope includes miscellaneous CAs (OD-NSV-13).",
+      "Fee posted before the payment link (decision 4) so an open item exists."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "14.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Schedule, file format and clearing rules of OS-P02 [confirm with Finance and Avertra].",
+      "Refund path: processor refund through OS-P02 or cheque (BPD-05) [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "15. IF-NSV-11 NSI work order to Cityworks with the case id (#27)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "15.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-11"
+      ],
+      [
+       "Purpose",
+       "Create the Cityworks work order from the released S/4 NSI order, with the ZNSV case id, so Distribution can do the work and D5 can find the case."
+      ],
+      [
+       "FRICE-W ID",
+       "#27 'SAP to CityWorks - NSI Work Order' (S/4 programme interface; dependency)"
+      ],
+      [
+       "Direction",
+       "S/4 -> Cityworks"
+      ],
+      [
+       "Trigger",
+       "NSI order system status Released (step 13, T12). Release after payment is the only trigger (SD Appendix B row 27)."
+      ],
+      [
+       "Frequency / volume",
+       "Scheduled run picks released orders; run frequency [confirm Q16, OD-NSV-20]; up to 20 orders a day, subdivision bulk releases of up to 100 [confirm]."
+      ],
+      [
+       "Message / API",
+       "Re-platformed S/4 programme interface on standard S/4 APIs through Integration Suite (SD Appendix B row 27) [confirm message]."
+      ],
+      [
+       "Middleware",
+       "SAP Integration Suite (S/4 programme flow)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous, scheduled"
+      ],
+      [
+       "Build owner",
+       "S/4 programme"
+      ],
+      [
+       "To-be steps",
+       "T12, T13; G40"
+      ],
+      [
+       "Exceptions",
+       "E8, E9"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-22"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-15, TS-NSV-18; NSV-E2E-01, -15, -18"
+      ],
+      [
+       "Status",
+       "Dependency; request R1 to the S/4 programme"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "New Services needs three things from #27: it sends only released orders, it carries the ZNSV case id and the S/4 order number to a Cityworks field, and it does not create a second WO for the same order. The rest of the mapping is owned by the S/4 programme; the rows below state the New Services needs."
+    },
+    {
+     "t": "h2",
+     "text": "15.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "NSI order number (S/4)",
+       "WO external reference (Cityworks)",
+       "Idempotency key: one WO per order",
+       "M"
+      ],
+      [
+       "2",
+       "Case reference header field (S/4, R1)",
+       "WO custom field 'SAP case id' (Cityworks)",
+       "ZNSV case display id; needed by D5 (IF-NSV-06) [confirm field, IN-06]",
+       "M"
+      ],
+      [
+       "3",
+       "Order type, planning plant 1001, main work center, planner group (S/4)",
+       "WO template / type, crew (Cityworks)",
+       "Mapping by the S/4 programme [confirm ids, OD-NSV-30]",
+       "M"
+      ],
+      [
+       "4",
+       "Functional location (device location), equipment (tap) (S/4)",
+       "WO asset / location (Cityworks)",
+       "From S4-NSV-01",
+       "M"
+      ],
+      [
+       "5",
+       "Operations: one per installation type, long text (S/4)",
+       "WO tasks (Cityworks)",
+       "[confirm mapping]",
+       "M"
+      ],
+      [
+       "6",
+       "Partners NewService Applicant, NewService Customer; enhancement tab CA, Requested By, Requested Phone (S/4)",
+       "WO contacts (Cityworks)",
+       "Only what Distribution needs [confirm]",
+       "O"
+      ],
+      [
+       "7",
+       "Object (installation) address; jurisdiction (S/4)",
+       "WO address (Cityworks)",
+       "Checked before release (SOP p.54-55)",
+       "M"
+      ],
+      [
+       "8",
+       "Basic start / finish (S/4)",
+       "WO planned dates (Cityworks)",
+       "[confirm]",
+       "O"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "WO not created",
+       "Integration alert; no WO number on the case after the cycle (AL-NSV-22, E9)",
+       "S/4 programme support reprocesses; case stays CON",
+       "R-NSV-12; S/4 programme support"
+      ],
+      [
+       "Order sent before payment",
+       "Released without Paid (AL-NSV-25, E8)",
+       "Distribution holds the WO; AP-NSV-02 (T25)",
+       "R-NSV-05"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S/4 programme monitoring of #27 with alert AL-NSV-22; Integration Suite monitoring (SD 8.6).",
+      "RPT-NSV-11 NSI orders by status."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "S/4 -> Integration Suite -> Cityworks",
+       "S/4 programme technical users [confirm]",
+       "X.509 (SD 8.1)",
+       "Owned by the S/4 programme"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S4-NSV-01 writes the case id on the order (R1) and leaves it unreleased (R2).",
+      "Cityworks has a field for the SAP case id [confirm]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "15.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Run frequency; can the release trigger #27 at once (Q16, OD-NSV-20) [confirm].",
+      "ADJ adjustment order path through #27 [confirm 10.10]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "16. IF-NSV-12 Cityworks closure to S/4: device installation, reading and tap data (#18)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "16.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-12"
+      ],
+      [
+       "Purpose",
+       "Post the field result of the NSI work order in S/4 at Cityworks closure: device installation, installation reading and tap data, and complete the NSI order, so the move-in can start and SC-I11 can fire."
+      ],
+      [
+       "FRICE-W ID",
+       "#18 'CityWorks to SAP - Repair/NSI Work Order Detail Update' (S/4 programme interface; dependency)"
+      ],
+      [
+       "Direction",
+       "Cityworks -> S/4"
+      ],
+      [
+       "Trigger",
+       "Distribution closes the Cityworks WO (T15)."
+      ],
+      [
+       "Frequency / volume",
+       "Per WO closure; up to 20 a day (4.7) [confirm]. No fixed 15-minute wait: monitoring replaces it (NSI-M O11)."
+      ],
+      [
+       "Message / API",
+       "Re-platformed S/4 programme interface on standard S/4 APIs through Integration Suite (SD Appendix B row 18) [confirm message]."
+      ],
+      [
+       "Middleware",
+       "SAP Integration Suite (S/4 programme flow)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous"
+      ],
+      [
+       "Build owner",
+       "S/4 programme"
+      ],
+      [
+       "To-be steps",
+       "T15, T16; 4.3.7 units 10-30"
+      ],
+      [
+       "Exceptions",
+       "E10"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-22"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-17, TS-NSV-18; NSV-E2E-01, -17, -18"
+      ],
+      [
+       "Status",
+       "Dependency"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "New Services needs the device installed in the water installation with the installation reading, the tap data on the tap equipment, and the order technically completed [confirm who sets TECO, OD-NSV-30]. The device installation raises 'Utilities Installation - DeviceInstalled' (EV p.7), used by SC-I11 (IF-NSV-07)."
+    },
+    {
+     "t": "h2",
+     "text": "16.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "WO external reference = NSI order number (Cityworks)",
+       "NSI order (S/4)",
+       "Key back to the order",
+       "M"
+      ],
+      [
+       "2",
+       "Meter serial number, material (Cityworks; pick ticket)",
+       "Device installation in the installation / device location (S/4)",
+       "IS-U device installation with the standard function so the event is raised [confirm]",
+       "M"
+      ],
+      [
+       "3",
+       "Installation date (Cityworks)",
+       "Installation date / validity start (S/4)",
+       "Becomes ValidityStartDate of the event",
+       "M"
+      ],
+      [
+       "4",
+       "Installation reading (Cityworks)",
+       "Installation meter reading (S/4)",
+       "Implausible read -> F2185 (FU p.4-6)",
+       "M"
+      ],
+      [
+       "5",
+       "Tap size, material, location data (Cityworks)",
+       "Tap equipment (S/4)",
+       "[confirm fields]",
+       "M"
+      ],
+      [
+       "6",
+       "WO closed (Cityworks)",
+       "Order technically completed (S/4)",
+       "[confirm #18 or technician, OD-NSV-30]",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Installation not posted",
+       "Integration alert (AL-NSV-22); no DeviceInstalled event (E10)",
+       "Distribution checks EC20 / IE03 and corrects with the back office; then stage INS",
+       "Distribution; R-NSV-12"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S/4 programme monitoring of #18 with alert AL-NSV-22.",
+      "RPT-NSV-12, RPT-NSV-18 (S4-NSV-03)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "Cityworks -> Integration Suite -> S/4",
+       "S/4 programme technical users [confirm]",
+       "X.509 (SD 8.1)",
+       "Owned by the S/4 programme"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "#27 sent the order number to Cityworks.",
+      "Device and material master data in S/4 for the meters in Cityworks."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "16.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Nature and to-be of the as-is automatic move-in work item at closure [confirm].",
+      "Which tap fields Cityworks returns [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "17. IF-NSV-13 MiPortal request to case and status (G15)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "17.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-13"
+      ],
+      [
+       "Purpose",
+       "Let a contractor or developer submit a New Services request with documents in MiPortal, create one ZNSV case from it, and let the portal show the case status, so the requestor no longer calls for status."
+      ],
+      [
+       "FRICE-W ID",
+       "G15 (portal request to case and status; required for MiPortal, SOW change MP-D04)"
+      ],
+      [
+       "Direction",
+       "MiPortal <-> SCv2 (create in; status read by the portal)"
+      ],
+      [
+       "Trigger",
+       "Requestor submits a New Services form in MiPortal (create). Portal user opens the request (status GET)."
+      ],
+      [
+       "Frequency / volume",
+       "Share of the 20 requests a day (4.7) that come through the portal [confirm]; status reads per portal view."
+      ],
+      [
+       "Message / API",
+       "MiPortal REST -> API Management -> Cloud Integration -> SCv2 case and attachment public APIs [names to verify, SD 8.4]; status pulled by the portal (GET); no event push at go-live (IN-14)."
+      ],
+      [
+       "Middleware",
+       "SAP Integration Suite (API Management + Cloud Integration)"
+      ],
+      [
+       "Pattern",
+       "Synchronous create (portal gets the case id); status by pull"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (iFlow); Avertra (portal forms)"
+      ],
+      [
+       "To-be steps",
+       "T01; status at every stage"
+      ],
+      [
+       "Exceptions",
+       "E16"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-32"
+      ],
+      [
+       "Tests",
+       "TS-NSV-02, TS-NSV-30; NSV-E2E-02"
+      ],
+      [
+       "Status",
+       "In design; waits for the SOW change; NSI field list to add to the G15 specification"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "This specification adds the New Services field list to the generic G15 specification. A portal request creates a ZNSV case in the Engineering / New Service queue with the documents attached. DET-NSV-02 sets stage RCV. The technician triages as for an e-mail request (T02). The portal reads the stage and shows a customer status text (Appendix B.3)."
+    },
+    {
+     "t": "h2",
+     "text": "17.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "MiPortal request id (MiPortal)",
+       "Case external reference (SCv2) [confirm field, OD-NSV-35 of DOC-NSV-20]",
+       "Idempotency key: second create with the same id returns the existing case (E16) [confirm field of the G15 spec]",
+       "M"
+      ],
+      [
+       "2",
+       "Form type NSI / SDF / ADJ / DEMO / FLOWTEST / SPDE (MiPortal)",
+       "Case type ZNSV; category MF_NSV_NSI, _SDF, _ADJ, _DEMO, _FLOWTEST, _SPDE (SCv2)",
+       "Value mapping Appendix B.2; unknown form -> MF_NSV_OTH",
+       "M"
+      ],
+      [
+       "3",
+       "Portal user BP / CA (MiPortal, bound to the signed-in user)",
+       "Case account (SCv2)",
+       "If the BP is known in SCv2; else the G15 default account and triage at T02 [confirm]",
+       "M"
+      ],
+      [
+       "4",
+       "Service address or lot, subdivision (MiPortal)",
+       "Case subject 'New service - <address or lot>'; field 'Lot / subdivision' (SCv2)",
+       "Subject max length [confirm]; test value '100 Test Avenue'",
+       "M"
+      ],
+      [
+       "5",
+       "Jurisdiction (MiPortal)",
+       "Case field 'Jurisdiction' (SCv2)",
+       "Value mapping to the NNWW list",
+       "M"
+      ],
+      [
+       "6",
+       "Meter size requested (MiPortal)",
+       "Case field 'Meter size requested' (SCv2)",
+       "Code list 5.9 [confirm list]",
+       "C"
+      ],
+      [
+       "7",
+       "Request purpose (MiPortal)",
+       "Case field 'Request purpose' (SCv2)",
+       "INFO, IRR, REL, ADJ, REPL",
+       "C"
+      ],
+      [
+       "8",
+       "End Customer name and contact (MiPortal)",
+       "Case description / note (SCv2)",
+       "Party Z05 is set at triage, not by G15 [propose]",
+       "O"
+      ],
+      [
+       "9",
+       "Request text (MiPortal)",
+       "Case description (SCv2)",
+       "Plain text",
+       "O"
+      ],
+      [
+       "10",
+       "Documents: request form, site plan, signed fee sheet (MiPortal)",
+       "Case attachments with types ZNRQ, ZPLN, ZFEE (SCv2)",
+       "Attachment API; size within the 200 MB limit (SG p.260)",
+       "C"
+      ],
+      [
+       "11",
+       "Case display id, stage (SCv2)",
+       "Portal request status (MiPortal, GET)",
+       "Stage -> portal status text, Appendix B.3 [confirm which stages are shown, BPD-10 10.24]",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Case or attachment call fails",
+       "Integration alert AL-NSV-32 (E16)",
+       "Reprocess with the same MiPortal request id; no duplicate case; portal shows 'pending'",
+       "R-NSV-12; Avertra"
+      ],
+      [
+       "Duplicate submit",
+       "Idempotency key",
+       "Return the existing case id",
+       "Automatic"
+      ],
+      [
+       "Unknown jurisdiction or form value",
+       "Value mapping Raise Error (SG p.303)",
+       "Business error; fix the mapping; reprocess",
+       "R-NSV-12"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "API Management analytics and Integration Suite monitoring; AL-NSV-32.",
+      "SCv2 Message Monitoring."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "MiPortal -> API Management",
+       "G15 OAuth client (own client, least privilege) (SD 8.1, 8.6)",
+       "OAuth 2.0 client credentials",
+       "Create ZNSV case, add attachment, read status of own requests only; user-to-BP binding checked on every call [confirm with SAP]"
+      ],
+      [
+       "Cloud Integration -> SCv2 case API",
+       "R-NSV-14 technical user (Integration Suite case API)",
+       "Credential on the SCv2 communication system; token then bearer for repeated calls (SG p.300; SG2026 p.259) [confirm method, OD-NSV-41]",
+       "Business role with caseService, read and update of ZNSV cases only [propose]; no delete"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SOW change (MP-D04); G15 base flow and MiPortal API contract with Avertra.",
+      "NSI request form fields agreed (BPD-10 10.24)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "17.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Is MiPortal intake for New Services in go-live scope and for which forms [confirm, BPD-10 10.24].",
+      "Can a portal user upload the signed fee sheet to the request [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "18. IF-NSV-14 E-mail intake: New Services and demolition mailboxes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "18.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-14"
+      ],
+      [
+       "Purpose",
+       "Turn every e-mail to the New Services mailbox and to the demolition mailbox into a ZNSV case (or into the existing case for a reply), with the attachments."
+      ],
+      [
+       "FRICE-W ID",
+       "CFG-NSV-07 (configuration)"
+      ],
+      [
+       "Direction",
+       "Mailbox -> SCv2"
+      ],
+      [
+       "Trigger",
+       "E-mail arrives in the shared mailbox; reply to a case e-mail (T05, T26)."
+      ],
+      [
+       "Frequency / volume",
+       "Continuous; up to 20 new requests a day plus replies (4.7) [confirm]. Target under 5 minutes from receipt to case (DOC-NSV-01 4.4)."
+      ],
+      [
+       "Message / API",
+       "SCv2 inbound e-mail channel with object Case, case type ZNSV and a default account (SG p.87-88); Microsoft 365 shared mailbox (SD 8.4); IMAP with OAuth2 or certificate (SG2026 p.789) [confirm the delivery method of the NNWW tenant]."
+      ],
+      [
+       "Middleware",
+       "None (SCv2 standard)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous"
+      ],
+      [
+       "Build owner",
+       "SCv2 project; City IT (mailbox, Azure app registration)"
+      ],
+      [
+       "To-be steps",
+       "T01, T05, T26; 4.3.3 unit 10"
+      ],
+      [
+       "Exceptions",
+       "E12"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-01, AL-NSV-02"
+      ],
+      [
+       "Tests",
+       "TS-NSV-01, TS-NSV-13, TS-NSV-25; NSV-E2E-01, -13"
+      ],
+      [
+       "Status",
+       "To build (CFG-NSV-07)"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "18.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "Two channels of the 20 per tenant (SG p.87). Unknown senders get the channel default account; AF-NSV-01 then does not send the acknowledgement and the technician sends it at T02. Default category per channel is [confirm, OD-NSV-04]."
+    },
+    {
+     "t": "h2",
+     "text": "18.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "To address (mailbox)",
+       "Case type ZNSV; default category (SCv2)",
+       "New Services mailbox -> MF_NSV_NSI [confirm]; demolition mailbox -> MF_NSV_DEMO [confirm] (OD-NSV-04); else set at triage",
+       "M"
+      ],
+      [
+       "2",
+       "From address",
+       "Case account (SCv2)",
+       "Matched account or contact; else the channel default account (SG p.87)",
+       "M"
+      ],
+      [
+       "3",
+       "Subject",
+       "Case subject",
+       "As received",
+       "M"
+      ],
+      [
+       "4",
+       "Body",
+       "E-mail on the case timeline",
+       "As received",
+       "M"
+      ],
+      [
+       "5",
+       "Attachments",
+       "Case attachments",
+       "Request form, signed fee sheet, demolition application; type set by the technician (ZNRQ, ZFEE, ZDMO) [confirm default type]",
+       "C"
+      ],
+      [
+       "6",
+       "Reply with case reference",
+       "Same case",
+       "Reply attaches to the case (T05)",
+       "M"
+      ],
+      [
+       "7",
+       "- (rule on create)",
+       "Case field 'New service stage' = RCV; status 01 (SCv2)",
+       "DET-NSV-02 Pre Hook when the stage is empty (DOC-NSV-01 5.3)",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "18.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "E-mail not turned into a case",
+       "Email Monitor (SG p.95-96)",
+       "Create the case by hand; check the channel",
+       "R-NSV-11"
+      ],
+      [
+       "Mailbox authentication fails",
+       "Channel error",
+       "Renew the certificate or secret; OAuth2 channel cannot be changed in place, create a new channel (SG2026 p.789)",
+       "R-NSV-11; City IT"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "18.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "SCv2 Email Monitor (SG p.95-96); RPT-NSV-01 open ZNSV cases by stage and category (compare with the mailbox count)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "18.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "Microsoft 365 -> SCv2",
+       "Azure app registration for the shared mailbox",
+       "OAuth2 with certificate, permission IMAP.AccessAsApp (SG2026 p.789) [confirm method]",
+       "Access to the two shared mailboxes only"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-15",
+     "caption": "Inbound e-mail channel for the New Services mailbox (case type ZNSV) - Channels - R-NSV-11",
+     "path": "User Menu > System Settings > All Settings > Emails > Channels (SG2026 p.754)"
+    },
+    {
+     "t": "h2",
+     "text": "18.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Mailboxes and Azure admin consent by City IT.",
+      "ZNSV case type active; channel created after activation (DOC-NSV-01 5.13 row 12)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "18.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Default category per channel (OD-NSV-04) [confirm].",
+      "Which default account for unknown senders [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "19. IF-NSV-15 Address validation with SAP DQM (G10)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "19.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-15"
+      ],
+      [
+       "Purpose",
+       "Check and correct the address of the applicant, the End Customer and the mailing address while the user types, so BPs and contract accounts carry valid addresses."
+      ],
+      [
+       "FRICE-W ID",
+       "G10 (SAP standard DQM integration, option B, required)"
+      ],
+      [
+       "Direction",
+       "SCv2 -> DQM (request / response)"
+      ],
+      [
+       "Trigger",
+       "'Validate Address', type-ahead on the address, or move-in step 3 'Next' (SD 8.3)."
+      ],
+      [
+       "Frequency / volume",
+       "Per address entry; a few calls per case; up to 60 a day (4.7) [confirm]."
+      ],
+      [
+       "Message / API",
+       "SAP standard Cloud Integration flow 'Cleanse Address in SAP DQM' (SD 8.3) [confirm package version]."
+      ],
+      [
+       "Middleware",
+       "Cloud Integration"
+      ],
+      [
+       "Pattern",
+       "Synchronous"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (BPD-01)"
+      ],
+      [
+       "To-be steps",
+       "T02, T06, T19"
+      ],
+      [
+       "Exceptions",
+       "E5 (prevents duplicates)"
+      ],
+      [
+       "Alerts",
+       "-"
+      ],
+      [
+       "Tests",
+       "TS-NSV-24; NSV-E2E-01"
+      ],
+      [
+       "Status",
+       "Required; DQM in scope"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "DQM checks person and organisation addresses. It does not check connection-object addresses (BPD-10). A new-construction address that DQM does not know follows the BPD-01 DQM exception rule: lot-based premise, address added later (4.3.5)."
+    },
+    {
+     "t": "h2",
+     "text": "19.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Street, house number, city, region, postal code, country (SCv2 address)",
+       "DQM address input",
+       "As typed",
+       "M"
+      ],
+      [
+       "2",
+       "Cleansed address, ZIP+4 (DQM)",
+       "SCv2 address fields",
+       "User accepts the suggestion",
+       "M"
+      ],
+      [
+       "3",
+       "Match status / code (DQM)",
+       "Message to the user",
+       "Not found: BPD-01 exception rule",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "DQM not reachable",
+       "Error message",
+       "Follow the BPD-01 rule for saving without validation [confirm]",
+       "R-NSV-01; R-NSV-12"
+      ],
+      [
+       "Address not found (new construction)",
+       "DQM result",
+       "BPD-01 DQM exception rule",
+       "R-NSV-01"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Integration Suite monitoring of the DQM flow."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "SCv2 -> Cloud Integration -> DQM",
+       "Integration technical user [confirm]",
+       "Credential of the DQM service on BTP [confirm]",
+       "Address cleanse only"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "DQM licence and the City privacy approval (DEV).",
+      "BPD-01 exception rule."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "19.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Package version and fields returned (for example ZIP+4) [confirm]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "20. IF-NSV-16 GIS NSI updates (#29)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "20.1 Summary"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Interface ID",
+       "IF-NSV-16"
+      ],
+      [
+       "Purpose",
+       "Send the new service data created in S/4 to GIS. No change for New Services; listed so the dependency is visible."
+      ],
+      [
+       "FRICE-W ID",
+       "#29 'SAP to GIS NSI updates' (S/4 programme interface; no change)"
+      ],
+      [
+       "Direction",
+       "S/4 -> GIS"
+      ],
+      [
+       "Trigger",
+       "As today: new or changed NSI technical objects [confirm]."
+      ],
+      [
+       "Frequency / volume",
+       "As today [confirm]."
+      ],
+      [
+       "Message / API",
+       "Re-platformed S/4 programme interface (SD Appendix B row 29) [confirm message]."
+      ],
+      [
+       "Middleware",
+       "SAP Integration Suite (S/4 programme flow)"
+      ],
+      [
+       "Pattern",
+       "Asynchronous"
+      ],
+      [
+       "Build owner",
+       "S/4 programme"
+      ],
+      [
+       "To-be steps",
+       "After T07 and T16"
+      ],
+      [
+       "Exceptions",
+       "-"
+      ],
+      [
+       "Alerts",
+       "S/4 programme monitoring"
+      ],
+      [
+       "Tests",
+       "None in the New Services pack (S/4 programme test)"
+      ],
+      [
+       "Status",
+       "Dependency; no change"
+      ]
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.2 Process context"
+    },
+    {
+     "t": "p",
+     "text": "GIS is used in research (T03, MSH-NSV-06) and receives the NSI updates from S/4. New Services needs only that the new premise, connection object, device location and tap reach GIS after the New Service run and after #18."
+    },
+    {
+     "t": "h2",
+     "text": "20.3 Field mapping"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Source field (system)",
+      "Target field (system)",
+      "Rule / transformation",
+      "M/O"
+     ],
+     "rows": [
+      [
+       "1",
+       "Connection object, premise, device location ids and address (S/4)",
+       "GIS service features",
+       "Owned by the S/4 programme [confirm]",
+       "M"
+      ],
+      [
+       "2",
+       "Tap equipment and size (S/4)",
+       "GIS tap / service line",
+       "Owned by the S/4 programme [confirm]",
+       "M"
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.8,
+      1.8,
+      2.55,
+      0.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.4 Error handling and retry"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Update not in GIS",
+       "S/4 programme monitoring",
+       "S/4 programme reprocesses",
+       "S/4 programme support"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.5 Monitoring"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S/4 programme monitoring."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.6 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "rows": [
+      [
+       "S/4 -> Integration Suite -> GIS",
+       "S/4 programme technical users [confirm]",
+       "As the S/4 programme design",
+       "Owned by the S/4 programme"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.7 Dependencies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "S4-NSV-01 and #18 post with standard functions."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.8 Open points"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "None for New Services; confirm 'no change' with the S/4 programme."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "21. Alerts, monitoring and support matrix",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Who reacts to which integration alert. Alert IDs are from DOC-NSV-01 5.7. Hypercare uses the same list (DOC-NSV-14)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Alert",
+      "Interfaces",
+      "Raised by",
+      "First reaction",
+      "Escalation",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "AL-NSV-22",
+       "IF-NSV-06 (D5), IF-NSV-11 (#27), IF-NSV-12 (#18)",
+       "Integration Suite monitoring; S/4 programme monitoring",
+       "R-NSV-12 checks the message, fixes, reprocesses",
+       "S/4 programme support; Cityworks owner",
+       "E9, E10; T27"
+      ],
+      [
+       "AL-NSV-29",
+       "IF-NSV-01, -02, -03",
+       "SCv2 Message Monitoring; error queue daily",
+       "R-NSV-12 Retry after the data fix",
+       "R-NSV-01 for data; BPD-01 owner",
+       "E5; SG p.299"
+      ],
+      [
+       "AL-NSV-30",
+       "IF-NSV-04 (S4-NSV-01 run)",
+       "Run result screen",
+       "R-NSV-01 note on the case; S/4 programme support",
+       "R8 fallback",
+       "N18"
+      ],
+      [
+       "AL-NSV-31",
+       "IF-NSV-07, -08, -09",
+       "Integration Suite; SCv2 Event Monitoring",
+       "R-NSV-12 Resend (SG p.300)",
+       "SCv2 lead",
+       "E10, E11"
+      ],
+      [
+       "AL-NSV-32",
+       "IF-NSV-13 (G15)",
+       "Integration Suite / API Management",
+       "R-NSV-12 reprocess with the request id",
+       "Avertra",
+       "E16"
+      ],
+      [
+       "AL-NSV-33",
+       "IF-NSV-10 (OS-P02)",
+       "Payment lot status; integration monitoring",
+       "R-NSV-04 and R-NSV-12",
+       "Finance; Avertra",
+       "E13"
+      ],
+      [
+       "AL-NSV-34",
+       "Autoflows after API updates (AF-NSV-02, -04)",
+       "Rule Logs",
+       "R-NSV-11 retries the action (SG2026 p.734-735)",
+       "SCv2 lead",
+       "E12"
+      ],
+      [
+       "AL-NSV-23",
+       "IF-NSV-05 (move-in)",
+       "BPEM case (F7255 / F7256)",
+       "R-NSV-01, R-NSV-09",
+       "Billing back office",
+       "E6"
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.45,
+      1.4,
+      1.45,
+      1.05,
+      0.85
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "21.1 Daily checks in hypercare [propose]"
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "08:00: SCv2 Message Monitoring and Event Monitoring filtered on status Error (SG p.299-300).",
+      "08:00: Integration Suite message monitor for NNWW_NSV_* iFlows and the S/4 programme flows #27, #18.",
+      "08:30: ZNSV cases at stage CON without 'Cityworks work order' after the #27 cycle (D5 or #27 failure).",
+      "09:00: S4-NSV-03 closed orders against cases at stage CON (E11) until D5 or SC-I11 is stable; then weekly (T30, RPT-NSV-18).",
+      "Weekly: Rule Logs of AF-NSV-02 and AF-NSV-04 for runs after API updates (OD-NSV-08)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "22. Test coverage",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Integration tests of each interface. Scripts are in DOC-NSV-03; scenario IDs from DOC-NSV-01 section 9 and Appendix D.4."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "IF ID",
+      "Positive test",
+      "Negative / error test",
+      "Key check"
+     ],
+     "rows": [
+      [
+       "IF-NSV-01",
+       "TS-NSV-01 (NSV-E2E-01)",
+       "TS-NSV-24, TS-NSV-33",
+       "No second BP after a failed replication"
+      ],
+      [
+       "IF-NSV-02",
+       "TS-NSV-01",
+       "TS-NSV-33",
+       "CA visible in SCv2; CAA1 tab opens with the BP"
+      ],
+      [
+       "IF-NSV-03",
+       "TS-NSV-15 (NSV-E2E-15)",
+       "TS-NSV-33",
+       "Changed lot number replicates"
+      ],
+      [
+       "IF-NSV-04",
+       "TS-NSV-01, -11, -15",
+       "TS-NSV-10, TS-NSV-32",
+       "Order unreleased with case id; release only at PAD"
+      ],
+      [
+       "IF-NSV-05",
+       "TS-NSV-11 to -14, TS-NSV-01 (move-in)",
+       "TS-NSV-19, TS-NSV-34",
+       "No double posting; BPEM on move-in error"
+      ],
+      [
+       "IF-NSV-06",
+       "TS-NSV-01",
+       "TS-NSV-16, TS-NSV-18",
+       "WO number and INS set; AF-NSV-04 fires after API update"
+      ],
+      [
+       "IF-NSV-07",
+       "TS-NSV-17 (NSV-E2E-17)",
+       "TS-NSV-29",
+       "Right case found by installation; no stage move back"
+      ],
+      [
+       "IF-NSV-08",
+       "TS-NSV-01 (if SC-I10 built)",
+       "TS-NSV-28",
+       "No PAD on partial payment"
+      ],
+      [
+       "IF-NSV-09",
+       "TS-NSV-01 (if built)",
+       "TS-NSV-29",
+       "Timeline entries on the account"
+      ],
+      [
+       "IF-NSV-10",
+       "TS-NSV-01",
+       "TS-NSV-22, TS-NSV-28, TS-NSV-31",
+       "Fee item cleared; clarification on wrong CA"
+      ],
+      [
+       "IF-NSV-11",
+       "TS-NSV-01, TS-NSV-15",
+       "TS-NSV-18",
+       "One WO per order with the case id"
+      ],
+      [
+       "IF-NSV-12",
+       "TS-NSV-01, TS-NSV-17",
+       "TS-NSV-18",
+       "Device, reading and tap posted; event raised"
+      ],
+      [
+       "IF-NSV-13",
+       "TS-NSV-02 (NSV-E2E-02)",
+       "TS-NSV-30",
+       "One case per portal request id; status shown"
+      ],
+      [
+       "IF-NSV-14",
+       "TS-NSV-01, TS-NSV-13",
+       "TS-NSV-25",
+       "Case under 5 minutes; unknown sender handled"
+      ],
+      [
+       "IF-NSV-15",
+       "TS-NSV-01",
+       "TS-NSV-24",
+       "Address cleansed; exception rule for new construction"
+      ],
+      [
+       "IF-NSV-16",
+       "S/4 programme test",
+       "S/4 programme test",
+       "No change"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.9,
+      1.8,
+      2.45
+     ]
+    }
+   ]
+  },
+  {
+   "h": "23. Open points and new IDs",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "23.1 New IDs proposed in this document"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Meaning",
+      "Why"
+     ],
+     "rows": [
+      [
+       "OD-NSV-40 [propose]",
+       "Event Mesh capability under the BTP Enterprise Agreement; else S/4 outbound messages to Cloud Integration for SC-I10, SC-I11 and D4",
+       "SD v2.4 8.1 says Event Mesh is not confirmed; DOC-NSV-01 uses the Event Mesh path (SG p.107-113). Numbers OD-NSV-31 to -39 are already proposed by other pack documents (Data Migration, Data Model, Security Roles), so this document takes the next free numbers"
+      ],
+      [
+       "OD-NSV-41 [propose]",
+       "SCv2 case API name and version; query by display id and by extension field; write of extension fields and status by API; authentication method of R-NSV-14",
+       "DOC-NSV-01 6.8 marks the case API [confirm]; D5, SC-I10, SC-I11 and G15 depend on it"
+      ],
+      [
+       "OD-NSV-42 [propose]",
+       "Cityworks outbound call for D5: format, endpoint (API Management or Cloud Integration), authentication, events Created and Closed",
+       "D5 needs a Cityworks build or configuration not described in the material held"
+      ],
+      [
+       "iFlow names NNWW_NSV_* [propose]",
+       "Naming pattern of section 4.2",
+       "Consistent monitoring filters"
+      ]
+     ],
+     "widths": [
+      1.6,
+      3.1,
+      2.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "23.2 Open points by owner"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Open point",
+      "Owner",
+      "Interfaces",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Event Mesh licence or direct S/4 outbound for events",
+       "SCv2 lead; BTP owner",
+       "IF-NSV-07, -08, -09",
+       "OD-NSV-40 [propose]"
+      ],
+      [
+       "2",
+       "Case API: path, version, extension-field query and write, status write, ETag handling",
+       "SCv2 lead",
+       "IF-NSV-06, -07, -08, -13",
+       "OD-NSV-41 [propose]"
+      ],
+      [
+       "3",
+       "Autoflow fires on API update with 'Enable for Bulk Operations'",
+       "SCv2 lead (tenant test)",
+       "IF-NSV-06, -07, -08",
+       "OD-NSV-08; SG2026 p.726"
+      ],
+      [
+       "4",
+       "D5 agreed; Cityworks call format and authentication",
+       "Steering; Cityworks owner",
+       "IF-NSV-06",
+       "OD-NSV-17; OD-NSV-42 [propose]"
+      ],
+      [
+       "5",
+       "SC-I10 and SC-I11 wanted; own flow or D4 event; SC-I10 trigger option A or B",
+       "Steering; S/4 programme",
+       "IF-NSV-07, -08",
+       "OD-NSV-17"
+      ],
+      [
+       "6",
+       "Case id field on the NSI order and in #27; Cityworks field for it",
+       "S/4 programme; Cityworks owner",
+       "IF-NSV-04, -06, -11",
+       "R1; IN-06; OD-NSV-10"
+      ],
+      [
+       "7",
+       "#27 run frequency; release triggers #27 at once",
+       "S/4 programme",
+       "IF-NSV-11",
+       "OD-NSV-20"
+      ],
+      [
+       "8",
+       "Who sets TECO; tap fields returned by #18",
+       "S/4 programme",
+       "IF-NSV-12",
+       "OD-NSV-30"
+      ],
+      [
+       "9",
+       "OS-P02 covers miscellaneous CAs; file format, schedule, refunds",
+       "Finance; Avertra",
+       "IF-NSV-10",
+       "OD-NSV-13"
+      ],
+      [
+       "10",
+       "G15 NSI field list and go-live scope; portal status texts",
+       "New Services; Avertra",
+       "IF-NSV-13",
+       "BPD-10 10.24"
+      ],
+      [
+       "11",
+       "Default category per e-mail channel; default account",
+       "SCv2 lead",
+       "IF-NSV-14",
+       "OD-NSV-04"
+      ],
+      [
+       "12",
+       "Manual Posting for Z_NEW_SERVICE; fee transaction ids; CA category",
+       "FI-CA workstream",
+       "IF-NSV-02, -05",
+       "OD-NSV-11, OD-NSV-14"
+      ],
+      [
+       "13",
+       "Tile start parameters of S4-NSV-01; Fiori apps for IW32 / IW38",
+       "S/4 programme",
+       "IF-NSV-04",
+       "Q11 / 10.31; OD-NSV-22"
+      ],
+      [
+       "14",
+       "Volumes (4.7) and the share of the SCv2 daily API limit",
+       "New Services Supervisor; SCv2 lead",
+       "All",
+       "SG2026 p.947"
+      ],
+      [
+       "15",
+       "Premise message field list against the SAP integration guide",
+       "SCv2 lead",
+       "IF-NSV-03",
+       "SD 8.2"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.0,
+      1.3,
+      1.2,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. References",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Key",
+      "Document",
+      "Version / date",
+      "Pages used"
+     ],
+     "rows": [
+      [
+       "SG",
+       "Solution Guide for SAP Service Cloud Version 2 (SAP, PUBLIC)",
+       "2023-05-05",
+       "p.87-88, 95-96, 106-114, 157, 165, 185-188, 199, 260, 298-303"
+      ],
+      [
+       "SG2026",
+       "Solution Guide for SAP Service Cloud Version 2 (SAP, PUBLIC)",
+       "2026-11-25",
+       "p.123, 127, 202, 216-217, 224, 245, 259, 285, 377-379, 726, 733-735, 754, 787-789, 947"
+      ],
+      [
+       "EV",
+       "SAP Help: Business Events for Utilities (SAP)",
+       "S/4HANA 2025 FPS01",
+       "p.2-7"
+      ],
+      [
+       "API",
+       "SAP Help: APIs for Providing Utilities Customer Data to Other Systems (SAP)",
+       "S/4HANA 2025 FPS01",
+       "p.2-5"
+      ],
+      [
+       "FU",
+       "SAP Help: Fiori for SAP Utilities (SAP)",
+       "S/4HANA 2025 FPS01",
+       "p.4-6, 26-27, 36"
+      ],
+      [
+       "DOC-NSV-01",
+       "NNWW SCv2 New Services End-to-End Solution Design",
+       "v1.0, 23 Dec 2026",
+       "Sections 4-11, Appendices B-D"
+      ],
+      [
+       "SD",
+       "NNWW SCv2 Solution Design - Processes, Developments, Integration",
+       "v2.4, 20 Dec 2026",
+       "8.1-8.6; Appendix B rows 18, 27, 29, 42-43"
+      ],
+      [
+       "DEV",
+       "NNWW SCv2 Development Register",
+       "v1.8, 20 Dec 2026",
+       "D1, D4, D5, G10, G15, SC-I10"
+      ],
+      [
+       "NSI-M",
+       "NNWW SCv2 NSI Process Mapping and FRICE-W",
+       "v1.0, 18 Dec 2026",
+       "N10, N19, N24; O09-O12; Q09, Q13, Q16, Q22"
+      ],
+      [
+       "BPD-10",
+       "BPD 10 New Services and Development Requests (NNWW)",
+       "v0.3 / v0.4",
+       "10.2, 10.24"
+      ]
+     ],
+     "widths": [
+      0.9,
+      3.0,
+      1.2,
+      1.9
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Value mappings",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "B.1 Stage and status values written by interfaces"
+    },
+    {
+     "t": "p",
+     "text": "Interfaces write the stage code, not the display value (DOC-NSV-01 5.3). Status codes differ between the shared tenant and NNWW tenants; keep the map in an SCv2 value mapping group (SG p.303) [propose]. The status columns show the status that goes with the stage (DOC-NSV-01 5.3). The technician sets the status; an interface sets it only if OD-NSV-41 allows a status write [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Stage code",
+      "Stage value",
+      "Written by",
+      "Allowed previous stage",
+      "Status design code",
+      "Status shared tenant"
+     ],
+     "rows": [
+      [
+       "PAD",
+       "Paid",
+       "IF-NSV-08 (SC-I10)",
+       "AWP, FAC",
+       "Z1 Pending Back Office",
+       "Y1 [confirm free]"
+      ],
+      [
+       "INS",
+       "Installed - ready for move-in",
+       "IF-NSV-06 (D5), IF-NSV-07 (SC-I11)",
+       "CON",
+       "Z5 Field Work Completed",
+       "Z5"
+      ],
+      [
+       "WCP",
+       "Work completed",
+       "IF-NSV-06 (D5) for ADJ, DEMO",
+       "CON",
+       "Z5 Field Work Completed",
+       "Z5"
+      ],
+      [
+       "- (no change)",
+       "-",
+       "IF-NSV-06 Created event: WO number only",
+       "CON",
+       "Z2 Field Order Created",
+       "Y2 [confirm free]"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.5,
+      1.6,
+      1.0,
+      1.1,
+      0.9
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "B.2 MiPortal form to case category (G15)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "MiPortal form [confirm names]",
+      "Case type",
+      "Category",
+      "Request purpose default"
+     ],
+     "rows": [
+      [
+       "New service installation",
+       "ZNSV",
+       "MF_NSV_NSI",
+       "IRR [confirm]"
+      ],
+      [
+       "Meter set on existing tap (SDF)",
+       "ZNSV",
+       "MF_NSV_SDF",
+       "-"
+      ],
+      [
+       "Service adjustment (under 5 ft)",
+       "ZNSV",
+       "MF_NSV_ADJ",
+       "ADJ"
+      ],
+      [
+       "Demolition disconnect",
+       "ZNSV",
+       "MF_NSV_DEMO",
+       "-"
+      ],
+      [
+       "Hydrant flow test",
+       "ZNSV",
+       "MF_NSV_FLOWTEST",
+       "- [confirm portal form exists]"
+      ],
+      [
+       "2-inch sprinkler with detector check",
+       "ZNSV",
+       "MF_NSV_SPDE",
+       "-"
+      ],
+      [
+       "Other / unknown",
+       "ZNSV",
+       "MF_NSV_OTH",
+       "-"
+      ]
+     ],
+     "widths": [
+      2.4,
+      0.9,
+      1.7,
+      2.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "B.3 Case stage to portal status text (G15 status read) [propose]"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Stage code(s)",
+      "Portal status (DOC-NSV-20)",
+      "Portal status text [propose]",
+      "Shown in MiPortal [confirm, BPD-10 10.24]"
+     ],
+     "rows": [
+      [
+       "RCV, RES",
+       "Received",
+       "Received - under review",
+       "Yes"
+      ],
+      [
+       "FSN, FAC",
+       "Fee",
+       "Fee sheet sent - waiting for your signature / accepted",
+       "Yes"
+      ],
+      [
+       "AWP",
+       "Awaiting payment",
+       "Waiting for payment",
+       "Yes"
+      ],
+      [
+       "PAD, CON",
+       "In progress",
+       "Paid - installation scheduled",
+       "Yes"
+      ],
+      [
+       "INS, WCP",
+       "Installed",
+       "Work completed",
+       "Yes"
+      ],
+      [
+       "DON",
+       "Completed",
+       "Completed - service active",
+       "Yes"
+      ],
+      [
+       "CAN",
+       "Cancelled",
+       "Cancelled",
+       "Yes"
+      ]
+     ],
+     "widths": [
+      1.2,
+      1.4,
+      2.9,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix C. Case fields read or written by interfaces",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Extension fields of DOC-NSV-01 5.9 that interfaces use. Technical names are set when the fields are created and are recorded in DOC-NSV-20 [confirm]. 'Read' = used to find the case or check a rule; 'Write' = updated by the interface."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case field",
+      "Type",
+      "Read by",
+      "Written by",
+      "Filled first by"
+     ],
+     "rows": [
+      [
+       "New service stage",
+       "Code list",
+       "IF-NSV-06, -07, -08, -13 (status)",
+       "IF-NSV-06, -07, -08",
+       "DET-NSV-02 (RCV); technician"
+      ],
+      [
+       "Contract account",
+       "Text",
+       "IF-NSV-05, -08",
+       "-",
+       "Technician at T06 (IF-NSV-02)"
+      ],
+      [
+       "Premise",
+       "Text",
+       "IF-NSV-07 (secondary), -09",
+       "-",
+       "Technician at T07 (IF-NSV-03)"
+      ],
+      [
+       "Installation",
+       "Text",
+       "IF-NSV-07 (primary), -09",
+       "-",
+       "Technician at T07 (R7)"
+      ],
+      [
+       "S/4 order number",
+       "Text",
+       "IF-NSV-06 (check, fallback lookup)",
+       "-",
+       "Technician at T07 (R7)"
+      ],
+      [
+       "S/4 order status",
+       "Text",
+       "-",
+       "IF-NSV-06, IF-NSV-07",
+       "Technician at T07, T12"
+      ],
+      [
+       "Cityworks work order",
+       "Text",
+       "-",
+       "IF-NSV-06",
+       "D5 or technician (step 16)"
+      ],
+      [
+       "Installation date",
+       "Date",
+       "IF-NSV-05 (move-in date)",
+       "IF-NSV-06, IF-NSV-07",
+       "D5 / SC-I11 or technician"
+      ],
+      [
+       "Meter / device number",
+       "Text",
+       "-",
+       "IF-NSV-07; IF-NSV-06 if Cityworks sends it",
+       "SC-I11 or technician"
+      ],
+      [
+       "FI-CA fee document",
+       "Text",
+       "IF-NSV-08",
+       "-",
+       "Technician at T07 (IF-NSV-04, -05)"
+      ],
+      [
+       "Fee amount",
+       "Amount",
+       "IF-NSV-05 (check)",
+       "-",
+       "Technician"
+      ],
+      [
+       "Jurisdiction, Meter size requested, Request purpose, Lot / subdivision",
+       "Code list / text",
+       "IF-NSV-04",
+       "IF-NSV-13 (create)",
+       "G15 or technician at T02"
+      ],
+      [
+       "Move-in date",
+       "Date",
+       "-",
+       "-",
+       "Technician after IF-NSV-05"
+      ]
+     ],
+     "widths": [
+      1.9,
+      0.9,
+      1.5,
+      1.3,
+      1.4
+     ]
+    }
+   ]
+  }
+ ]
+}

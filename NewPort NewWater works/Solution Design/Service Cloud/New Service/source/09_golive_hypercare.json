@@ -1,0 +1,2360 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.0.docx",
+ "title": "New Services - Go-Live and Hypercare Plan",
+ "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - support from go-live to steady state (DOC-NSV-14)",
+ "header": "NNWW  |  SCv2 New Services GoLive and Hypercare Plan",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "This plan sets out how the New Services process on case type ZNSV is supported after go-live. It says who supports, in which hours, and how issues are rated and escalated. It also says what is checked every morning and where, which known issues have workarounds, when hypercare ends and how support moves to steady state.",
+  "Based on the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01). Marks: **[propose]** = proposal; **[confirm]** = to be confirmed with NNWW, the S/4 programme or in the tenant. Roles only; no personal names. Screenshots are added after the production configuration."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version: readiness and Day 0 smoke tests, support model and hours, severity and escalation, 20 daily checks with where to look, 25 known issues, exit criteria, 16 measures, handover to steady state, issue log and daily check sheet."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this plan",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This plan says how New Services is supported from the go-live of case type ZNSV in SAP Service Cloud Version 2 (SCv2) until the process runs in steady state. It covers the support model, support hours, severity levels, the daily checks, known issues with workarounds, the hypercare length and exit criteria, the measures to track and the handover to steady-state support."
+    },
+    {
+     "t": "p",
+     "text": "It uses the IDs of the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01): to-be steps T01-T30, exceptions E1-E17, autoflows AF-NSV, approvals AP-NSV, alerts AL-NSV, interfaces IF-NSV, reports RPT-NSV, roles R-NSV, open decisions OD-NSV and screenshots SS-NSV. New IDs of this plan are marked [propose]: hypercare checks HC-NSV-nn, known issues KI-NSV-nn, hypercare measures HM-NSV-nn and screenshot SS-NSV-83."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Scope"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "In scope",
+      "Not in scope"
+     ],
+     "rows": [
+      [
+       "ZNSV cases of all variants: MF_NSV_NSI, MF_NSV_SDF, MF_NSV_ADJ, MF_NSV_DEMO, MF_NSV_FLOWTEST, MF_NSV_SPDE (SOP A-I)",
+       "MF_NSV_HYDRANT hydrant meter rental (BPD-06)"
+      ],
+      [
+       "SCv2 configuration of CFG-NSV-01 to -10: case type, statuses and stages, catalog, extension fields, AF-NSV rules, AP-NSV processes, e-mail channels and templates, service level, mashups, roles",
+       "Code changes in S4-NSV-01 to -04 and in #27, #18, #22, #29 (S/4 programme; this plan only routes incidents to it)"
+      ],
+      [
+       "Interfaces IF-NSV-01 to -16 as far as New Services uses them, including D5, SC-I10 and SC-I11 if they are live",
+       "MiPortal screens (Avertra) and the payment processor page (MP-D05); only their hand-off to NNWW is in scope"
+      ],
+      [
+       "S/4 steps New Services staff do: New Service function, Manual Posting, NSI order release, move-in, first-bill checks",
+       "General SCv2 and S/4 hypercare for other processes; this plan joins the programme hypercare and adds the New Services part"
+      ]
+     ],
+     "widths": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use in hypercare"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "End-to-End Solution Design v1.0",
+       "Master of IDs, design and open decisions (section 10)"
+      ],
+      [
+       "DOC-NSV-13",
+       "Cutover Plan v1.0",
+       "Cutover tasks; go / no-go before hypercare starts"
+      ],
+      [
+       "DOC-NSV-12",
+       "Data Migration Steps v1.0",
+       "Open new-service requests moved to ZNSV; first checks of migrated cases"
+      ],
+      [
+       "DOC-NSV-21",
+       "UAT Sign-off v1.0",
+       "Accepted defects and deferred tests carried into hypercare"
+      ],
+      [
+       "DOC-NSV-06 to -11",
+       "User manuals by role",
+       "First reference for key users (support tier 0 and 1)"
+      ],
+      [
+       "DOC-NSV-16",
+       "Interface Specifications v1.0",
+       "Error handling and reprocessing of IF-NSV-01 to -16"
+      ],
+      [
+       "DOC-NSV-17",
+       "Reports and Dashboards v1.0",
+       "RPT-NSV-01 to -19 used in the daily checks and measures"
+      ],
+      [
+       "DOC-NSV-18",
+       "Change and Communication Plan v1.0",
+       "Go-live messages, key user network, hypercare news"
+      ]
+     ],
+     "widths": [
+      1.2,
+      2.4,
+      3.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Marks and assumptions"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**[propose]** = proposal of this plan. **[confirm]** = needs NNWW, S/4 programme or tenant confirmation. SG p.N = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05; SG2026 p.N = edition 2026-11-25; FU p.N = SAP Help 'Fiori for SAP Utilities'.",
+      "Day 0 = the go-live date of ZNSV in production [confirm date]. 'Business day' = NNWW working day, Eastern time.",
+      "Roles only. Names, phone numbers and mailboxes of the support people go in the hypercare contact sheet that the hypercare lead keeps outside this document [propose].",
+      "Test and smoke-test data are fictitious only, for example 'TEST Developer LLC', '100 Test Avenue', account numbers starting 999."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Go-live readiness and the first day",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Hypercare starts when the go / no-go of the Cutover Plan (DOC-NSV-13) is 'go'. The items below are the New Services part of that decision. Each one has a check owner and the evidence the hypercare lead files."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Go / no-go items for New Services"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Item",
+      "Evidence",
+      "Check owner"
+     ],
+     "rows": [
+      [
+       "G1",
+       "UAT signed: TS-NSV-01 to -36 passed or accepted with a workaround (TS-NSV-37 only if scheduled rules are built); no open Sev 1 or Sev 2 defect",
+       "DOC-NSV-21 sign-off sheet",
+       "New Services Supervisor (R-NSV-05)"
+      ],
+      [
+       "G2",
+       "Case type ZNSV active in production; phases and steps 1-21 as design 5.4",
+       "SS-NSV-01, SS-NSV-02 taken in production",
+       "SCv2 administrator (R-NSV-11)"
+      ],
+      [
+       "G3",
+       "Status schema with the production status codes; tenant-to-target code map filed (Y1 / Y2 / Y3 or Z1 / Z2 / Z3, OD-NSV-01)",
+       "Code map; SS-NSV-04, -05",
+       "SCv2 administrator"
+      ],
+      [
+       "G4",
+       "Eight autoflow rules active; approval processes AP-NSV-01 to -05 active with Automatic Approval Off; 18 e-mail templates loaded",
+       "Autoflow list (SS-NSV-10); SS-NSV-13; SS-NSV-14",
+       "SCv2 administrator"
+      ],
+      [
+       "G5",
+       "Both inbound e-mail channels (New Services mailbox, demolition mailbox) active with case type ZNSV",
+       "SS-NSV-15; smoke test S1",
+       "SCv2 administrator; Integration support (R-NSV-12)"
+      ],
+      [
+       "G6",
+       "Service level SL-NSV, SL rule row and routing row to team Engineering / New Service active",
+       "SS-NSV-07, -08, -09",
+       "SCv2 administrator"
+      ],
+      [
+       "G7",
+       "Business role Z_NEW_SERVICE and the other New Services roles assigned to all trained users; S/4 launchpad role with the tiles of Appendix B",
+       "User list per R-NSV role; TS-NSV-34 passed",
+       "Security lead [confirm role]"
+      ],
+      [
+       "G8",
+       "Interfaces IF-NSV-01 to -05, -10, -11, -12, -14, -15 tested end to end in production-like set-up; D5, SC-I10, SC-I11, G15 only if agreed (OD-NSV-17)",
+       "Interface test log; Message Monitoring clean",
+       "Integration support"
+      ],
+      [
+       "G9",
+       "Saved searches 'NSV - ...' (design 5.8) shared with the New Services team",
+       "SS-NSV-23",
+       "New Services team lead"
+      ],
+      [
+       "G10",
+       "Open requests migrated to ZNSV with the right stage and dates (DOC-NSV-12)",
+       "Migration reconciliation",
+       "New Services team lead; data migration lead"
+      ],
+      [
+       "G11",
+       "Key users named and trained for each team (3.2); hypercare channel and contact sheet ready",
+       "Training records; contact sheet",
+       "Hypercare lead"
+      ],
+      [
+       "G12",
+       "Fallbacks ready: S4-NSV-03 close-date report, manual templates, interim 'NSV - Payment confirmation to Accounting'",
+       "Fallback walk-through done",
+       "New Services team lead"
+      ]
+     ],
+     "widths": [
+      0.4,
+      3.2,
+      1.8,
+      1.6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Day 0 smoke tests [propose]"
+    },
+    {
+     "t": "p",
+     "text": "Run in production on Day 0 before the team starts work. Use an internal NNWW sender and fictitious content only. Do not create a business partner, a contract account or a fee posting in production for a smoke test."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Test",
+      "Expected result",
+      "Who"
+     ],
+     "rows": [
+      [
+       "S1",
+       "Send an e-mail with subject 'TEST - New Services go-live smoke test' to the New Services mailbox; repeat for the demolition mailbox",
+       "ZNSV case created within 5 minutes (KPI 4.4); stage Received (DET-NSV-02); AF-NSV-09 notice in the bell (AL-NSV-01); entry in Email Monitor (SG p.95)",
+       "Key user New Services; Integration support"
+      ],
+      [
+       "S2",
+       "Open the test case; check that the team, the service level due dates and the case flow show",
+       "Team Engineering / New Service; Due Date for Initial Review filled (SG p.128); phase Intake",
+       "Key user New Services"
+      ],
+      [
+       "S3",
+       "Before S1, the SCv2 administrator switches Rule Logs to Log All Rules (it switches back after 5 minutes). Then open Rule Logs and search the test case ID (Source Document ID)",
+       "AF-NSV-09 'Completed'; AF-NSV-01 'Not Executed' because the account is the channel default; this entry shows only in Log All Rules mode (SG p.199)",
+       "SCv2 administrator"
+      ],
+      [
+       "S4",
+       "Open the mashup buttons on the test case (MSH-NSV-02 to -05) without saving anything in S/4",
+       "S/4 screens open in the frame; no Content Security Policy error (SG p.185)",
+       "Key user New Services"
+      ],
+      [
+       "S5",
+       "Open CA Financials of a known fictitious test account '999...' if one exists in production, else skip [confirm]",
+       "Open items load from S/4 (IF-NSV-05)",
+       "Key user Accounting"
+      ],
+      [
+       "S6",
+       "Set purpose INFO on the test case, send nothing, complete it with the note 'Go-live smoke test'",
+       "Case completes; step 13 does not block (design 5.4)",
+       "Key user New Services"
+      ]
+     ],
+     "widths": [
+      0.4,
+      2.6,
+      2.6,
+      1.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 First-of-kind watch"
+    },
+    {
+     "t": "p",
+     "text": "Some events happen days or weeks after go-live, because a new-service case runs from request to move-in over several weeks. The hypercare lead keeps a first-of-kind list and checks each event by hand the first time it happens in production [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "First event",
+      "What to check",
+      "Linked IDs"
+     ],
+     "rows": [
+      [
+       "First fee sheet sent",
+       "DET-NSV-01 set 'Fee valid until', 'Payment due' and 'Fee reminder date'; stage FSN; status 04",
+       "T04; DET-NSV-01"
+      ],
+      [
+       "First fee deviation approval",
+       "Approvers get the notice; Pending Approval set by hand; response e-mail",
+       "AP-NSV-01; AL-NSV-04, -05"
+      ],
+      [
+       "First miscellaneous contract account",
+       "CAA1 mashup creates the account and it replicates to SCv2",
+       "MSH-NSV-01; IF-NSV-02"
+      ],
+      [
+       "First New Service run (NSI) and first Manual Posting (SDF, ADJ, DEMO, FLOWTEST)",
+       "Objects and FI-CA document created; order unreleased; numbers on the case",
+       "S4-NSV-01; R7; IF-NSV-04, -05"
+      ],
+      [
+       "First online payment",
+       "Payment lot from the processor posted and the fee item cleared; no clarification item",
+       "OS-P02; IF-NSV-10; E13"
+      ],
+      [
+       "First stage Paid",
+       "AF-NSV-02 notice (or AF-NSV-06 for FLOWTEST)",
+       "AL-NSV-09, -12"
+      ],
+      [
+       "First release and Cityworks work order",
+       "#27 picks the order; Cityworks number on the case (D5 or by hand); AF-NSV-03 e-mail",
+       "IF-NSV-11, -06; AL-NSV-11"
+      ],
+      [
+       "First Cityworks closure",
+       "#18 posts device and read; stage INS by D5, SC-I11 or by hand; AF-NSV-04",
+       "IF-NSV-12, -06, -07; AL-NSV-14, -15"
+      ],
+      [
+       "First move-in and first bill",
+       "Move-in posted; no BPEM case; billing order exists (F3133); first bill correct",
+       "T19, T29; AL-NSV-23, -27"
+      ],
+      [
+       "First case completion",
+       "AF-NSV-05 'NSV - Service active' sent by the Autoflow step 21",
+       "AL-NSV-16"
+      ]
+     ],
+     "widths": [
+      2.0,
+      3.4,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. Support model",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Support is in tiers. Users first use the user manual and their key user. The key user logs every issue in the hypercare log (Appendix B) and passes what they cannot solve to the hypercare desk. The hypercare desk sorts the issue to the right resolver group. Only a resolver group opens a ticket with a vendor or with SAP."
+    },
+    {
+     "t": "h2",
+     "text": "3.1 Tiers and resolver groups"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Tier",
+      "Group (role)",
+      "Covers",
+      "Hands on to"
+     ],
+     "rows": [
+      [
+       "0",
+       "User (R-NSV-01 to -09)",
+       "User manual (DOC-NSV-06 to -11), quick reference, Training Guide (DOC-NSV-04)",
+       "Key user of the team"
+      ],
+      [
+       "1",
+       "Key users: one or two per team: New Services administrative, New Services engineering, Accounting, Customer Service, Distribution / Field, Metering & AMI [propose]",
+       "How-to questions, data entry errors, the daily work lists of their team, first triage of an issue; logs every issue",
+       "Hypercare desk"
+      ],
+      [
+       "2",
+       "Hypercare desk: hypercare lead (SCv2 project) with the New Services team lead (New Services Supervisor, R-NSV-05)",
+       "Sorts and rates issues (section 4), runs the daily checks meeting, decides workarounds with the team lead, reports status",
+       "Resolver groups below"
+      ],
+      [
+       "2",
+       "SCv2 functional support and SCv2 administrator (R-NSV-11)",
+       "Case type, statuses, stages, autoflows, approvals, templates, service level, saved searches, page layout, mashups, Rule Logs",
+       "SAP support (SCv2)"
+      ],
+      [
+       "2",
+       "S/4 functional support: IS-U master data and move, FI-CA, PM order",
+       "New Service run results, Manual Posting, payment lots, order release, move-in, BPEM, billing checks",
+       "S/4 programme; SAP support (S/4)"
+      ],
+      [
+       "2",
+       "Integration support (R-NSV-12)",
+       "IF-NSV-01 to -16: replication, add-on calls, Integration Suite flows D5, SC-I10, SC-I11, G15, D4, Event Mesh; SCv2 Message and Event Monitoring",
+       "S/4 programme; vendor; SAP support"
+      ],
+      [
+       "2",
+       "Security support [confirm role]",
+       "Business roles, launchpad roles, missing authorisation",
+       "SAP support"
+      ],
+      [
+       "3",
+       "S/4 programme",
+       "Custom programs S4-NSV-01 to -04 and interfaces #27, #18, #22, #29",
+       "-"
+      ],
+      [
+       "3",
+       "Vendors: Avertra (MiPortal G15; payment processor hand-off MP-D05 / OS-P02 with NNWW Finance); Cityworks administration (NNWW) [confirm owner]",
+       "Defects in their systems or files",
+       "-"
+      ],
+      [
+       "3",
+       "SAP support",
+       "Defects in SAP standard: SCv2, Utilities add-on, S/4HANA Utilities, Integration Suite, DQM",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.4,
+      2.2,
+      2.9,
+      1.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Roles and duties in hypercare"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Duties in hypercare",
+      "R-NSV / ref"
+     ],
+     "rows": [
+      [
+       "Hypercare lead (SCv2 project) [propose]",
+       "Owns this plan and the hypercare log; chairs the daily meeting; reports to the programme hypercare and steering; decides severity together with the New Services team lead; owns exit and handover",
+       "-"
+      ],
+      [
+       "New Services team lead",
+       "Business owner of the process; confirms workarounds; decides on manual steps; approves AP-NSV requests on time; signs exit and handover",
+       "R-NSV-05"
+      ],
+      [
+       "Key user New Services (administrative)",
+       "Works and checks the team saved searches each morning; first help for technicians; logs issues; tests fixes",
+       "R-NSV-01"
+      ],
+      [
+       "Key user New Services (engineering)",
+       "Research, tap and S/4 data questions; tests fixes on technical master data",
+       "R-NSV-02"
+      ],
+      [
+       "Key user Accounting",
+       "Payment lots, clarification items, fee open items, approvals as Accounting approver",
+       "R-NSV-04"
+      ],
+      [
+       "Key user Customer Service",
+       "ZMOV sub-cases for DEMO and ADJ; cheque payments; customer calls about a new service",
+       "R-NSV-03"
+      ],
+      [
+       "Key user Distribution / Field and Metering & AMI",
+       "Cityworks work orders with the case ID; closure; meter programming confirmations (step 17)",
+       "R-NSV-06, R-NSV-07"
+      ],
+      [
+       "SCv2 administrator",
+       "Rule Logs, autoflow and approval fixes, template fixes, new case type version if needed (design 5.1: an active version is read-only)",
+       "R-NSV-11"
+      ],
+      [
+       "Integration support",
+       "Message Monitoring, Event Monitoring, Integration Suite monitoring, reprocessing; daily interface status",
+       "R-NSV-12"
+      ],
+      [
+       "S/4 functional support",
+       "S/4 checks of section 5; link to the S/4 programme for S4-NSV-01 to -04, #27, #18",
+       "-"
+      ],
+      [
+       "Billing back office",
+       "BPEM and first-bill checks for new installations",
+       "R-NSV-09"
+      ]
+     ],
+     "widths": [
+      2.0,
+      4.2,
+      0.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.3 How to raise an issue"
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "The user tells the key user of the team (in person or in the hypercare channel [confirm tool]). Give the ZNSV case ID, the step (T-step or case flow step), the screen, the time and the error text. Never send customer card data or passwords.",
+      "The key user tries the user manual and the known issues list (section 6). If it is a known issue, the key user applies the workaround and adds the case ID to the known issue in the log.",
+      "Otherwise the key user logs the issue in the hypercare log with a proposed severity and sends it to the hypercare desk. Sev 1 and Sev 2 also by phone to the hypercare desk at once [propose].",
+      "The hypercare desk confirms the severity, assigns a resolver group and starts the response clock (section 4).",
+      "The resolver group opens a vendor or SAP ticket if needed and writes its number in the log.",
+      "The key user tests the fix with the user and closes the issue in the log. The hypercare desk closes the vendor or SAP ticket."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.4 SAP support route"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Only named NNWW or programme staff with an SAP support user open SAP tickets [confirm who holds the SAP support user and the installation numbers for SCv2, S/4HANA and Integration Suite].",
+      "Open the ticket on the component of the product. SAP names components in the guide for some areas, for example CEC-CRM-CLR for code list restrictions in SCv2 change projects (SG2026 p.1072). The components for SCv2 case management, autoflow, approvals, the Utilities add-on and S/4HANA Utilities are [confirm] with the SAP support contract.",
+      "Give: tenant ID, case ID, time in UTC and Eastern time, user, steps to repeat, Rule Log or Message Monitoring entry, screenshot with fictitious or masked data.",
+      "Map the plan severity to the SAP priority: Sev 1 to Very High only when production use stops; Sev 2 to High; Sev 3 to Medium; Sev 4 to Low [confirm against the NNWW SAP support contract].",
+      "Track SAP tickets in the hypercare log. The hypercare lead raises a stuck ticket through the programme's SAP account contact [confirm]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.5 Support hours in hypercare [propose]"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Period",
+      "Hypercare desk and resolver groups",
+      "Key users",
+      "Out of hours"
+     ],
+     "rows": [
+      [
+       "Day 0 to Day 10 (weeks 1-2)",
+       "Business days 07:00-18:00 Eastern, on site or online; integration support from 06:30 for the overnight runs",
+       "Each team has a key user present 07:30-17:00",
+       "On-call SCv2 functional and integration support for Sev 1 only, 18:00-22:00 business days and 08:00-12:00 Saturday [confirm]"
+      ],
+      [
+       "Day 11 to end of week 6",
+       "Business days 07:30-17:00 Eastern",
+       "Key users within their normal hours",
+       "Sev 1 on-call by phone, business days to 20:00 [confirm]"
+      ],
+      [
+       "Extended watch (section 7.2)",
+       "Business days 08:00-17:00 through the standard support desk, with the hypercare lead as named contact",
+       "Normal hours",
+       "Standard NNWW out-of-hours IT support [confirm]"
+      ]
+     ],
+     "widths": [
+      1.5,
+      2.3,
+      1.4,
+      1.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.6 Hypercare rhythm"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Time (business days)",
+      "Meeting or task",
+      "Who",
+      "Output"
+     ],
+     "rows": [
+      [
+       "07:30-08:30",
+       "Daily checks HC-NSV-01 to -20 (section 5)",
+       "Key users; Integration support; S/4 support; SCv2 administrator",
+       "Check sheet filled; new issues logged"
+      ],
+      [
+       "08:45-09:15",
+       "Daily hypercare meeting",
+       "Hypercare lead; New Services team lead; key users; resolver group leads",
+       "Severity confirmed; owners and dates; workarounds agreed"
+      ],
+      [
+       "16:00-16:30",
+       "Status update (weeks 1-2 only)",
+       "Hypercare lead; resolver group leads",
+       "Sev 1 / Sev 2 status; plan for the night runs"
+      ],
+      [
+       "17:00",
+       "Daily status note to the programme hypercare and the New Services team",
+       "Hypercare lead",
+       "Note with open issues by severity and the measures of section 8"
+      ],
+      [
+       "Weekly (Thursday) [propose]",
+       "Weekly review with the T30 reconciliation and the measures trend",
+       "Hypercare lead; New Services team lead; Accounting lead; Distribution lead",
+       "Trend; decisions; exit criteria status"
+      ]
+     ],
+     "widths": [
+      1.3,
+      2.2,
+      2.1,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Severity levels, targets and escalation",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The hypercare desk sets the severity by business impact on New Services, not by the technical cause. Targets apply in the support hours of 3.5. 'Response' = a resolver has started and the reporter is told. 'Workaround' = the team can go on, perhaps by hand. 'Fix' = the cause is removed in production. All targets are proposals for NNWW agreement [propose] [confirm]."
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Severity definitions"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Severity",
+      "Definition",
+      "New Services examples",
+      "Response",
+      "Workaround",
+      "Fix",
+      "Updates"
+     ],
+     "rows": [
+      [
+       "Sev 1 Critical",
+       "New Services cannot work in production, or customer money or data is at risk, and there is no workaround",
+       "No ZNSV case can be created or saved; e-mail channels down for all mailboxes; payment lot posts to wrong accounts; fee postings doubled in bulk; customer data sent to the wrong recipient by an autoflow",
+       "30 minutes",
+       "4 hours",
+       "1 business day",
+       "Every 2 hours"
+      ],
+      [
+       "Sev 2 High",
+       "A main step fails for many cases, or a control fails; a workaround exists but costs much manual work",
+       "New Service run (S4-NSV-01) fails; CAA1 mashup fails; #27 creates no Cityworks work orders; BP or CA replication fails for all new partners; approvals cannot be sent; move-in wizard fails",
+       "2 hours",
+       "1 business day",
+       "3 business days",
+       "Twice a day"
+      ],
+      [
+       "Sev 3 Medium",
+       "One step fails for some cases, or an automation fails and the manual fallback works",
+       "An autoflow e-mail not sent (E12); D5 does not write the Cityworks number; one payment in clarification; a saved search shows wrong cases; one BPEM case",
+       "1 business day",
+       "3 business days",
+       "10 business days or next fix release",
+       "Daily meeting"
+      ],
+      [
+       "Sev 4 Low",
+       "Cosmetic, a question or a change request",
+       "Label text; template wording; field order on the layout; a new saved search",
+       "3 business days",
+       "-",
+       "Backlog; decide in the weekly review",
+       "Weekly review"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.5,
+      2.9,
+      0.8,
+      0.9,
+      1.3,
+      1.2
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Rules for rating"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "A control failure is at least Sev 2 even when the process goes on: order released before payment without AP-NSV-02 (E8), a fee deviation sent without approval (AL-NSV-26), a payment posted to the wrong contract account (E13).",
+      "Any issue where a customer pays or is billed wrongly is at least Sev 2.",
+      "A failed automation with a working manual fallback is Sev 3, as long as the fallback is in the known issues list and the team has capacity. When manual work exceeds about one hour per day for the team, raise it to Sev 2 [propose].",
+      "Raise the severity when the target is missed, when the number of cases grows, or when the issue repeats after a fix.",
+      "Lower the severity only with the New Services team lead."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Escalation"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Level 1",
+      "Level 2",
+      "Level 3"
+     ],
+     "rows": [
+      [
+       "Sev 1 opened",
+       "Hypercare lead and New Services team lead at once",
+       "Programme hypercare manager and NNWW IT lead within 1 hour [confirm roles]",
+       "Programme steering sponsor within 4 hours if no workaround"
+      ],
+      [
+       "Sev 2 opened",
+       "Hypercare lead in the same hour",
+       "Programme hypercare manager if no workaround within 1 business day",
+       "Steering in the weekly report"
+      ],
+      [
+       "Response or workaround target missed",
+       "Resolver group lead",
+       "Hypercare lead",
+       "Programme hypercare manager"
+      ],
+      [
+       "Vendor or SAP ticket without progress for 2 business days (Sev 1: 4 hours)",
+       "Resolver group lead chases the ticket",
+       "Hypercare lead through the vendor account contact or SAP account contact [confirm]",
+       "Programme steering sponsor"
+      ],
+      [
+       "Business decision needed (for example a new manual step, a fee rule)",
+       "New Services team lead",
+       "Director owning New Services [confirm role]",
+       "-"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.6,
+      1.9,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Daily checks",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The checks run every business day from 07:30 in hypercare weeks 1 to 6 [propose]. Each check has an owner, a place to look, the good state and the action when it is not good. The owner marks the result Green, Amber or Red in the check sheet (Appendix C) before the daily meeting. A Red check opens or updates an issue in the hypercare log."
+    },
+    {
+     "t": "p",
+     "text": "Version 1 has eight autoflow rules (AF-NSV-01 to -07, -09); AF-NSV-08 and -10 to -13 exist only if the tenant offers scheduled rules (OD-NSV-05). The checks work with or without them. Where SG 2023 names a path, the current edition may name it slightly differently (for example 'User Menu > System Settings > All Settings' in SG2026); use the path the tenant shows."
+    },
+    {
+     "t": "h2",
+     "text": "5.1 Check list"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Check",
+      "Where to look",
+      "Good state",
+      "If not good",
+      "IDs",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "HC-NSV-01",
+       "E-mail intake",
+       "Email Monitor: errors on the New Services and demolition channels (SG p.95; SG2026 p.289). Saved search 'NSV - new': cases since yesterday against the number of mails in both mailboxes",
+       "No channel error; every mail has a case or was attached to an open case",
+       "Fix the channel (Integration support); create missed cases by hand from the mailbox; Sev 1 if no channel works",
+       "IF-NSV-14; RPT-NSV-01",
+       "Key user New Services; Integration support"
+      ],
+      [
+       "HC-NSV-02",
+       "New cases and initial review SLA",
+       "Saved searches 'NSV - initial review due' and 'NSV - initial review overdue' (bell notices if AF-NSV-12 / -13 exist)",
+       "No case in status 01 past 'Due Date for Initial Review'",
+       "Assign and triage at once; team lead checks capacity",
+       "AL-NSV-18, -19; RPT-NSV-03",
+       "Key user New Services"
+      ],
+      [
+       "HC-NSV-03",
+       "Failed autoflows",
+       "Settings > All Settings > Business Flow > Autoflow > More > Rule Logs; filter Execution Status 'Not Completed' (action status 'Completed with errors' in SG2026 p.735), last 24 hours, rules AF-NSV-* (SG p.199). Open the rule for the action log",
+       "No 'Not Completed' entry",
+       "Send the template or notice by hand from the case (E12); retry the failed action if the tenant offers it (SG2026 p.735); fix rule or recipient. Copy every failure to the hypercare log the same day: Rule Logs keep only two weeks (SG p.199)",
+       "AL-NSV-34; E12; RPT-NSV-19",
+       "SCv2 administrator"
+      ],
+      [
+       "HC-NSV-04",
+       "Autoflows that did not run",
+       "For cases that changed stage yesterday to PAD, CON, INS or status Z8: check the timeline for the AF-NSV-02, -03, -04, -06, -07 notice or e-mail. Use Log All Rules (5 minutes, SG p.199) when a rule seems not to fire",
+       "Each stage change has its notice or e-mail",
+       "Manual send; check OD-NSV-08 ('Enable for Bulk Operations') if the stage came from D5, SC-I10 or SC-I11 (KI-NSV-03)",
+       "AL-NSV-09, -11, -12, -14, -15, -17",
+       "SCv2 administrator; key user New Services"
+      ],
+      [
+       "HC-NSV-05",
+       "Approvals",
+       "Saved search 'NSV - approval pending' (status Pending Approval); approvers' notification list",
+       "No request older than 2 business days; every case in Pending Approval has an open approval",
+       "Remind the approver; if no approver is found (E4), fix the org structure manager; set the status back if the request was not sent (KI-NSV-02)",
+       "AL-NSV-04, -05, -28; RPT-NSV-05; E3, E4",
+       "New Services team lead"
+      ],
+      [
+       "HC-NSV-06",
+       "Deviation without approval",
+       "Saved search 'Deviation amount > 0 and no approval in the timeline' (daily in hypercare, weekly after)",
+       "Empty",
+       "Sev 2 control issue; Supervisor reviews the case; request AP-NSV-01 or correct the fee",
+       "AL-NSV-26; RPT-NSV-09; VAL-NSV-01",
+       "New Services team lead"
+      ],
+      [
+       "HC-NSV-07",
+       "BP, contract account and premise replication",
+       "Settings > All Settings > Integration > Message Monitoring: status Error for business partner, contract account and premise messages (SG p.299). Cases at stage FAC or later with an empty Contract account field",
+       "No message in Error older than 1 hour; no case without its CA",
+       "Fix the data, then Retry (SG p.299). Never create a second BP or CA (E5)",
+       "IF-NSV-01, -02, -03; AL-NSV-29; E5",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-08",
+       "SCv2 - S/4 add-on calls",
+       "Hypercare log and key user reports of errors in CA Financials, Manual Posting and the move-in wizard; S/4 application log for the communication user R-NSV-13 [confirm transaction]",
+       "No repeated error",
+       "Check the communication arrangement and the technical user; S/4 support",
+       "IF-NSV-05; R-NSV-13",
+       "Integration support; S/4 functional support"
+      ],
+      [
+       "HC-NSV-09",
+       "New Service run and Manual Posting",
+       "Cases at stage FAC older than 2 business days without 'FI-CA fee document'; run result screen problems reported (R7)",
+       "Every accepted fee is posted within 2 business days",
+       "Fallback R8 (classic transactions) with the S/4 programme; FPE1 tile only if chosen (OD-NSV-14)",
+       "AL-NSV-30; S4-NSV-01; IF-NSV-04",
+       "Key user New Services; S/4 functional support"
+      ],
+      [
+       "HC-NSV-10",
+       "Payment lots from the processor",
+       "The processor file of the night arrived and posted as a payment lot; clarification items on New Services contract accounts (FP05 / FPCPL [confirm transactions]). Interim: 'NSV - Payment confirmation to Accounting' e-mails not yet posted",
+       "File posted; no open clarification item older than 1 business day",
+       "Accounting works the clarification (E13); missing file: Finance and the processor (OS-P02); Sev 2 if no file",
+       "IF-NSV-10; AL-NSV-10, -33; RPT-NSV-10, -16; E13, E14",
+       "Key user Accounting"
+      ],
+      [
+       "HC-NSV-11",
+       "Payments not yet set Paid",
+       "Saved search 'NSV - payment due' and stage AWP list; check CA Financials or F2429 (FU p.36) for cleared fee items",
+       "No case at AWP whose fee item is cleared",
+       "Set stage PAD (T11); if SC-I10 is live, check IF-NSV-08 in Message or Event Monitoring",
+       "AL-NSV-06; IF-NSV-08; RPT-NSV-04",
+       "Key user New Services"
+      ],
+      [
+       "HC-NSV-12",
+       "NSI order release (payment gate)",
+       "Saved search 'NSV - paid not released' (daily in hypercare) and the view 'Released without Paid'; IW38 variant of NSI orders by status (RPT-NSV-11) [confirm Fiori app]",
+       "No case Paid for more than 2 business days without release; 'Released without Paid' empty",
+       "Release and complete step 13 (E7). Released without Paid: Sev 2; hold the Cityworks work order through Distribution and request AP-NSV-02 (E8)",
+       "AL-NSV-20, -25; RPT-NSV-08, -11; E7, E8",
+       "Key user New Services; New Services team lead"
+      ],
+      [
+       "HC-NSV-13",
+       "Cityworks interface #27 and D5",
+       "Orders released before the last #27 run that have no Cityworks work order number on the case; S/4 programme interface monitor for #27 [confirm tool]; Integration Suite monitor for D5 [confirm]",
+       "Every released order has a Cityworks number after one #27 cycle (OD-NSV-20)",
+       "Reprocess #27 (S/4 programme) (E9); D5 failure: enter the number by hand from Cityworks",
+       "IF-NSV-11, -06; AL-NSV-22; E9",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-14",
+       "Cityworks closure #18 and closure to the case",
+       "#18 errors in the S/4 programme monitor [confirm tool]; S4-NSV-03 closed orders of yesterday against cases at stage INS (RPT-NSV-12)",
+       "Every closed order of yesterday has its case at INS",
+       "#18 failure: Distribution checks EC20 / IE03 with the back office (E10). Closure not on the case: technician sets INS by hand (E11)",
+       "IF-NSV-12, -06, -07; AL-NSV-22; RPT-NSV-12; E10, E11",
+       "Integration support; key user New Services"
+      ],
+      [
+       "HC-NSV-15",
+       "Events (SC-I11, SC-I10, D4) if live",
+       "Settings > All Settings > Integration > Event Monitoring: failed events last 24 hours (SG p.300); Integration Suite monitor for the event iFlows [confirm]",
+       "No failed event",
+       "Resend from Event Monitoring (SG p.300); fall back to D5 or the S4-NSV-03 list",
+       "IF-NSV-07, -08, -09; AL-NSV-31",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-16",
+       "MiPortal requests (G15) if live",
+       "Integration Suite monitor for G15 [confirm]; MiPortal requests of yesterday against ZNSV cases with a MiPortal request ID [confirm field]",
+       "Every portal request has one case",
+       "Reprocess with the MiPortal request ID, no duplicate case (E16); Avertra for portal-side errors",
+       "IF-NSV-13; AL-NSV-32; E16",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-17",
+       "Stuck cases by stage",
+       "RPT-NSV-01 'Open ZNSV cases by stage and category' with the age per stage; thresholds in 5.2",
+       "No case over its threshold without a note",
+       "Key user follows up; team lead reviews the list in the daily meeting",
+       "RPT-NSV-01; T23, T30",
+       "Key user New Services; New Services team lead"
+      ],
+      [
+       "HC-NSV-18",
+       "Fee validity and payment limits",
+       "Saved searches 'NSV - payment due', 'NSV - fee expiring', 'NSV - fee expired' (bell notices if AF-NSV-08, -10, -11 exist)",
+       "Each case in the lists worked the same day",
+       "Send 'NSV - Payment reminder', 'NSV - Fee validity reminder' or 'NSV - Fee expired' (E1, E2)",
+       "AL-NSV-06, -07, -08; T23",
+       "Key user New Services"
+      ],
+      [
+       "HC-NSV-19",
+       "Move-in and first bill",
+       "Saved searches 'NSV - installed' and 'NSV - moved in, first-bill check'; F7255 BPEM overview for move-in and billing cases (FU p.25-26); F3133 missing billing orders (FU p.17-18)",
+       "No INS case over 5 business days; no BPEM case of a new installation older than 1 business day; no installed meter without billing order",
+       "Run the move-in (T19); work BPEM in F7256 (E6); billing back office checks F3133 / F3134",
+       "AL-NSV-21, -23, -27; RPT-NSV-13, -15",
+       "Key user New Services; Billing back office"
+      ],
+      [
+       "HC-NSV-20",
+       "Users and access",
+       "Hypercare log entries about missing authorisation; new users or leavers in the New Services teams",
+       "No open access issue",
+       "Security support adds the role; check that Z_NEW_SERVICE users do not get payment posting (design 5.12)",
+       "R-NSV-01 to -14; TS-NSV-34",
+       "Security support [confirm role]"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.0,
+      2.35,
+      1.35,
+      1.95,
+      1.05,
+      1.05
+     ],
+     "landscape": true,
+     "size": 7
+    },
+    {
+     "t": "h2",
+     "text": "5.2 Stage age thresholds for stuck cases"
+    },
+    {
+     "t": "p",
+     "text": "Used by HC-NSV-17. Ages are counted from the last stage change. The case change history and timeline show when the stage changed; RPT-NSV-01 exports the list (extension fields are not in embedded analytics, SG p.261). Values are proposals from the design KPIs (4.4) [propose] [confirm]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Stage (code)",
+      "Status",
+      "Threshold",
+      "Who acts",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Received (RCV)",
+       "01",
+       "Past 'Due Date for Initial Review' [1 business day]",
+       "Key user New Services",
+       "AL-NSV-18, -19"
+      ],
+      [
+       "Researching (RES)",
+       "02",
+       "Over [5] business days without fee sheet",
+       "Engineering key user",
+       "KPI 'Fee sheet sent after research'"
+      ],
+      [
+       "Pending Approval",
+       "Y3 / Z3",
+       "Over 2 business days",
+       "New Services team lead",
+       "AL-NSV-28"
+      ],
+      [
+       "Fee sent (FSN)",
+       "04",
+       "Past 'Payment due' (day 14), 'Fee reminder date' (day 21), 'Fee valid until' (day 30)",
+       "Technician",
+       "AL-NSV-06, -07, -08; E1, E2"
+      ],
+      [
+       "Fee accepted (FAC)",
+       "02",
+       "Over 2 business days without FI-CA fee document",
+       "Technician",
+       "HC-NSV-09"
+      ],
+      [
+       "Awaiting payment (AWP)",
+       "04",
+       "Past 'Payment due'; or fee item cleared but stage not Paid",
+       "Technician",
+       "HC-NSV-11; E1"
+      ],
+      [
+       "Paid (PAD)",
+       "Y1 / Z1",
+       "Over 2 business days",
+       "Technician; team lead",
+       "AL-NSV-20; E7"
+      ],
+      [
+       "In construction (CON)",
+       "Y2 / Z2",
+       "No Cityworks number after one #27 cycle; or over [30] business days without closure [confirm with Distribution]",
+       "Integration support; Distribution key user",
+       "HC-NSV-13; E9"
+      ],
+      [
+       "Installed - ready for move-in (INS)",
+       "Z5",
+       "Over 5 business days",
+       "Technician",
+       "AL-NSV-21"
+      ],
+      [
+       "Work completed (WCP)",
+       "Z5",
+       "Over [3] business days not completed",
+       "Technician",
+       "-"
+      ],
+      [
+       "Moved in (DON) not completed",
+       "Z5 / 05",
+       "Move-in date filled and status not 05 for over [3] business days",
+       "Technician; billing back office",
+       "AL-NSV-27"
+      ]
+     ],
+     "widths": [
+      1.6,
+      0.7,
+      2.3,
+      1.3,
+      1.1
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Screens used in the checks"
+    },
+    {
+     "t": "p",
+     "text": "Screenshots are taken after the production configuration with fictitious or masked data."
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-83",
+     "caption": "Email Monitor for the New Services and demolition channels [propose] - Settings > Email Monitor (SG p.95; SG2026 p.289) - R-NSV-12",
+     "path": "User profile > Settings > Email Monitor"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-12",
+     "caption": "Autoflow Rule Logs with filter Not Completed - Autoflow > More > Rule Logs - R-NSV-11, R-NSV-12",
+     "path": "User Menu > System Settings > All Settings > Business Flow > Autoflow > More > Rule Logs (SG2026 p.734)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-36",
+     "caption": "Message Monitoring and Event Monitoring for ZNSV messages - Message / Event Monitoring - R-NSV-12",
+     "path": "All Settings > Integration > Message Monitoring / Event Monitoring (SG p.299-300)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-23",
+     "caption": "Saved searches 'NSV - ...' on the case list - Cases list - R-NSV-01, R-NSV-05",
+     "path": "Agent: Cases list > saved search (SG p.20)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-45",
+     "caption": "Payment lot from OS-P02 and clarification item - FP05 / FPCPL [confirm] - R-NSV-04",
+     "path": "S/4 Fiori launchpad tile [confirm]"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-57",
+     "caption": "BPEM Clarification Case Overview - F7255 - SAP_BR_OPERATIONS_SPEC_ISU - R-NSV-09, R-NSV-05",
+     "path": "S/4 Fiori launchpad (FU p.25-26)"
+    }
+   ]
+  },
+  {
+   "h": "6. Known issues, workarounds and change control",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The known issues come from the open decisions (DOC-NSV-01 section 10) and the tenant findings of 22-23 December 2026. Each has a workaround the team uses from Day 0. The list is reviewed in the weekly meeting; a known issue closes when its decision or fix is in production. Before go-live, the hypercare lead updates the list with the decisions taken by then [confirm]."
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Known issues list"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Issue",
+      "Symptom",
+      "Workaround",
+      "Source",
+      "Close when"
+     ],
+     "rows": [
+      [
+       "KI-NSV-01",
+       "Status codes differ between tenants: the shared tenant uses Y1, Y2, Y3 for Pending Back Office, Field Order Created and Pending Approval; NNWW's own tenants use Z1, Z2, Z3",
+       "Saved searches, reports or training screens show another code",
+       "Use the tenant-to-target code map from cutover; filter saved searches on the production code",
+       "OD-NSV-01; T-15",
+       "Close when production codes are confirmed and all lists checked"
+      ],
+      [
+       "KI-NSV-02",
+       "Autoflow cannot set a status (SG p.195); the technician sets Pending Approval by hand when sending an approval request and sets the next status after the response",
+       "Case shows Pending Approval with no open approval, or an open approval with another status",
+       "HC-NSV-05 daily; key user corrects the status; note on the case",
+       "OD-NSV-06; SG2026 p.733 (Update Field)",
+       "Revisit if the tenant offers Update Field"
+      ],
+      [
+       "KI-NSV-03",
+       "Autoflow rules may not fire when D5, SC-I10 or SC-I11 set the stage through the API",
+       "No 'Paid' or 'Move-in due' notice after an interface update",
+       "HC-NSV-04; send the notice by hand; set 'Enable for Bulk Operations' on AF-NSV-02 and -04 (SG2026 p.726) [confirm in tenant]",
+       "OD-NSV-08; N24",
+       "Close after one proven API-triggered run"
+      ],
+      [
+       "KI-NSV-04",
+       "No time-based rule in version 1 unless the tenant offers scheduled rules; day 14, 21 and 30 limits are work lists only",
+       "Reminders missed if lists are not worked",
+       "HC-NSV-18 daily; AF-NSV-08, -10 to -13 only if built",
+       "OD-NSV-05, -28; SG2026 p.731",
+       "Decision on scheduled rules"
+      ],
+      [
+       "KI-NSV-05",
+       "Unknown e-mail senders get no automatic acknowledgement (AF-NSV-01 runs only when the account is not the channel default account)",
+       "Requestor asks whether the request arrived",
+       "Technician sends 'NSV - Acknowledgement' by hand after linking the applicant (T02)",
+       "AF-NSV-01; TS-NSV-25",
+       "By design; train"
+      ],
+      [
+       "KI-NSV-06",
+       "A default category per e-mail channel may not exist; demolition requests may arrive without MF_NSV_DEMO",
+       "Wrong or empty category at triage",
+       "Technician sets the category at triage; VAL-NSV-03 warns for a category outside MF_NSV",
+       "OD-NSV-04",
+       "Close when the tenant check is done"
+      ],
+      [
+       "KI-NSV-07",
+       "Case extension fields as e-mail placeholders are not confirmed; contract account and amount may need typing in 'NSV - Payment link'",
+       "Wrong account or amount in the link e-mail",
+       "Copy the values from the case fields; second check by the key user in weeks 1-2",
+       "OD-NSV-09; Q18",
+       "Close when placeholders work"
+      ],
+      [
+       "KI-NSV-08",
+       "The step 13 precondition (stage Paid or AP-NSV-02 approved) is not in SG; S/4 does not block the release",
+       "Order released before payment",
+       "Release only at stage Paid; HC-NSV-12 'Released without Paid' daily; E8 handling",
+       "Decision 8; E8; AL-NSV-25",
+       "Permanent control; review at exit"
+      ],
+      [
+       "KI-NSV-09",
+       "A bulk release in IW38 can include orders of unpaid cases",
+       "Release without payment for subdivision taps",
+       "Release in bulk only after checking each order's case is Paid; 'Released without Paid' view",
+       "Design 6.6; 10.19",
+       "S/4 programme check"
+      ],
+      [
+       "KI-NSV-10",
+       "Approval thresholds for AP-NSV-01 step 2 and AP-NSV-03 are not decided",
+       "Accounting is or is not asked, by chance",
+       "[propose] Until NNWW Finance sets a value, the Accounting approver approves every deviation and refund",
+       "OD-NSV-02",
+       "Close when the value is set in the approval process"
+      ],
+      [
+       "KI-NSV-11",
+       "Whether open mandatory steps block completion of INFO and FLOWTEST cases is not confirmed",
+       "Case cannot be completed",
+       "Mark steps 4, 6 and 11 done with the note 'N/A - information only' (design 5.4)",
+       "CT-11",
+       "Close after tenant check"
+      ],
+      [
+       "KI-NSV-12",
+       "Embedded analytics does not use extension fields (SG p.261)",
+       "Stage-based numbers not in standard reports",
+       "Use RPT-NSV-01 export and the RPT-NSV-17 tool [confirm tool]",
+       "4.4; RPT-NSV-17",
+       "Permanent; by design"
+      ],
+      [
+       "KI-NSV-13",
+       "Rule Logs keep two weeks only (SG p.199)",
+       "Evidence for an old autoflow failure is lost",
+       "HC-NSV-03 copies failures to the hypercare log daily",
+       "AL-NSV-34",
+       "Permanent; by design"
+      ],
+      [
+       "KI-NSV-14",
+       "Rules run after save; in the current edition rules run asynchronously (SG2026 p.723)",
+       "Users send a template again because the autoflow e-mail is not yet on the timeline",
+       "Refresh the case after a minute before a manual send; avoid duplicate e-mails",
+       "SG2026 p.723",
+       "Train"
+      ],
+      [
+       "KI-NSV-15",
+       "Send Info Notification recipients: whether the role list holds the New Services role is not confirmed",
+       "Notices reach nobody or the wrong people",
+       "Fall back to the Employee list of the New Services team (design 5.5)",
+       "SG p.198",
+       "Close after tenant check"
+      ],
+      [
+       "KI-NSV-16",
+       "D5 not agreed or not live; Cityworks number and closure do not reach the case",
+       "Empty Cityworks work order field; INS not set",
+       "Enter the number from Cityworks by hand; set INS from the S4-NSV-03 daily list",
+       "OD-NSV-17; E11",
+       "Close when D5 or SC-I11 is live"
+      ],
+      [
+       "KI-NSV-17",
+       "#27 runs on a schedule; the Cityworks order exists only after the next run",
+       "Field asks for the work order before it exists",
+       "Do not raise an issue before one full #27 cycle (HC-NSV-13)",
+       "OD-NSV-20; Q16",
+       "Close when the run frequency is agreed"
+      ],
+      [
+       "KI-NSV-18",
+       "OS-P02 may not cover miscellaneous contract accounts at go-live",
+       "Online payments not posted automatically",
+       "Interim 'NSV - Payment confirmation to Accounting'; Accounting posts; RPT-NSV-16 counts them",
+       "OD-NSV-13; N15",
+       "Close when OS-P02 posts New Services payments"
+      ],
+      [
+       "KI-NSV-19",
+       "Manual Posting for Z_NEW_SERVICE not confirmed",
+       "Technician cannot post SDF, ADJ, DEMO or FLOWTEST fees",
+       "Fallback FPE1 tile if chosen; or S/4 back office posts on request from the case",
+       "OD-NSV-14; 10.05",
+       "Decision"
+      ],
+      [
+       "KI-NSV-20",
+       "Dunning and interest on open New Services fee items not settled",
+       "Requestor gets a dunning notice in the 14- or 30-day window",
+       "Accounting checks the dunning proposal for the miscellaneous CA category before each run [confirm process]",
+       "OD-NSV-12; Q05",
+       "Decision on dunning lock"
+      ],
+      [
+       "KI-NSV-21",
+       "The NSI PM order may not show on the premise service orders card (BAdI scope)",
+       "Agent cannot see the order on the premise",
+       "Use the case fields 'S/4 order number' and 'S/4 order status' and MSH-NSV-03",
+       "OD-NSV-21",
+       "Decision"
+      ],
+      [
+       "KI-NSV-22",
+       "Move-in long after installation may fail the move Date Threshold",
+       "Move-in wizard error",
+       "Billing or S/4 back office posts the move-in; BPEM in F7256",
+       "OD-NSV-23; 10.21",
+       "Decision"
+      ],
+      [
+       "KI-NSV-23",
+       "Demo fee and flow test fee amounts are not confirmed",
+       "Fee unknown at posting",
+       "Supervisor confirms the amount per case; note on the case",
+       "OD-NSV-24",
+       "Decision"
+      ],
+      [
+       "KI-NSV-24",
+       "An active case type version is read-only; a fix needs a new version (tenant T-17). The catalog cannot be activated again after deactivation (SG p.145)",
+       "Urgent change to steps or catalog takes longer",
+       "Change control 6.2; no catalog change in hypercare except by Sev 1 or Sev 2 decision",
+       "T-17; SG p.145",
+       "Permanent; by design"
+      ],
+      [
+       "KI-NSV-25",
+       "Shared catalog: an agent can pick an MF_INC_* or other category on a ZNSV case",
+       "Case in the wrong lists",
+       "VAL-NSV-03 warning; key user corrects the category",
+       "Design 5.2",
+       "Permanent unless the tenant can limit categories"
+      ]
+     ],
+     "widths": [
+      0.75,
+      2.5,
+      1.5,
+      2.45,
+      1.05,
+      1.25
+     ],
+     "landscape": true,
+     "size": 7
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Change control in hypercare"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Every fix goes through the hypercare log with a severity, a tested change in the test tenant and the approval of the New Services team lead and the hypercare lead [propose].",
+      "Sev 1 and Sev 2 fixes may go to production the same day after a short test (emergency change). Sev 3 fixes are bundled in a weekly fix release [propose]. Sev 4 items wait for the backlog review.",
+      "SCv2 configuration moves between tenants with change projects where the object is transportable (SG2026 p.1072 for code lists) [confirm transport path for case types, autoflows and approvals]; otherwise it is rebuilt by hand from the design and checked with the screenshot list.",
+      "A change to the ZNSV flow needs a new case type version (T-17). Keep the version description 'vN - hypercare fix nn' [propose].",
+      "Do not change stage codes, status codes or extension field IDs in hypercare. Autoflow conditions, saved searches and interfaces D5, SC-I10, SC-I11 compare exact values (design 5.3).",
+      "Changes in S4-NSV-01 to -04, #27 and #18 follow the S/4 programme change process. The hypercare lead tracks them in the log."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Hypercare length and exit criteria",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "7.1 Length"
+    },
+    {
+     "t": "p",
+     "text": "Core hypercare lasts **6 weeks** from Day 0 [propose]. A new-service case runs for weeks: fee sheet and payment take up to 30 days, construction 3-4 weeks after the coordination meeting, 4-6 weeks in the counties (SOP). So the first move-ins and first bills may fall after week 6. An **extended watch** follows until every variant has passed its main milestones once in production, or until week 12, whichever is first [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Phase",
+      "Period",
+      "Support level",
+      "Daily checks"
+     ],
+     "rows": [
+      [
+       "Intensive",
+       "Day 0 to Day 10",
+       "Full hypercare desk; 3.5 hours; status twice a day",
+       "All of HC-NSV-01 to -20 daily"
+      ],
+      [
+       "Stabilise",
+       "Day 11 to end of week 6",
+       "Hypercare desk; normal hours; daily meeting",
+       "All daily; HC-NSV-06 and -12 move to twice a week from week 4 if Green for 10 business days [propose]"
+      ],
+      [
+       "Extended watch",
+       "End of week 6 to the first-of-kind list complete (max. week 12)",
+       "Standard support desk with the hypercare lead as named contact; weekly review",
+       "Steady-state frequency of 9.2; first-of-kind events checked by hand"
+      ]
+     ],
+     "widths": [
+      1.2,
+      1.8,
+      2.2,
+      1.8
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Exit criteria"
+    },
+    {
+     "t": "p",
+     "text": "The hypercare lead proposes exit when all criteria are met. The New Services team lead and the owner of steady-state support sign the exit (section 9.4)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Criterion",
+      "Measure / evidence"
+     ],
+     "rows": [
+      [
+       "X1",
+       "No open Sev 1 or Sev 2 issue",
+       "Hypercare log"
+      ],
+      [
+       "X2",
+       "Every open Sev 3 has an owner, a workaround and a planned date in the steady-state backlog",
+       "Hypercare log; backlog"
+      ],
+      [
+       "X3",
+       "Daily checks Green for 10 business days in a row; no Red in the last 5",
+       "Check sheet (Appendix C)"
+      ],
+      [
+       "X4",
+       "Every variant (NSI, SDF, ADJ, DEMO, FLOWTEST, SPDE) processed in production at least to payment; NSI to move-in and first bill; or the missing variants accepted by the New Services team lead because no request came",
+       "First-of-kind list (2.3)"
+      ],
+      [
+       "X5",
+       "Each live interface ran without unhandled error for 10 business days: IF-NSV-01, -02, -03, -05, -10, -11, -12, -14, -15 (and -06, -07, -08, -09, -13 if live)",
+       "Message and Event Monitoring; S/4 programme monitor; HC-NSV-07, -13 to -16"
+      ],
+      [
+       "X6",
+       "Autoflow failures (Rule Logs 'Not Completed') below 1 % of rule runs for 2 weeks and each one handled",
+       "HC-NSV-03; HM-NSV-11"
+      ],
+      [
+       "X7",
+       "Controls clean: 'Released without Paid' and 'Deviation without approval' empty for 2 weeks; every 'Paid but not released' case under 2 business days",
+       "HC-NSV-06, -12; RPT-NSV-08, -09"
+      ],
+      [
+       "X8",
+       "Measures of section 8 reported for 3 weeks and at or near target, or the gap explained with an action",
+       "Weekly measures report"
+      ],
+      [
+       "X9",
+       "Incoming issues fall to under 3 new Sev 3 or higher per week [propose]",
+       "Hypercare log trend"
+      ],
+      [
+       "X10",
+       "Known issues list current; each open item has an owner and a decision date",
+       "Section 6"
+      ],
+      [
+       "X11",
+       "User manuals, quick reference and this plan updated with fixes and workarounds found in hypercare",
+       "Document versions"
+      ],
+      [
+       "X12",
+       "Steady-state support has taken over the checks and the knowledge transfer is done (section 9)",
+       "Handover sign-off"
+      ]
+     ],
+     "widths": [
+      0.4,
+      4.0,
+      2.6
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "If exit criteria are not met by week 6",
+     "lines": [
+      "The hypercare lead and the New Services team lead decide one of: extend core hypercare by 2 weeks for the open criteria only; exit with named exceptions owned by steady-state support; or escalate to the programme steering.",
+      "Exit with exceptions needs each exception to have an owner, a workaround and a date [propose]."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Measures to track",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The measures show whether the process runs and whether hypercare can end. Business measures use the design KPIs (4.4) and the reports RPT-NSV-01 to -19 (DOC-NSV-17). The stage history is not a field: the dates come from the case fields 'Fee sheet date', 'Installation date' and 'Move-in date', the case change history, the FI-CA clearing date and the S/4 order status dates. The hypercare lead builds the weekly measures report from these exports until RPT-NSV-17 is live [propose]. The SOP has no as-is time for payment to release or installation to move-in, so weeks 1-6 set the baseline for HM-NSV-05 to -09 and steady-state targets are agreed at exit [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Measure",
+      "Definition",
+      "Source",
+      "Frequency",
+      "Target",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "HM-NSV-01",
+       "Open cases by stage and category",
+       "Count of open ZNSV cases per stage (RCV ... WCP) and category; age per stage",
+       "RPT-NSV-01; RPT-NSV-17",
+       "Daily",
+       "Trend; no stage grows for 5 days running",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-02",
+       "Cases created from e-mail on time",
+       "Share of mails with a case within 5 minutes",
+       "Email Monitor; RPT-NSV-01",
+       "Daily (weeks 1-2), then weekly",
+       "Under 5 minutes (KPI 4.4)",
+       "Integration support"
+      ],
+      [
+       "HM-NSV-03",
+       "Initial review on time",
+       "Share of cases triaged by 'Due Date for Initial Review'",
+       "RPT-NSV-03",
+       "Daily",
+       "[1 business day]; trend to 95 % [propose]",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-04",
+       "Research to fee sheet",
+       "Business days from case create to 'Fee sheet date'",
+       "RPT-NSV-04 (case export)",
+       "Weekly",
+       "[5 business days]",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-05",
+       "Fee sheet to payment time",
+       "Days from 'Fee sheet date' to the FI-CA clearing date of the fee item; also share paid within 14 days and share expired at 30 days",
+       "RPT-NSV-04 (case export with FI-CA clearing date)",
+       "Weekly",
+       "Trend down; 0 expired without action",
+       "New Services team lead; Accounting"
+      ],
+      [
+       "HM-NSV-06",
+       "Payment to order release",
+       "Business days from the FI-CA clearing date to the NSI order release date (S/4 order status change); per variant NSI, SDF, ADJ, SPDE",
+       "RPT-NSV-04 with RPT-NSV-11 (IW38 variant) [confirm release date field]",
+       "Weekly",
+       "0 over 2 business days",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-07",
+       "Release to Cityworks work order",
+       "Hours from release to the Cityworks number on the case",
+       "D5 timestamp or manual entry; RPT-NSV-11",
+       "Weekly",
+       "Within the #27 run cycle (OD-NSV-20)",
+       "Integration support"
+      ],
+      [
+       "HM-NSV-08",
+       "Time to installation",
+       "Business days from the FI-CA clearing date (payment) to 'Installation date'; also from case create to 'Installation date'",
+       "Case export with 'Installation date' (D5 / SC-I11 or S4-NSV-03); RPT-NSV-12, -17",
+       "Weekly",
+       "Baseline in hypercare; target set at exit [confirm]",
+       "New Services team lead; Distribution lead"
+      ],
+      [
+       "HM-NSV-09",
+       "Installation to move-in",
+       "Business days from 'Installation date' to 'Move-in date'; share within 5 business days",
+       "Case export ('Installation date', 'Move-in date'); RPT-NSV-13",
+       "Weekly",
+       "95 % within [5] business days",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-10",
+       "First-bill readiness",
+       "New installations without billing order; BPEM cases of new installations",
+       "F3133; F7255 (RPT-NSV-13, -15)",
+       "Weekly",
+       "0 without billing order",
+       "Billing back office"
+      ],
+      [
+       "HM-NSV-11",
+       "Autoflow health",
+       "Rule runs 'Not Completed' against all AF-NSV runs",
+       "Rule Logs (RPT-NSV-19); HC-NSV-03",
+       "Daily",
+       "Under 1 %; each handled",
+       "SCv2 administrator"
+      ],
+      [
+       "HM-NSV-12",
+       "Interface health",
+       "Messages in error per interface IF-NSV-nn and time to reprocess",
+       "Message and Event Monitoring; S/4 programme monitor (RPT-NSV-19)",
+       "Daily",
+       "0 open errors older than 1 business day",
+       "Integration support"
+      ],
+      [
+       "HM-NSV-13",
+       "Approval turnaround",
+       "Business days from approval request to response",
+       "RPT-NSV-05",
+       "Weekly",
+       "[2 business days]",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-14",
+       "Control exceptions",
+       "Cases in 'Released without Paid', 'Deviation without approval', 'Paid but not released' over 2 business days",
+       "RPT-NSV-08, -09",
+       "Daily in hypercare",
+       "0",
+       "New Services team lead"
+      ],
+      [
+       "HM-NSV-15",
+       "Manual fallbacks used",
+       "Count of manual sends replacing autoflows, manual Cityworks numbers, manual INS stages, interim payment e-mails",
+       "Hypercare log; RPT-NSV-16",
+       "Weekly",
+       "Trend down",
+       "Hypercare lead"
+      ],
+      [
+       "HM-NSV-16",
+       "Hypercare issues",
+       "New and open issues by severity; average age; share solved within the fix target",
+       "Hypercare log",
+       "Daily",
+       "Exit criteria X1, X9",
+       "Hypercare lead"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.25,
+      2.65,
+      1.7,
+      0.85,
+      1.2,
+      1.1
+     ],
+     "landscape": true,
+     "size": 7
+    }
+   ]
+  },
+  {
+   "h": "9. Handover to steady state",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "At exit, the checks, the open issues and the knowledge move to the steady-state owners. The New Services team keeps the business checks in its daily work; IT support takes the technical checks."
+    },
+    {
+     "t": "h2",
+     "text": "9.1 Who takes what"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Area",
+      "Hypercare owner",
+      "Steady-state owner",
+      "Handover items"
+     ],
+     "rows": [
+      [
+       "Business work lists and controls (HC-NSV-02, -05, -06, -11, -12, -17, -18, -19)",
+       "Key users with the hypercare lead",
+       "New Services team lead (R-NSV-05) and the technicians",
+       "Saved searches; stage thresholds (5.2); T30 weekly reconciliation"
+      ],
+      [
+       "Payment lots and clarification (HC-NSV-10)",
+       "Key user Accounting",
+       "WW Accounting (R-NSV-04)",
+       "Clarification steps; interim e-mail status; OS-P02 contacts"
+      ],
+      [
+       "SCv2 configuration and autoflow health (HC-NSV-03, -04)",
+       "SCv2 administrator in the project",
+       "NNWW SCv2 application support [confirm team]",
+       "Rule Logs routine; code map; template list; open configuration changes"
+      ],
+      [
+       "Interfaces (HC-NSV-01, -07, -08, -13 to -16)",
+       "Integration support in the project",
+       "NNWW integration support (R-NSV-12) [confirm team]",
+       "Monitoring routine; reprocessing steps per IF-NSV; vendor contacts by role"
+      ],
+      [
+       "S/4 custom programs and Cityworks interfaces",
+       "S/4 programme",
+       "S/4 application support [confirm team]",
+       "Open defects for S4-NSV-01 to -04, #27, #18"
+      ],
+      [
+       "Access (HC-NSV-20)",
+       "Security support",
+       "NNWW security administration [confirm team]",
+       "Role list R-NSV-01 to -14; joiner and leaver steps"
+      ],
+      [
+       "Known issues and backlog",
+       "Hypercare lead",
+       "Steady-state support lead with the New Services team lead",
+       "Section 6 list; Sev 3 and Sev 4 backlog; open OD-NSV decisions"
+      ],
+      [
+       "Measures",
+       "Hypercare lead",
+       "New Services team lead",
+       "Weekly measures report; RPT-NSV-17 plan"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.4,
+      1.7,
+      2.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.2 Check frequency after hypercare [propose]"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Check",
+      "Hypercare",
+      "Steady state",
+      "Steady-state owner"
+     ],
+     "rows": [
+      [
+       "HC-NSV-01 E-mail intake",
+       "Daily",
+       "Daily (Email Monitor errors only)",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-02 Initial review SLA",
+       "Daily",
+       "Daily",
+       "Technicians"
+      ],
+      [
+       "HC-NSV-03 / -04 Autoflows",
+       "Daily",
+       "Twice a week; within 14 days always (Rule Logs limit)",
+       "SCv2 application support"
+      ],
+      [
+       "HC-NSV-05 / -06 Approvals and deviations",
+       "Daily",
+       "Daily (approvals); weekly (deviations, T30)",
+       "New Services team lead"
+      ],
+      [
+       "HC-NSV-07 / -08 Replication and add-on calls",
+       "Daily",
+       "Daily",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-09 / -11 Postings and Paid",
+       "Daily",
+       "Daily",
+       "Technicians"
+      ],
+      [
+       "HC-NSV-10 Payment lots",
+       "Daily",
+       "Daily (normal Accounting routine)",
+       "WW Accounting"
+      ],
+      [
+       "HC-NSV-12 Release gate",
+       "Daily",
+       "Weekly T30 view plus T24 notices",
+       "New Services team lead"
+      ],
+      [
+       "HC-NSV-13 / -14 / -15 / -16 Cityworks, events, MiPortal",
+       "Daily",
+       "Daily (errors only)",
+       "Integration support"
+      ],
+      [
+       "HC-NSV-17 Stuck cases",
+       "Daily",
+       "Weekly",
+       "New Services team lead"
+      ],
+      [
+       "HC-NSV-18 Fee limits",
+       "Daily",
+       "Daily",
+       "Technicians"
+      ],
+      [
+       "HC-NSV-19 Move-in and first bill",
+       "Daily",
+       "Twice a week",
+       "Technicians; billing back office"
+      ],
+      [
+       "HC-NSV-20 Access",
+       "Daily",
+       "On request",
+       "Security administration"
+      ]
+     ],
+     "widths": [
+      2.6,
+      0.9,
+      2.1,
+      1.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.3 Knowledge transfer"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Walk-through of the daily checks with each steady-state owner in weeks 5 and 6, done by the steady-state owner with the hypercare owner watching [propose].",
+      "Hand over the hypercare log with every issue, cause, fix and the vendor or SAP ticket number.",
+      "Hand over the known issues list (section 6), the code map, the first-of-kind list and the measures report.",
+      "Update the user manuals (DOC-NSV-06 to -11), the Training Guide (DOC-NSV-04) and the Interface Specifications (DOC-NSV-16) with what hypercare found.",
+      "Agree the steady-state support hours and severity targets with the NNWW support desk; the Sev 1 to Sev 4 definitions of section 4 can stay [propose]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.4 Exit and handover sign-off"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Signs for",
+      "Decision (accept / accept with exceptions / not accepted)",
+      "Date"
+     ],
+     "rows": [
+      [
+       "New Services team lead (R-NSV-05)",
+       "Business process runs; exit criteria X1-X12",
+       "",
+       ""
+      ],
+      [
+       "Hypercare lead (SCv2 project)",
+       "Hypercare log closed or handed over",
+       "",
+       ""
+      ],
+      [
+       "Steady-state support lead [confirm role]",
+       "Support takes over checks and backlog",
+       "",
+       ""
+      ],
+      [
+       "WW Accounting lead [confirm role]",
+       "Payment and clarification routine",
+       "",
+       ""
+      ],
+      [
+       "Integration support lead",
+       "Interface monitoring routine",
+       "",
+       ""
+      ],
+      [
+       "S/4 programme lead [confirm role]",
+       "Open S/4 defects owned",
+       "",
+       ""
+      ]
+     ],
+     "widths": [
+      2.0,
+      2.2,
+      2.0,
+      0.8
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. IDs used in this plan",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Series",
+      "IDs used",
+      "Defined in"
+     ],
+     "rows": [
+      [
+       "To-be steps; exceptions",
+       "T02, T04, T11, T12, T19, T23, T24, T29, T30; E1-E17 (E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E16 in checks)",
+       "DOC-NSV-01 4.2, 4.5"
+      ],
+      [
+       "Autoflows; approvals",
+       "AF-NSV-01 to -13; AP-NSV-01 to -05",
+       "DOC-NSV-01 5.5, 5.6"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-01, -04 to -12, -14 to -23, -25 to -34",
+       "DOC-NSV-01 5.7"
+      ],
+      [
+       "Validations; determinations; mashups",
+       "VAL-NSV-01, -03; DET-NSV-01, -02; MSH-NSV-01 to -05",
+       "DOC-NSV-01 5.9, 5.10"
+      ],
+      [
+       "Interfaces; FRICE-W",
+       "IF-NSV-01 to -16; D4, D5, G15, SC-I10, SC-I11, OS-P02, #27, #18, S4-NSV-01 to -04, CFG-NSV-01 to -10",
+       "DOC-NSV-01 8, D.2"
+      ],
+      [
+       "Reports",
+       "RPT-NSV-01, -03, -04, -05, -08 to -13, -15 to -19",
+       "DOC-NSV-01 D.3"
+      ],
+      [
+       "Roles",
+       "R-NSV-01 to -14",
+       "DOC-NSV-01 D.1"
+      ],
+      [
+       "Tests; open decisions",
+       "TS-NSV-01 to -37 (G1), -25, -34; OD-NSV-01, -02, -04 to -06, -08, -09, -12 to -14, -17, -20, -21, -23, -24, -28",
+       "DOC-NSV-01 9, 10, D.4"
+      ],
+      [
+       "Screenshots",
+       "SS-NSV-01, -02, -04, -05, -07 to -10, -12 to -15, -23, -36, -45, -57; SS-NSV-83 [propose] (SS-NSV-65 to -82 are taken by other pack documents; registered in design Appendix D.6; the design owner adds it to Appendix C)",
+       "DOC-NSV-01 Appendix C; this plan 5.3"
+      ],
+      [
+       "Documents",
+       "DOC-NSV-01, -04, -06 to -13, -16 to -18, -21; this plan is DOC-NSV-14",
+       "DOC-NSV-01 D.5"
+      ],
+      [
+       "New in this plan [propose]",
+       "HC-NSV-01 to -20 daily checks; KI-NSV-01 to -25 known issues; HM-NSV-01 to -16 hypercare measures; go / no-go items G1-G12 and smoke tests S1-S6 (local to this plan); exit criteria X1-X12",
+       "Sections 2, 5, 6, 7, 8"
+      ]
+     ],
+     "widths": [
+      1.7,
+      3.9,
+      1.4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Note: G1-G12 in section 2.1 are local go / no-go item numbers of this plan; they are not the FRICE-W items G10 to G15 of the Development Register."
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Hypercare issue log fields",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The hypercare log is one list for all New Services issues [propose: in the programme's issue tool; [confirm tool]]. Fields:"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Content",
+      "Example (fictitious)"
+     ],
+     "rows": [
+      [
+       "Issue ID",
+       "HC log number from the tool",
+       "NSV-HC-0001"
+      ],
+      [
+       "Date and time opened",
+       "Eastern time",
+       "Day 2, 09:12"
+      ],
+      [
+       "Reported by (role)",
+       "Role and team, no name in reports",
+       "Key user New Services"
+      ],
+      [
+       "ZNSV case ID; other objects",
+       "Case ID; S/4 order, contract account, payment lot if relevant (test or masked in reports)",
+       "Case 999001; CA 999000123"
+      ],
+      [
+       "Process step",
+       "T-step and case flow step",
+       "T08 / step 10"
+      ],
+      [
+       "Check or known issue",
+       "HC-NSV-nn or KI-NSV-nn if it applies",
+       "KI-NSV-07"
+      ],
+      [
+       "Description and error text",
+       "What happened, what was expected",
+       "'NSV - Payment link' shows an empty amount"
+      ],
+      [
+       "Severity",
+       "Sev 1-4 (section 4) and the reason",
+       "Sev 3: manual copy works"
+      ],
+      [
+       "Resolver group",
+       "Section 3.1",
+       "SCv2 functional support"
+      ],
+      [
+       "Vendor or SAP ticket",
+       "Number and component",
+       "[SAP ticket number]"
+      ],
+      [
+       "Workaround",
+       "Text and date given",
+       "Copy the amount from the case field"
+      ],
+      [
+       "Root cause; fix",
+       "Cause and change made; case type version if changed",
+       "Placeholder not available for extension field"
+      ],
+      [
+       "Status",
+       "New, In analysis, Workaround, Fix in test, Fixed, Closed, Moved to backlog",
+       "Workaround"
+      ],
+      [
+       "Dates",
+       "Response, workaround, fix, closed; target met yes / no",
+       "-"
+      ]
+     ],
+     "widths": [
+      1.7,
+      3.2,
+      2.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix C. Daily check sheet",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "One sheet per business day. Owner fills the result before 08:45. R = Red opens or updates an issue in the log."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Check",
+      "Owner",
+      "Result (G / A / R)",
+      "Count / note",
+      "Issue ID"
+     ],
+     "rows": [
+      [
+       "HC-NSV-01",
+       "E-mail intake",
+       "Key user New Services; Integration support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-02",
+       "New cases and initial review SLA",
+       "Key user New Services",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-03",
+       "Failed autoflows",
+       "SCv2 administrator",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-04",
+       "Autoflows that did not run",
+       "SCv2 administrator; key user New Services",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-05",
+       "Approvals",
+       "New Services team lead",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-06",
+       "Deviation without approval",
+       "New Services team lead",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-07",
+       "BP, contract account and premise replication",
+       "Integration support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-08",
+       "SCv2 - S/4 add-on calls",
+       "Integration support; S/4 functional support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-09",
+       "New Service run and Manual Posting",
+       "Key user New Services; S/4 functional support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-10",
+       "Payment lots from the processor",
+       "Key user Accounting",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-11",
+       "Payments not yet set Paid",
+       "Key user New Services",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-12",
+       "NSI order release (payment gate)",
+       "Key user New Services; New Services team lead",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-13",
+       "Cityworks interface #27 and D5",
+       "Integration support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-14",
+       "Cityworks closure #18 and closure to the case",
+       "Integration support; key user New Services",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-15",
+       "Events (SC-I11, SC-I10, D4) if live",
+       "Integration support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-16",
+       "MiPortal requests (G15) if live",
+       "Integration support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-17",
+       "Stuck cases by stage",
+       "Key user New Services; New Services team lead",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-18",
+       "Fee validity and payment limits",
+       "Key user New Services",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-19",
+       "Move-in and first bill",
+       "Key user New Services; Billing back office",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-20",
+       "Users and access",
+       "Security support [confirm role]",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.9,
+      1.8,
+      0.8,
+      1.0,
+      0.7
+     ]
+    }
+   ]
+  }
+ ]
+}

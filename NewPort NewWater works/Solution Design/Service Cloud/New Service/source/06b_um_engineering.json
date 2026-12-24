@@ -1,0 +1,2700 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Engineering_Specialist_v1.0.docx",
+ "title": "New Services User Manual: Engineering Specialist",
+ "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - job reference for role R-NSV-02",
+ "header": "NNWW  |  SCv2 New Services User Manual Engineering Specialist",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "This manual is the job reference for the New Services Engineering Specialist (role R-NSV-02, document DOC-NSV-07). It tells you, task by task, what you do in SAP Service Cloud Version 2 (SCv2) and SAP S/4HANA Utilities in the to-be New Services process. It is not a training course; the Training Guide (DOC-NSV-04) explains the process for all roles.",
+  "All IDs (to-be steps T01-T30, exceptions E1-E17, autoflows AF-NSV, approvals AP-NSV, alerts AL-NSV, mashups MSH-NSV, screenshots SS-NSV, roles R-NSV) come from the master design NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx (DOC-NSV-01). Where this manual needs a new ID, it takes the next free number and marks it [propose]."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version for review, based on the End-to-End Solution Design v1.0 (sections 4-6, Appendices B, C and D) and BPD 10 v0.4."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Use this manual at your desk while you work a New Services case. Each task chapter gives the trigger, the design step (T..), the SOP sub-process, numbered steps with the screen or app, the fields and values to enter, and what happens next."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "widths": [
+      1.8,
+      5.2
+     ],
+     "rows": [
+      [
+       "Role",
+       "R-NSV-02 New Services Engineering Specialist (Appendix D.1 of the design)"
+      ],
+      [
+       "Document",
+       "DOC-NSV-07 NNWW_SCv2_New_Services_User_Manual_Engineering_Specialist_v1.0.docx"
+      ],
+      [
+       "Master design",
+       "DOC-NSV-01 End-to-End Solution Design v1.0: to-be flow 4.2, variants 4.3, exceptions 4.5, SCv2 configuration 5, S/4 design 6"
+      ],
+      [
+       "Business process",
+       "DOC-NSV-02 BPD 10 New Services and Development Requests v0.4"
+      ],
+      [
+       "As-is source",
+       "New Services SOP (June 2025), sub-processes A to I; research steps on SOP p.7 (A) and p.58 (C)"
+      ],
+      [
+       "Systems",
+       "SCv2 with the Utilities add-on; SAP S/4HANA Utilities 2025 through the SAP Fiori launchpad; NNWW GIS and other research sources"
+      ],
+      [
+       "Related manuals",
+       "Administrative Technician (DOC-NSV-06), Supervisor / Approver (DOC-NSV-10), Field Operations (DOC-NSV-11)"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Marks and references"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**[propose]** = a design proposal that NNWW has not yet agreed. **[confirm]** = must be checked in the tenant, with the S/4 programme or with NNWW before go-live.",
+      "**SG p.N** = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05. **SG2026 p.N** = the same guide, edition 2026-11-25. **FU p.N** = SAP Help 'Fiori for SAP Utilities' (S/4HANA 2025 FPS01). **EV p.N** = SAP Help 'Business Events for Utilities'.",
+      "**T01-T30** = to-be steps of the design (4.2). **Step n** = step n of the ZNSV case flow (design 5.4). **E1-E17** = exceptions (design 4.5).",
+      "Classic transactions such as IE02, IE03, ES56 and IW33 are opened from SAP Fiori launchpad tiles. Their Fiori equivalents are open (OD-NSV-22) [confirm]."
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Screenshots and test data",
+     "lines": [
+      "Grey boxes marked [Screenshot placeholder] show where a screenshot goes. Screenshots are taken after the real configuration (design Appendix C).",
+      "All examples use fictitious data only: 'TEST Developer LLC', '100 Test Avenue', 'Lot 12, TEST Subdivision', account and object numbers starting 999. Never copy real customer data into a manual, note or test."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Your role in New Services",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The Engineering Specialist finds out what a new service needs. You research the site, the existing water infrastructure and the tap. You write the result on the ZNSV case, so the Administrative Technician can choose the fee sheet and charge the right fees without a hand-over e-mail. For a service adjustment you also propose the fee. You own design step **T03** and case flow **step 4** (mandatory)."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Responsibilities"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Responsibility",
+      "SOP",
+      "Design step",
+      "Output on the case"
+     ],
+     "widths": [
+      0.35,
+      2.35,
+      1.2,
+      1.3,
+      1.8
+     ],
+     "rows": [
+      [
+       "1",
+       "Research a new service installation (undeveloped lot): services needed, tap, device location, site plan, easement",
+       "A3 (p.7)",
+       "T03; step 4",
+       "Research note; fields Tap number, Device location, Lot / subdivision, Site plan required, Easement required, Meter size requested"
+      ],
+      [
+       "2",
+       "Research a meter set on an existing service line (SDF); decide the project or individual agreement number",
+       "B (p.22-24, p.42-44)",
+       "T03; step 4; 4.3.1 unit 30 is the technician's [confirm split]",
+       "Premise, tap and device location recorded once; agreement number rule in the note"
+      ],
+      [
+       "3",
+       "Research a service adjustment (moved less than 5 ft) and propose the adjustment fee by service size",
+       "C2 (p.58)",
+       "4.3.2 unit 20",
+       "Draft NSI fee sheet with the 'Adjustment of Service' line; note"
+      ],
+      [
+       "4",
+       "Research a 2-inch sprinkler with detector check (SPDE)",
+       "I (p.115-121)",
+       "4.3.8 unit 20",
+       "SPDE type and 2-inch size in the fields and note"
+      ],
+      [
+       "5",
+       "Answer information-only (INFO) and relocation (REL) research",
+       "A (p.7, p.9)",
+       "T03",
+       "Research answer for 'NSV - Information only'; relocation facts"
+      ],
+      [
+       "6",
+       "Give the reason and amount for a fee deviation (credit, waiver, non-schedule amount)",
+       "A, B, C",
+       "T22 (input)",
+       "Justification note for AP-NSV-01"
+      ],
+      [
+       "7",
+       "Update tap and connection object data when assigned (SOP F)",
+       "F (p.94-98)",
+       "4.3.5 units 20-60 [confirm owner]",
+       "Connection object and tap updated in S/4; step 14 done"
+      ],
+      [
+       "8",
+       "Check address and tap size before the order is released (SOP G)",
+       "G (p.99)",
+       "4.3.6 unit 10 (technician in the design) [confirm owner]",
+       "Check result in the note"
+      ],
+      [
+       "9",
+       "Check that the NSI order and new objects match the research",
+       "A (p.15-17)",
+       "T07, T13 (review)",
+       "Note 'Order checked' or a correction request"
+      ],
+      [
+       "10",
+       "Research again when the field finds a different condition",
+       "-",
+       "E15",
+       "Revised research and fee proposal on the same case"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 What you do not do"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Triage, linking or creating the applicant, duplicate check and DQM address check (T02, Administrative Technician).",
+      "Sending e-mails to the requestor. All customer contact goes from the case by the Administrative Technician (T04, T08, T14). You may write the text of the research answer.",
+      "Setting the stage. The stage stays **RES Researching** during your work; the technician sets **FSN Fee sent** at T04.",
+      "Requesting or giving approvals. You give the reason; the technician requests AP-NSV-01; the Supervisor (R-NSV-05) approves.",
+      "Creating the contract account, running the New Service function (S4-NSV-01), posting fees, confirming payment, releasing the NSI order (T06-T12) or the move-in (T19).",
+      "Posting payments. New Services never posts payments (design 5.12, segregation)."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Your place in the end-to-end flow"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "Who",
+      "What happens",
+      "Your part"
+     ],
+     "widths": [
+      0.6,
+      1.5,
+      2.9,
+      2.0
+     ],
+     "rows": [
+      [
+       "T01, T21",
+       "Requestor; system",
+       "Request arrives by e-mail, phone or MiPortal; ZNSV case created; AF-NSV-01 acknowledgement; AF-NSV-09 team notice",
+       "You may see the notice AL-NSV-01"
+      ],
+      [
+       "T02",
+       "Administrative Technician",
+       "Triage: category, request purpose, jurisdiction, applicant, premise; stage RES",
+       "None; check the triage result when you open the case"
+      ],
+      [
+       "T03",
+       "**Engineering Specialist**",
+       "Research; case note; tap, device location, site plan, easement fields",
+       "**Your main task (chapters 6-10)**"
+      ],
+      [
+       "T22",
+       "Technician; Supervisor",
+       "Fee deviation approval AP-NSV-01 if needed",
+       "Reason and amount (chapter 11)"
+      ],
+      [
+       "T04-T11",
+       "Technician; requestor",
+       "Fee sheet, contract account, New Service run, payment link, payment, stage Paid",
+       "Order review after T07 (chapter 14)"
+      ],
+      [
+       "T12-T13",
+       "Technician; system",
+       "Release at stage Paid (step 13); #27 creates the Cityworks work order; D5 writes the number",
+       "Tap check before release (chapter 13)"
+      ],
+      [
+       "T15-T20",
+       "Distribution; system; technician",
+       "Field work, #18 posting, stage Installed, move-in, completion",
+       "Re-research only on E15 (chapter 15)"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.4 Hand-offs"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "From",
+      "To",
+      "What",
+      "How"
+     ],
+     "widths": [
+      1.5,
+      1.5,
+      2.2,
+      1.8
+     ],
+     "rows": [
+      [
+       "Administrative Technician",
+       "Engineering Specialist",
+       "Case ready for research (purpose not INFO, or INFO with a technical question)",
+       "Step 3 'Assign research' or case routing (SG p.133) [confirm step type]"
+      ],
+      [
+       "Engineering Specialist",
+       "Administrative Technician",
+       "Research done; recommended fee sheet and category",
+       "Step 4 done; research note; processor back to the technician [confirm]"
+      ],
+      [
+       "Engineering Specialist",
+       "Administrative Technician",
+       "Deviation reason and amount",
+       "Note with prefix 'DEVIATION'"
+      ],
+      [
+       "Distribution Services",
+       "Engineering Specialist",
+       "Field condition differs from the fee sheet (E15)",
+       "Reply e-mail attaches to the case; technician tells you"
+      ],
+      [
+       "Engineering Specialist",
+       "Cross-Connection Control",
+       "New detector check (SPDE)",
+       "Through the technician by case e-mail [confirm 10.20]"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. System access",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You need one SCv2 business role, one S/4 launchpad role and read access to the research sources outside SAP. Request missing access through the NNWW access process before go-live. The Security Roles document (DOC-NSV-15) holds the authorisation detail."
+    },
+    {
+     "t": "h2",
+     "text": "3.1 SCv2 business role and screens"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value",
+      "What it gives you",
+      "Ref"
+     ],
+     "widths": [
+      1.3,
+      1.9,
+      2.6,
+      1.2
+     ],
+     "rows": [
+      [
+       "Business role",
+       "Z_NEW_SERVICE (BPD-10), shared with the Administrative Technician",
+       "ZNSV cases (read, edit, notes, attachments), Library folder 'New Services', e-mail templates, mashups",
+       "Design 5.12; SG p.62-63"
+      ],
+      [
+       "Page layout",
+       "Page layout for research [propose], based on PL_SPECIALIST with the ZNSV extension fields",
+       "Research fields visible and editable on the case",
+       "Design D.1; SG p.49-51"
+      ],
+      [
+       "Business service",
+       "mashupService in Z_NEW_SERVICE",
+       "The mashups MSH-NSV-03, -04, -06 open inside SCv2",
+       "SG p.185"
+      ],
+      [
+       "Library",
+       "Folder 'New Services', restricted to New Services role holders [confirm team restriction]",
+       "Fee sheet templates, request form, guidelines",
+       "SG p.289-292"
+      ],
+      [
+       "Notifications",
+       "Bell in the shell bar",
+       "AL-NSV-01 and other team notices",
+       "SG p.24, p.189, p.198"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Shared role, different work",
+     "lines": [
+      "Z_NEW_SERVICE also allows Manual Posting, the CAA1 mashup and the move-in wizard for the technician. Do not use them. If NNWW wants a separate research role, the Security Roles document adds it [propose]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 S/4 launchpad role and apps"
+    },
+    {
+     "t": "p",
+     "text": "Launchpad role **Z_NSV_S4_ENGINEER** [propose] (design D.1; name open in OD-NSV-29). It holds the tiles below. Classic IS-U transactions come from SAP technical catalogs such as SAP_TC_ISU_MD_BE_APPS and SAP_TC_ISU_DM_BE_APPS (FU p.3). The plant maintenance transactions IE02, IE03, IW33 and IW38 are not in these catalogs; their catalog is [confirm]. The SAP business roles SAP_BR_METERDATA_SPEC_ISU and SAP_BR_BILLING_SPECIALIST_ISU carry Enterprise Search in SAP's delivery (FU p.28-30); NNWW puts the search into its own Z role [confirm]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "App / transaction",
+      "App ID or transaction",
+      "Use in your work",
+      "Step",
+      "Source"
+     ],
+     "widths": [
+      1.7,
+      1.5,
+      2.0,
+      0.8,
+      1.0
+     ],
+     "rows": [
+      [
+       "Enterprise Search: premise",
+       "Search model ESH_S_IEPREMISES; forward to Display Premise ES62",
+       "Find the premise or lot; filter Connection Object",
+       "T03, F20",
+       "FU p.28-30"
+      ],
+      [
+       "Enterprise Search: device",
+       "Search model ESH_S_IEDEVICES; ES57, IQ03, EG42",
+       "Find an installed meter at an existing service",
+       "T03 (SDF, ADJ)",
+       "FU p.32-33"
+      ],
+      [
+       "Display Premise",
+       "ES62 (classic)",
+       "Premise, connection object, installations",
+       "T03, G10",
+       "FU p.29-30"
+      ],
+      [
+       "Display Connection Object",
+       "ES57 (classic)",
+       "House or lot number, address",
+       "T03, G10",
+       "FU p.33"
+      ],
+      [
+       "Display installation",
+       "ES32 / EALZ (classic)",
+       "Installations of an existing premise",
+       "T03",
+       "FU p.30-31"
+      ],
+      [
+       "Change Connection Object",
+       "ES56 (NNWW tile)",
+       "House or lot number update (SOP F)",
+       "F30",
+       "Design 6.6"
+      ],
+      [
+       "Tap equipment display / change",
+       "IE03 / IE02 (NNWW tiles) [confirm Fiori app]",
+       "Tap number, size, address, SDF classification",
+       "T03, F40, G10",
+       "Design 6.6"
+      ],
+      [
+       "Data environment",
+       "NNWW tile; transaction [confirm]",
+       "Device location and objects of a premise",
+       "T03",
+       "Design 6.2"
+      ],
+      [
+       "NSI order display",
+       "IW33 (classic) [confirm Fiori app]; mashup MSH-NSV-03",
+       "Check order content after the New Service run",
+       "T07, T13",
+       "Design 6.4"
+      ],
+      [
+       "NSI order list (read)",
+       "IW38 variant (classic) [confirm role]",
+       "Tap releases for RPT-NSV-14",
+       "Weekly",
+       "Design D.3"
+      ],
+      [
+       "Launchpad page 'New Services'",
+       "Z role [propose]",
+       "Start point for all tiles above",
+       "All",
+       "SS-NSV-61"
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-61",
+     "caption": "Fiori launchpad space / page 'New Services' with the tiles of Appendix B - Z launchpad role [propose] - R-NSV-01, R-NSV-02",
+     "path": "S/4 Fiori launchpad > space 'New Services'"
+    },
+    {
+     "t": "h2",
+     "text": "3.3 SCv2 mashups you use"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Opens",
+      "Where in SCv2",
+      "Parameter",
+      "Status"
+     ],
+     "widths": [
+      1.0,
+      2.0,
+      1.7,
+      1.2,
+      1.1
+     ],
+     "rows": [
+      [
+       "MSH-NSV-04",
+       "Display premise and connection object (ES62)",
+       "Custom button on the case and on the premise; steps 2 and 4",
+       "Premise id",
+       "[confirm launchpad intent]"
+      ],
+      [
+       "MSH-NSV-06",
+       "NNWW GIS map",
+       "Custom tab on the case; step 4",
+       "Address or premise id",
+       "[confirm URL]"
+      ],
+      [
+       "MSH-NSV-03",
+       "Display the NSI order (IW33)",
+       "Custom button 'Open NSI order'; steps 13 and 16",
+       "S/4 order number",
+       "[confirm, OD-NSV-22]"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.4 Research sources outside SAP"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Source",
+      "What you check",
+      "Access"
+     ],
+     "widths": [
+      1.8,
+      3.4,
+      1.8
+     ],
+     "rows": [
+      [
+       "Waterworks GIS",
+       "Mains, existing service lines, hydrants, valves near the lot",
+       "Through MSH-NSV-06 or the GIS viewer [confirm]"
+      ],
+      [
+       "Jurisdiction GIS",
+       "Parcel, lot and subdivision, right of way",
+       "Locality web viewer [confirm]"
+      ],
+      [
+       "Property records",
+       "Owner of record, lot status (developed or undeveloped)",
+       "Locality records [confirm]"
+      ],
+      [
+       "AME (Asset Management Evolution)",
+       "Asset records of mains and service lines [confirm what is checked]",
+       "NNWW asset system [confirm]"
+      ],
+      [
+       "Tap sheets",
+       "Taps already planned or installed for the subdivision",
+       "Shared location [confirm]; later in S/4 only"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.5 Access check before your first case"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Sign in to SCv2. Open **Cases** and search for a test case (for example subject 'TEST Developer LLC - 100 Test Avenue'). You can open it and edit the research fields."
+      ],
+      [
+       "2",
+       "Open the bell. You see notifications."
+      ],
+      [
+       "3",
+       "Open the Library folder 'New Services'. You see the NSI and SDF fee sheet templates."
+      ],
+      [
+       "4",
+       "On a case with a premise, click the premise button (MSH-NSV-04). The S/4 premise opens inside SCv2. If the frame stays empty, report it to the SCv2 administrator (R-NSV-11): the S/4 host may be missing in Frame Source (SG p.185)."
+      ],
+      [
+       "5",
+       "Open the S/4 Fiori launchpad page 'New Services'. You see Enterprise Search, ES62, ES57, ES56, IE02, IE03, the data environment tile and IW33."
+      ],
+      [
+       "6",
+       "Open the GIS map tab (MSH-NSV-06) or the GIS viewer, and the jurisdiction GIS, property records, AME and tap sheets."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Case basics for your research",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Every New Services request is one case of type **ZNSV 'New service'**. The category says which SOP variant applies. The request purpose refines NSI. The stage shows the business progress; the status shows the lifecycle."
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Categories and what research means"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Category",
+      "SOP",
+      "What you research",
+      "Chapter"
+     ],
+     "widths": [
+      1.6,
+      0.6,
+      3.8,
+      1.0
+     ],
+     "rows": [
+      [
+       "MF_NSV_NSI New service installation",
+       "A",
+       "Undeveloped lot: all services needed; tap and device location if they exist; site plan; easement; meter size",
+       "6"
+      ],
+      [
+       "MF_NSV_SDF System development fee - meter set",
+       "B",
+       "Lot with a service line: yoke, box and meter only; existing tap and device location; agreement number rule; up to 5 lots per fee sheet",
+       "7"
+      ],
+      [
+       "MF_NSV_ADJ Service adjustment",
+       "C",
+       "Service moved less than 5 ft; adjustment fee by service size",
+       "8"
+      ],
+      [
+       "MF_NSV_SPDE Sprinkler with detector check",
+       "I",
+       "2-inch fire sprinkler service with detector check",
+       "9"
+      ],
+      [
+       "MF_NSV_DEMO Demolition",
+       "D",
+       "No research step in the design; on request only (premise and service facts)",
+       "-"
+      ],
+      [
+       "MF_NSV_FLOWTEST Flow test",
+       "E",
+       "No research; Strategic Governance does the test",
+       "-"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "MF_NSV_ADJ is not ZADJ",
+     "lines": [
+      "MF_NSV_ADJ is a service adjustment (moving the service). It has nothing to do with the billing adjustment case type ZADJ."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Request purpose codes (field 'Request purpose')"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Code",
+      "Meaning",
+      "Research focus"
+     ],
+     "widths": [
+      0.8,
+      1.8,
+      4.4
+     ],
+     "rows": [
+      [
+       "INFO",
+       "Information only",
+       "Answer the question; no BP, no fee (chapter 10)"
+      ],
+      [
+       "IRR",
+       "Irrigation meter",
+       "Irrigation service and meter size; existing domestic service at the lot"
+      ],
+      [
+       "REL",
+       "Relocation (more than 5 ft)",
+       "Old and new location; existing line abandonment (chapter 10)"
+      ],
+      [
+       "ADJ",
+       "Adjustment (less than 5 ft)",
+       "Category MF_NSV_ADJ (chapter 8)"
+      ],
+      [
+       "REPL",
+       "Replacement",
+       "Existing service and tap; size of the new service"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 Case flow steps that concern you"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Phase",
+      "Step",
+      "Type",
+      "Mand.",
+      "Your action"
+     ],
+     "widths": [
+      0.9,
+      2.3,
+      0.9,
+      0.6,
+      2.3
+     ],
+     "rows": [
+      [
+       "1 Intake",
+       "1 Capture request details",
+       "Input [confirm]",
+       "Yes",
+       "Read only. Tell the technician if purpose, jurisdiction, address or meter size is wrong"
+      ],
+      [
+       "1 Intake",
+       "3 Assign research",
+       "Assignment [confirm]",
+       "No",
+       "You receive the case (precondition: purpose not INFO)"
+      ],
+      [
+       "1 Intake",
+       "4 Research done; tap, device location, site plan, easement recorded",
+       "To-Do",
+       "Yes",
+       "**You complete it** (chapters 6-10)"
+      ],
+      [
+       "4 Construction",
+       "14 Tap data complete (SOP F)",
+       "To-Do",
+       "No",
+       "You complete it when you did the tap update (chapter 12)"
+      ],
+      [
+       "4 Construction",
+       "13 Release NSI order - payment gate",
+       "To-Do",
+       "No",
+       "Not yours. Never release an order"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.4 Fields you maintain"
+    },
+    {
+     "t": "p",
+     "text": "Extension fields of the case (design 5.9). Enter values exactly as shown. Fields you must not change are listed at the end of the table."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Type",
+      "Values / format (example)",
+      "When",
+      "Used next by"
+     ],
+     "widths": [
+      1.4,
+      0.8,
+      2.0,
+      1.2,
+      1.6
+     ],
+     "rows": [
+      [
+       "Tap number",
+       "Text",
+       "Tap equipment id from IE03 (example 999000123)",
+       "T03 if a tap exists",
+       "Order, SDF posting note, step 14"
+      ],
+      [
+       "Device location",
+       "Text",
+       "Functional location id (example 999-DL-00045)",
+       "T03 if it exists",
+       "NSI order, research"
+      ],
+      [
+       "Lot / subdivision",
+       "Text",
+       "Free text (example 'Lot 12, TEST Subdivision')",
+       "T03",
+       "Fee sheet, step 14, tap search"
+      ],
+      [
+       "Site plan required",
+       "Code list",
+       "Yes, No",
+       "T03",
+       "Fee sheet tick box"
+      ],
+      [
+       "Easement required",
+       "Code list",
+       "Yes, No",
+       "T03",
+       "Fee sheet tick box"
+      ],
+      [
+       "Meter size requested",
+       "Code list",
+       "5/8 inch ... 2 inch and larger [confirm list]",
+       "T03 (check or set)",
+       "Fee lines, SDF amount, SPDE"
+      ],
+      [
+       "Premise",
+       "Text",
+       "Premise id from ES62 (example 9990004567)",
+       "T03 only if empty and the premise exists",
+       "Mashups, D5, SC-I11"
+      ],
+      [
+       "Request purpose; Jurisdiction",
+       "Code list",
+       "As set at triage",
+       "Read; ask the technician to change",
+       "Fee sheet, routing"
+      ],
+      [
+       "**Do not change**",
+       "-",
+       "New service stage, Approval reason, Deviation amount, Fee sheet date, Contract account, S/4 order number, Cityworks work order",
+       "-",
+       "Technician and integration own them"
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-81",
+     "caption": "ZNSV case: research fields and research note, phase Intake step 4 [propose] - Agent: case detail - R-NSV-02",
+     "path": "Agent: Cases > case detail > phase Intake > step 4"
+    },
+    {
+     "t": "h2",
+     "text": "4.5 Stages you will see"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Stage code",
+      "Value",
+      "Status",
+      "Meaning for you"
+     ],
+     "widths": [
+      0.9,
+      1.9,
+      1.5,
+      2.7
+     ],
+     "rows": [
+      [
+       "RCV",
+       "Received",
+       "01 Open",
+       "Not triaged yet. Wait for the technician"
+      ],
+      [
+       "RES",
+       "Researching",
+       "02 In Process",
+       "Your work. Stage stays RES until the fee sheet is sent"
+      ],
+      [
+       "FSN / FAC / AWP",
+       "Fee sent / Fee accepted / Awaiting payment",
+       "04 / 02 / 04",
+       "Research is closed. Change only through E15 or by agreement with the technician"
+      ],
+      [
+       "PAD / CON",
+       "Paid / In construction",
+       "Z1 / Z2 (tenant Y1 / Y2)",
+       "Tap check before release (SOP G, 4.3.6 unit 10) and order review"
+      ],
+      [
+       "CAN",
+       "Cancelled",
+       "Z8",
+       "Stop all work on the case"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Task: Start your day - notifications and work list",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "System"
+     ],
+     "widths": [
+      2.2,
+      1.6,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Start of the working day, or a new notification",
+       "T21 (AL-NSV-01); T03",
+       "A3 (p.7)",
+       "SCv2: Notifications, Cases"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Sign in to SCv2."
+      ],
+      [
+       "2",
+       "Click the bell. The drop-down shows the latest five items; **Show All** opens the list (SG p.24, p.189). Look for 'New service request' (AL-NSV-01, from AF-NSV-09). It is for information: the technician triages first."
+      ],
+      [
+       "3",
+       "Open **Cases** and choose the saved search **'NSV - research open'** [propose]: case type = ZNSV, stage = RES (Researching), processor = me, step 4 not done. SG p.20 shows the advanced case search with filters; saving it as a named search, and filters on extension fields and steps, are [confirm in tenant]."
+      ],
+      [
+       "4",
+       "Sort by **Created On**, oldest first. Check the service level due dates; the initial review target is 1 business day and is the technician's (AL-NSV-18)."
+      ],
+      [
+       "5",
+       "Open the oldest case and go to chapter 6 (or chapters 7 to 10 for the other categories)."
+      ],
+      [
+       "6",
+       "Before you finish the day, run the saved search again. Every case in it has either a research note or a note 'Waiting for: ...' with the reason."
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Saved search",
+      "Filter",
+      "Purpose",
+      "Status"
+     ],
+     "widths": [
+      1.6,
+      2.5,
+      1.9,
+      1.0
+     ],
+     "rows": [
+      [
+       "NSV - research open",
+       "Case type ZNSV; stage RES; processor = me",
+       "Your research backlog (AL-NSV-35)",
+       "[propose]"
+      ],
+      [
+       "NSV - research team",
+       "Case type ZNSV; stage RES; team Engineering / New Service",
+       "Pick up when a colleague is absent",
+       "[propose]"
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-82",
+     "caption": "Saved search 'NSV - research open' on the case list [propose] - Agent: Cases > saved search - R-NSV-02",
+     "path": "Agent: Cases list > advanced search with filters (SG p.20); save option [confirm]"
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** No autoflow fires when you open or sort cases. The cases stay with you until you complete step 4."
+    }
+   ]
+  },
+  {
+   "h": "6. Task: Research a new service installation (NSI)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Case MF_NSV_NSI (purpose IRR, REL or REPL, or none) assigned to you at step 3",
+       "T03",
+       "A3 (p.7)",
+       "Phase Intake, step 4 (mandatory)"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Take over the case"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Open the case from the saved search. Check that you are the processor. If the Assignment step 3 did not set you, ask the technician to assign the case (SG p.133) [confirm step type]."
+      ],
+      [
+       "2",
+       "Open the **Attachments** and read the Field Installation Request form (attachment type ZNRQ [propose]). Read the timeline for the e-mail text and any MiPortal data."
+      ],
+      [
+       "3",
+       "Check the triage values: category MF_NSV_NSI, Request purpose, Jurisdiction, service address or lot, Meter size requested. If one is wrong or missing, add a note 'Triage correction: ...' and tell the technician. Do not e-mail the requestor yourself."
+      ],
+      [
+       "4",
+       "If the form is incomplete (no lot, no address, no meter size), add a note 'Waiting for: missing data ...'. The technician asks the requestor from the case."
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-25",
+     "caption": "ZNSV case created from e-mail: stage Received, category, timeline - Agent: Cases > case detail - R-NSV-01, R-NSV-02",
+     "path": "Agent: Cases > case detail"
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Find the premise, connection object and tap in S/4"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "If the case has a premise, click the premise button (**MSH-NSV-04**). Display Premise (ES62) opens inside SCv2. Go to step 4 of this list."
+      ],
+      [
+       "2",
+       "If the case has no premise: open the S/4 Fiori launchpad, page 'New Services', **Enterprise Search**. Choose the premise search (model ESH_S_IEPREMISES) and filter **Connection Object** (FU p.29-30). Enter the street and house number, or the postal code and city (FU p.29-30). The SOP habit of searching by subdivision name in capital letters (example 'TEST SUBDIVISION') is not a listed search attribute [confirm]."
+      ],
+      [
+       "3",
+       "Do not search by installation or contract for a new lot. Installation search ignores installations that are not in operation, and contract search shows only active contracts (FU p.30, p.35). An undeveloped lot usually has no premise: note 'No premise in S/4' and go to 6.3."
+      ],
+      [
+       "4",
+       "In ES62 note the premise id. Open the connection object (ES57) and check the house or lot number and the address (FU p.33)."
+      ],
+      [
+       "5",
+       "Open the **data environment** tile [confirm transaction] for the premise. Note the device location id and any installations (ES32 / EALZ, FU p.30-31)."
+      ],
+      [
+       "6",
+       "Open **IE03** for the tap of the device location or subdivision. Note the tap number, tap size, address and classification (project or individual agreement number, SDC paid date and status)."
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-51",
+     "caption": "Enterprise Search: premise, installation, device, contract - ESH_S_IEPREMISES / ESH_S_IEINSTS / ESH_S_IEDEVICES / ESH_S_IECONTS - R-NSV-01, R-NSV-02, R-NSV-03",
+     "path": "S/4 Fiori launchpad > Enterprise Search (FU p.28-36)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-46",
+     "caption": "Technical master data: connection object, premise, installation, device location - ES57 / ES62 / ES32 / EALZ - R-NSV-02, R-NSV-01",
+     "path": "ES57 / ES62 / ES32 / EALZ (FU p.29-33)"
+    },
+    {
+     "t": "h2",
+     "text": "6.3 Check GIS, property records, AME and tap sheets"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Open the case tab **GIS map** (**MSH-NSV-06**) [confirm URL], or the Waterworks GIS viewer. Check the main in front of the lot, an existing service line or stub, hydrants and valves."
+      ],
+      [
+       "2",
+       "Open the jurisdiction GIS. Check parcel, lot and subdivision and the right of way. Counties need a VDOT right-of-way permit: note it, because the fee sheet has the VDOT pavement repair line."
+      ],
+      [
+       "3",
+       "Check the property records: owner of record and whether the lot is developed."
+      ],
+      [
+       "4",
+       "Check AME for the asset records of the main and service line [confirm what NNWW checks in AME]."
+      ],
+      [
+       "5",
+       "Check the tap sheets for taps already planned or installed in the subdivision. If a tap exists, use its number from IE03, not from the sheet."
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.4 Decide and record the result"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Decide the current condition. **Undeveloped lot, no service line**: NSI fee sheet, all new services. **Service line exists, only yoke, box and meter needed**: SDF fee sheet; tell the technician to change the category to MF_NSV_SDF (chapter 7). **Move of the service**: less than 5 ft = MF_NSV_ADJ (chapter 8); more than 5 ft = purpose REL (chapter 10)."
+      ],
+      [
+       "2",
+       "Fill the fields (4.4): **Tap number**, **Device location**, **Lot / subdivision**, **Site plan required** = Yes or No, **Easement required** = Yes or No, **Meter size requested** (check or set). Fill **Premise** only if it is empty and the premise exists."
+      ],
+      [
+       "3",
+       "Add a note with the research text (template in the box below). Start the note with 'RESEARCH'."
+      ],
+      [
+       "4",
+       "Attach evidence if useful (GIS print, tap sheet extract, site plan) with attachment type ZPLN 'Site plan / permit' [propose] (SG p.254). The file size limit is set by the administrator, at most 200 MB (SG p.260)."
+      ],
+      [
+       "5",
+       "Save the case. If VAL-NSV-03 warns 'category outside MF_NSV', the category is wrong: tell the technician (E-R6 in chapter 19)."
+      ],
+      [
+       "6",
+       "Mark step 4 **'Research done; tap, device location, site plan, easement recorded'** as done."
+      ],
+      [
+       "7",
+       "Hand the case back: set the processor to the technician, or add a note to the technician [confirm the hand-back method in the tenant]."
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Research note template (example with test data)",
+     "lines": [
+      "RESEARCH - 23 Dec 2026 - Engineering Specialist",
+      "Condition: undeveloped lot, Lot 12, TEST Subdivision, 100 Test Avenue. No service line. 8-inch main in front of the lot (GIS).",
+      "Recommended fee sheet: NSI. Services: new 3/4-inch service and 5/8-inch meter; meter fee; service fee; SDF; permit; pavement repair (county road, VDOT permit).",
+      "Tap: none yet. Device location: none. Premise: none in S/4.",
+      "Site plan required: Yes. Easement required: No.",
+      "Sources checked: S/4 Enterprise Search, Waterworks GIS, jurisdiction GIS, property records, AME, tap sheets.",
+      "Open points: none."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** No autoflow fires on step 4. The technician picks the fee sheet from the Library, requests AP-NSV-01 if there is a deviation (T22) and sends 'NSV - Fee sheet' (T04, stage FSN). DET-NSV-01 then sets 'Fee valid until', 'Payment due' and 'Fee reminder date' from the fee sheet date. The New Service function (S4-NSV-01) later creates the connection object, premise, installations, device location, tap and the unreleased NSI order from these facts (T07)."
+    }
+   ]
+  },
+  {
+   "h": "7. Task: Research a meter set on an existing service (SDF)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Case MF_NSV_SDF, or NSI research shows a service line exists",
+       "T03; 4.3.1 unit 30 (design owner: technician) [confirm split]",
+       "B (p.22-24, p.42-44)",
+       "Phase Intake, step 4"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Do 6.1 and 6.2. For SDF the premise exists: find it with Enterprise Search (premise, filter Connection Object) or the premise button MSH-NSV-04 (FU p.29-30)."
+      ],
+      [
+       "2",
+       "Record the premise, device location and tap **once** on the case: fields Premise, Device location, Tap number. Nobody prints or writes them on paper any more (SOP p.24)."
+      ],
+      [
+       "3",
+       "In **IE03**, read the tap classification: project number or individual agreement number, SDC paid date, SDC paid amount and SDC status."
+      ],
+      [
+       "4",
+       "Decide the agreement number the technician will enter after payment (SOP p.42-43): project **Active** = the project number; project **Closed** = the individual agreement number of the current fiscal year, format yyI#### (example 27I0001; the first two digits follow the fiscal year). Write the decision in the note [confirm rule owner]."
+      ],
+      [
+       "5",
+       "If the request covers more lots (up to 5 per SDF fee sheet), list every lot with its tap number and device location in the note. The fields hold the first lot only [propose]."
+      ],
+      [
+       "6",
+       "Check the meter size. The SDF amount depends on it (example 2,520.00 for 5/8 inch, design 2). The technician posts it with Manual Posting, transaction 'NSI-SDF'."
+      ],
+      [
+       "7",
+       "Add the note 'RESEARCH - SDF' with: lots, taps, device locations, meter sizes, agreement number rule, sources checked."
+      ],
+      [
+       "8",
+       "Mark step 4 as done and hand the case back."
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-47",
+     "caption": "Tap equipment classification (SDF agreement, size, status) - IE02 / IE03 - R-NSV-02",
+     "path": "IE02 / IE03 (S/4 Fiori launchpad tile)"
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** The technician sends the SDF fee sheet, creates the miscellaneous contract account, posts the SDF before the payment link and, after payment, updates the tap classification in IE02 (4.3.1 unit 70) with your agreement number. The meter-set order (S4-NSV-02 or the S4-NSV-01 SDF variant [confirm O17]) is released only at stage Paid."
+    }
+   ]
+  },
+  {
+   "h": "8. Task: Research a service adjustment and propose the fee",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Case MF_NSV_ADJ: request to move the service less than 5 ft",
+       "4.3.2 unit 20; T03",
+       "C2 (p.58)",
+       "Phase Intake, step 4"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Do 6.1 to 6.3. Confirm from GIS and the request that the move is **less than 5 ft**. If it is more than 5 ft, it is a relocation: ask the technician to change the category to MF_NSV_NSI with purpose REL (chapter 10)."
+      ],
+      [
+       "2",
+       "Find the existing service size, tap and meter (Enterprise Search device, ESH_S_IEDEVICES; IE03) (FU p.32-33)."
+      ],
+      [
+       "3",
+       "In SCv2 open the **Library**, folder 'New Services', file 'NSI fee sheet template 07-01-2024' (SG p.289-292). Download it."
+      ],
+      [
+       "4",
+       "Fill the line **'Adjustment of Service'** with the amount for the service size from the published schedule. Fill the other lines only if the research shows they apply."
+      ],
+      [
+       "5",
+       "Upload the filled sheet to the case as attachment type ZFEE 'Fee sheet' (unsigned) [propose] (SG p.254). Name it 'ADJ fee proposal - <case id>'."
+      ],
+      [
+       "6",
+       "Check the premise for an active contract. If the account must close for the work, write 'ZMOV needed' in the note; the technician creates the ZMOV sub-case for Customer Service [confirm 10.10]."
+      ],
+      [
+       "7",
+       "If the amount is **not** from the schedule, add a note starting 'DEVIATION' with the reason and the amount difference (chapter 11). The technician requests AP-NSV-01."
+      ],
+      [
+       "8",
+       "Add the note 'RESEARCH - ADJ' and mark step 4 as done. Hand the case back."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** The technician checks the sheet and sends 'NSV - Fee sheet'. If you wrote a deviation, VAL-NSV-01 blocks stage Fee sent while Deviation amount > 0 and the approval is not approved [confirm usable field]. The technician posts 'Adjustment of service' with Manual Posting before the payment link; ZFPE1M and FLP9 are retired (S4-NSV-04) [confirm]."
+    }
+   ]
+  },
+  {
+   "h": "9. Task: Research a sprinkler service with detector check (SPDE)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Case MF_NSV_SPDE: request for a 2-inch fire sprinkler service with detector check",
+       "4.3.8 unit 20; T03",
+       "I (p.115-121); intake as A [confirm 10.11]",
+       "Phase Intake, step 4"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Do 6.1 to 6.3 as for NSI."
+      ],
+      [
+       "2",
+       "Check that the main can serve a 2-inch fire service at the lot (GIS, AME) and whether a domestic service exists or is also requested."
+      ],
+      [
+       "3",
+       "Set **Meter size requested** = 2 inch (from the code list) and write 'Installation type SPDE' in the note. The technician enters the SPDE type in the New Service function (S4-NSV-01)."
+      ],
+      [
+       "4",
+       "Set **Site plan required** and **Easement required** from the research. A fire service usually needs a site plan [confirm NNWW rule]."
+      ],
+      [
+       "5",
+       "Note 'Cross-Connection Control: new detector check' so that the technician informs Cross-Connection Control from the case (4.3.8 unit 70) [confirm 10.20]."
+      ],
+      [
+       "6",
+       "Add the note 'RESEARCH - SPDE' and mark step 4 as done. Hand the case back."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** As NSI: fee sheet with the SPDE lines [confirm], payment, New Service run with SPDE type, release at stage Paid, closure and move-in (4.3.7)."
+    }
+   ]
+  },
+  {
+   "h": "10. Task: Information-only and relocation requests",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "10.1 Information-only request (purpose INFO)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Case with purpose INFO and a technical question (for example 'Is there water at the lot?')",
+       "T03; test NSV-E2E-03",
+       "A (p.9, code INFO)",
+       "Step 3 is skipped (precondition); the technician sends the case to you by note or processor"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Research as in 6.2 and 6.3, only as far as the question needs."
+      ],
+      [
+       "2",
+       "Write the answer in plain language in a note 'RESEARCH - INFO ANSWER'. The technician copies it into 'NSV - Information only'."
+      ],
+      [
+       "3",
+       "Do not fill fee or tap fields unless the facts are certain. No business partner is created for INFO."
+      ],
+      [
+       "4",
+       "Mark step 4 as done. If the open mandatory steps block completion, the technician marks steps 6 and 11 with 'N/A - information only' (design 5.4) [confirm CT-11]."
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.2 Relocation of the service (purpose REL, more than 5 ft)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Research the old and the new location (6.2, 6.3). Record the existing tap and device location in the fields."
+      ],
+      [
+       "2",
+       "Write in the note which fee lines apply: 'Relocation of Service' and, if the old line is taken out of use, 'Existing Line Abandonment Fee'."
+      ],
+      [
+       "3",
+       "Mark step 4 as done and hand the case back. The flow continues as NSI."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. Task: Give the reason for a fee deviation (input to AP-NSV-01)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Approval"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Your research shows a credit, a waiver or an amount outside the published schedule",
+       "T22 (input); E3 on return",
+       "A, B, C fee sheets",
+       "AP-NSV-01 fee deviation"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Add a note starting **'DEVIATION'**: the fee line, the scheduled amount, the proposed amount, the difference (Deviation amount) and the reason (example 'SDF credit: tap already paid under project 27P0001 (test value)')."
+      ],
+      [
+       "2",
+       "Attach the evidence (tap sheet, earlier fee document number) with attachment type ZFEE or ZPLN [propose]."
+      ],
+      [
+       "3",
+       "Tell the technician. The technician sets **Approval reason** = Fee deviation and **Deviation amount**, sets status Pending Approval (tenant Y3) and requests AP-NSV-01 at step 5. You do not change these fields."
+      ],
+      [
+       "4",
+       "If the Supervisor **returns** the request (E3), revise the note and the amount and tell the technician. If it is **rejected**, the scheduled fee applies."
+      ],
+      [
+       "5",
+       "Above the threshold, WW Accounting approves as step 2 of AP-NSV-01 (threshold open, OD-NSV-02) [confirm]."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** Approvers get the approval notification and the 'NSV - Approval request' e-mail (AL-NSV-04). The technician gets the response (AL-NSV-05). VAL-NSV-01 blocks stage Fee sent until the approval is approved."
+    }
+   ]
+  },
+  {
+   "h": "12. Task: Update tap information (SOP F)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "A tap lacks address, lot or size before release, and the technician assigns the update to you [confirm owner: the design gives F to the technician; Appendix B gives you IE02 and ES56]",
+       "4.3.5 units 20-60",
+       "F (p.94-98)",
+       "Phase Construction, step 14 (not mandatory)"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "In Enterprise Search, search the premise by street, postal code or city and filter **Connection Object** (FU p.29-30). Search by subdivision name in capitals is the SOP habit; whether Enterprise Search finds it is [confirm]."
+      ],
+      [
+       "2",
+       "Open **ES56** (Change Connection Object). Enter the house number or the lot number. Save."
+      ],
+      [
+       "3",
+       "Open **IE02** (Change Equipment) for the tap. Enter the tap size. Save."
+      ],
+      [
+       "4",
+       "S/4 raises the business event 'Utilities Connection Object - Changed' (EV p.2-3). The premise and connection object replicate to SCv2 (design 6.2). Allow some minutes, then open the premise on the case and check the new value."
+      ],
+      [
+       "5",
+       "On the open ZNSV case, mark step **14 'Tap data complete'** as done, or add the note 'TAP UPDATED - house / lot number ..., tap size ...'."
+      ],
+      [
+       "6",
+       "If the address is unknown to DQM (new construction), keep the lot-based address and note it; the address is added later (BPD-01 DQM exception rule) [confirm]."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** The technician releases the order at stage Paid (step 13). #27 sends it to Cityworks. RPT-NSV-14 'Taps updated and released' lists your IE02 changes."
+    }
+   ]
+  },
+  {
+   "h": "13. Task: Check address and tap size before release (SOP G)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Technician asks for a check before a single or bulk release of tap orders",
+       "4.3.6 unit 10 (design owner: technician) [confirm owner]",
+       "G (p.99)",
+       "Before step 13 (technician)"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Open **IE03** for each tap and **ES57** for its connection object."
+      ],
+      [
+       "2",
+       "Check: address or lot number filled; tap size filled; tap matches the device location on the case."
+      ],
+      [
+       "3",
+       "Add the note 'RELEASE CHECK OK' or 'RELEASE CHECK FAILED - reason'. For a bulk release, list the order numbers that pass."
+      ],
+      [
+       "4",
+       "If a check fails, do the tap update (chapter 12) or tell the technician. A tap released without address or size is an S/4 programme check [confirm 10.19]."
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Payment gate",
+     "lines": [
+      "You never release an order. The technician releases only at stage Paid, or with AP-NSV-02 approved (step 13, decision 8). A bulk release must skip orders of unpaid cases."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "14. Task: Review the NSI order after the New Service run",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Case flow"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "The technician has run the New Service function and written the order number on the case (optional review on request)",
+       "T07, T13",
+       "A (p.15-17)",
+       "Phases Payment and Construction"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "On the case, click **'Open NSI order'** (**MSH-NSV-03**), or open IW33 from the launchpad with the field 'S/4 order number' (example 999400012)."
+      ],
+      [
+       "2",
+       "Header: check the functional location (= Device location field) and the equipment (= Tap number field)."
+      ],
+      [
+       "3",
+       "Operations tab: one operation per installation type, with the standard text key of the installation type (design 6.4). Check it matches your research (for example a 2-inch SPDE line for MF_NSV_SPDE)."
+      ],
+      [
+       "4",
+       "Check the new technical objects in ES62 / ES57 / ES32 (premise, connection object, installations) against the research note."
+      ],
+      [
+       "5",
+       "Add the note 'ORDER CHECKED' or 'ORDER CORRECTION NEEDED - ...'. A correction is done by the technician before release, with the S/4 programme if needed."
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-40",
+     "caption": "NSI order operations (and components if any) - IW32 > Operations tab - R-NSV-01, R-NSV-02",
+     "path": "IW33 / IW32 > Operations tab (classic; Fiori app [confirm])"
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** After payment the technician releases the order (T12). #27 creates the Cityworks work order and D5 writes its number on the case (T13). You see the number in the field 'Cityworks work order'."
+    }
+   ]
+  },
+  {
+   "h": "15. Task: Research again when the field condition differs (E15)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Trigger",
+      "Design step",
+      "SOP",
+      "Exception"
+     ],
+     "widths": [
+      2.4,
+      1.4,
+      1.2,
+      2.0
+     ],
+     "rows": [
+      [
+       "Distribution reports on the case that the site differs from the fee sheet (for example the line is unusable)",
+       "T15; E15",
+       "-",
+       "E15 field condition differs"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Action"
+     ],
+     "widths": [
+      0.4,
+      6.6
+     ],
+     "rows": [
+      [
+       "1",
+       "Read the Distribution reply in the case timeline (the reply e-mail attaches to the case)."
+      ],
+      [
+       "2",
+       "Research again (6.2, 6.3) for the reported point only."
+      ],
+      [
+       "3",
+       "Update the fields and add a note 'RESEARCH REVISED - reason, extra services, extra fee lines'. Attach a revised fee proposal (ZFEE) if the fee changes."
+      ],
+      [
+       "4",
+       "If the extra amount is not from the schedule, add a 'DEVIATION' note (chapter 11)."
+      ],
+      [
+       "5",
+       "Tell the technician. Work stops until the revised fee is signed and paid (BPD-10 exceptions)."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "**What happens next.** The technician sends a revised fee sheet on the same case, posts the extra fee and confirms payment. The stage moves back through FSN, AWP and PAD; AF-NSV-02 notifies the team again when the stage is set to PAD."
+    }
+   ]
+  },
+  {
+   "h": "16. Task: Weekly checks",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Check",
+      "Where",
+      "What to look for",
+      "Action"
+     ],
+     "widths": [
+      1.6,
+      1.8,
+      2.0,
+      1.6
+     ],
+     "rows": [
+      [
+       "Own research backlog",
+       "Saved search 'NSV - research open' [propose] (AL-NSV-35)",
+       "Cases in RES older than 5 business days [propose]",
+       "Finish or note 'Waiting for: ...'"
+      ],
+      [
+       "Taps updated and released",
+       "RPT-NSV-14: IE02 change documents; IW38 release list [confirm report]",
+       "Taps changed without a note on the case",
+       "Add the note on the case"
+      ],
+      [
+       "Revised research",
+       "Cases with a note 'RESEARCH REVISED' (E15)",
+       "Revised fee not sent after 2 business days [propose]",
+       "Remind the technician"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "17. Alerts and notifications you receive",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "In-app notices come from autoflow rules with 'Send Info Notification' to a role or employee (SG p.198). Whether the role list of the tenant holds business role Z_NEW_SERVICE, which you share with the technician, is [confirm in tenant]. If it does, you see all New Services team notices. Act only on the ones marked 'Act' below."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Notice",
+      "Channel / source",
+      "Meaning",
+      "What you do"
+     ],
+     "widths": [
+      0.9,
+      1.4,
+      1.5,
+      1.6,
+      1.6
+     ],
+     "rows": [
+      [
+       "AL-NSV-01",
+       "New service request",
+       "In-app; AF-NSV-09 on create",
+       "A ZNSV case was created",
+       "Info. Wait for triage and assignment"
+      ],
+      [
+       "AL-NSV-35 [propose]",
+       "Research assigned",
+       "Work list 'NSV - research open'",
+       "A case in RES has you as processor",
+       "**Act**: research (chapters 6-10)"
+      ],
+      [
+       "AL-NSV-09",
+       "Paid - release the order / send the sever request",
+       "In-app; AF-NSV-02",
+       "Fee paid; the technician can release",
+       "Info. Do the release check if asked (chapter 13)"
+      ],
+      [
+       "AL-NSV-14",
+       "Move-in due",
+       "In-app; AF-NSV-04",
+       "Installation posted; stage INS",
+       "Info. No action"
+      ],
+      [
+       "AL-NSV-17",
+       "Cancelled",
+       "In-app and e-mail; AF-NSV-07",
+       "Case status Z8",
+       "**Act**: stop research; add a note if you had open work"
+      ],
+      [
+       "AL-NSV-24",
+       "New service in progress",
+       "Account alert (G12) [propose] [confirm]",
+       "Open ZNSV case on the account",
+       "Info. Open the case before you research the same premise again"
+      ],
+      [
+       "(E15)",
+       "Field condition report",
+       "Reply e-mail on the case",
+       "Site differs from the fee sheet",
+       "**Act**: chapter 15"
+      ]
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-31",
+     "caption": "In-app notification in the bell (example 'Paid - release the order', AF-NSV-02) - Agent: Notifications - R-NSV-01, R-NSV-02",
+     "path": "Agent: Notifications (SG p.24, p.189)"
+    },
+    {
+     "t": "p",
+     "text": "AL-NSV-35 is a new alert in this manual [propose]: a work-list alert, not an autoflow. It needs no build except the saved search. If the tenant offers scheduled autoflow rules (OD-NSV-05), an in-app reminder for research older than 5 business days can be added later [propose]."
+    }
+   ]
+  },
+  {
+   "h": "18. Approvals",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You neither give nor request approvals. You supply the facts for AP-NSV-01. The table shows your part in each approval process (design 5.6)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "What is approved",
+      "Requested by",
+      "Approver",
+      "Your part"
+     ],
+     "widths": [
+      0.9,
+      1.9,
+      1.2,
+      1.5,
+      1.5
+     ],
+     "rows": [
+      [
+       "AP-NSV-01",
+       "Fee deviation: credit, waiver, non-schedule amount, ADJ fee not from the schedule",
+       "Technician (T22, step 5)",
+       "Supervisor; WW Accounting above the threshold",
+       "Reason and amount in a 'DEVIATION' note; revise on return (E3)"
+      ],
+      [
+       "AP-NSV-02",
+       "Release before full payment",
+       "Technician (T25)",
+       "Supervisor and WW Accounting",
+       "None. Tap check if asked"
+      ],
+      [
+       "AP-NSV-03",
+       "Refund or fee reversal after payment",
+       "Technician (E17)",
+       "Supervisor and WW Accounting",
+       "None"
+      ],
+      [
+       "AP-NSV-04",
+       "Keep the fee after the 30-day validity",
+       "Technician (E2)",
+       "Supervisor",
+       "Confirm the research is still valid, if asked"
+      ],
+      [
+       "AP-NSV-05",
+       "Demo sever before the account is closed",
+       "Technician",
+       "Supervisor and Customer Service supervisor [confirm]",
+       "None"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "19. Common errors and fixes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Problem",
+      "Cause",
+      "Fix",
+      "Ref"
+     ],
+     "widths": [
+      0.5,
+      1.6,
+      1.6,
+      2.4,
+      0.9
+     ],
+     "rows": [
+      [
+       "E-R1",
+       "Premise not found in Enterprise Search",
+       "New lot: no premise yet; or search by installation or contract",
+       "Search premise by street, postal code or city with filter Connection Object; subdivision name in capitals [confirm]. No premise = note 'No premise in S/4'",
+       "FU p.29-30, p.35"
+      ],
+      [
+       "E-R2",
+       "Premise button (MSH-NSV-04) or GIS tab shows an empty frame",
+       "Host missing in Frame Source, or mashupService not in the role",
+       "Open ES62 or GIS directly. Report to the SCv2 administrator (R-NSV-11)",
+       "SG p.185"
+      ],
+      [
+       "E-R3",
+       "Cannot complete step 4",
+       "Not processor; or step locked because the case is completed or cancelled",
+       "Ask the technician to assign you; on a closed case add a note only",
+       "Design 5.4"
+      ],
+      [
+       "E-R4",
+       "Research fields not on the screen",
+       "Page layout for research not assigned",
+       "Ask the SCv2 administrator for the research page layout [propose]",
+       "SG p.49-51"
+      ],
+      [
+       "E-R5",
+       "Premise on the case missing after the New Service run",
+       "Premise replication failed (E5)",
+       "Do not create anything. Tell the technician; integration support retries in Message Monitoring",
+       "E5; SG p.299"
+      ],
+      [
+       "E-R6",
+       "Warning 'category outside MF_NSV' on save",
+       "Category from another branch of the shared catalog",
+       "Tell the technician to set the right MF_NSV_* category",
+       "VAL-NSV-03"
+      ],
+      [
+       "E-R7",
+       "Meter size value missing in the code list",
+       "Code list not complete",
+       "Write the size in the note; ask the SCv2 administrator",
+       "Design 5.9 [confirm list]"
+      ],
+      [
+       "E-R8",
+       "Two taps or lots on one request",
+       "Fields hold one value",
+       "First lot in the fields; all lots in the note table",
+       "4.3.1 [propose]"
+      ],
+      [
+       "E-R9",
+       "IE02 save fails",
+       "Missing authorisation or equipment locked",
+       "Retry later; report authorisation to security; note on the case",
+       "Design D.1"
+      ],
+      [
+       "E-R10",
+       "Field reports a different condition",
+       "Site changed or research gap",
+       "Chapter 15",
+       "E15"
+      ],
+      [
+       "E-R11",
+       "Order operations do not match the research",
+       "Wrong installation type in the New Service run",
+       "Note 'ORDER CORRECTION NEEDED'; technician corrects before release",
+       "T07; R7"
+      ],
+      [
+       "E-R12",
+       "Case cancelled while you research",
+       "Requestor withdrew; fee expired (E2)",
+       "Stop; note what was done",
+       "E2, E17; AL-NSV-17"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "20. Quick reference",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Task",
+      "T / SOP",
+      "System and app",
+      "Key fields and values",
+      "Next"
+     ],
+     "widths": [
+      1.3,
+      1.0,
+      1.7,
+      1.8,
+      1.2
+     ],
+     "rows": [
+      [
+       "Start the day",
+       "T21, T03 / A3",
+       "SCv2 bell; saved search 'NSV - research open'",
+       "-",
+       "Open oldest case"
+      ],
+      [
+       "Research NSI",
+       "T03 / A3 p.7",
+       "Enterprise Search; ES62, ES57, IE03; MSH-NSV-04, -06; GIS",
+       "Tap number, Device location, Lot / subdivision, Site plan, Easement, Meter size",
+       "Step 4 done; technician T04"
+      ],
+      [
+       "Research SDF",
+       "4.3.1 / B",
+       "IE03; data environment",
+       "Premise, Tap, Device location; agreement number rule",
+       "Technician posts SDF"
+      ],
+      [
+       "Research ADJ",
+       "4.3.2 / C2 p.58",
+       "Library fee sheet; ES57 / IE03",
+       "'Adjustment of Service' line; ZFEE attachment",
+       "T22 / T04"
+      ],
+      [
+       "Research SPDE",
+       "4.3.8 / I",
+       "As NSI",
+       "Meter size 2 inch; SPDE in note",
+       "As NSI"
+      ],
+      [
+       "INFO answer",
+       "T03 / A",
+       "As NSI",
+       "Note 'RESEARCH - INFO ANSWER'",
+       "'NSV - Information only'"
+      ],
+      [
+       "Deviation reason",
+       "T22 / A-C",
+       "Case note",
+       "'DEVIATION' note",
+       "AP-NSV-01"
+      ],
+      [
+       "Tap update",
+       "4.3.5 / F",
+       "ES56; IE02",
+       "House or lot number; tap size; step 14",
+       "Release at Paid"
+      ],
+      [
+       "Release check",
+       "4.3.6 / G",
+       "IE03; ES57",
+       "Note 'RELEASE CHECK OK'",
+       "Technician step 13"
+      ],
+      [
+       "Order review",
+       "T07, T13 / A",
+       "MSH-NSV-03; IW33",
+       "Note 'ORDER CHECKED'",
+       "Release; #27"
+      ],
+      [
+       "Field difference",
+       "E15",
+       "Case timeline",
+       "Note 'RESEARCH REVISED'",
+       "Revised fee sheet"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "20.1 Note prefixes"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Prefix",
+      "Use"
+     ],
+     "widths": [
+      2.2,
+      4.8
+     ],
+     "rows": [
+      [
+       "RESEARCH / RESEARCH - SDF / - ADJ / - SPDE / - INFO ANSWER",
+       "Research result (step 4)"
+      ],
+      [
+       "DEVIATION",
+       "Reason and amount for AP-NSV-01"
+      ],
+      [
+       "Triage correction / Waiting for",
+       "Wrong triage data; missing data from the requestor"
+      ],
+      [
+       "TAP UPDATED / RELEASE CHECK OK / RELEASE CHECK FAILED",
+       "SOP F and G work"
+      ],
+      [
+       "ORDER CHECKED / ORDER CORRECTION NEEDED",
+       "Order review"
+      ],
+      [
+       "RESEARCH REVISED",
+       "E15"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "21. Glossary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Term",
+      "Meaning"
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ],
+     "rows": [
+      [
+       "AME",
+       "Asset Management Evolution: NNWW asset system used in research"
+      ],
+      [
+       "Autoflow (AF-NSV)",
+       "SCv2 rule that sends an e-mail or in-app notice when a case is created or updated (SG p.193-198)"
+      ],
+      [
+       "Connection object",
+       "S/4 object for the building or lot connection point; holds the address or lot number"
+      ],
+      [
+       "Device location",
+       "S/4 functional location where the meter is installed"
+      ],
+      [
+       "DQM",
+       "SAP Data Quality Management: address check (G10)"
+      ],
+      [
+       "End Customer",
+       "Future account holder of the new service (party Z05 if OP-02 is confirmed)"
+      ],
+      [
+       "Enterprise Search",
+       "S/4 search for premises, installations, devices and contracts (FU p.28-36)"
+      ],
+      [
+       "Fee sheet",
+       "NSI or SDF fee form from the Library; signed by the requestor"
+      ],
+      [
+       "Mashup (MSH-NSV)",
+       "S/4 or GIS screen shown inside SCv2 (SG p.185-188)"
+      ],
+      [
+       "New Service function",
+       "S/4 custom program S4-NSV-01 that creates technical objects, fees and the unreleased NSI order"
+      ],
+      [
+       "NSI",
+       "New Service Installation (SOP A)"
+      ],
+      [
+       "NSI order",
+       "S/4 PM order for the field work; sent to Cityworks by #27 after release"
+      ],
+      [
+       "Premise",
+       "S/4 object for the place supplied; replicated to SCv2"
+      ],
+      [
+       "SDF",
+       "System Development Fee: meter set on an existing service line (SOP B)"
+      ],
+      [
+       "SPDE",
+       "Sprinkler with detector check: 2-inch fire service (SOP I)"
+      ],
+      [
+       "Stage",
+       "Extension field 'New service stage' (RCV ... CAN) that drives autoflows"
+      ],
+      [
+       "Tap",
+       "S/4 equipment for the service connection at the main; tap sheets list taps by subdivision"
+      ],
+      [
+       "ZNSV",
+       "SCv2 case type 'New service'"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. IDs used in this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Series",
+      "IDs used",
+      "Defined in"
+     ],
+     "widths": [
+      1.6,
+      4.0,
+      1.4
+     ],
+     "rows": [
+      [
+       "Roles",
+       "R-NSV-02 (this role); R-NSV-01, -04, -05, -06, -11",
+       "Design D.1"
+      ],
+      [
+       "To-be steps",
+       "T01-T04, T06-T08, T11-T15, T19-T22, T25",
+       "Design 4.2"
+      ],
+      [
+       "Case flow steps",
+       "1, 3, 4, 5, 13, 14",
+       "Design 5.4"
+      ],
+      [
+       "Exceptions",
+       "E2, E3, E5, E15, E17",
+       "Design 4.5"
+      ],
+      [
+       "Autoflows",
+       "AF-NSV-02, -04, -07, -09",
+       "Design 5.5"
+      ],
+      [
+       "Approvals",
+       "AP-NSV-01 to -05",
+       "Design 5.6"
+      ],
+      [
+       "Alerts",
+       "AL-NSV-01, -04, -05, -09, -14, -17, -18, -24; **AL-NSV-35 [propose]** research work list",
+       "Design 5.7; this manual"
+      ],
+      [
+       "Mashups",
+       "MSH-NSV-03, -04, -06",
+       "Design 5.10"
+      ],
+      [
+       "Validations / determinations",
+       "VAL-NSV-01, -03; DET-NSV-01",
+       "Design 5.9"
+      ],
+      [
+       "Screenshots",
+       "SS-NSV-25, -31, -40, -46, -47, -51, -61; **SS-NSV-81, -82 [propose]**",
+       "Design Appendix C; this manual"
+      ],
+      [
+       "Reports",
+       "RPT-NSV-14",
+       "Design D.3"
+      ],
+      [
+       "FRICE-W",
+       "S4-NSV-01, -02, -04; #27; #18; D5; SC-I11; G10; G12",
+       "Design 8"
+      ],
+      [
+       "Tests",
+       "NSV-E2E-03",
+       "Design 9"
+      ],
+      [
+       "Open decisions",
+       "OD-NSV-02, -05, -22, -29",
+       "Design 10"
+      ],
+      [
+       "Documents",
+       "DOC-NSV-01, -02, -04, -06, -07, -10, -11, -15",
+       "Design D.5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Open points to confirm",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Point",
+      "Owner",
+      "Ref"
+     ],
+     "widths": [
+      0.5,
+      4.0,
+      1.4,
+      1.1
+     ],
+     "rows": [
+      [
+       "1",
+       "Step type 'Assignment' for step 3 and how the specialist hands the case back (processor change or note)",
+       "SCv2 lead",
+       "Design 5.4"
+      ],
+      [
+       "2",
+       "Saved searches: whether the advanced search (SG p.20) can be saved as 'NSV - research open', and filters on extension fields and case flow steps",
+       "SCv2 lead",
+       "SG p.20"
+      ],
+      [
+       "3",
+       "Whether Send Info Notification role list holds Z_NEW_SERVICE (which notices this role sees)",
+       "SCv2 lead",
+       "SG p.198"
+      ],
+      [
+       "4",
+       "Owner of tap updates (SOP F): technician (design 4.3.5) or Engineering Specialist (Appendix B, D.1)",
+       "New Services Supervisor",
+       "4.3.5"
+      ],
+      [
+       "5",
+       "Owner of the project / individual agreement number rule for SDF taps",
+       "New Services Supervisor",
+       "4.3.1"
+      ],
+      [
+       "6",
+       "Launchpad role name Z_NSV_S4_ENGINEER and IW38 read access",
+       "S/4 security",
+       "OD-NSV-29"
+      ],
+      [
+       "7",
+       "Fiori equivalents for IE02 / IE03, ES56, IW33, IW38 and the data environment transaction",
+       "S/4 programme",
+       "OD-NSV-22"
+      ],
+      [
+       "8",
+       "GIS mashup URL and parameters (MSH-NSV-06); access to jurisdiction GIS, property records, AME, tap sheets",
+       "NNWW GIS; IT",
+       "Design 5.10"
+      ],
+      [
+       "9",
+       "Meter size code list values",
+       "New Services",
+       "Design 5.9"
+      ],
+      [
+       "10",
+       "Separate research page layout and whether the specialist needs a narrower role than Z_NEW_SERVICE",
+       "Security",
+       "Design D.1"
+      ],
+      [
+       "11",
+       "Attachment types ZNRQ, ZFEE, ZPLN",
+       "SCv2 lead",
+       "SG p.254"
+      ],
+      [
+       "12",
+       "Site plan rule for SPDE; SPDE fee lines; Cross-Connection Control hand-off",
+       "New Services",
+       "10.11, 10.20"
+      ],
+      [
+       "13",
+       "What is checked in AME during research",
+       "New Services",
+       "SOP p.7"
+      ],
+      [
+       "14",
+       "Case extension fields and step 4 editable after case completion (read only expected)",
+       "SCv2 lead",
+       "Design 5.4"
+      ],
+      [
+       "15",
+       "Screenshot ids SS-NSV-81, -82 [propose]: SS-NSV-65 to -80 are taken by other pack documents; registered in design Appendix D.6; the design owner adds them to Appendix C",
+       "Design owner",
+       "Design App. C"
+      ],
+      [
+       "16",
+       "Owner of the SDF lookup (4.3.1 unit 30) and the release check (4.3.6 unit 10): the design and the SOP give both to the technician",
+       "New Services Supervisor",
+       "4.3.1, 4.3.6"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

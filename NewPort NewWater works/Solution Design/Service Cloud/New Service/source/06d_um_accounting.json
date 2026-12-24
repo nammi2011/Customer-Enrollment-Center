@@ -1,0 +1,2351 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Accounting_v1.0.docx",
+ "title": "SCv2 New Services - User Manual: Accounting (FI-CA) Specialist",
+ "subtitle": "Role R-NSV-04 - job reference for fees, payments, approvals and refunds in the New Services process",
+ "header": "NNWW  |  SCv2 New Services User Manual Accounting",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "Document DOC-NSV-09 of the New Services delivery pack. Audience: WW Accounting staff who hold role R-NSV-04.",
+  "Source: NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), sections 4-6 and Appendices B-D."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version, from the End-to-End Solution Design v1.0."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this manual",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This manual is the job reference for the **Accounting (FI-CA) Specialist** (role R-NSV-04, 'WW Accounting') in the New Services process of Newport News Waterworks (NNWW). It tells you, task by task, what to do in SAP Service Cloud Version 2 (SCv2) and in SAP S/4HANA Utilities FI-CA. It is not a training course. The Training Guide (DOC-NSV-04) explains the process; this manual is what you keep open while you work."
+    },
+    {
+     "t": "p",
+     "text": "All IDs come from the master design 'NNWW SCv2 New Services End-to-End Solution Design v1.0' (DOC-NSV-01): to-be steps T01-T30, exceptions E1-E17, approvals AP-NSV, alerts AL-NSV, reports RPT-NSV, screenshots SS-NSV and roles R-NSV. If this manual and the design differ, the design wins."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Marks and references"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Mark",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "**[propose]**",
+       "Design proposal. It is not yet agreed by NNWW."
+      ],
+      [
+       "**[confirm]**",
+       "Must be checked with NNWW, the S/4 programme or in the SCv2 tenant before go-live."
+      ],
+      [
+       "SG p.N",
+       "Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05 (SAP)."
+      ],
+      [
+       "SG2026 p.N",
+       "Same guide, edition 2026-11-25 (SAP), the current edition."
+      ],
+      [
+       "FU p.N",
+       "SAP Help 'Fiori for SAP Utilities', S/4HANA 2025 FPS01 (SAP)."
+      ],
+      [
+       "SOP p.N",
+       "Page of the New Services SOP (June 2025) text. Used to link a task to the as-is step it replaces."
+      ],
+      [
+       "T.., E.., AP-NSV, AL-NSV, RPT-NSV",
+       "To-be step, exception, approval process, alert, report of the master design."
+      ]
+     ],
+     "widths": [
+      1.8,
+      5.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use it for"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "End-to-End Solution Design v1.0",
+       "Master design: IDs, rules, configuration"
+      ],
+      [
+       "DOC-NSV-02",
+       "BPD 10 New Services and Development Requests v0.4",
+       "Business process and controls"
+      ],
+      [
+       "DOC-NSV-04",
+       "Training Guide v1.0",
+       "Learning the process for all roles"
+      ],
+      [
+       "DOC-NSV-06",
+       "User Manual Administrative Technician v1.0",
+       "What the technician does before and after your steps"
+      ],
+      [
+       "DOC-NSV-10",
+       "User Manual Supervisor / Approver v1.0",
+       "Your co-approver for AP-NSV-02 and AP-NSV-03"
+      ],
+      [
+       "DOC-NSV-15",
+       "Security Roles and Authorisations v1.0",
+       "Your SCv2 and S/4 roles"
+      ],
+      [
+       "DOC-NSV-17",
+       "Reports and Dashboards v1.0",
+       "RPT-NSV reports you use"
+      ],
+      [
+       "BPD-05",
+       "Payments, returns, refunds, deposit (NNWW BPD)",
+       "Standard FI-CA payment, return and refund rules"
+      ]
+     ],
+     "widths": [
+      1.1,
+      2.9,
+      3.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Screenshots and test data",
+     "lines": [
+      "Screenshots are placeholders. They are taken after the real configuration, with the IDs of the design Appendix C.",
+      "All examples use fictitious test data only: 'TEST Developer LLC', '100 Test Avenue', contract accounts and documents starting with 999."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Your role in New Services",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "2.1 Role overview"
+    },
+    {
+     "t": "p",
+     "text": "New Services fees are taken up front. The Administrative Technician posts the fee on a stand-alone **miscellaneous contract account** of the applicant, then sends one 'NSV - Payment link' e-mail. The requestor pays on the payment processor page (MP-D05). The processor file posts the payment to FI-CA as a **payment lot** (OS-P02) with the contract account as reference. Cheques are posted by Customer Service. The technician checks Contract Account Financials on the case and sets stage 'Paid' (T09-T11)."
+    },
+    {
+     "t": "p",
+     "text": "So in the to-be process you no longer post every online payment by hand. You own the **exceptions in FI-CA** and you are the **financial approver** for fee deviations above the threshold, for releases before full payment and for refunds."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Topic",
+      "As-is (SOP)",
+      "To-be (this design)",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Online payments",
+       "Technician forwards the InvoiceCloud confirmation to WW Accounting; Accounting posts it (SOP p.18 step 21; p.81; p.82)",
+       "Processor file posts the payment lot (OS-P02). Accounting works only clarification items. Interim e-mail only until OS-P02 is live",
+       "T10; OS-P02; AL-NSV-10"
+      ],
+      [
+       "Wrong contract account",
+       "Corrected by e-mail between the teams (SOP p.18)",
+       "Clarification item in the payment lot; you transfer it and write a note on the case",
+       "E13"
+      ],
+      [
+       "Credits and waivers",
+       "No formal approval; decided by e-mail",
+       "SCv2 approval AP-NSV-01; you are approver in step 2 above the threshold",
+       "T22; AP-NSV-01"
+      ],
+      [
+       "Release before payment",
+       "Not controlled",
+       "SCv2 approval AP-NSV-02 with the Supervisor",
+       "T25; AP-NSV-02"
+      ],
+      [
+       "Refund after cancel",
+       "Not described",
+       "SCv2 approval AP-NSV-03, then reversal and refund under BPD-05",
+       "E17; AP-NSV-03"
+      ]
+     ],
+     "widths": [
+      1.2,
+      2.1,
+      2.6,
+      1.1
+     ],
+     "ref_col": 3
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Responsibilities"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Responsibility",
+      "Design step / exception",
+      "SOP sub-process",
+      "How often"
+     ],
+     "rows": [
+      [
+       "1",
+       "Approve or return fee deviations above the threshold (AP-NSV-01 step 2)",
+       "T22; E3",
+       "A, B, C, D (fee sheet)",
+       "On notification"
+      ],
+      [
+       "2",
+       "Approve releases before full payment with the Supervisor (AP-NSV-02)",
+       "T25; E8",
+       "A, B, C, G, I",
+       "On notification"
+      ],
+      [
+       "3",
+       "Approve refunds and fee reversals after payment, then post them (AP-NSV-03)",
+       "E17",
+       "A-E, I",
+       "On notification"
+      ],
+      [
+       "4",
+       "Work clarification items of the processor payment lot; transfer wrong-account payments",
+       "T10; E13",
+       "A-E, I (payment)",
+       "Daily"
+      ],
+      [
+       "5",
+       "Handle partial payments and returned cheques on miscellaneous accounts",
+       "E14",
+       "A-E, I",
+       "On event"
+      ],
+      [
+       "6",
+       "Interim only: post online payments from 'NSV - Payment confirmation to Accounting'",
+       "T10; AL-NSV-10",
+       "A (SOP p.18), D (p.81), E (p.82)",
+       "Until OS-P02 is live"
+      ],
+      [
+       "7",
+       "Reverse open fee items when a fee expires or a request is cancelled before payment, if NNWW gives this to Accounting [confirm OD-NSV-16]",
+       "E2",
+       "A-E",
+       "On request"
+      ],
+      [
+       "8",
+       "Daily processor reconciliation; payment file failures with Integration support",
+       "AL-NSV-33; OS-P02",
+       "All",
+       "Daily"
+      ],
+      [
+       "9",
+       "Weekly finance controls and reports",
+       "T30; RPT-NSV-04, -09, -10, -16",
+       "All",
+       "Weekly / monthly"
+      ],
+      [
+       "10",
+       "Agree FI-CA fee transactions, CA category and dunning rules with the FI-CA workstream",
+       "OD-NSV-11, -12, -13",
+       "All",
+       "Before go-live"
+      ]
+     ],
+     "widths": [
+      0.3,
+      2.6,
+      1.4,
+      1.6,
+      1.1
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 What you do not do"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "You do not post New Services **fees**. The technician posts them: the S/4 New Service function S4-NSV-01 for NSI and SPDE, and SCv2 Manual Posting for SDF, ADJ, DEMO and FLOWTEST (design 6.3).",
+      "You do not set the case **stage** (for example 'Paid') and you do not release the NSI order. Your SCv2 role reads ZNSV cases and writes notes only [propose].",
+      "You never approve a request that you raised yourself. Requestor and approver must be different users (SG2026 p.741).",
+      "New Services users do not post payments; payments come from OS-P02 or Customer Service (design 5.12). Report any user who can do both."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.4 Your touchpoints in the end-to-end flow"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Step",
+      "What happens",
+      "Your part"
+     ],
+     "rows": [
+      [
+       "T04, T22",
+       "Technician prepares the fee sheet. A credit, waiver or non-schedule amount needs AP-NSV-01",
+       "Step 2 approver when Deviation amount > threshold"
+      ],
+      [
+       "T07, T08",
+       "Fee posted on the miscellaneous CA; 'NSV - Payment link' sent; stage Awaiting payment",
+       "None (you can see the open item)"
+      ],
+      [
+       "T09, T10",
+       "Requestor pays; payment lot clears the fee item; cheque by Customer Service",
+       "Clarification items (E13); interim posting (AL-NSV-10)"
+      ],
+      [
+       "T11",
+       "Technician checks CA Financials and sets stage Paid",
+       "None"
+      ],
+      [
+       "T25",
+       "Release before full payment needed",
+       "Co-approver of AP-NSV-02"
+      ],
+      [
+       "T30",
+       "Weekly controls",
+       "Deviation without approval with the Supervisor (AL-NSV-26)"
+      ],
+      [
+       "E2, E17",
+       "Fee expired; request cancelled after payment",
+       "Reversal [confirm OD-NSV-16]; AP-NSV-03 approval, reversal and refund"
+      ]
+     ],
+     "widths": [
+      1.0,
+      3.3,
+      2.7
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. System access",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "3.1 Roles you need"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "System",
+      "Role",
+      "What it gives you",
+      "Status"
+     ],
+     "rows": [
+      [
+       "SCv2",
+       "Z_NSV_ACCOUNTING [propose] (R-NSV-04)",
+       "Read ZNSV cases and accounts; approval task for AP-NSV-01 to -03; write notes; Contract Account Financials section on the page layout",
+       "To build (CFG-NSV-10); id [propose]"
+      ],
+      [
+       "SCv2",
+       "Direct Approver entry in AP-NSV-01 step 2, AP-NSV-02 and AP-NSV-03",
+       "Approval notifications and the approval action. Direct approvers need access to the task type and the case, read access and notes write (SG p.191)",
+       "Set by the SCv2 administrator (R-NSV-11)"
+      ],
+      [
+       "S/4 Fiori launchpad",
+       "FI-CA template business roles of SAP 'Business Roles for Contract Accounts Receivable and Payable' (FU p.2), copied to an NNWW Z role",
+       "F2429, payment lot, clarification, account balance, reversal, refund",
+       "Role ids [confirm OD-NSV-29]"
+      ],
+      [
+       "S/4 Fiori launchpad",
+       "Launchpad page 'New Services - Accounting' [propose]",
+       "One page with the tiles of 3.2",
+       "[propose]"
+      ],
+      [
+       "E-mail",
+       "WW Accounting shared mailbox",
+       "Approval e-mails 'NSV - Approval request'; interim 'NSV - Payment confirmation to Accounting'",
+       "Existing"
+      ]
+     ],
+     "widths": [
+      1.0,
+      1.9,
+      2.8,
+      1.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Apps and transactions"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "App / transaction",
+      "App ID",
+      "Use",
+      "Chapter",
+      "Screenshot"
+     ],
+     "rows": [
+      [
+       "Contract Account Financials on the account (SCv2)",
+       "SCv2 screen (SG p.157)",
+       "Amount Due, Open and Payable, latest Payment, Open Items card",
+       "6, 13",
+       "SS-NSV-28"
+      ],
+      [
+       "Business Partner Financial Overview",
+       "F2429 (FU p.36)",
+       "360-degree financial view of the applicant; facet IS-U Invoicing Documents needs BAdI ISU_INVOICE_BPFO_EXT",
+       "13",
+       "SS-NSV-52"
+      ],
+      [
+       "FI-CA account balance / open items",
+       "FPL9 (classic) [confirm]",
+       "Fee items, payments, clearing on the miscellaneous CA",
+       "9, 13",
+       "SS-NSV-44"
+      ],
+      [
+       "Payment lot and clarification work list",
+       "FP05 / FPCPL (classic) [confirm]",
+       "Processor payment lot (OS-P02); clarification items",
+       "9, 10, 14",
+       "SS-NSV-45"
+      ],
+      [
+       "Contract account display",
+       "CAA3 (classic) [confirm]",
+       "Check CA category Miscellaneous and the business partner",
+       "9, 13",
+       "SS-NSV-50"
+      ],
+      [
+       "FI-CA document reversal",
+       "FP08 (classic) [confirm]",
+       "Reverse a fee document (E2, E17)",
+       "8, 12",
+       "SS-NSV-68 [propose]"
+      ],
+      [
+       "Reset clearing",
+       "FP07 (classic) [confirm]",
+       "Undo a clearing before a transfer, reversal or return",
+       "8, 9",
+       "-"
+      ],
+      [
+       "Refund / payment run",
+       "By BPD-05 (processor refund through OS-P02, or cheque) [confirm transaction]",
+       "Pay back the requestor after AP-NSV-03",
+       "8",
+       "SS-NSV-69 [propose]"
+      ],
+      [
+       "SCv2 Notifications and case Approval tab",
+       "SCv2 screen (SG p.190; SG2026 p.741)",
+       "Approve, return or reject AP-NSV-01 to -03",
+       "5-8",
+       "SS-NSV-30"
+      ]
+     ],
+     "widths": [
+      1.7,
+      1.4,
+      2.1,
+      0.7,
+      1.1
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "No SAP Fiori app named for FI-CA posting",
+     "lines": [
+      "The SAP Fiori material held names F2429 as the only FI-CA app for New Services. No SAP Fiori app for manual posting, payment lot, reversal or refund is named there (design Appendix B) [confirm in the SAP Fiori Apps Reference Library].",
+      "Until confirmed, use the classic transactions above from launchpad tiles of the NNWW Z role."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.3 Access check before go-live"
+    },
+    {
+     "t": "p",
+     "text": "Do this once in the test system with the test user of your role (test script TS-NSV-34). Tick each line."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 login",
+       "Log in. Open the bell (Notifications).",
+       "You see the notification list (SG p.24)."
+      ],
+      [
+       "2",
+       "SCv2 Cases",
+       "Search a test ZNSV case, for example 'TEST Developer LLC'.",
+       "Case opens read-only for you; Notes can be added."
+      ],
+      [
+       "3",
+       "SCv2 case > Approval tab",
+       "Open the Approval tab of a test case with an open AP-NSV request.",
+       "The approval item shows; the Actions column is visible (SG2026 p.741) [confirm]."
+      ],
+      [
+       "4",
+       "SCv2 account",
+       "Open the account 'TEST Developer LLC' > contract account 999100000101 > Financials.",
+       "Amount Due, Open and Payable and Payment show (SG p.157)."
+      ],
+      [
+       "5",
+       "S/4 launchpad",
+       "Open the page 'New Services - Accounting' [propose].",
+       "Tiles F2429, FPL9, FP05 / FPCPL, CAA3, FP08 show [confirm]."
+      ],
+      [
+       "6",
+       "SCv2 (negative)",
+       "Try to change the stage or the status of a ZNSV case.",
+       "Not allowed for your role (TS-NSV-34)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-80",
+     "caption": "Fiori launchpad page 'New Services - Accounting' with FI-CA tiles - Z launchpad role of R-NSV-04 [propose] - R-NSV-04",
+     "path": "S/4 Fiori launchpad > page 'New Services - Accounting' [propose]"
+    }
+   ]
+  },
+  {
+   "h": "4. Daily and weekly routine",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Start every working day with these checks. They take about 15 minutes when there are no exceptions."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "When",
+      "Check",
+      "Where",
+      "If you find something",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "Daily, start",
+       "Approval notifications (AL-NSV-04)",
+       "SCv2 bell; WW Accounting mailbox",
+       "Decide within the target of 2 business days [propose]",
+       "5-8"
+      ],
+      [
+       "Daily",
+       "Clarification items of the processor payment lot",
+       "FP05 / FPCPL [confirm]",
+       "Post or transfer (E13)",
+       "9"
+      ],
+      [
+       "Daily",
+       "Processor reconciliation: processor report against the FI-CA payment lot",
+       "Processor report; FP05 [confirm]",
+       "Unmatched items to clarification; file failure (AL-NSV-33) to Integration support",
+       "14"
+      ],
+      [
+       "Daily (interim)",
+       "'NSV - Payment confirmation to Accounting' e-mails",
+       "WW Accounting mailbox",
+       "Post the payment; reply on the case e-mail",
+       "10"
+      ],
+      [
+       "On event",
+       "Returned cheques and partial payments on miscellaneous CAs",
+       "FI-CA return lot; FPL9 [confirm]",
+       "Process by BPD-05; note on the case (E14)",
+       "11"
+      ],
+      [
+       "Weekly",
+       "Deviation without approval (AL-NSV-26); fee to payment time",
+       "RPT-NSV-09, RPT-NSV-04",
+       "Agree action with the Supervisor",
+       "15"
+      ],
+      [
+       "Monthly",
+       "Fee open items and payments on miscellaneous CAs; interim e-mail count",
+       "RPT-NSV-10, RPT-NSV-16",
+       "Report to Finance",
+       "15"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.9,
+      1.4,
+      2.1,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Task: approve a fee deviation (AP-NSV-01, step 2)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T22 (exception E3 if returned or rejected)"
+      ],
+      [
+       "SOP sub-process",
+       "A fee sheet (SOP p.7-9); B SDF credit; C adjustment fee not from the schedule (p.57-59); D demo fee waiver"
+      ],
+      [
+       "Trigger",
+       "The technician sets Approval reason = Fee deviation and a Deviation amount above the step 2 threshold [threshold value: confirm OD-NSV-02] and requests approval"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04: in-app approval notification and e-mail 'NSV - Approval request' with a link to the case ({{uiLink}}, SG p.89)"
+      ],
+      [
+       "Co-approver",
+       "Step 1: New Services Supervisor (Manager of processor). Step 2: you, as Direct Approver"
+      ],
+      [
+       "Target",
+       "Decision within 2 business days [propose] (KPI approval turnaround, design 4.4)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 bell, or e-mail 'NSV - Approval request'",
+       "Open the approval item. From the e-mail, choose the case link and log in (manual login, SG2026 p.401).",
+       "The ZNSV case opens on the approval step."
+      ],
+      [
+       "2",
+       "SCv2 case header",
+       "Check Category (for example MF_NSV_NSI), Account (applicant) and status 'Pending Approval' (Y3 in the shared test tenant, Z3 in NNWW tenants [confirm OD-NSV-01]).",
+       "You know which variant and applicant it is."
+      ],
+      [
+       "3",
+       "SCv2 case > extension fields",
+       "Read **Approval reason** (must be 'Fee deviation'), **Deviation amount** (USD), **Fee amount**, **Fee sheet date**, **Jurisdiction**, **Meter size requested**.",
+       "You know the size of the deviation."
+      ],
+      [
+       "4",
+       "SCv2 case > Attachments",
+       "Open the fee sheet (attachment type ZFEE [propose]). Compare each fee line with the published schedule. Find the credit, waiver or non-schedule line.",
+       "The deviation on the sheet equals the Deviation amount."
+      ],
+      [
+       "5",
+       "SCv2 case > Notes and timeline",
+       "Read the technician's and the Engineering Specialist's reason (for example 'SDF credit agreed in the development agreement').",
+       "The business reason is on the case."
+      ],
+      [
+       "6",
+       "SCv2 account > Contract Account Financials",
+       "Optional: check that no other open or disputed item exists on the miscellaneous CA.",
+       "No duplicate charge."
+      ],
+      [
+       "7",
+       "SCv2 Approval tab, Actions",
+       "Choose Approve, Return (with comment) or Reject [confirm button names]. Select an approval or rejection reason if the tenant has reason lists (SG2026 p.739, p.742) [confirm]. Write a comment for every Return or Reject.",
+       "Approval Response e-mail 'NSV - Approval response' and in-app notice go to the technician (AL-NSV-05)."
+      ],
+      [
+       "8",
+       "SCv2 case > Notes",
+       "For a Return or Reject, add a note: what must change, for example 'Credit 500.00 needs the signed agreement attached'.",
+       "The reason stays on the case for audit."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-30",
+     "caption": "Approver view: approval notification and approve / return / reject - Agent: Notifications > approval item - R-NSV-05, R-NSV-04",
+     "path": "Agent: Notifications > approval item (SG p.190-191)"
+    },
+    {
+     "t": "h2",
+     "text": "5.2 How to decide"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Decision",
+      "When",
+      "What happens next"
+     ],
+     "rows": [
+      [
+       "Approve",
+       "Reason is valid (agreement, ordinance, city project), amount matches the sheet, no duplicate",
+       "Technician sends the fee sheet with the deviation; stage Fee sent; DET-NSV-01 sets 'Fee valid until' (+30), 'Payment due' (+14), 'Fee reminder date' (+21). VAL-NSV-01 now allows stage Fee sent"
+      ],
+      [
+       "Return",
+       "Information is missing or the amount is wrong",
+       "Technician revises the sheet or the Deviation amount and requests again (E3)"
+      ],
+      [
+       "Reject",
+       "Deviation not allowed",
+       "Technician sends the scheduled sheet without the deviation, or closes the case; reason in the note (E3)"
+      ]
+     ],
+     "widths": [
+      1.0,
+      2.6,
+      3.4
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Worked example (test data)",
+     "lines": [
+      "Case for 'TEST Developer LLC', 100 Test Avenue, category MF_NSV_SDF, miscellaneous CA 999100000101.",
+      "Fee sheet: SDF 5/8 inch 2,520.00 with an SDF credit of 1,260.00. Approval reason = Fee deviation; Deviation amount = 1,260.00 (above the example threshold).",
+      "The Supervisor approved step 1. You check the agreement note and the fee sheet, then Approve with the comment 'Credit per test agreement 999-01'."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "6. Task: approve a release before full payment (AP-NSV-02)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T25; backs the payment gate at step 13 (T12) and exception E8"
+      ],
+      [
+       "SOP sub-process",
+       "A order to Cityworks (SOP p.20); B release (p.55); G releasing taps (p.99-100); I SPDE"
+      ],
+      [
+       "Trigger",
+       "Technician sets Approval reason = Release override and requests approval, for example for an agreed payment plan or a public project"
+      ],
+      [
+       "You receive",
+       "AL-NSV-04 (in-app and 'NSV - Approval request')"
+      ],
+      [
+       "Approvers",
+       "Supervisor and WW Accounting; All Approvals Required (both must approve; no fixed order, SG2026 p.741)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 approval item",
+       "Open the case from the notification or e-mail.",
+       "Case opens; status Pending Approval."
+      ],
+      [
+       "2",
+       "SCv2 case > fields",
+       "Check Approval reason = Release override, stage = AWP (Awaiting payment) or FAC, Fee amount, Contract account, S/4 order number.",
+       "You know what would be released and what is unpaid."
+      ],
+      [
+       "3",
+       "SCv2 account > Contract Account Financials",
+       "Check Open and Payable and the latest Payment (SG p.157). Note the unpaid amount.",
+       "Unpaid amount known."
+      ],
+      [
+       "4",
+       "S/4 F2429 or FPL9 [confirm]",
+       "Optional: check for payment plans, returned payments or other debts of the applicant.",
+       "Credit risk known."
+      ],
+      [
+       "5",
+       "SCv2 case > Attachments / Notes",
+       "Look for the written payment plan or the public project reference.",
+       "Basis for the override is on the case."
+      ],
+      [
+       "6",
+       "SCv2 Approval tab, Actions",
+       "Approve, Return or Reject with a comment.",
+       "When both approve: step 13 'Release NSI order' can be done at a stage other than Paid. The technician notes the reason. Rejected: wait for payment."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Watch afterwards",
+     "lines": [
+      "An approved override still leaves an open item. Check it in the weekly fee report (RPT-NSV-04, RPT-NSV-10) until it is cleared.",
+      "A release without Paid and without AP-NSV-02 shows in the Supervisor view 'Released without Paid' (AL-NSV-25, E8)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Task: approve a refund or fee reversal after payment (AP-NSV-03)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "Exception E17 (request cancelled after payment); also overpayment and duplicate fee [propose]"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I (not described in the SOP; new control)"
+      ],
+      [
+       "Trigger",
+       "Technician sets Approval reason = Refund and Deviation amount = refund amount (> 0) and requests approval"
+      ],
+      [
+       "Approvers",
+       "Supervisor and WW Accounting; All Approvals Required. A threshold for AP-NSV-03 is open [confirm OD-NSV-02]"
+      ],
+      [
+       "After approval",
+       "You post the reversal and start the refund (chapter 8)"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 approval item",
+       "Open the case.",
+       "Status Pending Approval; Approval reason Refund."
+      ],
+      [
+       "2",
+       "SCv2 case > fields and Notes",
+       "Read the reason: cancelled after payment, overpayment or duplicate fee. Read Deviation amount (refund amount) and FI-CA fee document.",
+       "Refund basis known."
+      ],
+      [
+       "3",
+       "SCv2 account > Contract Account Financials",
+       "Check the latest Payment amount and date (SG p.157).",
+       "Payment was really received."
+      ],
+      [
+       "4",
+       "S/4 FPL9 [confirm]",
+       "Open the miscellaneous CA. Check that the fee document is cleared by the payment and that the order is not released (if released, ask the technician first: work may already be done).",
+       "Refund amount is correct; no work done."
+      ],
+      [
+       "5",
+       "SCv2 Approval tab, Actions",
+       "Approve, Return or Reject with a comment.",
+       "Approved by both: you post the refund (chapter 8). Rejected: note the reason; the case continues."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Task: post the reversal and the refund (after AP-NSV-03)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Do this only when the AP-NSV-03 approval shows 'Approved' on the case Approval tab. Follow BPD-05 for the refund method."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 case Approval tab",
+       "Check that AP-NSV-03 is Approved by both approvers.",
+       "Proof of approval."
+      ],
+      [
+       "2",
+       "S/4 FPL9 [confirm]",
+       "On the miscellaneous CA (for example 999100000101) find the fee document (case field 'FI-CA fee document') and the payment document.",
+       "Documents known."
+      ],
+      [
+       "3",
+       "S/4 FP07 [confirm]",
+       "Reset the clearing of the fee document by the payment, if your FI-CA rules need it before the reversal.",
+       "Payment becomes a credit on the CA."
+      ],
+      [
+       "4",
+       "S/4 FP08 [confirm]",
+       "Reverse the fee document. Reversal reason as agreed with the FI-CA workstream [confirm reason code]. Note text: ZNSV case ID.",
+       "Fee item reversed; credit remains on the CA."
+      ],
+      [
+       "5",
+       "Refund by BPD-05",
+       "Online payment: start the processor refund (it returns through OS-P02). Cheque payment: create the refund by the BPD-05 cheque process [confirm transaction].",
+       "Refund on its way; no card data in SCv2."
+      ],
+      [
+       "6",
+       "SCv2 case > Notes",
+       "Add a note: 'Fee document 999000000501 reversed, refund 1,950.00 by processor on [date]'.",
+       "Technician sets status Cancelled (Z8); AF-NSV-07 sends 'NSV - Cancellation' (AL-NSV-17)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-68",
+     "caption": "FI-CA reversal of a New Services fee document on the miscellaneous contract account - FP08 [confirm] - R-NSV-04 [propose]",
+     "path": "S/4 FI-CA document reversal (FP08 [confirm])"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-69",
+     "caption": "Refund of a New Services payment (processor refund or cheque) - BPD-05 refund transaction [confirm] - R-NSV-04 [propose]",
+     "path": "S/4 FI-CA refund (transaction [confirm] by BPD-05)"
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Unreleased NSI order",
+     "lines": [
+      "For NSI and SPDE the New Service function also created technical master data and an unreleased NSI order. The technician cancels the order and the S/4 back office cleans the new data [confirm 10.27, OD-NSV-16]. You do not do this."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "9. Task: work payment lot clarification items (E13)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T10 (payment lot clears the fee item); exception E13 (payment to the wrong contract account)"
+      ],
+      [
+       "SOP sub-process",
+       "A payment posting (SOP p.18 step 21); D (p.81); E (p.82). The as-is e-mail correction of a wrong CA is replaced"
+      ],
+      [
+       "Trigger",
+       "Processor payment lot (OS-P02) has an item that FI-CA cannot match: wrong or unknown contract account, amount differs, CA is not a miscellaneous CA"
+      ],
+      [
+       "You see",
+       "Clarification work list (AL-NSV-33 channel: S/4 work list) [confirm transaction]"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "S/4 FP05 / FPCPL [confirm]",
+       "Open the processor payment lot of the day. Filter on items in clarification.",
+       "List of unmatched payments."
+      ],
+      [
+       "2",
+       "S/4 clarification item",
+       "Read the reference the requestor typed (contract account), payer name and amount.",
+       "You know who paid what."
+      ],
+      [
+       "3",
+       "SCv2 Cases (search)",
+       "Search the account by payer name (for example 'TEST Developer LLC') or the amount. Open the ZNSV case in stage Awaiting payment (AWP). Read the case field 'Contract account' and 'Fee amount'.",
+       "Correct miscellaneous CA found, for example 999100000101."
+      ],
+      [
+       "4",
+       "S/4 CAA3 [confirm]",
+       "Check the CA category is Miscellaneous and the business partner is the applicant.",
+       "Right account confirmed."
+      ],
+      [
+       "5",
+       "S/4 clarification item",
+       "Post the item to the correct CA so it clears the fee item. If it was posted to the wrong CA, reset clearing (FP07 [confirm]) and transfer it [confirm transaction].",
+       "Fee item cleared; payment visible in Contract Account Financials."
+      ],
+      [
+       "6",
+       "SCv2 case > Notes",
+       "Add a note: 'Payment 1,950.00 of [date] moved from CA 999100000999 to 999100000101'.",
+       "The technician sees it, checks Financials and sets stage Paid (T11). AF-NSV-02 then tells the team to release (AL-NSV-09)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-45",
+     "caption": "Payment lot from OS-P02 and clarification item - FP05 / FPCPL [confirm] - R-NSV-04",
+     "path": "FP05 / FPCPL [confirm]"
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Case stays in Awaiting payment",
+     "lines": [
+      "Until the fee item is cleared, the case stays in stage Awaiting payment and the order is not released (test NSV-E2E-22).",
+      "If no case or contract account can be found, keep the item in clarification and ask the New Services team by e-mail from the WW Accounting mailbox; never post it to a consumption account by guess."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "10. Task: interim posting from 'NSV - Payment confirmation to Accounting'",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "T10 (interim, AL-NSV-10)"
+      ],
+      [
+       "SOP sub-process",
+       "A step 21 (SOP p.18); D (SOP p.81); E (SOP p.82, overview: Accounting posts the online payment)"
+      ],
+      [
+       "Valid until",
+       "OS-P02 is live and covers miscellaneous contract accounts [confirm OD-NSV-13]. After that this template is not used (KPI: 0 payment-posting e-mails, RPT-NSV-16)"
+      ],
+      [
+       "Trigger",
+       "The technician sends 'NSV - Payment confirmation to Accounting' from the case to the WW Accounting mailbox, with the processor confirmation attached"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10.1 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "WW Accounting mailbox",
+       "Open the e-mail. The subject carries the case ID [confirm template]. Read contract account, amount and payment date.",
+       "Payment details known."
+      ],
+      [
+       "2",
+       "S/4 FPL9 [confirm]",
+       "Open the miscellaneous CA. Check the open fee item amount equals the amount paid.",
+       "Match or difference known."
+      ],
+      [
+       "3",
+       "S/4 payment posting [confirm transaction, for example a payment lot FP05]",
+       "Post the payment to the CA with the processor reference. Clear the fee item.",
+       "Fee item cleared."
+      ],
+      [
+       "4",
+       "E-mail reply",
+       "Reply to the same e-mail thread: 'Posted, payment document 999000000777'. Keep the case ID in the subject.",
+       "The reply attaches to the case (case e-mail). The technician checks Financials and sets stage Paid (T11)."
+      ],
+      [
+       "5",
+       "If amounts differ",
+       "Post what was paid. Reply with the remaining open amount.",
+       "Partial payment (chapter 11, E14); no release."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. Task: partial payments and returned cheques (E14)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Design step",
+       "E14; T10-T11"
+      ],
+      [
+       "SOP sub-process",
+       "A-E, I (payment)"
+      ],
+      [
+       "Trigger",
+       "Open item remains after a payment (partial), or the bank returns a cheque or processor payment"
+      ],
+      [
+       "Owner",
+       "WW Accounting with the Administrative Technician; returns by BPD-05"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "S/4 return lot [confirm transaction]",
+       "Process the return by BPD-05. The payment is reversed and the fee item is open again.",
+       "Open item back on the miscellaneous CA."
+      ],
+      [
+       "2",
+       "SCv2 case search",
+       "Find the ZNSV case by contract account. Check the stage.",
+       "If stage is Paid or later, the technician must know at once."
+      ],
+      [
+       "3",
+       "SCv2 case > Notes",
+       "Add a note: 'Cheque 999-123 returned on [date]; 1,950.00 open again'. For a partial payment: 'Paid 1,000.00; 950.00 open'.",
+       "The technician contacts the requestor from the case and does not release the order."
+      ],
+      [
+       "4",
+       "E-mail from the case (optional)",
+       "If the order is already released, tell the Supervisor (R-NSV-05).",
+       "Supervisor decides: hold the Cityworks work order (E8) or request AP-NSV-02."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "12. Task: reverse an open fee item (fee expired or cancel before payment, E2)",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Who reverses the open fee item when a fee sheet expires after 30 days or the requestor cancels before paying is open [confirm OD-NSV-16]. If NNWW gives it to Accounting, use these steps. No approval is needed because no money was received; keeping the old fee after expiry needs AP-NSV-04 (Supervisor only)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 case",
+       "Request comes as a case note or e-mail from the technician. Check stage (FSN or AWP) and that 'Fee valid until' is past, or that the requestor cancelled.",
+       "Reason confirmed."
+      ],
+      [
+       "2",
+       "SCv2 account > Contract Account Financials",
+       "Check no payment was received (Payment, Open Items) (SG p.157).",
+       "Nothing paid. If paid: use AP-NSV-03 instead (chapter 7)."
+      ],
+      [
+       "3",
+       "S/4 FP08 [confirm]",
+       "Reverse the fee document of the case field 'FI-CA fee document'. Note text: ZNSV case ID.",
+       "No open item left on the CA."
+      ],
+      [
+       "4",
+       "SCv2 case > Notes",
+       "Add a note: 'Fee document 999000000501 reversed, fee expired'.",
+       "Technician sets status Cancelled (Z8); AF-NSV-07 sends 'NSV - Cancellation' (AL-NSV-17)."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "h": "13. Task: check fee and payment status for a case",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Use this when the technician, the Supervisor or a requestor asks about a fee or payment."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "SCv2 Cases",
+       "Search the case by ID, account name or address. Note the case fields 'Contract account', 'Fee amount', 'FI-CA fee document', 'Payment due', 'Fee valid until'.",
+       "You have the account and the document."
+      ],
+      [
+       "2",
+       "SCv2 account > contract account > Financials",
+       "Read Amount Due, Open and Payable, Payment (latest amount and posting date) and the Open Items card (SG p.157).",
+       "Status in SCv2 (real-time add-on call)."
+      ],
+      [
+       "3",
+       "S/4 F2429",
+       "Open Business Partner Financial Overview for the applicant BP (FU p.36).",
+       "All accounts and documents of the applicant."
+      ],
+      [
+       "4",
+       "S/4 FPL9 [confirm]",
+       "Line items of the miscellaneous CA; cleared and open items.",
+       "Document-level detail."
+      ],
+      [
+       "5",
+       "S/4 CAA3 [confirm]",
+       "Check CA category and partner if in doubt.",
+       "Account data confirmed."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-28",
+     "caption": "Contract Account Financials on the case: open items and payment - Agent: account > Contract Account Financials - R-NSV-01, R-NSV-04",
+     "path": "Agent: account > Contract Account Financials (SG p.157)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-52",
+     "caption": "Business Partner Financial Overview with IS-U Invoicing Documents facet - F2429 - R-NSV-04, R-NSV-01",
+     "path": "F2429 (FU p.36)"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-44",
+     "caption": "FI-CA fee open items on the miscellaneous contract account - FPL9 [confirm] or F2429 - R-NSV-04",
+     "path": "FPL9 [confirm] or F2429"
+    },
+    {
+     "t": "shot",
+     "id": "SS-NSV-50",
+     "caption": "Miscellaneous contract account display (CA category) - CAA3 [confirm] - R-NSV-01, R-NSV-04",
+     "path": "CAA3 [confirm]"
+    }
+   ]
+  },
+  {
+   "h": "14. Task: daily processor reconciliation and payment file failures",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Control",
+       "Daily processor payments against the FI-CA payment lot (BPD-10 control 'Payment processor reconciliation')"
+      ],
+      [
+       "Alert",
+       "AL-NSV-33 Payment file failure (OS-P02) [propose]: processor file not posted or payment lot in error"
+      ],
+      [
+       "With",
+       "Integration support (R-NSV-12) for the file; payment processor support"
+      ]
+     ],
+     "widths": [
+      1.6,
+      5.4
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "System / screen",
+      "What you do (fields and values)",
+      "Result / what fires next"
+     ],
+     "rows": [
+      [
+       "1",
+       "Processor report",
+       "Take the daily settlement report of the processor (MP-D05): count and total of New Services payments.",
+       "Expected total."
+      ],
+      [
+       "2",
+       "S/4 FP05 [confirm]",
+       "Open the payment lot of the same day. Compare count and total.",
+       "Match, or a difference."
+      ],
+      [
+       "3",
+       "S/4 FP05 [confirm]",
+       "No lot for the day, or the lot is in error: raise AL-NSV-33 with Integration support (ticket).",
+       "Support reprocesses the file. No manual posting of the same payments, so nothing is posted twice."
+      ],
+      [
+       "4",
+       "S/4 clarification",
+       "Items in clarification: work them (chapter 9).",
+       "All items cleared or explained."
+      ],
+      [
+       "5",
+       "Log",
+       "Record the result of the day in the reconciliation log [confirm where: NNWW Finance practice].",
+       "Audit trail."
+      ]
+     ],
+     "widths": [
+      0.35,
+      1.45,
+      3.2,
+      2.0
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Convenience fee",
+     "lines": [
+      "The processor charges any convenience fee. It is not posted in FI-CA [confirm]. A difference of exactly the convenience fee between the processor total and the lot is expected."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "15. Task: weekly and monthly controls",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Report",
+      "What it shows",
+      "Source",
+      "What you do",
+      "When"
+     ],
+     "rows": [
+      [
+       "RPT-NSV-04 Fee sheet to payment time",
+       "Case 'Fee sheet date' against the FI-CA clearing date [propose]",
+       "SCv2 + S/4",
+       "Flag cases over 14 days to the technician; trend to the Supervisor",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-09 Deviation without approval (AL-NSV-26)",
+       "Cases with Deviation amount > 0 and no approval in the timeline",
+       "SCv2 saved search",
+       "Check each with the Supervisor (owner). A fee sent with a deviation and no approval is a control failure",
+       "Weekly"
+      ],
+      [
+       "RPT-NSV-10 Fee open items and payments on miscellaneous CAs",
+       "Open and cleared fee items by CA category",
+       "S/4 F2429; FI-CA list by CA category [confirm transaction]",
+       "Old open items: check the case is in exception E1 / E2 and not forgotten. No dunning or interest on these items [confirm OD-NSV-12]",
+       "Monthly"
+      ],
+      [
+       "RPT-NSV-16 Interim payment e-mails to Accounting",
+       "Count of 'NSV - Payment confirmation to Accounting'",
+       "SCv2",
+       "Must reach 0 after OS-P02 is live",
+       "Monthly"
+      ]
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      1.2,
+      1.9,
+      0.7
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Double charges for new-service fees must stay at 0 (KPI, design 4.4). Any reversal with reason 'duplicate' is reviewed in the monthly report with the Supervisor."
+    }
+   ]
+  },
+  {
+   "h": "16. Alerts and notifications you receive",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "What you see",
+      "Channel",
+      "Meaning",
+      "What to do",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "AL-NSV-04",
+       "Approval request for a ZNSV case; 'NSV - Approval request' e-mail with the case link",
+       "In-app; e-mail",
+       "A technician asked for AP-NSV-01 (step 2), AP-NSV-02 or AP-NSV-03 approval",
+       "Review and decide within 2 business days [propose]",
+       "5, 6, 7"
+      ],
+      [
+       "AL-NSV-10",
+       "'NSV - Payment confirmation to Accounting' (interim)",
+       "E-mail",
+       "An online payment must be posted by hand; OS-P02 not live yet",
+       "Post and reply on the thread",
+       "10"
+      ],
+      [
+       "AL-NSV-26",
+       "Line in the saved search 'Deviation without approval'",
+       "Work list (weekly)",
+       "Deviation amount > 0 and no approval in the timeline",
+       "Check with the Supervisor (owner)",
+       "15"
+      ],
+      [
+       "AL-NSV-33",
+       "Payment lot missing or in error; processor file not posted [propose]",
+       "S/4 work list; integration alert",
+       "OS-P02 failed",
+       "Ticket to Integration support; do not post by hand",
+       "14"
+      ],
+      [
+       "AL-NSV-28",
+       "Approval pending more than 2 business days [propose]",
+       "Work list of the Supervisor (not sent to you)",
+       "The Supervisor may ask you about your open approvals",
+       "Decide or explain",
+       "5-7"
+      ],
+      [
+       "Approval outcome",
+       "Info notification 'Approved / Rejected' (SG2026 p.742)",
+       "In-app",
+       "Sent to the requester only, not to you",
+       "-",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.6,
+      0.9,
+      1.5,
+      1.5,
+      0.6
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "p",
+     "text": "You do not receive the customer e-mails (fee sheet, payment link, reminders) or the team notices AL-NSV-01, -09, -14. You can read them in the case timeline."
+    }
+   ]
+  },
+  {
+   "h": "17. Approvals: your part",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Approval",
+      "What is approved",
+      "Condition",
+      "Approvers",
+      "Your part"
+     ],
+     "rows": [
+      [
+       "AP-NSV-01",
+       "Fee deviation: credit, waiver, reduction, amount outside the schedule",
+       "Approval reason = Fee deviation; step 2 when Deviation amount > threshold [confirm OD-NSV-02]",
+       "Step 1 Supervisor; step 2 WW Accounting (Direct Approver)",
+       "Approver in step 2 (chapter 5)"
+      ],
+      [
+       "AP-NSV-02",
+       "Release before full payment",
+       "Approval reason = Release override",
+       "Supervisor and WW Accounting; All Approvals Required",
+       "Co-approver (chapter 6)"
+      ],
+      [
+       "AP-NSV-03",
+       "Refund or fee reversal after payment [propose]",
+       "Approval reason = Refund AND Deviation amount > 0",
+       "Supervisor and WW Accounting; All Approvals Required",
+       "Co-approver; then post (chapters 7, 8)"
+      ],
+      [
+       "AP-NSV-04",
+       "Keep the fee after 30-day expiry [propose]",
+       "Approval reason = Validity exception",
+       "Manager of processor",
+       "None (information)"
+      ],
+      [
+       "AP-NSV-05",
+       "Demo sever before account close [propose]",
+       "Category MF_NSV_DEMO AND Approval reason = Demo exception",
+       "Supervisor and Customer Service supervisor [confirm]",
+       "None"
+      ]
+     ],
+     "widths": [
+      0.9,
+      1.6,
+      1.8,
+      1.6,
+      1.1
+     ]
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Automatic Approval is Off on all five processes, so nothing is approved when no approver is found (E4; SG p.192). Auto approve or reject after a time limit (SG2026 p.741) is not used [propose].",
+      "You never request an approval. If you are both requester and approver, the process cannot proceed (SG2026 p.741).",
+      "A request you return comes back as a new request after the technician revises it. Check what changed."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "18. Common errors and fixes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Problem",
+      "Likely cause",
+      "Fix",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "Approval notification not in the bell",
+       "You are not Direct Approver in the step, or your role lacks the task type or case access (SG p.191)",
+       "Ask the SCv2 administrator (R-NSV-11) to check AP-NSV-01 step 2, AP-NSV-02, AP-NSV-03 and your role",
+       "E4; SG p.191"
+      ],
+      [
+       "Approval goes nowhere (no approver found)",
+       "Org structure manager or Direct Approver missing; Automatic Approval Off",
+       "SCv2 administration fixes the org structure or the approver list",
+       "E4"
+      ],
+      [
+       "E-mail link opens a login page",
+       "Normal: e-mail approval needs manual login (SG2026 p.401)",
+       "Log in; the case opens on the approval step",
+       "SG2026 p.401"
+      ],
+      [
+       "No Actions column on the Approval tab",
+       "Column hidden in the layout (SG2026 p.741)",
+       "Use the bell item, or ask the administrator to show the column [confirm]",
+       "SG2026 p.741"
+      ],
+      [
+       "Contract Account Financials section missing",
+       "Page layout of your role hides it (as PL_SPECIALIST does)",
+       "Administrator adds the section to your page layout",
+       "Design 5.12"
+      ],
+      [
+       "Payment cleared on the wrong CA",
+       "Requestor typed another CA in the processor",
+       "Reset clearing and transfer; note on the case",
+       "E13"
+      ],
+      [
+       "Payment posted to a consumption CA",
+       "Reference matched the applicant's consumption account",
+       "Transfer to the miscellaneous CA of the case field 'Contract account'",
+       "E13"
+      ],
+      [
+       "Fee item shows dunning or interest",
+       "CA category not excluded from dunning",
+       "Report to the FI-CA workstream; no dunning on New Services fees [confirm OD-NSV-12]",
+       "OD-NSV-12"
+      ],
+      [
+       "Two fee documents for one case",
+       "Fee posted twice (S4-NSV-01 rerun or Manual Posting twice)",
+       "Technician requests AP-NSV-03 (duplicate fee) if paid; else reverse the duplicate (chapter 12)",
+       "E17; KPI double charges"
+      ],
+      [
+       "Refund requested without approval",
+       "AP-NSV-03 not run",
+       "Do not refund. Ask the technician to request AP-NSV-03",
+       "E17"
+      ],
+      [
+       "Processor total differs from the lot",
+       "Convenience fee, a late file, or a file failure",
+       "Check the convenience fee; else AL-NSV-33 to Integration support",
+       "AL-NSV-33"
+      ],
+      [
+       "Order released but payment returned",
+       "Cheque returned after release",
+       "Note on the case; Supervisor decides (E8 handling)",
+       "E14; E8"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      2.7,
+      1.0
+     ],
+     "ref_col": 3
+    }
+   ]
+  },
+  {
+   "h": "19. Fee lines reference",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Fee lines of the New Services fee sheets and how they reach FI-CA (design 6.3). Main and sub-transaction IDs are agreed with the FI-CA workstream before testing [confirm OD-NSV-11]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Fee line",
+      "Sub-process",
+      "Posted by",
+      "Main / sub transaction",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Meter fee",
+       "A, I",
+       "S4-NSV-01 (New Service run)",
+       "[confirm]",
+       "By meter size"
+      ],
+      [
+       "Service (tap) fee",
+       "A, I",
+       "S4-NSV-01",
+       "[confirm]",
+       "By service size"
+      ],
+      [
+       "System development fee (SDF)",
+       "A, B",
+       "S4-NSV-01 (A); SCv2 Manual Posting (B)",
+       "[confirm]; as-is charge category 'NC NSI-SDF Fee'",
+       "Example 2,520.00 for 5/8 inch (SOP); tap number in the note"
+      ],
+      [
+       "Adjustment of service",
+       "C",
+       "SCv2 Manual Posting",
+       "[confirm]",
+       "Replaces ZFPE1M and FLP9 check (S4-NSV-04 retired [confirm])"
+      ],
+      [
+       "Relocation; abandonment",
+       "A (REL)",
+       "S4-NSV-01",
+       "[confirm]",
+       "-"
+      ],
+      [
+       "Permit; pavement repair / VDOT",
+       "A, I",
+       "S4-NSV-01",
+       "[confirm]",
+       "-"
+      ],
+      [
+       "Demo fee",
+       "D",
+       "SCv2 Manual Posting",
+       "[confirm]",
+       "150.00 (City Code Chapter 42) [confirm OD-NSV-24]"
+      ],
+      [
+       "Flow test fee",
+       "E",
+       "SCv2 Manual Posting",
+       "[confirm]",
+       "Amount [confirm OD-NSV-24]"
+      ],
+      [
+       "Credit",
+       "A-D",
+       "S4-NSV-01 or Manual Posting, after AP-NSV-01",
+       "[confirm]",
+       "Needs AP-NSV-01"
+      ]
+     ],
+     "widths": [
+      1.5,
+      0.8,
+      1.7,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Account rules",
+     "lines": [
+      "One stand-alone miscellaneous contract account per applicant, created with CAA1 from the case; reused for later requests of the same applicant [confirm 10.13].",
+      "Fee open items must not be dunned or charge interest during the 14 / 30 days [confirm OD-NSV-12].",
+      "The deposit (advance fee) at move-in follows BPD-02 / BPD-05 and is posted on the new consumption account, not the miscellaneous account."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "20. Quick reference",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Task",
+      "Trigger",
+      "System / app",
+      "Design step",
+      "Alert / approval",
+      "Chapter"
+     ],
+     "rows": [
+      [
+       "Approve fee deviation",
+       "Approval notification",
+       "SCv2 bell / Approval tab",
+       "T22; E3",
+       "AL-NSV-04; AP-NSV-01 step 2",
+       "5"
+      ],
+      [
+       "Approve release before payment",
+       "Approval notification",
+       "SCv2; CA Financials",
+       "T25; E8",
+       "AL-NSV-04; AP-NSV-02",
+       "6"
+      ],
+      [
+       "Approve refund",
+       "Approval notification",
+       "SCv2; FPL9 [confirm]",
+       "E17",
+       "AL-NSV-04; AP-NSV-03",
+       "7"
+      ],
+      [
+       "Post reversal and refund",
+       "AP-NSV-03 approved",
+       "S/4 FP07, FP08 [confirm]; BPD-05 refund",
+       "E17",
+       "AL-NSV-17 follows",
+       "8"
+      ],
+      [
+       "Work clarification items",
+       "Unmatched payment in the lot",
+       "S/4 FP05 / FPCPL [confirm]",
+       "T10; E13",
+       "-",
+       "9"
+      ],
+      [
+       "Interim payment posting",
+       "E-mail from the case",
+       "Mailbox; S/4",
+       "T10",
+       "AL-NSV-10",
+       "10"
+      ],
+      [
+       "Partial payment / returned cheque",
+       "Return or open rest",
+       "S/4 return lot [confirm]; SCv2 note",
+       "E14",
+       "-",
+       "11"
+      ],
+      [
+       "Reverse open fee",
+       "Fee expired or cancel before payment",
+       "S/4 FP08 [confirm]",
+       "E2",
+       "AL-NSV-17 follows",
+       "12"
+      ],
+      [
+       "Check status",
+       "Question from a colleague",
+       "SCv2 CA Financials; F2429; FPL9 [confirm]",
+       "T11",
+       "-",
+       "13"
+      ],
+      [
+       "Reconcile processor",
+       "Daily",
+       "Processor report; FP05 [confirm]",
+       "T10",
+       "AL-NSV-33",
+       "14"
+      ],
+      [
+       "Controls",
+       "Weekly / monthly",
+       "RPT-NSV-04, -09, -10, -16",
+       "T30",
+       "AL-NSV-26",
+       "15"
+      ]
+     ],
+     "widths": [
+      1.8,
+      1.7,
+      2.1,
+      1.0,
+      1.9,
+      1.0
+     ],
+     "landscape": true
+    },
+    {
+     "t": "h2",
+     "text": "Stage and status values you will see"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Code",
+      "Stage",
+      "Status",
+      "Meaning for you"
+     ],
+     "rows": [
+      [
+       "FSN",
+       "Fee sent",
+       "04 Customer Action",
+       "Fee sheet with the requestor; deviation must be approved before this stage"
+      ],
+      [
+       "FAC",
+       "Fee accepted",
+       "02 In Process",
+       "Signed sheet back; CA and fee posting follow"
+      ],
+      [
+       "AWP",
+       "Awaiting payment",
+       "04 Customer Action",
+       "Open fee item; payment expected within 14 days"
+      ],
+      [
+       "PAD",
+       "Paid",
+       "Z1 (tenant Y1) Pending Back Office",
+       "Fee item cleared; order can be released"
+      ],
+      [
+       "CON",
+       "In construction",
+       "Z2 (tenant Y2) Field Order Created",
+       "Order released; refund only with care (work may be done)"
+      ],
+      [
+       "-",
+       "(approval open)",
+       "Pending Approval: Z3 (tenant Y3) [confirm OD-NSV-01]",
+       "Waiting for you or the Supervisor"
+      ],
+      [
+       "CAN",
+       "Cancelled",
+       "Z8 Cancelled",
+       "Fee reversed or refunded"
+      ]
+     ],
+     "widths": [
+      0.8,
+      1.6,
+      3.0,
+      4.1
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "21. Glossary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Term",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "AP-NSV",
+       "SCv2 approval process for New Services (AP-NSV-01 to -05)"
+      ],
+      [
+       "AL-NSV",
+       "Alert or notification of the New Services design (AL-NSV-01 to -34)"
+      ],
+      [
+       "Approval reason",
+       "Case extension field (code list): None, Fee deviation, Release override, Refund, Validity exception, Demo exception. It drives the approval conditions"
+      ],
+      [
+       "CA Financials",
+       "Contract Account Financials section in SCv2: Amount Due, Open and Payable, latest Payment, Open Items (SG p.157)"
+      ],
+      [
+       "Clarification item",
+       "Payment in a payment lot that FI-CA cannot assign automatically"
+      ],
+      [
+       "Deviation amount",
+       "Case extension field (USD): amount of a fee deviation or refund; used by AP-NSV-01 step 2 and AP-NSV-03"
+      ],
+      [
+       "FI-CA",
+       "Contract Accounts Receivable and Payable in SAP S/4HANA"
+      ],
+      [
+       "Miscellaneous contract account",
+       "Stand-alone contract account of the applicant that carries the up-front New Services fees"
+      ],
+      [
+       "MP-D05",
+       "NNWW decision: one payment processor for all channels"
+      ],
+      [
+       "OS-P02",
+       "Processor postings, returns and refunds to the FI-CA payment lot (outside SCv2)"
+      ],
+      [
+       "Payment lot",
+       "FI-CA batch of payments from one file or source"
+      ],
+      [
+       "Stage",
+       "Case extension field 'New service stage' (RCV ... CAN) that drives autoflows"
+      ],
+      [
+       "S4-NSV-01",
+       "S/4 New Service function; builds technical master data, fee documents and the unreleased NSI order"
+      ],
+      [
+       "ZNSV",
+       "SCv2 case type 'New service'; one case per request"
+      ],
+      [
+       "WW Accounting",
+       "NNWW accounting team; holds role R-NSV-04"
+      ]
+     ],
+     "widths": [
+      1.9,
+      5.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "22. Open points for this role",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Open point",
+      "Owner",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Approval thresholds for AP-NSV-01 step 2 and AP-NSV-03",
+       "NNWW Finance; New Services Supervisor",
+       "OD-NSV-02"
+      ],
+      [
+       "2",
+       "SCv2 role id Z_NSV_ACCOUNTING and S/4 FI-CA launchpad role ids for R-NSV-04",
+       "S/4 programme security; SCv2 lead",
+       "OD-NSV-29"
+      ],
+      [
+       "3",
+       "Fiori apps or classic transactions for payment lot, clarification, reversal, reset clearing and refund (FP05, FPCPL, FPL9, FP07, FP08, CAA3)",
+       "S/4 programme; FI-CA workstream",
+       "OD-NSV-22; Appendix B"
+      ],
+      [
+       "4",
+       "Fee main / sub transactions and CA category id",
+       "FI-CA workstream",
+       "OD-NSV-11"
+      ],
+      [
+       "5",
+       "No dunning and interest on New Services fee items",
+       "FI-CA workstream",
+       "OD-NSV-12"
+      ],
+      [
+       "6",
+       "OS-P02 covers miscellaneous contract accounts; processor page takes CA and amount",
+       "Finance; Avertra",
+       "OD-NSV-13"
+      ],
+      [
+       "7",
+       "Who reverses the open fee on expiry or cancel before payment",
+       "S/4 programme; New Services",
+       "OD-NSV-16"
+      ],
+      [
+       "8",
+       "Approval and rejection reason lists and button names in the tenant",
+       "SCv2 lead (tenant check)",
+       "SG2026 p.739, p.742"
+      ],
+      [
+       "9",
+       "Convenience fee not posted in FI-CA",
+       "Finance",
+       "Design 6.3"
+      ],
+      [
+       "10",
+       "Reconciliation log location and refund transaction by BPD-05",
+       "NNWW Finance",
+       "BPD-05"
+      ],
+      [
+       "11",
+       "New screenshot IDs SS-NSV-68, -69, -80, registered in design Appendix D.6; to add to Appendix C",
+       "Design owner",
+       "[propose]"
+      ]
+     ],
+     "widths": [
+      0.3,
+      3.6,
+      1.9,
+      1.2
+     ]
+    }
+   ]
+  }
+ ]
+}

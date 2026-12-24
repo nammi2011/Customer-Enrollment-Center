@@ -1,0 +1,3442 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_Change_and_Communication_Plan_v1.0.docx",
+ "title": "New Services - Change and Communication Plan",
+ "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - change impact, stakeholders, readiness and communications (DOC-NSV-18)",
+ "header": "NNWW  |  SCv2 New Services Change and Communication Plan",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "This plan prepares the New Services teams, the teams around them and the external requestors for the change. Today they use CRM, SAP GUI, Word, fillable PDFs and the shared drive. After go-live they use one ZNSV case in SAP Service Cloud Version 2, with SAP S/4HANA Utilities and SAP Fiori launchpad apps.",
+  "Based on the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01) and the GoLive and Hypercare Plan v1.0 (DOC-NSV-14). Marks: **[propose]** = proposal; **[confirm]** = to be confirmed with NNWW, the S/4 programme or in the tenant. Customer-facing changes need client approval. Roles only; no personal names."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version: change impact for 12 roles (30 impacts), 13 stakeholder groups, change network, 18 readiness checks, 10 go-live criteria, 28 communications, 14 customer-facing changes, training and hypercare links, 15 resistance risks, 11 adoption measures, logs."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. About this plan",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This plan says how NNWW moves the people who handle New Services requests from the current way of working to the new solution. The new solution is SAP Service Cloud Version 2 (SCv2) with the Utilities add-on, and SAP S/4HANA Utilities with SAP Fiori launchpad tiles and apps. Today the work runs in SAP CRM (Interaction Center and WebUI), SAP GUI transactions in the back office (R3), Outlook, Word templates, fillable PDF sheets and the shared drive. After go-live every request is one ZNSV 'New service' case from the first e-mail to the first bill."
+    },
+    {
+     "t": "p",
+     "text": "The plan covers the change impact by role, the stakeholders and the change network (key users and change champions). It covers readiness checks, business go-live criteria and the communication plan. It also covers the changes that requestors and developers see, the links to training, user manuals and hypercare, and the resistance risks with their mitigations."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 Scope"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "In scope",
+      "Not in scope"
+     ],
+     "rows": [
+      [
+       "All internal roles that touch a New Services request: R-NSV-01 to R-NSV-09, R-NSV-11 and R-NSV-12 (design Appendix D.1)",
+       "Technical users R-NSV-13 and R-NSV-14 (no change management needed; Security Roles document DOC-NSV-15)"
+      ],
+      [
+       "External requestors (R-NSV-10): owners, developers, builders, engineers, plumbers and contractors, for all variants MF_NSV_NSI, MF_NSV_SDF, MF_NSV_ADJ, MF_NSV_DEMO, MF_NSV_FLOWTEST, MF_NSV_SPDE",
+       "MF_NSV_HYDRANT hydrant meter rental (BPD-06) and other case types (ZMTR, ZFLD, ZINC, ZADJ)"
+      ],
+      [
+       "Customer-facing texts: 18 'NSV - ...' e-mail templates, fee sheet and payment link wording, City website forms and pages, MiPortal request intake (G15)",
+       "MiPortal screens (Avertra) and the payment processor page (MP-D05); this plan only covers how NNWW tells customers about them"
+      ],
+      [
+       "Retirement of the current tools for New Services: CRM screens, CRM dashboards, InvoiceCloud fillable sheets, ZFPE1M (S4-NSV-04), Word templates and shared-drive folders",
+       "Programme-wide CRM decommissioning and programme-wide change management; this plan adds the New Services part to them"
+      ],
+      [
+       "Readiness from 16 weeks before go-live to the end of the extended hypercare watch (week 12)",
+       "Steady-state process ownership after hypercare (BPD-10 v0.4 owner)"
+      ]
+     ],
+     "widths": [
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use in this plan"
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "End-to-End Solution Design v1.0",
+       "Master of all IDs; as-is pain points (section 3), to-be flow T01-T30 (4.2), roles (4.1, Appendix D.1), open decisions (section 10)"
+      ],
+      [
+       "DOC-NSV-02",
+       "BPD 10 New Services and Development Requests v0.4",
+       "Business process that replaces the SOP (June 2025) as the process reference"
+      ],
+      [
+       "DOC-NSV-03",
+       "Test Scripts v1.0",
+       "TS-NSV scripts used for UAT (RC-NSV-08), training exercises and the access test TS-NSV-34 (RC-NSV-07)"
+      ],
+      [
+       "DOC-NSV-04",
+       "Training Guide v1.0",
+       "Course by role, competence check (chapter 15), quick-reference cards (Appendices A-F)"
+      ],
+      [
+       "DOC-NSV-05",
+       "Training slides v1.0",
+       "Classroom modules 1 to 6 and hands-on exercises"
+      ],
+      [
+       "DOC-NSV-06 to -11",
+       "User manuals by role",
+       "Desk reference for each role after training"
+      ],
+      [
+       "DOC-NSV-12",
+       "Data Migration Steps v1.0",
+       "Open requests moved to ZNSV; basis for the in-flight customer messages (7.3)"
+      ],
+      [
+       "DOC-NSV-13",
+       "Cutover Plan v1.0",
+       "Freeze dates for the old tools; go / no-go"
+      ],
+      [
+       "DOC-NSV-14",
+       "GoLive and Hypercare Plan v1.0",
+       "Go / no-go items G1-G12, support tiers, key users in hypercare, exit criteria X1-X12, measures HM-NSV"
+      ],
+      [
+       "DOC-NSV-15",
+       "Security Roles and Authorisations v1.0",
+       "Roles per user for the access check (RC-NSV-07); technical users R-NSV-13, -14"
+      ],
+      [
+       "DOC-NSV-16",
+       "Interface Specifications v1.0",
+       "Interfaces that integration support (R-NSV-12) learns to monitor (CI-NSV-29)"
+      ],
+      [
+       "DOC-NSV-17",
+       "Reports and Dashboards v1.0",
+       "RPT-NSV reports used for readiness and adoption measures"
+      ],
+      [
+       "DOC-NSV-21",
+       "UAT Sign-off v1.0",
+       "Key-user sign-off used in readiness check RC-NSV-08"
+      ]
+     ],
+     "widths": [
+      1.2,
+      2.2,
+      3.6
+     ],
+     "ref_col": 0
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Marks, timing and assumptions"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**[propose]** = proposal of this plan. **[confirm]** = needs NNWW, S/4 programme or tenant confirmation. Every customer-facing change in section 7 needs client approval and is marked [confirm] until it is approved.",
+      "Timing is relative to go-live: **G-8w** = 8 weeks before go-live, **G-3d** = 3 business days before, **Day 0** = go-live of ZNSV in production [confirm date], **G+2w** = 2 weeks after go-live. Business days are NNWW working days, Eastern time.",
+      "Roles only. Names of sponsors, key users and champions go in the change network list that the change lead keeps outside this document [propose].",
+      "Training and rehearsal data are fictitious only, for example 'TEST Developer LLC', '100 Test Avenue' and contract accounts starting 999.",
+      "New ID series of this plan [propose]: CI-NSV (change impacts), SH-NSV (stakeholder groups), RC-NSV (readiness checks), GL-NSV (business go-live criteria), COM-NSV (communications), CX-NSV (customer-facing changes), RR-NSV (resistance risks), AM-NSV (adoption measures). They are local labels of this plan, listed in Appendix A.",
+      "SAP capability statements are taken from the design, which cites SAP material (SG p.N = Solution Guide for SAP Service Cloud Version 2, edition 2023-05-05; FU p.N = SAP Help 'Fiori for SAP Utilities'). This plan makes no new SAP capability claim."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Why New Services changes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The New Services SOP (June 2025) describes nine sub-processes A to I. Almost every step is done by one Administrative Technician across CRM, R3, Outlook, Word, fillable PDFs, InvoiceCloud and the shared drive. The design (DOC-NSV-01 section 3) lists the pain points. The table below is the 'why' that every message of this plan refers to."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Pain points today and what changes"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Pain point today (SOP)",
+      "Effect",
+      "New way",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "The same business partner and Business Agreement block is done again in six sections (SOP p.10-13, p.25-31, p.59-63, p.72-76, p.83-87, p.116-119)",
+       "Data typed again; manual duplicate search; ZIP+4 looked up by hand",
+       "Applicant created once in SCv2 with duplicate check and SAP DQM address check; one miscellaneous contract account from the case (CAA1 mashup MSH-NSV-01)",
+       "T02, T06; G10"
+      ],
+      [
+       "Three fee posting patterns: New Service function, Post Charge, ZFPE1M mass posting with FLP9 check",
+       "Different steps per variant; a warning is accepted every time",
+       "New Service function S4-NSV-01 from a case button (NSI, SPDE); Manual Posting for single fees (SDF, ADJ, DEMO, FLOWTEST) [confirm OD-NSV-14]; ZFPE1M retired",
+       "T07; S4-NSV-04"
+      ],
+      [
+       "Four InvoiceCloud fillable sheets; the requestor types the contract account and amount again (SOP p.14, p.18)",
+       "Payments land on the wrong account",
+       "One 'NSV - Payment link' e-mail with link, contract account and amount for every variant [propose]",
+       "T08; OD-NSV-25"
+      ],
+      [
+       "Payment confirmations are forwarded by e-mail; Accounting or Customer Service post them by hand",
+       "Two teams post; delays; no trace on the request",
+       "Processor postings reach FI-CA as a payment lot (OS-P02); interim e-mail template until OS-P02 is live",
+       "T10; AL-NSV-10"
+      ],
+      [
+       "No gate between payment and work (SOP p.19-20, p.55)",
+       "Work can be released before the fee is paid",
+       "Payment gate: case step 13 'Release NSI order' only at stage Paid, or with approval AP-NSV-02; weekly control view",
+       "T12, T25; E8"
+      ],
+      [
+       "No case number, owner or service level; the 30-day fee validity and 14-day payment promise are not tracked",
+       "Requests are hard to find; customers call for status",
+       "ZNSV case with service level SL-NSV [propose]; 'Payment due', 'Fee reminder date', 'Fee valid until' and daily work lists",
+       "T01, T23; DET-NSV-01"
+      ],
+      [
+       "Tap data in five places: fee sheet, FI-CA note, contact note, equipment, order",
+       "Errors and re-work",
+       "Tap data kept once in S/4; numbers shown on the case",
+       "4.3.5, 4.3.6"
+      ],
+      [
+       "Move-in found by a date-range report, a spreadsheet and a manual copy of BP and premise (SOP p.102-112)",
+       "Late move-ins; missed first bills",
+       "Stage 'Installed - ready for move-in' by D5, SC-I11 [propose] or report fallback; notice AF-NSV-04; move-in wizard from the case; first-bill check in F3133 / F3134",
+       "T17-T19, T29"
+      ],
+      [
+       "Internal hand-offs by e-mail to Accounting, Customer Service, Distribution, Strategic Governance and the meter group",
+       "No record of who was asked and when",
+       "Case e-mails, in-app notices, the ZMOV sub-case and case steps; every reply attaches to the case",
+       "AL-NSV-01 to -34"
+      ],
+      [
+       "Paper and shared drive: screen prints for move-in (SOP p.17, p.121), device location printouts, fee sheets by year and jurisdiction",
+       "Paper bundle; files outside the record",
+       "All documents attached to the case; templates in the SCv2 Library",
+       "5.11"
+      ],
+      [
+       "The requestor gets no completion message (SOP p.113-114)",
+       "Customer does not know the service is active",
+       "'NSV - Service active' e-mail to applicant and End Customer",
+       "T20; AF-NSV-05"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.3,
+      2.9,
+      0.9
+     ],
+     "ref_col": 3
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Change vision and the six rules"
+    },
+    {
+     "t": "p",
+     "text": "Vision: **every New Services request is one ZNSV case that everyone can see, from the first e-mail to the first bill. Fees are paid before work starts and the customer is told at each milestone.** The six rules below are repeated in every briefing, in the training and on the quick-reference cards."
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "**One request, one case.** Every request goes to the New Services mailbox, the demolition mailbox, MiPortal (when G15 is live) or is created by an agent. No work on a request without a ZNSV case.",
+      "**Everything on the case.** Research, fee sheet, signed sheet, numbers (premise, order, tap, FI-CA document, Cityworks work order) and all e-mails are on the case. No new files in the shared-drive fee folders.",
+      "**Fee before link.** The fee is posted before the payment link goes out, in every variant.",
+      "**No release before Paid.** Step 13 'Release NSI order' or the demolition sever request is done only at stage Paid, or after approval AP-NSV-02.",
+      "**Exceptions need approval.** A credit, waiver, non-schedule amount, release override, refund, fee validity exception or demolition exception goes through AP-NSV-01 to -05. Scheduled fees need no approval.",
+      "**Work your lists every day.** The saved searches 'NSV - ...' replace memory and calendars for the 14-day, 21-day and 30-day limits and for the weekly controls."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Change approach and phases"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Phase",
+      "Period",
+      "Goal",
+      "Main activities",
+      "Exit"
+     ],
+     "rows": [
+      [
+       "1 Prepare",
+       "G-16w to G-12w",
+       "Change network and plan in place",
+       "Name sponsor, change lead, key users and champions; confirm user counts per role; baseline of today's volumes [confirm source]",
+       "RC-NSV-02, -03 Green"
+      ],
+      [
+       "2 Awareness",
+       "G-12w to G-8w",
+       "Everyone knows why, what and when",
+       "Sponsor message; team briefings; intranet page; design walk-throughs with New Services and Engineering",
+       "Baseline pulse survey done (G-8w)"
+      ],
+      [
+       "3 Understanding",
+       "G-8w to G-5w",
+       "Each role knows what changes for it",
+       "Role impact sheets (3.2); briefings for Accounting, Customer Service, Field, Billing; customer texts reviewed; train-the-trainer",
+       "Customer texts submitted for approval; key users trained"
+      ],
+      [
+       "4 Training and readiness",
+       "G-5w to G-1w",
+       "People can do their tasks",
+       "Classroom training; practice in the training tenant; competence check; UAT sign-off; access tests; developer notice",
+       "Readiness checks RC-NSV-01 to -18; go-live criteria GL-NSV-01 to -10"
+      ],
+      [
+       "5 Go-live",
+       "G-1w to G+2w",
+       "Safe start; fast help",
+       "Cutover instructions; go-live message; website update; floor walking; daily hypercare note",
+       "Hypercare intensive phase ends (Day 10)"
+      ],
+      [
+       "6 Reinforce",
+       "G+2w to G+12w",
+       "New way becomes normal",
+       "Tips of the week; refreshers; adoption measures; SOP retired; lessons learned",
+       "Hypercare exit X1-X12 (DOC-NSV-14); AM-NSV targets met"
+      ]
+     ],
+     "widths": [
+      1.0,
+      1.0,
+      1.3,
+      2.4,
+      1.3
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. Change impact by role",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Impact levels: **High** = the daily work changes in system and in process; new skills needed. **Medium** = some tasks or tools change. **Low** = awareness and one or two new tasks. The levels come from the as-is steps of the SOP (design section 3) compared with the to-be steps T01-T30 (design 4.2)."
+    },
+    {
+     "t": "h2",
+     "text": "3.1 Impact summary by role"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Impact",
+      "Systems today",
+      "Systems after go-live",
+      "Biggest change",
+      "Training [propose]",
+      "Manual"
+     ],
+     "rows": [
+      [
+       "R-NSV-01 Administrative Technician",
+       "High",
+       "CRM IC and WebUI; R3 (New Service function, Post Charge, ZFPE1M, FLP9, ES62, order release); Outlook; Word; InvoiceCloud sheets; shared drive",
+       "SCv2 ZNSV case, templates, Library, CAA1 mashup, Financials, Manual Posting, move-in wizard; Fiori launchpad tiles S4-NSV-01, IW38 / IW32, ES56, S4-NSV-03; F3133, F3134",
+       "Works every request in one case; payment gate; work lists",
+       "2 h common + 6 h",
+       "DOC-NSV-06"
+      ],
+      [
+       "R-NSV-02 Engineering Specialist",
+       "Medium",
+       "SAP, GIS, property records, AME, tap sheets; PDF form",
+       "SCv2 case note and fields; Enterprise Search; IE02 / IE03, ES56 tiles; GIS",
+       "Research on the case",
+       "2 h + 3 h",
+       "DOC-NSV-07"
+      ],
+      [
+       "R-NSV-03 Customer Service Agent",
+       "Medium",
+       "CRM IC; cash desk; e-mail",
+       "SCv2 account and case view; ZMOV sub-case; S/4 cash desk / check lot",
+       "Answers status from the case",
+       "2 h + 1.5 h",
+       "DOC-NSV-08"
+      ],
+      [
+       "R-NSV-04 Accounting (FI-CA) Specialist",
+       "High",
+       "R3 FI-CA posting from forwarded e-mails",
+       "S/4 payment lot and clarification; F2429; SCv2 approvals",
+       "Payment lot; approver role",
+       "2 h + 2 h",
+       "DOC-NSV-09"
+      ],
+      [
+       "R-NSV-05 Supervisor / Approver",
+       "High",
+       "E-mail; SOP",
+       "SCv2 approvals, control lists, reports; S4-NSV-03; F7255 read",
+       "Formal approvals and controls",
+       "2 h + 2.5 h",
+       "DOC-NSV-10"
+      ],
+      [
+       "R-NSV-06 Field / Distribution Operations",
+       "Medium",
+       "Cityworks; e-mail; EC20 / IE03; spreadsheet (demolitions)",
+       "Cityworks (work order with case ID); SCv2 read and case e-mail replies",
+       "Replies on the case",
+       "2 h + 1 h",
+       "DOC-NSV-11"
+      ],
+      [
+       "R-NSV-07 Metering & AMI",
+       "Low",
+       "E-mail; AMI head-end",
+       "SCv2 notice and step 17",
+       "Confirms on the case",
+       "2 h + 1 h",
+       "DOC-NSV-11"
+      ],
+      [
+       "R-NSV-08 Strategic Governance Senior Engineer",
+       "Low",
+       "E-mail",
+       "E-mail to the mailbox; SCv2 read",
+       "Gets the paid notice",
+       "2 h + 1 h",
+       "DOC-NSV-11"
+      ],
+      [
+       "R-NSV-09 Billing back office",
+       "Medium",
+       "S/4 billing (no New Services check)",
+       "F3133, F3134, F3339, F7255, F7256",
+       "First-bill checks",
+       "2 h + 1 h",
+       "DOC-NSV-04 ch. 12"
+      ],
+      [
+       "R-NSV-10 Requestor (external)",
+       "Medium",
+       "E-mail, fillable PDFs, InvoiceCloud, phone",
+       "Case e-mails, payment link, MiPortal (G15) [confirm]",
+       "Pays by link; case number",
+       "None (section 7)",
+       "-"
+      ],
+      [
+       "R-NSV-11 SCv2 administrator",
+       "Medium",
+       "-",
+       "SCv2 settings, Rule Logs",
+       "Owns the New Services configuration",
+       "Knowledge transfer",
+       "DOC-NSV-01"
+      ],
+      [
+       "R-NSV-12 Integration support",
+       "Medium",
+       "S/4 interface monitor",
+       "Integration Suite; SCv2 Message and Event Monitoring",
+       "New flows to watch",
+       "Knowledge transfer",
+       "DOC-NSV-16"
+      ]
+     ],
+     "widths": [
+      1.45,
+      0.6,
+      2.0,
+      2.3,
+      1.25,
+      0.95,
+      0.95
+     ],
+     "landscape": true
+    },
+    {
+     "t": "p",
+     "text": "Training hours are those of the Training Guide (DOC-NSV-04 1.1): every learner takes the 2-hour common module, then the chapter of the own role. Exercise numbers in 3.2 refer to DOC-NSV-04 chapter 13."
+    },
+    {
+     "t": "h2",
+     "text": "3.2 Detailed change impacts"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Role",
+      "Today (system, SOP page)",
+      "New way (system, step, ID)",
+      "Pain point removed",
+      "Level",
+      "Support"
+     ],
+     "rows": [
+      [
+       "CI-NSV-01",
+       "R-NSV-01 Administrative Technician",
+       "Reads the mailbox by hand; requests also go to personal addresses; no case number (SOP p.6)",
+       "E-mail channel creates the ZNSV case; triage in SCv2 (category, request purpose, jurisdiction); acknowledgement by AF-NSV-01, by hand for unknown senders (T01, T02, T21)",
+       "No case number, owner or service level",
+       "High",
+       "Ch. 6.1; exercise 1; DOC-NSV-06; QRC App. A"
+      ],
+      [
+       "CI-NSV-02",
+       "R-NSV-01",
+       "BP search in CRM Interaction Center, create in WebUI, Business Agreement 'Miscellaneous Billing Account', number written down; USPS ZIP+4 by hand (SOP p.10-13, p.25-31)",
+       "Applicant created or linked in SCv2 with duplicate check and DQM (G10); miscellaneous contract account from the case tab 'Contract account' (MSH-NSV-01, CAA1) (T02, T06)",
+       "Data typed again in six sections",
+       "High",
+       "Ch. 6.1, 6.3; exercises 1, 5"
+      ],
+      [
+       "CI-NSV-03",
+       "R-NSV-01",
+       "Fillable PDF fee sheet from the shared drive; saved by year and jurisdiction with file-name codes INFO, IRR, REL, ADJ, REPL (SOP p.7-9)",
+       "Fee sheet template from the SCv2 Library, attached to the case; field 'Request purpose' replaces the file-name code; sent with 'NSV - Fee sheet'; DET-NSV-01 sets the 14, 21 and 30-day dates (T04)",
+       "Codes act as an informal sub-type; limits not tracked",
+       "High",
+       "Ch. 6.2; exercise 3"
+      ],
+      [
+       "CI-NSV-04",
+       "R-NSV-01",
+       "Fee credits and waivers agreed informally",
+       "Approval reason and Deviation amount on the case; status Pending Approval set by hand; approval AP-NSV-01 before the fee sheet goes out (T22; VAL-NSV-01)",
+       "No control of deviations",
+       "Medium",
+       "Ch. 6.2; exercises 3, 4"
+      ],
+      [
+       "CI-NSV-05",
+       "R-NSV-01",
+       "R3 New Service function with fees typed again and the Cash Desk pop-up; Post Charge for SDF; ZFPE1M mass posting and FLP9 check for ADJ, DEMO, FLOWTEST (SOP p.15-17, p.32-33, p.65-68)",
+       "S4-NSV-01 opened from the case button 'Open New Service' (MSH-NSV-02), pop-up dropped (request R3) [confirm]; Manual Posting in SCv2 for single fees [confirm OD-NSV-14]; numbers recorded on the case (T07)",
+       "Three posting patterns",
+       "High",
+       "Ch. 6.4; exercises 5, 10"
+      ],
+      [
+       "CI-NSV-06",
+       "R-NSV-01",
+       "Prepares one of four InvoiceCloud sheets and a Word e-mail (SOP p.14)",
+       "Sends 'NSV - Payment link' from the case for every variant [propose]; contract account and amount from the case fields [confirm OD-NSV-09] (T08)",
+       "Wrong contract account on payments",
+       "High",
+       "Ch. 6.5; exercise 5"
+      ],
+      [
+       "CI-NSV-07",
+       "R-NSV-01",
+       "14-day and 30-day limits kept in memory or a calendar",
+       "Daily saved searches 'NSV - payment due', 'NSV - fee expiring', 'NSV - fee expired'; reminder templates sent by hand (T23; AL-NSV-06 to -08)",
+       "Expired fees found late",
+       "Medium",
+       "Ch. 6.6; exercise 6"
+      ],
+      [
+       "CI-NSV-08",
+       "R-NSV-01",
+       "Forwards the payment e-mail to Accounting or Customer Service and waits (SOP p.18)",
+       "Checks Contract Account Financials on the case; sets stage Paid; interim 'NSV - Payment confirmation to Accounting' only until OS-P02 is live (T10, T11)",
+       "Manual posting by two teams",
+       "Medium",
+       "Ch. 6.7; exercise 7"
+      ],
+      [
+       "CI-NSV-09",
+       "R-NSV-01",
+       "Service Order Dashboard with the fixed period from 07/01/2007; multi-select and green flag (SOP p.99-100)",
+       "Release only after notice AF-NSV-02 at stage Paid; step 13 is the payment gate; release from the case button 'Open NSI order' (MSH-NSV-03) or the IW38 / IW32 tile (T12, T24)",
+       "No gate; no record of who released",
+       "High",
+       "Ch. 6.8; exercise 7"
+      ],
+      [
+       "CI-NSV-10",
+       "R-NSV-01",
+       "Runs S4-NSV-03 by close date, exports to a spreadsheet, copies BP and premise, moves in through CRM with the paper bundle (SOP p.102-112)",
+       "Stage Installed set by D5, SC-I11 [propose] or by hand from the S4-NSV-03 fallback; notice AF-NSV-04; move-in wizard from the premise on the case with the D1 NSI rule (T17-T19)",
+       "Move-in found by report",
+       "High",
+       "Ch. 6.9, 6.10; exercise 8"
+      ],
+      [
+       "CI-NSV-11",
+       "R-NSV-01",
+       "No first-bill check",
+       "Checks billing order and outstanding items in F3133 / F3134 (read [confirm]); BPEM errors to the billing back office (T29)",
+       "Missed first bills",
+       "Medium",
+       "Ch. 6.11; exercise 8"
+      ],
+      [
+       "CI-NSV-12",
+       "R-NSV-01",
+       "Word e-mail templates from the shared drive; no completion message",
+       "18 'NSV - ...' templates; autoflow e-mails at stage Paid (FLOWTEST), In construction and on completion and cancellation (AF-NSV-03, -05, -06, -07); manual send only as fallback",
+       "Manual messages",
+       "Medium",
+       "Ch. 6.12, 6.14; exercises 7, 9"
+      ],
+      [
+       "CI-NSV-13",
+       "R-NSV-01, R-NSV-05",
+       "No reconciliation of closed orders against requests",
+       "Weekly reconciliation T30: S4-NSV-03 against cases; views 'Paid but not released', 'Installed without move-in', 'Released without Paid' (RPT-NSV-08, -18)",
+       "Gaps found by chance",
+       "Medium",
+       "Ch. 6.13, 10.3; exercise 15"
+      ],
+      [
+       "CI-NSV-14",
+       "R-NSV-02 Engineering Specialist",
+       "Research written on the PDF form (SOP p.7)",
+       "Research note and fields on the case: tap number, device location, lot / subdivision, site plan and easement required; mandatory step 4 (T03)",
+       "Research lives on a PDF",
+       "Medium",
+       "Ch. 7; exercise 2; DOC-NSV-07; QRC App. B"
+      ],
+      [
+       "CI-NSV-15",
+       "R-NSV-02",
+       "Work handed over by e-mail or in person",
+       "Step 3 'Assign research'; in-app notices; case in the team work list (T03)",
+       "No queue",
+       "Low",
+       "Ch. 7; exercise 1"
+      ],
+      [
+       "CI-NSV-16",
+       "R-NSV-02, R-NSV-01",
+       "CRM Tech Master Data Dashboard; premise search by subdivision in capitals; one premise at a time (SOP p.94-98)",
+       "Enterprise Search premise with filter Connection Object (FU p.29-30); ES56 and IE02 tiles; step 14 'Tap data complete' (4.3.5)",
+       "Slow tap updates",
+       "Medium",
+       "Ch. 7; exercise 10"
+      ],
+      [
+       "CI-NSV-17",
+       "R-NSV-03 Customer Service Agent",
+       "No shared status; status calls are transferred to New Services",
+       "Opens the ZNSV case from the account and answers by stage with the call script; creates the ZNSV case for phone requests (T01)",
+       "Customers sent around",
+       "Medium",
+       "Ch. 8; exercise 11; DOC-NSV-08; QRC App. C"
+      ],
+      [
+       "CI-NSV-18",
+       "R-NSV-03",
+       "Posts cheques from a forwarded e-mail (SOP p.18)",
+       "Cash desk or check lot against the miscellaneous contract account shown on the case; note on the case (T10)",
+       "Cheque on the wrong account",
+       "Medium",
+       "Ch. 8; exercise 11"
+      ],
+      [
+       "CI-NSV-19",
+       "R-NSV-03",
+       "Demolition or adjustment customer with an open account is told to call (SOP p.71)",
+       "Works the ZMOV sub-case in the Customer Service queue with the guided move-out (D1: no turn-off order); or the customer uses MiPortal stop service (SC-I06)",
+       "Customer is sent away",
+       "Medium",
+       "Ch. 8; exercise 12"
+      ],
+      [
+       "CI-NSV-20",
+       "R-NSV-04 Accounting",
+       "Posts online payments from forwarded InvoiceCloud e-mails",
+       "Works the payment lot from OS-P02 and its clarification items (E13); interim e-mail AL-NSV-10 until OS-P02 posts miscellaneous accounts [confirm OD-NSV-13]",
+       "Manual posting",
+       "High",
+       "Ch. 9; exercise 13; DOC-NSV-09; QRC App. D"
+      ],
+      [
+       "CI-NSV-21",
+       "R-NSV-04",
+       "No role in fee deviations",
+       "Approver in SCv2 for AP-NSV-01 step 2 (above threshold), AP-NSV-02 and AP-NSV-03; in-app notification and approval e-mail; F2429 for the fee view (FU p.36)",
+       "No dual control",
+       "Medium",
+       "Ch. 9; exercises 4, 13"
+      ],
+      [
+       "CI-NSV-22",
+       "R-NSV-05 Supervisor / Approver",
+       "Owns the SOP; no formal approvals; no view of the backlog",
+       "Approves AP-NSV-01 to -05; works control lists AL-NSV-19 to -21, -25, -26, -28; reports RPT-NSV-01 to -09; owns BPD-10 v0.4",
+       "No control and no overview",
+       "High",
+       "Ch. 10; exercises 3, 4, 15; DOC-NSV-10; QRC App. E"
+      ],
+      [
+       "CI-NSV-23",
+       "R-NSV-06 Field / Distribution Operations",
+       "Requests from New Services by e-mail (adjustment, sever); demolitions tracked in a spreadsheet",
+       "'NSV - Demo sever request' from the case; reply to the case e-mail; Cityworks work orders from #27 carry the case ID (request R1)",
+       "Field result not recorded",
+       "Medium",
+       "Ch. 11; exercise 12; DOC-NSV-11; QRC App. F"
+      ],
+      [
+       "CI-NSV-24",
+       "R-NSV-06",
+       "Closes the work order, waits 15 minutes, checks EC20 / IE03, e-mails the meter group (Visio closure)",
+       "Closes the Cityworks work order; #18 posts device and reading; EC20 / IE03 only on error or as a sample; no e-mail to the meter group (AF-NSV-04 sends it)",
+       "Fixed wait; e-mail hand-off",
+       "Medium",
+       "Ch. 11; exercise 12"
+      ],
+      [
+       "CI-NSV-25",
+       "R-NSV-07 Metering & AMI",
+       "Meter programming request by e-mail from Distribution",
+       "'NSV - Meter programming' from AF-NSV-04; confirms 'Meter programmed' (step 17) on the case (T28) [confirm OD-NSV-19]",
+       "No record of programming",
+       "Low",
+       "Ch. 11"
+      ],
+      [
+       "CI-NSV-26",
+       "R-NSV-08 Strategic Governance Senior Engineer",
+       "E-mails New Services to charge the requestor; no view of payment (SOP p.82-83)",
+       "Forwards the request to the New Services mailbox; is internal contact on the case; gets 'NSV - Flow test fee paid' (AF-NSV-06)",
+       "Engineer waits without status",
+       "Low",
+       "Ch. 11; exercise 14"
+      ],
+      [
+       "CI-NSV-27",
+       "R-NSV-09 Billing back office",
+       "New installations not checked before the first bill",
+       "First-bill checks F3133, F3134, F3339; BPEM work in F7255 / F7256 (FU p.16-27) (T29; E6)",
+       "Missed or wrong first bills",
+       "Medium",
+       "Ch. 12"
+      ],
+      [
+       "CI-NSV-28",
+       "R-NSV-11 SCv2 administrator",
+       "No New Services objects in SCv2",
+       "Owns ZNSV, status schema, catalog branch, 8 autoflow rules, 5 approval processes, 18 templates, saved searches; checks Rule Logs daily in hypercare",
+       "New support duty",
+       "Medium",
+       "Design section 5; DOC-NSV-14"
+      ],
+      [
+       "CI-NSV-29",
+       "R-NSV-12 Integration support",
+       "Batch interface to Cityworks; nobody told when the work order exists (SOP p.20)",
+       "Watches #27, #18, D5, G15, OS-P02, SC-I10 and SC-I11; reprocesses in Message and Event Monitoring (T27)",
+       "Silent failures",
+       "Medium",
+       "DOC-NSV-16; DOC-NSV-14"
+      ],
+      [
+       "CI-NSV-30",
+       "R-NSV-10 Requestor (external)",
+       "Gets Word e-mails, a fillable payment sheet and no completion notice",
+       "Gets a case number, fee sheet, payment link, reminders, next steps, 'Service active'; may use MiPortal (G15) [confirm] (section 7)",
+       "Re-typing; no status",
+       "Medium",
+       "Section 7; COM-NSV-13, -20"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.0,
+      2.1,
+      2.75,
+      1.15,
+      0.55,
+      1.2
+     ],
+     "landscape": true,
+     "ref_col": 0,
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "3.3 What stops at go-live"
+    },
+    {
+     "t": "p",
+     "text": "Old tools stay readable for reference but are no longer used to work New Services requests. Dates are proposals for the Cutover Plan (DOC-NSV-13) [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Tool or artefact today",
+      "Used by",
+      "Replaced by",
+      "Stops",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "CRM Interaction Center and WebUI for New Services BP, Business Agreement and move-in",
+       "R-NSV-01, -03",
+       "SCv2 account, CAA1 mashup, move-in wizard",
+       "Day 0, with the programme CRM cutover [confirm]",
+       "Programme cutover lead"
+      ],
+      [
+       "CRM dashboards: Tech Master Data, Finance, Service Order",
+       "R-NSV-01, -02",
+       "Enterprise Search, ES56 / IE02 tiles, IW38 tile, CA Financials",
+       "Day 0 [confirm]",
+       "Programme cutover lead"
+      ],
+      [
+       "InvoiceCloud fillable sheets (Customer Link, DEMO, Hydrant Field Tests) and the InvoiceCloud Word e-mail",
+       "R-NSV-01",
+       "'NSV - Payment link'",
+       "Day 0 if OD-NSV-25 is agreed; sheets sent before Day 0 stay valid until their fee validity date [propose] [confirm]",
+       "New Services Supervisor"
+      ],
+      [
+       "Word e-mail templates in the shared drive (fee sheet, next steps, demolition)",
+       "R-NSV-01",
+       "18 'NSV - ...' templates",
+       "Day 0; folder read-only",
+       "New Services Supervisor"
+      ],
+      [
+       "Shared-drive folders for filled fee sheets by year and jurisdiction",
+       "R-NSV-01, -02",
+       "Case attachments (type ZFEE [propose]); Library templates",
+       "Read-only from Day 0; kept under the NNWW records retention rule [confirm]",
+       "New Services Supervisor; records owner"
+      ],
+      [
+       "ZFPE1M mass posting (S4-NSV-04) and the FLP9 check",
+       "R-NSV-01",
+       "Manual Posting from SCv2 (or FPE1 tile if chosen); F2429",
+       "Day 0 [confirm OD-NSV-14]",
+       "FI-CA workstream"
+      ],
+      [
+       "Screen prints and the paper bundle for move-in",
+       "R-NSV-01",
+       "Numbers on the case; move-in from the case",
+       "Day 0",
+       "New Services Supervisor"
+      ],
+      [
+       "Move-in spreadsheet built from the S4-NSV-03 export",
+       "R-NSV-01",
+       "Stage Installed and the work list; S4-NSV-03 only as fallback",
+       "Day 0 (or when D5 / SC-I11 is live)",
+       "New Services Supervisor"
+      ],
+      [
+       "Forwarded payment confirmation e-mails",
+       "R-NSV-01, -03, -04",
+       "Payment lot from OS-P02",
+       "When OS-P02 posts miscellaneous accounts; interim template until then",
+       "Accounting lead"
+      ],
+      [
+       "Demolition tracking spreadsheet of Distribution Administration",
+       "R-NSV-06",
+       "MF_NSV_DEMO cases and the case sever request",
+       "Day 0 [confirm]",
+       "Distribution lead"
+      ],
+      [
+       "Requests in personal mailboxes",
+       "All",
+       "Forward to the New Services or demolition mailbox",
+       "Day 0",
+       "All team leads"
+      ]
+     ],
+     "widths": [
+      2.0,
+      0.8,
+      1.6,
+      1.5,
+      1.1
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.4 Impact heat map"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Process",
+      "System",
+      "Data",
+      "Communication",
+      "Control"
+     ],
+     "rows": [
+      [
+       "R-NSV-01",
+       "High",
+       "High",
+       "High",
+       "High",
+       "Medium"
+      ],
+      [
+       "R-NSV-02",
+       "Medium",
+       "Medium",
+       "Medium",
+       "Low",
+       "Low"
+      ],
+      [
+       "R-NSV-03",
+       "Medium",
+       "Medium",
+       "Low",
+       "Medium",
+       "Low"
+      ],
+      [
+       "R-NSV-04",
+       "High",
+       "Medium",
+       "Medium",
+       "Medium",
+       "High"
+      ],
+      [
+       "R-NSV-05",
+       "High",
+       "Medium",
+       "Low",
+       "Medium",
+       "High"
+      ],
+      [
+       "R-NSV-06",
+       "Medium",
+       "Low",
+       "Low",
+       "Medium",
+       "Low"
+      ],
+      [
+       "R-NSV-07, -08",
+       "Low",
+       "Low",
+       "Low",
+       "Medium",
+       "Low"
+      ],
+      [
+       "R-NSV-09",
+       "Medium",
+       "Medium",
+       "Low",
+       "Low",
+       "Medium"
+      ],
+      [
+       "R-NSV-10",
+       "Medium",
+       "Medium",
+       "Low",
+       "High",
+       "Low"
+      ],
+      [
+       "R-NSV-11, -12",
+       "Low",
+       "High",
+       "Medium",
+       "Low",
+       "Medium"
+      ]
+     ],
+     "widths": [
+      1.5,
+      1.1,
+      1.1,
+      1.1,
+      1.1,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Stakeholders",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Stakeholder groups are named by department and role. The change lead keeps the names in the change network list [propose]."
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Stakeholder map"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Group",
+      "Roles",
+      "Interest and concern",
+      "Influence",
+      "What we need from them",
+      "Engagement",
+      "Lead"
+     ],
+     "rows": [
+      [
+       "SH-NSV-01",
+       "Steering and executive sponsor (Waterworks leadership) [confirm role]",
+       "-",
+       "Service to developers, fee revenue, control, cost",
+       "High",
+       "Decisions OD-NSV-15, -17, -25; approval of customer changes; visible sponsorship",
+       "Steering at G-8w, G-4w, G-1w, G+6w; sponsor messages COM-NSV-01, -19",
+       "Change lead"
+      ],
+      [
+       "SH-NSV-02",
+       "New Services: Administrative Technicians, Engineering Specialists, Supervisor",
+       "R-NSV-01, -02, -05",
+       "Workload during the change; losing familiar tools; more clicks at triage; fear of mistakes on fees",
+       "High",
+       "Key users; UAT; review of templates and work lists; early adoption",
+       "Weekly huddle; design walk-throughs; practice tenant; champion",
+       "New Services Supervisor"
+      ],
+      [
+       "SH-NSV-03",
+       "Engineering: Asset Sustainability / Linear Assets branch (SOP owner) and Strategic Governance",
+       "R-NSV-02, -08",
+       "SOP ownership; research data; flow test charging",
+       "Medium-High",
+       "Sign-off of BPD-10 v0.4 as process reference; retirement of the SOP",
+       "Briefing and review at G-10w; COM-NSV-03, -27",
+       "Change lead"
+      ],
+      [
+       "SH-NSV-04",
+       "WW Accounting",
+       "R-NSV-04",
+       "Correct postings; refunds; dual control; interim workload until OS-P02",
+       "High",
+       "Thresholds OD-NSV-02; OS-P02 readiness OD-NSV-13; approver users",
+       "Briefing G-8w (COM-NSV-05); UAT; key user",
+       "Accounting lead [confirm]"
+      ],
+      [
+       "SH-NSV-05",
+       "Customer Service: agents, supervisors, cash desk",
+       "R-NSV-03",
+       "Status questions; call volume; cheques; ZMOV sub-cases",
+       "Medium",
+       "Call script review; champion per shift; ZMOV practice",
+       "Team briefing G-7w (COM-NSV-06); floor champion",
+       "Customer Service supervisor"
+      ],
+      [
+       "SH-NSV-06",
+       "Field and Operations: Distribution Services, Distribution Administration, Metering & AMI",
+       "R-NSV-06, -07",
+       "No new system; fewer e-mails; work order with case ID",
+       "Medium",
+       "Reply to case e-mails; close work orders on time; meter confirmation",
+       "Toolbox talk G-6w (COM-NSV-07); crew-lead champion",
+       "Distribution lead"
+      ],
+      [
+       "SH-NSV-07",
+       "Billing back office",
+       "R-NSV-09",
+       "First bills of new installations",
+       "Low-Medium",
+       "Daily first-bill checks",
+       "Briefing G-6w (COM-NSV-08)",
+       "Billing lead"
+      ],
+      [
+       "SH-NSV-08",
+       "IT: SCv2 administration, integration support, security, S/4 programme, Cityworks and GIS administration",
+       "R-NSV-11, -12",
+       "Support load; new flows; cutover tasks",
+       "High",
+       "Readiness of CFG-NSV-01 to -10 and IF-NSV-01 to -16; support rota",
+       "Weekly project meeting; COM-NSV-09",
+       "SCv2 lead; S/4 programme lead"
+      ],
+      [
+       "SH-NSV-09",
+       "External requestors: property owners, builders, engineers, plumbers and contractors",
+       "R-NSV-10",
+       "Speed; clear fees; easy payment; status",
+       "Medium",
+       "Reply to case e-mails; pay by link; use MiPortal when live",
+       "Website; case e-mails; COM-NSV-13, -20, -25",
+       "New Services Supervisor"
+      ],
+      [
+       "SH-NSV-10",
+       "Frequent developers and contractor firms [propose]",
+       "R-NSV-10",
+       "As SH-NSV-09, plus many requests at once (subdivisions, up to 5 lots per SDF sheet)",
+       "Medium-High",
+       "Early feedback; MiPortal pilot when G15 is live",
+       "Briefing session G-4w (COM-NSV-13)",
+       "New Services Supervisor"
+      ],
+      [
+       "SH-NSV-11",
+       "Localities and permit offices (SOP swim lane 'Locality')",
+       "-",
+       "Permits, pavement and VDOT repair",
+       "Low",
+       "Awareness of the case number on correspondence",
+       "Notice G-4w (COM-NSV-14) [confirm need]",
+       "New Services Supervisor"
+      ],
+      [
+       "SH-NSV-12",
+       "Vendors: Avertra (MiPortal, G15), payment processor (MP-D05, OS-P02)",
+       "-",
+       "Interface scope and dates",
+       "Medium",
+       "G15 SOW change; link format; test support",
+       "Vendor meetings G-10w, G-4w (COM-NSV-15)",
+       "Integration lead"
+      ],
+      [
+       "SH-NSV-13",
+       "City communications and web team [confirm]",
+       "-",
+       "Public messages; website forms and pages",
+       "Medium",
+       "Approval and publishing of customer texts and web pages",
+       "Review pack G-8w (COM-NSV-12); publish Day 0",
+       "Change lead"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.5,
+      0.75,
+      1.5,
+      0.7,
+      1.7,
+      1.6,
+      1.0
+     ],
+     "landscape": true,
+     "ref_col": 0,
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Engagement level"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Level",
+      "Groups",
+      "How"
+     ],
+     "rows": [
+      [
+       "Manage closely (high influence, high impact)",
+       "SH-NSV-01, -02, -04, -08",
+       "Regular meetings; decisions with dates; part of readiness reviews"
+      ],
+      [
+       "Keep satisfied (high influence, lower impact)",
+       "SH-NSV-03, -12, -13",
+       "Review points at fixed dates; no surprises"
+      ],
+      [
+       "Keep informed (high impact, lower influence)",
+       "SH-NSV-05, -06, -09, -10",
+       "Briefings, champions, customer messages; feedback routes"
+      ],
+      [
+       "Monitor",
+       "SH-NSV-07, -11",
+       "Briefing and notice; check for questions"
+      ]
+     ],
+     "widths": [
+      2.8,
+      2.2,
+      4.5
+     ],
+     "landscape": true
+    }
+   ]
+  },
+  {
+   "h": "5. Change network and readiness",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "5.1 Change roles"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Who (role)",
+      "Duties",
+      "Time [propose]"
+     ],
+     "rows": [
+      [
+       "Executive sponsor",
+       "Waterworks leadership role [confirm]",
+       "Explains why; signs COM-NSV-01 and -19; removes blockers; chairs go / no-go with the programme",
+       "2 hours a month; Day 0"
+      ],
+      [
+       "Business change owner",
+       "New Services Supervisor (R-NSV-05)",
+       "Owns the new process (BPD-10 v0.4); approves internal messages and customer texts first; leads the New Services huddles; signs readiness",
+       "Half a day a week from G-12w"
+      ],
+      [
+       "Change lead",
+       "SCv2 project change and training lead [propose]",
+       "Owns this plan, the readiness checks, the communication calendar, the FAQ and the pulse surveys; reports to steering",
+       "Part time from G-16w, full time G-2w to G+2w"
+      ],
+      [
+       "Key users",
+       "One or two per team (5.2)",
+       "Test, train, support, log issues (support tier 1 in DOC-NSV-14 3.1)",
+       "See 5.2"
+      ],
+      [
+       "Change champions",
+       "One per team or shift (5.3)",
+       "Promote, listen, collect questions, report mood; no system support duty",
+       "1-2 hours a week"
+      ],
+      [
+       "Trainers",
+       "SCv2 project trainer with the key users",
+       "Deliver DOC-NSV-04 / -05; competence check; training log (Appendix B)",
+       "G-8w to G-1w"
+      ],
+      [
+       "Hypercare lead",
+       "As DOC-NSV-14 3.2",
+       "Daily hypercare note; issue log; exit",
+       "Day 0 to exit"
+      ]
+     ],
+     "widths": [
+      1.3,
+      1.6,
+      3.0,
+      1.1
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.2 Key users"
+    },
+    {
+     "t": "p",
+     "text": "Key users are the first point of help for their team and the bridge between the team and the project. The hypercare plan uses them as support tier 1 (DOC-NSV-14 3.1). Selection: knows the current process well, respected by the team, available for the time below, comfortable with new systems."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Team",
+      "Number [propose]",
+      "Role",
+      "Focus"
+     ],
+     "rows": [
+      [
+       "New Services administrative",
+       "2",
+       "R-NSV-01",
+       "Triage, fees, payment, release, move-in, work lists"
+      ],
+      [
+       "New Services engineering",
+       "1",
+       "R-NSV-02",
+       "Research fields, tap updates, SDF classification"
+      ],
+      [
+       "WW Accounting",
+       "1",
+       "R-NSV-04",
+       "Payment lot, clarification, approvals, refunds"
+      ],
+      [
+       "Customer Service",
+       "1",
+       "R-NSV-03",
+       "Status calls, phone intake, cheques, ZMOV"
+      ],
+      [
+       "Distribution / Field and Distribution Administration",
+       "1",
+       "R-NSV-06",
+       "Case ID on work orders, sever requests, closure"
+      ],
+      [
+       "Metering & AMI",
+       "1",
+       "R-NSV-07",
+       "Meter programming notice and step 17"
+      ],
+      [
+       "Billing back office",
+       "1",
+       "R-NSV-09",
+       "First-bill checks and BPEM"
+      ]
+     ],
+     "widths": [
+      2.2,
+      1.0,
+      0.9,
+      2.9
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Period",
+      "Key user commitment [propose]",
+      "Activities"
+     ],
+     "rows": [
+      [
+       "G-12w to G-8w",
+       "1 day a week",
+       "Design walk-throughs; review of templates, work lists and call script; role impact sheets"
+      ],
+      [
+       "G-8w to G-5w",
+       "2 days a week",
+       "Train-the-trainer; UAT preparation; customer text review"
+      ],
+      [
+       "G-5w to G-1w",
+       "3 days a week",
+       "UAT (DOC-NSV-03) and sign-off (DOC-NSV-21); co-train classes; practice sessions; dress rehearsal"
+      ],
+      [
+       "Day 0 to Day 10",
+       "Full time",
+       "Floor walking; tier 1 support; daily checks; daily hypercare meeting"
+      ],
+      [
+       "Day 11 to G+6w",
+       "Half time",
+       "Tier 1 support; tips of the week; refresher sessions"
+      ],
+      [
+       "After hypercare",
+       "Monthly key-user forum",
+       "New joiners, manual updates, change requests"
+      ]
+     ],
+     "widths": [
+      1.4,
+      1.6,
+      4.0
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Change champions"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**Who:** one per team or shift where key users are not enough: Customer Service (one per shift), Distribution crew lead, Distribution Administration, Accounting, Engineering, Metering & AMI [propose]. A key user can also be the champion of a small team.",
+      "**What they do:** share the news of each communication at their team meeting; collect questions for the FAQ; give the 'mood' of the team in the champion huddle; show the new habits (forward requests to the mailbox, reply on the case e-mail, never release before Paid).",
+      "**Rhythm:** champion huddle (30 minutes) every 2 weeks from G-10w, weekly from G-4w to G+6w; led by the change lead.",
+      "**What they do not do:** they do not fix system issues; those go to the key user and the hypercare desk."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.4 Readiness checks"
+    },
+    {
+     "t": "p",
+     "text": "The change lead runs the checks at four points: **G-8w** (baseline), **G-4w**, **G-2w** and **G-1w** (input to go / no-go). Rating: Green = target met; Amber = gap under 10 points or a dated plan closes it before Day 0; Red = otherwise. Two or more Red checks at G-1w mean the change lead recommends no-go to the steering [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Check",
+      "Measure and target [propose]",
+      "Evidence",
+      "Due",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "RC-NSV-01",
+       "Stakeholder groups briefed",
+       "All SH-NSV-01 to -13 briefed at least once",
+       "Communication log (COM-NSV)",
+       "G-6w",
+       "Change lead"
+      ],
+      [
+       "RC-NSV-02",
+       "Key users named",
+       "Every team of 5.2 has its key users with time released by the line manager",
+       "Change network list",
+       "G-12w",
+       "Business change owner"
+      ],
+      [
+       "RC-NSV-03",
+       "Champions named",
+       "Every team or shift of 5.3 has a champion",
+       "Change network list",
+       "G-10w",
+       "Change lead"
+      ],
+      [
+       "RC-NSV-04",
+       "Key users trained",
+       "100 % passed the competence check (DOC-NSV-04 ch. 15)",
+       "Training log",
+       "G-5w",
+       "Trainer"
+      ],
+      [
+       "RC-NSV-05",
+       "End users trained",
+       "100 % of R-NSV-01, -02, -04, -05 users; 90 % of R-NSV-03, -06 to -09 users",
+       "Training log",
+       "G-1w",
+       "Trainer"
+      ],
+      [
+       "RC-NSV-06",
+       "Competence shown",
+       "100 % of R-NSV-01 and -05; 90 % of other trained users passed",
+       "Training log",
+       "G-1w",
+       "Trainer"
+      ],
+      [
+       "RC-NSV-07",
+       "Access works",
+       "Every user logged on to SCv2 and the launchpad with the right role; TS-NSV-34 passed",
+       "Access test list",
+       "G-1w",
+       "Security lead [confirm]"
+      ],
+      [
+       "RC-NSV-08",
+       "UAT accepted by the business",
+       "TS-NSV-01 to -36 passed or accepted with a workaround (TS-NSV-37 only if the scheduled rules are built); no open Sev 1 or Sev 2 defect; signed by the key users and the business change owner",
+       "DOC-NSV-21",
+       "G-2w",
+       "Business change owner"
+      ],
+      [
+       "RC-NSV-09",
+       "People feel ready",
+       "Pulse survey (5.6): average 3.5 of 5 or more on Q1-Q4; no team below 3.0",
+       "Survey result",
+       "G-2w",
+       "Change lead"
+      ],
+      [
+       "RC-NSV-10",
+       "Desk aids ready",
+       "Quick-reference cards at every desk; manuals DOC-NSV-06 to -11 in the team library",
+       "Walk-round check",
+       "G-1w",
+       "Key users"
+      ],
+      [
+       "RC-NSV-11",
+       "Customer texts approved",
+       "18 templates, fee sheet wording, payment link text, developer notice, website texts approved (6.6)",
+       "Approval record",
+       "G-4w",
+       "Business change owner"
+      ],
+      [
+       "RC-NSV-12",
+       "Website ready",
+       "Updated pages and forms staged for publishing on Day 0 (CX-NSV-11)",
+       "Staging link checked",
+       "G-1w",
+       "City web team [confirm]"
+      ],
+      [
+       "RC-NSV-13",
+       "MiPortal scope clear",
+       "G15 in or out of the go-live scope decided; all messages match the decision",
+       "Steering decision",
+       "G-6w",
+       "Steering"
+      ],
+      [
+       "RC-NSV-14",
+       "In-flight requests prepared",
+       "List of open requests frozen; stage per case agreed for migration; customer messages of 7.3 ready",
+       "DOC-NSV-12 reconciliation",
+       "G-2w",
+       "New Services team lead"
+      ],
+      [
+       "RC-NSV-15",
+       "Fallbacks rehearsed",
+       "Manual template send, S4-NSV-03 fallback, interim payment e-mail walked through by each R-NSV-01",
+       "Rehearsal record",
+       "G-1w",
+       "Key users"
+      ],
+      [
+       "RC-NSV-16",
+       "Users know where to get help",
+       "Every user can name the key user and the hypercare channel; desk hours published",
+       "Champion check",
+       "G-1w",
+       "Hypercare lead"
+      ],
+      [
+       "RC-NSV-17",
+       "Mailbox messages ready",
+       "Auto-reply text for the cutover window and after go-live approved for both mailboxes",
+       "Approval record",
+       "G-1w",
+       "New Services Supervisor"
+      ],
+      [
+       "RC-NSV-18",
+       "Old tools plan agreed",
+       "Read-only dates for CRM screens, shared-drive folders and InvoiceCloud sheets agreed (3.3)",
+       "Cutover Plan entry",
+       "G-2w",
+       "Programme cutover lead"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.25,
+      2.4,
+      1.2,
+      0.55,
+      0.85
+     ],
+     "ref_col": 0,
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "5.5 Business go-live criteria"
+    },
+    {
+     "t": "p",
+     "text": "These criteria are the change part of the go / no-go. They feed the items G1-G12 of the GoLive and Hypercare Plan (DOC-NSV-14 2.1) [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Criterion",
+      "From checks",
+      "Feeds"
+     ],
+     "rows": [
+      [
+       "GL-NSV-01",
+       "All R-NSV-01 and R-NSV-05 users trained and competent; other roles at 90 % or more",
+       "RC-NSV-04, -05, -06",
+       "G11 (key users); end users New [propose]"
+      ],
+      [
+       "GL-NSV-02",
+       "Each team has a key user present Day 0 to Day 10",
+       "RC-NSV-02",
+       "G11"
+      ],
+      [
+       "GL-NSV-03",
+       "Every trained user has working access",
+       "RC-NSV-07",
+       "G7"
+      ],
+      [
+       "GL-NSV-04",
+       "Business accepted UAT",
+       "RC-NSV-08",
+       "G1"
+      ],
+      [
+       "GL-NSV-05",
+       "Customer texts approved and website ready for Day 0",
+       "RC-NSV-11, -12, -17",
+       "New [propose]"
+      ],
+      [
+       "GL-NSV-06",
+       "Frequent requestors told (COM-NSV-13) at least 2 weeks before Day 0",
+       "RC-NSV-01",
+       "New [propose]"
+      ],
+      [
+       "GL-NSV-07",
+       "Readiness survey at target; no team Red",
+       "RC-NSV-09",
+       "New [propose]"
+      ],
+      [
+       "GL-NSV-08",
+       "Fallbacks rehearsed",
+       "RC-NSV-15",
+       "G12"
+      ],
+      [
+       "GL-NSV-09",
+       "In-flight requests prepared and their customer messages ready",
+       "RC-NSV-14",
+       "G10"
+      ],
+      [
+       "GL-NSV-10",
+       "MiPortal messages match the G15 decision",
+       "RC-NSV-13",
+       "G8"
+      ]
+     ],
+     "widths": [
+      0.9,
+      3.7,
+      1.4,
+      1.0
+     ],
+     "ref_col": 0
+    },
+    {
+     "t": "h2",
+     "text": "5.6 Readiness pulse survey"
+    },
+    {
+     "t": "p",
+     "text": "Short survey (2 minutes), 1 = disagree, 5 = agree. Run at G-8w (baseline), G-2w, G+3w and G+8w. Results by team go to the champion huddle and the steering."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Statement",
+      "Target at G-2w",
+      "Target at G+8w"
+     ],
+     "rows": [
+      [
+       "Q1",
+       "I know why New Services moves to SCv2.",
+       "4.0",
+       "4.0"
+      ],
+      [
+       "Q2",
+       "I know what changes in my daily work.",
+       "3.5",
+       "4.0"
+      ],
+      [
+       "Q3",
+       "I can do my tasks in SCv2 and the Fiori launchpad.",
+       "3.5",
+       "4.0"
+      ],
+      [
+       "Q4",
+       "I know where to get help.",
+       "4.0",
+       "4.0"
+      ],
+      [
+       "Q5",
+       "The new way is better for our customers.",
+       "3.0",
+       "3.5"
+      ],
+      [
+       "Q6",
+       "What worries you most? (free text)",
+       "-",
+       "-"
+      ]
+     ],
+     "widths": [
+      0.5,
+      4.0,
+      1.25,
+      1.25
+     ]
+    }
+   ]
+  },
+  {
+   "h": "6. Communication plan",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "6.1 Principles"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Each message answers: what changes, for whom, when, why, and where to get help.",
+      "Plain English, short sentences, roles not names. Each message links to the intranet page that holds the current version.",
+      "Line managers and champions repeat the message in the team meeting; e-mail alone is not enough.",
+      "Every message has a feedback route (last column of 6.3). Questions go to one FAQ log (Appendix C).",
+      "Customer messages are approved before use (6.6). Internal messages never promise a customer change that is still [confirm].",
+      "No customer data in any internal message; examples use fictitious data only (for example 'TEST Developer LLC', '100 Test Avenue')."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Channels"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Channel",
+      "Use",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Team meetings and huddles",
+       "Main route for internal messages; questions on the spot",
+       "Line managers; champions"
+      ],
+      [
+       "Sponsor e-mail",
+       "Why and go-live messages",
+       "Executive sponsor"
+      ],
+      [
+       "Intranet page 'New Services in SCv2' [confirm]",
+       "Timeline, FAQ, role sheets, quick-reference cards, manuals",
+       "Change lead"
+      ],
+      [
+       "Microsoft Teams channel [confirm tool]",
+       "Questions, tips, daily hypercare note",
+       "Change lead; hypercare lead"
+      ],
+      [
+       "Workshops and demos in the training tenant",
+       "Design walk-through; show and tell",
+       "SCv2 lead; key users"
+      ],
+      [
+       "Training (DOC-NSV-04, -05)",
+       "Skills",
+       "Trainer"
+      ],
+      [
+       "Case e-mail templates",
+       "Customer messages at each milestone (section 7)",
+       "New Services Supervisor"
+      ],
+      [
+       "City website",
+       "Forms and instructions for requestors",
+       "City web team [confirm]"
+      ],
+      [
+       "MiPortal notice",
+       "Portal intake, when G15 is live",
+       "Avertra with New Services"
+      ],
+      [
+       "Mailbox auto-reply",
+       "Cutover window",
+       "New Services Supervisor"
+      ],
+      [
+       "Call script",
+       "Customer Service answers on New Services",
+       "Customer Service supervisor"
+      ]
+     ],
+     "widths": [
+      2.3,
+      3.1,
+      1.6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.3 Communication calendar"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Message",
+      "Audience",
+      "Channel",
+      "Sender role",
+      "Timing",
+      "Feedback loop"
+     ],
+     "rows": [
+      [
+       "COM-NSV-01",
+       "Why New Services moves to SCv2; the six rules (2.2); what stays the same (fees by ordinance, mailboxes, Cityworks)",
+       "All internal (SH-NSV-02 to -08)",
+       "Sponsor e-mail; team meetings",
+       "Executive sponsor",
+       "G-12w",
+       "Questions to the Teams channel [confirm tool]; FAQ v1 published G-10w"
+      ],
+      [
+       "COM-NSV-02",
+       "Timeline, key dates; names of key users and champions; where the intranet page is",
+       "SH-NSV-02 to -07",
+       "Intranet page 'New Services in SCv2' [confirm]; team meetings",
+       "Change lead",
+       "G-11w",
+       "Champion huddle collects questions"
+      ],
+      [
+       "COM-NSV-03",
+       "Design walk-through: one case per request, stages and statuses, payment gate, approvals, alerts (T01-T30)",
+       "SH-NSV-02, -03",
+       "Workshop with demo in the training tenant",
+       "Business change owner; SCv2 lead",
+       "G-10w",
+       "Comments log; new questions to the open decisions (OD-NSV)"
+      ],
+      [
+       "COM-NSV-04",
+       "'What changes for you' role sheet (3.2) for each role",
+       "Each role R-NSV-01 to -09",
+       "E-mail plus team huddle",
+       "Change lead with the key user",
+       "G-8w",
+       "Baseline pulse survey (5.6) at G-8w"
+      ],
+      [
+       "COM-NSV-05",
+       "Payment lot (OS-P02), interim payment e-mail, approver role, thresholds, refunds",
+       "SH-NSV-04",
+       "Meeting",
+       "Change lead; FI-CA lead",
+       "G-8w",
+       "Threshold decision OD-NSV-02 asked by G-6w"
+      ],
+      [
+       "COM-NSV-06",
+       "Status answers by stage, phone intake, cheques on the miscellaneous account, ZMOV sub-case",
+       "SH-NSV-05",
+       "Team briefing; draft call script",
+       "Customer Service supervisor",
+       "G-7w",
+       "Champions return script comments within 5 business days"
+      ],
+      [
+       "COM-NSV-07",
+       "Case ID on the Cityworks work order, reply to case e-mails, sever requests, no meter group e-mail, EC20 / IE03 only on error",
+       "SH-NSV-06",
+       "Toolbox talk",
+       "Distribution lead",
+       "G-6w",
+       "Crew-lead champion feedback at the next huddle"
+      ],
+      [
+       "COM-NSV-08",
+       "First-bill checks for new installations (F3133, F3134, F3339, F7255, F7256)",
+       "SH-NSV-07",
+       "Meeting",
+       "Billing lead",
+       "G-6w",
+       "Questions to the key user"
+      ],
+      [
+       "COM-NSV-09",
+       "Support model, monitoring duties, cutover tasks",
+       "SH-NSV-08",
+       "Project meeting",
+       "Hypercare lead",
+       "G-6w",
+       "Readiness checks; action log"
+      ],
+      [
+       "COM-NSV-10",
+       "Training invitations and schedule (8.2)",
+       "All users to be trained",
+       "Calendar invitation",
+       "Change lead",
+       "G-6w",
+       "Registrations tracked; no-shows rebooked within 1 week"
+      ],
+      [
+       "COM-NSV-11",
+       "Readiness status (RC-NSV results), risks, decisions needed",
+       "SH-NSV-01",
+       "Steering pack",
+       "Change lead",
+       "G-8w, G-4w, G-1w",
+       "Decisions recorded in the steering minutes"
+      ],
+      [
+       "COM-NSV-12",
+       "Customer texts for approval: 18 templates, fee sheet wording, payment link text, developer notice, website pages (section 7)",
+       "SH-NSV-01, -13; Legal for fee wording [confirm]",
+       "Review pack",
+       "Business change owner",
+       "G-8w (approval by G-4w)",
+       "Review comments log; approval record (RC-NSV-11)"
+      ],
+      [
+       "COM-NSV-13",
+       "Advance notice to frequent requestors: case number, reply to the same e-mail, fee sheet and payment link by e-mail, reminders, MiPortal if in scope [confirm]",
+       "SH-NSV-09, -10",
+       "E-mail from the New Services mailbox; briefing session for frequent firms",
+       "New Services Supervisor",
+       "G-4w [confirm]",
+       "Replies to the mailbox; questions added to the FAQ"
+      ],
+      [
+       "COM-NSV-14",
+       "Case number on New Services correspondence",
+       "SH-NSV-11",
+       "E-mail",
+       "New Services Supervisor",
+       "G-4w [confirm need]",
+       "Replies to the mailbox"
+      ],
+      [
+       "COM-NSV-15",
+       "Interface scope, link format and dates for G15, OS-P02 and the processor page",
+       "SH-NSV-12",
+       "Vendor meeting",
+       "Integration lead",
+       "G-10w, G-4w",
+       "Action log"
+      ],
+      [
+       "COM-NSV-16",
+       "Go / no-go outcome; freeze dates for the old tools; what happens to open requests",
+       "All internal",
+       "E-mail; huddle",
+       "Executive sponsor; change lead",
+       "G-1w",
+       "Teams channel; key users"
+      ],
+      [
+       "COM-NSV-17",
+       "Cutover instructions: last day to save fee sheets in the shared drive, last day to work New Services in CRM, forward personal-mailbox requests, first-day checklist",
+       "SH-NSV-02, -05",
+       "Huddle; e-mail with checklist",
+       "New Services Supervisor",
+       "G-3d",
+       "Key user checks each desk on Day 0"
+      ],
+      [
+       "COM-NSV-18",
+       "Auto-reply during the cutover window: request received, it will be answered after go-live, urgent matters by phone to Customer Service",
+       "Requestors writing to both mailboxes",
+       "Mailbox auto-reply",
+       "New Services Supervisor",
+       "Cutover window",
+       "Requests logged and worked from Day 0"
+      ],
+      [
+       "COM-NSV-19",
+       "'We are live': the six rules, the help route, hypercare desk hours",
+       "All internal",
+       "Teams post; e-mail",
+       "Executive sponsor; hypercare lead",
+       "Day 0",
+       "Hypercare log (DOC-NSV-14 Appendix B)"
+      ],
+      [
+       "COM-NSV-20",
+       "Updated website pages and forms (CX-NSV-11)",
+       "SH-NSV-09, -10",
+       "City website",
+       "City web team [confirm]",
+       "Day 0 [confirm]",
+       "Web feedback and mailbox questions to the FAQ"
+      ],
+      [
+       "COM-NSV-21",
+       "Daily hypercare note: open issues, known issues and workarounds, tip of the day",
+       "SH-NSV-02 to -08",
+       "Teams; e-mail",
+       "Hypercare lead",
+       "Daily Day 0 to Day 10, then weekly",
+       "Issues to the hypercare log; 'you said, we did' section"
+      ],
+      [
+       "COM-NSV-22",
+       "Tip of the week (for example: reply on the case e-mail; check CA Financials before Paid; work the lists before 10:00)",
+       "SCv2 users",
+       "Teams",
+       "Key users",
+       "Weekly G+1w to G+12w",
+       "Questions in the channel"
+      ],
+      [
+       "COM-NSV-23",
+       "First success story: first request from e-mail to 'Service active' in one case",
+       "All internal; SH-NSV-01",
+       "Teams; intranet",
+       "Executive sponsor",
+       "When the first NSI case completes",
+       "-"
+      ],
+      [
+       "COM-NSV-24",
+       "Pulse survey results and actions",
+       "SH-NSV-02 to -07",
+       "Survey; huddles",
+       "Change lead",
+       "G+3w, G+8w",
+       "Actions tracked in the champion huddle"
+      ],
+      [
+       "COM-NSV-25",
+       "New Services requests in MiPortal: how to submit, documents, status",
+       "SH-NSV-09, -10; SH-NSV-05",
+       "MiPortal notice; website; e-mail",
+       "New Services Supervisor with Avertra",
+       "When G15 is live [confirm]",
+       "Portal feedback; G15 issues to integration support"
+      ],
+      [
+       "COM-NSV-26",
+       "End of hypercare; steady-state support route",
+       "All internal",
+       "E-mail",
+       "Hypercare lead",
+       "At hypercare exit",
+       "Steady-state support desk"
+      ],
+      [
+       "COM-NSV-27",
+       "SOP (June 2025) retired; BPD-10 v0.4 and the user manuals are the reference",
+       "SH-NSV-02, -03",
+       "E-mail",
+       "SOP owner (Engineering)",
+       "G+6w [confirm]",
+       "Change requests to the business change owner"
+      ],
+      [
+       "COM-NSV-28",
+       "Lessons learned",
+       "SH-NSV-01 to -08",
+       "Workshop",
+       "Change lead",
+       "G+10w",
+       "Report to steering"
+      ]
+     ],
+     "widths": [
+      0.8,
+      2.35,
+      1.2,
+      1.25,
+      1.1,
+      0.95,
+      1.85
+     ],
+     "landscape": true,
+     "ref_col": 0,
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "6.4 Key messages by audience"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Audience",
+      "Key message",
+      "Proof point"
+     ],
+     "rows": [
+      [
+       "Administrative Technicians",
+       "One case holds the whole request; you stop typing the same data in CRM, R3, Word and PDFs.",
+       "BP and contract account once (CI-NSV-02); payment link from the case (CI-NSV-06)"
+      ],
+      [
+       "Engineering Specialists",
+       "Your research is on the case and the technician sees it at once.",
+       "Step 4 and the research fields (CI-NSV-14)"
+      ],
+      [
+       "Supervisor",
+       "You see the backlog and approve only exceptions.",
+       "Control lists and AP-NSV-01 to -05 (CI-NSV-22)"
+      ],
+      [
+       "Accounting",
+       "Payments come as a payment lot with the contract account; deviations above the threshold come to you.",
+       "OS-P02; AP-NSV-01 step 2 (CI-NSV-20, -21)"
+      ],
+      [
+       "Customer Service",
+       "You can answer status calls from the case.",
+       "Stage on the case; call script (CI-NSV-17)"
+      ],
+      [
+       "Field and Metering",
+       "Fewer e-mails; the work order carries the case ID; you reply on the case.",
+       "#27 with case ID; AF-NSV-04 (CI-NSV-23 to -25)"
+      ],
+      [
+       "Requestors and developers",
+       "You get a case number, clear fees, a payment link with your account and amount, and a message when the service is active.",
+       "CX-NSV-01 to -07"
+      ]
+     ],
+     "widths": [
+      1.5,
+      3.2,
+      2.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.5 Feedback loop"
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "Questions come in through the Teams channel, champions, key users, the mailbox (customers) and the pulse surveys.",
+      "The change lead logs each question in the FAQ log (Appendix C) within 1 business day and names an owner.",
+      "The owner answers within 2 business days [propose]. Answers go into the FAQ on the intranet page; repeated questions become a tip of the week (COM-NSV-22).",
+      "Design questions go to the open decisions list of DOC-NSV-01 (OD-NSV); defects go to the hypercare log (DOC-NSV-14) after Day 0.",
+      "Each daily hypercare note and each champion huddle has a 'you said, we did' item so people see what changed because of their feedback.",
+      "Survey results by team are shared within 1 week; teams below 3.0 get a follow-up session with the key user."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.6 Approval of messages"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Message type",
+      "Drafted by",
+      "Approved by",
+      "Lead time [propose]"
+     ],
+     "rows": [
+      [
+       "Internal team messages",
+       "Change lead",
+       "Business change owner (New Services Supervisor)",
+       "2 business days"
+      ],
+      [
+       "Sponsor messages",
+       "Change lead",
+       "Executive sponsor",
+       "5 business days"
+      ],
+      [
+       "Customer e-mail templates and the fee sheet wording",
+       "New Services Supervisor with the change lead",
+       "Business change owner; Legal for fee and ordinance wording [confirm]; City communications for tone [confirm]",
+       "4 weeks (by G-4w)"
+      ],
+      [
+       "Website pages and forms",
+       "Change lead",
+       "City communications and web team [confirm]; business change owner",
+       "4 weeks"
+      ],
+      [
+       "Developer notice",
+       "New Services Supervisor",
+       "Business change owner; City communications [confirm]",
+       "2 weeks"
+      ],
+      [
+       "MiPortal notice",
+       "Avertra with New Services",
+       "Business change owner; MiPortal owner",
+       "As per MiPortal release [confirm]"
+      ]
+     ],
+     "widths": [
+      1.9,
+      1.5,
+      2.5,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Customer-facing changes",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Requestors and developers see the change through e-mails, the payment page, the City website and, when G15 is live, MiPortal. Every item below needs client approval before Day 0; the last column says what must be approved."
+    },
+    {
+     "t": "h2",
+     "text": "7.1 What the customer sees"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Topic",
+      "Today",
+      "After go-live",
+      "Customer action",
+      "Ref",
+      "Approval needed"
+     ],
+     "rows": [
+      [
+       "CX-NSV-01",
+       "Request received",
+       "E-mail to the mailbox or a staff address; no case number",
+       "'NSV - Acknowledgement' with the case number (AF-NSV-01 for known senders; sent by hand at triage for new senders)",
+       "Quote the case number; reply to the same e-mail",
+       "T01, T21; KI-NSV-05",
+       "Template text [confirm]"
+      ],
+      [
+       "CX-NSV-02",
+       "Fee sheet",
+       "Word e-mail with a PDF from the shared drive",
+       "'NSV - Fee sheet' from the case with the sheet attached; states 30-day validity and payment within 14 days",
+       "Sign and reply to the same e-mail",
+       "T04, T05",
+       "Fee and validity wording [confirm Legal]"
+      ],
+      [
+       "CX-NSV-03",
+       "Payment request",
+       "InvoiceCloud fillable sheet; types the contract account and amount again",
+       "'NSV - Payment link' with link, contract account and amount, for every variant [propose]",
+       "Pay on the processor page; never send card details by e-mail or phone to New Services",
+       "T08; OD-NSV-25; MP-D05",
+       "Payment link for all variants, processor and convenience fee text [confirm]"
+      ],
+      [
+       "CX-NSV-04",
+       "Reminders",
+       "None",
+       "Day 14 'NSV - Payment reminder', day 21 'NSV - Fee validity reminder', day 30 'NSV - Fee expired', sent from the case work lists",
+       "Pay, ask for a new fee sheet, or cancel",
+       "T23; AL-NSV-06 to -08; E1, E2",
+       "Reminder wording and the expiry rule [confirm]"
+      ],
+      [
+       "CX-NSV-05",
+       "Next steps after payment",
+       "Word e-mail with the guidelines",
+       "'NSV - Payment received / next steps' sent automatically when the stage becomes In construction after the release, with the NNWW Guidelines for New Service Installation attached",
+       "Reply on the same e-mail to ask for the coordination meeting",
+       "T14, T26; AF-NSV-03",
+       "Template text; who books the meeting [confirm]"
+      ],
+      [
+       "CX-NSV-06",
+       "Service active",
+       "No message",
+       "'NSV - Service active' to the applicant and the End Customer (NSI, SDF, SPDE); adjustment text sent by hand",
+       "None",
+       "T20; AF-NSV-05",
+       "Template text; End Customer as recipient [confirm]"
+      ],
+      [
+       "CX-NSV-07",
+       "Cancellation and refund",
+       "Ad hoc",
+       "'NSV - Cancellation' sent automatically at status Cancelled (AF-NSV-07) with the refund note; refund under BPD-05 after approval AP-NSV-03",
+       "None",
+       "E2, E17; AF-NSV-07",
+       "Refund wording [confirm]"
+      ],
+      [
+       "CX-NSV-08",
+       "Demolition with an open account",
+       "Told to call Customer Service",
+       "Customer Service closes the account through the ZMOV sub-case; or the customer stops service in MiPortal (SC-I06); 'NSV - Demolition certification' at the end",
+       "Give the demolition date; use MiPortal if preferred",
+       "4.3.3; D1",
+       "Certification text; demo fee amount OD-NSV-24 [confirm]"
+      ],
+      [
+       "CX-NSV-09",
+       "Flow test",
+       "Engineer forwards the request; payment by InvoiceCloud sheet",
+       "Same entry through Strategic Governance; payment link; engineer told when paid",
+       "Pay by link",
+       "4.3.4; AF-NSV-06",
+       "Flow test fee amount OD-NSV-24 [confirm]"
+      ],
+      [
+       "CX-NSV-10",
+       "MiPortal requests (G15)",
+       "Not available; the old portal is being replaced",
+       "Contractors and developers submit the request with documents in MiPortal and see the status; the case is created by G15",
+       "Register and submit in MiPortal; e-mail stays possible",
+       "G15; MP-D04; IF-NSV-13",
+       "SOW change, go-live scope, stages shown, signed fee sheet upload [confirm]"
+      ],
+      [
+       "CX-NSV-11",
+       "City website forms and pages",
+       "Field Installation Request form (06-2023) and demolition application (11-15-2024) with instructions to e-mail",
+       "Updated pages: same forms with a new version date, where to send them, MiPortal option, what happens next (case number, fee sheet, payment link, 14 and 30 days); InvoiceCloud sheet references removed",
+       "Use the current form",
+       "Library files (design 5.11)",
+       "Page and form texts [confirm City web team]"
+      ],
+      [
+       "CX-NSV-12",
+       "Status questions by phone",
+       "Call transferred to New Services",
+       "Customer Service answers from the case by stage",
+       "Give the case number or the address",
+       "CI-NSV-17",
+       "Call script [confirm]"
+      ],
+      [
+       "CX-NSV-13",
+       "Sender and subject",
+       "Personal addresses; free subjects",
+       "All e-mails from the New Services mailbox with the case number in the subject [confirm format]",
+       "Reply without changing the subject",
+       "Design 5.11; SG p.196",
+       "Subject format [confirm in tenant]"
+      ],
+      [
+       "CX-NSV-14",
+       "Language",
+       "English",
+       "English templates; Spanish only with SC-D15",
+       "-",
+       "Design 5.1",
+       "Spanish need [confirm]"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.0,
+      1.55,
+      2.55,
+      1.35,
+      1.0,
+      1.3
+     ],
+     "landscape": true,
+     "ref_col": 0,
+     "size": 7.5
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Rules for customer messages"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "No card data in SCv2, in e-mails or on the phone with New Services. Payment only on the processor page (MP-D05) or by cheque.",
+      "No personal data in link parameters; the payment link carries only what the processor needs [confirm with the processor].",
+      "One sender: the New Services mailbox (or the demolition mailbox). Staff do not answer from personal addresses.",
+      "Each e-mail shows the case number and the next step for the customer.",
+      "Fees are those of the published schedule; deviations are only sent after approval AP-NSV-01."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7.3 Requests in flight at go-live"
+    },
+    {
+     "t": "p",
+     "text": "Open requests are moved to ZNSV cases by the Data Migration Steps (DOC-NSV-12). The customer should not notice a break [propose] [confirm]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Situation on Day 0",
+      "What the customer gets",
+      "What we tell them"
+     ],
+     "rows": [
+      [
+       "Request received, no fee sheet yet",
+       "Fee sheet from the new case",
+       "Nothing extra; new e-mails show the case number"
+      ],
+      [
+       "Fee sheet sent, not signed or not paid",
+       "Old InvoiceCloud sheet stays valid until its fee validity date [propose]; or a new 'NSV - Payment link' from the case",
+       "Short note with the case number and that both ways to pay work until the date [confirm]"
+      ],
+      [
+       "Paid, order not released",
+       "'NSV - Payment received / next steps' at release",
+       "Nothing extra"
+      ],
+      [
+       "In construction",
+       "'NSV - Service active' at the end (NSI, SDF, SPDE)",
+       "Nothing extra"
+      ],
+      [
+       "Installed, move-in pending",
+       "Move-in done from the case; 'NSV - Service active'",
+       "Nothing extra"
+      ],
+      [
+       "Cutover window",
+       "Auto-reply (COM-NSV-18)",
+       "Request worked from Day 0"
+      ]
+     ],
+     "widths": [
+      1.9,
+      2.6,
+      2.5
+     ]
+    }
+   ]
+  },
+  {
+   "h": "8. Training, user manuals and hypercare",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "8.1 Links by role"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Role",
+      "Training Guide (DOC-NSV-04)",
+      "Training slides (DOC-NSV-05)",
+      "User manual",
+      "Quick-reference card",
+      "Hypercare tier 1"
+     ],
+     "rows": [
+      [
+       "R-NSV-01",
+       "Ch. 2-6; exercises 1, 3, 5-9, 16",
+       "Modules 1-6",
+       "DOC-NSV-06",
+       "DOC-NSV-04 App. A",
+       "Key user New Services (administrative)"
+      ],
+      [
+       "R-NSV-02",
+       "Ch. 2-5, 7; exercises 2, 10",
+       "Modules 1, 5, 6",
+       "DOC-NSV-07",
+       "App. B",
+       "Key user New Services (engineering)"
+      ],
+      [
+       "R-NSV-03",
+       "Ch. 2-5, 8; exercises 11, 12",
+       "Modules 1, 5, 6",
+       "DOC-NSV-08",
+       "App. C",
+       "Key user Customer Service"
+      ],
+      [
+       "R-NSV-04",
+       "Ch. 2-5, 9; exercises 4, 13",
+       "Modules 1-3, 5, 6",
+       "DOC-NSV-09",
+       "App. D",
+       "Key user Accounting"
+      ],
+      [
+       "R-NSV-05",
+       "Ch. 2-6, 10; exercises 3, 4, 15",
+       "Modules 1-6",
+       "DOC-NSV-10",
+       "App. E",
+       "Key user New Services (administrative)"
+      ],
+      [
+       "R-NSV-06 to -08",
+       "Ch. 2-5, 11; exercises 12, 14",
+       "Modules 1, 5, 6",
+       "DOC-NSV-11",
+       "App. F",
+       "Key user Distribution / Field; Metering & AMI"
+      ],
+      [
+       "R-NSV-09",
+       "Ch. 2-5, 12",
+       "Modules 1, 4",
+       "- (DOC-NSV-04 ch. 12)",
+       "-",
+       "Key user Billing back office"
+      ],
+      [
+       "R-NSV-11, -12",
+       "Knowledge transfer on design sections 5, 7 and Appendix D",
+       "-",
+       "DOC-NSV-01; DOC-NSV-16",
+       "-",
+       "Hypercare desk"
+      ]
+     ],
+     "widths": [
+      0.85,
+      1.75,
+      1.05,
+      1.1,
+      0.95,
+      1.3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.2 Training timeline"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Activity",
+      "Timing",
+      "Audience",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Training tenant ready (DOC-NSV-04 2.2 checklist) with fictitious data ('TEST Developer LLC', '100 Test Avenue', accounts starting 999)",
+       "G-9w",
+       "Trainer",
+       "SCv2 administrator"
+      ],
+      [
+       "Train-the-trainer and competence check",
+       "G-8w to G-6w",
+       "Key users",
+       "Trainer"
+      ],
+      [
+       "Common module (2 h) and role chapters",
+       "G-4w to G-2w (not earlier, so skills are fresh)",
+       "All users",
+       "Trainer with key users"
+      ],
+      [
+       "Practice sessions in the training tenant (two 2-hour slots per user)",
+       "G-2w to G-1w",
+       "R-NSV-01 to -05",
+       "Key users"
+      ],
+      [
+       "Competence check (DOC-NSV-04 ch. 15)",
+       "G-2w to G-1w",
+       "All trained users",
+       "Trainer"
+      ],
+      [
+       "Dress rehearsal: one NSI case from e-mail to move-in with fictitious data",
+       "G-1w",
+       "R-NSV-01, -02, -04, -05; key users of other teams",
+       "Change lead; SCv2 lead"
+      ],
+      [
+       "Floor walking",
+       "Day 0 to Day 10",
+       "All users",
+       "Key users"
+      ],
+      [
+       "Refresher and Q&A (30 minutes per team)",
+       "G+2w, G+6w",
+       "All users",
+       "Key users"
+      ],
+      [
+       "New joiner training before access is granted",
+       "After hypercare",
+       "New users",
+       "Key-user forum"
+      ]
+     ],
+     "widths": [
+      3.1,
+      1.5,
+      1.4,
+      1.0
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The trainer records attendance and the competence check in the training log (Appendix B), as the Training Guide asks (DOC-NSV-04 ch. 15). The log is the evidence for RC-NSV-04 to -06."
+    },
+    {
+     "t": "h2",
+     "text": "8.3 Link to hypercare"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Key users are support tier 1 in hypercare (DOC-NSV-14 3.1). Users go first to the user manual and the key user, then the key user logs the issue.",
+      "The known issues KI-NSV-01 to -25 (DOC-NSV-14 section 6) are shared with all users through the daily hypercare note (COM-NSV-21), each with its workaround.",
+      "The pulse survey at G+3w and the adoption measures (section 10) are reported in the weekly hypercare review.",
+      "Hypercare exit criterion X11 (manuals and quick reference updated) is owned jointly by the hypercare lead and the change lead. The first-of-kind list of DOC-NSV-14 2.3 feeds the success stories (COM-NSV-23)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "9. Resistance risks and mitigations",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "L = likelihood, I = impact (High, Medium, Low) [propose]. The change lead reviews the list in each champion huddle and in the steering pack."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Risk",
+      "Who",
+      "Early signs",
+      "L",
+      "I",
+      "Mitigation",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "RR-NSV-01",
+       "Technicians keep using the shared drive and Word templates because they are familiar",
+       "R-NSV-01",
+       "New files in the fee folders after Day 0; fee sheets missing on cases",
+       "Medium",
+       "High",
+       "Folders read-only from Day 0 (3.3); templates in the Library; key-user sample check of 10 cases a week (AM-NSV-03)",
+       "Business change owner"
+      ],
+      [
+       "RR-NSV-02",
+       "Requests keep arriving in personal mailboxes and are worked outside a case",
+       "R-NSV-01, -02, -05; requestors",
+       "Cases created days after the first e-mail; customers quote old threads",
+       "High",
+       "High",
+       "Rule 1 in every briefing; personal auto-reply pointing to the mailbox [propose]; developer notice COM-NSV-13; AM-NSV-02",
+       "New Services Supervisor"
+      ],
+      [
+       "RR-NSV-03",
+       "Triage feels slower (duplicate check, DQM, more fields)",
+       "R-NSV-01",
+       "Complaints; fields left empty; duplicate BPs",
+       "Medium",
+       "Medium",
+       "Show the time saved later (no second BP or Business Agreement block); practice sessions; QRC triage card",
+       "Key users"
+      ],
+      [
+       "RR-NSV-04",
+       "Staff do not trust the autoflow e-mails and send them again",
+       "R-NSV-01",
+       "Two e-mails to the customer; Rule Logs fine",
+       "Medium",
+       "Medium",
+       "Train 'refresh after a minute' (KI-NSV-14); show Rule Logs in training; tip of the week",
+       "Key users"
+      ],
+      [
+       "RR-NSV-05",
+       "Old habit of releasing the order before payment",
+       "R-NSV-01",
+       "Cases in 'Released without Paid' (RPT-NSV-08)",
+       "Medium",
+       "High",
+       "Rule 4; daily control view in hypercare (HC-NSV-12); supervisor follows each case; AP-NSV-02 for real exceptions",
+       "New Services Supervisor"
+      ],
+      [
+       "RR-NSV-06",
+       "Approvals seen as a delay; supervisor overloaded while thresholds are open",
+       "R-NSV-01, -05, -04",
+       "Requests waiting in Pending Approval over 2 business days",
+       "Medium",
+       "Medium",
+       "Approvals only for exceptions; decide thresholds OD-NSV-02 before G-6w; AL-NSV-28 list; deputy approver [confirm]",
+       "Steering; Accounting lead"
+      ],
+      [
+       "RR-NSV-07",
+       "Accounting worries about the payment link and wrong contract accounts",
+       "R-NSV-04",
+       "Requests to keep InvoiceCloud sheets",
+       "Low",
+       "High",
+       "Show the link with the account and amount from the case; clarification process E13; interim e-mail until OS-P02",
+       "Accounting lead"
+      ],
+      [
+       "RR-NSV-08",
+       "Field staff do not reply on the case e-mail or do not keep the case ID",
+       "R-NSV-06",
+       "Sever results missing on DEMO cases; work orders without case ID",
+       "Medium",
+       "Medium",
+       "Toolbox talk; crew-lead champion; reply-on-the-case card; D5 if agreed",
+       "Distribution lead"
+      ],
+      [
+       "RR-NSV-09",
+       "Developers prefer old habits: phone calls for status, cheques, paper",
+       "R-NSV-10",
+       "High share of cheques; status calls do not fall",
+       "Medium",
+       "Medium",
+       "Developer briefing; clear e-mails at each milestone; MiPortal status when G15 is live; Customer Service answers from the case",
+       "New Services Supervisor"
+      ],
+      [
+       "RR-NSV-10",
+       "Unconfirmed features change late and instructions change after training",
+       "All",
+       "Many [confirm] items still open at G-4w",
+       "High",
+       "Medium",
+       "Train them as 'planned'; DOC-NSV-04 open points list; short update session at G-1w; known issues in the hypercare note",
+       "Change lead; SCv2 lead"
+      ],
+      [
+       "RR-NSV-11",
+       "Go-live date moves and training is too early",
+       "All",
+       "Training more than 4 weeks before Day 0",
+       "Medium",
+       "Medium",
+       "Training window tied to the confirmed date; refresher if the gap is over 4 weeks",
+       "Change lead"
+      ],
+      [
+       "RR-NSV-12",
+       "Key users have no time because daily work continues",
+       "Key users",
+       "Missed UAT slots; key user absent on Day 0",
+       "High",
+       "High",
+       "Time released in writing by the line manager (RC-NSV-02); backfill for peak weeks [confirm]; second key user for New Services administrative",
+       "Business change owner"
+      ],
+      [
+       "RR-NSV-13",
+       "CRM still reachable after Day 0 and used for New Services",
+       "R-NSV-01, -03",
+       "BP or move-in created in CRM after Day 0",
+       "Medium",
+       "High",
+       "CRM read-only for New Services from Day 0 (3.3) [confirm]; key-user check",
+       "Programme cutover lead"
+      ],
+      [
+       "RR-NSV-14",
+       "SOP owner does not retire the SOP; two references exist",
+       "SH-NSV-03",
+       "Staff quote the SOP",
+       "Low",
+       "Medium",
+       "Agree BPD-10 v0.4 as the reference at G-10w; COM-NSV-27",
+       "Change lead"
+      ],
+      [
+       "RR-NSV-15",
+       "Customer Service avoids New Services calls because cases look complex",
+       "R-NSV-03",
+       "Transfers do not fall",
+       "Medium",
+       "Low",
+       "Short call script by stage; one-page stage card; champion per shift",
+       "Customer Service supervisor"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.75,
+      0.95,
+      1.4,
+      0.55,
+      0.55,
+      2.45,
+      1.1
+     ],
+     "landscape": true,
+     "ref_col": 0,
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "10. Adoption measures and reinforcement",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Adoption measures show whether people work the new way. They add to the hypercare measures HM-NSV-01 to -16 (DOC-NSV-14 section 8) and use the reports of DOC-NSV-17 where they exist [propose]."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Measure",
+      "Source",
+      "Target [propose]",
+      "Frequency",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "AM-NSV-01",
+       "Requests recorded as ZNSV cases",
+       "Mailbox count against RPT-NSV-01",
+       "100 %",
+       "Weekly",
+       "New Services Supervisor"
+      ],
+      [
+       "AM-NSV-02",
+       "Requests worked outside a case (found in key-user samples)",
+       "Key-user sample of 10 e-mails a week",
+       "0 by G+4w",
+       "Weekly",
+       "Key users"
+      ],
+      [
+       "AM-NSV-03",
+       "Fee sheets sent from the case with 'NSV - Fee sheet'",
+       "Sample of 10 cases a week",
+       "100 % by G+2w",
+       "Weekly",
+       "Key users"
+      ],
+      [
+       "AM-NSV-04",
+       "Fee payments made through the payment link",
+       "RPT-NSV-10 (FI-CA payments by type) [confirm]",
+       "Trend up; baseline at G+4w",
+       "Monthly",
+       "Accounting lead"
+      ],
+      [
+       "AM-NSV-05",
+       "Manual fallbacks used",
+       "HM-NSV-15",
+       "Trend down",
+       "Weekly",
+       "Hypercare lead"
+      ],
+      [
+       "AM-NSV-06",
+       "Payment gate kept",
+       "RPT-NSV-08 'Released without Paid'",
+       "0",
+       "Weekly",
+       "New Services Supervisor"
+      ],
+      [
+       "AM-NSV-07",
+       "New files in the shared-drive fee folders after Day 0",
+       "Folder check [confirm]",
+       "0",
+       "Weekly to G+6w",
+       "New Services Supervisor"
+      ],
+      [
+       "AM-NSV-08",
+       "New Services status calls transferred from Customer Service",
+       "Customer Service call log or contact reason CR_NSV [confirm]",
+       "Trend down",
+       "Monthly",
+       "Customer Service supervisor"
+      ],
+      [
+       "AM-NSV-09",
+       "Contractor requests through MiPortal (when G15 is live)",
+       "ZNSV case list by origin channel (RPT-NSV-01 export with a channel column) [confirm]",
+       "Baseline, then trend up",
+       "Monthly",
+       "New Services Supervisor"
+      ],
+      [
+       "AM-NSV-10",
+       "Pulse survey score Q2-Q4",
+       "Survey (5.6)",
+       "4.0 by G+8w",
+       "G+3w, G+8w",
+       "Change lead"
+      ],
+      [
+       "AM-NSV-11",
+       "New joiners trained before access",
+       "Training log",
+       "100 %",
+       "Monthly",
+       "Key-user forum"
+      ]
+     ],
+     "widths": [
+      0.85,
+      2.0,
+      1.55,
+      1.0,
+      0.75,
+      0.85
+     ],
+     "ref_col": 0
+    },
+    {
+     "t": "h2",
+     "text": "10.1 Reinforcement"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Weekly tip and monthly key-user forum after hypercare; manuals updated from the forum (exit criterion X11).",
+      "Recognition of teams that reach their adoption targets in the sponsor's update [propose].",
+      "Line managers check the six rules in their regular one-to-ones for the first 3 months.",
+      "Teams that fall behind on a measure get a 30-minute follow-up with the key user within 1 week.",
+      "Lessons learned at G+10w (COM-NSV-28) feed the next SCv2 case type roll-out."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "11. Open points for this plan",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "Point [confirm]",
+      "Owner",
+      "Needed by",
+      "Ref"
+     ],
+     "rows": [
+      [
+       "1",
+       "Go-live date (Day 0) and the cutover window",
+       "Steering",
+       "G-16w",
+       "DOC-NSV-13"
+      ],
+      [
+       "2",
+       "Executive sponsor role and the business change owner",
+       "Steering",
+       "G-16w",
+       "5.1"
+      ],
+      [
+       "3",
+       "Number of users per role and team (training plan and readiness targets)",
+       "Team leads",
+       "G-12w",
+       "RC-NSV-05"
+      ],
+      [
+       "4",
+       "Collaboration tools: intranet page and Teams channel",
+       "IT; change lead",
+       "G-12w",
+       "6.2"
+      ],
+      [
+       "5",
+       "Who approves customer texts: Legal for fee wording; City communications for tone and web pages",
+       "Steering",
+       "G-10w",
+       "6.6"
+      ],
+      [
+       "6",
+       "Payment link for all variants and the processor (OD-NSV-25, MP-D05); convenience fee text",
+       "New Services Supervisor; Finance",
+       "G-8w",
+       "CX-NSV-03"
+      ],
+      [
+       "7",
+       "G15 MiPortal SOW change and go-live scope; stages shown in the portal; signed fee sheet upload",
+       "Steering; Avertra",
+       "G-6w",
+       "CX-NSV-10; RC-NSV-13"
+      ],
+      [
+       "8",
+       "OS-P02 covers miscellaneous contract accounts at go-live (OD-NSV-13)",
+       "Finance; Avertra",
+       "G-8w",
+       "CI-NSV-20"
+      ],
+      [
+       "9",
+       "Approval thresholds (OD-NSV-02) and a deputy approver",
+       "NNWW Finance; New Services Supervisor",
+       "G-6w",
+       "RR-NSV-06"
+      ],
+      [
+       "10",
+       "Case fields as e-mail placeholders (OD-NSV-09) and the subject format",
+       "SCv2 lead",
+       "G-8w",
+       "CX-NSV-03, -13"
+      ],
+      [
+       "11",
+       "Demo fee and flow test fee amounts for customer texts (OD-NSV-24)",
+       "New Services; Legal",
+       "G-8w",
+       "CX-NSV-08, -09"
+      ],
+      [
+       "12",
+       "D5 agreed (OD-NSV-17); meter group notice by contact or role (OD-NSV-19)",
+       "Steering; Metering & AMI",
+       "G-8w",
+       "COM-NSV-07"
+      ],
+      [
+       "13",
+       "Manual Posting for Z_NEW_SERVICE or FPE1 (OD-NSV-14)",
+       "FI-CA workstream",
+       "G-8w",
+       "CI-NSV-05"
+      ],
+      [
+       "14",
+       "CRM read-only date for New Services; shared-drive read-only date; records retention for fee sheets",
+       "Programme cutover lead; records owner",
+       "G-4w",
+       "3.3; RR-NSV-13"
+      ],
+      [
+       "15",
+       "InvoiceCloud sheets sent before Day 0 honoured until their fee validity date",
+       "New Services Supervisor; Accounting",
+       "G-4w",
+       "7.3"
+      ],
+      [
+       "16",
+       "Spanish templates (SC-D15) needed",
+       "New Services Supervisor",
+       "G-8w",
+       "CX-NSV-14"
+      ],
+      [
+       "17",
+       "Notice to localities and permit offices needed",
+       "New Services Supervisor",
+       "G-6w",
+       "COM-NSV-14"
+      ],
+      [
+       "18",
+       "Backfill for key users in peak weeks",
+       "Line managers",
+       "G-12w",
+       "RR-NSV-12"
+      ]
+     ],
+     "widths": [
+      0.35,
+      3.15,
+      1.5,
+      0.8,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. IDs used in this plan",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Series",
+      "Range used",
+      "Defined in",
+      "Status"
+     ],
+     "rows": [
+      [
+       "R-NSV",
+       "R-NSV-01 to -12",
+       "DOC-NSV-01 Appendix D.1",
+       "Used"
+      ],
+      [
+       "DOC-NSV",
+       "DOC-NSV-01, -02, -03, -04 to -17, -21; this plan is DOC-NSV-18",
+       "DOC-NSV-01 Appendix D.5",
+       "Used"
+      ],
+      [
+       "T-steps; exceptions",
+       "T01-T30; E1, E2, E6, E8, E13, E17",
+       "DOC-NSV-01 4.2, 4.5",
+       "Used"
+      ],
+      [
+       "AF-NSV; AP-NSV; AL-NSV",
+       "AF-NSV-01 to -07, -09; AP-NSV-01 to -05; AL-NSV-01 to -34",
+       "DOC-NSV-01 5.5-5.7",
+       "Used"
+      ],
+      [
+       "Other design IDs",
+       "MSH-NSV-01 to -03; DET-NSV-01; VAL-NSV-01; CFG-NSV-01 to -10; S4-NSV-01, -03, -04; G10, G15, D1, D5, SC-I06, SC-I10, SC-I11, OS-P02, #18, #27; MP-D04, MP-D05; SC-D15",
+       "DOC-NSV-01 sections 5, 8",
+       "Used"
+      ],
+      [
+       "Open decisions",
+       "OD-NSV-02, -09, -13, -14, -15, -17, -19, -24, -25",
+       "DOC-NSV-01 section 10",
+       "Used"
+      ],
+      [
+       "Reports; tests; screens",
+       "RPT-NSV-01 to -10, -18; TS-NSV-01 to -37; Fiori apps F2429, F3133, F3134, F3339, F7255, F7256",
+       "DOC-NSV-01 Appendix B, D.3, D.4",
+       "Used"
+      ],
+      [
+       "Hypercare IDs",
+       "G1-G12; X1-X12; HC-NSV-12; HM-NSV-01 to -16; KI-NSV-01 to -25",
+       "DOC-NSV-14",
+       "Used"
+      ],
+      [
+       "CI-NSV",
+       "CI-NSV-01 to -30",
+       "3.2",
+       "New [propose]"
+      ],
+      [
+       "SH-NSV",
+       "SH-NSV-01 to -13",
+       "4.1",
+       "New [propose]"
+      ],
+      [
+       "RC-NSV",
+       "RC-NSV-01 to -18",
+       "5.4",
+       "New [propose]"
+      ],
+      [
+       "GL-NSV",
+       "GL-NSV-01 to -10",
+       "5.5",
+       "New [propose]"
+      ],
+      [
+       "COM-NSV",
+       "COM-NSV-01 to -28",
+       "6.3",
+       "New [propose]"
+      ],
+      [
+       "CX-NSV",
+       "CX-NSV-01 to -14",
+       "7.1",
+       "New [propose]"
+      ],
+      [
+       "RR-NSV",
+       "RR-NSV-01 to -15",
+       "9",
+       "New [propose]"
+      ],
+      [
+       "AM-NSV",
+       "AM-NSV-01 to -11",
+       "10",
+       "New [propose]"
+      ]
+     ],
+     "widths": [
+      1.4,
+      3.3,
+      1.4,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Training log and readiness tracker fields",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "h2",
+     "text": "B.1 Training log"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Content",
+      "Example (fictitious)"
+     ],
+     "rows": [
+      [
+       "Learner ID",
+       "Employee number or user ID (no names in this document)",
+       "U-0001"
+      ],
+      [
+       "Team and role",
+       "Team and R-NSV role",
+       "New Services administrative; R-NSV-01"
+      ],
+      [
+       "Key user",
+       "Key user of the team (role)",
+       "Key user New Services (administrative)"
+      ],
+      [
+       "Module and chapter",
+       "DOC-NSV-04 chapter and DOC-NSV-05 module",
+       "Common module; ch. 6; modules 1-6"
+      ],
+      [
+       "Date and trainer",
+       "Session date; trainer role",
+       "G-3w; SCv2 project trainer"
+      ],
+      [
+       "Attendance",
+       "Attended, partly, no-show (rebooked date)",
+       "Attended"
+      ],
+      [
+       "Exercises done",
+       "Exercise numbers of DOC-NSV-04 ch. 13",
+       "1, 3, 5-9, 16"
+      ],
+      [
+       "Competence check",
+       "Pass, retry, fail; date",
+       "Pass"
+      ],
+      [
+       "Access tested",
+       "SCv2 and launchpad log-on done with the right role",
+       "Yes"
+      ],
+      [
+       "Quick-reference card",
+       "Given (Yes / No)",
+       "Yes"
+      ],
+      [
+       "Comments",
+       "Open questions to the FAQ",
+       "Asks about release before payment"
+      ]
+     ],
+     "widths": [
+      1.6,
+      3.0,
+      2.4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "B.2 Readiness tracker"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Content"
+     ],
+     "rows": [
+      [
+       "Check ID",
+       "RC-NSV-01 to -18"
+      ],
+      [
+       "Assessment point",
+       "G-8w, G-4w, G-2w, G-1w"
+      ],
+      [
+       "Result",
+       "Measured value against the target"
+      ],
+      [
+       "Rating",
+       "Green, Amber, Red (5.4)"
+      ],
+      [
+       "Gap and action",
+       "What is missing; action; owner; date"
+      ],
+      [
+       "Feeds",
+       "GL-NSV criterion and the DOC-NSV-14 go / no-go item"
+      ]
+     ],
+     "widths": [
+      1.8,
+      5.2
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix C. FAQ and feedback log fields",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Field",
+      "Content"
+     ],
+     "rows": [
+      [
+       "Entry ID",
+       "FAQ-nnn [propose]"
+      ],
+      [
+       "Date received",
+       "Business day"
+      ],
+      [
+       "Source",
+       "Teams channel, champion, key user, survey, mailbox (customer), huddle"
+      ],
+      [
+       "Audience",
+       "SH-NSV group"
+      ],
+      [
+       "Question or feedback",
+       "Text without customer data"
+      ],
+      [
+       "Type",
+       "How-to; process; design question; defect; customer text; concern"
+      ],
+      [
+       "Owner",
+       "Role that answers"
+      ],
+      [
+       "Answer",
+       "Answer text; link to the manual section"
+      ],
+      [
+       "Answered on",
+       "Target: 2 business days [propose]"
+      ],
+      [
+       "Follow-up",
+       "FAQ page; tip of the week; OD-NSV entry; hypercare log entry; template change"
+      ],
+      [
+       "'You said, we did'",
+       "Yes / No; date shown in the hypercare note or huddle"
+      ]
+     ],
+     "widths": [
+      1.8,
+      5.2
+     ]
+    }
+   ]
+  }
+ ]
+}

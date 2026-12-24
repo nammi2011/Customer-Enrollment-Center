@@ -1,0 +1,3198 @@
+{
+ "kind": "docx",
+ "file": "NNWW_SCv2_New_Services_UAT_SignOff_v1.0.docx",
+ "title": "New Services - UAT Sign-off",
+ "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - New Services and Development Requests (BPD-10): user acceptance test result and sign-off template",
+ "header": "NNWW  |  SCv2 New Services UAT Sign-off",
+ "version": "1.0",
+ "date": "23 December 2026",
+ "status": "Draft for review",
+ "intro": [
+  "Document ID DOC-NSV-21. Template to fill during and at the end of UAT. Prefilled: scope, planned counts, criteria, candidate risks and signatory roles. Blank: results, defects, decisions and signatures."
+ ],
+ "history": [
+  [
+   "1.0",
+   "23 December 2026",
+   "First version: UAT sign-off template for TS-NSV-01 to -40, IF-NSV-01 to -16 and RPT-NSV-01 to -19, linked to cutover go / no-go GNG-NSV-03."
+  ]
+ ],
+ "sections": [
+  {
+   "h": "1. Purpose and how to use",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This template records the result of the user acceptance test (UAT) for New Services on SAP Service Cloud Version 2 (SCv2) with SAP S/4HANA Utilities. It covers case type ZNSV and the nine SOP sub-processes A to I. The signed document is the evidence for go / no-go criterion **GNG-NSV-03** of the Cutover Plan (DOC-NSV-13): 'UAT of BPD-10 signed; no open P1 / P2 for New Services', checked at CP2 (T-1w)."
+    },
+    {
+     "t": "p",
+     "text": "The test scripts, steps, test data and the defect log are in the Test Scripts workbook (DOC-NSV-03). This document does not repeat the steps. It holds the counts, the open defects, the accepted risks and the signatures. All IDs come from the End-to-End Solution Design (DOC-NSV-01) Appendix D and from DOC-NSV-03."
+    },
+    {
+     "t": "h2",
+     "text": "1.1 How to use this template"
+    },
+    {
+     "t": "numbered",
+     "items": [
+      "Before UAT starts, the Test lead fills table 2.1 (environment and build) and checks the entry criteria in 5.1. UAT starts only when every 'Must' entry criterion is met or has a signed waiver in 6.2.",
+      "Testers run the scripts in the Test Scripts workbook (DOC-NSV-03) and record Actual result, Pass/Fail, tester role and date per step. Defects go on the workbook Defect log as DEF-NSV-nnn.",
+      "Each day the Test lead updates the daily status log (Appendix B) from the workbook.",
+      "At the end of UAT the Test lead copies the final result per script into table 2.3 and the counts into section 3. Counts must equal the workbook Index sheet.",
+      "The Test lead lists every defect that is not Closed or Rejected in section 4, with severity and workaround.",
+      "The New Services Supervisor (R-NSV-05) and the Test lead review the candidate risks in 6.1. Each risk is accepted or rejected. Each condition for acceptance gets an ID in 6.2 with an owner and a due date.",
+      "Each signatory in section 7 records one decision: Accept, Accept with conditions or Reject. The overall decision follows the rule in 7.2.",
+      "The Test lead files the signed copy and the evidence of Appendix A and gives the reference to the New Services cutover lead for GNG-NSV-03."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.2 Result values"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Result",
+      "Meaning",
+      "Counts as"
+     ],
+     "widths": [
+      1.1,
+      4.4,
+      1.5
+     ],
+     "rows": [
+      [
+       "Passed",
+       "Every step gave the expected result. Retest after a fix is passed.",
+       "Passed"
+      ],
+      [
+       "Failed",
+       "At least one step did not give the expected result. A defect is raised.",
+       "Failed"
+      ],
+      [
+       "Blocked",
+       "The script cannot run: a precondition is not met or an earlier defect stops it. Name the blocking defect or item.",
+       "Blocked"
+      ],
+      [
+       "Not run",
+       "The script has not been run yet, or it is optional and the item is not built (TS-NSV-37, -39).",
+       "Not run"
+      ],
+      [
+       "Passed with workaround",
+       "The business result is reached only with an agreed workaround. A Medium or Low defect stays open and is listed in section 4.",
+       "Passed (note the defect)"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.3 Defect severity"
+    },
+    {
+     "t": "p",
+     "text": "Severity follows the Test Scripts workbook. The cutover and hypercare plans use P1 / P2 and Sev 1 / Sev 2 for the same levels."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Severity (DOC-NSV-03)",
+      "Cutover / hypercare",
+      "Definition",
+      "Rule for UAT sign-off"
+     ],
+     "widths": [
+      1.2,
+      1.1,
+      2.6,
+      2.1
+     ],
+     "rows": [
+      [
+       "Critical",
+       "P1 / Sev 1",
+       "Process stops, no workaround, or wrong money posting.",
+       "0 open. Sign-off is not possible."
+      ],
+      [
+       "High",
+       "P2 / Sev 2",
+       "Key step fails; a workaround exists.",
+       "0 open (GNG-NSV-03). Fix and retest before sign-off."
+      ],
+      [
+       "Medium",
+       "P3 / Sev 3",
+       "Minor function wrong.",
+       "May stay open with an agreed workaround, owner and fix date (section 4 and 6.2)."
+      ],
+      [
+       "Low",
+       "P4 / Sev 4",
+       "Text, layout or cosmetic.",
+       "May stay open; listed in section 4."
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "1.4 Related documents"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ID",
+      "Document",
+      "Use in UAT"
+     ],
+     "widths": [
+      1.0,
+      3.3,
+      2.7
+     ],
+     "rows": [
+      [
+       "DOC-NSV-01",
+       "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx",
+       "Design IDs; scenarios NSV-E2E-01 to -22 (section 9); Appendix D"
+      ],
+      [
+       "DOC-NSV-02",
+       "BPD 10 New Services and Development Requests v0.4.docx",
+       "Business process steps T01-T30 being accepted"
+      ],
+      [
+       "DOC-NSV-03",
+       "NNWW_SCv2_New_Services_Test_Scripts_v1.0.xlsx",
+       "Scripts, steps, test data, defect log, open points"
+      ],
+      [
+       "DOC-NSV-04, -05",
+       "Training Guide and Training slides",
+       "Tester preparation (entry criterion UAT-EN-08)"
+      ],
+      [
+       "DOC-NSV-13",
+       "NNWW_SCv2_New_Services_Cutover_Plan_v1.0.xlsx",
+       "Go / no-go GNG-NSV-03; smoke tests CO-NSV-405 to -412"
+      ],
+      [
+       "DOC-NSV-14",
+       "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.0.docx",
+       "Open Medium / Low defects move to the hypercare log"
+      ],
+      [
+       "DOC-NSV-15",
+       "Security Roles and Authorisations",
+       "Roles R-NSV-01 to -14 used by TS-NSV-34"
+      ],
+      [
+       "DOC-NSV-16, -17",
+       "Interface Specifications; Reports and Dashboards",
+       "IF-NSV and RPT-NSV scope (2.4, 2.5)"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "info",
+     "title": "Marks and rules",
+     "lines": [
+      "[propose] = proposal of this template. [confirm] = needs a client, S/4 programme or tenant check.",
+      "Roles only. Write the signatory name in section 7 by hand or in the signed copy; no names, e-mails or phone numbers in this source.",
+      "Test data is fictitious only (for example TEST Developer LLC, 100 Test Avenue, contract accounts starting 999). No real customer data and no card data in SCv2.",
+      "New local IDs of this template (all [propose]): UAT-EN-nn entry criteria, UAT-EX-nn exit criteria, UAT-R-nn candidate risks, UAT-C-nn conditions."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. UAT scope",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "UAT covers 40 test scripts with 270 steps: TS-NSV-01 to -22 (one per scenario NSV-E2E-01 to -22), TS-NSV-23 to -37 (negative, error, security and optional) and TS-NSV-38 to -40 [propose] (reports smoke test, SC-I10, demo exception). 17 scripts have cycle 'SIT and UAT' and are run by the business in UAT. The others are SIT scripts; their SIT result is accepted as evidence. Four High priority SIT scripts are re-run in UAT with key users [propose]."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Environment and build (fill before UAT)"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Value (fill in)",
+      "Expected / guidance"
+     ],
+     "widths": [
+      1.8,
+      2.2,
+      3.0
+     ],
+     "rows": [
+      [
+       "UAT window (start - end)",
+       "",
+       "Before the configuration freeze T-14 (CO-NSV-010) [propose]"
+      ],
+      [
+       "Test cycle",
+       "",
+       "UAT cycle 1 / retest cycle"
+      ],
+      [
+       "SCv2 tenant",
+       "",
+       "NNWW test tenant (status codes Z1, Z2, Z3) or shared tenant (Y1, Y2, Y3) [confirm OD-NSV-01]"
+      ],
+      [
+       "SCv2 build reference",
+       "",
+       "Change project CP-A and CP-B ID; build steps 1-12 of DOC-NSV-01 5.13"
+      ],
+      [
+       "S/4HANA Utilities client",
+       "",
+       "S/4 test client with S4-NSV-01 (R1-R8) [confirm client]"
+      ],
+      [
+       "Integration Suite tenant",
+       "",
+       "D5; SC-I10, SC-I11, G15 only if agreed (OD-NSV-17)"
+      ],
+      [
+       "Cityworks",
+       "",
+       "Cityworks test with #27 and #18"
+      ],
+      [
+       "MiPortal",
+       "",
+       "MiPortal test (G15 only if the SOW change is agreed) [confirm]"
+      ],
+      [
+       "Payment processor",
+       "",
+       "Processor test mode; OS-P02 test file"
+      ],
+      [
+       "SAP DQM",
+       "",
+       "DQM test service (G10)"
+      ],
+      [
+       "Test data set",
+       "",
+       "DOC-NSV-03 Test data sheet (TD-BP, TD-PR, TD-CA, TD-FEE, TD-USR)"
+      ],
+      [
+       "Design version tested",
+       "",
+       "DOC-NSV-01 v1.0; BPD 10 v0.4"
+      ],
+      [
+       "Test Scripts workbook version",
+       "",
+       "DOC-NSV-03 v1.0"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Scope by sub-process A-I"
+    },
+    {
+     "t": "p",
+     "text": "Script numbers are short for TS-NSV-nn. A script that covers several sub-processes is listed under each."
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Sub-process",
+      "All scripts (TS-NSV-)",
+      "Run in UAT (TS-NSV-)",
+      "What the business checks"
+     ],
+     "widths": [
+      2.0,
+      3.0,
+      1.7,
+      2.8
+     ],
+     "rows": [
+      [
+       "A New Service Installation (NSI)",
+       "01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39",
+       "01, 03, 04, 05, 06, 08, 10, 18, 21, 24, 26, 34, 36, 38",
+       "Intake, triage, fee sheet, approvals AP-NSV-01 to -04, CAA1, New Service run, payment gate, release"
+      ],
+      [
+       "B System Development Fee (SDF)",
+       "06, 07, 11, 21, 22, 28, 31, 34, 35, 37, 38, 39",
+       "06, 11, 21, 34, 38",
+       "Manual Posting of SDF, tap classification (IE02), meter-set order"
+      ],
+      [
+       "C Service adjustment",
+       "05, 06, 07, 12, 21, 22, 26, 28, 31, 34, 35, 37, 38, 39",
+       "05, 06, 12, 21, 26, 34, 38",
+       "ZMOV sub-case, adjustment order, deviation approval"
+      ],
+      [
+       "D Demo disconnect",
+       "06, 07, 13, 21, 22, 26, 28, 31, 34, 35, 37, 38, 39, 40",
+       "06, 13, 21, 26, 34, 38, 40",
+       "Demolition mailbox, ZMOV move-out with D1, sever request, AP-NSV-05"
+      ],
+      [
+       "E Hydrant field (flow) test",
+       "06, 07, 14, 21, 22, 28, 31, 34, 35, 37, 38, 39",
+       "06, 21, 34, 38",
+       "AF-NSV-06 e-mail to the engineer; fee and payment only"
+      ],
+      [
+       "F Updating tap information",
+       "15, 34, 35, 38",
+       "34, 38",
+       "ES56 / IE02 update; replication to SCv2 (step 14)"
+      ],
+      [
+       "G Releasing taps",
+       "10, 15, 34, 35, 38",
+       "10, 34, 38",
+       "Step 13 gate; IW38 release; #27"
+      ],
+      [
+       "H Installation report and move-in",
+       "01, 16, 17, 18, 19, 29, 34, 35, 38",
+       "01, 16, 18, 19, 34, 38",
+       "#18, D5 or SC-I11, S4-NSV-03, move-in wizard, BPEM"
+      ],
+      [
+       "I 2-inch sprinkler with detector check (SPDE)",
+       "20, 32, 34, 35, 38",
+       "20, 34, 38",
+       "S4-NSV-01 SPDE installation type"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.3 Script list and final result"
+    },
+    {
+     "t": "p",
+     "text": "Fill 'Final result' with Passed, Failed, Blocked or Not run (1.2) and the open defect IDs. 'UAT run' says whether the business runs the script in UAT or the SIT result is the evidence. Roles are the R-NSV roles of DOC-NSV-01 Appendix D.1."
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Script",
+      "Title",
+      "NSV-E2E",
+      "Type",
+      "Sub-process",
+      "UAT run",
+      "Priority",
+      "Roles (R-NSV-)",
+      "Final result",
+      "Open defects"
+     ],
+     "widths": [
+      0.75,
+      2.2,
+      0.75,
+      0.8,
+      0.55,
+      1.0,
+      0.6,
+      1.35,
+      0.65,
+      0.85
+     ],
+     "rows": [
+      [
+       "TS-NSV-01",
+       "NSI happy path by e-mail",
+       "NSV-E2E-01",
+       "Positive",
+       "A, H",
+       "UAT",
+       "High",
+       "01, 02, 03, 04, 06, 07, 09, 10, 11, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-02",
+       "NSI from MiPortal",
+       "NSV-E2E-02",
+       "Positive",
+       "A",
+       "SIT evidence",
+       "Medium",
+       "01, 10, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-03",
+       "Information-only request",
+       "NSV-E2E-03",
+       "Positive",
+       "A",
+       "UAT",
+       "Medium",
+       "01, 02, 10",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-04",
+       "NSI with a fee credit (AP-NSV-01 step 1 approved)",
+       "NSV-E2E-04",
+       "Positive",
+       "A",
+       "UAT",
+       "High",
+       "01, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-05",
+       "Deviation above threshold, returned (AP-NSV-01 step 2)",
+       "NSV-E2E-05",
+       "Positive",
+       "A, C",
+       "UAT",
+       "High",
+       "01, 02, 04, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-06",
+       "Day 14 payment reminder",
+       "NSV-E2E-06",
+       "Positive",
+       "A-E",
+       "UAT",
+       "Medium",
+       "01",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-07",
+       "Day 21 validity reminder",
+       "NSV-E2E-07",
+       "Positive",
+       "A-E",
+       "SIT evidence",
+       "Medium",
+       "01",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-08",
+       "Day 30 expiry and cancel",
+       "NSV-E2E-08",
+       "Positive",
+       "A",
+       "UAT",
+       "High",
+       "01, 04, 10",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-09",
+       "Validity exception (AP-NSV-04 approved)",
+       "NSV-E2E-09",
+       "Positive",
+       "A",
+       "SIT evidence",
+       "Medium",
+       "01, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-10",
+       "Release before payment (AP-NSV-02 approved) and E8 control",
+       "NSV-E2E-10",
+       "Positive",
+       "A, G",
+       "UAT",
+       "High",
+       "01, 04, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-11",
+       "SDF meter set",
+       "NSV-E2E-11",
+       "Positive",
+       "B",
+       "UAT",
+       "High",
+       "01, 02, 06, 10, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-12",
+       "Service adjustment with account close",
+       "NSV-E2E-12",
+       "Positive",
+       "C",
+       "UAT",
+       "High",
+       "01, 02, 03, 06",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-13",
+       "Demo disconnect",
+       "NSV-E2E-13",
+       "Positive",
+       "D",
+       "UAT",
+       "High",
+       "01, 03, 06, 07, 10",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-14",
+       "Flow test fee",
+       "NSV-E2E-14",
+       "Positive",
+       "E",
+       "SIT evidence",
+       "Medium",
+       "01, 08",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-15",
+       "Tap update and bulk release",
+       "NSV-E2E-15",
+       "Positive",
+       "F, G",
+       "SIT evidence",
+       "Medium",
+       "01, 02, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-16",
+       "Closure without D5",
+       "NSV-E2E-16",
+       "Positive",
+       "H",
+       "SIT evidence; UAT re-run [propose]",
+       "High",
+       "01, 05, 06",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-17",
+       "Closure by SC-I11 event",
+       "NSV-E2E-17",
+       "Positive",
+       "H",
+       "SIT evidence",
+       "Medium",
+       "01, 11, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-18",
+       "Interface failures #27, #18 and D5",
+       "NSV-E2E-18",
+       "Error / negative",
+       "A, H",
+       "SIT evidence; UAT re-run [propose]",
+       "High",
+       "06, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-19",
+       "Move-in error and BPEM",
+       "NSV-E2E-19",
+       "Error / negative",
+       "H",
+       "SIT evidence; UAT re-run [propose]",
+       "High",
+       "01, 09",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-20",
+       "SPDE 2-inch sprinkler with detector check",
+       "NSV-E2E-20",
+       "Positive",
+       "I",
+       "UAT",
+       "Medium",
+       "01, 02",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-21",
+       "Refund after payment (AP-NSV-03 approved)",
+       "NSV-E2E-21",
+       "Positive",
+       "A-E",
+       "UAT",
+       "High",
+       "01, 04, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-22",
+       "Wrong contract account on payment",
+       "NSV-E2E-22",
+       "Error / negative",
+       "A-E",
+       "SIT evidence",
+       "Medium",
+       "01, 04, 10",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-23",
+       "Wrong category on a ZNSV case (VAL-NSV-03)",
+       "-",
+       "Negative",
+       "A",
+       "SIT evidence",
+       "Low",
+       "01",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-24",
+       "DQM address not found and duplicate BP check",
+       "NSV-E2E-01",
+       "Negative",
+       "A",
+       "SIT evidence; UAT re-run [propose]",
+       "High",
+       "01",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-25",
+       "Unknown e-mail sender",
+       "NSV-E2E-01",
+       "Negative",
+       "A",
+       "SIT evidence",
+       "Medium",
+       "01, 10",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-26",
+       "Approval rejected for each process (E3)",
+       "NSV-E2E-04, -05",
+       "Negative",
+       "A, C, D",
+       "UAT",
+       "High",
+       "01, 04, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-27",
+       "No approver found; Automatic Approval Off (E4)",
+       "NSV-E2E-04",
+       "Negative",
+       "A",
+       "SIT evidence",
+       "Medium",
+       "01, 05, 11",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-28",
+       "Partial payment and returned cheque (E14)",
+       "NSV-E2E-22",
+       "Negative",
+       "A-E",
+       "SIT evidence",
+       "Medium",
+       "01, 03, 04, 10",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-29",
+       "Event delivery failure SC-I11 / D4 and Resend",
+       "NSV-E2E-17",
+       "Error",
+       "H",
+       "SIT evidence",
+       "Medium",
+       "12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-30",
+       "MiPortal G15 failure and duplicate request",
+       "NSV-E2E-02",
+       "Error",
+       "A",
+       "SIT evidence",
+       "Medium",
+       "12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-31",
+       "OS-P02 payment file failure",
+       "NSV-E2E-22",
+       "Error",
+       "A-E",
+       "SIT evidence",
+       "Medium",
+       "04",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-32",
+       "New Service run failure and fallback R8",
+       "NSV-E2E-01",
+       "Error",
+       "A, I",
+       "SIT evidence",
+       "Medium",
+       "01",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-33",
+       "BP, CA or premise replication failure",
+       "NSV-E2E-18",
+       "Error",
+       "A",
+       "SIT evidence",
+       "Medium",
+       "12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-34",
+       "Authorisation: Z_NEW_SERVICE user cannot post payments; approver has read only (negative tests by role)",
+       "-",
+       "Negative (security)",
+       "A-I",
+       "UAT",
+       "High",
+       "01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 12, 13, 14",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-35",
+       "Autoflow action failure and retry",
+       "NSV-E2E-18",
+       "Error",
+       "A-I",
+       "SIT evidence",
+       "Medium",
+       "01, 11",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-36",
+       "Field condition differs from the fee sheet (E15)",
+       "NSV-E2E-01",
+       "Negative",
+       "A",
+       "UAT",
+       "Medium",
+       "01, 06",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-37",
+       "Scheduled autoflow rules AF-NSV-08, -10 to -13 (only if built)",
+       "NSV-E2E-06, -07, -08",
+       "Optional",
+       "A-E",
+       "SIT, only if built",
+       "Low",
+       "01, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-38",
+       "Reports and dashboards smoke test [propose]",
+       "-",
+       "Smoke",
+       "A-I",
+       "UAT",
+       "Medium",
+       "01, 02, 04, 05, 09, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-39",
+       "Fee cleared to the case by SC-I10 (only if agreed) [propose]",
+       "NSV-E2E-01",
+       "Optional",
+       "A-E",
+       "SIT, only if built",
+       "Low",
+       "01, 04, 12",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-40",
+       "Demo exception approved (AP-NSV-05) [propose]",
+       "NSV-E2E-13",
+       "Positive",
+       "D",
+       "UAT",
+       "Medium",
+       "01, 03, 05",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.4 Interfaces in scope (IF-NSV)"
+    },
+    {
+     "t": "p",
+     "text": "Each interface is accepted when the listed scripts passed. Interfaces owned by the S/4 programme (#27, #18, #29) and OS-P02 are tested end to end with the case; their own unit and integration tests are outside this sign-off."
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "ID",
+      "Interface",
+      "FRICE-W",
+      "Scripts",
+      "Note",
+      "Result"
+     ],
+     "widths": [
+      0.85,
+      3.2,
+      1.3,
+      1.8,
+      1.65,
+      0.7
+     ],
+     "rows": [
+      [
+       "IF-NSV-01",
+       "Business partner replication (applicant, End Customer)",
+       "Standard (DRF 986_3)",
+       "TS-NSV-01, TS-NSV-33",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-02",
+       "Contract account replication and CAA1 mashup (MSH-NSV-01)",
+       "Standard; CFG-NSV-09",
+       "TS-NSV-01, TS-NSV-11, TS-NSV-33",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-03",
+       "Premise and connection object replication",
+       "Standard",
+       "TS-NSV-01, TS-NSV-15, TS-NSV-33",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-04",
+       "Case to S/4 New Service function: NSI order (unreleased) and TMD",
+       "S4-NSV-01; S4-NSV-02",
+       "TS-NSV-01, TS-NSV-11, TS-NSV-20, TS-NSV-32",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-05",
+       "Add-on calls: CA Financials, Manual Posting, move-in wizard",
+       "Standard; D1; G13",
+       "TS-NSV-01, TS-NSV-11, TS-NSV-12, TS-NSV-13, TS-NSV-19",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-06",
+       "Cityworks WO number and closure to the case",
+       "D5",
+       "TS-NSV-01, TS-NSV-11, TS-NSV-12, TS-NSV-15, TS-NSV-18",
+       "If D5 is not live: S4-NSV-03 fallback (TS-NSV-16)",
+       ""
+      ],
+      [
+       "IF-NSV-07",
+       "Installation status to the case (DeviceInstalled event)",
+       "SC-I11 [propose]",
+       "TS-NSV-17, TS-NSV-29",
+       "Optional (OD-NSV-17)",
+       ""
+      ],
+      [
+       "IF-NSV-08",
+       "Fee cleared (payment status) to the case",
+       "SC-I10 [propose]",
+       "TS-NSV-39",
+       "Optional (OD-NSV-17)",
+       ""
+      ],
+      [
+       "IF-NSV-09",
+       "S/4 business events to the case timeline",
+       "D4",
+       "TS-NSV-29",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-10",
+       "Payment processor postings to FI-CA (payment lot)",
+       "OS-P02",
+       "TS-NSV-01, TS-NSV-21, TS-NSV-22, TS-NSV-31, TS-NSV-39",
+       "Outside SvC; dependency",
+       ""
+      ],
+      [
+       "IF-NSV-11",
+       "NSI work order to Cityworks (case ID)",
+       "#27",
+       "TS-NSV-01, TS-NSV-11, TS-NSV-12, TS-NSV-15, TS-NSV-18",
+       "S/4 programme",
+       ""
+      ],
+      [
+       "IF-NSV-12",
+       "Cityworks closure: device installation, reading, tap data",
+       "#18",
+       "TS-NSV-01, TS-NSV-11, TS-NSV-16, TS-NSV-17, TS-NSV-18",
+       "S/4 programme",
+       ""
+      ],
+      [
+       "IF-NSV-13",
+       "MiPortal request to case and status",
+       "G15",
+       "TS-NSV-02, TS-NSV-30",
+       "Only if the SOW change is agreed [confirm]",
+       ""
+      ],
+      [
+       "IF-NSV-14",
+       "E-mail intake (New Services and demolition mailboxes)",
+       "CFG-NSV-07",
+       "TS-NSV-01, TS-NSV-13",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-15",
+       "Address validation (applicant, End Customer, mailing address)",
+       "G10",
+       "TS-NSV-01, TS-NSV-24",
+       "-",
+       ""
+      ],
+      [
+       "IF-NSV-16",
+       "GIS NSI updates (no change, check only)",
+       "#29",
+       "TS-NSV-01",
+       "S/4 programme",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.5 Reports and dashboards in scope (RPT-NSV)"
+    },
+    {
+     "t": "p",
+     "text": "All reports are checked in TS-NSV-38 [propose] with the cases created by the other scripts. Some are also checked inside a process script."
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "ID",
+      "Report / dashboard",
+      "System",
+      "Scripts",
+      "Note",
+      "Result"
+     ],
+     "widths": [
+      0.9,
+      3.3,
+      1.3,
+      1.6,
+      1.7,
+      0.7
+     ],
+     "rows": [
+      [
+       "RPT-NSV-01",
+       "Open ZNSV cases by stage and category",
+       "SCv2",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-02",
+       "Open cases by jurisdiction",
+       "SCv2",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-03",
+       "Case ageing and SLA (initial review due / overdue)",
+       "SCv2",
+       "TS-NSV-38",
+       "Standard report to confirm [confirm]",
+       ""
+      ],
+      [
+       "RPT-NSV-04",
+       "Fee sheet to payment time",
+       "SCv2 + S/4",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-05",
+       "Approvals pending and turnaround",
+       "SCv2",
+       "TS-NSV-04, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-06",
+       "Alerts raised and followed up",
+       "SCv2",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-07",
+       "Workload per role and processor",
+       "SCv2",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-08",
+       "Control views: paid not released, released without paid, installed without move-in",
+       "SCv2",
+       "TS-NSV-10, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-09",
+       "Deviation without approval",
+       "SCv2",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-10",
+       "Fee open items and payments on miscellaneous contract accounts",
+       "S/4",
+       "TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-11",
+       "NSI orders by status (created, released, technically completed)",
+       "S/4",
+       "TS-NSV-38",
+       "Fiori app to confirm (OD-NSV-22)",
+       ""
+      ],
+      [
+       "RPT-NSV-12",
+       "NSI installations completed (close date, S4-NSV-03)",
+       "S/4",
+       "TS-NSV-16, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-13",
+       "Move-ins done and billing readiness (F3133, F3134)",
+       "S/4",
+       "TS-NSV-01, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-14",
+       "Taps updated and released",
+       "S/4",
+       "TS-NSV-15, TS-NSV-38",
+       "Report to confirm [confirm]",
+       ""
+      ],
+      [
+       "RPT-NSV-15",
+       "BPEM move-in and billing exceptions (F7255)",
+       "S/4",
+       "TS-NSV-19, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-16",
+       "Interim payment e-mails to Accounting",
+       "SCv2",
+       "TS-NSV-28, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-17",
+       "End-to-end KPI dashboard",
+       "SCv2 + S/4",
+       "TS-NSV-38",
+       "Tool and licence open [confirm] (DOC-NSV-03 open point 26)",
+       ""
+      ],
+      [
+       "RPT-NSV-18",
+       "Weekly reconciliation: closed NSI orders against open cases",
+       "SCv2 + S/4",
+       "TS-NSV-16, TS-NSV-38",
+       "-",
+       ""
+      ],
+      [
+       "RPT-NSV-19",
+       "Interface and autoflow monitoring",
+       "SCv2; Integration Suite",
+       "TS-NSV-38",
+       "-",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2.6 Not in this sign-off"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "MF_NSV_HYDRANT hydrant meter rental (BPD-06 order code ZHY; not in the SOP).",
+      "Code and unit tests of the S/4 custom objects S4-NSV-01 to -04 and of interfaces #27, #18, #22, #29. The S/4 programme signs these. UAT tests their result on the case.",
+      "MiPortal screens (Avertra) and the payment processor page itself. UAT tests only the case side (G15) and the posting (OS-P02).",
+      "Execution of flow tests and the test result (Strategic Governance). UAT tests only the fee and the e-mail (TS-NSV-14).",
+      "Production smoke tests CO-NSV-405 to -412. They reuse parts of UAT scripts and are signed in the cutover plan (GNG-NSV-16).",
+      "Migration of in-flight requests. It is checked in the cutover reconciliation CO-NSV-301 to -307 (DOC-NSV-12)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. Results summary",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Fill the counts from the Index sheet of DOC-NSV-03 at the end of UAT. 'Planned' is prefilled from the workbook. Pass rate = Passed / (Planned - Not run for optional scripts). Retests count once, with the final result."
+    },
+    {
+     "t": "h2",
+     "text": "3.1 By sub-process"
+    },
+    {
+     "t": "p",
+     "text": "A script that covers several sub-processes counts in each row. The total row counts each script once."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Sub-process",
+      "Planned",
+      "Passed",
+      "Failed",
+      "Blocked",
+      "Not run",
+      "Pass rate %",
+      "Comment"
+     ],
+     "widths": [
+      2.3,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.7,
+      1.0
+     ],
+     "rows": [
+      [
+       "A New Service Installation (NSI)",
+       "29",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "B System Development Fee (SDF)",
+       "12",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C Service adjustment",
+       "14",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "D Demo disconnect",
+       "14",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "E Hydrant field (flow) test",
+       "12",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "F Updating tap information",
+       "4",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "G Releasing taps",
+       "5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "H Installation report and move-in",
+       "9",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "I 2-inch sprinkler with detector check (SPDE)",
+       "5",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "**Total (unique scripts)**",
+       "**40**",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.2 By test type"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Type",
+      "Planned",
+      "Passed",
+      "Failed",
+      "Blocked",
+      "Not run",
+      "Comment"
+     ],
+     "widths": [
+      2.3,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      1.2
+     ],
+     "rows": [
+      [
+       "Positive",
+       "20",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Negative",
+       "7",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Error / negative and error",
+       "9",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Security (negative)",
+       "1",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Smoke (reports and dashboards)",
+       "1",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Optional (only if built)",
+       "2",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "**Total**",
+       "**40**",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.3 By priority"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Priority",
+      "Planned",
+      "Passed",
+      "Failed",
+      "Blocked",
+      "Not run",
+      "Exit rule"
+     ],
+     "widths": [
+      1.0,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      2.5
+     ],
+     "rows": [
+      [
+       "High",
+       "15",
+       "",
+       "",
+       "",
+       "",
+       "All must pass"
+      ],
+      [
+       "Medium",
+       "22",
+       "",
+       "",
+       "",
+       "",
+       "Pass or agreed workaround"
+      ],
+      [
+       "Low",
+       "3",
+       "",
+       "",
+       "",
+       "",
+       "Run if built; open Low allowed"
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.4 By run type"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Run type",
+      "Planned",
+      "Passed",
+      "Failed",
+      "Blocked",
+      "Not run",
+      "Comment"
+     ],
+     "widths": [
+      2.6,
+      0.7,
+      0.6,
+      0.6,
+      0.6,
+      0.7,
+      1.2
+     ],
+     "rows": [
+      [
+       "Run in UAT (cycle 'SIT and UAT' plus the four re-runs)",
+       "21",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "SIT evidence only",
+       "19",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.5 Steps"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Steps planned",
+      "Steps passed",
+      "Steps failed",
+      "Steps blocked",
+      "Steps not run",
+      "Defects raised",
+      "Defects closed"
+     ],
+     "widths": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rows": [
+      [
+       "270",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3.6 Design coverage check"
+    },
+    {
+     "t": "p",
+     "text": "From the Coverage sheet of DOC-NSV-03. An ID counts as covered when at least one script that tests it has the final result Passed."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Design objects",
+      "IDs",
+      "Items",
+      "Covered (passed)",
+      "Not covered (IDs)",
+      "Note"
+     ],
+     "widths": [
+      1.6,
+      1.4,
+      0.5,
+      0.8,
+      1.0,
+      1.7
+     ],
+     "rows": [
+      [
+       "Autoflow rules",
+       "AF-NSV-01 to -13",
+       "13",
+       "",
+       "",
+       "AF-NSV-08, -10 to -13 only if scheduled rules are built (OD-NSV-05)"
+      ],
+      [
+       "Approvals (request, approve, reject, return)",
+       "AP-NSV-01 to -05",
+       "16",
+       "",
+       "",
+       "Automatic Approval Off on all five (SG p.192)"
+      ],
+      [
+       "Alerts and notifications",
+       "AL-NSV-01 to -34",
+       "34",
+       "",
+       "",
+       "AL-NSV-24 only if the G12 entry is built [confirm]"
+      ],
+      [
+       "Validations and determinations",
+       "VAL-NSV-01 to -03; DET-NSV-01, -02",
+       "5",
+       "",
+       "",
+       "-"
+      ],
+      [
+       "Mashups",
+       "MSH-NSV-01 to -07",
+       "7",
+       "",
+       "",
+       "MSH-NSV-06, -07 when the URLs are confirmed"
+      ],
+      [
+       "Exceptions",
+       "E1 to E17",
+       "17",
+       "",
+       "",
+       "-"
+      ],
+      [
+       "Interfaces",
+       "IF-NSV-01 to -16",
+       "16",
+       "",
+       "",
+       "IF-NSV-07, -08 optional (OD-NSV-17)"
+      ],
+      [
+       "Reports and dashboards",
+       "RPT-NSV-01 to -19",
+       "19",
+       "",
+       "",
+       "RPT-NSV-17 tool open"
+      ],
+      [
+       "Roles (security negative test)",
+       "R-NSV-01 to -10, -12 to -14",
+       "13",
+       "",
+       "",
+       "TS-NSV-34; R-NSV-11 has admin positive tests only (TS-NSV-01, -17, -27, -35)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. Open defects",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "List every defect from the DOC-NSV-03 Defect log whose status is not Closed or Rejected. Deferred defects are listed too. Copy the Defect ID, script and step; add the business impact and the agreed workaround. Add rows as needed."
+    },
+    {
+     "t": "h2",
+     "text": "4.1 Defect count by severity"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Severity",
+      "Raised",
+      "Closed",
+      "Rejected",
+      "Deferred",
+      "Open",
+      "Open with agreed workaround",
+      "Allowed open at sign-off"
+     ],
+     "widths": [
+      0.9,
+      0.6,
+      0.6,
+      0.7,
+      0.7,
+      0.6,
+      1.2,
+      1.7
+     ],
+     "rows": [
+      [
+       "Critical",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "0"
+      ],
+      [
+       "High",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "0 (GNG-NSV-03)"
+      ],
+      [
+       "Medium",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Only with workaround, owner and date"
+      ],
+      [
+       "Low",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "Yes, listed"
+      ],
+      [
+       "**Total**",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "-"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "title": "Hand-over to hypercare",
+     "lines": [
+      "Open Medium and Low defects move to the hypercare log of DOC-NSV-14 with the same DEF-NSV ID, severity and workaround.",
+      "A workaround that needs a manual step in production (for example sending a template by hand, E12) is trained before go-live and listed as a condition in 6.2."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.2 Critical (P1) - must be empty at sign-off"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Defect ID",
+      "Script / step",
+      "Summary",
+      "Business impact",
+      "Workaround (agreed)",
+      "Fix owner (role)",
+      "Target fix date",
+      "Status",
+      "Accepted by (role)"
+     ],
+     "widths": [
+      0.8,
+      0.8,
+      1.8,
+      1.2,
+      1.9,
+      0.8,
+      0.7,
+      0.6,
+      0.9
+     ],
+     "rows": [
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.3 High (P2) - must be empty at sign-off"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Defect ID",
+      "Script / step",
+      "Summary",
+      "Business impact",
+      "Workaround (agreed)",
+      "Fix owner (role)",
+      "Target fix date",
+      "Status",
+      "Accepted by (role)"
+     ],
+     "widths": [
+      0.8,
+      0.8,
+      1.8,
+      1.2,
+      1.9,
+      0.8,
+      0.7,
+      0.6,
+      0.9
+     ],
+     "rows": [
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.4 Medium (P3) - open only with an agreed workaround"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Defect ID",
+      "Script / step",
+      "Summary",
+      "Business impact",
+      "Workaround (agreed)",
+      "Fix owner (role)",
+      "Target fix date",
+      "Status",
+      "Accepted by (role)"
+     ],
+     "widths": [
+      0.8,
+      0.8,
+      1.8,
+      1.2,
+      1.9,
+      0.8,
+      0.7,
+      0.6,
+      0.9
+     ],
+     "rows": [
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4.5 Low (P4)"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Defect ID",
+      "Script / step",
+      "Summary",
+      "Business impact",
+      "Workaround (agreed)",
+      "Fix owner (role)",
+      "Target fix date",
+      "Status",
+      "Accepted by (role)"
+     ],
+     "widths": [
+      0.8,
+      0.8,
+      1.8,
+      1.2,
+      1.9,
+      0.8,
+      0.7,
+      0.6,
+      0.9
+     ],
+     "rows": [
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "DEF-NSV-___",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Entry and exit criteria",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Fill 'Met' with Y, N or W (waived, with a condition in 6.2). A 'Must' criterion that is N stops the start of UAT (5.1) or the sign-off (5.2)."
+    },
+    {
+     "t": "h2",
+     "text": "5.1 Entry criteria"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "ID",
+      "Criterion",
+      "Evidence",
+      "Link (design / cutover)",
+      "Must / Should",
+      "Met",
+      "Comment"
+     ],
+     "widths": [
+      0.8,
+      3.0,
+      1.7,
+      1.6,
+      0.7,
+      0.5,
+      1.2
+     ],
+     "rows": [
+      [
+       "UAT-EN-01",
+       "SIT complete: all High priority SIT scripts passed; no open Critical or High defect from SIT",
+       "DOC-NSV-03 Index and Defect log",
+       "DOC-NSV-03 exit criteria",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-02",
+       "Build steps 1-12 of DOC-NSV-01 5.13 done and reviewed in the UAT tenant: CFG-NSV-01 to -10; ZNSV active",
+       "Build checklist; CP-A / CP-B ID in 2.1",
+       "DOC-NSV-01 5.13; later CO-NSV-115",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-03",
+       "Autoflow rules AF-NSV-01 to -07 and -09 and approvals AP-NSV-01 to -05 active; Automatic Approval Off",
+       "Rule list; approval process list",
+       "DOC-NSV-01 5.5, 5.6; GNG-NSV-18, -19",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-04",
+       "S/4 items in the test client: S4-NSV-01 requests R1-R8, fee transactions, miscellaneous CA category; #27, #18 and D5 in test",
+       "S/4 programme confirmation",
+       "OD-NSV-10, -11; GNG-NSV-04",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-05",
+       "Test users TD-USR-01 to -14 created with the target SCv2 business roles and S/4 launchpad roles of D.1",
+       "User list; log-on test",
+       "R-NSV-01 to -14; CO-NSV-011",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-06",
+       "Fictitious test data of the Test data sheet ready (BPs, premises, contract accounts starting 999, fee values)",
+       "Test data sheet filled with system IDs",
+       "DOC-NSV-03 Test data",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-07",
+       "Open decisions that change test results have a decision or an agreed test value: OD-NSV-01, -02 (test threshold 1,000.00), -04, -08, -09, -14, -18, -25",
+       "Decision log; Open points sheet",
+       "CO-NSV-003; GNG-NSV-02",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-08",
+       "UAT testers (key users per role) trained on the Training Guide and slides",
+       "Training record",
+       "DOC-NSV-04, -05; GNG-NSV-05",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-09",
+       "Defect process agreed: DEF-NSV log, severity (1.3), triage meeting time, fix and retest route",
+       "Defect log template; meeting invite",
+       "DOC-NSV-03 Guide",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-10",
+       "Test mailboxes, processor test mode, DQM test and Cityworks test reachable; Log All Rules procedure known (SG p.199)",
+       "Connectivity check record",
+       "IF-NSV-10, -11, -14, -15",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-11",
+       "Optional items decided: SC-I10, SC-I11, G15, scheduled rules (TS-NSV-37, -39 run or Not run)",
+       "Steering decision",
+       "OD-NSV-05, -17, -28",
+       "Should",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.2 Exit criteria"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "ID",
+      "Criterion",
+      "Evidence",
+      "Link (design / cutover)",
+      "Must / Should",
+      "Met",
+      "Comment"
+     ],
+     "widths": [
+      0.8,
+      3.0,
+      1.7,
+      1.6,
+      0.7,
+      0.5,
+      1.2
+     ],
+     "rows": [
+      [
+       "UAT-EX-01",
+       "All scripts with UAT run 'UAT' (21 scripts) run in UAT and Passed",
+       "Table 2.3; DOC-NSV-03",
+       "GNG-NSV-03",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-02",
+       "TS-NSV-01 to -22 Passed (UAT result, or SIT result where UAT run is 'SIT evidence') or accepted with a workaround",
+       "Table 2.3",
+       "GNG-NSV-03",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-03",
+       "0 open Critical (P1) and 0 open High (P2) defects",
+       "Section 4",
+       "GNG-NSV-03; GNG-NSV-16",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-04",
+       "Each open Medium defect has an agreed workaround, an owner and a fix date (condition in 6.2)",
+       "Sections 4.4, 6.2",
+       "DOC-NSV-14 hypercare log",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-05",
+       "Security test TS-NSV-34 Passed for every role",
+       "Table 2.3",
+       "GNG-NSV-06; CO-NSV-011",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-06",
+       "Payment path tested: online payment posted by OS-P02 and cleared on the miscellaneous CA (TS-NSV-01, -31)",
+       "Table 2.4 IF-NSV-10",
+       "GNG-NSV-07; CO-NSV-012",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-07",
+       "Cityworks path tested: #27 WO with case ID, #18 closure, D5 number on the case or S4-NSV-03 fallback (TS-NSV-01, -16, -18)",
+       "Table 2.4 IF-NSV-06, -11, -12",
+       "GNG-NSV-08, -17; CO-NSV-013",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-08",
+       "Reports smoke test TS-NSV-38 Passed; RPT-NSV-17 may be Not run if the tool is open",
+       "Table 2.5",
+       "DOC-NSV-17; RPT-NSV-12 is used in CO-NSV-706",
+       "Should",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-09",
+       "Design coverage: every mandatory ID of 3.6 covered by a passed script; optional IDs listed",
+       "Section 3.6",
+       "DOC-NSV-03 Coverage",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-10",
+       "Candidate risks of 6.1 each accepted or rejected; conditions in 6.2 have owner and due date",
+       "Section 6",
+       "GNG-NSV-02",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-11",
+       "Configuration tested is the baseline for production: no change after sign-off without retest (configuration freeze)",
+       "CP-A / CP-B ID in 2.1",
+       "CO-NSV-010; CO-NSV-115; GNG-NSV-10",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-12",
+       "Evidence filed (Appendix A) and all mandatory signatures in section 7",
+       "Appendix A; section 7",
+       "GNG-NSV-03",
+       "Must",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "5.3 Link to the cutover go / no-go"
+    },
+    {
+     "t": "p",
+     "text": "The UAT sign-off feeds these criteria of the Cutover Plan (DOC-NSV-13, sheet Go-No-Go criteria). The sign-off must be complete before CP2 at T-1w. We propose to sign before the configuration freeze at T-14 (CO-NSV-010), so the production build (CO-NSV-101 to -115) uses the accepted configuration [propose]."
+    },
+    {
+     "t": "box",
+     "kind": "warn",
+     "landscape": true,
+     "title": "Accept with conditions and the go / no-go",
+     "lines": [
+      "A condition in 6.2 with due date 'before CP2' must be closed before GNG-NSV-03 is set to met.",
+      "A condition with due date 'before go-live' is checked at CP4 (CO-NSV-501).",
+      "A condition with due date 'hypercare' is moved to the hypercare log and checked at hypercare exit (DOC-NSV-14)."
+     ]
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Go / no-go",
+      "Checkpoint",
+      "Criterion (cutover plan)",
+      "UAT input"
+     ],
+     "widths": [
+      1.0,
+      1.2,
+      3.8,
+      3.5
+     ],
+     "rows": [
+      [
+       "GNG-NSV-02",
+       "CP1 (T-4w)",
+       "Open decisions for the production build and the cutover closed (CO-NSV-003)",
+       "UAT-EN-07; UAT-EX-10; risks UAT-R-01 to -12"
+      ],
+      [
+       "GNG-NSV-03",
+       "CP2 (T-1w)",
+       "UAT of BPD-10 signed; no open P1 / P2 for New Services",
+       "This document: sections 3, 4 and 7"
+      ],
+      [
+       "GNG-NSV-05",
+       "CP2 (T-1w)",
+       "New Services users trained",
+       "UAT-EN-08 (testers); UAT feedback to training"
+      ],
+      [
+       "GNG-NSV-06",
+       "CP2 (T-1w)",
+       "Users and roles in production tested per role (CO-NSV-011)",
+       "UAT-EX-05 (TS-NSV-34 in UAT)"
+      ],
+      [
+       "GNG-NSV-07",
+       "CP2 (T-1w)",
+       "Payment processor and OS-P02 ready for miscellaneous CAs (CO-NSV-012)",
+       "UAT-EX-06"
+      ],
+      [
+       "GNG-NSV-08",
+       "CP2 (T-1w)",
+       "Cityworks switch plan agreed (CO-NSV-013)",
+       "UAT-EX-07"
+      ],
+      [
+       "GNG-NSV-10",
+       "CP2 (T-1w)",
+       "Configuration in production checked four-eyes; CP-B published in the source (CO-NSV-115)",
+       "UAT-EX-11: CP-A / CP-B ID of the tested build"
+      ],
+      [
+       "GNG-NSV-16",
+       "CP4 (Sun 16:00)",
+       "Smoke tests CO-NSV-405 to -411 passed",
+       "Smoke steps reuse parts of TS-NSV-01, -03, -04, -08, -14, -16 and -34 [propose]"
+      ],
+      [
+       "GNG-NSV-17",
+       "CP4 (Sun 16:00)",
+       "Cityworks switch without duplicate WO; D5 test message",
+       "TS-NSV-18 result; UAT-R-03 if D5 is not live"
+      ],
+      [
+       "GNG-NSV-18",
+       "CP4 (Sun 16:00)",
+       "Eight autoflow rules active; CP-B published in production; rules fired in the smoke test (CO-NSV-125, -406, -412)",
+       "UAT-EN-03; TS-NSV-35"
+      ],
+      [
+       "GNG-NSV-19",
+       "CP4 (Sun 16:00)",
+       "AP-NSV-01 approved in production; Automatic Approval Off on all five processes (CO-NSV-407)",
+       "TS-NSV-04, -26, -27"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "6. Accepted risks and conditions",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "6.1 lists known limits from the design and the Test Scripts open points that may still be open at sign-off. They are candidates only. At sign-off each one is accepted (with its fallback), rejected (it must be fixed before go-live) or closed (the item was decided and tested). Add new risks with the next UAT-R number."
+    },
+    {
+     "t": "h2",
+     "text": "6.1 Candidate risks"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "ID",
+      "Risk or limit at go-live",
+      "Source",
+      "Fallback in production",
+      "Owner (role)",
+      "Decision (Accept / Reject / Closed)"
+     ],
+     "widths": [
+      0.8,
+      3.0,
+      1.4,
+      2.5,
+      0.8,
+      1.0
+     ],
+     "rows": [
+      [
+       "UAT-R-01",
+       "Scheduled autoflow rules not available or not built: day-14, day-21 and day-30 reminders are by work list only; TS-NSV-37 Not run",
+       "OD-NSV-05; OD-NSV-28; SG p.193-194 (On create / On update only); SG2026 p.731",
+       "Saved searches 'payment due', 'fee expiring', 'fee expired'; reminder templates sent by hand (E1, E2)",
+       "R-NSV-05",
+       ""
+      ],
+      [
+       "UAT-R-02",
+       "SC-I10 and SC-I11 not built: stage 'Paid' set by the technician from CA Financials; closure by D5 or S4-NSV-03",
+       "OD-NSV-17",
+       "Daily CA Financials check (SG p.157); S4-NSV-03 daily report (E11)",
+       "R-NSV-01",
+       ""
+      ],
+      [
+       "UAT-R-03",
+       "D5 not live at go-live: no Cityworks WO number or closure written to the case",
+       "OD-NSV-17; GNG-NSV-17",
+       "Technician enters the WO number at step 16; closure by S4-NSV-03 and stage by hand (RB-NSV-06)",
+       "R-NSV-01",
+       ""
+      ],
+      [
+       "UAT-R-04",
+       "Approval thresholds tested with the test value 1,000.00; production value not yet decided",
+       "OD-NSV-02",
+       "Set the decided value in CO-NSV-108; retest TS-NSV-04, -05 in pre-production",
+       "R-NSV-05",
+       ""
+      ],
+      [
+       "UAT-R-05",
+       "Fee schedule amounts, demo fee and flow test fee tested with test values",
+       "OD-NSV-24",
+       "Library fee sheets checked against the ordinance before CO-NSV-107",
+       "R-NSV-05",
+       ""
+      ],
+      [
+       "UAT-R-06",
+       "Status codes differ between the UAT tenant (Y1-Y3 or Z1-Z3) and production",
+       "OD-NSV-01",
+       "Mapping checked in the CO-NSV-115 four-eyes check",
+       "R-NSV-11",
+       ""
+      ],
+      [
+       "UAT-R-07",
+       "Step 13 precondition (stage Paid or AP-NSV-02 approved) not available in the tenant release",
+       "DOC-NSV-03 open point 4; DOC-NSV-01 1.2 #8",
+       "Procedure plus control view 'Released without Paid' (RPT-NSV-08, E8)",
+       "R-NSV-05",
+       ""
+      ],
+      [
+       "UAT-R-08",
+       "Autoflow rules do not fire on API updates (D5, SC-I10, SC-I11)",
+       "OD-NSV-08",
+       "Technician sends the template by hand; Rule Logs daily (E12)",
+       "R-NSV-11",
+       ""
+      ],
+      [
+       "UAT-R-09",
+       "MiPortal intake G15 not live (SOW change open): TS-NSV-02, -30 Not run",
+       "G15; DOC-NSV-03 open point 18",
+       "Requests by e-mail and phone only",
+       "R-NSV-05",
+       ""
+      ],
+      [
+       "UAT-R-10",
+       "Manual Posting from SCv2 not allowed for Z_NEW_SERVICE: fee posted in S/4",
+       "OD-NSV-14",
+       "FPE1 tile in the S/4 launchpad role [confirm]",
+       "R-NSV-04",
+       ""
+      ],
+      [
+       "UAT-R-11",
+       "No Fiori equivalent for IW38 / IW32 / IE02 / ES56: classic transactions through launchpad tiles",
+       "OD-NSV-22",
+       "Classic tiles in Z_NSV_S4_ADMIN_TECH [propose]",
+       "R-NSV-01",
+       ""
+      ],
+      [
+       "UAT-R-12",
+       "KPI dashboard tool and licence open: RPT-NSV-17 Not run",
+       "DOC-NSV-03 open point 26",
+       "Monthly export of RPT-NSV-01 and S4-NSV-03 to a spreadsheet [propose]",
+       "R-NSV-05",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6.2 Conditions of acceptance"
+    },
+    {
+     "t": "p",
+     "text": "One row per condition. Due date is 'before CP2', 'before go-live' or 'hypercare' (see box in 5.3). Link each condition to a defect (DEF-NSV), a risk (UAT-R) or a criterion (UAT-EN / UAT-EX)."
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "ID",
+      "Condition",
+      "Linked to",
+      "Owner (role)",
+      "Due",
+      "Closed on",
+      "Evidence"
+     ],
+     "widths": [
+      0.8,
+      3.2,
+      1.2,
+      1.2,
+      1.0,
+      0.8,
+      1.3
+     ],
+     "rows": [
+      [
+       "UAT-C-01",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-02",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-03",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-04",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-05",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-06",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-07",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "UAT-C-08",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "7. Sign-off",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Each signatory confirms that the scripts in their area were run or witnessed, that the results in sections 2 to 4 are correct, and that the risks and conditions in section 6 are known. Tick one decision. 'Accept with conditions' needs at least one UAT-C ID. 'Reject' needs a reason in 7.2."
+    },
+    {
+     "t": "h2",
+     "text": "7.1 Signatures"
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Role",
+      "Signs for",
+      "Mandatory",
+      "Name",
+      "Decision",
+      "Conditions (UAT-C)",
+      "Date",
+      "Signature"
+     ],
+     "widths": [
+      1.9,
+      2.0,
+      0.7,
+      1.0,
+      1.5,
+      0.8,
+      0.6,
+      1.0
+     ],
+     "size": 7.5,
+     "rows": [
+      [
+       "New Services Supervisor / Approver (R-NSV-05) - business owner",
+       "Whole New Services process A-I; approvals AP-NSV-01 to -05; risks in 6.1",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "New Services Administrative Technician (R-NSV-01) - key user",
+       "Intake, triage, fee, payment gate, release, move-in (TS-NSV-01 to -13, -20, -21)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "New Services Engineering Specialist (R-NSV-02) - key user",
+       "Research, tap data, SDF and SPDE (TS-NSV-01, -05, -11, -12, -15, -20)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Accounting (FI-CA) Specialist (R-NSV-04)",
+       "Fee postings, payment lot, refund, approval step 2 (TS-NSV-05, -08, -10, -21, -26)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Customer Service Agent (R-NSV-03) - lead",
+       "ZMOV sub-case, move-out, cheques (TS-NSV-12, -13, -40)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Field / Distribution Operations (R-NSV-06)",
+       "Cityworks work orders, closure, field differences (TS-NSV-01, -11, -12, -13, -36)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Metering & AMI (R-NSV-07)",
+       "Meter programming notice (TS-NSV-01, -13)",
+       "No [propose]",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Strategic Governance Senior Engineer (R-NSV-08)",
+       "Flow test e-mail (TS-NSV-14)",
+       "No [propose]",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Billing back office (R-NSV-09)",
+       "First-bill checks, BPEM (TS-NSV-01, -19)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "SCv2 administrator (R-NSV-11)",
+       "Configuration baseline, autoflow and approval set-up (UAT-EX-11)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Integration support (R-NSV-12)",
+       "Interfaces IF-NSV-01 to -16 and monitoring (RPT-NSV-19)",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Test lead (project role) [propose]",
+       "Counts, defects and evidence are complete and true",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ],
+      [
+       "S/4 programme representative (project role) [propose]",
+       "S4-NSV-01 to -04, #27, #18 results as tested",
+       "Yes",
+       "",
+       "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Requestors (R-NSV-10) and technical users (R-NSV-13, -14) do not sign. Customer Service signs for the ZMOV part only. Metering & AMI and Strategic Governance sign if their scripts ran in UAT [propose]."
+    },
+    {
+     "t": "h2",
+     "text": "7.2 Overall decision"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "**Accepted**: every mandatory signatory ticked Accept, and all 'Must' exit criteria in 5.2 are met.",
+      "**Accepted with conditions**: no mandatory signatory ticked Reject, at least one ticked Accept with conditions, and every condition has an owner and a due date in 6.2.",
+      "**Rejected**: at least one mandatory signatory ticked Reject, or a 'Must' exit criterion is not met. Fix, retest and sign again (new version of this document)."
+     ]
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Entry"
+     ],
+     "widths": [
+      2.4,
+      4.6
+     ],
+     "rows": [
+      [
+       "Overall UAT decision",
+       "[ ] Accepted   [ ] Accepted with conditions   [ ] Rejected"
+      ],
+      [
+       "Conditions open (UAT-C IDs)",
+       ""
+      ],
+      [
+       "Reason if rejected",
+       ""
+      ],
+      [
+       "Recorded by (Test lead) - date",
+       ""
+      ],
+      [
+       "Confirmed by (New Services Supervisor, R-NSV-05) - date",
+       ""
+      ],
+      [
+       "Handed to the New Services cutover lead for GNG-NSV-03 - date",
+       ""
+      ],
+      [
+       "Filed at (document store reference)",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix A. Evidence checklist",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Evidence",
+      "Provided by (role)",
+      "Filed at / done"
+     ],
+     "widths": [
+      4.0,
+      1.7,
+      1.3
+     ],
+     "rows": [
+      [
+       "DOC-NSV-03 workbook with Actual result, Pass/Fail, tester role and date for every step",
+       "Test lead",
+       ""
+      ],
+      [
+       "Defect log export (all DEF-NSV rows with final status)",
+       "Test lead",
+       ""
+      ],
+      [
+       "Rule Logs export for each UAT run day (Rule Logs show the last two weeks; Log All Rules switches back after 5 minutes, so switch it on before each run, SG p.199)",
+       "SCv2 administrator (R-NSV-11)",
+       ""
+      ],
+      [
+       "Message Monitoring and Integration Suite monitor screenshots for IF-NSV-01 to -16",
+       "Integration support (R-NSV-12)",
+       ""
+      ],
+      [
+       "Approval timeline of each AP-NSV test case (request, approve, reject, return)",
+       "New Services Supervisor (R-NSV-05)",
+       ""
+      ],
+      [
+       "Test e-mails received in the test mailboxes for each 'NSV - ...' template used",
+       "Administrative Technician (R-NSV-01)",
+       ""
+      ],
+      [
+       "FI-CA evidence: fee document, payment lot, clearing, reversal and refund for the test CAs (999...) in F2429",
+       "Accounting (R-NSV-04)",
+       ""
+      ],
+      [
+       "S/4 evidence: NSI order status, #27 WO with case ID, #18 installation, S4-NSV-03 output",
+       "S/4 programme representative",
+       ""
+      ],
+      [
+       "Move-in and first-bill checks (F3133, F3134) and BPEM case (F7256) for TS-NSV-01, -19",
+       "Billing back office (R-NSV-09)",
+       ""
+      ],
+      [
+       "Screenshots SS-NSV of DOC-NSV-01 Appendix C taken during UAT, where the script names them",
+       "Test lead",
+       ""
+      ],
+      [
+       "Signed copy of this document",
+       "Test lead",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Appendix B. Daily UAT status log",
+   "level": 1,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "One row per UAT day. Counts are cumulative from the DOC-NSV-03 Index sheet."
+    },
+    {
+     "t": "table",
+     "landscape": true,
+     "headers": [
+      "Date",
+      "Scripts run today",
+      "Passed (cum.)",
+      "Failed (cum.)",
+      "Blocked (cum.)",
+      "New defects (IDs)",
+      "Defects closed (IDs)",
+      "Blocking items",
+      "Next day plan"
+     ],
+     "widths": [
+      0.8,
+      1.4,
+      0.7,
+      0.7,
+      0.7,
+      1.2,
+      1.2,
+      1.4,
+      1.4
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

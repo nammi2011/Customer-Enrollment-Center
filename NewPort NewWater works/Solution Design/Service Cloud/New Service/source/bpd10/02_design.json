@@ -1,0 +1,1732 @@
+{
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "Business Process Design"
+  },
+  {
+   "t": "h2",
+   "text": "Manage New Service and Development Requests"
+  },
+  {
+   "t": "p",
+   "text": "New Services receives requests from developers, builders, owners, engineers and the localities. It charges the fees before work starts, has the S/4 NSI order released only after payment, and follows the case until the crew reports the installation and the End Customer is moved in. Customer Service starts billing with the move-in or closes the account for a demolition. The to-be flow of the End-to-End Solution Design (steps T01-T30) is the common pattern; each variant changes only what is listed in its step table."
+  },
+  {
+   "t": "h3",
+   "text": "10.2 New service and development request - end to end"
+  },
+  {
+   "t": "p",
+   "text": "A requestor asks for a new tap, meter set, adjustment, demolition disconnect, flow test or sprinkler service. The e-mail channel, an agent or G15 (MiPortal) creates a ZNSV case; autoflow acknowledges it and tells the team (T01, T21). New Services triages the case, links or creates the applicant with the duplicate check and DQM, and the Engineering Specialist researches the site (T02, T03). A fee deviation goes to approval AP-NSV-01 first (T22). The fee sheet from the Library is sent and signed (T04, T05); a determination sets 'Fee valid until', 'Payment due' and 'Fee reminder date'. New Services creates the miscellaneous contract account (MSH-NSV-01), posts the fee (S4-NSV-01 or Manual Posting) and sends one 'NSV - Payment link' (T06-T08). Work lists watch the 14, 21 and 30-day limits (T23). The payment posts through OS-P02 or at the cash desk; the technician sets stage Paid and autoflow tells the team that the order can be released (T09-T11, T24). The S/4 order is released only at stage Paid or with AP-NSV-02 (T25, T12); #27 creates the Cityworks work order, D5 returns its number and autoflow sends the next-steps e-mail (T13, T14, T26). Closure comes back to S/4 through #18 and to the case through D5, SC-I11 or the S4-NSV-03 report (T15-T17, T27). Autoflow tells New Services and Metering & AMI (T18, T28). The case ends with the move-in and first-bill check (T19, T29), or a completion / certification e-mail, and the weekly reconciliation (T20, T30). Fit to standard: Fit - configuration (SCv2) + S/4 standard + process change; existing development D1; D5 recommended (Track 3, needs agreement); optional proposals SC-I10 and SC-I11; G15 for MiPortal intake."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.1 New Service Installation (NSI)"
+  },
+  {
+   "t": "p",
+   "text": "Full new service for an undeveloped lot: tap, service line, yoke, box and meter (catalog category MF_NSV_NSI; request purposes INFO, IRR, REL, REPL). Technical master data, installations, fee lines and the NSI order are created in S/4 in one run of the New Service function (S4-NSV-01, opened by MSH-NSV-02). The function runs before the payment request, so the fee is an open item when the requestor pays [to confirm that the function posts the fee, OD-NSV-10]. The order is created unreleased with the case id [to confirm], is released after payment at the gated step 13 and goes to Cityworks through #27. Fit to standard: Fit - configuration (SCv2) + S/4 back office; development - (D5 recommended; SC-I10, SC-I11 optional proposals)."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.2 System Development Fee (SDF) - meter set on an existing tap"
+  },
+  {
+   "t": "p",
+   "text": "The lot already has a service line. Only the yoke, box and meter are needed (MF_NSV_SDF; up to 5 lots per fee sheet). The SDF is posted per tap with Manual Posting before the payment link, the tap classification is updated in S/4, and a meter-set NSI order is created unreleased and released at the gated step 13 after payment. Fit to standard: Fit - configuration (SCv2 Manual Posting) + S/4 standard; S4-NSV-02 or the S4-NSV-01 SDF variant [confirm, O17]."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.3 Service adjustment (service moved less than 5 feet)"
+  },
+  {
+   "t": "p",
+   "text": "A customer asks to move an existing service less than 5 feet (MF_NSV_ADJ). The fee is set by service size and posted with Manual Posting before the payment link. The adjustment order carries the case id and is released at the gated step 13. A ZMOV sub-case closes the account only if needed [confirm 10.10]. A move of more than 5 feet is a relocation and follows 10.2.1 with purpose REL. Fit to standard: Fit - configuration (SCv2 Manual Posting) + S/4 order + process change."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.4 Demo disconnect - water service disconnection before demolition"
+  },
+  {
+   "t": "p",
+   "text": "A requestor asks NNWW to sever the water service before a building is demolished (MF_NSV_DEMO, created by the demolition mailbox). The account at the premise must be closed first (ZMOV sub-case with D1, or MiPortal stop service SC-I06) and the demo fee paid (150.00 [confirm, OD-NSV-24]). The sever request to Distribution Administration is the payment gate for DEMO. Distribution severs the service and the requestor gets a certification e-mail. A sever before the account is closed needs AP-NSV-05 [propose]. Fit to standard: Workaround / process change with configuration; one rule entry in existing D1."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.5 Hydrant field (flow) test charge"
+  },
+  {
+   "t": "p",
+   "text": "A requestor asks the Strategic Governance Senior Engineer for a hydrant flow test. The engineer asks New Services to charge the requestor (MF_NSV_FLOWTEST). New Services posts the fee, sends the payment link and confirms payment; autoflow AF-NSV-06 tells the engineer, who then performs the test. Fit to standard: Fit - configuration."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.6 Updating tap information (lot and address)"
+  },
+  {
+   "t": "p",
+   "text": "Taps in subdivisions are first set up against lot numbers. When addresses are assigned, New Services updates the connection object and the tap size in S/4. This is back-office S/4 work with no own case: the To-Do step 14 'Tap data complete' or a note on the open ZNSV case records it, and SCv2 shows the replicated premise. Fit to standard: Fit - S/4 standard (SAP Fiori launchpad tiles and Enterprise Search)."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.7 Releasing taps"
+  },
+  {
+   "t": "p",
+   "text": "When address and tap size are verified, New Services releases the tap orders in S/4 from a saved order-list variant. The standard S/4 order list and release replace the CRM Service Order Dashboard. An order is released only when its case is Paid (step 13); a bulk release skips orders of unpaid cases. Fit to standard: Fit - S/4 standard (SAP Fiori launchpad tiles) [confirm Fiori app, OD-NSV-22]."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.8 NSI work order closure, NSI report and move-in"
+  },
+  {
+   "t": "p",
+   "text": "Distribution closes the NSI work order in Cityworks. S/4 receives the installation through #18 and the order is technically completed. D5 (recommended) or SC-I11 [propose] sets the case to 'Installed - ready for move-in'; without them, New Services finds the closed order in the S4-NSV-03 close-date report and sets the stage. Autoflow AF-NSV-04 notifies New Services (move-in due) and Metering & AMI (meter programming). New Services moves in the End Customer with the standard move-in wizard, with no turn-on order, checks the first bill with SAP Fiori apps F3133 and F3134 and completes the case; AF-NSV-05 sends 'NSV - Service active'. Fit to standard: Utilities add-on standard + S/4 report + existing development D1; D5 recommended (Track 3, needs agreement); SC-I11 optional; G13 contingent (sewer / solid-waste installations in the wizard)."
+  },
+  {
+   "t": "h3",
+   "text": "10.2.9 2-inch sprinkler with detector check (SPDE)"
+  },
+  {
+   "t": "p",
+   "text": "A fire-sprinkler service with a 2-inch detector check (MF_NSV_SPDE). The SOP shows only the BP / contract account and the 'Create New Service' run, which creates the TMD and the sprinkler work order. Intake, fee, payment and the payment gate follow the NSI pattern [to confirm, 10.11]. Cross-Connection Control is informed of the new detector check [confirm 10.20]. The move-in follows 10.2.8. Fit to standard: Fit - configuration (SCv2) + S/4 back office."
+  },
+  {
+   "t": "h2",
+   "text": "Case, order and fee design"
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Item",
+    "Design"
+   ],
+   "rows": [
+    [
+     "Case type",
+     "ZNSV 'New service' [propose], copied from the active INQY case type (SG p.131, p.137). Status schema ZF (tenant id YF). Number range cxmcase. Party schema ZP with only Account mandatory. Catalog NNWW_MF (tenant UC_MF), L1 MF_NSV. Case Hierarchy On (ZMOV sub-case) [propose]. Business Documents, Task Management, Complaint Item and Business Information Extraction Off. Self-Service No (MiPortal uses G15). Moves from BPD-06 to BPD-10."
+    ],
+    [
+     "Case categories (MF_NSV)",
+     "MF_NSV_NSI (A, H), MF_NSV_SDF (B, H), MF_NSV_ADJ (C), MF_NSV_DEMO (D), MF_NSV_FLOWTEST (E), MF_NSV_SPDE (I, H), MF_NSV_OTH (catch-all). MF_NSV_HYDRANT stays out of scope (BPD-06 order code ZHY, 10.18). F and G are steps of the open A / B / I case; H is phase Move-in. Optional MF_NSV_TAP for bulk tap work only if OD-NSV-03 says yes, before UC_MF is activated (activation is one-way, SG p.145). VAL-NSV-03 warns on a category outside MF_NSV [propose]."
+    ],
+    [
+     "Request purpose (code list)",
+     "INFO information only, IRR irrigation meter, REL relocation, ADJ adjustment, REPL replacement - replaces the R-drive file-name suffix. INFO cases create no business partner."
+    ],
+    [
+     "Jurisdiction (code list)",
+     "Jurisdiction of the service address - replaces the R-drive year / jurisdiction folder; needed on the fee sheet and the NSI order."
+    ],
+    [
+     "New service stage (code list)",
+     "RCV Received, RES Researching, FSN Fee sent, FAC Fee accepted, AWP Awaiting payment, PAD Paid, CON In construction, INS Installed - ready for move-in, WCP Work completed, DON Moved in / Certified / Completed, CAN Cancelled. One spelling with a plain hyphen [propose]. Autoflow conditions use the codes. People or integration flows set the stage; DET-NSV-02 sets RCV on create [propose]."
+    ],
+    [
+     "Status",
+     "Schema ZF: 01 Open, 02 In Process, 04 Customer Action (replaces Z7 of v0.3), Pending Approval (design Z3), Z1 Pending Back Office, Z2 Field Order Created, Z5 Field Work Completed, Z8 Cancelled, 05 Completed, 06 Closed. In the shared test tenant Y1 / Y2 / Y3 replace Z1 / Z2 / Z3 [propose] [confirm free, OD-NSV-01]."
+    ],
+    [
+     "Phases and steps",
+     "Intake (steps 1-4), Fee (5-8), Payment (9-12), Construction (13-16), Move-in (17-21). Mandatory steps 1, 4, 6, 11, 20. Step 13 'Release NSI order / send sever request' is the payment gate: precondition stage PAD or AP-NSV-02 approved, not mandatory, so INFO and unpaid cancelled cases can still complete [propose] [confirm precondition in tenant]. Approval steps 5 and 12 are optional; step 21 is an Autoflow step (AF-NSV-05). No Feedback step in version 1."
+    ],
+    [
+     "Parties",
+     "Account = applicant / payer. End Customer (future account holder) as party Z05 'New Service Customer' if OP-02 is confirmed, else extension field 'End Customer BP' (OD-NSV-18). Z04 Contractor / Plumber. Internal contact for the Strategic Governance engineer."
+    ],
+    [
+     "Approvals",
+     "Exceptions only: AP-NSV-01 fee deviation (two steps, Accounting above a threshold), AP-NSV-02 release before full payment, AP-NSV-03 refund or fee reversal, AP-NSV-04 fee validity exception, AP-NSV-05 demo exception [propose]. Driven by the code list 'Approval reason' and the amount 'Deviation amount'. Automatic Approval Off. Thresholds open (OD-NSV-02)."
+    ],
+    [
+     "Extension fields",
+     "Existing: jurisdiction, contract account, premise, installation, S/4 order number, S/4 order status, meter / device number. New (20): stage, request purpose, meter size requested, tap number, device location, lot / subdivision, fee sheet date, fee valid until, payment due, fee reminder date, fee amount, FI-CA fee document, approval reason, deviation amount, Cityworks work order, installation date, move-in date, site plan required, easement required, date certification sent (plus End Customer BP if Z05 is dropped)."
+    ],
+    [
+     "Validations and determinations",
+     "VAL-NSV-01 no stage Fee sent with a deviation not approved; VAL-NSV-02 no completion of NSI / SDF / SPDE without a move-in date; VAL-NSV-03 category warning; DET-NSV-01 dates from the fee sheet date (+14, +21, +30 days); DET-NSV-02 stage RCV on create (SG p.55-58) [propose]."
+    ],
+    [
+     "E-mail channels",
+     "New Services mailbox -> ZNSV; demolition mailbox -> ZNSV (default category MF_NSV_DEMO only if the tenant offers a default category, OD-NSV-04). Both route to team Engineering / New Service. Unknown senders get the channel default account (SG p.87). Replies from Distribution Administration and the Strategic Governance engineer thread into the case."
+    ],
+    [
+     "MiPortal intake",
+     "Contractor / developer request with documents in MiPortal -> G15 -> ZNSV case in the Engineering / New Service team. MiPortal reads the case status through G15. Which stages are shown to the portal user [to confirm]. Contractor persona in MiPortal [to confirm with Avertra]. Go-live scope [to confirm with NNWW]."
+    ],
+    [
+     "E-mail templates and Library",
+     "18 templates 'NSV - ...' on object Case (16 Response, 1 Approval Template, 1 Approval Response Template; SG p.88-89); listed below. Library folder 'New Services' with the Field Installation Request 06-2023, NSI fee sheet 07-01-2024, SDF fee sheet 05-2023, demo application 11-15-2024 and the NNWW Guidelines for New Service Installation (SG p.289-292). Case extension fields as placeholders [confirm, OD-NSV-09]."
+    ],
+    [
+     "Sub-case",
+     "ZNSV -> ZMOV sub-case to the Customer Service queue for a demolition or adjustment move-out (BPD-02 4.2). Completion rule: the parent is not completed while ZMOV is open [confirm option]."
+    ],
+    [
+     "Fee sheet",
+     "Stays a PDF filled from the NNWW fee schedule (NSI template 07-01-2024, SDF template 05-2023 with up to 5 lots). Attached to the case. Accepted by the requestor's signature. Valid 30 days; payment within 14 days. No SCv2 service quote (MSQ1 stays Phase 2)."
+    ],
+    [
+     "Contract account",
+     "Stand-alone FI-CA contract account, category Miscellaneous, created once per applicant with the CAA1 mashup MSH-NSV-01 and reused for later requests [confirm 10.13, OD-NSV-11]."
+    ],
+    [
+     "Fee posting",
+     "NSI and SPDE: by S4-NSV-01 in the New Service run [confirm Q01, OD-NSV-10]. SDF, ADJ, DEMO, FLOWTEST: Utilities add-on Manual Posting for role Z_NEW_SERVICE, restricted to the New Services main / sub-transactions, exempt from BPD-04 limits; needs the Contract Account Financials section in the Z_NEW_SERVICE page layout (PL_SPECIALIST hides it); fallback FPE1 tile [confirm 10.05, OD-NSV-14]. Always before the payment link [propose]."
+    ],
+    [
+     "SCv2 service order types",
+     "None for new services. ZNC 'New connection (chargeable)' is removed from the BPD-06 order catalogue; the build sheet step 'Create chargeable service order' is removed [propose]. ZHY hydrant meter stays a BPD-06 order code used from a MF_NSV_HYDRANT case."
+    ],
+    [
+     "S/4 order (NSI order)",
+     "Current NNWW NSI PM order type [confirm id]; created unreleased by S4-NSV-01 (SDF: S4-NSV-02 or S4-NSV-01 variant) with the ZNSV case id in a header field (R1, IN-06); released only at stage PAD or with AP-NSV-02; #27 sends it to Cityworks; #18 posts the installation and technically completes it. Details below."
+    ],
+    [
+     "S/4 technical master data",
+     "S4-NSV-01 creates connection object, premise, WATR / SEWR / SOLW installations, device location, the tap as standard IS-U connection (PM equipment category A 'Connection') and the fee lines. Tap classification holds project / individual agreement number (yyI####), SDC paid date, amount and status (IE02)."
+    ],
+    [
+     "Cityworks link",
+     "S/4 -> Cityworks NSI work order (#27, scheduled pick-up of released orders, run frequency OD-NSV-20); Cityworks -> S/4 NSI detail update (#18); New Service (#22) and GIS NSI updates (#29) no change [confirm]; work-order number and closure -> case through D5 (recommended; Track 3, needs agreement)."
+    ],
+    [
+     "SAP Fiori launchpad (Z_NSV_S4_ADMIN_TECH, Z_NSV_S4_ENGINEER [propose])",
+     "S4-NSV-01 New Service function, IW38 / IW32 / IW33 order list, release and display, IE02 / IE03, ES56, data environment, S4-NSV-03 close-date report, Enterprise Search, FPE1 (only if chosen). SAP Build Work Zone only if licensed (10.23). Replaces the CRM Tech Master Data, Service Order and Finance dashboards."
+    ],
+    [
+     "SCv2 role",
+     "Z_NEW_SERVICE (R-NSV-01, R-NSV-02): ZNSV cases, customer create, CAA1 mashup, CA Financials read, restricted Manual Posting [confirm 10.05], move-in wizard, templates, Library folder; page layout from PL_SPECIALIST with the CA Financials section shown. Z_NSV_SUPERVISOR, Z_NSV_ACCOUNTING and Z_NSV_FIELD_READ [propose]. No payment posting for New Services."
+    ],
+    [
+     "Service level",
+     "SL-NSV 'New service intake' [propose; id for the SL owner]: Due Date for Initial Review [1 business day] and Due Date for Response [2 business days] (SG p.128-130). Replaces SL-STD / SL-FLD for ZNSV (closes OP-CT-09). Build-phase times are KPIs, not SLA targets."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Roles and systems"
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Role (R-NSV id)",
+    "Responsibility in the to-be process and systems"
+   ],
+   "rows": [
+    [
+     "Requestor (R-NSV-10)",
+     "Applicant (owner, developer, builder, engineer). Submits the request; signs the fee sheet; pays; asks for the coordination meeting. E-mail, MiPortal (G15), payment processor page (MP-D05)."
+    ],
+    [
+     "End Customer",
+     "Future account holder (party Z05 if OP-02). Is moved in; gets 'NSV - Service active'. No system access."
+    ],
+    [
+     "Administrative Technician (R-NSV-01)",
+     "Triage, fee sheet, contract account, New Service function, fee posting, payment check, order release, move-in, closure. SCv2 role Z_NEW_SERVICE; S/4 launchpad role Z_NSV_S4_ADMIN_TECH [propose]."
+    ],
+    [
+     "Engineering Specialist (R-NSV-02)",
+     "Research; tap, device location, site plan and easement fields; fee proposal for adjustments; tap updates. Z_NEW_SERVICE; Z_NSV_S4_ENGINEER [propose]; GIS."
+    ],
+    [
+     "New Services Supervisor (R-NSV-05)",
+     "Approves AP-NSV-01 to -05 (manager of the service unit, SG p.192); owns the BPD and the weekly control views. Z_NSV_SUPERVISOR [propose]."
+    ],
+    [
+     "WW Accounting (R-NSV-04)",
+     "Works payment lot clarification items; second approver of AP-NSV-01 above the threshold, AP-NSV-02 and AP-NSV-03; reversals and refunds. Z_NSV_ACCOUNTING [propose]; FI-CA roles [confirm ids]; F2429."
+    ],
+    [
+     "Customer Service Agent (R-NSV-03)",
+     "Posts cheques at the cash desk or in a check lot; processes the ZMOV move-out sub-case for DEMO and ADJ."
+    ],
+    [
+     "Distribution Services / Distribution Administration (R-NSV-06)",
+     "Executes and closes the Cityworks work order; creates the sever work order for DEMO; replies on the case e-mail. Cityworks; read of ZNSV (Z_NSV_FIELD_READ) [propose]."
+    ],
+    [
+     "Metering & AMI (R-NSV-07)",
+     "Programs the new meter; confirms on the case (step 17); removes the AMI endpoint at demolition. SCv2 notification; AMI head-end; F2185, F2786 if mapped [confirm]."
+    ],
+    [
+     "Strategic Governance Senior Engineer (R-NSV-08)",
+     "Receives flow test requests; does the test after payment (AF-NSV-06 e-mail)."
+    ],
+    [
+     "Billing back office (R-NSV-09)",
+     "First-bill checks and BPEM move-in / billing exceptions. SAP_BR_BILLING_SPECIALIST_ISU, SAP_BR_OPERATIONS_SPEC_ISU (FU p.2, p.25)."
+    ],
+    [
+     "SCv2 administrator (R-NSV-11) and Integration support (R-NSV-12)",
+     "Case type, autoflow, approvals, Library; monitoring of #27, #18, D5, G15, OS-P02, SC-I10 / SC-I11, Message and Event Monitoring (SG p.299-300)."
+    ],
+    [
+     "Systems",
+     "SCv2 with Utilities add-on (case, channels, templates, Library, approvals, autoflow, CA mashup, Financials, Manual Posting, move-in wizard); SAP S/4HANA Utilities 2025 (IS-U, FI-CA, PM); SAP Fiori launchpad; SAP Integration Suite (D5, SC-I10, SC-I11, G15); SAP DQM (G10); Cityworks; payment processor (MP-D05, OS-P02); Avertra MiPortal (G15); GIS (#29)."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Stage, status and phase map"
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "Stage code",
+    "Stage value and who sets it",
+    "Status (schema ZF) and phase",
+    "Autoflow / alert"
+   ],
+   "rows": [
+    [
+     "RCV",
+     "Received - DET-NSV-02 on create [propose]",
+     "01 Open; Intake",
+     "AF-NSV-01, AF-NSV-09 (on create); AL-NSV-01, -02"
+    ],
+    [
+     "RES",
+     "Researching - technician at triage (T02)",
+     "02 In Process; Intake",
+     "-"
+    ],
+    [
+     "(approval)",
+     "Approval open - technician sets the status when the request is sent (T22, T25)",
+     "Pending Approval (design Z3, tenant Y3); Fee or Payment",
+     "Approval notification and 'NSV - Approval request' (AL-NSV-04)"
+    ],
+    [
+     "FSN",
+     "Fee sent - technician after 'NSV - Fee sheet' (T04)",
+     "04 Customer Action; Fee",
+     "DET-NSV-01 sets the dates; AL-NSV-03"
+    ],
+    [
+     "FAC",
+     "Fee accepted - technician on the signed reply (T05)",
+     "02 In Process; Fee",
+     "-"
+    ],
+    [
+     "AWP",
+     "Awaiting payment - technician after 'NSV - Payment link' (T08)",
+     "04 Customer Action; Payment",
+     "T23 work lists AL-NSV-06 to -08"
+    ],
+    [
+     "PAD",
+     "Paid - technician from CA Financials (T11); SC-I10 if agreed",
+     "Z1 Pending Back Office (tenant Y1); Payment",
+     "AF-NSV-02 (AL-NSV-09); AF-NSV-06 for FLOWTEST (AL-NSV-12)"
+    ],
+    [
+     "CON",
+     "In construction - technician after step 13 (T12)",
+     "Z2 Field Order Created (tenant Y2); Construction",
+     "AF-NSV-03 for NSI, SDF, SPDE (AL-NSV-11)"
+    ],
+    [
+     "INS",
+     "Installed - ready for move-in - D5, SC-I11 [propose] or technician from S4-NSV-03 (T17)",
+     "Z5 Field Work Completed; Move-in",
+     "AF-NSV-04 (AL-NSV-14, -15)"
+    ],
+    [
+     "WCP",
+     "Work completed - D5 (if the WO carries the case id) or technician (ADJ, DEMO)",
+     "Z5 Field Work Completed; Construction",
+     "Completion e-mail by hand"
+    ],
+    [
+     "DON",
+     "Moved in / Certified / Completed - technician (T19, T20)",
+     "05 Completed; Move-in",
+     "AF-NSV-05 through Autoflow step 21 (AL-NSV-16)"
+    ],
+    [
+     "CAN",
+     "Cancelled - technician (E2, E17)",
+     "Z8 Cancelled; any phase",
+     "AF-NSV-07 (AL-NSV-17)"
+    ]
+   ],
+   "widths": [
+    0.9,
+    2.6,
+    1.9,
+    1.6
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Status codes in the shared test tenant: Z1 = Completed, Z2 / Z3 / Z6 / Z7 = Feedback Collection and Z4 = escalation belong to other users; Z5 (ours) and Z8 are free. Use Y1, Y2, Y3 there for Pending Back Office, Field Order Created and Pending Approval, keep Z1, Z2, Z3 in NNWW's own tenants and keep a tenant-to-target map [propose] [confirm, OD-NSV-01]. Allowed lifecycle / assignment pairs follow SG p.126. Neither an approval nor an autoflow sets a status in SG 2023 (SG p.195); the technician sets Pending Approval and the next status by hand [propose] (OD-NSV-06)."
+  },
+  {
+   "t": "h3",
+   "text": "Case flow: phases and steps"
+  },
+  {
+   "t": "table",
+   "proto": "flow",
+   "header": [
+    "Step",
+    "Phase, step and step type",
+    "Mandatory / precondition",
+    "Who; to-be step"
+   ],
+   "rows": [
+    [
+     "1",
+     "Intake - Capture request details (purpose, jurisdiction, address or lot, meter size, End Customer). Input [confirm]",
+     "Yes",
+     "Technician; T01-T02"
+    ],
+    [
+     "2",
+     "Intake - Link applicant and premise (duplicate check, DQM). To-Do",
+     "No",
+     "Technician; T02 (not for INFO)"
+    ],
+    [
+     "3",
+     "Intake - Assign research. Assignment [confirm]; fallback Case Routing to Employee (SG p.133)",
+     "No; purpose not INFO",
+     "Technician; T03"
+    ],
+    [
+     "4",
+     "Intake - Research done; tap, device location, site plan, easement recorded. To-Do",
+     "Yes",
+     "Engineering Specialist; T03"
+    ],
+    [
+     "5",
+     "Fee - Request fee deviation approval. Approval (needs AP-NSV-01 active)",
+     "No; Approval reason = Fee deviation",
+     "Technician, approvers; T22"
+    ],
+    [
+     "6",
+     "Fee - Send fee sheet; stage Fee sent. To-Do",
+     "Yes; VAL-NSV-01",
+     "Technician; T04"
+    ],
+    [
+     "7",
+     "Fee - Signed fee sheet received; stage Fee accepted. To-Do",
+     "No",
+     "Technician; T05"
+    ],
+    [
+     "8",
+     "Fee - Create miscellaneous contract account (MSH-NSV-01). Mashup [confirm], else To-Do with the mashup tab",
+     "No; stage FAC",
+     "Technician; T06"
+    ],
+    [
+     "9",
+     "Payment - Post fee and record premise, order, tap and FI-CA numbers. To-Do (Action [confirm])",
+     "No; contract account filled",
+     "Technician; T07"
+    ],
+    [
+     "10",
+     "Payment - Send 'NSV - Payment link'; stage Awaiting payment. To-Do",
+     "No; FI-CA fee document filled",
+     "Technician; T08"
+    ],
+    [
+     "11",
+     "Payment - Confirm payment; stage Paid. To-Do",
+     "Yes",
+     "Technician (SC-I10 if agreed); T11"
+    ],
+    [
+     "12",
+     "Payment - Request release override. Approval (needs AP-NSV-02 active)",
+     "No; Approval reason = Release override",
+     "Technician, approvers; T25"
+    ],
+    [
+     "13",
+     "Construction - Release NSI order (NSI, SDF, ADJ, SPDE) or send sever request (DEMO): payment gate. To-Do",
+     "No; stage PAD or AP-NSV-02 approved [confirm]",
+     "Technician; T12"
+    ],
+    [
+     "14",
+     "Construction - Tap data complete (SOP F). To-Do",
+     "No",
+     "Technician; 10.2.6"
+    ],
+    [
+     "15",
+     "Construction - Forward coordination meeting request. To-Do",
+     "No",
+     "Technician; T26"
+    ],
+    [
+     "16",
+     "Construction - Cityworks work order number on the case. To-Do",
+     "No",
+     "D5 or technician; T13"
+    ],
+    [
+     "17",
+     "Move-in - Meter programmed. To-Do",
+     "No; stage INS",
+     "Metering & AMI; T28"
+    ],
+    [
+     "18",
+     "Move-in - Move-in for the End Customer. To-Do (Action [confirm]); VAL-NSV-02 for NSI, SDF, SPDE",
+     "No; stage INS",
+     "Technician; T19"
+    ],
+    [
+     "19",
+     "Move-in - First-bill check (F3133, F3134). To-Do",
+     "No; move-in done",
+     "Technician, Billing; T29"
+    ],
+    [
+     "20",
+     "Move-in - Add resolution details, classify and complete. To-Do",
+     "Yes",
+     "Technician; T20"
+    ],
+    [
+     "21",
+     "Move-in - Case complete notification. Autoflow (AF-NSV-05 must be active, else activation fails)",
+     "No; step 20 done",
+     "System; T20"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Mandatory steps apply to every category, so only steps 1, 4, 6, 11 and 20 are mandatory. A mandatory step whose precondition is not met blocks the phase, so step 13 is gated but not mandatory [propose]; the weekly view 'Released without Paid' (AL-NSV-25, E8) backs the gate. Whether open mandatory steps block status Completed for INFO and FLOWTEST cases is [confirm in tenant]; if they do, the technician marks steps 4, 6 and 11 done with the note 'N/A - information only'. Whether an Approval step can be non-mandatory is [confirm, OD-NSV-07]; if not, AP-NSV-01 and -02 run only at case level by their conditions (SG p.132, p.190). Step types other than To-do, Autoflow and Approval and step preconditions are not in SG 2023 and are [confirm in tenant]."
+  },
+  {
+   "t": "h3",
+   "text": "Autoflow rules"
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Rule",
+    "Trigger, conditions, action and reference"
+   ],
+   "rows": [
+    [
+     "AF-NSV-01",
+     "Trigger and conditions: On create; case type ZNSV AND Account not equal to the channel default account [propose] [confirm operator]\nAction, template and recipient: Send Email 'NSV - Acknowledgement' to the account (SG p.196). Unknown sender: technician sends it by hand at T02\nTo-be step / alert: T21; AL-NSV-02"
+    ],
+    [
+     "AF-NSV-02",
+     "Trigger and conditions: On update; ZNSV AND stage Updated to PAD (Previous Value not PAD) AND category not MF_NSV_FLOWTEST\nAction, template and recipient: Send Info Notification 'Paid - release the order / send the sever request' to the New Services role (Role based, SG p.198) [confirm role list]\nTo-be step / alert: T24; AL-NSV-09"
+    ],
+    [
+     "AF-NSV-03",
+     "Trigger and conditions: On update; ZNSV AND stage Updated to CON AND category in MF_NSV_NSI, MF_NSV_SDF, MF_NSV_SPDE\nAction, template and recipient: Send Email 'NSV - Payment received / next steps' with the NSI guidelines as standard attachment, to the account\nTo-be step / alert: T14; AL-NSV-11"
+    ],
+    [
+     "AF-NSV-04",
+     "Trigger and conditions: On update; ZNSV AND stage Updated to INS\nAction, template and recipient: Send Info Notification 'Move-in due' to the New Services role; Send Email 'NSV - Meter programming' to the meter group contact [confirm contact, OD-NSV-19]\nTo-be step / alert: T18; AL-NSV-14, -15"
+    ],
+    [
+     "AF-NSV-05",
+     "Trigger and conditions: Explicit Trigger from Autoflow step 21 [confirm timing]; only if not offered: On update, status Updated to 05 (never both); category NSI, SDF, SPDE\nAction, template and recipient: Send Email 'NSV - Service active' to the account and the End Customer contact [confirm Z05 as recipient]. ADJ text sent by hand [propose]\nTo-be step / alert: T20; AL-NSV-16"
+    ],
+    [
+     "AF-NSV-06",
+     "Trigger and conditions: On update; ZNSV AND category MF_NSV_FLOWTEST AND stage Updated to PAD\nAction, template and recipient: Send Email 'NSV - Flow test fee paid' to the engineer contact, or Send Info Notification to the engineer as employee [confirm]\nTo-be step / alert: 10.2.5 unit 60; AL-NSV-12"
+    ],
+    [
+     "AF-NSV-07",
+     "Trigger and conditions: On update; ZNSV AND status Updated to Z8 (Cancelled)\nAction, template and recipient: Send Email 'NSV - Cancellation' to the account; Send Info Notification to the New Services role\nTo-be step / alert: E2, E17; AL-NSV-17"
+    ],
+    [
+     "AF-NSV-08",
+     "Trigger and conditions: Optional scheduled rule: On 'Fee reminder date' (SG2026 p.731) [confirm release]; stage FSN or AWP\nAction, template and recipient: Send Info Notification to the New Services role; optional Send Email 'NSV - Fee validity reminder'\nTo-be step / alert: T23; AL-NSV-07; OD-NSV-05"
+    ],
+    [
+     "AF-NSV-09",
+     "Trigger and conditions: On create; case type ZNSV\nAction, template and recipient: Send Info Notification 'New service request' to the New Services role [propose] [confirm role list]\nTo-be step / alert: T21; AL-NSV-01"
+    ],
+    [
+     "AF-NSV-10",
+     "Trigger and conditions: Optional scheduled rule: On 'Payment due' (day 14) [propose] [confirm release]; stage AWP\nAction, template and recipient: Send Info Notification 'Payment due today' to the New Services role; no automatic customer e-mail\nTo-be step / alert: T23; AL-NSV-06; E1"
+    ],
+    [
+     "AF-NSV-11",
+     "Trigger and conditions: Optional scheduled rule: 1 day After 'Fee valid until' (day 30) [propose] [confirm]; stage FSN or AWP\nAction, template and recipient: Send Info Notification 'Fee expired' to the New Services role and the Supervisor [confirm recipients]\nTo-be step / alert: T23; AL-NSV-08; E2"
+    ],
+    [
+     "AF-NSV-12",
+     "Trigger and conditions: Optional scheduled rule: 4 hours Before 'Due Date for Initial Review' [propose] [confirm]; status 01\nAction, template and recipient: Send Info Notification 'Initial review due' to the New Services role\nTo-be step / alert: AL-NSV-18"
+    ],
+    [
+     "AF-NSV-13",
+     "Trigger and conditions: Optional scheduled rule: 1 hour After 'Due Date for Initial Review' [propose] [confirm]; status 01\nAction, template and recipient: Send Info Notification 'Initial review overdue' to the Supervisor\nTo-be step / alert: AL-NSV-19"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Eight rules in version 1: AF-NSV-01 to -07 and AF-NSV-09 [propose]. All actions of a rule run on the same conditions, so each template has its own rule; on-create and on-update rules run synchronously (SG p.194), so they are kept few. Actions in SG 2023 are Send Email, Send Event Notification and Send Info Notification (SG p.195-198); there is no time-based rule (SG p.193-194). The 2026-11-25 edition adds scheduled rules and an Update Field action (SG2026 p.731, p.733): AF-NSV-08 and -10 to -13 are built only if the NNWW tenant release offers them (OD-NSV-05, OD-NSV-28). 'Enable for Bulk Operations' (SG2026 p.726) is set on AF-NSV-02 and -04 so that D5, SC-I10 and SC-I11 updates fire them [confirm in tenant, OD-NSV-08]. Rule Logs keep two weeks; test every rule with 'Log All Rules' (SG p.199)."
+  },
+  {
+   "t": "h3",
+   "text": "Approvals"
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Approval",
+    "What is approved, approver and result"
+   ],
+   "rows": [
+    [
+     "AP-NSV-01",
+     "Fee deviation: credit, waiver or reduction, an amount outside the published schedule, an adjustment fee not from the schedule, a demo fee waiver for a city project. Condition: ZNSV AND Approval reason = Fee deviation; step 2 AND Deviation amount > threshold [confirm value, OD-NSV-02]\nApprover: Step 1: Manager of processor (New Services Supervisor). Step 2: WW Accounting as Direct Approver\nResult: Approved: fee sheet with the deviation. Returned: revise and request again. Rejected: scheduled sheet or close (E3). T22; step 5"
+    ],
+    [
+     "AP-NSV-02",
+     "Release before full payment (agreed payment plan, public project). ZNSV AND Approval reason = Release override\nApprover: Supervisor and WW Accounting; All Approvals Required\nResult: Approved: step 13 can be done at a stage other than Paid; reason noted. Rejected: wait for payment. T25; step 12"
+    ],
+    [
+     "AP-NSV-03",
+     "Refund or fee reversal after payment [propose]. ZNSV AND Approval reason = Refund AND Deviation amount > 0\nApprover: Supervisor and WW Accounting; All Approvals Required\nResult: Approved: FI-CA reversal and refund by BPD-05; stage CAN if the request ends; D9 only if more dual control is needed. E17"
+    ],
+    [
+     "AP-NSV-04",
+     "Exception to the 30-day fee validity (keep the old fee after expiry) [propose]. ZNSV AND Approval reason = Validity exception\nApprover: Manager of processor\nResult: Approved: new fee sheet date; DET-NSV-01 recalculates. Rejected: new fee sheet. E2"
+    ],
+    [
+     "AP-NSV-05",
+     "Demo disconnect exception: sever before the account is closed or with an open owner allocation [propose]. ZNSV AND category MF_NSV_DEMO AND Approval reason = Demo exception\nApprover: Supervisor and Customer Service supervisor [confirm, OD-NSV-26]; All Approvals Required\nResult: Approved: sever request sent; ZMOV finished after. Rejected: ZMOV first. 10.2.4 unit 80"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Approvals are on entity Case with conditions on standard or extension fields; steps can have own conditions and approvers; sequential approval is not supported; Automatic Approval is Off on all five so nothing is approved when no approver is found (E4) (SG p.190-192). Approvers get in-app notifications and can return the item; e-mails use the Approval Template 'NSV - Approval request' and the Approval Response Template 'NSV - Approval response' (SG p.89, p.191). The event type values are not listed in SG p.190 [confirm On update in tenant]. Approval processes are built before the case type, because an Approval step needs an active process."
+  },
+  {
+   "t": "h3",
+   "text": "Alerts and notifications"
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "ID",
+    "Trigger and condition",
+    "Recipient and channel",
+    "Mechanism"
+   ],
+   "rows": [
+    [
+     "AL-NSV-01",
+     "Case created (any channel); ZNSV",
+     "New Services role (R-NSV-01, -02); in-app",
+     "AF-NSV-09"
+    ],
+    [
+     "AL-NSV-02",
+     "Case created from e-mail; account is not the channel default",
+     "Requestor; e-mail",
+     "AF-NSV-01 'NSV - Acknowledgement'; unknown sender by hand"
+    ],
+    [
+     "AL-NSV-03",
+     "Fee sheet sent (stage FSN)",
+     "Requestor; e-mail (agent)",
+     "'NSV - Fee sheet' with the sheet attached"
+    ],
+    [
+     "AL-NSV-04",
+     "Approval requested (AP-NSV-01 to -05)",
+     "Supervisor; Accounting; Customer Service supervisor for AP-NSV-05; in-app and e-mail",
+     "Approval notification; 'NSV - Approval request'"
+    ],
+    [
+     "AL-NSV-05",
+     "Approval approved, rejected or returned",
+     "Processor (R-NSV-01); e-mail, in-app [confirm]",
+     "'NSV - Approval response'"
+    ],
+    [
+     "AL-NSV-06",
+     "Payment not received (day 14): stage AWP and 'Payment due' passed",
+     "Technician; requestor reminder; work list",
+     "'NSV - payment due' list; 'NSV - Payment reminder'; AF-NSV-10 optional"
+    ],
+    [
+     "AL-NSV-07",
+     "Fee validity reminder (day 21): stage FSN or AWP and 'Fee reminder date' reached",
+     "Technician; requestor; work list",
+     "'NSV - fee expiring' list; 'NSV - Fee validity reminder'; AF-NSV-08 optional"
+    ],
+    [
+     "AL-NSV-08",
+     "Fee expired (day 30): 'Fee valid until' passed and stage not PAD",
+     "Technician; Supervisor copy; work list",
+     "'NSV - fee expired' list; 'NSV - Fee expired'; AF-NSV-11 optional"
+    ],
+    [
+     "AL-NSV-09",
+     "Payment received - order can be released (stage PAD, not FLOWTEST)",
+     "New Services role; in-app",
+     "AF-NSV-02"
+    ],
+    [
+     "AL-NSV-10",
+     "Payment to post (interim until OS-P02 is live)",
+     "Accounting mailbox (R-NSV-04); e-mail (agent)",
+     "'NSV - Payment confirmation to Accounting'"
+    ],
+    [
+     "AL-NSV-11",
+     "Order released / next steps (stage CON; NSI, SDF, SPDE)",
+     "Requestor; e-mail",
+     "AF-NSV-03"
+    ],
+    [
+     "AL-NSV-12",
+     "Flow test fee paid (stage PAD; FLOWTEST)",
+     "Strategic Governance engineer; e-mail (or in-app [confirm])",
+     "AF-NSV-06"
+    ],
+    [
+     "AL-NSV-13",
+     "Sever request (step 13 on MF_NSV_DEMO)",
+     "Distribution Administration; e-mail (agent)",
+     "'NSV - Demo sever request'"
+    ],
+    [
+     "AL-NSV-14",
+     "Installation complete - move-in due (stage INS)",
+     "New Services role; in-app",
+     "AF-NSV-04 'Move-in due'"
+    ],
+    [
+     "AL-NSV-15",
+     "Meter programming (stage INS)",
+     "Metering & AMI contact; e-mail",
+     "AF-NSV-04 'NSV - Meter programming'"
+    ],
+    [
+     "AL-NSV-16",
+     "Service active (step 21; NSI, SDF, SPDE)",
+     "Requestor; End Customer; e-mail",
+     "AF-NSV-05"
+    ],
+    [
+     "AL-NSV-17",
+     "Cancelled (status Z8)",
+     "Requestor; New Services role; e-mail and in-app",
+     "AF-NSV-07"
+    ],
+    [
+     "AL-NSV-18",
+     "SLA warning: initial review due today, status 01",
+     "Technician; Supervisor; work list",
+     "'NSV - initial review due'; AF-NSV-12 optional"
+    ],
+    [
+     "AL-NSV-19",
+     "SLA breach: initial review overdue, status 01",
+     "Supervisor; work list",
+     "'NSV - initial review overdue'; AF-NSV-13 optional"
+    ],
+    [
+     "AL-NSV-20",
+     "Paid but not released: stage PAD over 2 business days",
+     "Supervisor; work list",
+     "'NSV - paid not released' (T30)"
+    ],
+    [
+     "AL-NSV-21",
+     "Installed without move-in: stage INS over 5 business days",
+     "Supervisor; work list",
+     "'NSV - installed' (T30)"
+    ],
+    [
+     "AL-NSV-22",
+     "Cityworks interface failure (#27, #18, D5)",
+     "Integration support (R-NSV-12); integration alert",
+     "Integration Suite monitoring (D5); S/4 programme monitoring (#27, #18)"
+    ],
+    [
+     "AL-NSV-23",
+     "Move-in or billing error (BPEM case)",
+     "Technician; Billing back office; S/4 work list",
+     "F7255 / F7256"
+    ],
+    [
+     "AL-NSV-24",
+     "New service in progress (open ZNSV case on the account)",
+     "Agents opening the account; account alert",
+     "G12 entry (next free id from the G12 owner) [propose] [confirm]"
+    ],
+    [
+     "AL-NSV-25",
+     "Released without Paid: step 13 done, stage not PAD, no AP-NSV-02",
+     "Supervisor; work list",
+     "Weekly T30 view (E8) [propose]"
+    ],
+    [
+     "AL-NSV-26",
+     "Deviation without approval: Deviation amount > 0, no approval",
+     "Supervisor; work list",
+     "Weekly T30 view; VAL-NSV-01 fallback [propose]"
+    ],
+    [
+     "AL-NSV-27",
+     "Move-in done - first-bill check due [propose]",
+     "Technician; Billing back office; work list",
+     "'NSV - moved in, first-bill check'; F3133 / F3134"
+    ],
+    [
+     "AL-NSV-28",
+     "Approval pending over 2 business days [propose]",
+     "Supervisor; work list",
+     "'NSV - approval pending'"
+    ],
+    [
+     "AL-NSV-29",
+     "Replication failure BP, contract account, premise [propose]",
+     "Integration support; Technician; integration alert",
+     "Message Monitoring Retry (SG p.299)"
+    ],
+    [
+     "AL-NSV-30",
+     "New Service run failure (S4-NSV-01) [propose]",
+     "Technician; S/4 programme support; on screen",
+     "Run result screen (R7); fallback R8"
+    ],
+    [
+     "AL-NSV-31",
+     "Event delivery failure (SC-I10, SC-I11, D4) [propose]",
+     "Integration support; integration alert",
+     "Integration Suite; Event Monitoring Resend (SG p.300)"
+    ],
+    [
+     "AL-NSV-32",
+     "MiPortal request failure (G15) [propose]",
+     "Integration support; Avertra; integration alert",
+     "Integration Suite monitoring"
+    ],
+    [
+     "AL-NSV-33",
+     "Payment file failure (OS-P02) [propose]",
+     "Accounting; Integration support",
+     "Payment lot status and clarification work list [confirm transaction]"
+    ],
+    [
+     "AL-NSV-34",
+     "Autoflow action failed [propose]",
+     "SCv2 administrator (R-NSV-11); Rule Logs",
+     "Rule Logs with Retry (SG p.199; SG2026 p.734-735)"
+    ]
+   ],
+   "widths": [
+    1.0,
+    2.9,
+    1.6,
+    1.5
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Service level, routing and work lists"
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Item",
+    "Design"
+   ],
+   "rows": [
+    [
+     "Service level",
+     "SL-NSV 'New service intake' [propose]; milestones Due Date for Initial Review [1 business day] and Due Date for Response [2 business days] on the NNWW working-day calendar, Eastern time (SG p.128-129) [confirm]. Lifecycle statuses drive the SLA (SG p.125); whether the clock stops in Requestor Action (04) is [confirm in tenant]."
+    ],
+    [
+     "SL rule",
+     "Row: case type ZNSV, any category, any priority -> SL-NSV (SG p.129-130). Replaces workbook Seq 16 (SL-FLD); keep Seq 13 (Immediate -> SL-URG) [confirm]. Closes OP-CT-09."
+    ],
+    [
+     "Routing",
+     "Case type ZNSV -> team Engineering / New Service (SG p.134-135). Org structure: service unit Engineering / New Service, manager = New Services Supervisor (approver 'Manager of processor')."
+    ],
+    [
+     "Work lists (saved searches)",
+     "'NSV - new', 'NSV - fee open', 'NSV - payment due', 'NSV - fee expiring', 'NSV - fee expired', 'NSV - paid not released', 'NSV - installed', 'NSV - initial review due', 'NSV - initial review overdue', 'NSV - approval pending', 'NSV - moved in, first-bill check' [propose] (SG p.20, p.137). Filters on extension fields [confirm]."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Extension fields, validations and determinations"
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "Field",
+    "Type and values",
+    "Used by",
+    "Status"
+   ],
+   "rows": [
+    [
+     "New service stage",
+     "Code list RCV ... CAN",
+     "AF-NSV-02 to -06, work lists, D5, SC-I10, SC-I11",
+     "New"
+    ],
+    [
+     "Request purpose",
+     "Code list INFO, IRR, REL, ADJ, REPL",
+     "Triage, step 3, KPIs",
+     "New"
+    ],
+    [
+     "Jurisdiction",
+     "Code list (NNWW list)",
+     "Fee sheet, order, routing",
+     "Existing"
+    ],
+    [
+     "Contract account; Premise; Installation",
+     "Text (ids)",
+     "Payment link, SC-I10, SC-I11, D5, mashups, move-in",
+     "Existing"
+    ],
+    [
+     "S/4 order number; S/4 order status",
+     "Text",
+     "D5 lookup, step 13, MSH-NSV-03",
+     "Existing"
+    ],
+    [
+     "Meter / device number",
+     "Text",
+     "Move-in check",
+     "Existing"
+    ],
+    [
+     "Meter size requested",
+     "Code list 5/8 inch ... 2 inch and larger [confirm list]",
+     "Fee, SDF, SPDE",
+     "New"
+    ],
+    [
+     "Tap number; Device location; Lot / subdivision",
+     "Text",
+     "SDF, step 14, research, order",
+     "New"
+    ],
+    [
+     "Fee sheet date",
+     "Date",
+     "DET-NSV-01",
+     "New"
+    ],
+    [
+     "Fee valid until; Payment due; Fee reminder date",
+     "Date (+30, +14, +21 days)",
+     "AL-NSV-06 to -08, AF-NSV-08, -10, -11",
+     "New"
+    ],
+    [
+     "Fee amount; FI-CA fee document",
+     "Amount USD; text",
+     "Payment link placeholder [confirm]; step 10 precondition",
+     "New"
+    ],
+    [
+     "Approval reason",
+     "Code list None, Fee deviation, Release override, Refund, Validity exception, Demo exception",
+     "AP-NSV-01 to -05, VAL-NSV-01",
+     "New"
+    ],
+    [
+     "Deviation amount",
+     "Amount USD",
+     "AP-NSV-01 step 2, AP-NSV-03, VAL-NSV-01, T30",
+     "New"
+    ],
+    [
+     "Cityworks work order; Installation date; Move-in date",
+     "Text; date; date",
+     "D5, step 16, SC-I11, VAL-NSV-02",
+     "New"
+    ],
+    [
+     "Site plan required; Easement required",
+     "Code list Yes, No",
+     "Research, release check",
+     "New"
+    ],
+    [
+     "Date certification sent",
+     "Date",
+     "DEMO",
+     "New"
+    ],
+    [
+     "End Customer BP",
+     "Text",
+     "Only if Z05 is dropped (OP-02)",
+     "New, contingent"
+    ]
+   ],
+   "widths": [
+    1.8,
+    2.0,
+    2.2,
+    1.0
+   ]
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Rule",
+    "Definition (SG p.55-58)"
+   ],
+   "rows": [
+    [
+     "VAL-NSV-01",
+     "Error: case type ZNSV AND stage FSN AND Deviation amount > 0 AND no approved approval -> block save [confirm usable field]. Fallback: weekly view AL-NSV-26 (Supervisor)."
+    ],
+    [
+     "VAL-NSV-02",
+     "Error: ZNSV AND status Completed AND category NSI, SDF or SPDE AND Move-in date empty -> block. Status Cancelled needs stage CAN."
+    ],
+    [
+     "VAL-NSV-03",
+     "Warning: ZNSV AND category not under MF_NSV."
+    ],
+    [
+     "DET-NSV-01",
+     "Post Hook: Fee sheet date filled -> Fee valid until = +30 days, Payment due = +14 days, Fee reminder date = +21 days [confirm date function]."
+    ],
+    [
+     "DET-NSV-02",
+     "Pre Hook: ZNSV AND stage empty -> stage RCV [confirm empty-value operator]."
+    ],
+    [
+     "Budget",
+     "Up to 50 fields per entity, not deletable; 5 validations and 5 determinations per entity shared by all case types. ZNSV uses 20 new fields, 3 validations and 2 determinations [confirm budget, OD-NSV-27]."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Mashups and links"
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "ID",
+    "Opens; where in SCv2; parameters",
+    "App ID / transaction",
+    "Step; screenshot"
+   ],
+   "rows": [
+    [
+     "MSH-NSV-01",
+     "Create contract account through the Utilities add-on mashup; case tab 'Contract account'; business partner of the case account",
+     "CAA1 (SAP GUI for HTML) [confirm Fiori app]",
+     "Step 8 (T06); SS-NSV-27"
+    ],
+    [
+     "MSH-NSV-02",
+     "New Service function on the S/4 Fiori launchpad; custom button 'Open New Service'; BP, contract account, case id [confirm start parameters, 10.31]",
+     "S4-NSV-01 custom tile (no SAP app ID)",
+     "Step 9 (T07); SS-NSV-37"
+    ],
+    [
+     "MSH-NSV-03",
+     "Display or release the NSI order; custom button 'Open NSI order'; S/4 order number",
+     "IW33 / IW32 [confirm Fiori app, OD-NSV-22]",
+     "Steps 13, 16 (T12, T13); SS-NSV-39"
+    ],
+    [
+     "MSH-NSV-04",
+     "Display premise and connection object; button on case and premise; premise id",
+     "ES62 Display Premise; ES57 (FU p.29-30, p.33)",
+     "Steps 2, 4 (T02, T03); SS-NSV-46"
+    ],
+    [
+     "MSH-NSV-05",
+     "Business Partner Financial Overview; optional button on the account; BP id",
+     "F2429 (FU p.36)",
+     "Step 11 (T11); SS-NSV-52"
+    ],
+    [
+     "MSH-NSV-06",
+     "GIS map; custom tab on the case; address or premise id",
+     "NNWW GIS viewer [confirm URL]",
+     "Step 4 (T03)"
+    ],
+    [
+     "MSH-NSV-07",
+     "Cityworks work order viewer; custom button; Cityworks WO number",
+     "Cityworks viewer [confirm URL]",
+     "Step 16 (T13)"
+    ]
+   ],
+   "widths": [
+    1.05,
+    3.1,
+    1.5,
+    1.35
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Only HTML mashups are used. Prerequisites: business service mashupService in the business role and the host in Content Security Policy > Frame Source (SG p.185); no sensitive data in parameters (SG p.186-187); custom buttons with an event and custom tabs hold the mashups (SG p.52-53, p.188). The S/4 service order mashup (SG p.115-121) is not used. G11 (processor hosted page) is not in the base design; no card data in SCv2."
+  },
+  {
+   "t": "h3",
+   "text": "E-mail templates and Library"
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "Template",
+    "Content / attachment",
+    "Sent by",
+    "Step / alert"
+   ],
+   "rows": [
+    [
+     "NSV - Acknowledgement",
+     "Case id, what happens next",
+     "AF-NSV-01; technician for unknown senders",
+     "T21; AL-NSV-02"
+    ],
+    [
+     "NSV - Information only",
+     "Research answer for purpose INFO",
+     "Technician",
+     "10.2 unit 20"
+    ],
+    [
+     "NSV - Fee sheet",
+     "Fee sheet attached; 30-day validity; 14-day payment",
+     "Technician",
+     "T04; AL-NSV-03"
+    ],
+    [
+     "NSV - Payment link",
+     "Processor link, contract account, amount; variants NSI, SDF, ADJ, DEMO, FLOWTEST [propose]",
+     "Technician",
+     "T08"
+    ],
+    [
+     "NSV - Payment reminder",
+     "Day 14",
+     "Technician (work list)",
+     "AL-NSV-06"
+    ],
+    [
+     "NSV - Fee validity reminder",
+     "Day 21; valid until date",
+     "Technician or AF-NSV-08",
+     "AL-NSV-07"
+    ],
+    [
+     "NSV - Fee expired",
+     "Day 30; new fee sheet or close",
+     "Technician",
+     "AL-NSV-08"
+    ],
+    [
+     "NSV - Payment confirmation to Accounting",
+     "Interim until OS-P02 is live",
+     "Technician",
+     "AL-NSV-10"
+    ],
+    [
+     "NSV - Payment received / next steps",
+     "NNWW Guidelines for New Service Installation as standard attachment; how to ask for the coordination meeting",
+     "AF-NSV-03",
+     "T14; AL-NSV-11"
+    ],
+    [
+     "NSV - Demo application",
+     "Demo application form",
+     "Technician",
+     "10.2.4 unit 20"
+    ],
+    [
+     "NSV - Demo sever request",
+     "Premise, case id, demolition date",
+     "Technician",
+     "AL-NSV-13"
+    ],
+    [
+     "NSV - Demolition certification",
+     "Certification text (D3 letter only if required)",
+     "Technician",
+     "10.2.4 unit 110"
+    ],
+    [
+     "NSV - Flow test fee paid",
+     "Case id, requestor, paid date",
+     "AF-NSV-06",
+     "AL-NSV-12"
+    ],
+    [
+     "NSV - Meter programming",
+     "Premise, device, installation date",
+     "AF-NSV-04",
+     "T18; AL-NSV-15"
+    ],
+    [
+     "NSV - Service active",
+     "Service start, account number; ADJ variant paragraph by hand",
+     "AF-NSV-05",
+     "T20; AL-NSV-16"
+    ],
+    [
+     "NSV - Cancellation",
+     "Reason, refund note if any",
+     "AF-NSV-07",
+     "AL-NSV-17"
+    ],
+    [
+     "NSV - Approval request",
+     "Approval Template; {{uiLink}}, reason, amount",
+     "AP-NSV-01 to -05",
+     "AL-NSV-04"
+    ],
+    [
+     "NSV - Approval response",
+     "Approval Response Template; decision and comment",
+     "AP-NSV-01 to -05",
+     "AL-NSV-05"
+    ]
+   ],
+   "widths": [
+    1.7,
+    2.6,
+    1.4,
+    1.3
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Library folder 'New Services' (SG p.289-297) with access restricted to the New Services role holders [confirm team-based restriction]. Attachment types [propose] (SG p.254): ZNRQ request form, ZFEE fee sheet (unsigned and signed), ZPAY payment confirmation, ZPLN site plan / permit, ZDMO demolition application. The Federal Tax ID stays only in the attached fee sheet."
+  },
+  {
+   "t": "h3",
+   "text": "NSI order (S/4 PM order) and notification details"
+  },
+  {
+   "t": "p",
+   "text": "There is no SCv2 service order in this design. SAP describes an SCv2 - S/4 service order integration with a mashup and Created / Released / Completed events (SG p.106-121), but it covers only the service order, needs a remote business partner and does not support individual customers (SG p.114). It stays the pattern for other field work (BPD-06). The NSI order is an S/4 PM order; its status comes back to the case by the technician, D5 or SC-I11."
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "Order detail",
+    "Value, source and note"
+   ],
+   "rows": [
+    [
+     "Order type",
+     "Current NNWW NSI PM order type (BPD-10) [confirm id]"
+    ],
+    [
+     "Planning plant; planner group; work centre; priority",
+     "Plant 1001 (SOP p.45-48); New Services planner group [propose] for IW38 variants and S4-NSV-03; Operations work centre (SOP p.48-49); standard priority, no urgent path for NSI [propose] [confirm ids, OD-NSV-30]"
+    ],
+    [
+     "Jurisdiction; functional location; equipment",
+     "Jurisdiction from the case; functional location = device location; equipment = tap number (SOP p.50)"
+    ],
+    [
+     "Basic start / finish",
+     "As-is: tomorrow; to-be set by the S/4 programme [confirm] (SOP p.50)"
+    ],
+    [
+     "Operations",
+     "One operation per installation type: standard text key = installation type, long text copied (SOP p.51-52). More operations (sewer, SPDE) only if Cityworks needs them; #27 maps them to Cityworks tasks [confirm]"
+    ],
+    [
+     "Components",
+     "None planned on the S/4 order: meter and parts are recorded in Cityworks (pick ticket); #18 posts the device [confirm]"
+    ],
+    [
+     "Partners; Enhancement tab; addresses",
+     "NewService Applicant (applicant BP) and NewService Customer (End Customer BP); Enhancement tab contract account, Requested By, Requested Phone; customer and installation address checked before release (SOP p.53-55)"
+    ],
+    [
+     "Case reference",
+     "ZNSV case id in a header field, passed in #27 (R1, IN-06) [confirm field]"
+    ],
+    [
+     "Settlement",
+     "Settlement rule per order type [confirm with the S/4 and FI-CO workstream]. Fees are on the miscellaneous contract account; nothing is billed from the order"
+    ],
+    [
+     "Status flow",
+     "Created (unreleased) -> Released -> Technically completed (display codes such as CRTD, REL, TECO [confirm]). Release is the #27 trigger; S/4 does not block it; release only at stage PAD or with AP-NSV-02 (step 13)"
+    ],
+    [
+     "Technical completion and closure",
+     "#18 posts device installation, installation reading and tap data and sets TECO [confirm whether #18 or the technician sets TECO]; order closed after settlement [confirm]; case stage INS by D5, SC-I11 or the technician from S4-NSV-03"
+    ]
+   ]
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "S/4 order event",
+    "Mechanism",
+    "Case field 'S/4 order status'",
+    "Case stage"
+   ],
+   "rows": [
+    [
+     "Created (unreleased)",
+     "Technician copies the number from the run result (T07, R7); no PM order business event in the SAP material held [confirm]",
+     "Created",
+     "No change (FAC / AWP)"
+    ],
+    [
+     "Released",
+     "Technician at step 13 (T12); AF-NSV-03 e-mail",
+     "Released",
+     "CON"
+    ],
+    [
+     "Cityworks WO created",
+     "D5 writes the Cityworks WO number (iFlow, case API)",
+     "Released + WO number",
+     "CON"
+    ],
+    [
+     "Technically completed",
+     "D5 closure; or SC-I11 on 'Utilities Installation - DeviceInstalled' through Event Mesh and an iFlow (EV p.7; SG p.107-110); or technician from S4-NSV-03",
+     "Completed",
+     "INS"
+    ],
+    [
+     "(Fee cleared)",
+     "Technician from CA Financials; SC-I10 [propose] if agreed",
+     "-",
+     "PAD"
+    ]
+   ],
+   "widths": [
+    1.4,
+    3.3,
+    1.2,
+    1.1
+   ]
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "Notification kind",
+    "How / where",
+    "Used",
+    "Ref"
+   ],
+   "rows": [
+    [
+     "S/4 PM (maintenance) notification",
+     "The NSI order is created directly by S4-NSV-01, without a notification; the case is already the request record. If the order type or #27 needs one, the S/4 programme creates it with the order",
+     "No [propose] [confirm, OD-NSV-21]",
+     "N03"
+    ],
+    [
+     "S/4 service notification on the premise",
+     "Premise workspace shows the latest service orders and service notifications; custom statuses need a BAdI (SG p.163-164). Current edition: Recent Service Orders card, hidden by default (SG2026 p.526)",
+     "Display only, if the NSI order is in BAdI scope [confirm]",
+     "SG p.163-164"
+    ],
+    [
+     "S/4 BPEM clarification case",
+     "Move-in and billing exceptions in F7255 / F7256",
+     "Yes (AL-NSV-23)",
+     "FU p.25-27"
+    ],
+    [
+     "SCv2 info notification",
+     "AF-NSV-02, -04, -07, -09 (and -08, -10 to -13 if built); Role based or Employee",
+     "Yes",
+     "SG p.24, p.198"
+    ],
+    [
+     "SCv2 approval notification",
+     "AP-NSV-01 to -05; return for revision; approval e-mail templates",
+     "Yes",
+     "SG p.89, p.190-191"
+    ],
+    [
+     "SCv2 event notification",
+     "Send Event Notification to a third-party system; later option for a MiPortal status push",
+     "Not in version 1 [propose]",
+     "SG p.195-197"
+    ],
+    [
+     "E-mail and account alert",
+     "18 templates; account alert AL-NSV-24 'New service in progress' through G12",
+     "Yes; G12 [propose]",
+     "SG p.88-89, p.196; G12"
+    ],
+    [
+     "Integration alerts",
+     "AL-NSV-22, -29 to -33: Integration Suite monitoring; SCv2 Message and Event Monitoring",
+     "Yes",
+     "SG p.299-300"
+    ]
+   ],
+   "widths": [
+    1.5,
+    3.2,
+    1.3,
+    1.0
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "SAP Fiori apps and S/4 transactions"
+  },
+  {
+   "t": "p",
+   "text": "App IDs and SAP_BR_ roles are given only where the SAP material held shows them (FU = SAP Help 'Fiori for SAP Utilities', S/4HANA 2025 FPS01); all others are [confirm] in the SAP Fiori Apps Reference Library. Classic transactions are opened from launchpad tiles through technical catalogs such as SAP_TC_ISU_MD_BE_APPS, SAP_TC_ISU_CS_BE_APPS and SAP_TC_ISU_DM_BE_APPS (FU p.2-3). NNWW builds its own PFCG roles from the SAP roles and catalogs; the role names Z_NSV_S4_ADMIN_TECH and Z_NSV_S4_ENGINEER are proposals (OD-NSV-29). No SAP Fiori app for PM order release, IS-U technical master data create or FI-CA manual posting is named in the SAP material held [confirm]."
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "App / transaction",
+    "NNWW role(s); to-be steps",
+    "App ID",
+    "Launchpad role / source"
+   ],
+   "rows": [
+    [
+     "Enterprise Search: premise (forward to ES62)",
+     "R-NSV-01, -02, -03; T02, T03, S/4 step F20",
+     "ESH_S_IEPREMISES",
+     "SAP_BR_METERDATA_SPEC_ISU, SAP_BR_BILLING_SPECIALIST_ISU (FU p.28-30)"
+    ],
+    [
+     "Enterprise Search: installation, device, contract",
+     "R-NSV-01, -02, -07; T16 check, T19, DEMO",
+     "ESH_S_IEINSTS, ESH_S_IEDEVICES, ESH_S_IECONTS",
+     "As above (FU p.28-36)"
+    ],
+    [
+     "Business Partner Financial Overview",
+     "R-NSV-04, -01; T11, E13, E14",
+     "F2429",
+     "[confirm] FI-CA role (FU p.36)"
+    ],
+    [
+     "Resolve Implausible Meter Readings",
+     "R-NSV-09, -07; T19 install read",
+     "F2185",
+     "SAP_BR_METERDATA_SPEC_ISU (FU p.4-6)"
+    ],
+    [
+     "Periodic Meter Reading Overview",
+     "R-NSV-07, -09; T29",
+     "F2786",
+     "SAP_BR_METERDATA_SPEC_ISU (FU p.12-13)"
+    ],
+    [
+     "Process Missing Billing Orders",
+     "R-NSV-09; R-NSV-01 read [confirm]; T29",
+     "F3133",
+     "SAP_BR_BILLING_SPECIALIST_ISU (FU p.17-18)"
+    ],
+    [
+     "Process Billing Orders (first-bill simulation)",
+     "R-NSV-09; T29",
+     "F3339",
+     "SAP_BR_BILLING_SPECIALIST_ISU (FU p.16-17)"
+    ],
+    [
+     "Display Outstanding Billing Items",
+     "R-NSV-09; R-NSV-01 read [confirm]; T29",
+     "F3134",
+     "SAP_BR_BILLING_SPECIALIST_ISU (FU p.22-23)"
+    ],
+    [
+     "Process Billing Errors; Resolve Outsorted Billing / Invoicing Documents",
+     "R-NSV-09; T29",
+     "F3358; F2186; F3253",
+     "SAP_BR_BILLING_SPECIALIST_ISU (FU p.6-9, p.18-25)"
+    ],
+    [
+     "Block / Release Blocked Utilities Contracts",
+     "R-NSV-09; T29 only if a block is used",
+     "F3131 / F2708",
+     "SAP_BR_BILLING_SPECIALIST_ISU (FU p.11-15)"
+    ],
+    [
+     "BPEM Clarification Case Overview; Manage BPEM Clarification Cases",
+     "R-NSV-09, -05, -01; E6, T19",
+     "F7255; F7256 (EMMAC3 display)",
+     "SAP_BR_OPERATIONS_SPEC_ISU (FU p.25-27)"
+    ],
+    [
+     "New Service function",
+     "R-NSV-01; T07",
+     "S4-NSV-01 custom tile (no SAP app ID)",
+     "Z_NSV_S4_ADMIN_TECH [propose]"
+    ],
+    [
+     "NSI order list, release, display; create (fallback)",
+     "R-NSV-01 (R-NSV-02, -05 display); T12, T13, S/4 steps G20-G30",
+     "IW38 / IW32 / IW33; IW31 (classic) [confirm Fiori app, OD-NSV-22]",
+     "NNWW Z role [confirm]"
+    ],
+    [
+     "Tap equipment change / display",
+     "R-NSV-02, -01; T03, S/4 steps F40, G10",
+     "IE02 / IE03 (classic) [confirm Fiori app]",
+     "NNWW Z role [confirm]"
+    ],
+    [
+     "Connection object change; display connection object, premise, installation",
+     "R-NSV-02, -01, -03; T03, T07, S/4 step F30",
+     "ES56; ES57, ES62, ES32, EALZ (classic; FU p.29-33)",
+     "SAP_TC_ISU_MD_BE_APPS in the Z role (FU p.2-3) [confirm]"
+    ],
+    [
+     "Contract account create / display",
+     "R-NSV-01, -04; T06",
+     "CAA1 / CAA3 (classic) [confirm Fiori app]",
+     "Through MSH-NSV-01; Z role [confirm]"
+    ],
+    [
+     "Account balance; payment lot and clarification",
+     "R-NSV-04; T10, T11, E13, E14",
+     "FPL9; FP05 / FPCPL (classic) [confirm]",
+     "FI-CA template role [confirm]"
+    ],
+    [
+     "Single fee posting (fallback only)",
+     "R-NSV-01; T07 fallback",
+     "FPE1 (classic) [confirm]",
+     "Z role, restricted [confirm 10.05]"
+    ],
+    [
+     "NSI close-date report",
+     "R-NSV-01, -05; T17, T30",
+     "S4-NSV-03 custom tile (no SAP app ID)",
+     "Z_NSV_S4_ADMIN_TECH [propose]"
+    ]
+   ],
+   "widths": [
+    2.0,
+    2.0,
+    1.4,
+    1.6
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Fees"
+  },
+  {
+   "t": "p",
+   "text": "Payment channel: every fee is requested with the template 'NSV - Payment link' (processor link, miscellaneous contract account number, amount due) after the fee is posted [propose, OD-NSV-25 / 10.35]. The processor is the one selected under MP-D05 (InvoiceCloud today and preferred) [to confirm with Avertra]; its postings reach FI-CA as a payment lot through OS-P02. Cheques are posted by Customer Service. If NNWW chooses another processor, the link and the convenience fee change. The fee rules do not change."
+  },
+  {
+   "t": "table",
+   "proto": "frice",
+   "header": [
+    "Fee",
+    "When charged",
+    "How posted (S/4HANA FI-CA)",
+    "Payment channel"
+   ],
+   "rows": [
+    [
+     "Meter fee (by meter size)",
+     "When the NSI fee sheet is accepted",
+     "Fee line posted by S4-NSV-01 on the miscellaneous contract account (main / sub-transaction [confirm, OD-NSV-11])",
+     "'NSV - Payment link' to the processor page, or cheque at the cash desk"
+    ],
+    [
+     "Service (tap) fee",
+     "At NSI fee-sheet acceptance",
+     "S4-NSV-01 fee line",
+     "Payment link or cheque"
+    ],
+    [
+     "System Development Fee (SDF, by meter size - e.g. 2,520.00 for 5/8-inch)",
+     "At NSI or SDF fee-sheet acceptance",
+     "NSI: S4-NSV-01 fee line. SDF only: Manual Posting per tap, transaction NSI-SDF (today charge category NC NSI-SDF Fee), tap number in the note",
+     "Payment link (variant SDF) or cheque"
+    ],
+    [
+     "Adjustment of service (less than 5 feet, by service size)",
+     "At fee-sheet acceptance",
+     "Manual Posting, adjustment transaction (replaces ZFPE1M / S4-NSV-04)",
+     "Payment link (variant ADJ) or cheque"
+    ],
+    [
+     "Relocation of service (more than 5 feet)",
+     "At fee-sheet acceptance",
+     "S4-NSV-01 fee line (purpose REL)",
+     "Payment link or cheque"
+    ],
+    [
+     "Existing line abandonment fee",
+     "With relocation or replacement",
+     "S4-NSV-01 fee line or Manual Posting",
+     "Payment link or cheque"
+    ],
+    [
+     "Permit fee (quantity and total from the fee sheet)",
+     "At fee-sheet acceptance",
+     "S4-NSV-01 fee line (quantity and total entered by hand)",
+     "Payment link or cheque"
+    ],
+    [
+     "Estimated pavement repair / VDOT pavement repair fee",
+     "At fee-sheet acceptance",
+     "S4-NSV-01 fee line; true-up after work [confirm]",
+     "Payment link or cheque"
+    ],
+    [
+     "Credit line on the NSI fee sheet / SDF credit",
+     "Only when approved (AP-NSV-01)",
+     "Credit transaction; Deviation amount on the case (BPD-04 6.5)",
+     "Reduces the open item"
+    ],
+    [
+     "Demo disconnect fee (150.00, City Code Chapter 42, as printed on the application)",
+     "After the form is complete and the account is closed",
+     "Manual Posting, demo transaction, before the link [propose]",
+     "Payment link (variant DEMO) or cheque"
+    ],
+    [
+     "Hydrant field (flow) test fee [amount to confirm, OD-NSV-24]",
+     "When the Strategic Governance engineer asks New Services to charge",
+     "Manual Posting, flow-test transaction, before the link [propose]",
+     "Payment link (variant FLOWTEST) or cheque"
+    ],
+    [
+     "Processor convenience fee (today 95 cents cheque / bank transfer; 2.95% card)",
+     "At payment",
+     "Not posted in FI-CA; kept by the processor [confirm; changes if another processor is chosen]",
+     "Processor page"
+    ],
+    [
+     "Refund or reversal after payment",
+     "Cancel after payment, overpayment, duplicate fee",
+     "FI-CA reversal after AP-NSV-03; refund by BPD-05 (processor refund through OS-P02 or cheque)",
+     "Back to the payer"
+    ],
+    [
+     "Advance fee / security deposit for the End Customer",
+     "At NSI move-in",
+     "Move-in wizard by BPD-02 / BPD-05 rules on the new consumption contract account",
+     "Regular bill and payment channels"
+    ]
+   ],
+   "widths": [
+    1.7,
+    1.5,
+    2.3,
+    1.5
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Open fee items must not be dunned or charge interest during the 14 / 30 days [confirm Q05 / 10.28, OD-NSV-12]. After 30 days without payment the open fee item is reversed; for NSI the unreleased order is cancelled and the new technical master data is cleaned with the S/4 programme [confirm 10.27, OD-NSV-16]."
+  },
+  {
+   "t": "h2",
+   "text": "Hand-offs to other BPDs"
+  },
+  {
+   "t": "table",
+   "proto": "code",
+   "header": [
+    "BPD",
+    "Hand-off"
+   ],
+   "rows": [
+    [
+     "BPD-01",
+     "Requestor and End Customer search / create with DQM address check (G10); stand-alone miscellaneous contract account through the CAA1 mashup (3.1, 3.3); BPD-01 DQM exception rule for new-construction addresses."
+    ],
+    [
+     "BPD-02",
+     "NSI move-in for the End Customer in the move-in wizard (4.1) with the D1 NSI rule; demolition and adjustment move-outs through a ZMOV sub-case (4.2) with the D1 demolition rule; G13 for sewer / solid waste; move-in date and Date Threshold (OD-NSV-23)."
+    ],
+    [
+     "BPD-03",
+     "Case framework (statuses, Pending Approval, sub-cases, service levels, approvals, party roles, autoflow) used by ZNSV; D3 letters if a formal certification or flow-test letter is needed."
+    ],
+    [
+     "BPD-04",
+     "Approval of fee credits, waivers and deviations (6.5) through AP-NSV-01; New Services fee transactions excluded from the approval limits."
+    ],
+    [
+     "BPD-05",
+     "Payment posting (processor payment lot through OS-P02, MP-D05; cash desk cheques), returned payments, refunds after cancellation (AP-NSV-03), security deposit and advance fee at move-in."
+    ],
+    [
+     "BPD-06",
+     "D5 development owner (recommended for BPD-10; Track 3, needs agreement); SCv2 service order pattern for other field work; AMI meter programming after installation and AMI endpoint removal at demolition by Metering & AMI; ZHY hydrant meter order code."
+    ],
+    [
+     "BPD-07",
+     "Cross-Connection Control follow-up for SPDE detector checks and new fire lines [to confirm, 10.20]."
+    ],
+    [
+     "BPD-08",
+     "E-mail templates, branding and correspondence history for New Services e-mails. Case e-mails come from SCv2 only; MiComm does not send New Services case notices at go-live (MP-D07, MP-D13)."
+    ],
+    [
+     "BPD-09",
+     "Phone and walk-in intake by Customer Service agents creating ZNSV cases; e-mail channel set-up; Z_NEW_SERVICE desktop layout (Financials section)."
+    ],
+    [
+     "MiPortal design",
+     "Contractor / developer intake and status through G15 (ZNSV); payment processor and OS-P02 posting (MP-D05); demolition stop service through SC-I06. See 'NNWW_SCv2_MiPortal_Impact_and_Integration_Design_v1.0'."
+    ],
+    [
+     "New Services pack",
+     "End-to-End Solution Design v1.0 (DOC-NSV-01, master of all IDs), test scripts TS-NSV (DOC-NSV-03), user manuals per R-NSV role (DOC-NSV-06 to -11), Signavio BPMN models (DOC-NSV-19) and the UAT sign-off (DOC-NSV-21)."
+    ]
+   ]
+  }
+ ]
+}

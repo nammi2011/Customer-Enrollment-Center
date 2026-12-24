@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:signavio="http://www.signavio.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_P10_2_6" targetNamespace="http://www.signavio.com/bpmn20" exporter="Nammiai NNWW model generator" exporterVersion="1.0">
+  <collaboration id="collab_P10_2_6">
+    <participant id="pool_P10_2_6" name="Newport News Waterworks – 10.2.6 Updating tap information (lot and address)" processRef="proc_P10_2_6"/>
+  </collaboration>
+  <process id="proc_P10_2_6" name="10.2.6 Updating tap information (lot and address)" isExecutable="false">
+    <documentation>SOP F. S/4 back-office work without an own case: taps set up against lot numbers get the address and size before release. Steps F10-F60 of design 6.6 and units 10-60 of 4.3.5; the open ZNSV case gets step 14 'Tap data complete'. Test NSV-E2E-15. Sources: NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0 (DOC-NSV-01) sections 4-7; BPD 10 v0.4 (DOC-NSV-02). Linear step sequence: alternatives and exceptions are in the step text and task documentation. [propose] = design proposal; [confirm] = open point.
+Fit to standard: Standard. Development / extension: -. Replaces legacy objects: CRM tap maintenance.
+SAP standard object / process: IS-U connection object change (ES56); IE02 tap; premise replication
+BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage New Service and Development Requests · Owner: Engineering (New Services)</documentation>
+    <laneSet id="ls_P10_2_6">
+      <lane id="lane_P10_2_6_0" name="Administrative Technician">
+        <flowNodeRef>P10_2_6_start</flowNodeRef>
+        <flowNodeRef>P10_2_6_t1</flowNodeRef>
+        <flowNodeRef>P10_2_6_t2</flowNodeRef>
+        <flowNodeRef>P10_2_6_t3</flowNodeRef>
+        <flowNodeRef>P10_2_6_t5</flowNodeRef>
+        <flowNodeRef>P10_2_6_t8</flowNodeRef>
+        <flowNodeRef>P10_2_6_end</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_6_1" name="SAP Service Cloud V2">
+        <flowNodeRef>P10_2_6_t7</flowNodeRef>
+      </lane>
+      <lane id="lane_P10_2_6_2" name="SAP S/4HANA Utilities">
+        <flowNodeRef>P10_2_6_t4</flowNodeRef>
+        <flowNodeRef>P10_2_6_t6</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="P10_2_6_start" name="Start"><outgoing>P10_2_6_f1</outgoing></startEvent>
+    <userTask id="P10_2_6_t1" name="10 F10 Find taps without address, lot or size before release">
+      <documentation>F10 Find taps without address, lot or size before release; System: S/4HANA; SAP object: Tap (IS-U connection); Unit 10. Work list of taps [propose] [confirm S/4 report]. Address and size exist: go to 10.2.7. No own case.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_6_f1</incoming><outgoing>P10_2_6_f2</outgoing>
+    </userTask>
+    <userTask id="P10_2_6_t2" name="20 F20 Premise search by subdivision with filter Connection Object">
+      <documentation>F20 Premise search by subdivision with filter Connection Object; System: S/4HANA Fiori (Enterprise Search); SAP object: Premise; connection object; Unit 20. ESH_S_IEPREMISES (FU p.29-30). SOP p.95-96.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_6_f2</incoming><outgoing>P10_2_6_f3</outgoing>
+    </userTask>
+    <userTask id="P10_2_6_t3" name="30 F30 Change the connection object house or lot number">
+      <documentation>F30 Change the connection object house or lot number; System: S/4HANA (ES56 tile); SAP object: Connection object; Unit 30. SOP p.97-98.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_6_f3</incoming><outgoing>P10_2_6_f4</outgoing>
+    </userTask>
+    <serviceTask id="P10_2_6_t4" name="30 F30 S/4 raises 'Utilities Connection Object - Changed'">
+      <documentation>F30 S/4 raises 'Utilities Connection Object - Changed'; System: S/4HANA; SAP object: Business event; EV p.2-3. Optional for D4 timeline.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_6_f4</incoming><outgoing>P10_2_6_f5</outgoing>
+    </serviceTask>
+    <userTask id="P10_2_6_t5" name="40 F40 Update tap size and tap classification">
+      <documentation>F40 Update tap size and tap classification; System: S/4HANA (IE02 tile); SAP object: Tap equipment; Unit 40. SDF data: agreement number yyI####, SDC paid date, amount, status.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_6_f5</incoming><outgoing>P10_2_6_f6</outgoing>
+    </userTask>
+    <serviceTask id="P10_2_6_t6" name="50 F50 Premise and connection object replicate to SCv2">
+      <documentation>F50 Premise and connection object replicate to SCv2; System: S/4HANA; SAP object: Premise replication; Unit 50. IF-NSV-03 [confirm]. Error: AL-NSV-29.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_6_f6</incoming><outgoing>P10_2_6_f7</outgoing>
+    </serviceTask>
+    <serviceTask id="P10_2_6_t7" name="60 F60 Premise shows the new address on the case">
+      <documentation>F60 Premise shows the new address on the case; System: SCv2; SAP object: Premise; Replicated data only.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E6EEF7"/></extensionElements>
+      <incoming>P10_2_6_f7</incoming><outgoing>P10_2_6_f8</outgoing>
+    </serviceTask>
+    <userTask id="P10_2_6_t8" name="60 F60 Complete To-Do step 14 'Tap data complete' or note on the open ZNSV case">
+      <documentation>F60 Complete To-Do step 14 'Tap data complete' or note on the open ZNSV case; System: SCv2; SAP object: Case step 14; Unit 60. New-construction address unknown to DQM: BPD-01 rule.</documentation>
+      <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
+      <incoming>P10_2_6_f8</incoming><outgoing>P10_2_6_f9</outgoing>
+    </userTask>
+    <endEvent id="P10_2_6_end" name="End"><incoming>P10_2_6_f9</incoming></endEvent>
+    <sequenceFlow id="P10_2_6_f1" sourceRef="P10_2_6_start" targetRef="P10_2_6_t1"/>
+    <sequenceFlow id="P10_2_6_f2" sourceRef="P10_2_6_t1" targetRef="P10_2_6_t2"/>
+    <sequenceFlow id="P10_2_6_f3" sourceRef="P10_2_6_t2" targetRef="P10_2_6_t3"/>
+    <sequenceFlow id="P10_2_6_f4" sourceRef="P10_2_6_t3" targetRef="P10_2_6_t4"/>
+    <sequenceFlow id="P10_2_6_f5" sourceRef="P10_2_6_t4" targetRef="P10_2_6_t5"/>
+    <sequenceFlow id="P10_2_6_f6" sourceRef="P10_2_6_t5" targetRef="P10_2_6_t6"/>
+    <sequenceFlow id="P10_2_6_f7" sourceRef="P10_2_6_t6" targetRef="P10_2_6_t7"/>
+    <sequenceFlow id="P10_2_6_f8" sourceRef="P10_2_6_t7" targetRef="P10_2_6_t8"/>
+    <sequenceFlow id="P10_2_6_f9" sourceRef="P10_2_6_t8" targetRef="P10_2_6_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="dia_P10_2_6" name="10.2.6 Updating tap information (lot and address)">
+    <bpmndi:BPMNPlane id="plane_P10_2_6" bpmnElement="collab_P10_2_6">
+      <bpmndi:BPMNShape id="pool_P10_2_6_di" bpmnElement="pool_P10_2_6" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="360"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_6_0_di" bpmnElement="lane_P10_2_6_0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_6_1_di" bpmnElement="lane_P10_2_6_1" isHorizontal="true"><dc:Bounds x="30" y="120" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_P10_2_6_2_di" bpmnElement="lane_P10_2_6_2" isHorizontal="true"><dc:Bounds x="30" y="240" width="1570" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_start_di" bpmnElement="P10_2_6_start"><dc:Bounds x="105" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t1_di" bpmnElement="P10_2_6_t1"><dc:Bounds x="190" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t2_di" bpmnElement="P10_2_6_t2"><dc:Bounds x="355" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t3_di" bpmnElement="P10_2_6_t3"><dc:Bounds x="520" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t4_di" bpmnElement="P10_2_6_t4"><dc:Bounds x="685" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t5_di" bpmnElement="P10_2_6_t5"><dc:Bounds x="850" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t6_di" bpmnElement="P10_2_6_t6"><dc:Bounds x="1015" y="265" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t7_di" bpmnElement="P10_2_6_t7"><dc:Bounds x="1180" y="145" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_t8_di" bpmnElement="P10_2_6_t8"><dc:Bounds x="1345" y="25" width="120" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_2_6_end_di" bpmnElement="P10_2_6_end"><dc:Bounds x="1520" y="42" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="P10_2_6_f1_di" bpmnElement="P10_2_6_f1"><di:waypoint x="141" y="60"/><di:waypoint x="190" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f2_di" bpmnElement="P10_2_6_f2"><di:waypoint x="310" y="60"/><di:waypoint x="355" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f3_di" bpmnElement="P10_2_6_f3"><di:waypoint x="475" y="60"/><di:waypoint x="520" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f4_di" bpmnElement="P10_2_6_f4"><di:waypoint x="640" y="60"/><di:waypoint x="662" y="60"/><di:waypoint x="662" y="300"/><di:waypoint x="685" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f5_di" bpmnElement="P10_2_6_f5"><di:waypoint x="805" y="300"/><di:waypoint x="828" y="300"/><di:waypoint x="828" y="60"/><di:waypoint x="850" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f6_di" bpmnElement="P10_2_6_f6"><di:waypoint x="970" y="60"/><di:waypoint x="992" y="60"/><di:waypoint x="992" y="300"/><di:waypoint x="1015" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f7_di" bpmnElement="P10_2_6_f7"><di:waypoint x="1135" y="300"/><di:waypoint x="1158" y="300"/><di:waypoint x="1158" y="180"/><di:waypoint x="1180" y="180"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f8_di" bpmnElement="P10_2_6_f8"><di:waypoint x="1300" y="180"/><di:waypoint x="1322" y="180"/><di:waypoint x="1322" y="60"/><di:waypoint x="1345" y="60"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="P10_2_6_f9_di" bpmnElement="P10_2_6_f9"><di:waypoint x="1465" y="60"/><di:waypoint x="1520" y="60"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
