@@ -1,8 +1,8 @@
 {
  "title": "SCv2 New Services - Demo Script",
- "subtitle": "From builder e-mail to customer move-in | Utility Client | tenant my1000733",
+ "subtitle": "From builder e-mail to customer move-in | Utility Client | Act 1 in tenant my1003362, Acts 2-6 in tenant my1000733",
  "doc_id": "UC-SCV2-NSV-DEMO-01",
- "version": "1.0",
+ "version": "1.1",
  "date": "24 December 2026",
  "audience": "Internal (HCLTech)",
  "history": [
@@ -11,6 +11,12 @@
    "24 December 2026",
    "SCv2 project team",
    "First version"
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "SCv2 project team",
+   "Act 1 uses the automatic e-mail path: the builder e-mail creates the New service case through the e-mail channel New Services in tenant my1003362 (tested, case 278). Acts 2-6 continue in my1000733 on a prepared case. Prep, agenda, real vs simulated, Q&A, reset and appendices updated; screenshots E03, E05, E07, E08 added."
   ]
  ],
  "blocks": [
@@ -28,7 +34,7 @@
   },
   {
    "t": "p",
-   "text": "We show one New service case (Case Type ZNSV) moving through 5 phases and 20 steps. We show the guided case flow, the stage field, the checks (validations), the approval, the in-app notices (autoflows) and the TMD Dashboard mashup. S/4HANA work is shown as talk track only."
+   "text": "We show one New service request (Case Type ZNSV): created by e-mail in my1003362, then carried on a prepared case in my1000733 through 5 phases and 20 steps. We show the guided case flow, the stage field, the checks (validations), the approval, the in-app notices (autoflows) and the TMD Dashboard mashup. S/4HANA work is shown as talk track only."
   },
   {
    "t": "h2",
@@ -54,14 +60,14 @@
     [
      "0-2",
      "Opening",
-     "Goal, story, roles. Say the P1 result (go or no-go). Tenant my1000733 home page.",
+     "Goal, story, roles. Say the P1 result (go or no-go). Tenant my1003362 open in window 1.",
      "-"
     ],
     [
      "2-8",
      "Act 1 Builder e-mail arrives",
-     "Builder e-mail becomes a New service case (ZNSV). Processor and team set. Notice 'New service request'.",
-     "Case saved by minute 6"
+     "Builder e-mail creates a New service case (ZNSV) by itself in my1003362. E-mail on the case timeline. Then switch to my1000733.",
+     "Case found by minute 5; switched by minute 8"
     ],
     [
      "8-14",
@@ -109,7 +115,7 @@
   },
   {
    "t": "p",
-   "text": "Rule: if you are more than 2 minutes behind a checkpoint, open the next prepared case (3.3). VAL-NSV-03 (Act 1) and step 12 (Act 4) are skipped by default."
+   "text": "Rule: if you are more than 2 minutes behind a checkpoint, open the next prepared case (3.3). Step 12 (Act 4) is skipped by default; VAL-NSV-03 is backup only (screenshots U09, U10)."
   },
   {
    "t": "h2",
@@ -126,7 +132,7 @@
     [
      "Administrative Technician (New Services team)",
      "Presenter",
-     "Owns the case. Creates it from the builder e-mail, sends the fee sheet, tracks payment, closes the case."
+     "Owns the case that the builder e-mail creates. Sends the fee sheet, tracks payment, closes the case."
     ],
     [
      "Engineering Specialist",
@@ -166,8 +172,8 @@
    "title": "Opening line (say this)",
    "lines": [
     "Today we follow one new water service from the first builder e-mail to the day the customer moves in.",
-    "Everything you see in Service Cloud is configured in tenant my1000733.",
-    "On screen, 'Test Account' is used as the builder, TEST Builder Homes LLC.",
+    "Act 1 runs in tenant my1003362, where the New Services e-mail channel is built. From Act 2 on we continue in tenant my1000733, where the full New Services build is.",
+    "In my1003362 the e-mail case gets the demo account Alpha Center. In my1000733, 'Test Account' is used as the builder, TEST Builder Homes LLC.",
     "Where S/4HANA does the work, I will say so and record the result on the case.",
     "If P1 was no-go: say now that Acts 3-6 run from screenshots (Plan B, section 6)."
    ]
@@ -182,15 +188,15 @@
   },
   {
    "t": "p",
-   "text": "The builder sends this e-mail to the New Services mailbox. All names, addresses and numbers are fictitious."
+   "text": "The presenter sends this e-mail live, from their own mailbox, to the address of the e-mail channel New Services in tenant my1003362. All names, addresses and numbers are fictitious."
   },
   {
    "t": "box",
    "kind": "tip",
    "title": "Builder e-mail (fictitious)",
    "lines": [
-    "From: TEST Contact, TEST Builder Homes LLC <builder@example.com>",
-    "To: New Services mailbox (demo)",
+    "From: the presenter's own mailbox (acting as TEST Contact, TEST Builder Homes LLC)",
+    "To: the New Services channel address (the test mailbox alias set on the channel); Bcc: inbound_my1003362@mail.de.crm.cloud.sap",
     "Subject: New water service request - Lot 12 TEST Subdivision, 200 Sample Road",
     "Hello New Services team,",
     "We are building a new single-family home at 200 Sample Road (Lot 12 TEST Subdivision).",
@@ -206,7 +212,7 @@
   },
   {
    "t": "p",
-   "text": "D = the demo day. The tenant has no add-days function, so the presenter types all dates by hand."
+   "text": "D = the demo day. The tenant has no add-days function, so the presenter types all dates by hand. Values are for the cases in my1000733; the e-mail case in my1003362 takes the e-mail subject and Account Alpha Center."
   },
   {
    "t": "table",
@@ -253,7 +259,7 @@
     ],
     [
      "Deviation amount",
-     "250.00 USD on the main case only (used to show VAL-NSV-01 and AP-NSV-01). Empty on the prepared cases.",
+     "250.00 USD on the main case only (TEST NSV DEMO Act 2, entered live in Act 3; used to show VAL-NSV-01 and AP-NSV-01). Empty on the jump cases Act 3 to Act 6.",
      "New Service section"
     ],
     [
@@ -382,8 +388,8 @@
     ],
     [
      "P2",
-     "E-mail opening (decided): Option B. Prepare the builder e-mail (section 2) in your own mailbox or as a slide. In the demo the technician creates the New service case by hand from it. Never use colleague e-mail channels.",
-     "There is no New Services e-mail channel in the tenant. A dedicated channel with Case Type ZNSV is a later improvement, not part of this demo.",
+     "E-mail opening (decided): automatic path in tenant my1003362. D-1: check System Settings > Emails > Channels > New Services is ACTIVE (Case Type New service, Default Party Alpha Center). Send one dry-run e-mail and check that a case appears within 2 minutes; rename the dry-run case TEST NSV DEMO DRY. Also rename case 278 to TEST NSV DEMO 278, so that the live search finds only the new case. Never change the other users' channels in that shared tenant.",
+     "The channel exists only in my1003362 (tested 24 Dec 2026, case 278). my1000733 has no New Services channel, so Act 1 is shown in my1003362 and Acts 2-6 continue in my1000733.",
      "[ ]"
     ],
     [
@@ -406,8 +412,8 @@
     ],
     [
      "P6",
-     "Prepare the builder e-mail as a saved message in the presenter's own mailbox, or as one slide. Prepare a .txt copy to paste, and a paste list with the subject, the four fee dates and all demo numbers.",
-     "Needed for Act 1 option B. Typing from a list saves time in Act 3.",
+     "Prepare the builder e-mail (section 2.1) as a draft in the presenter's own mailbox: To = the channel address, Bcc = inbound_my1003362@mail.de.crm.cloud.sap, subject and body as in 2.1. Also prepare one slide with the e-mail text (fallback if mail is blocked), a .txt copy and a paste list with the subject, the four fee dates and all demo numbers.",
+     "Needed for Act 1 (the Bcc is what delivers the e-mail to the tenant). Typing from a list saves time in Act 3.",
      "[ ]"
     ],
     [
@@ -443,13 +449,14 @@
   {
    "t": "bullets",
    "items": [
-    "Sign in to https://my1000733.us1.test.crm.cloud.sap/ yourself. Do not share or type passwords on screen.",
-    "Window 1 = presenter (normal browser profile). Window 2 = approver, already signed in by the approver in a separate browser profile or InPrivate window. Best: the approver approves from their own laptop while you explain, then you refresh. Never sign in live.",
+    "Sign in yourself to both tenants: window 1 = https://my1003362.de1.demo.crm.cloud.sap/ (Act 1), window 2 = https://my1000733.us1.test.crm.cloud.sap/ (Acts 2-6). Do not share or type passwords on screen.",
+    "Approver window: already signed in to my1000733 by the approver in a separate browser profile or InPrivate window. Best: the approver approves from their own laptop while you explain, then you refresh. Never sign in live.",
+    "Open the prepared e-mail draft (P6) in your mailbox, ready to send. In my1003362, open Global Search ready to search for the subject.",
     "Close mail, chat and other tabs with private data.",
     "Set the browser page scale to 100-110% (Ctrl + and Ctrl -) so the case flow and fields are readable.",
-    "Open all prepared cases in separate tabs. Check each opens with the New Service and TMD Dashboard sections. If not, use Plan B (section 6).",
+    "Open all prepared cases in separate tabs in window 2 (my1000733). Check each opens with the New Service and TMD Dashboard sections. If not, use Plan B (section 6).",
     "Do not open, change or deactivate colleague objects (their channels, layouts, autoflows).",
-    "Clear old notifications so the new ones stand out.",
+    "Clear old notifications in my1000733, but keep the 'New service request' notice of TEST NSV DEMO Act 2 (Act 1 row 7).",
     "Mashups point to a placeholder S/4HANA host. They show an SAP sign-in page. Never type credentials into it.",
     "Check the second user (approver) is online and has the approval inbox open."
    ]
@@ -460,7 +467,7 @@
   },
   {
    "t": "p",
-   "text": "Prepared cases: Deviation amount empty and Approval reason empty, so step 5 is skipped and no approval is needed. Processor = presenter and Responsible team = demo team on all cases. Creating and staging them sends test notices to the team. AF-NSV-08 sets the stage to CAN 1 day after Fee valid until, so use D+30 (or leave the date empty) on prepared cases."
+   "text": "Jump cases (Act 3 to Act 6): Deviation amount and Approval reason empty, so step 5 is skipped and no approval is needed. Processor = presenter and Responsible team = demo team on all prepared cases in my1000733 (the e-mail case in my1003362 keeps the shared tenant's demo assignment). Creating and staging them sends test notices to the team. AF-NSV-08 sets the stage to CAN 1 day after Fee valid until, so use D+30 (or leave the date empty) on prepared cases."
   },
   {
    "t": "table",
@@ -471,13 +478,13 @@
    ],
    "rows": [
     [
-     "TEST NSV DEMO Act 1 (fresh)",
-     "Not created. Created live.",
-     "Main path"
+     "TEST NSV DEMO Act 1 (e-mail)",
+     "Not created. Created live by the builder e-mail in my1003362.",
+     "Main path (Act 1)"
     ],
     [
-     "TEST NSV DEMO Act 2",
-     "Created. Category MF_NSV / MF_NSV_NSI. Processor and team set. Stage RCV. Step 1 done.",
+     "TEST NSV DEMO Act 2 (my1000733)",
+     "Created. Category MF_NSV / MF_NSV_NSI. Processor and team set. Stage RCV. Step 1 open (not done).",
      "Jump to Act 2"
     ],
     [
@@ -538,15 +545,16 @@
   },
   {
    "t": "h2",
-   "text": "4.1 Act 1 - Builder e-mail arrives and becomes a New service case (minutes 2-8)"
+   "text": "4.1 Act 1 - Builder e-mail arrives and becomes a New service case (minutes 2-8, tenant my1003362)"
   },
   {
    "t": "box",
    "kind": "tip",
    "title": "How the case starts in this demo",
    "lines": [
-    "The builder e-mail is shown, and the technician creates the New service case by hand from it (Option B).",
-    "An e-mail channel that creates ZNSV cases by itself is a later improvement. Mention it only as the target."
+    "The builder e-mail creates the New service case by itself: e-mail channel New Services, Case Type ZNSV, in tenant my1003362.",
+    "Notices (autoflows) are not active in my1003362. Show the AF-NSV-09 notice from my1000733 after the switch (row 7).",
+    "Manual path (create the case by hand from the e-mail) is the fallback."
    ]
   },
   {
@@ -560,51 +568,45 @@
    "rows": [
     [
      "1",
-     "Show the builder e-mail in your own mailbox or on the prepared slide.",
-     "A builder asks for a new water service for a new home. This is how most new service work starts.",
-     "E-mail from TEST Builder Homes LLC, subject 'New water service request - Lot 12 ...'"
+     "Mailbox: open the prepared draft (P6) and select Send.",
+     "A builder asks for a new water service for a new home. The e-mail goes to the New Services mailbox. Nobody has to copy anything.",
+     "E-mail sent. Subject New water service request - Lot 12 TEST Subdivision, 200 Sample Road."
     ],
     [
      "2",
-     "Cases > New. Case Type = ZNSV New service. Account = Test Account (10000001). Subject = TEST NSV DEMO New water service - 200 Sample Road (fictitious).",
-     "Today we have no New Services channel, so the technician creates the case. Test Account is used as the builder. One screen, about 30 seconds.",
-     "New case form with Case Type ZNSV."
-    ],
-    [
-     "2a",
-     "Processor = <presenter user>. Responsible team = <demo team from 2.2>.",
-     "The processor owns the case. The approval goes to the processor's manager, and the notices go to the responsible team.",
-     "Processor and Responsible team filled."
+     "my1003362: Global Search, type 'New water service request', Enter. Refresh after 30-60 seconds if needed.",
+     "The e-mail channel has a case type. Every e-mail to this mailbox becomes a New service case.",
+     "The new case (highest ID, created a minute ago): subject from the e-mail, Account Alpha Center, Contact Lou Daly, status Open."
     ],
     [
      "3",
-     "Categories: catalog UC_MF Metering & Field, level 1 MF_NSV, level 2 MF_NSV_NSI.",
-     "The category tells the system this is a new service installation. Validations use it later.",
-     "Category filled."
+     "Open the case. Show the header and the Case Flow.",
+     "It is a New service case and it opens on the guided flow: Intake, step 1 Capture request details.",
+     "Case Type New service; Case Flow Intake, step 1 of 4 'Capture request details', with its help text."
     ],
     [
      "4",
-     "Skipped by default. Only if time: first save without the category to show VAL-NSV-03, then add it.",
-     "If someone forgets the category, the system warns them.",
-     "Warning 'New service cases should use a MF_NSV category. Please check the category.' (the case still saves). Not yet tested with an empty category - check in the dry run; else show U09/U10. [untested]"
+     "Timeline: expand Email received.",
+     "The full builder e-mail is kept on the case: sender, subject and body. Nobody searches a shared mailbox.",
+     "Timeline: Case created and Email received with the full e-mail."
     ],
     [
      "5",
-     "Paste the e-mail text into the description (option B). Attach the site plan if you have a fictitious file. Save.",
-     "The whole request now sits on one case. Nobody needs to search a shared mailbox.",
-     "Case saved with a case ID. Case flow shows 5 phases: Intake, Fee, Payment, Construction, Move-in."
+     "Point to Account and Category in the left panel. Do not edit.",
+     "Unknown senders get the channel default account; known senders are normally matched to their account by e-mail address (not tested here). The channel sets the case type; the technician sets the category MF_NSV at step 1.",
+     "Account Alpha Center, Contact Lou Daly; Category empty; processor and team from the shared tenant's existing demo assignment (BRM L2 Service)."
     ],
     [
      "6",
-     "New Service section: New service stage = RCV Received. Save.",
-     "The stage is the business status of the new service. We set it by hand at each milestone.",
-     "Stage RCV Received."
+     "Switch to window 2 (my1000733). Open prepared case TEST NSV DEMO Act 2.",
+     "The full New Services build is in our project tenant. Here is the same request, with the project set-up: category, processor, team and stage RCV are set.",
+     "Case at Intake step 1 Capture request details; stage RCV; category MF_NSV / MF_NSV_NSI."
     ],
     [
      "7",
-     "Open the notification bell.",
+     "Open the notification bell (my1000733).",
      "The responsible team gets an in-app notice for every new ZNSV case. That is autoflow AF-NSV-09.",
-     "Notice 'New service request' in the bell, if the presenter is in the case's responsible team (confirm in dry run P4; goes to 06 Responsible team for case)."
+     "Notice 'New service request' from the prepared case, if the presenter is in the case's responsible team (confirm in dry run P4)."
     ]
    ],
    "widths": [
@@ -619,22 +621,28 @@
    "kind": "fallback",
    "title": "Fallback - Act 1",
    "lines": [
-    "Case create fails or is slow: open prepared case TEST NSV DEMO Act 2 or case 136.",
-    "Case create blocked (mandatory Account or missing category): fill Account = Test Account and the MF_NSV category, save again. Else open prepared case TEST NSV DEMO Act 2.",
-    "VAL-NSV-03 warning not shown: show screenshots U09 and U10.",
-    "No notice: show screenshot U24 (AF-NSV-09 active) and say the notice goes to the responsible team."
+    "No case after 2 minutes: check the channel is ACTIVE; show screenshots E05, E07 and E08 (case 278) and say the channel was tested on 24 December 2026.",
+    "E-mail cannot be sent live (mail blocked, no network): show the e-mail on a slide and the screenshots E07 and E08.",
+    "Manual path: in my1000733, Cases > New, Case Type ZNSV, Account Test Account, category MF_NSV / MF_NSV_NSI, paste the e-mail text, Save. Else open prepared case TEST NSV DEMO Act 2 or case 136.",
+    "No notice in my1000733: show screenshot U24 (AF-NSV-09 active) and say the notice goes to the responsible team."
    ]
   },
   {
    "t": "shot",
-   "file": "U24_AF09_active.jpg",
-   "caption": "AF-NSV-09: on case create with Case Type ZNSV, notify the team.",
+   "file": "E07_case_278_flow_and_timeline.jpg",
+   "caption": "Tenant my1003362: case 278 created by the builder e-mail (fictitious), on Intake step 1; timeline shows Case created and Email received (addresses masked).",
    "width": 6.0
   },
   {
    "t": "shot",
-   "file": "U48_test_case_136_v2_flow.jpg",
-   "caption": "Fictitious test case 136 opens on the ZNSV version 2 case flow at step 1 of Intake.",
+   "file": "E08_case_278_builder_email_in_timeline.jpg",
+   "caption": "Tenant my1003362: the builder e-mail kept on case 278 (sender and channel address masked).",
+   "width": 6.0
+  },
+  {
+   "t": "shot",
+   "file": "U24_AF09_active.jpg",
+   "caption": "Tenant my1000733: AF-NSV-09, on case create with Case Type ZNSV, notify the team.",
    "width": 6.0
   },
   {
@@ -1054,14 +1062,18 @@
    "kind": "talk",
    "title": "Closing line (say this)",
    "lines": [
-    "One case, one flow, from the builder e-mail to the customer move-in.",
+    "One request, one flow, from the builder e-mail to the customer move-in.",
     "Service Cloud guides the team. S/4HANA and WMIS do the back-office work.",
-    "Next: the e-mail channel, an e-mail sender, approver users and the real S/4HANA host."
+    "Next: the e-mail channel in the project tenant, an e-mail sender, approver users and the real S/4HANA host."
    ]
   },
   {
    "t": "h1",
    "text": "5 What is real vs simulated"
+  },
+  {
+   "t": "p",
+   "text": "Live in tenant = my1000733, unless the row names my1003362. Autoflows (in-app notices) are not active in my1003362."
   },
   {
    "t": "table",
@@ -1104,7 +1116,7 @@
     ],
     [
      "Autoflows AF-NSV-09, 07, 02, 04 (in-app notices)",
-     "Yes (active)",
+     "Yes (active in my1000733; not active in my1003362)",
      "",
      ""
     ],
@@ -1121,10 +1133,10 @@
      "No outbound e-mail sender"
     ],
     [
-     "Case created by hand from the builder e-mail",
-     "Yes",
+     "Builder e-mail creates the case (e-mail channel New Services, Case Type ZNSV)",
+     "Yes, in my1003362 only (tested, case 278)",
      "",
-     ""
+     "Channel in my1000733 (project tenant); category and team routing from the channel"
     ],
     [
      "Mashups MSH-NSV-01, 03, 04, 05, 08",
@@ -1196,8 +1208,13 @@
    "rows": [
     [
      "P1 no-go: case opens with layout ZCL1 (no New Service / TMD sections)",
-     "Plan B. Say at the start of the demo that Acts 3-6 run from screenshots. Run Act 1 (without the stage field) and Act 2 steps 1-4 live: case create, category, case flow, step 2 help text. From Act 3 on, switch to the screenshot deck (U49, U50, U51, U07, U12, U26, U27, U45) and explain. The rule priority fix is a prep item (P1).",
+     "Plan B. Say at the start of the demo that Acts 3-6 run from screenshots. Run Act 1 live in my1003362 (the e-mail channel does not depend on the layout fix) and Act 2 steps 1-4 live in my1000733: category, case flow, step 2 help text. From Act 3 on, switch to the screenshot deck (U49, U50, U51, U07, U12, U26, U27, U45) and explain. The rule priority fix is a prep item (P1).",
      "Same 45 minutes"
+    ],
+    [
+     "Builder e-mail creates no case in my1003362",
+     "Check that channel New Services is ACTIVE (not Pending; an e-mail sent while it was Pending created no case). Show E05, E07, E08 (case 278), then continue with prepared case TEST NSV DEMO Act 2 in my1000733.",
+     "1 min"
     ],
     [
      "Tenant slow or down",
@@ -1231,16 +1248,16 @@
     ],
     [
      "Running late (more than 2 minutes behind a checkpoint in 1.3)",
-     "Open the next prepared case. VAL-NSV-03 (Act 1) and step 12 (Act 4) are already skipped by default.",
+     "Open the next prepared case. Step 12 (Act 4) is already skipped by default.",
      "Saves 3-5 min"
     ],
     [
-     "VAL-NSV-03 warning not shown",
+     "If asked about VAL-NSV-03",
      "Show U09 and U10.",
      "30 s"
     ],
     [
-     "Case create blocked (mandatory Account or missing category)",
+     "Manual fallback (Act 1) in my1000733: case create blocked (mandatory Account or missing category)",
      "Fill Account = Test Account and the MF_NSV category, save again. Else open prepared case TEST NSV DEMO Act 2.",
      "1 min"
     ],
@@ -1258,7 +1275,7 @@
   },
   {
    "t": "p",
-   "text": "Rows marked [untested] in the act tables depend on behaviour not yet tested at runtime: steps 13-20, the approval (start, approve, reject), VAL-NSV-02, and VAL-NSV-03 with an empty category. Be ready with the fallback there."
+   "text": "Rows marked [untested] in the act tables depend on behaviour not yet tested at runtime: steps 13-20, the approval (start, approve, reject) and VAL-NSV-02. Be ready with the fallback there."
   },
   {
    "t": "h1",
@@ -1275,7 +1292,7 @@
     [
      "1",
      "Can the e-mail create the case by itself?",
-     "That is the target (option A): an e-mail channel with Case Type = ZNSV that forwards to the tenant inbound address. It is not built or tested in this tenant yet. Today the technician creates the case by hand from the e-mail."
+     "Yes. In tenant my1003362 the e-mail channel New Services has Case Type ZNSV, and the builder e-mail created case 278 by itself (tested 24 Dec 2026). It sets the case type and a default account for unknown senders. It does not set the category or the New Services team yet; the technician does that at step 1. my1000733 still needs a New Services channel, with the real New Services mailbox forwarding to inbound_my1000733@mail.us.crm.cloud.sap."
     ],
     [
      "2",
@@ -1365,7 +1382,7 @@
     [
      "19",
      "Can e-mail set the case type and reply to the builder?",
-     "The design is an e-mail channel with Case Type = ZNSV. Case type determination by business rules or AI is off. The acknowledgement (template 20, AF-NSV-01) needs an outbound e-mail sender, which is not configured."
+     "Case type: yes. Channel New Services in my1003362 sets Case Type ZNSV (case 278); determination rules (business rules or AI) are off. Reply: the acknowledgement (template 20, AF-NSV-01) needs an outbound e-mail sender, which is not configured, and autoflows are not active in my1003362."
     ],
     [
      "20",
@@ -1387,12 +1404,13 @@
    "t": "bullets",
    "items": [
     "Do not delete anything. Rename demo cases with the prefix TEST NSV DEMO DONE, or set them to Cancelled if they did not finish (AF-NSV-07 sends a notice; that is fine).",
+    "my1003362: rename the live e-mail case and the dry-run case TEST NSV DEMO DRY to TEST NSV DEMO DONE (case 278 is already renamed in P2). Leave the New Services channel as it is unless the team agrees to deactivate it. Do not change the other users' channels.",
     "AF-NSV-08 will set demo cases to stage CAN 1 day after Fee valid until. This is expected.",
     "Leave case 136 as it is, unless the team agrees to reset it.",
     "If the layout rule priority was changed only for the demo, ask the layout owner to set it back.",
     "Do not change colleague channels, layouts or autoflows.",
     "Clear the notifications from the demo.",
-    "Sign out in the browser. Close the placeholder sign-in pages without typing.",
+    "Sign out of both tenants. Close the placeholder sign-in pages without typing.",
     "Write down any issue seen (step, button name, error text) for the next build round."
    ]
   },
@@ -1541,7 +1559,12 @@
     [
      "Inbound address",
      "inbound_my1000733@mail.us.crm.cloud.sap",
-     "Tenant e-mail forwarding address (for option A)"
+     "Tenant e-mail forwarding address of my1000733 (for a later New Services channel there)"
+    ],
+    [
+     "E-mail channel (my1003362)",
+     "New Services",
+     "Inbound, object Case, Case Type New service (ZNSV), Default Party Alpha Center; forwarding address inbound_my1003362@mail.de.crm.cloud.sap"
     ]
    ],
    "widths": [
@@ -1556,7 +1579,7 @@
   },
   {
    "t": "p",
-   "text": "Use these for the backup deck. All show tenant my1000733. Business data is fictitious. Check each screenshot for colleague user names before you share the deck."
+   "text": "Use these for the backup deck. U screenshots show tenant my1000733; E screenshots show tenant my1003362 (mailbox addresses masked). Business data is fictitious. Check each screenshot for colleague user names before you share the deck."
   },
   {
    "t": "table",
@@ -1566,12 +1589,28 @@
    ],
    "rows": [
     [
+     "E07_case_278_flow_and_timeline.jpg",
+     "Case 278 created by the builder e-mail, my1003362 (Act 1)"
+    ],
+    [
+     "E08_case_278_builder_email_in_timeline.jpg",
+     "Builder e-mail on the case timeline, my1003362 (Act 1)"
+    ],
+    [
+     "E05_search_case_278_created_from_email.jpg",
+     "Case found by the e-mail subject, my1003362 (Act 1 backup)"
+    ],
+    [
+     "E03_channel_active.jpg",
+     "E-mail channel New Services active, my1003362 (backup)"
+    ],
+    [
      "U24_AF09_active.jpg",
-     "AF-NSV-09 active (Act 1)"
+     "AF-NSV-09 active, my1000733 (Act 1 row 7)"
     ],
     [
      "U48_test_case_136_v2_flow.jpg",
-     "Case 136 on the ZNSV v2 case flow (Act 1)"
+     "Case 136 on the ZNSV v2 case flow (Act 1 fallback)"
     ],
     [
      "U53_runtime_step2_tmd_helptext.png",
@@ -1643,11 +1682,11 @@
     ],
     [
      "U09_VAL03_blocks.jpg",
-     "VAL-NSV-03 rule (backup, Act 1)"
+     "VAL-NSV-03 rule (backup only, not shown live)"
     ],
     [
      "U10_VAL03_created.jpg",
-     "VAL-NSV-03 saved and active (backup, Act 1)"
+     "VAL-NSV-03 saved and active (backup only, not shown live)"
     ]
    ],
    "widths": [

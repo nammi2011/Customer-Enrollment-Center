@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Closing slide deck (wrap-up, next steps, Q&A) for the Utility Client SCv2 New Services demo (builder e-mail to customer move-in, tenant my1000733).
-Companion to Demo/Utility_Client_SCv2_New_Services_Demo_Script_v1.0.docx. Internal (HCLTech) audience.
+Companion to Demo/Utility_Client_SCv2_New_Services_Demo_Script_v1.1.docx. Internal (HCLTech) audience.
 Usage: python -P tools/build_uc_scv2_new_services_demo_closing_deck.py
 """
 import os, re, sys
@@ -12,7 +12,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER, DATE = "1.0", "24 December 2026"
+VER, DATE = "1.1", "24 December 2026"
 OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "New Service", "Demo",
                    f"Utility_Client_SCv2_New_Services_Demo_Closing_Deck_v{VER}.pptx")
 LOGO = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "SAP Standard Material", "Nammiai Templates", "Logo", "logo_banner.png")
@@ -23,7 +23,7 @@ DARK, GREEN, ACC, BODY, MUTED = (RGBColor(0x0F, 0x3D, 0x2A), RGBColor(0x0F, 0x51
                                  RGBColor(0x1C, 0x1F, 0x1D), RGBColor(0x4A, 0x55, 0x50))
 LIGHT, TINT, WHITE, MINT = RGBColor(0xF7, 0xF8, 0xF5), RGBColor(0xE6, 0xF0, 0xE8), RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xB9, 0xDC, 0xC4)
 AMBER, AMBER_T, GREY_T = RGBColor(0x9A, 0x5B, 0x0B), RGBColor(0xFB, 0xF0, 0xDD), RGBColor(0xEC, 0xEE, 0xEC)
-FOOT = f"Utility Client  |  SCv2 New Services demo  |  tenant my1000733  |  Internal (HCLTech)  |  v{VER}"
+FOOT = f"Utility Client  |  SCv2 New Services demo  |  tenants my1003362 + my1000733  |  Internal (HCLTech)  |  v{VER}"
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -109,16 +109,16 @@ def notes(s, t):
 s = base(DARK)
 text(s, 0.6, 2.3, 12, 0.5, [("WRAP-UP  |  MINUTES 39-45", 14, True, MINT)])
 text(s, 0.6, 2.85, 12, 1.2, [("What we saw today", 44, True, WHITE)], name="Title")
-text(s, 0.6, 4.1, 11.5, 1.0, [("One case, one flow, from the builder e-mail to the customer move-in.", 20, False, MINT)])
-notes(s, "Switch back from the tenant to the slides. Closing line: One case, one flow, from the builder e-mail to the customer move-in. "
+text(s, 0.6, 4.1, 11.5, 1.0, [("One request, one flow, from the builder e-mail to the customer move-in.", 20, False, MINT)])
+notes(s, "Switch back from the tenant to the slides. Closing line: One request, one flow, from the builder e-mail to the customer move-in. "
          "Service Cloud guides the team. S/4HANA and WMIS do the back-office work. "
          "Keep slides 2-6 to about 2 minutes so that questions start by minute 41.")
 
 # 2 Recap of the six acts ---------------------------------------------------------------------------------
-s = slide("From builder e-mail to customer move-in in one case", "Recap",
+s = slide("From builder e-mail to customer move-in in one flow", "Recap",
           "Walk the six acts in one sentence each. Point out the two gates: the payment gate on step 13 and the completion gate on step 20. "
           "S/4HANA steps were talk track, with fictitious numbers typed on the case. If Plan B was used, say which acts came from screenshots.")
-acts = [("Act 1", "E-mail to case", "The technician created a New service case (ZNSV) by hand from the builder e-mail. The team got an in-app notice."),
+acts = [("Act 1", "E-mail to case", "The builder e-mail created a New service case (ZNSV) by itself in my1003362. In my1000733 the team got an in-app notice."),
         ("Act 2", "Intake", "Request, applicant, premise and research recorded, with TMD help on the steps."),
         ("Act 3", "Fee sheet", "A check (VAL-NSV-01) stopped the fee sheet. The fee deviation goes to the processor's manager (AP-NSV-01)."),
         ("Act 4", "Payment", "Fee posting shown as talk track. Stage Paid sent the notice to release the order."),
@@ -154,7 +154,7 @@ s = slide("Honest scope: what is not done yet", "Real vs simulated",
           "The three known gaps are design fixes. The untested items need a full dry run before anyone relies on them.")
 cols = [("Talk track today", AMBER, AMBER_T, ["S/4HANA: fee posting, contract account, NSI order, move-in, meter",
                                               "All mashups (MSH-NSV-01, 03, 04, 05, 08) on a placeholder host", "WMIS work order number in a note",
-                                              "Fee dates and stage typed by hand", "Case created by hand (no ZNSV e-mail channel)",
+                                              "Fee dates and stage typed by hand", "E-mail channel only in my1003362; category and team set by hand",
                                               "Customer e-mails: 6 templates, no outbound sender"]),
         ("Known gaps (design fixes)", RGBColor(0x9B, 0x2C, 0x2C), RGBColor(0xF9, 0xE6, 0xE4),
          ["Layout: colleague layout ZCL1 wins today, so the New Service fields and TMD section do not show", "Approval reason 'None' passes VAL-NSV-01", "VAL-NSV-01 and step 13 check the reason, not the approval result",
@@ -174,7 +174,7 @@ s = slide("Next steps before go-live", "Roadmap",
 rows = [("1", "Layout by role: NewServiceCaseLayout wins for New Services users", "Tenant admin + layout owner", "Fields and TMD section show at runtime"),
         ("2", "Full dry run: approvals, steps 13-20, VAL-NSV-02, notices", "SCv2 team", "Prove the untested parts"),
         ("3", "Outbound e-mail sender, customer e-mails AF-NSV-01, 03, 05, step 21", "Tenant admin", "Builder gets e-mails without manual work"),
-        ("4", "E-mail channel with Case Type ZNSV", "Tenant admin and project lead", "Builder e-mail creates the case by itself"),
+        ("4", "E-mail channel with Case Type ZNSV in the project tenant (proven in my1003362)", "Tenant admin and project lead", "Real mailbox, category and New Services team"),
         ("5", "Approver users and second approvers (Accounting)", "Business and security", "Real approval routing"),
         ("6", "Real S/4HANA host; confirm TMD app (replaces ZTMD_TBC)", "S/4HANA team", "Mashups open real data"),
         ("7", "Fix known gaps: approval-result checks, AF-NSV-08 payment check", "SCv2 team", "Stronger control"),
@@ -233,7 +233,7 @@ if os.path.exists(LOGO):
     s.shapes.add_picture(LOGO, Inches(0.75), Inches(0.68), height=Inches(0.7))
 text(s, 0.6, 2.5, 12, 1.2, [("Thank you", 48, True, WHITE)], name="Title")
 text(s, 0.6, 3.7, 11.5, 1.0, [("Service Cloud guides the team. S/4HANA and WMIS do the back-office work.", 20, False, MINT)])
-text(s, 0.6, 6.3, 12, 0.6, [(f"SCv2 project team  |  Utility Client  |  tenant my1000733  |  {DATE}  |  Internal (HCLTech)", 13, False, WHITE)])
+text(s, 0.6, 6.3, 12, 0.6, [(f"SCv2 project team  |  Utility Client  |  Act 1 tenant my1003362, Acts 2-6 tenant my1000733  |  {DATE}  |  Internal (HCLTech)", 13, False, WHITE)])
 notes(s, "Thank the audience. Point to the demo script and the opening and closing decks in the Demo folder for anyone who wants to rerun the demo.")
 
 hits = FORBID.findall(" ".join(TEXTS))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Opening slide deck for the Utility Client SCv2 New Services demo (builder e-mail to customer move-in, tenant my1000733).
-Companion to Demo/Utility_Client_SCv2_New_Services_Demo_Script_v1.0.docx. Internal (HCLTech) audience.
+Companion to Demo/Utility_Client_SCv2_New_Services_Demo_Script_v1.1.docx. Internal (HCLTech) audience.
 Usage: python -P tools/build_uc_scv2_new_services_demo_opening_deck.py
 """
 import os, re, sys
@@ -12,7 +12,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER, DATE = "1.0", "24 December 2026"
+VER, DATE = "1.1", "24 December 2026"
 OUT = os.path.join(ROOT, "Solution Design", "Service Cloud", "New Service", "Demo",
                    f"Utility_Client_SCv2_New_Services_Demo_Opening_Deck_v{VER}.pptx")
 LOGO = os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "SAP Standard Material", "Nammiai Templates", "Logo", "logo_banner.png")
@@ -23,7 +23,7 @@ DARK, GREEN, ACC, BODY, MUTED = (RGBColor(0x0F, 0x3D, 0x2A), RGBColor(0x0F, 0x51
                                  RGBColor(0x1C, 0x1F, 0x1D), RGBColor(0x4A, 0x55, 0x50))
 LIGHT, TINT, WHITE, MINT = RGBColor(0xF7, 0xF8, 0xF5), RGBColor(0xE6, 0xF0, 0xE8), RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xB9, 0xDC, 0xC4)
 AMBER, AMBER_T, GREY_T = RGBColor(0x9A, 0x5B, 0x0B), RGBColor(0xFB, 0xF0, 0xDD), RGBColor(0xEC, 0xEE, 0xEC)
-FOOT = f"Utility Client  |  SCv2 New Services demo  |  tenant my1000733  |  Internal (HCLTech)  |  v{VER}"
+FOOT = f"Utility Client  |  SCv2 New Services demo  |  tenants my1003362 + my1000733  |  Internal (HCLTech)  |  v{VER}"
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -109,11 +109,11 @@ if os.path.exists(LOGO):
 text(s, 0.6, 2.2, 11.5, 0.4, [("LIVE DEMO  |  SAP SERVICE CLOUD VERSION 2", 13, True, MINT)])
 text(s, 0.6, 2.65, 11.8, 1.9, [("New Services: from builder e-mail", 44, True, WHITE), ("to customer move-in", 44, True, WHITE)], name="Title")
 text(s, 0.6, 4.65, 11.5, 0.5, [("One new water service request, one guided case, five phases.", 20, False, MINT)])
-text(s, 0.6, 6.3, 12, 0.6, [(f"Utility Client  |  tenant my1000733  |  {DATE}  |  Internal (HCLTech)", 13, False, WHITE)])
+text(s, 0.6, 6.3, 12, 0.6, [(f"Utility Client  |  Act 1 tenant my1003362, Acts 2-6 tenant my1000733  |  {DATE}  |  Internal (HCLTech)", 13, False, WHITE)])
 s.notes_slide.notes_text_frame.text = (
     "Opening line: Today we follow one new water service from the first builder e-mail to the day the customer moves in. "
-    "Everything you see in Service Cloud is configured in tenant my1000733. "
-    "On screen, 'Test Account' is used as the builder, TEST Builder Homes LLC. "
+    "Act 1 runs in tenant my1003362, where the New Services e-mail channel is built. From Act 2 on we continue in tenant my1000733, where the full New Services build is. "
+    "In my1003362 the e-mail case gets the demo account Alpha Center; in my1000733, 'Test Account' is used as the builder, TEST Builder Homes LLC. "
     "Where S/4HANA does the work, I will say so and record the result on the case. "
     "If the layout check (P1) was no-go: say now that Acts 3-6 run from screenshots (Plan B).")
 TEXTS.append(s.notes_slide.notes_text_frame.text)
@@ -141,18 +141,18 @@ text(s, 0.9, 4.9, 11.6, 1.7, [
 # 3 Story ----------------------------------------------------------------------------------------------
 s = slide("The story: a builder asks for a new water service", "The story we follow",
           "Read the e-mail out loud. All names, addresses and numbers are fictitious. "
-          "In this demo the technician creates the case by hand from the e-mail. "
-          "An e-mail channel that creates the case by itself is a later improvement.")
+          "In this demo the presenter sends the e-mail live, and the e-mail channel New Services in tenant my1003362 creates the case by itself. "
+          "Fallback: the technician creates the case by hand from the e-mail.")
 card(s, 0.6, 1.7, 6.3, 4.4, fill=WHITE, line=TINT)
 text(s, 0.85, 1.85, 5.9, 0.4, [("Builder e-mail (fictitious)", 13, True, ACC)])
-text(s, 0.85, 2.25, 5.9, 1.0, [("From: TEST Builder Homes LLC <builder@example.com>", 12, False, MUTED),
+text(s, 0.85, 2.25, 5.9, 1.0, [("From: TEST Builder Homes LLC  |  To: New Services mailbox", 12, False, MUTED),
                                ("Subject: New water service request - Lot 12 TEST Subdivision, 200 Sample Road", 12, True, BODY)])
 text(s, 0.85, 3.4, 5.9, 3.2, [
     ("Hello New Services team,", 13, False, BODY),
     ("We are building a new single-family home at 200 Sample Road. Please set up a new domestic water service with a 5/8 inch meter.", 13, False, BODY),
     ("The site plan is attached. Please send us the fee sheet so we can plan the payment.", 13, False, BODY),
     ("We expect the house to be ready for the buyer in about 8 weeks.", 13, False, BODY)])
-steps = [("E-mail arrives", "Technician creates the New service case"), ("Research", "Site and TMD checked in the TMD Dashboard"),
+steps = [("E-mail arrives", "The e-mail channel creates the New service case"), ("Research", "Site and TMD checked in the TMD Dashboard"),
          ("Fee sheet", "Fee sent, deviation approved"), ("Payment", "Fee paid, payment gate opens"),
          ("Construction", "NSI order released, WMIS work order"), ("Move-in", "Meter set, customer moved in, case complete")]
 for i, (h, d) in enumerate(steps):
@@ -185,7 +185,7 @@ text(s, 0.6, 6.55, 12, 0.4, [("* mandatory step.   TMD help text on steps 2, 4, 
 s = slide("Agenda: 45 minutes, six acts", "What you will see",
           "Checkpoints: case saved by minute 6, step 4 done by 14, stage Paid by 26, stage Installed by 31, step 20 by 37, Q&A at 39. "
           "If I am more than 2 minutes behind, I open the next prepared case.")
-acts = [("0-2", "Intro", "Goal, story, roles"), ("2-8", "Act 1", "Builder e-mail becomes a case"),
+acts = [("0-2", "Intro", "Goal, story, roles"), ("2-8", "Act 1", "E-mail creates the case"),
         ("8-14", "Act 2", "Intake and research, TMD Dashboard"), ("14-21", "Act 3", "Fee sheet and approval"),
         ("21-26", "Act 4", "Payment gate"), ("26-31", "Act 5", "Construction and WMIS"),
         ("31-39", "Act 6", "Meter and customer move-in"), ("39-45", "Wrap-up", "Live vs talk track, Q&A")]
@@ -198,7 +198,7 @@ for k, (mins, name, what) in enumerate(acts):
     card(s, x, 2.0, w - 0.06, 1.1, fill=fill, shape=MSO_SHAPE.RECTANGLE)
     text(s, x + 0.05, 2.05, w - 0.16, 1.0, [(name, 14, True, WHITE), (mins + " min", 11, False, MINT)], anchor=MSO_ANCHOR.MIDDLE)
     x += w
-rows = [("Act 1", "2-8", "The builder e-mail becomes a New service case. The team gets the notice 'New service request'."),
+rows = [("Act 1", "2-8", "The builder e-mail creates a New service case by itself (my1003362). Then my1000733: the team notice 'New service request'."),
         ("Act 2", "8-14", "Steps 1-4: request details, applicant and premise, research. TMD help text and the TMD Dashboard section."),
         ("Act 3", "14-21", "Steps 5-8: a check stops the fee sheet, then the fee deviation goes to the supervisor for approval."),
         ("Act 4", "21-26", "Steps 9-11: fee posted, payment link, payment confirmed. Stage Paid sends a notice to release the order."),
@@ -252,11 +252,11 @@ s = slide("Live today, talk track and not built yet", "Honest scope",
           "Approval at runtime, the step 20 gate and the move-in check are still to be confirmed in a full dry run.")
 cols = [("Live in Service Cloud", GREEN, TINT, ["ZNSV v2: 5 phases, 20 steps", "New Service fields and stage values (after layout fix P1)",
                                                "Checks VAL-NSV-01, 02, 03", "Approvals AP-NSV-01 to 05 (runtime not yet tested)", "In-app notices AF-NSV-09, 02, 04, 07",
-                                               "Case created by hand from the builder e-mail"]),
+                                               "Builder e-mail creates the case (e-mail channel, tenant my1003362)"]),
         ("Talk track", AMBER, AMBER_T, ["S/4HANA: fee posting, contract account, NSI order, move-in, meter", "Numbers typed on the case",
                                         "TMD Dashboard mashup MSH-NSV-08 (placeholder host)", "WMIS work order (number in a note)", "Scheduled cancel AF-NSV-08 (1 day after Fee valid until)",
                                         "Fee dates and stage typed by hand"]),
-        ("Not built yet", MUTED, GREY_T, ["Customer e-mails (no outbound e-mail sender)", "E-mail channel that creates the case by itself",
+        ("Not built yet", MUTED, GREY_T, ["Customer e-mails (no outbound e-mail sender)", "E-mail channel in the project tenant (my1000733)",
                                           "Real S/4HANA host for the mashups", "Second approvers; case complete e-mail (step 21)"])]
 for i, (h, hc, fill, items) in enumerate(cols):
     x = 0.6 + i * 4.1
@@ -268,9 +268,11 @@ for i, (h, hc, fill, items) in enumerate(cols):
 s = base(DARK)
 text(s, 0.6, 2.3, 12, 0.5, [("ACT 1  |  MINUTES 2-8", 14, True, MINT)])
 text(s, 0.6, 2.85, 12, 1.2, [("A builder e-mail arrives", 44, True, WHITE)], name="Title")
-text(s, 0.6, 4.1, 11.5, 1.0, [("Let's switch to tenant my1000733 and create the New service case.", 20, False, MINT)])
-s.notes_slide.notes_text_frame.text = ("Switch to the browser. Show the builder e-mail in your own mailbox or on the prepared slide, "
-                                       "then Cases > New, Case Type ZNSV New service, Account Test Account (10000001).")
+text(s, 0.6, 4.1, 11.5, 1.0, [("Let's send the builder e-mail and watch the case appear in tenant my1003362.", 20, False, MINT)])
+s.notes_slide.notes_text_frame.text = ("Switch to the browser. Send the prepared builder e-mail from your mailbox (To the channel address, Bcc the my1003362 inbound address). "
+                                       "In my1003362 search the subject, open the case: Case Type New service, Intake step 1, e-mail on the timeline. "
+                                       "Then switch to my1000733 and open prepared case TEST NSV DEMO Act 2. "
+                                       "No case after 2 minutes: show screenshots E07 and E08, or create the case by hand in my1000733.")
 TEXTS.append(s.notes_slide.notes_text_frame.text)
 
 hits = FORBID.findall(" ".join(TEXTS))
