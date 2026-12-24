@@ -17,7 +17,8 @@ def _cfg_findings(b):
     assert n == 1
     return b
 
-CONFIG_VERSION = "1.1"
+CONFIG_VERSION = "1.2"
+CONFIG_DATE = "24 December 2026"
 
 
 def shots(img, ids):
@@ -26,7 +27,7 @@ def shots(img, ids):
 
 def spec(caps, notes, img, T):
     c = T["counts"]()
-    c_ids = sorted(k.split("_", 1)[0] for k in caps if k[0] in "CFV")
+    c_ids = sorted(k.split("_", 1)[0] for k in caps if k[0] in "CFVE")
     key_tests = ["T02", "T07", "T28", "T35", "T36", "T38", "T42", "T46", "T51", "T52", "T53", "T59", "T60", "T64", "T69", "T72"]
     sections = [
         {"h": "1. Summary", "blocks": [
@@ -119,21 +120,31 @@ def spec(caps, notes, img, T):
             {"t": "table", "headers": ["ID", "Finding", "Design change or action", "Evidence"], "widths": [0.6, 3.6, 4.3, 1.0], "rows": F.CONFIG_FINDINGS, "landscape": True, "size": 7.5},
         ]},
         {"h": "13. Version 2: fixes for the testing findings", "blocks": [
-            {"t": "p", "text": "After testing, a new version of ZNSV was created to fix the findings. The case flow changes are in the v2 draft and are not active yet; the validation fix is live. A retest on a new case follows activation (section 14, item 1)."},
+            {"t": "p", "text": "After testing, a new version of ZNSV was created to fix the findings. The case flow changes are in the v2 draft and are not active yet; the validation fix is live. A retest on a new case follows activation (section 15, item 1)."},
             {"t": "table", "headers": ["Finding", "Problem", "Change", "State", "Evidence"], "widths": [0.6, 1.7, 2.6, 1.2, 0.9], "rows": F.V2_STATUS, "size": 8},
             {"t": "h2", "text": "13.1 Steps performed"},
             {"t": "numbered", "items": F.V2_STEPS},
             {"t": "h2", "text": "13.2 Screenshots"},
             *shots(img, ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"]),
         ]},
-        {"h": "14. Open items and next steps", "blocks": [
+        {"h": "14. Inbound e-mail channel: builder e-mail creates the case", "blocks": [
+            {"t": "p", "text": "On 24 December 2026 an inbound e-mail channel was added so that a builder e-mail creates a ZNSV case by itself (design: e-mail channel with case type ZNSV, SG p.87-88). It was tested with a fictitious builder e-mail; the result is case 278. Channel addresses of the consultant and of other users of the shared tenant are masked in the screenshots."},
+            {"t": "table", "headers": ["Setting", "Value"], "widths": [2.0, 5.0], "rows": F.EMAIL_SETTINGS},
+            {"t": "h2", "text": "14.1 Steps performed"},
+            {"t": "numbered", "items": F.EMAIL_STEPS},
+            {"t": "h2", "text": "14.2 Test results"},
+            {"t": "table", "headers": ["Test", "Check", "Result in the tenant", "Status"], "widths": [0.7, 2.0, 3.5, 0.8], "rows": F.EMAIL_TESTS, "size": 8},
+            {"t": "h2", "text": "14.3 Screenshots"},
+            *shots(img, ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08"]),
+        ]},
+        {"h": "15. Open items and next steps", "blocks": [
             {"t": "table", "headers": ["#", "Item", "Owner"], "widths": [0.4, 5.0, 1.6], "rows": F.OPEN_ITEMS},
         ]},
         {"h": "Appendix A. Notes recorded during configuration and testing", "blocks": [
             {"t": "p", "text": "Notes as recorded at the time. Where they differ from the sections above, those sections are current."},
             {"t": "bullets", "items": T["clean_notes"](notes)},
         ]},
-        {"h": "Appendix B. Configuration screenshot index (C, F and V)", "blocks": [
+        {"h": "Appendix B. Configuration screenshot index (C, F, V and E)", "blocks": [
             {"t": "table", "headers": ["ID", "Caption"], "widths": [0.6, 6.4], "rows": [
                 [i, caps[next(k for k in caps if k.startswith(i + "_"))]] for i in c_ids]},
         ]},
@@ -141,7 +152,8 @@ def spec(caps, notes, img, T):
     return {"file": f"NNWW_SCv2_New_Services_ZNSV_Configuration_and_Test_Record_v{CONFIG_VERSION}.docx",
             "title": "New Services - ZNSV Configuration and Test Record",
             "subtitle": "SAP Service Cloud Version 2 - steps performed to configure the New Service case type ZNSV, and testing details",
-            "header": T["HEADER_C"].replace("v" + T["VERSION"], "v" + CONFIG_VERSION), "version": CONFIG_VERSION, "date": T["DATE"], "status": "Build record for review",
+            "header": T["HEADER_C"].replace("v" + T["VERSION"], "v" + CONFIG_VERSION), "version": CONFIG_VERSION, "date": CONFIG_DATE, "status": "Build record for review",
             "history": [["1.0", T["DATE"], "First version: configuration steps (foundation, validations, autoflows, templates, approvals, mashups, Case Flow, page layout) with screenshots C05-C68 and F01-F12; testing details and findings."],
-                        [CONFIG_VERSION, T["DATE"], "Section 13 added: ZNSV version 2 fixes for TF-01, TF-02, TF-05 and TF-06 with screenshots V01-V10. VAL-NSV-03 facts and caption C07 corrected (v1.0 rule used Equals). Open items (section 14) updated. Caption corrections from a screenshot audit."]],
+                        ["1.1", T["DATE"], "Section 13 added: ZNSV version 2 fixes for TF-01, TF-02, TF-05 and TF-06 with screenshots V01-V10. VAL-NSV-03 facts and caption C07 corrected (v1.0 rule used Equals). Open items (section 14) updated. Caption corrections from a screenshot audit."],
+                        [CONFIG_VERSION, CONFIG_DATE, "Section 14 added: inbound e-mail channel 'New Services' (Case Type ZNSV, default party) with steps, settings, test results TC-14.1 to 14.7 and screenshots E01-E08; builder e-mail created case 278. Open items renumbered to section 15; items 9 and 10 added. Sequence row 18 added."]],
             "sections": sections}

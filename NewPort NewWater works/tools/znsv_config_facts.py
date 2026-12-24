@@ -20,6 +20,7 @@ SEQUENCE = [
     ["15", "Page layout", "NewServiceCaseLayout + rule NewServiceLayoutTest; section 'New Service' with 12 fields", "Active", "10"],
     ["16", "Testing", "Case 277 end to end", "Done", "11"],
     ["17", "Version 2", "ZNSV v2 draft with fixes for TF-02, TF-05, TF-06; VAL-NSV-03 operator fixed live (TF-01)", "Draft / live", "13"],
+    ["18", "E-mail channel", "Inbound channel 'New Services' with Case Type ZNSV; builder e-mail created case 278 (24 Dec 2026)", "Active", "14"],
 ]
 
 NOT_BUILT = [
@@ -284,6 +285,8 @@ OPEN_ITEMS = [
     ["6", "Replace the mashup placeholder host with the NNWW S/4HANA launchpad; confirm F2429 intent and GUI parameters.", "S/4 team"],
     ["7", "Assign NewServiceCaseLayout by role for real users, not one user name.", "Configuration"],
     ["8", "Design document updated to v1.1 with the tenant screenshots and findings; BPD 10 to follow.", "Solution design"],
+    ["9", "E-mail channel: replace the test mailbox with the NNWW New Services mailbox (and a second channel for the demolition mailbox); agree the default account for unknown senders (a 'New Services - unknown sender' account instead of the demo account Alpha Center); deactivate the test channel after the demo.", "NNWW / Tenant admin"],
+    ["10", "E-mail cases arrive without a category and assigned by the tenant default (processor and team of the demo data). Set category MF_NSV_* at step 1 (as designed, OD-NSV-04) or add a channel determination rule; route to the New Services team.", "Configuration"],
 ]
 
 
@@ -304,4 +307,37 @@ V2_STATUS = [
     ["TF-05", "Construction had no mandatory step", "'Release NSI order (payment gate)' set mandatory", "Fixed in v2 draft", "V03, V04"],
     ["TF-06", "Case completed before stage Moved in", "Last Move-in step precondition: stage = Moved in / Certified / Completed", "Fixed in v2 draft", "V07, V08"],
     ["TF-07", "Master layout changes not saved", "Documentation only; page layout + rule kept (item 7)", "No change", "-"],
+]
+
+
+# Inbound e-mail channel (24 Dec 2026): builder e-mail creates the ZNSV case. E-screenshots in the evidence folder.
+EMAIL_SETTINGS = [
+    ["Channel name", "New Services"],
+    ["Channel e-mail", "Test mailbox alias owned by the consultant (masked in the screenshots). In production: the NNWW New Services mailbox."],
+    ["Tenant e-mail for automatic forwarding", "inbound_my1003362@mail.de.crm.cloud.sap (shown by the tenant; one address for all channels)"],
+    ["Direction", "Inbound"],
+    ["Object", "Case"],
+    ["Case Type", "New service (ZNSV)"],
+    ["Default Party", "Alpha Center (1000000), a standard demo account, used when the sender is not a known account"],
+    ["Auto-create an Individual Customer", "Off"],
+    ["Determination rules", "All Off (case type from business rules, AI, custom code; party from custom code)"],
+    ["Organizational units", "None"],
+    ["Status", "Active (after one-time password verification)"],
+]
+EMAIL_STEPS = [
+    "System Settings > All Settings > Emails > Channels. The tenant already had 15 channels of other users; none was changed.",
+    "Select + (new channel). Enter Channel Name 'New Services', Channel Email (the test mailbox alias), Direction Inbound, Object Case. Save. The channel is saved as Inactive.",
+    "Edit the channel. The fields Case Type and Default Party appear after the first save. Case Type = New service; Default Party = Alpha Center. Save ('Channel updated') (E01).",
+    "Select Activate. The tenant sends a one-time password to the channel address and shows 'Enter Verification Code (Step 1 of 2)'; status Pending (E02). The mailbox owner entered the code and selected Verify; status Active (E03). Determination rules stay Off (E04).",
+    "Test: a fictitious builder e-mail was sent To the channel address with a blind copy to the tenant forwarding address (this stands in for mailbox forwarding). Subject 'New water service request - Lot 12 TEST Subdivision, 200 Sample Road'.",
+    "Result: case 278 was created within a minute (E05): Case Type New service, phase Intake step 1 'Capture request details', Account Alpha Center, status Open (E06). The timeline shows 'Case created' and 'Email received' with the full e-mail (E07, E08).",
+]
+EMAIL_TESTS = [
+    ["TC-14.1", "Channel cannot receive before verification", "A first e-mail sent while the channel was Pending did not create a case.", "PASS"],
+    ["TC-14.2", "Builder e-mail creates a ZNSV case", "Case 278, Case Type New service, created from the e-mail.", "PASS"],
+    ["TC-14.3", "Case opens on the New Service flow", "Intake step 1 of 4 'Capture request details' with the help text.", "PASS"],
+    ["TC-14.4", "E-mail kept on the case", "Timeline 'Email received' with sender, recipient, subject and body.", "PASS"],
+    ["TC-14.5", "Unknown sender gets the default account", "Account = Alpha Center (Default Party).", "PASS"],
+    ["TC-14.6", "Category set by the channel", "Category empty: the channel has no category setting. The technician sets MF_NSV_* at step 1 (as designed, OD-NSV-04).", "INFO"],
+    ["TC-14.7", "Assignment", "Processor and team were set by the tenant's existing demo assignment (not the New Services team).", "FINDING"],
 ]

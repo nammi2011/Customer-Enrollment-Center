@@ -189,3 +189,11 @@ V07_TF06_stage_moved_in_condition.jpg|TF-06 fix: last Move-in step opens only at
 V08_TF06_help_text.jpg|TF-06 fix: Add Resolution Details step help text and entry condition
 V09_TF01_before.png|TF-01 cause: VAL-NSV-03 warned when category level 1 EQUALS MF_NSV
 V10_TF01_after.png|TF-01 fix: operator changed to 'Is not equal to'; Validation edited (active)
+E01_channel_settings_case_type_default_party.jpg|E-mail channel 'New Services': inbound, object Case, Case Type New service (ZNSV), Default Party Alpha Center; tenant forwarding address inbound_my1003362 (channel address and other users' channels masked)
+E02_channel_activate_one_time_password.jpg|Activate: the tenant sends a one-time password to the channel address; status Pending until the code is verified (entered by the mailbox owner)
+E03_channel_active.jpg|Channel 'New Services' ACTIVE after verification
+E04_channel_determination_rules_org_units.jpg|Determination rules all Off (case type comes from the channel); no organizational units
+E05_search_case_278_created_from_email.jpg|Case 278 found by the e-mail subject: created 12/24/26 9:59 AM, Account Alpha Center, status Open
+E06_case_278_quick_view_new_service_intake.jpg|Case 278 quick view: Case Type New service, Current Phase Intake, Account Alpha Center
+E07_case_278_flow_and_timeline.jpg|Case 278: Case Flow on Intake step 1 'Capture request details'; timeline shows 'Case created' and 'Email received' (sender masked)
+E08_case_278_builder_email_in_timeline.jpg|Case 278: the builder e-mail (fictitious) in the timeline with subject and body (sender and channel address masked)
