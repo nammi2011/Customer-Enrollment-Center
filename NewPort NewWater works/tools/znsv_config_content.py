@@ -4,13 +4,29 @@ then the testing details. Facts for the foundation objects and the Case Flow are
 import znsv_config_facts as F
 
 
+def _cfg_findings(b):
+    """Config record v1.1: TF-01 recommendation names the real cause (operator), see section 13."""
+    import copy
+    b = copy.deepcopy(b)
+    old = "Correct the VAL-NSV-03 condition (compare category level 1 display ID with MF_NSV, not the ID or name) and retest."
+    new = "Correct the VAL-NSV-03 operator: the rule used 'Equals' MF_NSV and must use 'Is not equal to' (done 23 Dec 2026, live; see section 13)."
+    n = 0
+    for r in b["rows"]:
+        for i, c in enumerate(r):
+            if c == old: r[i] = new; n += 1
+    assert n == 1
+    return b
+
+CONFIG_VERSION = "1.1"
+
+
 def shots(img, ids):
     return [img(i) for i in ids]
 
 
 def spec(caps, notes, img, T):
     c = T["counts"]()
-    c_ids = sorted(k.split("_", 1)[0] for k in caps if k[0] in "CF")
+    c_ids = sorted(k.split("_", 1)[0] for k in caps if k[0] in "CFV")
     key_tests = ["T02", "T07", "T28", "T35", "T36", "T38", "T42", "T46", "T51", "T52", "T53", "T59", "T60", "T64", "T69", "T72"]
     sections = [
         {"h": "1. Summary", "blocks": [
@@ -98,25 +114,34 @@ def spec(caps, notes, img, T):
         ]},
         {"h": "12. Findings, gaps and design changes", "blocks": [
             {"t": "h2", "text": "12.1 From testing"},
-            T["findings_table"](),
+            _cfg_findings(T["findings_table"]()),
             {"t": "h2", "text": "12.2 From configuration (tenant limits)"},
             {"t": "table", "headers": ["ID", "Finding", "Design change or action", "Evidence"], "widths": [0.6, 3.6, 4.3, 1.0], "rows": F.CONFIG_FINDINGS, "landscape": True, "size": 7.5},
         ]},
-        {"h": "13. Open items and next steps", "blocks": [
+        {"h": "13. Version 2: fixes for the testing findings", "blocks": [
+            {"t": "p", "text": "After testing, a new version of ZNSV was created to fix the findings. The case flow changes are in the v2 draft and are not active yet; the validation fix is live. A retest on a new case follows activation (section 14, item 1)."},
+            {"t": "table", "headers": ["Finding", "Problem", "Change", "State", "Evidence"], "widths": [0.6, 1.7, 2.6, 1.2, 0.9], "rows": F.V2_STATUS, "size": 8},
+            {"t": "h2", "text": "13.1 Steps performed"},
+            {"t": "numbered", "items": F.V2_STEPS},
+            {"t": "h2", "text": "13.2 Screenshots"},
+            *shots(img, ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10"]),
+        ]},
+        {"h": "14. Open items and next steps", "blocks": [
             {"t": "table", "headers": ["#", "Item", "Owner"], "widths": [0.4, 5.0, 1.6], "rows": F.OPEN_ITEMS},
         ]},
         {"h": "Appendix A. Notes recorded during configuration and testing", "blocks": [
             {"t": "p", "text": "Notes as recorded at the time. Where they differ from the sections above, those sections are current."},
             {"t": "bullets", "items": T["clean_notes"](notes)},
         ]},
-        {"h": "Appendix B. Configuration screenshot index", "blocks": [
+        {"h": "Appendix B. Configuration screenshot index (C, F and V)", "blocks": [
             {"t": "table", "headers": ["ID", "Caption"], "widths": [0.6, 6.4], "rows": [
                 [i, caps[next(k for k in caps if k.startswith(i + "_"))]] for i in c_ids]},
         ]},
     ]
-    return {"file": f"NNWW_SCv2_New_Services_ZNSV_Configuration_and_Test_Record_v{T['VERSION']}.docx",
+    return {"file": f"NNWW_SCv2_New_Services_ZNSV_Configuration_and_Test_Record_v{CONFIG_VERSION}.docx",
             "title": "New Services - ZNSV Configuration and Test Record",
             "subtitle": "SAP Service Cloud Version 2 - steps performed to configure the New Service case type ZNSV, and testing details",
-            "header": T["HEADER_C"], "version": T["VERSION"], "date": T["DATE"], "status": "Build record for review",
-            "history": [[T["VERSION"], T["DATE"], "First version: configuration steps (foundation, validations, autoflows, templates, approvals, mashups, Case Flow, page layout) with screenshots C05-C68 and F01-F12; testing details and findings."]],
+            "header": T["HEADER_C"].replace("v" + T["VERSION"], "v" + CONFIG_VERSION), "version": CONFIG_VERSION, "date": T["DATE"], "status": "Build record for review",
+            "history": [["1.0", T["DATE"], "First version: configuration steps (foundation, validations, autoflows, templates, approvals, mashups, Case Flow, page layout) with screenshots C05-C68 and F01-F12; testing details and findings."],
+                        [CONFIG_VERSION, T["DATE"], "Section 13 added: ZNSV version 2 fixes for TF-01, TF-02, TF-05 and TF-06 with screenshots V01-V10. VAL-NSV-03 facts and caption C07 corrected (v1.0 rule used Equals). Open items (section 14) updated. Caption corrections from a screenshot audit."]],
             "sections": sections}

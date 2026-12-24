@@ -19,6 +19,7 @@ SEQUENCE = [
     ["14", "Activation", "ZNSV version 1", "Active", "10"],
     ["15", "Page layout", "NewServiceCaseLayout + rule NewServiceLayoutTest; section 'New Service' with 12 fields", "Active", "10"],
     ["16", "Testing", "Case 277 end to end", "Done", "11"],
+    ["17", "Version 2", "ZNSV v2 draft with fixes for TF-02, TF-05, TF-06; VAL-NSV-03 operator fixed live (TF-01)", "Draft / live", "13"],
 ]
 
 NOT_BUILT = [
@@ -117,13 +118,13 @@ FOUNDATION_BLOCKS = [
 VALIDATIONS = [
     ["VAL-NSV-01", "NSVValFeeSent", "NSVStage = FSN Fee sent AND Deviation amount > 0.00 AND Approval reason Is Null = True (Forms)", "Error: 'Enter the approval reason and get approval for the deviation before you set the stage to Fee sent.'", "Active"],
     ["VAL-NSV-02", "NSVValCompleteMoveIn", "3 OR groups: lifecycle COMPLETED AND Move-in date Is Null = True AND category level 2 = MF_NSV_NSI / MF_NSV_SDF / MF_NSV_SPDE (Forms, 9 conditions)", "Error: 'Enter the move-in date before you complete this new service case.'", "Active"],
-    ["VAL-NSV-03", "NSVValCategory", "If case type = ZNSV AND category level 1 display ID is not equal to MF_NSV (Code Blocks)", "Warning: 'New service cases should use a MF_NSV category. Please check the category.'", "Active"],
+    ["VAL-NSV-03", "NSVValCategory", "If case type = ZNSV AND category level 1 display ID is not equal to MF_NSV (Code Blocks). v1.0 was saved with 'Equals' by mistake (cause of TF-01); corrected 23 Dec 2026 (V10).", "Warning: 'New service cases should use a MF_NSV category. Please check the category.'", "Active"],
 ]
 
 VALIDATION_STEPS = [
     "System Settings > Extensibility > Extensibility Administration > Case Service > Case > Validations tab (0 validations before; limit 5 per entity). Switch on 'Show Inactive Codelist' to pick draft ZNSV.",
     "VAL-NSV-02: Forms editor, three OR groups as above, message type Error, description 'VAL-NSV-02 New service completed needs move-in date'; save and activate (C05, C06).",
-    "VAL-NSV-03: Code Blocks editor, 'Is not equal to' operator; message type Warning, description 'VAL-NSV-03 New service category not under MF_NSV'; save and activate (C07).",
+    "VAL-NSV-03: Code Blocks editor; the operator must be 'Is not equal to' (C07 shows it was first saved with 'Equals', corrected in V10); message type Warning, description 'VAL-NSV-03 New service category not under MF_NSV'; save and activate (C07).",
     "VAL-NSV-01: Forms editor, conditions as above, message type Error, description 'VAL-NSV-01 Fee sent with deviation needs approval'; save and activate (C08, C09).",
     "Design deviations: VAL-NSV-02 uses lifecycle COMPLETED and no case-type row; its second part 'Cancelled needs stage CAN' was not built (code fields offer only Equals). VAL-NSV-01 uses an empty approval reason in place of 'not approved' (validations cannot read approval status).",
 ]
@@ -275,12 +276,32 @@ CONFIG_FINDINGS = [
 ]
 
 OPEN_ITEMS = [
-    ["1", "Fix the testing findings TF-01 to TF-06 (new ZNSV version) and retest (TF-07: see item 7).", "Configuration"],
-    ["2", "Add Contract Account (and the deferred S/4 fields) to the case and the layout; retest Payment step 1.", "Configuration"],
+    ["1", "Activate ZNSV version 2 (fixes for TF-02, TF-05, TF-06, section 13) and retest on a new case, including a blank deviation amount, TF-04 'Confirm payment' and the TF-01 validation fix (already live) (TF-07: see item 7).", "Configuration"],
+    ["2", "Decide on TF-03: create extension field NSVContractAccount (13th of 150) and add it with the deferred S/4 fields to NewServiceCaseLayout; retest Payment step 1.", "NNWW decision / Configuration"],
     ["3", "Approve autoflow activation (173, 174, 175, 178, 183) and test notifications.", "NNWW decision"],
     ["4", "Configure an outbound e-mail sender; build AF-NSV-01, 03, 05 and the e-mail parts of 04/07; add step 21.", "Tenant admin"],
     ["5", "Create approver users (supervisor, Accounting); set thresholds; build second approvers and test approve/reject.", "NNWW / Finance"],
     ["6", "Replace the mashup placeholder host with the NNWW S/4HANA launchpad; confirm F2429 intent and GUI parameters.", "S/4 team"],
     ["7", "Assign NewServiceCaseLayout by role for real users, not one user name.", "Configuration"],
-    ["8", "Update the design documents: YB/YC/YD codes, NSV* names, 150-field limit, findings in this record.", "Solution design"],
+    ["8", "Design document updated to v1.1 with the tenant screenshots and findings; BPD 10 to follow.", "Solution design"],
+]
+
+
+# Version 2 of ZNSV (23 Dec 2026): fixes for the testing findings. V-screenshots in the evidence folder.
+V2_STEPS = [
+    "Case Types > ZNSV > version 1 > Action (...) > Create New Version. A draft copy of v1 opens (V01). The version description is copied from v1 and cannot be edited there.",
+    "Case Flow > Construction > 'Release NSI order (payment gate)' > edit > Mandatory Step on > Save. The Construction phase now shows * (V03, V04). Fixes TF-05.",
+    "Case Flow > Fee > 'Send fee sheet' > Create Pre-conditions. Step preconditions can read Approval Status (V02). Built: Match Any of NSVDeviationAmount content <= 0, or Approval Status = Approved. A third row 'NSVDeviationAmount Is Null' was rejected ('Operator || expects 2 operands', V05) and removed. Help text extended (V06). Fixes TF-02.",
+    "Case Flow > Move-in > 'Add Resolution Details, Classify and Complete' > Create Pre-conditions: New service stage = 'Moved in / Certified / Completed'; help text rewritten (V07, V08). The last mandatory step, and so the case, cannot be finished before the stage is set. Fixes TF-06.",
+    "Close the draft without activating. ZNSV v1 stays active until v2 is approved and activated.",
+    "Extensibility Administration > Case Service > Case > Validations > NSVValCategory > edit. The rule used 'Equals' MF_NSV, so it warned on correct New service cases (V09). Operator changed to 'Is not equal to' > Save and Activate: 'Validation edited' (V10). Fixes TF-01; the rule was already active, so the fix is live. The rule description ('VAL-NSV-03 New service category not under MF_NSV') was not kept after the save; the Description field is empty (V10). This does not affect the rule.",
+]
+V2_STATUS = [
+    ["TF-01", "Category warning on correct cases", "VAL-NSV-03 operator corrected (Equals -> Is not equal to)", "Fixed, live", "V09, V10"],
+    ["TF-02", "Fee phase finished without approved deviation", "'Send fee sheet' precondition: deviation <= 0 OR Approval Status = Approved", "Fixed in v2 draft", "V02, V05, V06"],
+    ["TF-03", "No Contract Account field on the case", "Needs a new extension field NSVContractAccount and layout change", "Open - decision (item 2)", "-"],
+    ["TF-04", "'Confirm payment' showed Done", "Step setup checked: mandatory, no precondition, nothing to change", "Retest in v2 (item 1)", "-"],
+    ["TF-05", "Construction had no mandatory step", "'Release NSI order (payment gate)' set mandatory", "Fixed in v2 draft", "V03, V04"],
+    ["TF-06", "Case completed before stage Moved in", "Last Move-in step precondition: stage = Moved in / Certified / Completed", "Fixed in v2 draft", "V07, V08"],
+    ["TF-07", "Master layout changes not saved", "Documentation only; page layout + rule kept (item 7)", "No change", "-"],
 ]

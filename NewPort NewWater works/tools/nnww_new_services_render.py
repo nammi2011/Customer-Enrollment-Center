@@ -109,10 +109,39 @@ class Doc:
         for ln in lines:
             q = c.add_paragraph(); q.paragraph_format.space_after = Pt(1)
             runs(q, ln, size=8.5)
+        # keep a box on one page (title, lines and caption together)
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        trPr = t.rows[0]._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+        for q in c.paragraphs[:-1]:
+            q.paragraph_format.keep_with_next = True
         self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
     def shot(self, b, width):
-        lines = [f"Screenshot {b.get('id', '')} - to be added after the configuration.",
+        if b.get("files"):   # captured tenant screenshot(s), paths relative to the New Service folder
+            from docx.enum.text import WD_ALIGN_PARAGRAPH
+            from docx.image.image import Image as DocxImage
+            ns = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "Solution Design", "Service Cloud", "New Service")
+            for i, f in enumerate(b["files"]):
+                path = os.path.join(ns, f)
+                im = DocxImage.from_file(path)
+                natural = im.px_width / 96.0
+                maxh = 4.2 if len(b["files"]) == 1 else 3.3          # keep images, caption and note on one page
+                w = min(6.3, width - 0.4, max(natural, 3.0), maxh * im.px_width / im.px_height)
+                self.doc.add_picture(path, width=Inches(w))
+                p = self.doc.paragraphs[-1]
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_with_next = True
+                p.paragraph_format.space_after = Pt(1)
+            q = self.doc.add_paragraph()
+            q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            q.paragraph_format.space_after = Pt(8)
+            src = ", ".join(os.path.basename(f).split("_", 1)[0] for f in b["files"])
+            runs(q, f"**Screenshot {b.get('id', '')}** - {b.get('caption', '')} (tenant evidence {src})", size=8.5, color=GREY)
+            return
+        pending = self.spec.get("shot_pending", "to be added after the configuration.")
+        lines = [f"Screenshot {b.get('id', '')} - {pending}",
                  b.get("caption", "")]
         if b.get("path"):
             lines.append("Screen: " + b["path"])

@@ -107,8 +107,10 @@ def img(i, caption=None):
     return {"t": "shot", "img": True, "id": i, "caption": caption}
 
 
-def main():
-    for build in (C.test_evidence_spec, C.config_record_spec):
+def main(which="config"):
+    """which: 'config' (default; the test document v1.0 is final) or 'all'."""
+    builds = (C.test_evidence_spec, C.config_record_spec) if which == "all" else (C.config_record_spec,)
+    for build in builds:
         spec = build(CAPS, NOTES, img)
         out = os.path.join(TB, spec["file"])
         Doc(spec).render(out)
@@ -117,4 +119,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "config")
