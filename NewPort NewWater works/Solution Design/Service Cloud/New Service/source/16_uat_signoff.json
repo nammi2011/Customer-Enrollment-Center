@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_UAT_SignOff_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_UAT_SignOff_v1.1.docx",
  "title": "New Services - UAT Sign-off",
  "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - New Services and Development Requests (BPD-10): user acceptance test result and sign-off template",
  "header": "NNWW  |  SCv2 New Services UAT Sign-off",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "Document ID DOC-NSV-21. Template to fill during and at the end of UAT. Prefilled: scope, planned counts, criteria, candidate risks and signatory roles. Blank: results, defects, decisions and signatures."
@@ -15,6 +15,11 @@
    "1.0",
    "23 December 2026",
    "First version: UAT sign-off template for TS-NSV-01 to -40, IF-NSV-01 to -16 and RPT-NSV-01 to -19, linked to cutover go / no-go GNG-NSV-03."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: TMD Dashboard in the case. Scripts TS-NSV-43 (MSH-NSV-08 opens from the case with BP, CA and Premise) and TS-NSV-44 (step 20 blocked while Premise or Installation is empty) added to scope, counts and sign-off; entry criteria UAT-EN-12, -13; exit criteria UAT-EX-13, -14; risks UAT-R-13, -14; coverage of MSH-NSV-08 and XF-NSV-05 / -06."
   ]
  ],
  "sections": [
@@ -159,17 +164,17 @@
      "rows": [
       [
        "DOC-NSV-01",
-       "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0.docx",
+       "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.2.docx",
        "Design IDs; scenarios NSV-E2E-01 to -22 (section 9); Appendix D"
       ],
       [
        "DOC-NSV-02",
-       "BPD 10 New Services and Development Requests v0.4.docx",
+       "BPD 10 New Services and Development Requests v0.5.docx",
        "Business process steps T01-T30 being accepted"
       ],
       [
        "DOC-NSV-03",
-       "NNWW_SCv2_New_Services_Test_Scripts_v1.0.xlsx",
+       "NNWW_SCv2_New_Services_Test_Scripts_v1.1.xlsx",
        "Scripts, steps, test data, defect log, open points"
       ],
       [
@@ -179,12 +184,12 @@
       ],
       [
        "DOC-NSV-13",
-       "NNWW_SCv2_New_Services_Cutover_Plan_v1.0.xlsx",
+       "NNWW_SCv2_New_Services_Cutover_Plan_v1.1.xlsx",
        "Go / no-go GNG-NSV-03; smoke tests CO-NSV-405 to -412"
       ],
       [
        "DOC-NSV-14",
-       "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.0.docx",
+       "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.1.docx",
        "Open Medium / Low defects move to the hypercare log"
       ],
       [
@@ -218,7 +223,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "UAT covers 40 test scripts with 270 steps: TS-NSV-01 to -22 (one per scenario NSV-E2E-01 to -22), TS-NSV-23 to -37 (negative, error, security and optional) and TS-NSV-38 to -40 [propose] (reports smoke test, SC-I10, demo exception). 17 scripts have cycle 'SIT and UAT' and are run by the business in UAT. The others are SIT scripts; their SIT result is accepted as evidence. Four High priority SIT scripts are re-run in UAT with key users [propose]."
+     "text": "UAT covers 42 test scripts with 284 steps: TS-NSV-01 to -22 (one per scenario NSV-E2E-01 to -22), TS-NSV-23 to -37 (negative, error, security and optional), TS-NSV-38 to -40 [propose] (reports smoke test, SC-I10, demo exception) and TS-NSV-43, -44 [propose] (TMD Dashboard mashup MSH-NSV-08 and the step 20 completion control, CR-NSV-TMD). 19 scripts have cycle 'SIT and UAT' and are run by the business in UAT. The others are SIT scripts; their SIT result is accepted as evidence. Four High priority SIT scripts are re-run in UAT with key users [propose]."
     },
     {
      "t": "h2",
@@ -293,14 +298,19 @@
        "DOC-NSV-03 Test data sheet (TD-BP, TD-PR, TD-CA, TD-FEE, TD-USR)"
       ],
       [
+       "Case type ZNSV version and MSH-NSV-08",
+       "",
+       "ZNSV version 2 (help texts name MSH-NSV-08; step 20 precondition with Premise and Installation). MSH-NSV-08 host and transaction code: placeholder ZTMD_TBC until OD-NSV-44 [confirm]"
+      ],
+      [
        "Design version tested",
        "",
-       "DOC-NSV-01 v1.0; BPD 10 v0.4"
+       "DOC-NSV-01 v1.2; BPD 10 v0.5"
       ],
       [
        "Test Scripts workbook version",
        "",
-       "DOC-NSV-03 v1.0"
+       "DOC-NSV-03 v1.1"
       ]
      ]
     },
@@ -330,15 +340,15 @@
      "rows": [
       [
        "A New Service Installation (NSI)",
-       "01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39",
-       "01, 03, 04, 05, 06, 08, 10, 18, 21, 24, 26, 34, 36, 38",
-       "Intake, triage, fee sheet, approvals AP-NSV-01 to -04, CAA1, New Service run, payment gate, release"
+       "01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 18, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 43, 44",
+       "01, 03, 04, 05, 06, 08, 10, 18, 21, 24, 26, 34, 36, 38, 43, 44",
+       "Intake, triage, fee sheet, approvals AP-NSV-01 to -04, CAA1, New Service run, payment gate, release; TMD Dashboard from the case (MSH-NSV-08); step 20 needs Premise and Installation"
       ],
       [
        "B System Development Fee (SDF)",
-       "06, 07, 11, 21, 22, 28, 31, 34, 35, 37, 38, 39",
-       "06, 11, 21, 34, 38",
-       "Manual Posting of SDF, tap classification (IE02), meter-set order"
+       "06, 07, 11, 21, 22, 28, 31, 34, 35, 37, 38, 39, 43, 44",
+       "06, 11, 21, 34, 38, 43, 44",
+       "Manual Posting of SDF, tap classification (IE02), meter-set order; TMD Dashboard Data Environment and Create NSI Order (MSH-NSV-08)"
       ],
       [
        "C Service adjustment",
@@ -360,9 +370,9 @@
       ],
       [
        "F Updating tap information",
-       "15, 34, 35, 38",
-       "34, 38",
-       "ES56 / IE02 update; replication to SCv2 (step 14)"
+       "15, 34, 35, 38, 43",
+       "34, 38, 43",
+       "ES56 / IE02 update; replication to SCv2 (step 14); Connection Object change in the TMD Dashboard (MSH-NSV-08)"
       ],
       [
        "G Releasing taps",
@@ -372,15 +382,15 @@
       ],
       [
        "H Installation report and move-in",
-       "01, 16, 17, 18, 19, 29, 34, 35, 38",
-       "01, 16, 18, 19, 34, 38",
-       "#18, D5 or SC-I11, S4-NSV-03, move-in wizard, BPEM"
+       "01, 16, 17, 18, 19, 29, 34, 35, 38, 43",
+       "01, 16, 18, 19, 34, 38, 43",
+       "#18, D5 or SC-I11, S4-NSV-03, move-in wizard, BPEM; meter-set reading in the TMD Dashboard"
       ],
       [
        "I 2-inch sprinkler with detector check (SPDE)",
-       "20, 32, 34, 35, 38",
-       "20, 34, 38",
-       "S4-NSV-01 SPDE installation type"
+       "20, 32, 34, 35, 38, 43, 44",
+       "20, 34, 38, 43, 44",
+       "S4-NSV-01 SPDE installation type; Create New Service in the TMD Dashboard; step 20 control"
       ]
      ]
     },
@@ -899,6 +909,30 @@
        "01, 03, 05",
        "",
        ""
+      ],
+      [
+       "TS-NSV-43",
+       "TMD Dashboard mashup MSH-NSV-08 opens from the case with BP, CA and Premise [propose]",
+       "NSV-E2E-11",
+       "Positive",
+       "A, B, F, H, I",
+       "UAT",
+       "High",
+       "01, 02, 03, 05",
+       "",
+       ""
+      ],
+      [
+       "TS-NSV-44",
+       "Step 20 blocked while Premise or Installation is empty [propose]",
+       "NSV-E2E-01",
+       "Negative",
+       "A, B, I",
+       "UAT",
+       "High",
+       "01",
+       "",
+       ""
       ]
      ]
     },
@@ -1300,7 +1334,7 @@
      "rows": [
       [
        "A New Service Installation (NSI)",
-       "29",
+       "31",
        "",
        "",
        "",
@@ -1310,7 +1344,7 @@
       ],
       [
        "B System Development Fee (SDF)",
-       "12",
+       "14",
        "",
        "",
        "",
@@ -1350,7 +1384,7 @@
       ],
       [
        "F Updating tap information",
-       "4",
+       "5",
        "",
        "",
        "",
@@ -1370,7 +1404,7 @@
       ],
       [
        "H Installation report and move-in",
-       "9",
+       "10",
        "",
        "",
        "",
@@ -1380,7 +1414,7 @@
       ],
       [
        "I 2-inch sprinkler with detector check (SPDE)",
-       "5",
+       "7",
        "",
        "",
        "",
@@ -1390,7 +1424,7 @@
       ],
       [
        "**Total (unique scripts)**",
-       "**40**",
+       "**42**",
        "",
        "",
        "",
@@ -1427,7 +1461,7 @@
      "rows": [
       [
        "Positive",
-       "20",
+       "21",
        "",
        "",
        "",
@@ -1436,7 +1470,7 @@
       ],
       [
        "Negative",
-       "7",
+       "8",
        "",
        "",
        "",
@@ -1481,7 +1515,7 @@
       ],
       [
        "**Total**",
-       "**40**",
+       "**42**",
        "",
        "",
        "",
@@ -1517,7 +1551,7 @@
      "rows": [
       [
        "High",
-       "15",
+       "17",
        "",
        "",
        "",
@@ -1571,7 +1605,7 @@
      "rows": [
       [
        "Run in UAT (cycle 'SIT and UAT' plus the four re-runs)",
-       "21",
+       "23",
        "",
        "",
        "",
@@ -1615,7 +1649,7 @@
      ],
      "rows": [
       [
-       "270",
+       "284",
        "",
        "",
        "",
@@ -1686,11 +1720,19 @@
       ],
       [
        "Mashups",
-       "MSH-NSV-01 to -07",
-       "7",
+       "MSH-NSV-01 to -08",
+       "8",
        "",
        "",
-       "MSH-NSV-06, -07 when the URLs are confirmed"
+       "MSH-NSV-06, -07 when the URLs are confirmed; MSH-NSV-08 real screen check only after the transaction code or app is set (OD-NSV-44)"
+      ],
+      [
+       "Case fields for technical master data (ZNSV version 2)",
+       "XF-NSV-05 Premise, XF-NSV-06 Installation",
+       "2",
+       "",
+       "",
+       "Step 20 precondition (TS-NSV-44) and MSH-NSV-08 binding (TS-NSV-43)"
       ],
       [
        "Exceptions",
@@ -2220,7 +2262,7 @@
       ],
       [
        "UAT-EN-07",
-       "Open decisions that change test results have a decision or an agreed test value: OD-NSV-01, -02 (test threshold 1,000.00), -04, -08, -09, -14, -18, -25",
+       "Open decisions that change test results have a decision or an agreed test value: OD-NSV-01, -02 (test threshold 1,000.00), -04, -08, -09, -14, -18, -25, -44 (TMD Dashboard: keep the custom transaction or move to standard apps)",
        "Decision log; Open points sheet",
        "CO-NSV-003; GNG-NSV-02",
        "Must",
@@ -2262,6 +2304,24 @@
        "Should",
        "",
        ""
+      ],
+      [
+       "UAT-EN-12",
+       "Case type ZNSV version 2 active in the UAT tenant: help texts of steps 2, 4, 9, 13, 14, 18 and 20 name MSH-NSV-08; step 20 precondition with Premise and Installation; fields XF-NSV-05 and XF-NSV-06 built; mashup MSH-NSV-08 created",
+       "Case type screen; field list; mashup list",
+       "DOC-NSV-01 TMD Dashboard section; CO-NSV-116 to -118",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EN-13",
+       "MSH-NSV-08 points to the UAT S/4 host with the real transaction code or app (OD-NSV-44) and the confirmed URL parameter names; S/4 authorisation for the TMD actions given to the test users (full for R-NSV-01, display for R-NSV-02). If not met, TS-NSV-43 steps 3, 4 and 6 to 8 are Blocked (UAT-R-13)",
+       "Mashup Authoring screen; S/4 role list",
+       "OD-NSV-44; CO-NSV-019, -020",
+       "Should",
+       "",
+       ""
       ]
      ]
     },
@@ -2293,7 +2353,7 @@
      "rows": [
       [
        "UAT-EX-01",
-       "All scripts with UAT run 'UAT' (21 scripts) run in UAT and Passed",
+       "All scripts with UAT run 'UAT' (23 scripts) run in UAT and Passed",
        "Table 2.3; DOC-NSV-03",
        "GNG-NSV-03",
        "Must",
@@ -2395,6 +2455,24 @@
        "Evidence filed (Appendix A) and all mandatory signatures in section 7",
        "Appendix A; section 7",
        "GNG-NSV-03",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-13",
+       "TMD Dashboard from the case: TS-NSV-43 Passed. MSH-NSV-08 opens from the case with Business Partner, Contract Account and Premise; display and change actions work by role; Customer Service and Supervisor have no TMD action",
+       "Table 2.3",
+       "MSH-NSV-08; GNG-NSV-21",
+       "Must",
+       "",
+       ""
+      ],
+      [
+       "UAT-EX-14",
+       "Case resolution control: TS-NSV-44 Passed. Step 20 cannot be completed while Premise or Installation is empty; it completes when both are filled and the stage is DON",
+       "Table 2.3",
+       "XF-NSV-05, -06; T20",
        "Must",
        "",
        ""
@@ -2633,6 +2711,22 @@
        "Monthly export of RPT-NSV-01 and S4-NSV-03 to a spreadsheet [propose]",
        "R-NSV-05",
        ""
+      ],
+      [
+       "UAT-R-13",
+       "TMD Dashboard transaction code or standard app not decided: MSH-NSV-08 still has the placeholder ZTMD_TBC; TS-NSV-43 partly Blocked",
+       "OD-NSV-44; DOC-NSV-03 open point 27",
+       "Open the TMD Dashboard or the S/4 apps from the S/4 launchpad; copy Premise and Installation to the case by hand",
+       "R-NSV-01",
+       ""
+      ],
+      [
+       "UAT-R-14",
+       "Step 20 precondition also blocks cases without a new installation (INFO, FLOWTEST)",
+       "DOC-NSV-03 open point 28",
+       "Add a category or purpose condition to the precondition before the production build [confirm]",
+       "R-NSV-05",
+       ""
       ]
      ]
     },
@@ -2791,7 +2885,7 @@
       ],
       [
        "New Services Administrative Technician (R-NSV-01) - key user",
-       "Intake, triage, fee, payment gate, release, move-in (TS-NSV-01 to -13, -20, -21)",
+       "Intake, triage, fee, payment gate, release, move-in (TS-NSV-01 to -13, -20, -21); TMD Dashboard from the case and step 20 control (TS-NSV-43, -44)",
        "Yes",
        "",
        "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
@@ -2801,7 +2895,7 @@
       ],
       [
        "New Services Engineering Specialist (R-NSV-02) - key user",
-       "Research, tap data, SDF and SPDE (TS-NSV-01, -05, -11, -12, -15, -20)",
+       "Research, tap data, SDF and SPDE (TS-NSV-01, -05, -11, -12, -15, -20); TMD Dashboard display actions (TS-NSV-43)",
        "Yes",
        "",
        "[ ] Accept    [ ] Reject\n[ ] Accept with conditions",
@@ -3035,6 +3129,11 @@
       [
        "Screenshots SS-NSV of DOC-NSV-01 Appendix C taken during UAT, where the script names them",
        "Test lead",
+       ""
+      ],
+      [
+       "MSH-NSV-08 in the case pane with the passed parameters, and the step 20 block message (TS-NSV-43 step 2, TS-NSV-44 step 1)",
+       "Administrative Technician (R-NSV-01)",
        ""
       ],
       [

@@ -1,11 +1,11 @@
 {
  "kind": "xlsx",
- "file": "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.0.xlsx",
+ "file": "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.1.xlsx",
  "title": "NNWW SCv2 New Services - Data Model and Field Mapping",
  "subtitle": "Objects, relations, ZNSV extension fields, SCv2 - S/4 interface mapping, CRM migration mapping, code lists and report field mapping",
  "header": "NNWW  |  SCv2 New Services Data Model and Field Mapping",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "DOC-NSV-20 of the New Services pack. All IDs follow the End-to-End Solution Design v1.0 (DOC-NSV-01), Appendix D. Migration steps and rules follow the Data Migration Steps v1.0 (DOC-NSV-12).",
@@ -17,6 +17,11 @@
    "1.0",
    "23 December 2026",
    "First version: 32 objects, 21 relations, 31 extension fields, 72 interface mapping rows for IF-NSV-01 to -16, 35 migration rows, 83 code list values, 72 report field rows for RPT-NSV-01 to -19."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: extension fields Premise (XF-NSV-05) and Installation (XF-NSV-06) set to status 'Existing (built in ZNSV version 2)', used in the step 20 precondition and in the MSH-NSV-08 TMD Dashboard binding; Contract account (XF-NSV-04) bound to MSH-NSV-08. Data model, relations, SCv2-S4 mapping (MSH-NSV-08 rows), migration row MAP-NSV-019, report field rows for RPT-NSV-01 and open points (OD-NSV-44, point 16) updated."
   ]
  ],
  "sheets": [
@@ -36,7 +41,7 @@
     ],
     [
      "Master",
-     "All IDs come from the End-to-End Solution Design v1.0 (DOC-NSV-01, 'SD'): steps T01-T30, exceptions E1-E17, AF-NSV, AP-NSV, AL-NSV, VAL-NSV, DET-NSV, MSH-NSV, IF-NSV (D.2), RPT-NSV (D.3), R-NSV (D.1), OD-NSV. Migration steps and rules come from the Data Migration Steps v1.0 (DOC-NSV-12).",
+     "All IDs come from the End-to-End Solution Design v1.0 (DOC-NSV-01, 'SD'): steps T01-T30, exceptions E1-E17, AF-NSV, AP-NSV, AL-NSV, VAL-NSV, DET-NSV, MSH-NSV, IF-NSV (D.2), RPT-NSV (D.3), R-NSV (D.1), OD-NSV. Migration steps and rules come from the Data Migration Steps v1.0 (DOC-NSV-12). CR-NSV-TMD (24 Dec 2026): MSH-NSV-08 TMD Dashboard, ZNSV version 2 and OD-NSV-44 follow the Solution Design v1.2.",
      "SD Appendix D"
     ],
     [
@@ -343,9 +348,9 @@
      "Service premise of the new service.",
      "Premise number (EVBS-VSTELLE, 10)",
      "Premise type, connection object, address",
-     "S4-NSV-01 at T07",
+     "S4-NSV-01 at T07; TMD Dashboard Create New Service or Create TMD (MSH-NSV-08)",
      "1 case : 0..1",
-     "XF-NSV-05",
+     "XF-NSV-05; MSH-NSV-08 parameter Premise; step 20 precondition (ZNSV version 2)",
      "FU p.29-30; EV p.2"
     ],
     [
@@ -355,9 +360,9 @@
      "Water, sewer and solid waste installations of the premise.",
      "Installation number (EANL-ANLAGE, 10)",
      "Division, premise, installation type, rate category",
-     "S4-NSV-01 at T07; contract at T19",
+     "S4-NSV-01 at T07; contract at T19; TMD Dashboard Create New Service (MSH-NSV-08)",
      "1 case : 1..n (main water installation stored)",
-     "XF-NSV-06 (main water installation)",
+     "XF-NSV-06 (main water installation); step 20 precondition (ZNSV version 2)",
      "FU p.30-31; EV p.6-7; API p.17-19"
     ],
     [
@@ -563,7 +568,7 @@
      "C",
      "XF-NSV-05 Premise",
      "Technician (T02 or T07)",
-     "SC-I11 finds the open case by this field [confirm]; one open ZNSV case per premise [propose]",
+     "SC-I11 finds the open case by this field [confirm]; one open ZNSV case per premise [propose]; must be filled before step 20 can complete (ZNSV version 2) [propose]",
      "SD 7 box"
     ],
     [
@@ -574,7 +579,7 @@
      "C",
      "XF-NSV-06 Installation",
      "Technician from the run result (R7)",
-     "Other installations (sewer, solid waste) are found from the premise",
+     "Other installations (sewer, solid waste) are found from the premise; must be filled before step 20 can complete (ZNSV version 2) [propose]",
      "SD 6.2"
     ],
     [
@@ -866,7 +871,7 @@
      "-",
      "T06 (step 8)",
      "Technician from the CAA1 result (MSH-NSV-01)",
-     "Step 9 precondition",
+     "Step 9 precondition; MSH-NSV-08 parameter ContractAccount",
      "IF-NSV-02, -04, -05, -08, -10",
      "'NSV - Payment link' placeholder [confirm Q18, OD-NSV-09]",
      "RPT-NSV-04, -10",
@@ -878,39 +883,39 @@
      "XF-NSV-05",
      "Premise",
      "Premise",
-     "Existing",
+     "Existing (built in ZNSV version 2)",
      "Text",
      "10, numeric with leading zeros",
      "-",
      "-",
-     "T02 (existing premise) or T07 (new premise)",
-     "Technician",
-     "MSH-NSV-04 parameter",
+     "T02 (existing premise) or T07 (new premise); checked at step 20",
+     "Technician (from the TMD Dashboard, MSH-NSV-08)",
+     "MSH-NSV-04 parameter; MSH-NSV-08 parameter Premise; step 20 precondition (not empty)",
      "IF-NSV-03, -06, -07 (case lookup), -09",
      "-",
-     "RPT-NSV-12, -18",
-     "PREMISE",
-     "C: SDF, ADJ, DEMO at triage; NSI, SPDE from T07",
-     "Key for SC-I11 and D4 to find the open case [confirm]."
+     "RPT-NSV-12, -18; RPT-NSV-01 (optional column)",
+     "PREMISE; MIG-NSV-31; check MIG-NSV-R14",
+     "C: SDF, ADJ, DEMO at triage; NSI, SPDE from T07; before step 20 (ZNSV version 2) [propose]",
+     "Key for SC-I11 and D4 to find the open case [confirm]. Deferred in the first tenant build; built with ZNSV version 2 in the Utility Client test tenant on 24 Dec 2026 (CR-NSV-TMD). Text field: the step 20 precondition uses Not equal to (empty), as there is no is-not-empty operator."
     ],
     [
      "XF-NSV-06",
      "Installation",
      "Installation",
-     "Existing",
+     "Existing (built in ZNSV version 2)",
      "Text",
      "10, numeric with leading zeros",
      "-",
      "-",
-     "T07",
-     "Technician from the run result (R7)",
-     "-",
+     "T07 (step 9, from the Create New Service result); checked at step 20",
+     "Technician from the run result (R7) or the TMD Dashboard (MSH-NSV-08)",
+     "Step 9 record; step 20 precondition (not empty)",
      "IF-NSV-05 (move-in), IF-NSV-07 (case lookup)",
      "-",
-     "RPT-NSV-13",
-     "INSTALLATION",
-     "C: NSI, SPDE from T07",
-     "Main water installation. Sewer and solid waste installations come from the premise [propose]."
+     "RPT-NSV-13; RPT-NSV-01 (optional column)",
+     "INSTALLATION; MIG-NSV-31; check MIG-NSV-R14",
+     "C: NSI, SPDE from T07; before step 20 (ZNSV version 2) [propose]",
+     "Main water installation. Sewer and solid waste installations come from the premise [propose]. Deferred in the first tenant build; built with ZNSV version 2 on 24 Dec 2026 (CR-NSV-TMD)."
     ],
     [
      "XF-NSV-07",
@@ -1412,7 +1417,8 @@
      "New",
      "Existing",
      "New (contingent)",
-     "Existing (programme migration field)"
+     "Existing (programme migration field)",
+     "Existing (built in ZNSV version 2)"
     ]
    }
   },
@@ -1816,6 +1822,54 @@
      "M",
      "T12",
      "Step 13; AF-NSV-03"
+    ],
+    [
+     "IF-NSV-04",
+     "MSH-NSV-08",
+     "SCv2 -> S/4 (mashup)",
+     "Case.Account.External ID (default external BP ID)",
+     "TMD Dashboard.BusinessPartner (URL parameter)",
+     "Mashup parameter; only the BP number; parameter name [confirm with the S/4 team]",
+     "-",
+     "M",
+     "T02, T03, T07, T12, T19, T20",
+     "MSH-NSV-08; SG p.185-188"
+    ],
+    [
+     "IF-NSV-04",
+     "MSH-NSV-08",
+     "SCv2 -> S/4 (mashup)",
+     "Case.Contract account (XF-NSV-04, NSVContractAccount)",
+     "TMD Dashboard.ContractAccount (URL parameter)",
+     "Empty before step 8; parameter name [confirm]",
+     "-",
+     "O",
+     "T07, T12, T19",
+     "MSH-NSV-08"
+    ],
+    [
+     "IF-NSV-04",
+     "MSH-NSV-08",
+     "SCv2 -> S/4 (mashup)",
+     "Case.Premise (XF-NSV-05)",
+     "TMD Dashboard.Premise (URL parameter)",
+     "Empty for an undeveloped lot: user searches by address or subdivision (F4); parameter name [confirm]",
+     "-",
+     "O",
+     "T02, T03, T07, T20",
+     "MSH-NSV-08"
+    ],
+    [
+     "IF-NSV-04",
+     "MSH-NSV-08",
+     "S/4 -> SCv2 (user copy)",
+     "TMD Dashboard Create New Service result.Premise; Installation (water)",
+     "Case.Premise (XF-NSV-05); Case.Installation (XF-NSV-06)",
+     "Copied by the technician at step 9; both must be filled before step 20 (ZNSV version 2) [propose]",
+     "-",
+     "M",
+     "T07",
+     "SOP p.15-16, p.120-121"
     ],
     [
      "IF-NSV-05",
@@ -2578,10 +2632,10 @@
      "S/4 premise and installation",
      "Premise (XF-NSV-05); Installation (XF-NSV-06)",
      "Text 10",
-     "Text with leading zeros (SG2026 p.820)",
+     "Text with leading zeros (SG2026 p.820); must be filled for NSI, SDF, SPDE past step 9 (MIG-NSV-31)",
      "C",
      "MIG-NSV-15",
-     "MIG-NSV-R3",
+     "MIG-NSV-R3, -R14",
      "9990000501; 9990000601"
     ],
     [
@@ -3689,6 +3743,30 @@
      "DEMO only"
     ],
     [
+     "RPT-NSV-01",
+     "Open ZNSV cases by stage and category",
+     "Premise (optional column)",
+     "SCv2",
+     "Case",
+     "Case extension field: saved search (SG p.20) with the field as a column, and export [confirm]; SAC extension data source only if offered (SG2026 p.955-956, p.960-961) [confirm, OD-NSV-28]: XF-NSV-05",
+     "-",
+     "Optional: stage INS or later and field empty [confirm filter on empty text]",
+     "-",
+     "Empty = step 20 blocked (ZNSV version 2)"
+    ],
+    [
+     "RPT-NSV-01",
+     "Open ZNSV cases by stage and category",
+     "Installation (optional column)",
+     "SCv2",
+     "Case",
+     "Case extension field: saved search (SG p.20) with the field as a column, and export [confirm]; SAC extension data source only if offered (SG2026 p.955-956, p.960-961) [confirm, OD-NSV-28]: XF-NSV-06",
+     "-",
+     "As above",
+     "-",
+     "Empty = step 20 blocked (ZNSV version 2)"
+    ],
+    [
      "RPT-NSV-02",
      "Open cases by jurisdiction",
      "Jurisdiction",
@@ -4519,6 +4597,14 @@
      "Open"
     ],
     [
+     "OD-NSV-44 [confirm]",
+     "TMD Dashboard: keep the custom S/4 transaction or move to S/4 standard apps (Manage Connection Objects / Premises / Installations / Devices). Also: real transaction code or intent for MSH-NSV-08 (placeholder ZTMD_TBC) and the URL parameter names BusinessPartner, ContractAccount, Premise.",
+     "SCv2-S4 mapping; Extension fields",
+     "S/4 programme; SCv2 lead",
+     "MSH-NSV-08; SD 5.10",
+     "Open"
+    ],
+    [
      "1",
      "Technical names of the extension fields are created from the label (SG p.55). Check the generated names before rules and the import template use them.",
      "Extension fields",
@@ -4636,6 +4722,14 @@
      "Code lists",
      "S/4 programme",
      "SD 6.4",
+     "Open"
+    ],
+    [
+     "16",
+     "Step 20 precondition 'Premise and Installation not empty' (ZNSV version 2): how do categories without a new installation (INFO, FLOWTEST, and DEMO or ADJ if no installation is recorded) complete step 20? Options: precondition only for NSI, SDF, SPDE, or a fixed value such as 'N/A' [confirm in tenant].",
+     "Extension fields",
+     "SCv2 lead; New Services Supervisor",
+     "XF-NSV-05, -06; CR-NSV-TMD",
      "Open"
     ]
    ],

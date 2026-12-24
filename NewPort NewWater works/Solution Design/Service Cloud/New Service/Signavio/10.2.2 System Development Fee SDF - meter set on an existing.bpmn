@@ -79,12 +79,12 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_2_f4</incoming><outgoing>P10_2_2_f5</outgoing>
     </serviceTask>
     <userTask id="P10_2_2_t5" name="10 T02 Triage: category MF_NSV_SDF, link the existing premise, stage RES">
-      <documentation>T02 Triage: category MF_NSV_SDF, link the existing premise, stage RES; System: SCv2; SAP object: ZNSV case; premise; Premise exists for SDF (SOP p.22). Applicant with duplicate check and DQM (G10).</documentation>
+      <documentation>T02 Triage: category MF_NSV_SDF, link the existing premise, stage RES; System: SCv2; SAP object: ZNSV case; premise; Premise exists for SDF (SOP p.22). Applicant with duplicate check and DQM (G10). TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_2_f5</incoming><outgoing>P10_2_2_f6</outgoing>
     </userTask>
     <userTask id="P10_2_2_t6" name="10 T03 Research confirms a service line exists: SDF meter set only">
-      <documentation>T03 Research confirms a service line exists: SDF meter set only; System: SCv2; S/4HANA tiles; GIS; SAP object: Case note; SOP p.7-8. Project status for the agreement number: Engineering decides and notes it [confirm rule owner].</documentation>
+      <documentation>T03 Research confirms a service line exists: SDF meter set only; System: SCv2; S/4HANA tiles; GIS; SAP object: Case note; SOP p.7-8. Project status for the agreement number: Engineering decides and notes it [confirm rule owner]. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_2_f6</incoming><outgoing>P10_2_2_f7</outgoing>
     </userTask>
@@ -104,7 +104,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_2_f9</incoming><outgoing>P10_2_2_f10</outgoing>
     </userTask>
     <userTask id="P10_2_2_t10" name="30 Find premise, device location and tap, record them on the case once">
-      <documentation>Find premise, device location and tap, record them on the case once; System: S/4HANA (IE03, data environment); SAP object: Premise; device location; tap; Enterprise Search premise (FU p.29-30). SOP p.22-24.</documentation>
+      <documentation>Find premise, device location and tap, record them on the case once; System: S/4HANA (IE03, data environment); SAP object: Premise; device location; tap; Enterprise Search premise (FU p.29-30). SOP p.22-24. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_2_f10</incoming><outgoing>P10_2_2_f11</outgoing>
     </userTask>
@@ -159,7 +159,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_2_f20</incoming><outgoing>P10_2_2_f21</outgoing>
     </userTask>
     <userTask id="P10_2_2_t21" name="70 Update tap classification: agreement number, SDC paid date, amount, status">
-      <documentation>Update tap classification: agreement number, SDC paid date, amount, status; System: S/4HANA (IE02 tile); SAP object: Tap equipment classification; Project or individual agreement number yyI####. SOP p.42-44. Case step 14.</documentation>
+      <documentation>Update tap classification: agreement number, SDC paid date, amount, status; System: S/4HANA (IE02 tile); SAP object: Tap equipment classification; Project or individual agreement number yyI####. SOP p.42-44. Case step 14. TMD Dashboard (MSH-NSV-08): Data Environment &gt; right-click Equipment &gt; Change object: project or individual agreement number, SDC paid date, amount, status (SOP p.39-42).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_2_f21</incoming><outgoing>P10_2_2_f22</outgoing>
     </userTask>
@@ -174,7 +174,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_2_f23</incoming><outgoing>P10_2_2_f24</outgoing>
     </serviceTask>
     <userTask id="P10_2_2_t24" name="90 T12 Payment gate step 13: release the NSI order in S/4, stage CON, status Z2">
-      <documentation>T12 Payment gate step 13: release the NSI order in S/4, stage CON, status Z2; System: S/4HANA (Fiori launchpad); SCv2; SAP object: Case step 13; NSI order; Step 13 is not mandatory; precondition stage PAD or AP-NSV-02 approved [confirm precondition in tenant] (SG p.132). S/4 does not block the release. MSH-NSV-03 opens IW33 / IW32 [confirm Fiori app, OD-NSV-22]. Released without Paid: E8, AL-NSV-25 (T30 view). Same gate as NSI [propose].</documentation>
+      <documentation>T12 Payment gate step 13: release the NSI order in S/4, stage CON, status Z2; System: S/4HANA (Fiori launchpad); SCv2; SAP object: Case step 13; NSI order; Step 13 is not mandatory; precondition stage PAD or AP-NSV-02 approved [confirm precondition in tenant] (SG p.132). S/4 does not block the release. MSH-NSV-03 opens IW33 / IW32 [confirm Fiori app, OD-NSV-22]. Released without Paid: E8, AL-NSV-25 (T30 view). Same gate as NSI [propose]. TMD Dashboard (MSH-NSV-08): Create NSI Order with device location and tap, SDF path (SOP p.45-50).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_2_f24</incoming><outgoing>P10_2_2_f25</outgoing>
     </userTask>

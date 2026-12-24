@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_Reports_and_Dashboards_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_Reports_and_Dashboards_v1.1.docx",
  "title": "SCv2 New Services - Reports and Dashboards",
  "subtitle": "Specifications of RPT-NSV-01 to RPT-NSV-19 and the end-to-end KPI dashboard",
  "header": "NNWW  |  SCv2 New Services Reports and Dashboards",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "Document DOC-NSV-17 of the New Services delivery pack. Audience: New Services Supervisor (R-NSV-05), Accounting (R-NSV-04), Billing back office (R-NSV-09), Integration support (R-NSV-12) and the SCv2 and S/4 build teams.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version, from the End-to-End Solution Design v1.0 (Appendix D.3, RPT-NSV-01 to -19)."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: optional columns Premise (XF-NSV-05) and Installation (XF-NSV-06) on the New Services case list RPT-NSV-01, so the team sees cases that step 20 of ZNSV version 2 will block. Mockup, Appendix A and open point 13 updated."
   ]
  ],
  "sections": [
@@ -903,6 +908,10 @@
        "Stage code (RCV ... WCP); category; request purpose; status; processor."
       ],
       [
+       "Optional columns",
+       "Premise (XF-NSV-05) and Installation (XF-NSV-06) as columns of the saved search (CR-NSV-TMD). In ZNSV version 2 step 20 cannot complete while one of them is empty, so the team can see these cases early and fill them from the TMD Dashboard (MSH-NSV-08). Optional filter: stage INS or later and Premise or Installation empty [propose] [confirm filter on empty text fields in the tenant]."
+      ],
+      [
        "Measures",
        "Number of open cases (CR-17); average and maximum case age in business days (CR-03); cases per stage older than 10 business days [propose]."
       ],
@@ -938,7 +947,7 @@
     },
     {
      "t": "p",
-     "text": "Grouped by stage, then category. One row per stage and category with open cases; a total row at the end. 'bd' = business days (CR-01)."
+     "text": "Grouped by stage, then category. One row per stage and category with open cases; a total row at the end. 'bd' = business days (CR-01). Optional columns Premise and Installation are shown in the case-level view below the grouped view [propose]."
     },
     {
      "t": "table",
@@ -1017,6 +1026,56 @@
       1.0
      ],
      "size": 7.5
+    },
+    {
+     "t": "p",
+     "text": "Case-level view with the optional columns (fictitious data). An empty value means step 20 will block the case."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case",
+      "Stage",
+      "Category",
+      "Premise",
+      "Installation",
+      "Step 20 ready"
+     ],
+     "widths": [
+      0.9,
+      1.75,
+      1.15,
+      1.0,
+      1.0,
+      1.2
+     ],
+     "size": 7.5,
+     "rows": [
+      [
+       "9990090",
+       "INS Installed - ready for move-in",
+       "MF_NSV_NSI",
+       "9990000501",
+       "9990000601",
+       "After move-in"
+      ],
+      [
+       "9990091",
+       "INS Installed - ready for move-in",
+       "MF_NSV_NSI",
+       "9990000502",
+       "(empty)",
+       "No: fill Installation"
+      ],
+      [
+       "9990112",
+       "AWP Awaiting payment",
+       "MF_NSV_SDF",
+       "9990000503",
+       "9990000603",
+       "Not yet"
+      ]
+     ]
     },
     {
      "t": "shot",
@@ -4429,6 +4488,12 @@
        "Jurisdiction code list values [confirm]",
        "New Services",
        "RPT-NSV-02"
+      ],
+      [
+       "13",
+       "Saved search filter 'is empty' on the text fields Premise and Installation for the RPT-NSV-01 optional view (CR-NSV-TMD) [confirm in tenant]",
+       "SCv2 lead",
+       "RPT-NSV-01"
       ]
      ],
      "widths": [
@@ -4509,7 +4574,7 @@
       [
        "Premise, Installation, Meter / device number",
        "SCv2 case extension (texts)",
-       "12, 13, 18"
+       "01 (optional columns), 12, 13, 18"
       ],
       [
        "Installation date, Move-in date",

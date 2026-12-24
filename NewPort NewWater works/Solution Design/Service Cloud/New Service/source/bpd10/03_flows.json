@@ -37,16 +37,16 @@
           "no": "20",
           "step": "Triage the case: category (NSI, SDF, ADJ, DEMO, FLOWTEST, SPDE), request purpose (INFO, IRR, REL, ADJ, REPL) and jurisdiction; stage Researching, status 02. Search and link the applicant, or create it if the request is not information-only. Link the premise if it exists. Record the End Customer if known. Unknown sender: send 'NSV - Acknowledgement' by hand. INFO: answer with 'NSV - Information only'.",
           "system": "SCv2",
-          "notes": "T02. Standard duplicate check and DQM address check (G10); BP replication to S/4. Routing to team Engineering / New Service (SG p.134). Replaces the R-drive folder and file-name suffix.",
-          "object": "ZNSV case steps 1-2; customer search / create; extension fields 'Request purpose', 'Jurisdiction'",
+          "notes": "T02. Standard duplicate check and DQM address check (G10); BP replication to S/4. Routing to team Engineering / New Service (SG p.134). Replaces the R-drive folder and file-name suffix. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location to find the premise, device location and tap (SOP p.22-24).",
+          "object": "ZNSV case steps 1-2; customer search / create; extension fields 'Request purpose', 'Jurisdiction'; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
           "no": "30",
           "step": "Research the site in S/4, the WW and jurisdiction GIS, AME, property records and tap sheets. Write the result as a case note. Fill tap, device location, site plan and easement fields.",
           "system": "SCv2 + S/4HANA",
-          "notes": "T03. Steps 3-4. Enterprise Search premise with filter Connection Object (FU p.29-30); MSH-NSV-04, MSH-NSV-06. The premise may not exist yet for an undeveloped lot.",
-          "object": "Case note; extension fields; Enterprise Search; ES62 / IE03 tiles",
+          "notes": "T03. Steps 3-4. Enterprise Search premise with filter Connection Object (FU p.29-30); MSH-NSV-04, MSH-NSV-06. The premise may not exist yet for an undeveloped lot. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists (undeveloped lot) (SOP A research step 3.0; p.22).",
+          "object": "Case note; extension fields; Enterprise Search; ES62 / IE03 tiles; MSH-NSV-08",
           "role": "Engineering Specialist"
         },
         {
@@ -75,10 +75,10 @@
         },
         {
           "no": "70",
-          "step": "Post the fee on the miscellaneous contract account. NSI / SPDE: run the S/4 New Service function, which creates the technical master data, the fee documents and the unreleased NSI order with the case id. SDF, ADJ, DEMO, FLOWTEST: Contract Account Financials > Create > Manual Posting with the New Services transaction. Record premise, order, tap and FI-CA document numbers on the case.",
+          "step": "Post the fee on the miscellaneous contract account. NSI / SPDE: run the S/4 New Service function, which creates the technical master data, the fee documents and the unreleased NSI order with the case id. SDF, ADJ, DEMO, FLOWTEST: Contract Account Financials > Create > Manual Posting with the New Services transaction. Record premise, installation, order, tap and FI-CA document numbers on the case.",
           "system": "S/4HANA / SCv2",
-          "notes": "T07. Step 9. S4-NSV-01 through MSH-NSV-02 [confirm Q01, OD-NSV-10]; Manual Posting restricted for Z_NEW_SERVICE [confirm 10.05]. The fee is posted before the payment link in every variant [propose]. AL-NSV-30 on a run failure.",
-          "object": "S4-NSV-01 tile; isu_c4c_v2_manual_posting; FI-CA document; case fields",
+          "notes": "T07. Step 9. S4-NSV-01 through MSH-NSV-02 [confirm Q01, OD-NSV-10]; Manual Posting restricted for Z_NEW_SERVICE [confirm 10.05]. The fee is posted before the payment link in every variant [propose]. AL-NSV-30 on a run failure. TMD Dashboard (MSH-NSV-08): Create New Service (NSI, SPDE; SOP p.15-16, p.120-121) or Data Environment > change Equipment (SDF; SOP p.39-42). Premise (XF-NSV-05) and Installation (XF-NSV-06) are filled from the result.",
+          "object": "S4-NSV-01 tile; isu_c4c_v2_manual_posting; FI-CA document; case fields; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
@@ -101,8 +101,8 @@
           "no": "100",
           "step": "At stage Paid (or with AP-NSV-02 approved for a release before full payment), release the S/4 order and complete the gated step 13. Set stage In construction (status Z2). #27 creates the Cityworks work order and D5 writes its number to the case. AF-NSV-03 sends 'NSV - Payment received / next steps' with the installation guidelines. The requestor's reply asking for the coordination meeting is forwarded to Distribution from the case. DEMO: step 13 is the sever request to Distribution Administration.",
           "system": "S/4HANA -> Cityworks; SCv2",
-          "notes": "T25, T12, T13, T14, T26. Steps 12, 13, 15, 16. Gate: precondition stage PAD or AP-NSV-02 approved, not mandatory [propose] [confirm precondition]; S/4 does not block the release; weekly view 'Released without Paid' (AL-NSV-25, E8). #27 run frequency [confirm, OD-NSV-20]. AL-NSV-11, -13.",
-          "object": "IW32 / IW38 tile; MSH-NSV-03; step 13; #27; D5; AF-NSV-03",
+          "notes": "T25, T12, T13, T14, T26. Steps 12, 13, 15, 16. Gate: precondition stage PAD or AP-NSV-02 approved, not mandatory [propose] [confirm precondition]; S/4 does not block the release; weekly view 'Released without Paid' (AL-NSV-25, E8). #27 run frequency [confirm, OD-NSV-20]. AL-NSV-11, -13. SDF: TMD Dashboard (MSH-NSV-08) Create NSI Order with device location and tap (SOP p.45-50).",
+          "object": "IW32 / IW38 tile; MSH-NSV-03; step 13; #27; D5; AF-NSV-03; MSH-NSV-08",
           "role": "Administrative Technician / System"
         },
         {
@@ -125,15 +125,15 @@
           "no": "130",
           "step": "Finish the request. NSI, SDF, SPDE: run the move-in wizard for the End Customer (BPD-02 4.1) with the D1 NSI rule, then check the first bill with Process Missing Billing Orders (F3133) and Display Outstanding Billing Items (F3134). DEMO: send the certification e-mail. Other variants: send the completion e-mail.",
           "system": "SCv2 -> S/4HANA",
-          "notes": "T19, T29. Steps 18-19. isu_c4c_v2_move (SG p.165); no turn-on order; G13 if needed. FU p.17-18, p.22-23; BPEM F7256 for move-in errors (FU p.26-27). AL-NSV-23, -27; E6.",
+          "notes": "T19, T29. Steps 18-19. isu_c4c_v2_move (SG p.165); no turn-on order; G13 if needed. FU p.17-18, p.22-23; BPEM F7256 for move-in errors (FU p.26-27). AL-NSV-23, -27; E6. TMD Dashboard (MSH-NSV-08): NSI List, Display/Edit Device for the meter-set reading (SOP p.109).",
           "object": "Move-in wizard; D1; F3133, F3134; e-mail templates",
           "role": "Administrative Technician / Billing back office"
         },
         {
           "no": "140",
-          "step": "Add the SWC note if still needed and complete the case (stage DON, status 05). Autoflow step 21 runs AF-NSV-05, which sends 'NSV - Service active' to the applicant and the End Customer. Each week, compare the S4-NSV-03 report with open cases and work the control views 'Paid but not released', 'Installed without move-in', 'Released without Paid' and 'Deviation without approval'.",
+          "step": "Add the SWC note if still needed and complete the case (stage DON, status 05). Step 20 needs Premise and Installation on the case. Autoflow step 21 runs AF-NSV-05, which sends 'NSV - Service active' to the applicant and the End Customer. Each week, compare the S4-NSV-03 report with open cases and work the control views 'Paid but not released', 'Installed without move-in', 'Released without Paid' and 'Deviation without approval'.",
           "system": "SCv2; S/4HANA",
-          "notes": "T20, T30. Steps 20-21. VAL-NSV-02 blocks completion of NSI / SDF / SPDE without a move-in date. AL-NSV-16, -20, -21, -25, -26; RPT-NSV-08, -18; E7, E8.",
+          "notes": "T20, T30. Steps 20-21. VAL-NSV-02 blocks completion of NSI / SDF / SPDE without a move-in date. AL-NSV-16, -20, -21, -25, -26; RPT-NSV-08, -18; E7, E8. Step 20 precondition: stage DON AND Premise (XF-NSV-05) AND Installation (XF-NSV-06) not empty [propose]. TMD Dashboard (MSH-NSV-08) Data Environment for the final check.",
           "object": "Case status Completed; AF-NSV-05; saved searches; S4-NSV-03",
           "role": "Administrative Technician / New Services Supervisor"
         }
@@ -199,16 +199,16 @@
           "no": "30",
           "step": "Triage: category MF_NSV_NSI, request purpose and jurisdiction; stage Researching. Search the applicant account and link it; create it if the request is not information-only. Link the premise if it exists. Unknown sender: send the acknowledgement by hand.",
           "system": "SCv2",
-          "notes": "T02. Steps 1-2. Duplicate check and DQM (G10). INFO: 'NSV - Information only', no BP (NSV-E2E-03).",
-          "object": "ZNSV case; customer search / create",
+          "notes": "T02. Steps 1-2. Duplicate check and DQM (G10). INFO: 'NSV - Information only', no BP (NSV-E2E-03). TMD Dashboard (MSH-NSV-08) Data Environment to find an existing premise.",
+          "object": "ZNSV case; customer search / create; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
           "no": "40",
           "step": "Research the lot (S/4, WW GIS, jurisdiction GIS, AME, property records, tap sheets). Write the current condition as a case note. Fill the tap, device location, site plan and easement fields.",
           "system": "SCv2 + S/4HANA",
-          "notes": "T03. Steps 3-4. E.g. undeveloped lot, all new services needed. Enterprise Search premise (FU p.29-30); MSH-NSV-04, -06.",
-          "object": "Case note; Enterprise Search; ES62 tile",
+          "notes": "T03. Steps 3-4. E.g. undeveloped lot, all new services needed. Enterprise Search premise (FU p.29-30); MSH-NSV-04, -06. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists (SOP A research step 3.0).",
+          "object": "Case note; Enterprise Search; ES62 tile; MSH-NSV-08",
           "role": "Engineering Specialist"
         },
         {
@@ -245,10 +245,10 @@
         },
         {
           "no": "90",
-          "step": "Run the S/4 New Service function: End Customer, services (Yes / No), size, quantity, permit and street-repair quantity and total. Check the total against the signed fee sheet. One run creates connection object, premise, water / sewer / solid-waste installations, device location, tap, the fee documents on the miscellaneous contract account and the unreleased NSI order with the case id. Record premise, installation, tap, order and FI-CA document numbers on the case.",
+          "step": "Run the S/4 New Service function (TMD Dashboard > Create New Service): End Customer, services (Yes / No), size, quantity, permit and street-repair quantity and total. Check the total against the signed fee sheet. One run creates connection object, premise, water / sewer / solid-waste installations, device location, tap, the fee documents on the miscellaneous contract account and the unreleased NSI order with the case id. Record premise, installation, tap, order and FI-CA document numbers on the case.",
           "system": "S/4HANA",
-          "notes": "T07. Step 9. S4-NSV-01 through MSH-NSV-02; requests R1-R8 to the S/4 programme (case id, unreleased order, no Cash Desk pop-up, fee posting, one result screen) [confirm, OD-NSV-10]. Fallback R8 [confirm transactions]. AL-NSV-30.",
-          "object": "S4-NSV-01 tile (MSH-NSV-02); case fields",
+          "notes": "T07. Step 9. S4-NSV-01 through MSH-NSV-02; requests R1-R8 to the S/4 programme (case id, unreleased order, no Cash Desk pop-up, fee posting, one result screen) [confirm, OD-NSV-10]. Fallback R8 [confirm transactions]. AL-NSV-30. TMD Dashboard (MSH-NSV-08) Create New Service, SOP A 14-19 (p.15-16); the step 18 screen capture is replaced by the case fields Premise (XF-NSV-05) and Installation (XF-NSV-06).",
+          "object": "S4-NSV-01 tile (MSH-NSV-02); case fields; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
@@ -424,10 +424,10 @@
         },
         {
           "no": "30",
-          "step": "Find the premise, device location and tap (IS-U connection) in S/4. Record them on the case once.",
+          "step": "Find the premise, device location and tap (IS-U connection) in S/4 with the TMD Dashboard (MSH-NSV-08) > Data Environment. Record them on the case once.",
           "system": "S/4HANA; SCv2",
-          "notes": "Enterprise Search premise (FU p.29-30); data environment and IE03 tiles (NNWW design). SOP p.22-24. Replaces the printed data-environment screen.",
-          "object": "Enterprise Search; IE03 tile; case fields",
+          "notes": "Enterprise Search premise (FU p.29-30); data environment and IE03 tiles (NNWW design). SOP p.22-24. Replaces the printed data-environment screen. Case step 2. MSH-NSV-08 Data Environment, Premise F4 by address (SOP p.22-24).",
+          "object": "Enterprise Search; IE03 tile; case fields; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
@@ -458,16 +458,16 @@
           "no": "70",
           "step": "Update the tap classification: project number (active project) or individual agreement number for the fiscal year (closed project, e.g. 25I0001), SDC paid date, SDC paid amount and SDC status.",
           "system": "S/4HANA",
-          "notes": "IE02 tile (NNWW design). First two digits follow the fiscal year. Step 14. SOP p.42-44.",
-          "object": "IE02 tile",
+          "notes": "IE02 tile (NNWW design). First two digits follow the fiscal year. Step 14. SOP p.42-44. Case step 9 (SDF). TMD Dashboard (MSH-NSV-08) > Data Environment > right-click Equipment > Change object (SOP p.39-42).",
+          "object": "IE02 tile; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
           "no": "80",
           "step": "Create the NSI order (meter set): planning plant 1001, jurisdiction, Operations work centre, applicant BP, basic dates, device location, tap, installation type (standard text key) and long text, partners NewService Applicant and NewService Customer, Enhancement tab, ZNSV case id. Leave it unreleased. Check the customer and object addresses.",
           "system": "S/4HANA",
-          "notes": "S4-NSV-02, or the S4-NSV-01 SDF variant (O17) [confirm]. SOP p.45-55.",
-          "object": "S4-NSV-02 / S4-NSV-01 tile",
+          "notes": "S4-NSV-02, or the S4-NSV-01 SDF variant (O17) [confirm]. SOP p.45-55. Case step 13 (SDF path). TMD Dashboard (MSH-NSV-08) > Create NSI Order with device location and tap (SOP p.45-50).",
+          "object": "S4-NSV-02 / S4-NSV-01 tile; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
@@ -655,8 +655,8 @@
           "no": "30",
           "step": "Check the premise: active contracts and owner allocation. Record account active / date inactive, device location, service size and type, meter number, BP and CA on the case.",
           "system": "SCv2",
-          "notes": "Premise workspace (SG p.161-164); Enterprise Search contract (FU p.34-36). Meaning of '5YR inactive' [to confirm, 10.09].",
-          "object": "Premise view; case fields",
+          "notes": "Premise workspace (SG p.161-164); Enterprise Search contract (FU p.34-36). Meaning of '5YR inactive' [to confirm, 10.09]. TMD Dashboard (MSH-NSV-08) Data Environment after the requestor account is closed (SOP D step 5, p.72).",
+          "object": "Premise view; case fields; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
@@ -818,7 +818,7 @@
           "no": "80",
           "step": "Complete the case.",
           "system": "SCv2",
-          "notes": "T20. D3 result letter only if required (10.16).",
+          "notes": "T20. D3 result letter only if required (10.16). Step 20 needs Premise and Installation; a flow test has none, so the precondition needs a category condition for FLOWTEST and INFO [confirm in tenant].",
           "object": "Case status Completed",
           "role": "Administrative Technician"
         }
@@ -861,15 +861,15 @@
           "no": "10",
           "step": "Check whether the tap needs an update (address, lot or size missing) or only a release. If only a release, go to 10.2.7.",
           "system": "S/4HANA",
-          "notes": "S/4 step F10. Work list of taps without address or size [propose] [confirm S/4 report]. Trigger: locality address list, developer request or NSI research [to confirm].",
-          "object": "Data environment tile",
+          "notes": "S/4 step F10. Work list of taps without address or size [propose] [confirm S/4 report]. Trigger: locality address list, developer request or NSI research [to confirm]. Opened from the case through MSH-NSV-08 (SOP F 2-3, p.94).",
+          "object": "TMD Dashboard (MSH-NSV-08) > Data Environment",
           "role": "Administrative Technician"
         },
         {
           "no": "20",
           "step": "Search the premise by subdivision name and select the lot and street (e.g. LOT 280 TEST LANE).",
           "system": "S/4HANA",
-          "notes": "S/4 step F20. Enterprise Search premise with filter Connection Object (FU p.29-30). SOP p.95-96.",
+          "notes": "S/4 step F20. Enterprise Search premise with filter Connection Object (FU p.29-30). SOP p.95-96. Or TMD Dashboard (MSH-NSV-08) > Data Environment > Premise F4 by subdivision in ALL CAPS (SOP p.95-96).",
           "object": "Enterprise Search (ESH_S_IEPREMISES)",
           "role": "Administrative Technician"
         },
@@ -877,7 +877,7 @@
           "no": "30",
           "step": "Change the connection object: verify subdivision, street and lot; enter the house or lot number against the S/4 regional structure; save.",
           "system": "S/4HANA",
-          "notes": "S/4 step F30. ES56 tile (NNWW design). Event 'Utilities Connection Object - Changed' (EV p.2-3). SAP DQM in SCv2 does not check connection-object addresses (BPD-01). SOP p.97-98.",
+          "notes": "S/4 step F30. ES56 tile (NNWW design). Event 'Utilities Connection Object - Changed' (EV p.2-3). SAP DQM in SCv2 does not check connection-object addresses (BPD-01). SOP p.97-98. Or TMD Dashboard (MSH-NSV-08) > Connection Object > Change Object > house or lot number > Save.",
           "object": "ES56 tile",
           "role": "Administrative Technician"
         },
@@ -885,7 +885,7 @@
           "no": "40",
           "step": "If the tap size is missing, update the tap.",
           "system": "S/4HANA",
-          "notes": "S/4 step F40. Needed by the release check in 10.2.7 [to confirm].",
+          "notes": "S/4 step F40. Needed by the release check in 10.2.7 [to confirm]. TMD Dashboard (MSH-NSV-08): Display Tap, Edit Device Location.",
           "object": "IE02 tile",
           "role": "Engineering Specialist"
         },
@@ -901,7 +901,7 @@
           "no": "60",
           "step": "Complete the To-Do step 14 'Tap data complete' or add a note on the open ZNSV case.",
           "system": "SCv2",
-          "notes": "GIS update through #29 [to confirm].",
+          "notes": "GIS update through #29 [to confirm]. Help text of step 14 names MSH-NSV-08 (SOP F 2-10, p.94-98).",
           "object": "Step 14; case note",
           "role": "Administrative Technician"
         }
@@ -1061,8 +1061,8 @@
           "no": "60",
           "step": "Open the End Customer and the premise from the case. Check the installation read and any usage since installation.",
           "system": "SCv2",
-          "notes": "T19. Premise workspace (SG p.161-164); implausible read: F2185 (FU p.4-6). SOP p.104-109.",
-          "object": "Premise workspace; F2185",
+          "notes": "T19. Premise workspace (SG p.161-164); implausible read: F2185 (FU p.4-6). SOP p.104-109. TMD Dashboard (MSH-NSV-08) > Data Environment > Device > MR Results: the meter-set reading (SOP H step 16, p.109); NSI List, Display/Edit Device.",
+          "object": "Premise workspace; F2185; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {
@@ -1083,9 +1083,9 @@
         },
         {
           "no": "90",
-          "step": "Add the SWC note on the case if still needed. Complete the case (stage DON, status 05); Autoflow step 21 sends 'NSV - Service active' to the applicant and the End Customer.",
+          "step": "Add the SWC note on the case if still needed. Check that Premise and Installation are on the case and complete the case (stage DON, status 05); Autoflow step 21 sends 'NSV - Service active' to the applicant and the End Customer.",
           "system": "SCv2",
-          "notes": "T20. AF-NSV-05. VAL-NSV-02. Meaning of the SWC note [to confirm, 10.15]. AL-NSV-16.",
+          "notes": "T20. AF-NSV-05. VAL-NSV-02. Meaning of the SWC note [to confirm, 10.15]. AL-NSV-16. Step 20 precondition: Premise (XF-NSV-05) and Installation (XF-NSV-06) not empty [propose]; final check in MSH-NSV-08 Data Environment.",
           "object": "Case note; AF-NSV-05",
           "role": "Administrative Technician"
         },
@@ -1156,10 +1156,10 @@
         },
         {
           "no": "40",
-          "step": "Run the S/4 New Service function with the SPDE installation type: TMD, installations, fee documents and the unreleased 2-inch sprinkler order with the case id. Record the numbers on the case. No Word screen capture.",
+          "step": "Check BP and CA, then run the S/4 New Service function (TMD Dashboard > Create New Service) with the SPDE installation type: TMD, installations, fee documents and the unreleased 2-inch sprinkler order with the case id. Record the numbers on the case, including Premise and Installation. No Word screen capture.",
           "system": "S/4HANA; SCv2",
-          "notes": "T07. S4-NSV-01 (MSH-NSV-02). SPDE fee lines [confirm]. SOP p.120-121.",
-          "object": "S4-NSV-01 tile; case fields",
+          "notes": "T07. S4-NSV-01 (MSH-NSV-02). SPDE fee lines [confirm]. SOP p.120-121. TMD Dashboard (MSH-NSV-08) Create New Service, SOP I 7-9 (p.120-121).",
+          "object": "S4-NSV-01 tile; case fields; MSH-NSV-08",
           "role": "Administrative Technician"
         },
         {

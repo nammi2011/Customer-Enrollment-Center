@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_Data_Migration_Steps_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_Data_Migration_Steps_v1.1.docx",
  "title": "New Services - Data Migration Steps",
  "subtitle": "Moving in-flight New Services requests into ZNSV cases in SAP Service Cloud Version 2 (DOC-NSV-12)",
  "header": "NNWW  |  SCv2 New Services Data Migration Steps",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "This document is the New Services add-on to the programme migration run book. It covers what moves (open requests as ZNSV cases with stage, notes and document links; references to accounts, contract accounts, fee items, NSI orders, Cityworks work orders, taps and premises; Library documents) and what stays in S/4. It gives the steps to extract, map, load, check, cut over, rehearse and roll back."
@@ -15,6 +15,11 @@
    "1.0",
    "23 December 2026",
    "First version. New Services steps added to the Data Migration Step-by-Step Guide v1.10, Run Sheet v1.7 and S/4HANA Initial Load and Code Lists Guide v1.4. IDs from the New Services Solution Design v1.0."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: open cases past step 9 must have Premise (XF-NSV-05) and Installation (XF-NSV-06) filled before go-live, because ZNSV version 2 blocks step 20 without them. New step MIG-NSV-31 and check MIG-NSV-R14; field mapping, configuration check, cutover timing, worked example and open decisions (OD-NSV-44 TMD Dashboard) updated."
   ]
  ],
  "sections": [
@@ -24,7 +29,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "This document is DOC-NSV-12 of the New Services pack. It gives the steps to move the New Services requests that are still open at go-live into SAP Service Cloud Version 2 (SCv2) as ZNSV cases. It is an add-on to the programme migration run book. It does not repeat the generic steps. It names them by their step number in the programme documents below, and adds the New Services steps MIG-NSV-01 to -30 and the checks MIG-NSV-R1 to -R13 [propose]."
+     "text": "This document is DOC-NSV-12 of the New Services pack. It gives the steps to move the New Services requests that are still open at go-live into SAP Service Cloud Version 2 (SCv2) as ZNSV cases. It is an add-on to the programme migration run book. It does not repeat the generic steps. It names them by their step number in the programme documents below, and adds the New Services steps MIG-NSV-01 to -31 and the checks MIG-NSV-R1 to -R14 [propose]."
     },
     {
      "t": "p",
@@ -93,7 +98,7 @@
      "kind": "info",
      "title": "New IDs in this document [propose]",
      "lines": [
-      "Objects M20 'In-flight New Services requests' and M21 'New Services Library documents' (next free after M19). Steps MIG-NSV-01 to -30 and checks MIG-NSV-R1 to -R13 (local labels).",
+      "Objects M20 'In-flight New Services requests' and M21 'New Services Library documents' (next free after M19). Steps MIG-NSV-01 to -31 and checks MIG-NSV-R1 to -R14 (local labels).",
       "Staging tables in schema MIG_SC: MIG_NSV_REG (register), MIG_NSV_TGT (load rows and SCv2 case IDs), MIG_NSV_ERR (rejects), ZMIG_NSV_STAGE, ZMIG_NSV_CAT, ZMIG_NSV_STATUS (mapping tables). Register row IDs NSV-MIG-nnnn.",
       "Rules NS1-NS10, NS-X1-NS-X5, NS-D (section 4) and NT01 (as rule T01). Open decisions OD-NSV-31 to -34, test scripts TS-NSV-41, -42 and screenshots SS-NSV-78, -79 are proposed numbers after the last ones in SD v1.0 and in the other pack documents (TS-NSV-38 to -40 are taken by the Test Scripts workbook; SS-NSV-65 to -77 by other pack documents). Other pack documents take OD-NSV-35 to -43 and SS-NSV-80 to -84. All these numbers are registered in SD Appendix D.6 [propose]; the design owner moves them to SD section 10 and Appendix C when agreed [confirm]."
      ]
@@ -222,7 +227,7 @@
       [
        "Technical master data: connection object, premise, installations, device location, device, tap equipment and its classification (SDF agreement number, SDC paid date, amount, status)",
        "S/4 IS-U and PM",
-       "Premise by replication (B2); detail by Enterprise Search and the ES62, ES57 tiles (FU p.29-33); tap equipment by IE03 [confirm tile]",
+       "Premise by replication (B2); detail by Enterprise Search and the ES62, ES57 tiles (FU p.29-33); tap equipment by IE03 [confirm tile]; from the case through the TMD Dashboard mashup MSH-NSV-08 (S/4 GUI, placeholder transaction ZTMD_TBC) [confirm OD-NSV-44]",
        "S/4 is the system of record (SD 6.2)"
       ],
       [
@@ -1078,8 +1083,8 @@
        "Premise; Installation",
        "Text",
        "PREMISE; INSTALLATION",
-       "S/4 IDs as text with leading zeros (SG2026 p.820)",
-       "When known"
+       "S/4 IDs as text with leading zeros (SG2026 p.820). Needed by the step 20 completion check of ZNSV version 2 and by the MSH-NSV-08 binding. Source: register, else the NSI order (premise of the order) or the TMD Dashboard Data Environment in S/4 (MIG-NSV-31)",
+       "When known; mandatory for NSI, SDF and SPDE cases past step 9 (stage AWP or later) [propose]"
       ],
       [
        "S/4 order number; S/4 order status",
@@ -1225,7 +1230,7 @@
       [
        "MIG-NSV-02",
        "Check the ZNSV configuration in the target tenant",
-       "Case type ZNSV active; status schema with the codes of 4.2; stage code list; the 20 new and 7 existing extension fields of SD 5.9; catalog with MF_NSV_*; ZMIG assigned to Case; link type ZLFC; attachment types of SD 5.11. Download the Case template: User Menu > System Settings > All Settings > Data Import and Export > Import and Export Data > Download Template > Case > CSV > Complete Entity on (SG2026 p.811)",
+       "Case type ZNSV active; status schema with the codes of 4.2; stage code list; the 20 new and 7 existing extension fields of SD 5.9, with Premise (XF-NSV-05) and Installation (XF-NSV-06) built in ZNSV version 2; ZNSV version 2 active (step 20 precondition with Premise and Installation not empty); mashup MSH-NSV-08 TMD Dashboard with the NNWW S/4 host; catalog with MF_NSV_*; ZMIG assigned to Case; link type ZLFC; attachment types of SD 5.11. Download the Case template: User Menu > System Settings > All Settings > Data Import and Export > Import and Export Data > Download Template > Case > CSV > Complete Entity on (SG2026 p.811)",
        "R-NSV-11",
        "Template shows every target of section 5",
        "A4, A4a; C017"
@@ -1417,6 +1422,14 @@
        "R-NSV-05",
        "Every reject decided in writing",
        "D6; C009"
+      ],
+      [
+       "MIG-NSV-31",
+       "Fill Premise and Installation for cases past step 9",
+       "Rows with stage AWP, PAD, CON or INS and category NSI, SDF or SPDE: PREMISE and INSTALLATION must not be empty. Empty value: take the premise of the S/4 NSI order (IW38 extract, MIG-NSV-09), then the main water installation of that premise. If there is no order, the Administrative Technician looks it up in the TMD Dashboard (Data Environment) in S/4. IDs as text with leading zeros. Rows still empty go to MIG_NSV_ERR [propose]",
+       "Integrator; R-NSV-01",
+       "No NSI, SDF or SPDE row past step 9 without Premise and Installation",
+       "D5 (new)"
       ]
      ],
      "widths": [
@@ -1693,6 +1706,13 @@
        "Register, mapping tables, simulation and import logs, error files, export of case IDs, sign-offs in the migration folder",
        "Complete",
        "R6"
+      ],
+      [
+       "MIG-NSV-R14",
+       "Technical master data on the case",
+       "Every migrated NSI, SDF and SPDE case at stage AWP or later has Premise and Installation, and both exist in S/4 (open MSH-NSV-08 or ES62 from the case for a sample of 10). Without them the case cannot complete step 20 (ZNSV version 2)",
+       "100 %",
+       "New"
       ]
      ],
      "widths": [
@@ -1779,9 +1799,9 @@
       ],
       [
        "Sat (C035)",
-       "Final register transformed with the production ID mapping",
+       "Final register transformed with the production ID mapping; Premise and Installation filled for cases past step 9 (MIG-NSV-31)",
        "Integrator",
-       "MIG-NSV-14 to -18"
+       "MIG-NSV-14 to -18, -31"
       ],
       [
        "Sat (C036)",
@@ -2113,6 +2133,12 @@
        "NSI order type and planner group (for the IW38 extract)",
        "S/4 programme",
        "3.1"
+      ],
+      [
+       "OD-NSV-44 [confirm]",
+       "TMD Dashboard: keep the custom S/4 transaction or move to S/4 standard apps (Manage Connection Objects, Premises, Installations, Devices)? It decides the target of MSH-NSV-08 that migrated cases use. Real transaction code or app intent instead of the placeholder ZTMD_TBC",
+       "S/4 programme; R-NSV-05",
+       "2, 6.1"
       ]
      ],
      "widths": [
@@ -2136,7 +2162,9 @@
       "Whether imported cases start SLA milestones and case-flow steps; whether steps already done in legacy must be ticked by hand.",
       "How SCv2 links an e-mail reply to an existing case (MIG-NSV-26).",
       "Library access restriction by team; meter group and engineer contacts (Q14).",
-      "Tenant reset after mock 3, as cases cannot be deleted by Data Import."
+      "Tenant reset after mock 3, as cases cannot be deleted by Data Import.",
+      "Whether the IW38 extract gives the premise of every open NSI order, so MIG-NSV-31 needs few manual look-ups in the TMD Dashboard.",
+      "Whether the Case import template carries Premise and Installation after ZNSV version 2 is active in the target tenant."
      ]
     }
    ]
@@ -2223,7 +2251,7 @@
        "C022"
       ],
       [
-       "14, 15, 16, 17, 18",
+       "14, 15, 16, 17, 18, 31",
        "D5",
        "D / with D5",
        "L7.4 (ID mapping)",
@@ -2265,7 +2293,7 @@
        "C047, C056"
       ],
       [
-       "R1-R13",
+       "R1-R14",
        "R1-R6",
        "F Reconciliation / with R1-R6",
        "L7",
@@ -2337,6 +2365,11 @@
        "S4_ORDER, ORDER_STATUS",
        "999000400001, CRTD",
        "S/4 order number 999000400001; S/4 order status Created"
+      ],
+      [
+       "PREMISE, INSTALLATION",
+       "9990000501, 9990000601",
+       "Premise 9990000501; Installation 9990000601 (case is past step 9: needed for step 20, check MIG-NSV-R14)"
       ],
       [
        "Status",

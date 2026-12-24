@@ -76,7 +76,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_4_f5</incoming><outgoing>P10_2_4_f6</outgoing>
     </userTask>
     <userTask id="P10_2_4_t6" name="30 Check active contracts and owner allocation, record the premise">
-      <documentation>Check active contracts and owner allocation, record the premise; System: SCv2 premise workspace; SAP object: Premise; SG p.161-164. SOP p.71.</documentation>
+      <documentation>Check active contracts and owner allocation, record the premise; System: SCv2 premise workspace; SAP object: Premise; SG p.161-164. SOP p.71. TMD Dashboard (MSH-NSV-08): after the account is closed, check the premise and installation in the TMD Dashboard (SOP p.72).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_4_f6</incoming><outgoing>P10_2_4_f7</outgoing>
     </userTask>
@@ -161,7 +161,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_4_f22</incoming><outgoing>P10_2_4_f23</outgoing>
     </userTask>
     <userTask id="P10_2_4_t23" name="110 T20 Complete the case: stage DON, status 05">
-      <documentation>T20 Complete the case: stage DON, status 05; System: SCv2; SAP object: Case steps 20-21; AF-NSV-05 does not apply to DEMO.</documentation>
+      <documentation>T20 Complete the case: stage DON, status 05; System: SCv2; SAP object: Case steps 20-21; AF-NSV-05 does not apply to DEMO. TMD Dashboard (MSH-NSV-08): Data Environment: final check that premise, installation and device are complete. ZNSV version 2: step 20 needs stage Moved in / Certified / Completed AND Premise and Installation not empty [propose].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_4_f23</incoming><outgoing>P10_2_4_f24</outgoing>
     </userTask>

@@ -2,10 +2,10 @@
   "meta": {
     "bid": "BPD-10",
     "title": "New Services and Development Requests",
-    "version": "0.4",
-    "file": "BPD 10 New Services and Development Requests v0.4",
+    "version": "0.5",
+    "file": "BPD 10 New Services and Development Requests v0.5",
     "created": "18 December 2026",
-    "saved": "23 December 2026",
+    "saved": "24 December 2026",
     "author": "Nammiai Solution Team [author name]",
     "functional_area": "New Services - SAP Service Cloud V2 and S/4HANA Utilities",
     "history": [
@@ -17,6 +17,12 @@
       ],
       [
         "0.5",
+        "CR-NSV-TMD: The TMD Dashboard is now part of the case. New mashup MSH-NSV-08 'TMD Dashboard (S/4 GUI)' opens the dashboard from the case with the business partner, contract account and premise (placeholder transaction ZTMD_TBC and placeholder host) [confirm]. Case flow steps 2, 4, 9, 13, 14, 18 and 20 and the process steps T02, T03, T07, T12, T19, T20 and 10.2.6 name the TMD Dashboard action and the SOP page. Case fields Premise (XF-NSV-05) and Installation (XF-NSV-06) are built in ZNSV version 2; step 20 needs both, so a case cannot be completed without technical master data [propose]. New subsection 'Technical master data and the TMD Dashboard', role split for the TMD actions, completion control, FRICE-W row, decision, open decision OD-NSV-44 (keep the custom TMD Dashboard or move to standard apps), questions 10.37-10.41, story US-10.24, test scripts TS-NSV-43 and -44, and the terms 'TMD Dashboard' and 'XF-NSV'.",
+        "24 December 2026",
+        "Nammiai"
+      ],
+      [
+        "0.6",
         "[NNWW review comments incorporated]",
         "[Date]",
         "[Author]"
@@ -47,7 +53,7 @@
       ],
       [
         "Key User Group",
-        "New Services Administrative Technician (R-NSV-01: case owner, fee sheet, BP and contract account, fee posting, New Service function and NSI order release, tap update and release, NSI move-in); New Services Engineering Specialist (R-NSV-02: research, tap and device location, fee proposal for adjustments); New Services Supervisor (R-NSV-05: approvals AP-NSV-01 to -05, control views); Customer Service Agent (R-NSV-03: cheques, ZMOV move-out sub-cases); WW Accounting (R-NSV-04: payment lot clarification, approvals above the threshold, refunds); Distribution Services and Distribution Administration (R-NSV-06: Cityworks NSI, adjustment and sever work); Metering & AMI (R-NSV-07: meter programming); Strategic Governance Senior Engineer (R-NSV-08: flow tests); Billing back office (R-NSV-09: first-bill checks and BPEM); SCv2 administrator (R-NSV-11) and Integration support (R-NSV-12). Demolition intake: New Services per the SOP or Engineering Services per the current-state Visio [to confirm, 10.08]"
+        "New Services Administrative Technician (R-NSV-01: case owner, fee sheet, BP and contract account, fee posting, New Service function and NSI order release, tap update and release, NSI move-in; all TMD Dashboard actions through MSH-NSV-08); New Services Engineering Specialist (R-NSV-02: research, tap and device location, fee proposal for adjustments; TMD Dashboard display actions); New Services Supervisor (R-NSV-05: approvals AP-NSV-01 to -05, control views); Customer Service Agent (R-NSV-03: cheques, ZMOV move-out sub-cases); WW Accounting (R-NSV-04: payment lot clarification, approvals above the threshold, refunds); Distribution Services and Distribution Administration (R-NSV-06: Cityworks NSI, adjustment and sever work); Metering & AMI (R-NSV-07: meter programming); Strategic Governance Senior Engineer (R-NSV-08: flow tests); Billing back office (R-NSV-09: first-bill checks and BPEM); SCv2 administrator (R-NSV-11) and Integration support (R-NSV-12). Demolition intake: New Services per the SOP or Engineering Services per the current-state Visio [to confirm, 10.08]"
       ]
     ]
   },
@@ -66,7 +72,7 @@
     },
     {
       "t": "p",
-      "text": "Role of each system. SCv2 is the request record: one ZNSV case per request, created by the e-mail channels of the New Services mailbox and the demolition mailbox (SG p.87-88), by an agent for phone requests, or by G15 from a MiPortal contractor / developer request. The case carries the stage, the fee dates, the approvals, the e-mails, the attachments and the payment view (Contract Account Financials, SG p.157). SCv2 also runs the customer search / create with SAP DQM (G10), the miscellaneous contract account (CAA1 mashup MSH-NSV-01), standard Manual Posting of single fees, and the move-in / move-out wizards (SG p.165). S/4HANA is the system of record for technical master data (connection object, premise, water / sewer / solid-waste installations, device location, tap as IS-U connection), for fee and payment documents in FI-CA, for the NSI order (S/4 PM order) and for the move-in document. Staff open S/4 from SAP Fiori launchpad tiles and SAP Fiori apps (FU p.2-3, p.4-37). Cityworks executes NSI, adjustment and sever work. The S/4 interfaces #27 (SAP to Cityworks NSI work order) and #18 (Cityworks to SAP NSI detail update) are re-platformed by the S/4 programme."
+      "text": "Role of each system. SCv2 is the request record: one ZNSV case per request, created by the e-mail channels of the New Services mailbox and the demolition mailbox (SG p.87-88), by an agent for phone requests, or by G15 from a MiPortal contractor / developer request. The case carries the stage, the fee dates, the approvals, the e-mails, the attachments and the payment view (Contract Account Financials, SG p.157). SCv2 also runs the customer search / create with SAP DQM (G10), the miscellaneous contract account (CAA1 mashup MSH-NSV-01), standard Manual Posting of single fees, and the move-in / move-out wizards (SG p.165). S/4HANA is the system of record for technical master data (connection object, premise, water / sewer / solid-waste installations, device location, tap as IS-U connection), for fee and payment documents in FI-CA, for the NSI order (S/4 PM order) and for the move-in document. Staff open S/4 from SAP Fiori launchpad tiles and SAP Fiori apps (FU p.2-3, p.4-37). The case worker opens the Tech Master Data (TMD) Dashboard from the case through mashup MSH-NSV-08 'TMD Dashboard (S/4 GUI)', which passes the business partner, the contract account and the premise. This replaces the CRM menu path Dashboards > Tech Master Data Dashboard. The case cannot be resolved without technical master data, because the move-in needs the installation. Whether the S/4 programme keeps the custom TMD Dashboard or replaces it with standard apps is open decision OD-NSV-44 [confirm]. Cityworks executes NSI, adjustment and sever work. The S/4 interfaces #27 (SAP to Cityworks NSI work order) and #18 (Cityworks to SAP NSI detail update) are re-platformed by the S/4 programme."
     },
     {
       "t": "p",
@@ -104,7 +110,7 @@
         "Credits and fee deviations are agreed informally; there is no recorded approval and no threshold.",
         "The 14-day payment promise and the 30-day fee validity are not tracked; expired fee sheets are found by chance.",
         "The tap number is linked to the SDF only by a free-text FI-CA document note entered through the Finance Dashboard.",
-        "The CRM Tech Master Data, Service Order and Finance dashboards are custom launchers into ECC. They disappear with CRM 7.0.",
+        "The CRM Tech Master Data, Service Order and Finance dashboards are custom launchers into ECC. They disappear with CRM 7.0. Today the Administrative Technician opens the Tech Master Data Dashboard from CRM > Dashboards and it jumps to R3 (ECC). SOP sections A, B, D, F, H and I use it to create the new service and the NSI order, to read the data environment and to change taps (SOP p.15-16, p.22-24, p.39-50, p.72, p.94-98, p.109, p.120-121). It is opened apart from the request, so nothing links the technical master data to the request.",
         "Nothing stops an NSI or SDF order from being released before the fee is paid (SOP section B releases right after creation).",
         "Demo disconnect customers with an open account are told to call Customer Service or use the SEW portal (SEW is being decommissioned and replaced by MiPortal). Distribution Administration tracks demolitions in a spreadsheet and is reached by e-mail to named staff.",
         "After Cityworks closure, Distribution waits 15 minutes and checks EC20 / IE03 by hand. Meter data is e-mailed to the meter group mailbox for AMI programming with no tracking.",
@@ -209,7 +215,7 @@
         "New Services sees the payment in SCv2 Contract Account Financials instead of waiting for a reply from Accounting. Online payments post through the processor payment lot (OS-P02), so Accounting no longer posts them by hand.",
         "One 'NSV - Payment link' e-mail with the contract account number and the amount due replaces the InvoiceCloud sheet PDFs and their Word template [propose, 10.35].",
         "The 14-day, 21-day and 30-day dates are case fields set by a determination (DET-NSV-01); work lists show every case that needs a reminder or a new fee sheet.",
-        "Premise, tap, order and fee document numbers are case fields, not screen prints.",
+        "Premise, tap, order and fee document numbers are case fields, not screen prints. The TMD Dashboard opens from the case (MSH-NSV-08) with the business partner, contract account and premise already filled. Step 20 needs Premise (XF-NSV-05) and Installation (XF-NSV-06), so no case is completed without technical master data [propose].",
         "The order release is tied to the payment: step 13 'Release NSI order' can be done only at stage Paid or with AP-NSV-02 approved, for NSI, SDF, ADJ and SPDE. A weekly view finds any order released without payment.",
         "The 'Installed - ready for move-in' stage (set by D5 at Cityworks closure, or SC-I11 on the S/4 event, or from the S4-NSV-03 report) replaces the Excel export, and autoflow tells New Services and Metering & AMI.",
         "Distribution no longer waits 15 minutes and checks EC20 / IE03 after each closure. Interface #18 is monitored, and the check is done only on error or as a sample.",

@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_User_Manual_Field_Operations_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Field_Operations_v1.1.docx",
  "title": "SCv2 New Services - User Manual: Field / Distribution Operations",
  "subtitle": "Roles R-NSV-06, R-NSV-07 and R-NSV-08 - job reference for field work, closure, demolition severs, meter programming and flow tests in the New Services process",
  "header": "NNWW  |  SCv2 New Services User Manual Field Operations",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "Document DOC-NSV-11 of the New Services delivery pack. Audience: Distribution Services, Distribution Administration, Metering & AMI and the Strategic Governance Senior Engineer.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version, from the End-to-End Solution Design v1.0."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: tap and device data from the field feed the step 14 tap check and the step 20 completion check that the technician does in the TMD Dashboard (MSH-NSV-08) (2.4, 2.5, 17, open points)."
   ]
  ],
  "sections": [
@@ -398,7 +403,8 @@
       "You do not run the move-in, post fees or check payments. These are New Services and Accounting tasks.",
       "Distribution no longer e-mails the meter group after closure. AF-NSV-04 does it (T18).",
       "You do not create a Cityworks work order by hand for an NSI order that did not arrive (E9). Integration support reprocesses #27.",
-      "The Strategic Governance engineer does not test before the fee is paid (AL-NSV-12)."
+      "The Strategic Governance engineer does not test before the fee is paid (AL-NSV-12).",
+      "You do not use the TMD Dashboard (mashup MSH-NSV-08). The technician creates and changes technical master data in S/4."
      ]
     },
     {
@@ -422,6 +428,11 @@
        "T13",
        "#27 creates the Cityworks work order with the case ID. D5 writes the number to the case.",
        "R-NSV-06: work order appears in Cityworks (chapter 5)."
+      ],
+      [
+       "T13, step 14",
+       "You check the tap data on the new work order (chapter 5). If the address, lot or tap size is missing, you tell the technician. The technician fixes the tap in the TMD Dashboard (MSH-NSV-08) and marks step 14 'Tap data complete'.",
+       "R-NSV-06: report missing tap data with the case ID (chapter 5). Record tap size, address and lot correctly in Cityworks. Wrong or missing tap data holds step 14 and later step 20 (case completion)."
       ],
       [
        "T14",
@@ -2374,8 +2385,8 @@
       [
        "3",
        "Case detail > fields",
-       "Read Premise, S/4 order number, S/4 order status, Cityworks work order, Tap number, Device location, Meter size requested, Meter / device number, Installation date, Site plan required, Easement required.",
-       "-"
+       "Read Premise, Installation, S/4 order number, S/4 order status, Cityworks work order, Tap number, Device location, Meter size requested, Meter / device number, Installation date, Site plan required, Easement required.",
+       "Premise and Installation filled = the technical master data exists."
       ],
       [
        "4",
@@ -3157,6 +3168,12 @@
        "Cityworks and AMI screens have no SS-NSV ID. Add them to design Appendix C with the next free number if NNWW wants them in this manual.",
        "Pack lead",
        "Appendix C [propose]"
+      ],
+      [
+       "19",
+       "Which tap fields #18 posts (size, address, lot), so that the technician can check them in the TMD Dashboard (MSH-NSV-08) before step 20 without a call to Distribution",
+       "S/4 programme; Cityworks owner",
+       "CR-NSV-TMD; OD-NSV-44"
       ]
      ],
      "widths": [

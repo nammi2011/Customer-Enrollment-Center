@@ -5,21 +5,27 @@
  "title": "SCv2 New Services - SAP Signavio BPMN 2.0 process models",
  "subtitle": "BPD-10 New Services and Development Requests: end-to-end model 10.2 and sub-processes 10.2.1-10.2.9",
  "header": "NNWW  |  SCv2 New Services Signavio Models",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "One BPMN 2.0 file per process (with diagram interchange) for import into SAP Signavio Process Manager, plus a PNG preview of each.",
   "Lanes: Requestor, Administrative Technician, Engineering Specialist, Supervisor, WW Accounting, Customer Service, Field and Operations (Distribution, Metering & AMI, Strategic Governance engineer) and the system lanes SAP Service Cloud V2, SAP S/4HANA Utilities, SAP Integration Suite, Cityworks and Avertra MiPortal.",
   "Task names start with the step number (running 10, 20 ... in 10.2 and 10.2.1; the unit number of design 4.3 or 6.6 in the sub-processes), then the to-be step ID (T01-T30, E2) or tap step ID (F10-F60, G10-G50); documentation carries system, SAP object, AF-NSV / AP-NSV / AL-NSV / IF-NSV / RPT-NSV / OD-NSV IDs and sources.",
   "Models are a linear step sequence (house generator): decisions, alternatives and exceptions (E1-E17) are written in the step text and documentation, not as gateways.",
-  "Status codes in the step text are design codes (Z1 Pending Back Office, Z2 Field Order Created, Z3 Pending Approval, Z5 Field Work Completed, Z8 Cancelled). The shared test tenant uses Y1, Y2, Y3 for Z1, Z2, Z3 [propose] [confirm OD-NSV-01]."
+  "Status codes in the step text are design codes (Z1 Pending Back Office, Z2 Field Order Created, Z3 Pending Approval, Z5 Field Work Completed, Z8 Cancelled). The shared test tenant uses Y1, Y2, Y3 for Z1, Z2, Z3 [propose] [confirm OD-NSV-01].",
+  "CR-NSV-TMD (24 Dec 2026): tasks where the case worker opens the TMD Dashboard from the case carry 'TMD Dashboard (MSH-NSV-08): ...' in the documentation. MSH-NSV-08 uses a placeholder transaction ZTMD_TBC until OD-NSV-44 is decided [confirm]."
  ],
  "history": [
   [
    "1.0",
    "23 December 2026",
    "First version: 10.2 end to end and 10.2.1-10.2.9 from the New Services End-to-End Solution Design v1.0."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: task documentation of the case steps 2, 4, 9, 13, 14, 18 and 20 gets the annotation 'TMD Dashboard (MSH-NSV-08)' with the action and the SOP page; step 20 tasks name the ZNSV version 2 precondition (Premise and Installation not empty). No task, lane or sequence change."
   ]
  ],
  "bpd": "BPD-10",
@@ -35,7 +41,7 @@
    "desc": "End-to-end New Services flow for every request type (SOP A to I) on one ZNSV case, to-be steps T01-T30 in process order, written for MF_NSV_NSI with the variant points named. Fee up front on a miscellaneous contract account, payment gate before the order release, Cityworks execution, closure to the case and move-in for the End Customer. Approvals AP-NSV-01, AP-NSV-02 (AP-NSV-03 refund E17, AP-NSV-04 validity E2, AP-NSV-05 demo in 10.2.4). Autoflows AF-NSV-01 to -07 and -09; scheduled AF-NSV-08, -10 to -13 optional (OD-NSV-05). Status codes are design codes Z1, Z2, Z3, Z5, Z8 (NNWW tenants); the shared test tenant uses Y1, Y2, Y3 for Z1, Z2, Z3 [propose] [confirm OD-NSV-01]. KPIs 4.4; reports RPT-NSV-01 to -19; tests NSV-E2E-01 to -22. Sources: NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.0 (DOC-NSV-01) sections 4-7; BPD 10 v0.4 (DOC-NSV-02). Linear step sequence: alternatives and exceptions are in the step text and task documentation. [propose] = design proposal; [confirm] = open point.",
    "dev": "CFG-NSV-01 to -10; S4-NSV-01 to -04; D1, D4, D5, G10, G12, G13, G15; SC-I10, SC-I11 [propose]; OS-P02, #27, #18 (dependencies)",
    "legacy": "CRM 7.0 new service case and service order dashboard; InvoiceCloud payment sheet",
-   "sap": "ZNSV case (catalog NNWW_MF / UC_MF, L1 MF_NSV); SCv2 e-mail channels, Library, approvals, autoflow; Utilities add-on CA mashup, Financials, Manual Posting, move-in wizard; S/4 IS-U TMD, FI-CA, PM order; Integration Suite; Cityworks #27 / #18",
+   "sap": "ZNSV case (catalog NNWW_MF / UC_MF, L1 MF_NSV); SCv2 e-mail channels, Library, approvals, autoflow; Utilities add-on CA mashup, Financials, Manual Posting, move-in wizard; S/4 IS-U TMD, FI-CA, PM order; Integration Suite; Cityworks #27 / #18; mashup MSH-NSV-08 TMD Dashboard (S/4 GUI, placeholder ZTMD_TBC)",
    "steps": [
     {
      "no": "10",
@@ -91,7 +97,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "ZNSV case; applicant BP; premise",
-     "notes": "Case steps 1-2. Link or create the applicant (not for INFO) with duplicate check and SAP DQM (G10, IF-NSV-15); BP replicates (IF-NSV-01, DRF 986_3). Link the premise if it exists. End Customer as party Z05 [confirm OD-NSV-18]. Status 02 In Process. Routing to team Engineering / New Service (SG p.134). SL-NSV initial review milestone [propose]: AL-NSV-18, AL-NSV-19. Unknown sender: send 'NSV - Acknowledgement' by hand."
+     "notes": "Case steps 1-2. Link or create the applicant (not for INFO) with duplicate check and SAP DQM (G10, IF-NSV-15); BP replicates (IF-NSV-01, DRF 986_3). Link the premise if it exists. End Customer as party Z05 [confirm OD-NSV-18]. Status 02 In Process. Routing to team Engineering / New Service (SG p.134). SL-NSV initial review milestone [propose]: AL-NSV-18, AL-NSV-19. Unknown sender: send 'NSV - Acknowledgement' by hand. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24)."
     },
     {
      "no": "80",
@@ -99,7 +105,7 @@
      "role": "Engineering Specialist",
      "system": "SCv2; S/4HANA tiles; GIS",
      "object": "Case fields Tap number, Device location, Site plan required, Easement required",
-     "notes": "Case steps 3-4 (step 4 mandatory). Enterprise Search premise (FU p.29-30); MSH-NSV-04 premise; MSH-NSV-06 GIS [confirm URL]. Purpose INFO: 'NSV - Information only', then T20 (NSV-E2E-03)."
+     "notes": "Case steps 3-4 (step 4 mandatory). Enterprise Search premise (FU p.29-30); MSH-NSV-04 premise; MSH-NSV-06 GIS [confirm URL]. Purpose INFO: 'NSV - Information only', then T20 (NSV-E2E-03). TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician]."
     },
     {
      "no": "90",
@@ -171,7 +177,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (Fiori launchpad tile)",
      "object": "S4-NSV-01; Manual Posting",
-     "notes": "NSI and SPDE: S4-NSV-01 from MSH-NSV-02. SDF, ADJ, DEMO, FLOWTEST: SCv2 Utilities add-on Manual Posting (IF-NSV-05) [confirm OD-NSV-14]. Check the total against the signed sheet. Case step 9. Run failure: AL-NSV-30, fallback R8."
+     "notes": "NSI and SPDE: S4-NSV-01 from MSH-NSV-02. SDF, ADJ, DEMO, FLOWTEST: SCv2 Utilities add-on Manual Posting (IF-NSV-05) [confirm OD-NSV-14]. Check the total against the signed sheet. Case step 9. Run failure: AL-NSV-30, fallback R8. TMD Dashboard (MSH-NSV-08): Create New Service; record Premise and Installation on the case (SOP p.15-16, p.120-121). SDF: Data Environment > right-click Equipment > Change object: project or individual agreement number, SDC paid date, amount, status (SOP p.39-42)."
     },
     {
      "no": "180",
@@ -291,7 +297,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (Fiori launchpad); SCv2",
      "object": "Case step 13; NSI order",
-     "notes": "Step 13 is not mandatory; precondition stage PAD or AP-NSV-02 approved [confirm precondition in tenant] (SG p.132). S/4 does not block the release. MSH-NSV-03 opens IW33 / IW32 [confirm Fiori app, OD-NSV-22]. Released without Paid: E8, AL-NSV-25 (T30 view). DEMO: send 'NSV - Demo sever request' instead."
+     "notes": "Step 13 is not mandatory; precondition stage PAD or AP-NSV-02 approved [confirm precondition in tenant] (SG p.132). S/4 does not block the release. MSH-NSV-03 opens IW33 / IW32 [confirm Fiori app, OD-NSV-22]. Released without Paid: E8, AL-NSV-25 (T30 view). DEMO: send 'NSV - Demo sever request' instead. TMD Dashboard (MSH-NSV-08): Create NSI Order with device location and tap, SDF path (SOP p.45-50); NSI: release only."
     },
     {
      "no": "330",
@@ -403,7 +409,7 @@
      "role": "Administrative Technician",
      "system": "SCv2 move-in wizard",
      "object": "Move-in document; contracts; consumption CA; deposit",
-     "notes": "Case step 18; VAL-NSV-02 needs Move-in date for NSI, SDF, SPDE. isu_c4c_v2_move (IF-NSV-05; SG p.165). No turn-on order, no vacancy rule (D1). Sewer / solid waste: G13 if needed. Move-in date = installation date [confirm OD-NSV-23]."
+     "notes": "Case step 18; VAL-NSV-02 needs Move-in date for NSI, SDF, SPDE. isu_c4c_v2_move (IF-NSV-05; SG p.165). No turn-on order, no vacancy rule (D1). Sewer / solid waste: G13 if needed. Move-in date = installation date [confirm OD-NSV-23]. TMD Dashboard (MSH-NSV-08): NSI List, Display / Edit Device: meter-set reading (SOP p.102-109)."
     },
     {
      "no": "470",
@@ -427,7 +433,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "Case steps 20-21",
-     "notes": "Step 20 mandatory. Step 21 is the Autoflow step that runs AF-NSV-05. ADJ: send the ADJ completion text by hand [propose]."
+     "notes": "Step 20 mandatory. Step 21 is the Autoflow step that runs AF-NSV-05. ADJ: send the ADJ completion text by hand [propose]. TMD Dashboard (MSH-NSV-08): Data Environment: final check that premise, installation and device are complete. ZNSV version 2: step 20 needs stage Moved in / Certified / Completed AND Premise and Installation not empty [propose]."
     },
     {
      "no": "500",
@@ -510,7 +516,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "ZNSV case; applicant BP; premise",
-     "notes": "Case steps 1-2. Applicant with duplicate check and DQM (G10, IF-NSV-15); not for INFO. New-construction address unknown to DQM: lot-based premise (BPD-01 rule) [confirm]. End Customer Z05 [confirm OD-NSV-18]. Relocation over 5 ft = purpose REL."
+     "notes": "Case steps 1-2. Applicant with duplicate check and DQM (G10, IF-NSV-15); not for INFO. New-construction address unknown to DQM: lot-based premise (BPD-01 rule) [confirm]. End Customer Z05 [confirm OD-NSV-18]. Relocation over 5 ft = purpose REL. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24)."
     },
     {
      "no": "60",
@@ -518,7 +524,7 @@
      "role": "Engineering Specialist",
      "system": "SCv2; S/4HANA tiles; GIS",
      "object": "Case note; case fields",
-     "notes": "Case steps 3-4. S/4, WW GIS, jurisdiction GIS, property records, tap sheets (SOP p.7). INFO: 'NSV - Information only', then complete."
+     "notes": "Case steps 3-4. S/4, WW GIS, jurisdiction GIS, property records, tap sheets (SOP p.7). INFO: 'NSV - Information only', then complete. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician]."
     },
     {
      "no": "70",
@@ -566,7 +572,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (Fiori launchpad tile)",
      "object": "S4-NSV-01",
-     "notes": "Check the total against the signed sheet. Record premise, installation, order, tap, device location and FI-CA document on the case (R7 run result screen, no screen print). Case step 9."
+     "notes": "Check the total against the signed sheet. Record premise, installation, order, tap, device location and FI-CA document on the case (R7 run result screen, no screen print). Case step 9. TMD Dashboard (MSH-NSV-08): Create New Service; record Premise and Installation on the case (SOP p.15-16, p.120-121)."
     },
     {
      "no": "130",
@@ -745,7 +751,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "ZNSV case; premise",
-     "notes": "Premise exists for SDF (SOP p.22). Applicant with duplicate check and DQM (G10)."
+     "notes": "Premise exists for SDF (SOP p.22). Applicant with duplicate check and DQM (G10). TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24)."
     },
     {
      "no": "10",
@@ -753,7 +759,7 @@
      "role": "Engineering Specialist",
      "system": "SCv2; S/4HANA tiles; GIS",
      "object": "Case note",
-     "notes": "SOP p.7-8. Project status for the agreement number: Engineering decides and notes it [confirm rule owner]."
+     "notes": "SOP p.7-8. Project status for the agreement number: Engineering decides and notes it [confirm rule owner]. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician]."
     },
     {
      "no": "20",
@@ -785,7 +791,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (IE03, data environment)",
      "object": "Premise; device location; tap",
-     "notes": "Enterprise Search premise (FU p.29-30). SOP p.22-24."
+     "notes": "Enterprise Search premise (FU p.29-30). SOP p.22-24. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24)."
     },
     {
      "no": "40",
@@ -873,7 +879,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (IE02 tile)",
      "object": "Tap equipment classification",
-     "notes": "Project or individual agreement number yyI####. SOP p.42-44. Case step 14."
+     "notes": "Project or individual agreement number yyI####. SOP p.42-44. Case step 14. TMD Dashboard (MSH-NSV-08): Data Environment > right-click Equipment > Change object: project or individual agreement number, SDC paid date, amount, status (SOP p.39-42)."
     },
     {
      "no": "80",
@@ -897,7 +903,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (Fiori launchpad); SCv2",
      "object": "Case step 13; NSI order",
-     "notes": "Step 13 is not mandatory; precondition stage PAD or AP-NSV-02 approved [confirm precondition in tenant] (SG p.132). S/4 does not block the release. MSH-NSV-03 opens IW33 / IW32 [confirm Fiori app, OD-NSV-22]. Released without Paid: E8, AL-NSV-25 (T30 view). Same gate as NSI [propose]."
+     "notes": "Step 13 is not mandatory; precondition stage PAD or AP-NSV-02 approved [confirm precondition in tenant] (SG p.132). S/4 does not block the release. MSH-NSV-03 opens IW33 / IW32 [confirm Fiori app, OD-NSV-22]. Released without Paid: E8, AL-NSV-25 (T30 view). Same gate as NSI [propose]. TMD Dashboard (MSH-NSV-08): Create NSI Order with device location and tap, SDF path (SOP p.45-50)."
     },
     {
      "no": "90",
@@ -988,7 +994,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "ZNSV case",
-     "notes": "Over 5 ft is a relocation: 10.2.1 with purpose REL (SOP p.3). Training note: MF_NSV_ADJ is not case type ZADJ."
+     "notes": "Over 5 ft is a relocation: 10.2.1 with purpose REL (SOP p.3). Training note: MF_NSV_ADJ is not case type ZADJ. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24)."
     },
     {
      "no": "20",
@@ -996,7 +1002,7 @@
      "role": "Engineering Specialist",
      "system": "SCv2; S/4HANA; GIS",
      "object": "Case note",
-     "notes": "NSI fee schedule line 'Adjustment of service' (SOP p.58)."
+     "notes": "NSI fee schedule line 'Adjustment of service' (SOP p.58). TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician]."
     },
     {
      "no": "30",
@@ -1172,7 +1178,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "Case steps 20-21",
-     "notes": "Not AF-NSV-05 (NSI, SDF, SPDE only). [propose]"
+     "notes": "Not AF-NSV-05 (NSI, SDF, SPDE only). [propose] TMD Dashboard (MSH-NSV-08): Data Environment: final check that premise, installation and device are complete. ZNSV version 2: step 20 needs stage Moved in / Certified / Completed AND Premise and Installation not empty [propose]."
     }
    ]
   },
@@ -1231,7 +1237,7 @@
      "role": "Administrative Technician",
      "system": "SCv2 premise workspace",
      "object": "Premise",
-     "notes": "SG p.161-164. SOP p.71."
+     "notes": "SG p.161-164. SOP p.71. TMD Dashboard (MSH-NSV-08): after the account is closed, check the premise and installation in the TMD Dashboard (SOP p.72)."
     },
     {
      "no": "40",
@@ -1367,7 +1373,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "Case steps 20-21",
-     "notes": "AF-NSV-05 does not apply to DEMO."
+     "notes": "AF-NSV-05 does not apply to DEMO. TMD Dashboard (MSH-NSV-08): Data Environment: final check that premise, installation and device are complete. ZNSV version 2: step 20 needs stage Moved in / Certified / Completed AND Premise and Installation not empty [propose]."
     }
    ]
   },
@@ -1533,7 +1539,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA Fiori (Enterprise Search)",
      "object": "Premise; connection object",
-     "notes": "Unit 20. ESH_S_IEPREMISES (FU p.29-30). SOP p.95-96."
+     "notes": "Unit 20. ESH_S_IEPREMISES (FU p.29-30). SOP p.95-96. TMD Dashboard (MSH-NSV-08): Display Tap, Edit Device Location; Connection Object > Change Object (SOP p.94-98)."
     },
     {
      "no": "30",
@@ -1541,7 +1547,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (ES56 tile)",
      "object": "Connection object",
-     "notes": "Unit 30. SOP p.97-98."
+     "notes": "Unit 30. SOP p.97-98. TMD Dashboard (MSH-NSV-08): Display Tap, Edit Device Location; Connection Object > Change Object (SOP p.94-98)."
     },
     {
      "no": "30",
@@ -1557,7 +1563,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (IE02 tile)",
      "object": "Tap equipment",
-     "notes": "Unit 40. SDF data: agreement number yyI####, SDC paid date, amount, status."
+     "notes": "Unit 40. SDF data: agreement number yyI####, SDC paid date, amount, status. TMD Dashboard (MSH-NSV-08): Display Tap, Edit Device Location; Connection Object > Change Object (SOP p.94-98)."
     },
     {
      "no": "50",
@@ -1581,7 +1587,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "Case step 14",
-     "notes": "Unit 60. New-construction address unknown to DQM: BPD-01 rule."
+     "notes": "Unit 60. New-construction address unknown to DQM: BPD-01 rule. TMD Dashboard (MSH-NSV-08): Display Tap, Edit Device Location; Connection Object > Change Object (SOP p.94-98)."
     }
    ]
   },
@@ -1600,7 +1606,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (IE03 / ES57)",
      "object": "Tap; connection object",
-     "notes": "Unit 10. Missing data: 10.2.6 first."
+     "notes": "Unit 10. Missing data: 10.2.6 first. TMD Dashboard (MSH-NSV-08): Display Tap: check address and tap size before release; missing data is fixed as in 10.2.6 (SOP p.94-98)."
     },
     {
      "no": "10",
@@ -1739,7 +1745,7 @@
      "role": "Administrative Technician",
      "system": "SCv2 premise workspace",
      "object": "Premise; installation",
-     "notes": "SG p.161-164. Implausible read: F2185 (FU p.4-6). SOP p.104-109."
+     "notes": "SG p.161-164. Implausible read: F2185 (FU p.4-6). SOP p.104-109. TMD Dashboard (MSH-NSV-08): NSI List, Display / Edit Device: meter-set reading (SOP p.102-109)."
     },
     {
      "no": "70",
@@ -1747,7 +1753,7 @@
      "role": "Administrative Technician",
      "system": "SCv2 move-in wizard",
      "object": "Move-in",
-     "notes": "D1 NSI rule; G13 if sewer / solid waste missing. Case step 18; VAL-NSV-02. [confirm OD-NSV-23]."
+     "notes": "D1 NSI rule; G13 if sewer / solid waste missing. Case step 18; VAL-NSV-02. [confirm OD-NSV-23]. TMD Dashboard (MSH-NSV-08): NSI List, Display / Edit Device: meter-set reading (SOP p.102-109)."
     },
     {
      "no": "70",
@@ -1771,7 +1777,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "Case steps 20-21",
-     "notes": "SOP p.113."
+     "notes": "SOP p.113. TMD Dashboard (MSH-NSV-08): Data Environment: final check that premise, installation and device are complete. ZNSV version 2: step 20 needs stage Moved in / Certified / Completed AND Premise and Installation not empty [propose]."
     },
     {
      "no": "90",
@@ -1838,7 +1844,7 @@
      "role": "Administrative Technician",
      "system": "SCv2",
      "object": "ZNSV case",
-     "notes": "Intake, fees and payment as NSI [confirm 10.11]."
+     "notes": "Intake, fees and payment as NSI [confirm 10.11]. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24)."
     },
     {
      "no": "20",
@@ -1846,7 +1852,7 @@
      "role": "Engineering Specialist",
      "system": "SCv2; S/4HANA; GIS",
      "object": "Case note",
-     "notes": "SOP p.116."
+     "notes": "SOP p.116. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician]."
     },
     {
      "no": "20",
@@ -1878,7 +1884,7 @@
      "role": "Administrative Technician",
      "system": "S/4HANA (Fiori launchpad tile)",
      "object": "S4-NSV-01",
-     "notes": "No Word screen capture (R7). SOP p.120-121."
+     "notes": "No Word screen capture (R7). SOP p.120-121. TMD Dashboard (MSH-NSV-08): Create New Service with the SPDE type; keep Premise and Installation on the case (SOP p.120-121)."
     },
     {
      "no": "40",

@@ -30,7 +30,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
     </laneSet>
     <startEvent id="P10_2_7_start" name="Start"><outgoing>P10_2_7_f1</outgoing></startEvent>
     <userTask id="P10_2_7_t1" name="10 G10 Verify address and tap size">
-      <documentation>G10 Verify address and tap size; System: S/4HANA (IE03 / ES57); SAP object: Tap; connection object; Unit 10. Missing data: 10.2.6 first.</documentation>
+      <documentation>G10 Verify address and tap size; System: S/4HANA (IE03 / ES57); SAP object: Tap; connection object; Unit 10. Missing data: 10.2.6 first. TMD Dashboard (MSH-NSV-08): Display Tap: check address and tap size before release; missing data is fixed as in 10.2.6 (SOP p.94-98).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_7_f1</incoming><outgoing>P10_2_7_f2</outgoing>
     </userTask>

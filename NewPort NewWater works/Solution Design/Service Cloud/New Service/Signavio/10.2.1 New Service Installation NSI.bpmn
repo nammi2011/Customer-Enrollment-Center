@@ -80,12 +80,12 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_1_f4</incoming><outgoing>P10_2_1_f5</outgoing>
     </serviceTask>
     <userTask id="P10_2_1_t5" name="50 T02 Triage: MF_NSV_NSI, purpose INFO / IRR / REL / REPL, jurisdiction, stage RES">
-      <documentation>T02 Triage: MF_NSV_NSI, purpose INFO / IRR / REL / REPL, jurisdiction, stage RES; System: SCv2; SAP object: ZNSV case; applicant BP; premise; Case steps 1-2. Applicant with duplicate check and DQM (G10, IF-NSV-15); not for INFO. New-construction address unknown to DQM: lot-based premise (BPD-01 rule) [confirm]. End Customer Z05 [confirm OD-NSV-18]. Relocation over 5 ft = purpose REL.</documentation>
+      <documentation>T02 Triage: MF_NSV_NSI, purpose INFO / IRR / REL / REPL, jurisdiction, stage RES; System: SCv2; SAP object: ZNSV case; applicant BP; premise; Case steps 1-2. Applicant with duplicate check and DQM (G10, IF-NSV-15); not for INFO. New-construction address unknown to DQM: lot-based premise (BPD-01 rule) [confirm]. End Customer Z05 [confirm OD-NSV-18]. Relocation over 5 ft = purpose REL. TMD Dashboard (MSH-NSV-08): Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap (SOP p.22-24).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_1_f5</incoming><outgoing>P10_2_1_f6</outgoing>
     </userTask>
     <userTask id="P10_2_1_t6" name="60 T03 Research the lot and record tap, device location, site plan, easement">
-      <documentation>T03 Research the lot and record tap, device location, site plan, easement; System: SCv2; S/4HANA tiles; GIS; SAP object: Case note; case fields; Case steps 3-4. S/4, WW GIS, jurisdiction GIS, property records, tap sheets (SOP p.7). INFO: 'NSV - Information only', then complete.</documentation>
+      <documentation>T03 Research the lot and record tap, device location, site plan, easement; System: SCv2; S/4HANA tiles; GIS; SAP object: Case note; case fields; Case steps 3-4. S/4, WW GIS, jurisdiction GIS, property records, tap sheets (SOP p.7). INFO: 'NSV - Information only', then complete. TMD Dashboard (MSH-NSV-08): Display Tap, Map GIS Location; Create TMD when no premise exists, undeveloped lot (SOP p.22) [Create TMD by the Administrative Technician].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_1_f6</incoming><outgoing>P10_2_1_f7</outgoing>
     </userTask>
@@ -115,7 +115,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_1_f11</incoming><outgoing>P10_2_1_f12</outgoing>
     </userTask>
     <userTask id="P10_2_1_t12" name="120 T07 Run the New Service function S4-NSV-01 from MSH-NSV-02">
-      <documentation>T07 Run the New Service function S4-NSV-01 from MSH-NSV-02; System: S/4HANA (Fiori launchpad tile); SAP object: S4-NSV-01; Check the total against the signed sheet. Record premise, installation, order, tap, device location and FI-CA document on the case (R7 run result screen, no screen print). Case step 9.</documentation>
+      <documentation>T07 Run the New Service function S4-NSV-01 from MSH-NSV-02; System: S/4HANA (Fiori launchpad tile); SAP object: S4-NSV-01; Check the total against the signed sheet. Record premise, installation, order, tap, device location and FI-CA document on the case (R7 run result screen, no screen print). Case step 9. TMD Dashboard (MSH-NSV-08): Create New Service; record Premise and Installation on the case (SOP p.15-16, p.120-121).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_1_f12</incoming><outgoing>P10_2_1_f13</outgoing>
     </userTask>

@@ -1,11 +1,11 @@
 {
   "kind": "pptx",
-  "file": "NNWW_SCv2_New_Services_Training_v1.0.pptx",
+  "file": "NNWW_SCv2_New_Services_Training_v1.1.pptx",
   "title": "SCv2 New Services - Classroom Training",
   "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - New Services and Development Requests (BPD-10)",
   "header": "NNWW  |  SCv2 New Services Training",
-  "version": "1.0",
-  "date": "23 December 2026",
+  "version": "1.1",
+  "date": "24 December 2026",
   "status": "Draft for review",
   "doc_id": "DOC-NSV-05",
   "intro": [
@@ -18,13 +18,18 @@
       "1.0",
       "23 December 2026",
       "First version for review, from the End-to-End Solution Design v1.0"
+    ],
+    [
+      "1.1",
+      "24 December 2026",
+      "CR-NSV-TMD: new slide 'When to open the TMD Dashboard from the case' (MSH-NSV-08 at steps 2, 4, 9, 13, 14, 18, 20; role split); 'no more CRM Dashboards menu' in What changes; TMD Dashboard in the S/4 apps slide and the role slides; step 20 needs Premise and Installation; quiz question 7 added and wrap-up rule updated."
     ]
   ],
   "slides": [
     {
       "kind": "title",
       "title": "SCv2 New Services - Classroom Training",
-      "subtitle": "NNWW  |  SAP Service Cloud Version 2 and SAP S/4HANA Utilities  |  v1.0  |  23 December 2026  |  Draft for review",
+      "subtitle": "NNWW  |  SAP Service Cloud Version 2 and SAP S/4HANA Utilities  |  v1.1  |  24 December 2026  |  Draft for review",
       "notes": "Welcome. This course trains the New Services roles on the new way of working in SAP Service Cloud Version 2 (SCv2) with SAP S/4HANA Utilities as the back end. The deck follows the End-to-End Solution Design v1.0 (DOC-NSV-01). All IDs on the slides (T-steps, AF-NSV, AP-NSV, AL-NSV, TS-NSV) come from that design. Status: draft for review. Screenshots are added after the real configuration."
     },
     {
@@ -192,6 +197,11 @@
           "Gated step 13 'Release NSI order' at stage Paid"
         ],
         [
+          "Technical master data",
+          "CRM > Dashboards > Tech Master Data Dashboard; jumps to R3; screen capture",
+          "TMD Dashboard opened from the case (MSH-NSV-08); Premise and Installation on the case; no more CRM Dashboards menu"
+        ],
+        [
           "Closure",
           "S4-NSV-03 report and spreadsheet",
           "D5 / SC-I11 sets stage Installed; report is the fallback"
@@ -317,12 +327,12 @@
         ],
         [
           "5 Move-in",
-          "17 Meter programmed; 18 Move-in; 19 First-bill check; 20 Resolution and complete*; 21 Case complete notification",
+          "17 Meter programmed; 18 Move-in; 19 First-bill check; 20 Resolution and complete* (Premise and Installation filled); 21 Case complete notification",
           "Technician; Metering; Billing"
         ]
       ],
       "size": 14,
-      "notes": "Only steps 1, 4, 6, 11 and 20 are mandatory (marked *). Step 13 is not mandatory but has a precondition: stage Paid or AP-NSV-02 approved. That is why information-only and cancelled cases can still complete. Step 21 is an Autoflow step that fires AF-NSV-05. Step types Input, Assignment, Mashup and Action exist in the tenant but are [confirm] against SAP documentation. Screenshot SS-NSV-26 will show phase Fee."
+      "notes": "Only steps 1, 4, 6, 11 and 20 are mandatory (marked *). In ZNSV version 2 step 20 also needs the case fields Premise (XF-NSV-05) and Installation (XF-NSV-06) [propose]. Step 13 is not mandatory but has a precondition: stage Paid or AP-NSV-02 approved. That is why information-only and cancelled cases can still complete. Step 21 is an Autoflow step that fires AF-NSV-05. Step types Input, Assignment, Mashup and Action exist in the tenant but are [confirm] against SAP documentation. Screenshot SS-NSV-26 will show phase Fee."
     },
     {
       "kind": "table",
@@ -450,7 +460,7 @@
         ]
       ],
       "size": 14,
-      "notes": "Use one spelling with a plain hyphen: 'Installed - ready for move-in'. Autoflow conditions compare the codes, so a wrong value means no e-mail. VAL-NSV-02 blocks status Completed for NSI, SDF and SPDE when the Move-in date is empty, and needs stage Cancelled for status Cancelled. After completion the case moves to 06 Closed."
+      "notes": "Use one spelling with a plain hyphen: 'Installed - ready for move-in'. Autoflow conditions compare the codes, so a wrong value means no e-mail. VAL-NSV-02 blocks status Completed for NSI, SDF and SPDE when the Move-in date is empty, and needs stage Cancelled for status Cancelled. After completion the case moves to 06 Closed. ZNSV version 2: step 20 can be done only at stage DON with Premise and Installation filled [propose]."
     },
     {
       "kind": "section",
@@ -836,6 +846,12 @@
           "T02, T03"
         ],
         [
+          "TMD Dashboard (create and check TMD, NSI order)",
+          "ZTMD_TBC placeholder [confirm OD-NSV-44]",
+          "Case mashup MSH-NSV-08",
+          "Steps 2, 4, 9, 13, 14, 18, 20"
+        ],
+        [
           "Order list, display, release",
           "IW38 / IW33 / IW32 [confirm Fiori app]",
           "Launchpad; MSH-NSV-03",
@@ -861,7 +877,60 @@
         ]
       ],
       "size": 14,
-      "notes": "App IDs are only given where the SAP 'Fiori for SAP Utilities' material shows them (FU p.28-36 for Enterprise Search and F2429). Classic transactions are opened from tiles through SAP technical catalogs such as SAP_TC_ISU_MD_BE_APPS (FU p.2-3). Fiori equivalents of IW38 / IW32 / IE02 / ES56 are [confirm, OD-NSV-22]. Before move-in, search by premise with filter Connection Object: installation search ignores vacant installations (FU p.30)."
+      "notes": "App IDs are only given where the SAP 'Fiori for SAP Utilities' material shows them (FU p.28-36 for Enterprise Search and F2429). Classic transactions are opened from tiles through SAP technical catalogs such as SAP_TC_ISU_MD_BE_APPS (FU p.2-3). Fiori equivalents of IW38 / IW32 / IE02 / ES56 are [confirm, OD-NSV-22]. Before move-in, search by premise with filter Connection Object: installation search ignores vacant installations (FU p.30). The TMD Dashboard is the custom S/4 GUI screen of the SOP. It now opens from the case with MSH-NSV-08, not from CRM > Dashboards. The transaction code and host are placeholders until the S/4 team confirms them (OD-NSV-44)."
+    },
+    {
+      "kind": "table",
+      "title": "When to open the TMD Dashboard from the case",
+      "headers": [
+        "Case step",
+        "Action in the TMD Dashboard (MSH-NSV-08)",
+        "SOP"
+      ],
+      "widths": [
+        3.3,
+        6.8,
+        2.2
+      ],
+      "size": 12,
+      "rows": [
+        [
+          "2 Link applicant and premise",
+          "Data Environment, Display Functional Location, Map GIS Location: find the premise; note device location and tap",
+          "B 1-6"
+        ],
+        [
+          "4 Research done",
+          "Display Tap, Map GIS Location; Create TMD when no premise exists (undeveloped lot)",
+          "A 3.0; B p.22"
+        ],
+        [
+          "9 Post fee and record numbers",
+          "Create New Service (NSI, SPDE), or change the tap equipment (SDF); write Premise and Installation on the case",
+          "A 14-19; B 35-41; I 7-9"
+        ],
+        [
+          "13 Release NSI order",
+          "SDF: Create NSI Order with device location and tap",
+          "B 45-56"
+        ],
+        [
+          "14 Tap data complete",
+          "Display Tap, Edit Device Location; Connection Object > Change Object",
+          "F 2-10"
+        ],
+        [
+          "18 Move-in",
+          "NSI List, Display / Edit Device: meter-set reading",
+          "H p.102-109"
+        ],
+        [
+          "20 Complete",
+          "Data Environment: last check of premise, installation and device",
+          "-"
+        ]
+      ],
+      "notes": "Today the TMD Dashboard is opened from CRM > Dashboards > Tech Master Data Dashboard and jumps to R3. After go-live there is no CRM Dashboards menu: open mashup MSH-NSV-08 from the case. It passes the business partner, the contract account and the premise of the case [confirm parameter names]. A To-Do step cannot carry a mashup, so the help text of each step names the action. Role split [confirm S/4 authorisation]: the Administrative Technician uses all actions; the Engineering Specialist uses display actions only; Customer Service reads Premise, Installation and order status on the case and has no TMD actions; the Supervisor has no TMD actions. The case cannot complete without Premise and Installation. Transaction ZTMD_TBC is a placeholder (OD-NSV-44)."
     },
     {
       "kind": "table",
@@ -932,6 +1001,7 @@
         "Triage new cases daily: category, request purpose, jurisdiction, applicant, premise (T02)",
         "Send the fee sheet; enter the 'Fee sheet date'; set the stages on time (T04-T05)",
         "Create the miscellaneous CA (CAA1); run S4-NSV-01 or Manual Posting; record the numbers (T06-T07)",
+        "Open the TMD Dashboard from the case (MSH-NSV-08); write Premise and Installation on the case at step 9",
         "Send 'NSV - Payment link'; check CA Financials; set Paid (T08-T11)",
         "Release the order at step 13 only at Paid (T12); work the daily lists (T23)",
         "Run the move-in wizard for the End Customer; first-bill check; complete (T19-T20)",
@@ -942,17 +1012,18 @@
         "lines": [
           "SCv2 role Z_NEW_SERVICE",
           "S/4 launchpad role Z_NSV_S4_ADMIN_TECH [propose]",
+          "TMD Dashboard: mashup MSH-NSV-08",
           "User Manual DOC-NSV-06"
         ]
       },
-      "notes": "The technician owns the case from triage to completion. Move-in: date = installation date [confirm OD-NSV-23]; D1 NSI rule = no turn-on order, no vacancy rule. Sewer or solid waste missing in the wizard: G13 or back office the same day. Unknown sender: send the acknowledgement by hand."
+      "notes": "The technician owns the case from triage to completion. Step 20 cannot be done while Premise or Installation is empty. Move-in: date = installation date [confirm OD-NSV-23]; D1 NSI rule = no turn-on order, no vacancy rule. Sewer or solid waste missing in the wizard: G13 or back office the same day. Unknown sender: send the acknowledgement by hand."
     },
     {
       "kind": "bullets",
       "title": "Engineering Specialist (R-NSV-02)",
       "bullets": [
         "Pick up the research assignment (step 3, T03)",
-        "Research in S/4 (Enterprise Search, data environment), GIS and property records",
+        "Research in S/4 (TMD Dashboard MSH-NSV-08, display only: Data Environment, Map GIS Location, Display Tap; Enterprise Search), GIS and property records",
         "Write the research note on the case, not on the PDF",
         "Fill 'Tap number', 'Device location', 'Lot / subdivision', 'Site plan required', 'Easement required'",
         "Propose the fee for ADJ; decide the SDF agreement rule when the project status is unclear",
@@ -979,7 +1050,8 @@
         "Watch the lists: approval pending, paid not released, installed, initial review overdue",
         "Run the weekly T30 control with the technician; follow up E7 and E8",
         "Watch KPIs: initial review 1 day, approval 2 days, 95 % moved in within 5 days [confirm targets]",
-        "Escalate DEMO sever requests that get no reply from Distribution Administration"
+        "Escalate DEMO sever requests that get no reply from Distribution Administration",
+        "A case cannot complete at step 20 without Premise and Installation: follow up with the technician"
       ],
       "callout": {
         "head": "Your tools",
@@ -1001,7 +1073,7 @@
         "Accounting: until OS-P02 is live, post from 'NSV - Payment confirmation to Accounting'",
         "Customer Service: post cheque payments at the cash desk or check lot",
         "Customer Service: process the ZMOV move-out sub-case for DEMO and ADJ (D1: no turn-off order)",
-        "Customer Service: read ZNSV cases to answer callers"
+        "Customer Service: read ZNSV cases to answer callers (premise, installation, order status; no TMD Dashboard actions)"
       ],
       "notes": "Segregation: New Services does not post payments. Payments come from OS-P02 or Customer Service. Accounting uses F2429 (Business Partner Financial Overview) and the FI-CA payment lot and clarification transactions (FP05 / FPCPL [confirm]). The parent ZNSV case waits while the ZMOV sub-case is open [confirm option]. User Manuals DOC-NSV-09 (Accounting) and DOC-NSV-08 (Customer Service)."
     },
@@ -1324,15 +1396,16 @@
         "3. Day 31, no payment. What are the two options?",
         "4. Cityworks closed the WO but the case is not Installed. Where do you look?",
         "5. Which steps are mandatory on the ZNSV case?",
-        "6. Who receives 'NSV - Service active', and when?"
+        "6. Who receives 'NSV - Service active', and when?",
+        "7. The stage is Moved in, but step 20 cannot be completed. What is missing?"
       ],
-      "notes": "Answers. 1: AF-NSV-02 in-app notice 'Paid - release the order' (not for FLOWTEST; there AF-NSV-06 e-mails the engineer). 2: Approval reason = Fee deviation, Deviation amount = credit; AP-NSV-01, plus Accounting above the threshold. 3: New fee sheet on the same case (new fee sheet date), or close the case (reverse fee, cancel unreleased order, status Cancelled); AP-NSV-04 only to keep the old fee. 4: S4-NSV-03 report and the weekly reconciliation (E11); integration support checks D5 / SC-I11 and #18. 5: Steps 1, 4, 6, 11 and 20. 6: Requestor and End Customer, by AF-NSV-05 from step 21 for NSI, SDF and SPDE; ADJ by hand."
+      "notes": "Answers. 1: AF-NSV-02 in-app notice 'Paid - release the order' (not for FLOWTEST; there AF-NSV-06 e-mails the engineer). 2: Approval reason = Fee deviation, Deviation amount = credit; AP-NSV-01, plus Accounting above the threshold. 3: New fee sheet on the same case (new fee sheet date), or close the case (reverse fee, cancel unreleased order, status Cancelled); AP-NSV-04 only to keep the old fee. 4: S4-NSV-03 report and the weekly reconciliation (E11); integration support checks D5 / SC-I11 and #18. 5: Steps 1, 4, 6, 11 and 20. 6: Requestor and End Customer, by AF-NSV-05 from step 21 for NSI, SDF and SPDE; ADJ by hand. 7: Premise or Installation is empty on the case. Open MSH-NSV-08 > Data Environment, write the numbers on the case, then complete step 20."
     },
     {
       "kind": "bullets",
       "title": "Wrap-up: the key rules",
       "bullets": [
-        "One ZNSV case per request; everything on the case",
+        "One ZNSV case per request; everything on the case, also Premise and Installation",
         "Set the stage right after the action: it drives the e-mails",
         "Fee posted before the payment link, in every variant",
         "Release the order only at stage Paid, or with AP-NSV-02",
@@ -1346,7 +1419,7 @@
         "head": "Your documents",
         "lines": [
           "DOC-NSV-01 Solution Design",
-          "DOC-NSV-02 BPD 10 v0.4",
+          "DOC-NSV-02 BPD 10 v0.5",
           "DOC-NSV-03 Test Scripts",
           "DOC-NSV-04 Training Guide",
           "DOC-NSV-06 to -11 User Manuals",

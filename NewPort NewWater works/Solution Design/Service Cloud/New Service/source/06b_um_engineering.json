@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_User_Manual_Engineering_Specialist_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Engineering_Specialist_v1.1.docx",
  "title": "New Services User Manual: Engineering Specialist",
  "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - job reference for role R-NSV-02",
  "header": "NNWW  |  SCv2 New Services User Manual Engineering Specialist",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "This manual is the job reference for the New Services Engineering Specialist (role R-NSV-02, document DOC-NSV-07). It tells you, task by task, what you do in SAP Service Cloud Version 2 (SCv2) and SAP S/4HANA Utilities in the to-be New Services process. It is not a training course; the Training Guide (DOC-NSV-04) explains the process for all roles.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version for review, based on the End-to-End Solution Design v1.0 (sections 4-6, Appendices B, C and D) and BPD 10 v0.4."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: display actions of the TMD Dashboard (mashup MSH-NSV-08) for research at case flow steps 2 and 4: Data Environment, Map GIS Location, Display Tap, Display Functional Location (3.1, 3.2, 3.3, 3.5, 4.3, 4.4, 6.2, 7, quick reference, Appendix A and B). Create and change actions stay with the technician; open decision OD-NSV-44."
   ]
  ],
  "sections": [
@@ -366,7 +371,7 @@
       [
        "Business service",
        "mashupService in Z_NEW_SERVICE",
-       "The mashups MSH-NSV-03, -04, -06 open inside SCv2",
+       "The mashups MSH-NSV-03, -04, -06 and -08 (TMD Dashboard, display actions) open inside SCv2",
        "SG p.185"
       ],
       [
@@ -466,11 +471,11 @@
        "Design 6.6"
       ],
       [
-       "Data environment",
-       "NNWW tile; transaction [confirm]",
-       "Device location and objects of a premise",
-       "T03",
-       "Design 6.2"
+       "TMD Dashboard (display actions)",
+       "Placeholder `ZTMD_TBC` through mashup MSH-NSV-08 [confirm code, OD-NSV-44]; display variant of the S/4 authorisation [confirm]",
+       "Data Environment, Map GIS Location, Display Tap, Display Functional Location: device location and objects of a premise",
+       "T03; steps 2, 4",
+       "SOP p.22-24"
       ],
       [
        "NSI order display",
@@ -542,6 +547,13 @@
        "Custom button 'Open NSI order'; steps 13 and 16",
        "S/4 order number",
        "[confirm, OD-NSV-22]"
+      ],
+      [
+       "MSH-NSV-08",
+       "TMD Dashboard (S/4 GUI): display actions only",
+       "Mashup tab or side pane of the case [confirm in tenant]; steps 2 and 4",
+       "BP, contract account, premise",
+       "[confirm code and parameter names, OD-NSV-44]"
       ]
      ]
     },
@@ -622,7 +634,7 @@
       ],
       [
        "5",
-       "Open the S/4 Fiori launchpad page 'New Services'. You see Enterprise Search, ES62, ES57, ES56, IE02, IE03, the data environment tile and IW33."
+       "Open the S/4 Fiori launchpad page 'New Services'. You see Enterprise Search, ES62, ES57, ES56, IE02, IE03, and IW33. On a test case open mashup **MSH-NSV-08 TMD Dashboard**: Data Environment opens. Create and change actions are not allowed for you."
       ],
       [
        "6",
@@ -779,6 +791,13 @@
       ],
       [
        "1 Intake",
+       "2 Link applicant and premise",
+       "To-Do",
+       "No",
+       "Not yours. The technician links the premise. You can display it in MSH-NSV-08 TMD Dashboard"
+      ],
+      [
+       "1 Intake",
        "3 Assign research",
        "Assignment [confirm]",
        "No",
@@ -789,7 +808,7 @@
        "4 Research done; tap, device location, site plan, easement recorded",
        "To-Do",
        "Yes",
-       "**You complete it** (chapters 6-10)"
+       "**You complete it** (chapters 6-10). Use the display actions of MSH-NSV-08 TMD Dashboard (6.2)"
       ],
       [
        "4 Construction",
@@ -877,9 +896,9 @@
       [
        "Premise",
        "Text",
-       "Premise id from ES62 (example 9990004567)",
+       "Premise id from ES62 or the TMD Dashboard (example 9990004567)",
        "T03 only if empty and the premise exists",
-       "Mashups, D5, SC-I11"
+       "Mashups (MSH-NSV-08 binding), D5, SC-I11; step 20 needs it"
       ],
       [
        "Request purpose; Jurisdiction",
@@ -1152,7 +1171,7 @@
       ],
       [
        "3",
-       "Do not search by installation or contract for a new lot. Installation search ignores installations that are not in operation, and contract search shows only active contracts (FU p.30, p.35). An undeveloped lot usually has no premise: note 'No premise in S/4' and go to 6.3."
+       "Do not search by installation or contract for a new lot. Installation search ignores installations that are not in operation, and contract search shows only active contracts (FU p.30, p.35). An undeveloped lot usually has no premise: note 'No premise in S/4 - Create TMD needed' and go to 6.3. The technician runs **Create TMD** in the TMD Dashboard."
       ],
       [
        "4",
@@ -1160,11 +1179,11 @@
       ],
       [
        "5",
-       "Open the **data environment** tile [confirm transaction] for the premise. Note the device location id and any installations (ES32 / EALZ, FU p.30-31)."
+       "Open mashup **MSH-NSV-08 TMD Dashboard** from the case. Use **Data Environment** for the premise: note the device location id and any installations. Use **Display Functional Location** for the device location and **Map GIS Location** to see the premise on the map (SOP p.22-24). You use display actions only. Fallback: ES32 / EALZ (FU p.30-31)."
       ],
       [
        "6",
-       "Open **IE03** for the tap of the device location or subdivision. Note the tap number, tap size, address and classification (project or individual agreement number, SDC paid date and status)."
+       "Open **Display Tap** in MSH-NSV-08, or **IE03**, for the tap of the device location or subdivision. Note the tap number, tap size, address and classification (project or individual agreement number, SDC paid date and status)."
       ]
      ]
     },
@@ -1322,7 +1341,7 @@
      "rows": [
       [
        "1",
-       "Do 6.1 and 6.2. For SDF the premise exists: find it with Enterprise Search (premise, filter Connection Object) or the premise button MSH-NSV-04 (FU p.29-30)."
+       "Do 6.1 and 6.2. For SDF the premise exists: find it with MSH-NSV-08 TMD Dashboard (Premise F4 by address > Data Environment, SOP p.22-24), with Enterprise Search (premise, filter Connection Object) or the premise button MSH-NSV-04 (FU p.29-30)."
       ],
       [
        "2",
@@ -2278,14 +2297,14 @@
       [
        "Research NSI",
        "T03 / A3 p.7",
-       "Enterprise Search; ES62, ES57, IE03; MSH-NSV-04, -06; GIS",
+       "Enterprise Search; ES62, ES57, IE03; MSH-NSV-04, -06, -08 (display); GIS",
        "Tap number, Device location, Lot / subdivision, Site plan, Easement, Meter size",
        "Step 4 done; technician T04"
       ],
       [
        "Research SDF",
        "4.3.1 / B",
-       "IE03; data environment",
+       "IE03; MSH-NSV-08 Data Environment",
        "Premise, Tap, Device location; agreement number rule",
        "Technician posts SDF"
       ],
@@ -2510,7 +2529,7 @@
       ],
       [
        "Case flow steps",
-       "1, 3, 4, 5, 13, 14",
+       "1, 2, 3, 4, 5, 13, 14",
        "Design 5.4"
       ],
       [
@@ -2535,7 +2554,7 @@
       ],
       [
        "Mashups",
-       "MSH-NSV-03, -04, -06",
+       "MSH-NSV-03, -04, -06, -08",
        "Design 5.10"
       ],
       [
@@ -2565,7 +2584,7 @@
       ],
       [
        "Open decisions",
-       "OD-NSV-02, -05, -22, -29",
+       "OD-NSV-02, -05, -22, -29, -45",
        "Design 10"
       ],
       [
@@ -2691,6 +2710,12 @@
        "Owner of the SDF lookup (4.3.1 unit 30) and the release check (4.3.6 unit 10): the design and the SOP give both to the technician",
        "New Services Supervisor",
        "4.3.1, 4.3.6"
+      ],
+      [
+       "17",
+       "TMD Dashboard in MSH-NSV-08: real transaction code or standard apps, URL parameter names, display variant of the S/4 authorisation for this role",
+       "S/4 programme; S/4 security",
+       "OD-NSV-44"
       ]
      ]
     }

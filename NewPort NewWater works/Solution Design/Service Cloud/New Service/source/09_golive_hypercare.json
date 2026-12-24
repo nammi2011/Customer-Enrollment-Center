@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.1.docx",
  "title": "New Services - Go-Live and Hypercare Plan",
  "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - support from go-live to steady state (DOC-NSV-14)",
  "header": "NNWW  |  SCv2 New Services GoLive and Hypercare Plan",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "This plan sets out how the New Services process on case type ZNSV is supported after go-live. It says who supports, in which hours, and how issues are rated and escalated. It also says what is checked every morning and where, which known issues have workarounds, when hypercare ends and how support moves to steady state.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version: readiness and Day 0 smoke tests, support model and hours, severity and escalation, 20 daily checks with where to look, 25 known issues, exit criteria, 16 measures, handover to steady state, issue log and daily check sheet."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: TMD Dashboard in the case. New daily checks HC-NSV-21 (MSH-NSV-08 launch errors) and HC-NSV-22 (cases blocked at step 20 with Premise or Installation empty); known issues KI-NSV-26, -27; go / no-go items G1, G2, G7, smoke test S4, first-of-kind watch, Sev 2 and Sev 3 examples, DON threshold, handover and Appendix A updated."
   ]
  ],
  "sections": [
@@ -161,13 +166,13 @@
      "rows": [
       [
        "G1",
-       "UAT signed: TS-NSV-01 to -36 passed or accepted with a workaround (TS-NSV-37 only if scheduled rules are built); no open Sev 1 or Sev 2 defect",
+       "UAT signed: TS-NSV-01 to -36, -43 and -44 passed or accepted with a workaround (TS-NSV-37 only if scheduled rules are built); no open Sev 1 or Sev 2 defect",
        "DOC-NSV-21 sign-off sheet",
        "New Services Supervisor (R-NSV-05)"
       ],
       [
        "G2",
-       "Case type ZNSV active in production; phases and steps 1-21 as design 5.4",
+       "Case type ZNSV active in production; phases and steps 1-21 as design 5.4, with the version 2 help texts (MSH-NSV-08) and the step 20 precondition (Premise and Installation filled)",
        "SS-NSV-01, SS-NSV-02 taken in production",
        "SCv2 administrator (R-NSV-11)"
       ],
@@ -197,8 +202,8 @@
       ],
       [
        "G7",
-       "Business role Z_NEW_SERVICE and the other New Services roles assigned to all trained users; S/4 launchpad role with the tiles of Appendix B",
-       "User list per R-NSV role; TS-NSV-34 passed",
+       "Business role Z_NEW_SERVICE and the other New Services roles assigned to all trained users; S/4 launchpad role with the tiles of Appendix B; S/4 authorisation for the TMD actions (full for R-NSV-01, display for R-NSV-02; CO-NSV-020)",
+       "User list per R-NSV role; TS-NSV-34 and TS-NSV-43 passed",
        "Security lead [confirm role]"
       ],
       [
@@ -276,8 +281,8 @@
       ],
       [
        "S4",
-       "Open the mashup buttons on the test case (MSH-NSV-02 to -05) without saving anything in S/4",
-       "S/4 screens open in the frame; no Content Security Policy error (SG p.185)",
+       "Open the mashup buttons on the test case (MSH-NSV-02 to -05 and MSH-NSV-08 TMD Dashboard) without saving anything in S/4",
+       "S/4 screens open in the frame; no Content Security Policy error (SG p.185). MSH-NSV-08 opens the TMD Dashboard with the production host and code (no placeholder ZTMD_TBC)",
        "Key user New Services"
       ],
       [
@@ -337,6 +342,11 @@
        "S4-NSV-01; R7; IF-NSV-04, -05"
       ],
       [
+       "First TMD Dashboard use from a case",
+       "MSH-NSV-08 opens with Business Partner, Contract Account and Premise from the case; Premise and Installation recorded on the case at step 9",
+       "MSH-NSV-08; XF-NSV-05, -06; OD-NSV-44"
+      ],
+      [
        "First online payment",
        "Payment lot from the processor posted and the fee item cleared; no clarification item",
        "OS-P02; IF-NSV-10; E13"
@@ -363,8 +373,8 @@
       ],
       [
        "First case completion",
-       "AF-NSV-05 'NSV - Service active' sent by the Autoflow step 21",
-       "AL-NSV-16"
+       "AF-NSV-05 'NSV - Service active' sent by the Autoflow step 21; step 20 accepted only with Premise and Installation filled",
+       "AL-NSV-16; XF-NSV-05, -06"
       ]
      ],
      "widths": [
@@ -621,7 +631,7 @@
      "rows": [
       [
        "07:30-08:30",
-       "Daily checks HC-NSV-01 to -20 (section 5)",
+       "Daily checks HC-NSV-01 to -22 (section 5)",
        "Key users; Integration support; S/4 support; SCv2 administrator",
        "Check sheet filled; new issues logged"
       ],
@@ -695,7 +705,7 @@
       [
        "Sev 2 High",
        "A main step fails for many cases, or a control fails; a workaround exists but costs much manual work",
-       "New Service run (S4-NSV-01) fails; CAA1 mashup fails; #27 creates no Cityworks work orders; BP or CA replication fails for all new partners; approvals cannot be sent; move-in wizard fails",
+       "New Service run (S4-NSV-01) fails; CAA1 mashup fails; TMD Dashboard mashup MSH-NSV-08 fails for all users; #27 creates no Cityworks work orders; BP or CA replication fails for all new partners; approvals cannot be sent; move-in wizard fails",
        "2 hours",
        "1 business day",
        "3 business days",
@@ -704,7 +714,7 @@
       [
        "Sev 3 Medium",
        "One step fails for some cases, or an automation fails and the manual fallback works",
-       "An autoflow e-mail not sent (E12); D5 does not write the Cityworks number; one payment in clarification; a saved search shows wrong cases; one BPEM case",
+       "An autoflow e-mail not sent (E12); D5 does not write the Cityworks number; one payment in clarification; a saved search shows wrong cases; one BPEM case; one case blocked at step 20 because Premise or Installation is missing",
        "1 business day",
        "3 business days",
        "10 business days or next fix release",
@@ -1005,6 +1015,24 @@
        "Security support adds the role; check that Z_NEW_SERVICE users do not get payment posting (design 5.12)",
        "R-NSV-01 to -14; TS-NSV-34",
        "Security support [confirm role]"
+      ],
+      [
+       "HC-NSV-21",
+       "TMD Dashboard mashup launch",
+       "Hypercare log and key user reports of MSH-NSV-08 errors: sign-in page, no-authorisation page, 'transaction does not exist', empty Business Partner, Contract Account or Premise in the dashboard",
+       "No repeated error; the dashboard opens with the case values",
+       "Check the mashup URL, the host and the code (no placeholder ZTMD_TBC), the parameter names and the Frame Source entry; check the S/4 authorisation; fallback: open the TMD Dashboard from the S/4 launchpad (RB-NSV-10)",
+       "MSH-NSV-08; OD-NSV-44; CO-NSV-117",
+       "SCv2 administrator; Security support"
+      ],
+      [
+       "HC-NSV-22",
+       "Cases blocked at step 20",
+       "Saved search: stage DON 'Moved in / Certified / Completed', status not 05, and Premise (XF-NSV-05) or Installation (XF-NSV-06) empty [propose]",
+       "No case blocked for more than 1 business day",
+       "Technician opens MSH-NSV-08 > Data Environment and copies Premise and Installation to the case, then completes step 20; for INFO or FLOWTEST cases see KI-NSV-27",
+       "T20; XF-NSV-05, -06; KI-NSV-27",
+       "Key user New Services"
       ]
      ],
      "widths": [
@@ -1110,7 +1138,7 @@
       [
        "Moved in (DON) not completed",
        "Z5 / 05",
-       "Move-in date filled and status not 05 for over [3] business days",
+       "Move-in date filled and status not 05 for over [3] business days; or Premise / Installation empty (HC-NSV-22)",
        "Technician; billing back office",
        "AL-NSV-27"
       ]
@@ -1175,7 +1203,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The known issues come from the open decisions (DOC-NSV-01 section 10) and the tenant findings of 22-23 December 2026. Each has a workaround the team uses from Day 0. The list is reviewed in the weekly meeting; a known issue closes when its decision or fix is in production. Before go-live, the hypercare lead updates the list with the decisions taken by then [confirm]."
+     "text": "The known issues come from the open decisions (DOC-NSV-01 section 10) and the tenant findings of 22-24 December 2026. Each has a workaround the team uses from Day 0. The list is reviewed in the weekly meeting; a known issue closes when its decision or fix is in production. Before go-live, the hypercare lead updates the list with the decisions taken by then [confirm]."
     },
     {
      "t": "h2",
@@ -1391,6 +1419,22 @@
        "VAL-NSV-03 warning; key user corrects the category",
        "Design 5.2",
        "Permanent unless the tenant can limit categories"
+      ],
+      [
+       "KI-NSV-26",
+       "The TMD Dashboard target is not decided (OD-NSV-44): keep the custom transaction or move to S/4 standard apps. MSH-NSV-08 has the placeholder code ZTMD_TBC and placeholder URL parameter names until then",
+       "Dashboard does not open from the case, or opens without the case values",
+       "Open the TMD Dashboard or the S/4 master data apps from the S/4 launchpad; copy Premise and Installation to the case by hand",
+       "OD-NSV-44; CO-NSV-019",
+       "Close when the code or intent is in MSH-NSV-08 in production"
+      ],
+      [
+       "KI-NSV-27",
+       "The step 20 precondition (Premise and Installation not empty) may block cases without a new installation (INFO, FLOWTEST)",
+       "Case cannot be completed",
+       "Decision before go-live on a category or purpose condition [confirm]; until then the key user records the case and the SCv2 administrator follows the decision",
+       "DOC-NSV-03 open point 28",
+       "Close after the decision is in ZNSV in production"
       ]
      ],
      "widths": [
@@ -1446,7 +1490,7 @@
        "Intensive",
        "Day 0 to Day 10",
        "Full hypercare desk; 3.5 hours; status twice a day",
-       "All of HC-NSV-01 to -20 daily"
+       "All of HC-NSV-01 to -22 daily"
       ],
       [
        "Stabilise",
@@ -1763,7 +1807,7 @@
      ],
      "rows": [
       [
-       "Business work lists and controls (HC-NSV-02, -05, -06, -11, -12, -17, -18, -19)",
+       "Business work lists and controls (HC-NSV-02, -05, -06, -11, -12, -17, -18, -19, -22)",
        "Key users with the hypercare lead",
        "New Services team lead (R-NSV-05) and the technicians",
        "Saved searches; stage thresholds (5.2); T30 weekly reconciliation"
@@ -1775,7 +1819,7 @@
        "Clarification steps; interim e-mail status; OS-P02 contacts"
       ],
       [
-       "SCv2 configuration and autoflow health (HC-NSV-03, -04)",
+       "SCv2 configuration and autoflow health (HC-NSV-03, -04, -21)",
        "SCv2 administrator in the project",
        "NNWW SCv2 application support [confirm team]",
        "Rule Logs routine; code map; template list; open configuration changes"
@@ -1904,6 +1948,18 @@
        "Technicians; billing back office"
       ],
       [
+       "HC-NSV-21 TMD Dashboard mashup",
+       "Daily",
+       "On request (key user reports)",
+       "SCv2 application support"
+      ],
+      [
+       "HC-NSV-22 Cases blocked at step 20",
+       "Daily",
+       "Weekly",
+       "Technicians"
+      ],
+      [
        "HC-NSV-20 Access",
        "Daily",
        "On request",
@@ -2004,7 +2060,7 @@
      "rows": [
       [
        "To-be steps; exceptions",
-       "T02, T04, T11, T12, T19, T23, T24, T29, T30; E1-E17 (E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E16 in checks)",
+       "T02, T04, T11, T12, T19, T20, T23, T24, T29, T30; E1-E17 (E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E16 in checks)",
        "DOC-NSV-01 4.2, 4.5"
       ],
       [
@@ -2019,7 +2075,7 @@
       ],
       [
        "Validations; determinations; mashups",
-       "VAL-NSV-01, -03; DET-NSV-01, -02; MSH-NSV-01 to -05",
+       "VAL-NSV-01, -03; DET-NSV-01, -02; MSH-NSV-01 to -05, -08; case fields XF-NSV-05, -06",
        "DOC-NSV-01 5.9, 5.10"
       ],
       [
@@ -2039,7 +2095,7 @@
       ],
       [
        "Tests; open decisions",
-       "TS-NSV-01 to -37 (G1), -25, -34; OD-NSV-01, -02, -04 to -06, -08, -09, -12 to -14, -17, -20, -21, -23, -24, -28",
+       "TS-NSV-01 to -37 (G1), -25, -34, -43, -44; OD-NSV-01, -02, -04 to -06, -08, -09, -12 to -14, -17, -20, -21, -23, -24, -28, -44",
        "DOC-NSV-01 9, 10, D.4"
       ],
       [
@@ -2054,7 +2110,7 @@
       ],
       [
        "New in this plan [propose]",
-       "HC-NSV-01 to -20 daily checks; KI-NSV-01 to -25 known issues; HM-NSV-01 to -16 hypercare measures; go / no-go items G1-G12 and smoke tests S1-S6 (local to this plan); exit criteria X1-X12",
+       "HC-NSV-01 to -22 daily checks; KI-NSV-01 to -27 known issues; HM-NSV-01 to -16 hypercare measures; go / no-go items G1-G12 and smoke tests S1-S6 (local to this plan); exit criteria X1-X12",
        "Sections 2, 5, 6, 7, 8"
       ]
      ],
@@ -2340,6 +2396,22 @@
        "HC-NSV-20",
        "Users and access",
        "Security support [confirm role]",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-21",
+       "TMD Dashboard mashup launch",
+       "SCv2 administrator; Security support",
+       "",
+       "",
+       ""
+      ],
+      [
+       "HC-NSV-22",
+       "Cases blocked at step 20",
+       "Key user New Services",
        "",
        "",
        ""

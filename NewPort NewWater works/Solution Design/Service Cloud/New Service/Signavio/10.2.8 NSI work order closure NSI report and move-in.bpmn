@@ -81,12 +81,12 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_8_f8</incoming><outgoing>P10_2_8_f9</outgoing>
     </userTask>
     <userTask id="P10_2_8_t9" name="60 Open End Customer and premise from the case, check the installation read">
-      <documentation>Open End Customer and premise from the case, check the installation read; System: SCv2 premise workspace; SAP object: Premise; installation; SG p.161-164. Implausible read: F2185 (FU p.4-6). SOP p.104-109.</documentation>
+      <documentation>Open End Customer and premise from the case, check the installation read; System: SCv2 premise workspace; SAP object: Premise; installation; SG p.161-164. Implausible read: F2185 (FU p.4-6). SOP p.104-109. TMD Dashboard (MSH-NSV-08): NSI List, Display / Edit Device: meter-set reading (SOP p.102-109).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_8_f9</incoming><outgoing>P10_2_8_f10</outgoing>
     </userTask>
     <userTask id="P10_2_8_t10" name="70 T19 Move-in for the End Customer: date, read, rate, CA, address, deposit">
-      <documentation>T19 Move-in for the End Customer: date, read, rate, CA, address, deposit; System: SCv2 move-in wizard; SAP object: Move-in; D1 NSI rule; G13 if sewer / solid waste missing. Case step 18; VAL-NSV-02. [confirm OD-NSV-23].</documentation>
+      <documentation>T19 Move-in for the End Customer: date, read, rate, CA, address, deposit; System: SCv2 move-in wizard; SAP object: Move-in; D1 NSI rule; G13 if sewer / solid waste missing. Case step 18; VAL-NSV-02. [confirm OD-NSV-23]. TMD Dashboard (MSH-NSV-08): NSI List, Display / Edit Device: meter-set reading (SOP p.102-109).</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_8_f10</incoming><outgoing>P10_2_8_f11</outgoing>
     </userTask>
@@ -101,7 +101,7 @@ BPD: BPD-10 New Services and Development Requests · Process area: CS-14 Manage 
       <incoming>P10_2_8_f12</incoming><outgoing>P10_2_8_f13</outgoing>
     </userTask>
     <userTask id="P10_2_8_t13" name="90 T20 SWC note if needed, complete steps 20-21, stage DON, status 05">
-      <documentation>T20 SWC note if needed, complete steps 20-21, stage DON, status 05; System: SCv2; SAP object: Case steps 20-21; SOP p.113.</documentation>
+      <documentation>T20 SWC note if needed, complete steps 20-21, stage DON, status 05; System: SCv2; SAP object: Case steps 20-21; SOP p.113. TMD Dashboard (MSH-NSV-08): Data Environment: final check that premise, installation and device are complete. ZNSV version 2: step 20 needs stage Moved in / Certified / Completed AND Premise and Installation not empty [propose].</documentation>
       <extensionElements><signavio:signavioMetaData metaKey="bgcolor" metaValue="#E8F4EC"/></extensionElements>
       <incoming>P10_2_8_f13</incoming><outgoing>P10_2_8_f14</outgoing>
     </userTask>

@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_User_Manual_Customer_Service_Agent_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Customer_Service_Agent_v1.1.docx",
  "title": "New Services - User Manual: Customer Service Agent",
  "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - job reference for role R-NSV-03 in the New Services process (BPD-10)",
  "header": "NNWW  |  SCv2 New Services User Manual Customer Service Agent",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "This manual is the job reference for the Customer Service Agent (R-NSV-03) in New Services: first contact, status questions, cheque payments for New Services fees, the ZMOV move-out sub-case for demolitions and service adjustments, and calls from the End Customer at move-in time.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version for review: role overview, access, eight tasks with numbered steps, alerts and approvals, errors, quick reference, glossary, ID list and open points."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: the TMD Dashboard (mashup MSH-NSV-08) is not in this role. You read premise, installation and S/4 order status on the case only; no create or change of technical master data from the Contact Center (3.1, 6.2, Appendix A and B)."
   ]
  ],
  "sections": [
@@ -385,6 +390,12 @@
        "CR_NSV 'New service or backflow' (maps to MF_NSV and RG_BKF)",
        "Classify the interaction of a new-service call",
        "Design 5.2"
+      ],
+      [
+       "TMD Dashboard (MSH-NSV-08)",
+       "Not in your role. Display through the case only",
+       "Read Premise, Installation and S/4 order status on the case fields. No create or change of technical master data from the Contact Center",
+       "CR-NSV-TMD"
       ]
      ],
      "widths": [
@@ -400,7 +411,7 @@
      "kind": "warn",
      "title": "Not in your role",
      "lines": [
-      "Z_NEW_SERVICE (New Services role), Manual Posting, the CAA1 contract account mashup (MSH-NSV-01), the New Service function (S4-NSV-01) and the move-in wizard for a new installation belong to R-NSV-01 (design 5.12).",
+      "Z_NEW_SERVICE (New Services role), Manual Posting, the CAA1 contract account mashup (MSH-NSV-01), the New Service function (S4-NSV-01), the TMD Dashboard mashup (MSH-NSV-08) and the move-in wizard for a new installation belong to R-NSV-01 (design 5.12).",
       "Segregation rule: New Services does not post payments; Customer Service does not change New Services fees (design 5.12). If you see a New Services screen you should not have, tell your supervisor (test TS-NSV-34)."
      ]
     },
@@ -1076,6 +1087,11 @@
        "'Did you get my signed sheet?'",
        "Timeline; stage FAC",
        "If the reply is in the timeline, yes. If not, ask the caller to reply to the same fee sheet e-mail, so it attaches to the case."
+      ],
+      [
+       "'Is my new service set up in the system yet?'",
+       "Case fields Premise and Installation; stage",
+       "If Premise and Installation are filled, the technical master data exists. If they are empty, New Services has not done the set-up yet. Do not open S/4 to create anything. Note the call on the case."
       ]
      ],
      "widths": [
@@ -2322,7 +2338,7 @@
       ],
       [
        "Mashups",
-       "MSH-NSV-01 (named as not in this role)",
+       "MSH-NSV-01, MSH-NSV-08 (named as not in this role)",
        "5.10"
       ],
       [
@@ -2337,7 +2353,7 @@
       ],
       [
        "Open decisions",
-       "OD-NSV-01, -22, -23, -24, -26, -29",
+       "OD-NSV-01, -22, -23, -24, -26, -29, -45",
        "10"
       ],
       [
@@ -2526,6 +2542,12 @@
        "Fee amounts for demo and flow test fees [confirm]",
        "New Services; Legal",
        "OD-NSV-24"
+      ],
+      [
+       "15",
+       "Display of technical master data for Customer Service: case fields only, or also a display-only TMD Dashboard view [confirm]",
+       "S/4 programme security; Customer Service",
+       "OD-NSV-44"
       ]
      ],
      "widths": [

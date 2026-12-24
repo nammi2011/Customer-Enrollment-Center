@@ -1,21 +1,26 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_Change_and_Communication_Plan_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_Change_and_Communication_Plan_v1.1.docx",
  "title": "New Services - Change and Communication Plan",
  "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - change impact, stakeholders, readiness and communications (DOC-NSV-18)",
  "header": "NNWW  |  SCv2 New Services Change and Communication Plan",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "This plan prepares the New Services teams, the teams around them and the external requestors for the change. Today they use CRM, SAP GUI, Word, fillable PDFs and the shared drive. After go-live they use one ZNSV case in SAP Service Cloud Version 2, with SAP S/4HANA Utilities and SAP Fiori launchpad apps.",
-  "Based on the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01) and the GoLive and Hypercare Plan v1.0 (DOC-NSV-14). Marks: **[propose]** = proposal; **[confirm]** = to be confirmed with NNWW, the S/4 programme or in the tenant. Customer-facing changes need client approval. Roles only; no personal names."
+  "Based on the NNWW SCv2 New Services End-to-End Solution Design v1.0 (DOC-NSV-01), with the TMD Dashboard change CR-NSV-TMD of v1.2, and the GoLive and Hypercare Plan v1.0 (DOC-NSV-14). Marks: **[propose]** = proposal; **[confirm]** = to be confirmed with NNWW, the S/4 programme or in the tenant. Customer-facing changes need client approval. Roles only; no personal names."
  ],
  "history": [
   [
    "1.0",
    "23 December 2026",
    "First version: change impact for 12 roles (30 impacts), 13 stakeholder groups, change network, 18 readiness checks, 10 go-live criteria, 28 communications, 14 customer-facing changes, training and hypercare links, 15 resistance risks, 11 adoption measures, logs."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: TMD Dashboard opened from the case (MSH-NSV-08) instead of the CRM Dashboards menu: new pain point row, impact CI-NSV-31, CI-NSV-16 and -17 updated, CRM dashboards stop row, messages COM-NSV-03, -17, -22 and key message updated, risk RR-NSV-16, adoption measure AM-NSV-12 (cases blocked at step 20 without Premise and Installation), open point 19 (OD-NSV-44) and Appendix A ranges; document versions in 1.2 updated."
   ]
  ],
  "sections": [
@@ -82,12 +87,12 @@
      "rows": [
       [
        "DOC-NSV-01",
-       "End-to-End Solution Design v1.0",
+       "End-to-End Solution Design v1.2",
        "Master of all IDs; as-is pain points (section 3), to-be flow T01-T30 (4.2), roles (4.1, Appendix D.1), open decisions (section 10)"
       ],
       [
        "DOC-NSV-02",
-       "BPD 10 New Services and Development Requests v0.4",
+       "BPD 10 New Services and Development Requests v0.5",
        "Business process that replaces the SOP (June 2025) as the process reference"
       ],
       [
@@ -97,12 +102,12 @@
       ],
       [
        "DOC-NSV-04",
-       "Training Guide v1.0",
+       "Training Guide v1.1",
        "Course by role, competence check (chapter 15), quick-reference cards (Appendices A-F)"
       ],
       [
        "DOC-NSV-05",
-       "Training slides v1.0",
+       "Training slides v1.1",
        "Classroom modules 1 to 6 and hands-on exercises"
       ],
       [
@@ -232,6 +237,12 @@
        "Errors and re-work",
        "Tap data kept once in S/4; numbers shown on the case",
        "4.3.5, 4.3.6"
+      ],
+      [
+       "The Tech Master Data (TMD) Dashboard is opened from CRM > Dashboards and jumps to R3; screen captures are kept for the move-in (SOP p.15-16, p.22-24, p.94-98, p.120-121)",
+       "Work outside the record; a request can be closed without premise and installation",
+       "TMD Dashboard opened from the case with mashup MSH-NSV-08 at steps 2, 4, 9, 13, 14, 18 and 20; Premise and Installation written on the case; step 20 needs both [propose]",
+       "CI-NSV-31; OD-NSV-44"
       ],
       [
        "Move-in found by a date-range report, a spreadsheet and a manual copy of BP and premise (SOP p.102-112)",
@@ -380,7 +391,7 @@
        "R-NSV-01 Administrative Technician",
        "High",
        "CRM IC and WebUI; R3 (New Service function, Post Charge, ZFPE1M, FLP9, ES62, order release); Outlook; Word; InvoiceCloud sheets; shared drive",
-       "SCv2 ZNSV case, templates, Library, CAA1 mashup, Financials, Manual Posting, move-in wizard; Fiori launchpad tiles S4-NSV-01, IW38 / IW32, ES56, S4-NSV-03; F3133, F3134",
+       "SCv2 ZNSV case, templates, Library, CAA1 mashup, Financials, Manual Posting, move-in wizard; TMD Dashboard from the case (MSH-NSV-08); Fiori launchpad tiles S4-NSV-01, IW38 / IW32, ES56, S4-NSV-03; F3133, F3134",
        "Works every request in one case; payment gate; work lists",
        "2 h common + 6 h",
        "DOC-NSV-06"
@@ -389,7 +400,7 @@
        "R-NSV-02 Engineering Specialist",
        "Medium",
        "SAP, GIS, property records, AME, tap sheets; PDF form",
-       "SCv2 case note and fields; Enterprise Search; IE02 / IE03, ES56 tiles; GIS",
+       "SCv2 case note and fields; Enterprise Search; IE02 / IE03, ES56 tiles; TMD Dashboard display (MSH-NSV-08); GIS",
        "Research on the case",
        "2 h + 3 h",
        "DOC-NSV-07"
@@ -398,7 +409,7 @@
        "R-NSV-03 Customer Service Agent",
        "Medium",
        "CRM IC; cash desk; e-mail",
-       "SCv2 account and case view; ZMOV sub-case; S/4 cash desk / check lot",
+       "SCv2 account and case view (premise, installation, order status); ZMOV sub-case; S/4 cash desk / check lot",
        "Answers status from the case",
        "2 h + 1.5 h",
        "DOC-NSV-08"
@@ -655,7 +666,7 @@
        "CI-NSV-16",
        "R-NSV-02, R-NSV-01",
        "CRM Tech Master Data Dashboard; premise search by subdivision in capitals; one premise at a time (SOP p.94-98)",
-       "Enterprise Search premise with filter Connection Object (FU p.29-30); ES56 and IE02 tiles; step 14 'Tap data complete' (4.3.5)",
+       "TMD Dashboard opened from the case with MSH-NSV-08 (Data Environment, Display Tap, Map GIS Location; display only for R-NSV-02) or Enterprise Search premise with filter Connection Object (FU p.29-30); ES56 and IE02 tiles; step 14 'Tap data complete' (4.3.5)",
        "Slow tap updates",
        "Medium",
        "Ch. 7; exercise 10"
@@ -664,7 +675,7 @@
        "CI-NSV-17",
        "R-NSV-03 Customer Service Agent",
        "No shared status; status calls are transferred to New Services",
-       "Opens the ZNSV case from the account and answers by stage with the call script; creates the ZNSV case for phone requests (T01)",
+       "Opens the ZNSV case from the account and answers by stage with the call script; reads Premise, Installation and S/4 order status on the case (no TMD Dashboard actions); creates the ZNSV case for phone requests (T01)",
        "Customers sent around",
        "Medium",
        "Ch. 8; exercise 11; DOC-NSV-08; QRC App. C"
@@ -785,6 +796,15 @@
        "Re-typing; no status",
        "Medium",
        "Section 7; COM-NSV-13, -20"
+      ],
+      [
+       "CI-NSV-31",
+       "R-NSV-01",
+       "Opens CRM > Dashboards > Tech Master Data Dashboard (R3) for Create New Service, Create TMD, Create NSI Order and Data Environment; keeps screen captures (SOP p.15-16, p.22-24, p.39-50, p.109, p.120-121)",
+       "Opens the TMD Dashboard from the case with mashup MSH-NSV-08 at steps 2, 4, 9, 13, 14, 18 and 20; writes Premise (XF-NSV-05) and Installation (XF-NSV-06) at step 9; step 20 is blocked while either is empty (ZNSV version 2) [propose]; transaction code is a placeholder [confirm OD-NSV-44]",
+       "Case closed without technical master data; menu outside the record",
+       "Medium",
+       "Ch. 5.2, 6.4, 6.12; exercise 9; DOC-NSV-06"
       ]
      ],
      "widths": [
@@ -828,8 +848,8 @@
       [
        "CRM dashboards: Tech Master Data, Finance, Service Order",
        "R-NSV-01, -02",
-       "Enterprise Search, ES56 / IE02 tiles, IW38 tile, CA Financials",
-       "Day 0 [confirm]",
+       "TMD Dashboard from the case (MSH-NSV-08) [confirm OD-NSV-44]; Enterprise Search, ES56 / IE02 tiles, IW38 tile, CA Financials",
+       "Day 0 [confirm]; the CRM Dashboards menu is not used any more",
        "Programme cutover lead"
       ],
       [
@@ -1868,7 +1888,7 @@
       ],
       [
        "COM-NSV-03",
-       "Design walk-through: one case per request, stages and statuses, payment gate, approvals, alerts (T01-T30)",
+       "Design walk-through: one case per request, stages and statuses, payment gate, approvals, alerts, the TMD Dashboard from the case (MSH-NSV-08) (T01-T30)",
        "SH-NSV-02, -03",
        "Workshop with demo in the training tenant",
        "Business change owner; SCv2 lead",
@@ -1994,7 +2014,7 @@
       ],
       [
        "COM-NSV-17",
-       "Cutover instructions: last day to save fee sheets in the shared drive, last day to work New Services in CRM, forward personal-mailbox requests, first-day checklist",
+       "Cutover instructions: last day to save fee sheets in the shared drive, last day to work New Services in CRM, no more CRM Dashboards menu (open the TMD Dashboard from the case), forward personal-mailbox requests, first-day checklist",
        "SH-NSV-02, -05",
        "Huddle; e-mail with checklist",
        "New Services Supervisor",
@@ -2039,7 +2059,7 @@
       ],
       [
        "COM-NSV-22",
-       "Tip of the week (for example: reply on the case e-mail; check CA Financials before Paid; work the lists before 10:00)",
+       "Tip of the week (for example: reply on the case e-mail; check CA Financials before Paid; write Premise and Installation at step 9; work the lists before 10:00)",
        "SCv2 users",
        "Teams",
        "Key users",
@@ -2128,8 +2148,8 @@
      "rows": [
       [
        "Administrative Technicians",
-       "One case holds the whole request; you stop typing the same data in CRM, R3, Word and PDFs.",
-       "BP and contract account once (CI-NSV-02); payment link from the case (CI-NSV-06)"
+       "One case holds the whole request; you stop typing the same data in CRM, R3, Word and PDFs. You open the TMD Dashboard from the case, not from the CRM menu.",
+       "BP and contract account once (CI-NSV-02); payment link from the case (CI-NSV-06); TMD Dashboard MSH-NSV-08 (CI-NSV-31)"
       ],
       [
        "Engineering Specialists",
@@ -2832,6 +2852,16 @@
        "Low",
        "Short call script by stage; one-page stage card; champion per shift",
        "Customer Service supervisor"
+      ],
+      [
+       "RR-NSV-16",
+       "Technicians keep opening the TMD Dashboard in SAP GUI outside the case and do not write Premise and Installation on the case",
+       "R-NSV-01, -02",
+       "Cases wait at step 20; Premise or Installation empty on cases past step 9",
+       "Medium",
+       "Medium",
+       "Train when to open MSH-NSV-08 (DOC-NSV-04 5.2); CRM Dashboards menu not used from Day 0; step 20 precondition; tip of the week (COM-NSV-22); AM-NSV-12",
+       "Key users"
       ]
      ],
      "widths": [
@@ -2956,6 +2986,14 @@
        "100 %",
        "Monthly",
        "Key-user forum"
+      ],
+      [
+       "AM-NSV-12",
+       "Cases at stage Moved in / Certified / Completed that wait at step 20 because Premise or Installation is empty",
+       "ZNSV saved search: stage DON, status not 05 [propose]",
+       "0 by G+4w",
+       "Weekly",
+       "New Services Supervisor"
       ]
      ],
      "widths": [
@@ -3123,6 +3161,13 @@
        "Line managers",
        "G-12w",
        "RR-NSV-12"
+      ],
+      [
+       "19",
+       "TMD Dashboard kept as a custom transaction or replaced by S/4 standard apps (OD-NSV-44); real transaction code or intent, URL parameter names and S/4 authorisation for MSH-NSV-08",
+       "S/4 programme; SCv2 lead; security lead",
+       "G-8w",
+       "CI-NSV-31; RR-NSV-16"
       ]
      ],
      "widths": [
@@ -3174,13 +3219,13 @@
       ],
       [
        "Other design IDs",
-       "MSH-NSV-01 to -03; DET-NSV-01; VAL-NSV-01; CFG-NSV-01 to -10; S4-NSV-01, -03, -04; G10, G15, D1, D5, SC-I06, SC-I10, SC-I11, OS-P02, #18, #27; MP-D04, MP-D05; SC-D15",
+       "MSH-NSV-01 to -03, -08; XF-NSV-05, -06; DET-NSV-01; VAL-NSV-01; CFG-NSV-01 to -10; S4-NSV-01, -03, -04; G10, G15, D1, D5, SC-I06, SC-I10, SC-I11, OS-P02, #18, #27; MP-D04, MP-D05; SC-D15",
        "DOC-NSV-01 sections 5, 8",
        "Used"
       ],
       [
        "Open decisions",
-       "OD-NSV-02, -09, -13, -14, -15, -17, -19, -24, -25",
+       "OD-NSV-02, -09, -13, -14, -15, -17, -19, -24, -25, -44",
        "DOC-NSV-01 section 10",
        "Used"
       ],
@@ -3198,7 +3243,7 @@
       ],
       [
        "CI-NSV",
-       "CI-NSV-01 to -30",
+       "CI-NSV-01 to -31",
        "3.2",
        "New [propose]"
       ],
@@ -3234,13 +3279,13 @@
       ],
       [
        "RR-NSV",
-       "RR-NSV-01 to -15",
+       "RR-NSV-01 to -16",
        "9",
        "New [propose]"
       ],
       [
        "AM-NSV",
-       "AM-NSV-01 to -11",
+       "AM-NSV-01 to -12",
        "10",
        "New [propose]"
       ]

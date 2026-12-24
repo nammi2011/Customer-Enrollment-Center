@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_User_Manual_Supervisor_Approver_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_User_Manual_Supervisor_Approver_v1.1.docx",
  "title": "SCv2 New Services - User Manual: Supervisor / Approver",
  "subtitle": "Role R-NSV-05 - job reference for approvals, controls, service level and KPIs in the New Services process",
  "header": "NNWW  |  SCv2 New Services User Manual Supervisor",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "Document DOC-NSV-10 of the New Services delivery pack. Audience: the New Services Supervisor and the deputy who hold role R-NSV-05.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version, from the End-to-End Solution Design v1.0."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: step 20 needs technical master data. In ZNSV version 2 a case cannot complete while Premise or Installation is empty (2.3, 2.4, 17.1, errors, open points); open decision OD-NSV-44."
   ]
  ],
  "sections": [
@@ -321,7 +326,8 @@
       "You do not approve scheduled fees. Only a fee sheet with a credit, a waiver or an amount outside the schedule goes to you (design 1.2 #5).",
       "You do not release NSI orders in S/4 as a routine. The technician does it at step 13 (T12). You check the gate in the weekly views.",
       "You do not fix interface errors. Integration support (R-NSV-12) works #27, #18, D5, G15, OS-P02 and SC-I10 / SC-I11 errors (T27).",
-      "You do not change configuration (rules, templates, approval processes, thresholds). You ask the SCv2 administrator (R-NSV-11) (chapter 20)."
+      "You do not change configuration (rules, templates, approval processes, thresholds). You ask the SCv2 administrator (R-NSV-11) (chapter 20).",
+      "You do not use the TMD Dashboard (mashup MSH-NSV-08). The technician creates and changes technical master data. The Engineering Specialist only displays it."
      ]
     },
     {
@@ -370,6 +376,11 @@
        "T19, T29",
        "Move-in and first-bill check",
        "BPEM overview (chapter 19)"
+      ],
+      [
+       "T20 (step 20)",
+       "Completion. In ZNSV version 2 step 20 needs stage DON and the case fields Premise and Installation filled [propose]. The technician checks them in the TMD Dashboard (MSH-NSV-08).",
+       "Know that a case without technical master data cannot complete. Follow up cases that stay at step 20 (chapter 17)"
       ],
       [
        "T30",
@@ -2208,6 +2219,12 @@
        "Interface pattern",
        "If many closed orders lack the closure on the case, tell Integration support (R-NSV-12): D5 or SC-I11 may be failing (AL-NSV-22, AL-NSV-31).",
        "Root cause fixed (E9, E10, E11)."
+      ],
+      [
+       "9",
+       "SCv2 case list",
+       "Case moved in but not completed: check the case fields **Premise** and **Installation**. If one is empty, step 20 cannot be done. Ask the technician to fill it from the TMD Dashboard (MSH-NSV-08).",
+       "Case can complete (step 20 precondition)."
       ]
      ],
      "widths": [
@@ -2906,6 +2923,12 @@
        "Missing rate category, read or address",
        "Owner works it in F7256; case stays INS",
        "E6"
+      ],
+      [
+       "Technician cannot complete step 20",
+       "Stage not DON, or Premise or Installation empty (ZNSV version 2 precondition)",
+       "Technician sets stage DON, opens MSH-NSV-08 > Data Environment and fills the fields",
+       "CR-NSV-TMD [propose]"
       ]
      ],
      "widths": [
@@ -3372,6 +3395,12 @@
        "Whether your role is in the recipient list of the team notices AF-NSV-02, -04, -07, -09",
        "SCv2 lead (tenant check)",
        "Design 5.5"
+      ],
+      [
+       "16",
+       "Keep the custom TMD Dashboard or move to S/4 standard apps; how INFO and FLOWTEST cases pass the step 20 precondition without an installation",
+       "S/4 programme; SCv2 lead (tenant check)",
+       "OD-NSV-44"
       ]
      ],
      "widths": [

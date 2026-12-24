@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_Interface_Specifications_v1.0.docx",
+ "file": "NNWW_SCv2_New_Services_Interface_Specifications_v1.1.docx",
  "title": "SCv2 New Services - Interface Specifications",
  "subtitle": "IF-NSV-01 to IF-NSV-16: SCv2, S/4HANA Utilities, Integration Suite, Cityworks, MiPortal, payment processor, DQM and GIS",
  "header": "NNWW  |  SCv2 New Services Interface Specifications",
- "version": "1.0",
- "date": "23 December 2026",
+ "version": "1.1",
+ "date": "24 December 2026",
  "status": "Draft for review",
  "intro": [
   "Document DOC-NSV-16 of the New Services delivery pack. Audience: integration developers, integration support (R-NSV-12), the SCv2 lead, the S/4 programme, Avertra and the Cityworks owner.",
@@ -16,6 +16,11 @@
    "1.0",
    "23 December 2026",
    "First version: one specification per IF-NSV interface of DOC-NSV-01 Appendix D.2, overview, end-to-end sequence, common standards, value mappings."
+  ],
+  [
+   "1.1",
+   "24 December 2026",
+   "CR-NSV-TMD: mashup specification MSH-NSV-08 TMD Dashboard (S/4 GUI) added under IF-NSV-04 (8.9): URL with placeholder host and placeholder transaction ZTMD_TBC, parameters BusinessPartner, ContractAccount and Premise and their case bindings, error handling (sign-in page or no-authorisation page in the pane), security. Overview, common security, test coverage, open points (OD-NSV-44) and Appendix C updated."
   ]
  ],
  "sections": [
@@ -286,7 +291,7 @@
        "IF-NSV-04",
        "Case -> New Service function: NSI order create (unreleased) and TMD; release by the user",
        "SCv2 -> S/4 (user launch)",
-       "MSH-NSV-02 launch of the S4-NSV-01 tile; MSH-NSV-03 order",
+       "MSH-NSV-02 launch of the S4-NSV-01 tile; MSH-NSV-03 order; MSH-NSV-08 TMD Dashboard (S/4 GUI)",
        "Direct (browser, SSO)",
        "UI launch",
        "S4-NSV-01; S4-NSV-02",
@@ -1212,7 +1217,7 @@
        "SD 8.1, 8.6"
       ],
       [
-       "User mashups (CAA1, S4-NSV-01, IW32)",
+       "User mashups (CAA1, S4-NSV-01, IW32, TMD Dashboard)",
        "The signed-in user",
        "SSO (SAP Identity Authentication federated to the City directory); S/4 authorisation of the user's own launchpad role",
        "SD 8.4; SG p.185-187"
@@ -2089,7 +2094,7 @@
       ],
       [
        "FRICE-W ID",
-       "S4-NSV-01 (New Service function, requests R1-R8); S4-NSV-02 (Create NSI Order, SDF path); MSH-NSV-02, MSH-NSV-03 under CFG-NSV-09"
+       "S4-NSV-01 (New Service function, requests R1-R8); S4-NSV-02 (Create NSI Order, SDF path); MSH-NSV-02, MSH-NSV-03 under CFG-NSV-09; MSH-NSV-08 TMD Dashboard (CR-NSV-TMD, 8.9)"
       ],
       [
        "Direction",
@@ -2097,7 +2102,7 @@
       ],
       [
        "Trigger",
-       "Step 9 'Post fee and record numbers' (T07) for NSI and SPDE (SDF: S4-NSV-02 or the SDF variant); step 13 'Release NSI order' at stage PAD (T12)."
+       "Step 9 'Post fee and record numbers' (T07) for NSI and SPDE (SDF: S4-NSV-02 or the SDF variant); step 13 'Release NSI order' at stage PAD (T12). The TMD Dashboard (MSH-NSV-08) is opened from the case at steps 2, 4, 9, 13, 14, 18 and 20 (8.9)."
       ],
       [
        "Frequency / volume",
@@ -2105,7 +2110,7 @@
       ],
       [
        "Message / API",
-       "HTML mashup MSH-NSV-02 with the launchpad intent of the S4-NSV-01 custom tile [confirm the tile takes start parameters, Q11 / 10.31]; MSH-NSV-03 for IW33 / IW32 (SAP GUI for HTML or a Fiori app [confirm, OD-NSV-22]). No API call; S4-NSV-01 is an S/4 custom program."
+       "HTML mashup MSH-NSV-02 with the launchpad intent of the S4-NSV-01 custom tile [confirm the tile takes start parameters, Q11 / 10.31]; MSH-NSV-03 for IW33 / IW32 (SAP GUI for HTML or a Fiori app [confirm, OD-NSV-22]). No API call; S4-NSV-01 is an S/4 custom program. MSH-NSV-08 opens the TMD Dashboard in SAP GUI for HTML (8.9)."
       ],
       [
        "Middleware",
@@ -2137,7 +2142,7 @@
       ],
       [
        "Status",
-       "Placeholder (S/4 programme); mashups to build"
+       "Placeholder (S/4 programme); mashups to build; MSH-NSV-08 created in the Utility Client test tenant with placeholders (24 Dec 2026)"
       ]
      ],
      "widths": [
@@ -2151,7 +2156,7 @@
     },
     {
      "t": "p",
-     "text": "The technician presses 'Open New Service' on the case. The S/4 launchpad opens the S4-NSV-01 tile with the case values filled if the tile accepts start parameters; otherwise the technician types them from the case. S4-NSV-01 builds connection object, premise, installations, device location, tap, fee documents and the NSI order, unreleased, with the ZNSV case id in a header field (R1, R2, R5). The run result screen (R7) shows the numbers; the technician copies them to the case fields. After stage PAD, 'Open NSI order' (MSH-NSV-03) opens the order for release (step 13). The release is the trigger for #27 (IF-NSV-11)."
+     "text": "The technician presses 'Open New Service' on the case. The S/4 launchpad opens the S4-NSV-01 tile with the case values filled if the tile accepts start parameters; otherwise the technician types them from the case. S4-NSV-01 builds connection object, premise, installations, device location, tap, fee documents and the NSI order, unreleased, with the ZNSV case id in a header field (R1, R2, R5). The run result screen (R7) shows the numbers; the technician copies them to the case fields. After stage PAD, 'Open NSI order' (MSH-NSV-03) opens the order for release (step 13). The release is the trigger for #27 (IF-NSV-11). In the legacy process 'Create New Service' and 'Create NSI Order' are actions of the custom TMD Dashboard. The technician now opens the TMD Dashboard from the case with MSH-NSV-08 (8.9) and copies Premise and Installation from the result to the case. Step 20 cannot complete while Premise or Installation is empty (ZNSV version 2) [propose]."
     },
     {
      "t": "h2",
@@ -2357,7 +2362,8 @@
      "items": [
       "S4-NSV-01 requests R1-R8 accepted by the S/4 programme (OD-NSV-10).",
       "IF-NSV-01 and IF-NSV-02 done (BP and CA exist).",
-      "MSH-NSV-02 and MSH-NSV-03 built; S/4 launchpad host in Frame Source."
+      "MSH-NSV-02 and MSH-NSV-03 built; S/4 launchpad host in Frame Source.",
+      "MSH-NSV-08 built with the NNWW S/4 host and the real TMD Dashboard code (OD-NSV-44)."
      ]
     },
     {
@@ -2370,7 +2376,280 @@
       "Header field for the case id and its length [confirm, IN-06].",
       "Does S4-NSV-01 post the fee and leave the order unreleased (Q01, Q02) [confirm, OD-NSV-10].",
       "SDF path: S4-NSV-02 remediated or S4-NSV-01 SDF variant (O17) [confirm].",
-      "Fiori app equivalents for IW38 / IW32 (OD-NSV-22) [confirm]."
+      "Fiori app equivalents for IW38 / IW32 (OD-NSV-22) [confirm].",
+      "TMD Dashboard: keep the custom transaction or move to S/4 standard apps; real transaction code or app intent; URL parameter names (OD-NSV-44) [confirm]."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8.9 MSH-NSV-08 TMD Dashboard (S/4 GUI) mashup (CR-NSV-TMD)"
+    },
+    {
+     "t": "p",
+     "text": "The SOP uses the custom Tech Master Data (TMD) Dashboard at many points (SOP A steps 14-19, B steps 1-6, 35-41 and 45-56, D step 5, F steps 2-10, H step 16, I steps 7-9). Today the Administrative Technician opens it from CRM > Dashboards > Tech Master Data Dashboard, which jumps to R3 (ECC). That CRM menu goes away. The case cannot be resolved without technical master data (premise, installation, device), because the move-in needs the installation. MSH-NSV-08 opens the TMD Dashboard from the ZNSV case with the case values. Legacy object: RFP Attachment A, Report / Enhancement 'Technical Master data Dashboard', complexity High (p.21, p.44)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Attribute",
+      "Value"
+     ],
+     "widths": [
+      1.7,
+      5.3
+     ],
+     "rows": [
+      [
+       "Mashup ID",
+       "MSH-NSV-08 'TMD Dashboard (S/4 GUI)'"
+      ],
+      [
+       "Purpose",
+       "Open the S/4 TMD Dashboard from the case to find, create and check technical master data: Create New Service, Create NSI Order, Create TMD, Data Environment, NSI List, Map GIS Location, Display Functional Location, Display / Edit Device, Edit Device Location, Display Tap."
+      ],
+      [
+       "Direction",
+       "SCv2 -> S/4 (user launch); results back to the case by the user (Premise, Installation)"
+      ],
+      [
+       "Trigger",
+       "The user opens it at ZNSV steps 2, 4, 9, 13, 14, 18 and 20. These are To-Do steps; a To-Do step cannot carry a mashup, so the help text of each step says 'Open mashup MSH-NSV-08 TMD Dashboard'. The mashup is on the case as a mashup tab or side pane [confirm in tenant]."
+      ],
+      [
+       "Type",
+       "HTML mashup, same pattern as MSH-NSV-01 (SG p.185-188)"
+      ],
+      [
+       "URL (placeholder)",
+       "`https://<placeholder host>/ui?sap-ushell-config=headerless#Shell-startGUI?sap-ui2-tcode=ZTMD_TBC&BusinessPartner={BusinessPartner}&ContractAccount={ContractAccount}&Premise={Premise}`"
+      ],
+      [
+       "Host",
+       "Placeholder my300047 (demo S/4, not IS-U), the same as MSH-NSV-01, -03, -04 and -05. Swap it to the NNWW S/4 launchpad host at build and add that host to Content Security Policy > Frame Source."
+      ],
+      [
+       "Transaction",
+       "ZTMD_TBC is a placeholder ('to be confirmed'). The SOP opens the dashboard from the CRM menu and never shows the code. The S/4 team gives the real code, or the standard-app intent if the dashboard is replaced (OD-NSV-44) [confirm]."
+      ],
+      [
+       "Middleware",
+       "Direct (browser, SSO); no Integration Suite"
+      ],
+      [
+       "Build owner",
+       "SCv2 project (mashup); S/4 programme (TMD Dashboard transaction or standard apps)"
+      ],
+      [
+       "To-be steps",
+       "T02, T03, T07, T12, 4.3.5 (step 14), T19, T20"
+      ],
+      [
+       "Tests",
+       "Test Scripts: MSH-NSV-08 launch from the case with the BP / CA / Premise binding; step 20 blocked while Premise or Installation is empty (CR-NSV-TMD)"
+      ],
+      [
+       "Status",
+       "Created in the Utility Client test tenant on 24 Dec 2026 with ZNSV version 2, placeholder host and placeholder code. It opens the sign-in page of the placeholder host, not a TMD Dashboard screen."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "8.9.1 Parameters and bindings"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "#",
+      "URL parameter",
+      "SCv2 source (binding)",
+      "Rule",
+      "M/O"
+     ],
+     "widths": [
+      0.35,
+      1.5,
+      2.2,
+      2.45,
+      0.5
+     ],
+     "rows": [
+      [
+       "1",
+       "sap-ui2-tcode",
+       "Fixed value ZTMD_TBC (placeholder)",
+       "Replace with the real TMD Dashboard code at build (OD-NSV-44) [confirm]",
+       "M"
+      ],
+      [
+       "2",
+       "BusinessPartner",
+       "Case account: default external BP ID (S/4 BP number)",
+       "Only the BP number. Name [confirm with the S/4 team]",
+       "M"
+      ],
+      [
+       "3",
+       "ContractAccount",
+       "Case field 'Contract account' (NSVContractAccount, XF-NSV-04)",
+       "Empty before step 8; the dashboard then opens without it. Name [confirm with the S/4 team]",
+       "O"
+      ],
+      [
+       "4",
+       "Premise",
+       "Case field 'Premise' (XF-NSV-05)",
+       "Empty for an undeveloped lot (step 4 'Create TMD'); the user searches by address or subdivision (F4). Name [confirm with the S/4 team]",
+       "O"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "8.9.2 Where it is used"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "ZNSV step",
+      "TMD Dashboard action",
+      "Who",
+      "SOP"
+     ],
+     "widths": [
+      1.7,
+      2.9,
+      1.2,
+      1.2
+     ],
+     "rows": [
+      [
+       "2 Link applicant and premise",
+       "Data Environment, Display Functional Location, Map GIS Location: find the premise, note device location and tap",
+       "R-NSV-01",
+       "B 1-6, p.22-24"
+      ],
+      [
+       "4 Research done and site data recorded",
+       "Display Tap, Map GIS Location; Create TMD when no premise exists (undeveloped lot)",
+       "R-NSV-02 (display); R-NSV-01 (Create TMD)",
+       "A research 3.0; B p.22"
+      ],
+      [
+       "9 Post fee and record numbers",
+       "Create New Service (A, I) or Data Environment > change Equipment for SDF (B 35-41); record Premise and Installation on the case",
+       "R-NSV-01",
+       "A 14-19 p.15-16; B p.39-42; I 7-9 p.120-121"
+      ],
+      [
+       "13 Release NSI order (payment gate)",
+       "Create NSI Order (SDF path) with device location and tap",
+       "R-NSV-01",
+       "B 45-56 p.45-50"
+      ],
+      [
+       "14 Tap data complete",
+       "Display Tap, Edit Device Location; Connection Object > Change",
+       "R-NSV-01",
+       "F 2-10 p.94-98"
+      ],
+      [
+       "18 Move-in for the End Customer",
+       "NSI List, Display / Edit Device (meter-set reading)",
+       "R-NSV-01",
+       "H p.102-109"
+      ],
+      [
+       "20 Add Resolution Details, Classify and Complete",
+       "Data Environment: final check that premise, installation and device are complete",
+       "R-NSV-01",
+       "-"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "8.9.3 Error handling"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Error",
+      "Detection",
+      "Handling and retry",
+      "Owner"
+     ],
+     "widths": [
+      1.6,
+      1.6,
+      2.6,
+      1.2
+     ],
+     "rows": [
+      [
+       "Sign-in page shown in the pane",
+       "The pane shows the S/4 sign-in page instead of the dashboard",
+       "SSO session to SAP GUI for HTML missing or the host is still the placeholder. Check SSO and the host in the mashup URL and in Frame Source. The user does not type a password into the pane",
+       "R-NSV-11"
+      ],
+      [
+       "No-authorisation page shown in the pane",
+       "S/4 message 'no authorisation' for the transaction or the action",
+       "Expected for display roles that try a create or change action. Otherwise check S_TCODE for the TMD Dashboard code in the user's S/4 role (DOC-NSV-15)",
+       "S/4 programme security"
+      ],
+      [
+       "Blank frame",
+       "Empty pane or browser block",
+       "Check the host in Content Security Policy > Frame Source and mashupService in the user's role (SG p.185)",
+       "R-NSV-11"
+      ],
+      [
+       "Wrong or empty values in the dashboard",
+       "BP, CA or premise not filled",
+       "Check the case account, 'Contract account' and 'Premise'; parameter names [confirm]. The user can search by F4",
+       "R-NSV-01"
+      ],
+      [
+       "Step 20 cannot be completed",
+       "Step 20 is locked",
+       "Premise or Installation is empty. Open MSH-NSV-08 > Data Environment, copy the numbers to the case, then complete",
+       "R-NSV-01"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "8.9.4 Security"
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Leg",
+      "Technical user / identity",
+      "Authentication",
+      "Authorisation"
+     ],
+     "widths": [
+      1.5,
+      1.8,
+      1.8,
+      1.9
+     ],
+     "rows": [
+      [
+       "User mashup SCv2 -> S/4 TMD Dashboard",
+       "Signed-in user (no technical user, TU-NSV-13)",
+       "SSO (SAP Identity Authentication federated to the City directory) [confirm SSO to SAP GUI for HTML]",
+       "mashupService in the SCv2 role. S/4: S_TCODE for the TMD Dashboard code in Z_NSV_S4_ADMIN_TECH (all actions); display variant in Z_NSV_S4_ENGINEER. No TMD actions for Customer Service and the Supervisor [confirm OD-NSV-44]"
+      ]
+     ]
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Only IDs in the URL (BP, contract account, premise); no sensitive data (SG p.186-187).",
+      "Open points: real transaction code or app intent (OD-NSV-44); URL parameter names; S/4 authorisation for the TMD actions; Premise and Installation fields built in the tenant with ZNSV version 2 [confirm]."
      ]
     }
    ]
@@ -5840,6 +6119,12 @@
        "Order unreleased with case id; release only at PAD"
       ],
       [
+       "MSH-NSV-08",
+       "Test Scripts: MSH-NSV-08 launch from the case (CR-NSV-TMD)",
+       "Display role tries a create action; step 20 with empty Premise or Installation",
+       "Dashboard opens with BP, CA and premise; step 20 blocked until Premise and Installation are filled"
+      ],
+      [
        "IF-NSV-05",
        "TS-NSV-11 to -14, TS-NSV-01 (move-in)",
        "TS-NSV-19, TS-NSV-34",
@@ -5956,6 +6241,11 @@
        "iFlow names NNWW_NSV_* [propose]",
        "Naming pattern of section 4.2",
        "Consistent monitoring filters"
+      ],
+      [
+       "OD-NSV-44 [confirm]",
+       "TMD Dashboard: keep the custom TMD Dashboard or replace it with S/4 standard apps (Manage Connection Objects / Premises / Installations / Devices and CDS queries)",
+       "Registered in DOC-NSV-01 (CR-NSV-TMD); OD-NSV-11 is already used for the fee transactions, so the next free number is used"
       ]
      ],
      "widths": [
@@ -6082,6 +6372,13 @@
        "SCv2 lead",
        "IF-NSV-03",
        "SD 8.2"
+      ],
+      [
+       "16",
+       "TMD Dashboard: keep the custom transaction or move to S/4 standard apps; real code or app intent for MSH-NSV-08 (placeholder ZTMD_TBC); URL parameter names; S/4 authorisation of the TMD actions",
+       "S/4 programme; SCv2 lead",
+       "MSH-NSV-08 (IF-NSV-04)",
+       "OD-NSV-44 [confirm]"
       ]
      ],
      "widths": [
@@ -6398,23 +6695,23 @@
       [
        "Contract account",
        "Text",
-       "IF-NSV-05, -08",
+       "IF-NSV-05, -08; MSH-NSV-08 (parameter ContractAccount)",
        "-",
        "Technician at T06 (IF-NSV-02)"
       ],
       [
        "Premise",
        "Text",
-       "IF-NSV-07 (secondary), -09",
+       "IF-NSV-07 (secondary), -09; MSH-NSV-08 (parameter Premise); step 20 precondition",
        "-",
        "Technician at T07 (IF-NSV-03)"
       ],
       [
        "Installation",
        "Text",
-       "IF-NSV-07 (primary), -09",
+       "IF-NSV-07 (primary), -09; step 20 precondition",
        "-",
-       "Technician at T07 (R7)"
+       "Technician at T07 (R7) or from the TMD Dashboard (MSH-NSV-08)"
       ],
       [
        "S/4 order number",
