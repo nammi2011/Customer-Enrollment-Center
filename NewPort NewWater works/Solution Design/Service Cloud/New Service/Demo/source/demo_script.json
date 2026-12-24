@@ -1,0 +1,1659 @@
+{
+ "title": "SCv2 New Services - Demo Script",
+ "subtitle": "From builder e-mail to customer move-in | Utility Client | tenant my1000733",
+ "doc_id": "UC-SCV2-NSV-DEMO-01",
+ "version": "1.0",
+ "date": "24 December 2026",
+ "audience": "Internal (HCLTech)",
+ "history": [
+  [
+   "1.0",
+   "24 December 2026",
+   "SCv2 project team",
+   "First version"
+  ]
+ ],
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "1 Demo at a glance"
+  },
+  {
+   "t": "h2",
+   "text": "1.1 Goal"
+  },
+  {
+   "t": "p",
+   "text": "Show how SAP Service Cloud Version 2 (SCv2) runs a new water service request for the Utility Client. The story starts when a builder e-mail arrives. It ends when the end customer is moved in and the case is completed."
+  },
+  {
+   "t": "p",
+   "text": "We show one New service case (Case Type ZNSV) moving through 5 phases and 20 steps. We show the guided case flow, the stage field, the checks (validations), the approval, the in-app notices (autoflows) and the TMD Dashboard mashup. S/4HANA work is shown as talk track only."
+  },
+  {
+   "t": "h2",
+   "text": "1.2 Audience"
+  },
+  {
+   "t": "p",
+   "text": "Internal (HCLTech): solution architects, consultants and delivery leads. This is not a client-facing demo. We are honest about what is live, what is simulated and what is not built yet."
+  },
+  {
+   "t": "h2",
+   "text": "1.3 Agenda (45 minutes)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Minutes",
+    "Act",
+    "What the audience sees",
+    "Checkpoint"
+   ],
+   "rows": [
+    [
+     "0-2",
+     "Opening",
+     "Goal, story, roles. Say the P1 result (go or no-go). Tenant my1000733 home page.",
+     "-"
+    ],
+    [
+     "2-8",
+     "Act 1 Builder e-mail arrives",
+     "Builder e-mail becomes a New service case (ZNSV). Processor and team set. Notice 'New service request'.",
+     "Case saved by minute 6"
+    ],
+    [
+     "8-14",
+     "Act 2 Intake and research",
+     "Steps 1-4. TMD help text and the TMD Dashboard section.",
+     "Step 4 done by minute 14"
+    ],
+    [
+     "14-21",
+     "Act 3 Fee sheet and approval",
+     "Steps 5-8. VAL-NSV-01 error. AP-NSV-01 fee deviation approval (not yet tested).",
+     "At step 5 by minute 16"
+    ],
+    [
+     "21-26",
+     "Act 4 Payment gate",
+     "Steps 9-11. Stage Paid. Notice from AF-NSV-02. Step 12 only if time.",
+     "Stage PAD by minute 26"
+    ],
+    [
+     "26-31",
+     "Act 5 Construction and WMIS",
+     "Steps 13-16. Payment gate on step 13. NSI order via TMD Dashboard (talk track). WMIS work order.",
+     "At step 13 by minute 27; stage INS by 31"
+    ],
+    [
+     "31-39",
+     "Act 6 Meter and customer move-in",
+     "Steps 17-20. Notice 'Move-in due' (AF-NSV-04). VAL-NSV-02 on a spare case. Step 20 gate. Case complete.",
+     "At step 20 by minute 37"
+    ],
+    [
+     "39-45",
+     "Wrap-up and Q&A",
+     "Real vs simulated. Next steps. Questions (6 minutes).",
+     "Start Q&A by minute 39"
+    ]
+   ],
+   "widths": [
+    0.7,
+    1.8,
+    2.8,
+    1.2
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rule: if you are more than 2 minutes behind a checkpoint, open the next prepared case (3.3). VAL-NSV-03 (Act 1) and step 12 (Act 4) are skipped by default."
+  },
+  {
+   "t": "h2",
+   "text": "1.4 Roles and personas"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Persona",
+    "Who plays it",
+    "What they do in the story"
+   ],
+   "rows": [
+    [
+     "Administrative Technician (New Services team)",
+     "Presenter",
+     "Owns the case. Creates it from the builder e-mail, sends the fee sheet, tracks payment, closes the case."
+    ],
+    [
+     "Engineering Specialist",
+     "Presenter (talk track)",
+     "Does the site research in step 4. Records the site data. Uses the TMD Dashboard."
+    ],
+    [
+     "Supervisor approver",
+     "Second user (manager of the processor), already signed in on their own laptop or in a separate browser profile",
+     "Approves the fee deviation (AP-NSV-01). Can also approve a release override (AP-NSV-02). Approval at runtime is not yet tested (P3)."
+    ],
+    [
+     "Accounting",
+     "Presenter (talk track)",
+     "Posts the fee in S/4HANA FI-CA and confirms payment. Numbers are recorded on the case."
+    ],
+    [
+     "Builder",
+     "Fictitious: TEST Builder Homes LLC",
+     "Sends the request e-mail. Signs the fee sheet. Pays the fee."
+    ],
+    [
+     "End customer",
+     "Fictitious: TEST Home Buyer",
+     "Moves in at the end. Move-in itself is done in S/4HANA (talk track)."
+    ]
+   ],
+   "widths": [
+    1.7,
+    1.6,
+    3.2
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "talk",
+   "title": "Opening line (say this)",
+   "lines": [
+    "Today we follow one new water service from the first builder e-mail to the day the customer moves in.",
+    "Everything you see in Service Cloud is configured in tenant my1000733.",
+    "On screen, 'Test Account' is used as the builder, TEST Builder Homes LLC.",
+    "Where S/4HANA does the work, I will say so and record the result on the case.",
+    "If P1 was no-go: say now that Acts 3-6 run from screenshots (Plan B, section 6)."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "2 Story and test data"
+  },
+  {
+   "t": "h2",
+   "text": "2.1 The builder e-mail"
+  },
+  {
+   "t": "p",
+   "text": "The builder sends this e-mail to the New Services mailbox. All names, addresses and numbers are fictitious."
+  },
+  {
+   "t": "box",
+   "kind": "tip",
+   "title": "Builder e-mail (fictitious)",
+   "lines": [
+    "From: TEST Contact, TEST Builder Homes LLC <builder@example.com>",
+    "To: New Services mailbox (demo)",
+    "Subject: New water service request - Lot 12 TEST Subdivision, 200 Sample Road",
+    "Hello New Services team,",
+    "We are building a new single-family home at 200 Sample Road (Lot 12 TEST Subdivision).",
+    "Please set up a new domestic water service with a 5/8 inch meter.",
+    "The site plan is attached. Please send us the fee sheet so we can plan the payment.",
+    "We expect the house to be ready for the buyer in about 8 weeks.",
+    "Thank you, TEST Contact, TEST Builder Homes LLC, phone 555-0100 (fictitious)"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2.2 Test data"
+  },
+  {
+   "t": "p",
+   "text": "D = the demo day. The tenant has no add-days function, so the presenter types all dates by hand."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Item",
+    "Demo value",
+    "Where it goes"
+   ],
+   "rows": [
+    [
+     "Account (builder)",
+     "Test Account (10000001), used as TEST Builder Homes LLC (or the TEST Builder Homes LLC account, if P9 was approved)",
+     "Case > Account"
+    ],
+    [
+     "Processor / Responsible team",
+     "Presenter user / <team the presenter belongs to - name it in P4>",
+     "Case > Processor, Responsible team"
+    ],
+    [
+     "Case subject",
+     "TEST NSV DEMO New water service - 200 Sample Road (fictitious)",
+     "Case > Subject"
+    ],
+    [
+     "Case Type",
+     "ZNSV New service",
+     "Case > Case Type"
+    ],
+    [
+     "Category",
+     "MF_NSV, level 2 MF_NSV_NSI",
+     "Case > Categories (catalog UC_MF Metering & Field)"
+    ],
+    [
+     "Request purpose",
+     "Empty (standard new service). Never INFO Information only. If step 3 locks with an empty purpose, use the value found in P7: <tested value>.",
+     "New Service section"
+    ],
+    [
+     "Fee amount",
+     "2,520.00 USD",
+     "New Service section"
+    ],
+    [
+     "Deviation amount",
+     "250.00 USD on the main case only (used to show VAL-NSV-01 and AP-NSV-01). Empty on the prepared cases.",
+     "New Service section"
+    ],
+    [
+     "Approval reason",
+     "FDV Fee deviation (Act 3). If P3 shows that a later save starts AP-NSV-01 again: after approval set it to NONE and add a note 'FDV approved by <supervisor> on D'.",
+     "New Service section"
+    ],
+    [
+     "Fee sheet date / Payment due / Fee reminder date / Fee valid until",
+     "D / D+14 / D+21 / D+30 (type them from the paste list, P6)",
+     "New Service section"
+    ],
+    [
+     "Contract account",
+     "999000110",
+     "New Service section (binds to the mashups)"
+    ],
+    [
+     "FI-CA fee document",
+     "999000140",
+     "New Service section"
+    ],
+    [
+     "Premise / Installation",
+     "999000120 / 999000130",
+     "New Service section (step 20 gate)"
+    ],
+    [
+     "NSI order number",
+     "999000150",
+     "Case note (no order number field yet)"
+    ],
+    [
+     "WMIS work order",
+     "WMIS-TEST-0012",
+     "Case note (no WMIS field yet)"
+    ],
+    [
+     "Installation date / Move-in date",
+     "D+50 / D+56",
+     "New Service section"
+    ],
+    [
+     "End customer",
+     "TEST Home Buyer",
+     "Case note (End Customer party role not built)"
+    ]
+   ],
+   "widths": [
+    1.9,
+    2.5,
+    2.1
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2.3 Stage values used"
+  },
+  {
+   "t": "p",
+   "text": "The New service stage field (NSVStage) has 11 values. The presenter sets the stage by hand at each act."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Act",
+    "Stage at the end of the act"
+   ],
+   "rows": [
+    [
+     "Act 1",
+     "RCV Received"
+    ],
+    [
+     "Act 2",
+     "RES Researching"
+    ],
+    [
+     "Act 3",
+     "FSN Fee sent, then FAC Fee accepted"
+    ],
+    [
+     "Act 4",
+     "AWP Awaiting payment, then PAD Paid"
+    ],
+    [
+     "Act 5",
+     "CON In construction, then INS Installed - ready for move-in"
+    ],
+    [
+     "Act 6",
+     "DON Moved in / Certified / Completed"
+    ],
+    [
+     "Not used in the main story",
+     "CAN Cancelled (talk track: AF-NSV-08 sets the stage; AF-NSV-07 sends its notice on status Z8 Cancelled). WCP Work completed is not used."
+    ]
+   ],
+   "widths": [
+    2.0,
+    4.5
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "3 Preparation checklist"
+  },
+  {
+   "t": "h2",
+   "text": "3.1 The day before"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Task",
+    "Why",
+    "Done"
+   ],
+   "rows": [
+    [
+     "P1",
+     "GO / NO-GO GATE, D-1 at 12:00. Owner: the presenter, with the owner of colleague layout ZCL1 (rule ZRule). Ask them to narrow their rule or lower its priority, so NewServiceLayoutRule wins for the presenter. NewServiceLayoutRule uses User Name: the presenter must be that user, or the rule must be changed to the presenter. Check: open a fresh ZNSV case as the presenter user and confirm that the 'New Service' section (all 15 fields, including Stage, Contract account, FI-CA fee document, Premise, Installation, Move-in date) and the 'TMD Dashboard' section both show.",
+     "Today case 136 opens with ZCL1 and the New Service fields are hidden. From step 8 on, every step precondition and both errors need a New Service field, so Acts 3-6 cannot run live without the fix. No-go: use Plan B (section 6) and say so at the start of the demo.",
+     "[ ]"
+    ],
+    [
+     "P2",
+     "E-mail opening (decided): Option B. Prepare the builder e-mail (section 2) in your own mailbox or as a slide. In the demo the technician creates the New service case by hand from it. Never use colleague e-mail channels.",
+     "There is no New Services e-mail channel in the tenant. A dedicated channel with Case Type ZNSV is a later improvement, not part of this demo.",
+     "[ ]"
+    ],
+    [
+     "P3",
+     "Arrange a second user who is the manager of the presenter (the processor). Check in the tenant that the presenter's employee record has this user as manager (org unit / reporting line). Test the full approval cycle on a dry case and write down: which action starts AP-NSV-01 (the save with FDV, or a step 5 action); whether the case is read-only while in Z3 Pending Approval; where the approver sees it (My Approvals or a notification) and the approver's exact click path; whether a later save starts it again; what reject does. Agree a time slot in Act 3.",
+     "AP-NSV-01 to 05 use approver 07 Manager of processor. Without a manager in the reporting line, the approver resolves to nobody. Approve and reject are not tested yet.",
+     "[ ]"
+    ],
+    [
+     "P4",
+     "Name the responsible team for the demo cases (a team the presenter belongs to) and write it in 2.2. Run one dry case: set Processor and Responsible team, then check the bell for AF-NSV-09, AF-NSV-02 and AF-NSV-04. Tell the team members in advance that test notices will arrive.",
+     "Notices go to 06 Responsible team for case. If the team is empty or wrong, the bell stays empty.",
+     "[ ]"
+    ],
+    [
+     "P5",
+     "Create the prepared cases in 3.3 with the exact state given there. Use the prefix TEST NSV DEMO and fictitious data only. Allow about 90 minutes.",
+     "Lets the presenter jump to any act if something breaks or time runs short. Each case sends AF-NSV-09 (and AF-NSV-02/04 when staged) notices to the team.",
+     "[ ]"
+    ],
+    [
+     "P6",
+     "Prepare the builder e-mail as a saved message in the presenter's own mailbox, or as one slide. Prepare a .txt copy to paste, and a paste list with the subject, the four fee dates and all demo numbers.",
+     "Needed for Act 1 option B. Typing from a list saves time in Act 3.",
+     "[ ]"
+    ],
+    [
+     "P7",
+     "Full dry run of all 6 acts, timed. Note the real step numbers and button names. Check: step 3 with an empty Request purpose (if it locks, find the value that unlocks it and write it in 2.2); where MSH-NSV-01 appears at runtime (if not placed, Act 3 row 7 uses screenshot U30); steps 13-20 and the step 20 gate; that a Construction step can be opened while Payment steps are open; the exact control that completes the case (for example 'Status > Completed > Save' or 'Step 20 > Complete case'); that status schema ZF has a Completed or Closed status; VAL-NSV-03 with an empty category. Complete the spare case TEST NSV DEMO Closure.",
+     "Steps 13-20, the step 20 gate, the approval, VAL-NSV-02 and VAL-NSV-03 with an empty category are not yet tested at runtime. Write the results into the act tables.",
+     "[ ]"
+    ],
+    [
+     "P8",
+     "Copy the screenshots in Appendix B into a backup folder or slide deck. Check each one for colleague user names before you share it.",
+     "Fallback if the tenant is slow, a screen differs, or P1 is no-go.",
+     "[ ]"
+    ],
+    [
+     "P9",
+     "Optional, needs approval from the tenant owner (test data only): create a fictitious account 'TEST Builder Homes LLC' with e-mail builder@example.com and use it on all demo cases.",
+     "The account on screen then matches the story. Without it, say 'Test Account is used as the builder'.",
+     "[ ]"
+    ]
+   ],
+   "widths": [
+    0.4,
+    2.7,
+    2.8,
+    0.6
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3.2 30 minutes before"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "Sign in to https://my1000733.us1.test.crm.cloud.sap/ yourself. Do not share or type passwords on screen.",
+    "Window 1 = presenter (normal browser profile). Window 2 = approver, already signed in by the approver in a separate browser profile or InPrivate window. Best: the approver approves from their own laptop while you explain, then you refresh. Never sign in live.",
+    "Close mail, chat and other tabs with private data.",
+    "Set the browser page scale to 100-110% (Ctrl + and Ctrl -) so the case flow and fields are readable.",
+    "Open all prepared cases in separate tabs. Check each opens with the New Service and TMD Dashboard sections. If not, use Plan B (section 6).",
+    "Do not open, change or deactivate colleague objects (their channels, layouts, autoflows).",
+    "Clear old notifications so the new ones stand out.",
+    "Mashups point to a placeholder S/4HANA host. They show an SAP sign-in page. Never type credentials into it.",
+    "Check the second user (approver) is online and has the approval inbox open."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3.3 Prepared cases"
+  },
+  {
+   "t": "p",
+   "text": "Prepared cases: Deviation amount empty and Approval reason empty, so step 5 is skipped and no approval is needed. Processor = presenter and Responsible team = demo team on all cases. Creating and staging them sends test notices to the team. AF-NSV-08 sets the stage to CAN 1 day after Fee valid until, so use D+30 (or leave the date empty) on prepared cases."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Case",
+    "State to prepare",
+    "Use"
+   ],
+   "rows": [
+    [
+     "TEST NSV DEMO Act 1 (fresh)",
+     "Not created. Created live.",
+     "Main path"
+    ],
+    [
+     "TEST NSV DEMO Act 2",
+     "Created. Category MF_NSV / MF_NSV_NSI. Processor and team set. Stage RCV. Step 1 done.",
+     "Jump to Act 2"
+    ],
+    [
+     "TEST NSV DEMO Act 3",
+     "Steps 1-4 done. Stage RES. Fee amount 2,520.00 USD. Deviation amount and Approval reason empty.",
+     "Jump to Act 3"
+    ],
+    [
+     "TEST NSV DEMO Act 4",
+     "Steps 1-8 done (step 5 skipped). Stage FAC. Fee amount 2,520.00 USD. Fee dates D / D+14 / D+21 / D+30. Contract account 999000110. No approval.",
+     "Jump to Act 4"
+    ],
+    [
+     "TEST NSV DEMO Act 5",
+     "Steps 1-11 done (step 12 skipped). Stage PAD. Contract account 999000110, FI-CA fee document 999000140, Premise 999000120, Installation 999000130.",
+     "Jump to Act 5"
+    ],
+    [
+     "TEST NSV DEMO Act 6",
+     "Steps 1-16 done. Stage INS. Installation date D+50. Premise and Installation filled. Notes: NSI order 999000150, WMIS-TEST-0012.",
+     "Jump to Act 6"
+    ],
+    [
+     "TEST NSV DEMO Act 6-VAL (spare)",
+     "Same as Act 6, plus steps 17-19 done. Stage DON. Premise and Installation filled. Move-in date EMPTY.",
+     "VAL-NSV-02 test only"
+    ],
+    [
+     "TEST NSV DEMO Closure (spare)",
+     "Completed in the dry run (P7): stage DON, Move-in date D+56, status Completed.",
+     "Show the Completed state if step 20 locks"
+    ],
+    [
+     "Case 136 (existing)",
+     "TEST NSV-TMD New water service - 200 Sample Road (fictitious), at Intake",
+     "Backup for Acts 1-2"
+    ]
+   ],
+   "widths": [
+    2.0,
+    3.2,
+    1.3
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U52_runtime_case_136_layout.jpg",
+   "caption": "Known issue to fix in prep: at runtime case 136 opens without the New Service and TMD sections, because the colleague layout rule still wins.",
+   "width": 6.0
+  },
+  {
+   "t": "h1",
+   "text": "4 Click-by-click script"
+  },
+  {
+   "t": "p",
+   "text": "Each act has a table. Do = what you click. Say = what you tell the audience. Expect = what should be on screen. Talk track = you explain it, nothing is clicked. [untested] = depends on behaviour not yet tested at runtime: be ready with the fallback. Button names can differ a little by release. Check them in the dry run."
+  },
+  {
+   "t": "h2",
+   "text": "4.1 Act 1 - Builder e-mail arrives and becomes a New service case (minutes 2-8)"
+  },
+  {
+   "t": "box",
+   "kind": "tip",
+   "title": "How the case starts in this demo",
+   "lines": [
+    "The builder e-mail is shown, and the technician creates the New service case by hand from it (Option B).",
+    "An e-mail channel that creates ZNSV cases by itself is a later improvement. Mention it only as the target."
+   ]
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Do (click path)",
+    "Say (talk track)",
+    "Expect on screen"
+   ],
+   "rows": [
+    [
+     "1",
+     "Show the builder e-mail in your own mailbox or on the prepared slide.",
+     "A builder asks for a new water service for a new home. This is how most new service work starts.",
+     "E-mail from TEST Builder Homes LLC, subject 'New water service request - Lot 12 ...'"
+    ],
+    [
+     "2",
+     "Cases > New. Case Type = ZNSV New service. Account = Test Account (10000001). Subject = TEST NSV DEMO New water service - 200 Sample Road (fictitious).",
+     "Today we have no New Services channel, so the technician creates the case. Test Account is used as the builder. One screen, about 30 seconds.",
+     "New case form with Case Type ZNSV."
+    ],
+    [
+     "2a",
+     "Processor = <presenter user>. Responsible team = <demo team from 2.2>.",
+     "The processor owns the case. The approval goes to the processor's manager, and the notices go to the responsible team.",
+     "Processor and Responsible team filled."
+    ],
+    [
+     "3",
+     "Categories: catalog UC_MF Metering & Field, level 1 MF_NSV, level 2 MF_NSV_NSI.",
+     "The category tells the system this is a new service installation. Validations use it later.",
+     "Category filled."
+    ],
+    [
+     "4",
+     "Skipped by default. Only if time: first save without the category to show VAL-NSV-03, then add it.",
+     "If someone forgets the category, the system warns them.",
+     "Warning 'New service cases should use a MF_NSV category. Please check the category.' (the case still saves). Not yet tested with an empty category - check in the dry run; else show U09/U10. [untested]"
+    ],
+    [
+     "5",
+     "Paste the e-mail text into the description (option B). Attach the site plan if you have a fictitious file. Save.",
+     "The whole request now sits on one case. Nobody needs to search a shared mailbox.",
+     "Case saved with a case ID. Case flow shows 5 phases: Intake, Fee, Payment, Construction, Move-in."
+    ],
+    [
+     "6",
+     "New Service section: New service stage = RCV Received. Save.",
+     "The stage is the business status of the new service. We set it by hand at each milestone.",
+     "Stage RCV Received."
+    ],
+    [
+     "7",
+     "Open the notification bell.",
+     "The responsible team gets an in-app notice for every new ZNSV case. That is autoflow AF-NSV-09.",
+     "Notice 'New service request' in the bell, if the presenter is in the case's responsible team (confirm in dry run P4; goes to 06 Responsible team for case)."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.2,
+    2.15,
+    1.8
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fallback",
+   "title": "Fallback - Act 1",
+   "lines": [
+    "Case create fails or is slow: open prepared case TEST NSV DEMO Act 2 or case 136.",
+    "Case create blocked (mandatory Account or missing category): fill Account = Test Account and the MF_NSV category, save again. Else open prepared case TEST NSV DEMO Act 2.",
+    "VAL-NSV-03 warning not shown: show screenshots U09 and U10.",
+    "No notice: show screenshot U24 (AF-NSV-09 active) and say the notice goes to the responsible team."
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U24_AF09_active.jpg",
+   "caption": "AF-NSV-09: on case create with Case Type ZNSV, notify the team.",
+   "width": 6.0
+  },
+  {
+   "t": "shot",
+   "file": "U48_test_case_136_v2_flow.jpg",
+   "caption": "Fictitious test case 136 opens on the ZNSV version 2 case flow at step 1 of Intake.",
+   "width": 6.0
+  },
+  {
+   "t": "h2",
+   "text": "4.2 Act 2 - Intake and research with the TMD Dashboard (minutes 8-14)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Do (click path)",
+    "Say (talk track)",
+    "Expect on screen"
+   ],
+   "rows": [
+    [
+     "1",
+     "Case flow > Intake > step 1 Capture request details. Check purpose, address and lot in the description. Mark the step done.",
+     "Step 1 is mandatory. We capture what the builder wants and where.",
+     "Step 1 done. Step 2 active."
+    ],
+    [
+     "2",
+     "Step 2 Link applicant and premise. Read the help text on the step. The Account is already Test Account. Add a note: 'Premise to be created (Lot 12, 200 Sample Road)'. Mark step 2 done.",
+     "The help text tells the technician where to go in TMD: MSH-NSV-08 TMD Dashboard > Data Environment, Display Functional Location, Map GIS Location. That is SOP B 1-6 of the existing TMD SOP.",
+     "Help text with 'TMD: open mashup MSH-NSV-08 TMD Dashboard ...' and SOP B 1-6. Step 2 done."
+    ],
+    [
+     "3",
+     "Scroll to the TMD Dashboard section. Show the embedded MSH-NSV-08. Do not type anything.",
+     "The dashboard gets the business partner, contract account and premise from the case. In this tenant it points to a placeholder host, so you see an SAP sign-in page.",
+     "SAP sign-in page inside the TMD Dashboard section."
+    ],
+    [
+     "4",
+     "Step 3 Assign research. Assign to the Engineering Specialist (yourself for the demo). Mark done.",
+     "Research is assigned. The case status moves to In Process. The step is open only if the purpose is not Information only.",
+     "Status In Process. Step 3 done. Not yet tested with an empty purpose (P7). [untested]"
+    ],
+    [
+     "5",
+     "New Service section: stage = RES Researching. Save.",
+     "The engineer is now checking the tap, the main and the meter location.",
+     "Stage RES Researching."
+    ],
+    [
+     "6",
+     "Step 4 Research done and site data recorded. Read the help text. Add a note: 'Tap and main checked. Lot 12 TMD to create.' Mark done.",
+     "Help text points to Display Tap, Map GIS, and Create TMD for an undeveloped lot (SOP B p.22). Step 4 is mandatory.",
+     "Step 4 done. Intake phase complete. Fee phase active."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.2,
+    2.15,
+    1.8
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fallback",
+   "title": "Fallback - Act 2",
+   "lines": [
+    "Help text not shown: show screenshot U53 (or U44).",
+    "TMD Dashboard section missing (layout issue): show screenshots U50 and U51 and say the layout fix is a prep item (P1).",
+    "Step 3 locked with an empty purpose: set Request purpose = <value tested in P7>, Save, refresh. Open design item: add a purpose value for a standard new service.",
+    "Step 3 locked for another reason: check Request purpose is not INFO Information only."
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U53_runtime_step2_tmd_helptext.png",
+   "caption": "At runtime, step 2 'Link applicant and premise' shows the TMD help text (SOP B 1-6).",
+   "width": 6.0
+  },
+  {
+   "t": "shot",
+   "file": "U51_layout_tmd_mashup_embedded.jpg",
+   "caption": "MSH-NSV-08 TMD Dashboard embedded on the case. The placeholder host shows an SAP sign-in page.",
+   "width": 6.0
+  },
+  {
+   "t": "h2",
+   "text": "4.3 Act 3 - Fee sheet and approval (minutes 14-21)"
+  },
+  {
+   "t": "box",
+   "kind": "warn",
+   "title": "Not yet tested in this tenant",
+   "lines": [
+    "The approval at runtime (what starts AP-NSV-01, status Z3, approve, lock) is not yet tested. Rows 2-4 depend on the P3 dry run.",
+    "Write the approver click path from P3 into row 4 before the demo."
+   ]
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Do (click path)",
+    "Say (talk track)",
+    "Expect on screen"
+   ],
+   "rows": [
+    [
+     "1",
+     "New Service section: Fee amount = 2,520.00 USD. Deviation amount = 250.00 USD. Leave Approval reason empty. Stage = FSN Fee sent. Save.",
+     "The engineer wants a 250 dollar deviation from the standard fee. Watch what happens if we try to send the fee sheet without approval.",
+     "Error: 'Enter the approval reason and get approval for the deviation before you set the stage to Fee sent.' (VAL-NSV-01)"
+    ],
+    [
+     "2",
+     "Cancel the unsaved change (or set Stage back to RES). Approval reason = FDV Fee deviation (pick FDV, not None). Save.",
+     "The rule forces an approval reason. FDV means fee deviation.",
+     "Approval reason FDV. Step 5 is now active. AP-NSV-01 may start on this save (the rule condition is Approval reason = FDV) - confirm in P3. [untested]"
+    ],
+    [
+     "3",
+     "Step 5 Request fee deviation approval. If the approval did not start on the save, use the action found in P3.",
+     "AP-NSV-01 starts. The approver is the manager of the processor.",
+     "Approval request for AP-NSV-01 (it may already start on the save in row 2, because the rule condition is Approval reason = FDV). Status may change to Z3 Pending Approval - confirm in the dry run. [untested]"
+    ],
+    [
+     "4",
+     "Approver (window 2 or own laptop): <click path from P3, for example My Approvals > open the approval > Approve>. Presenter: refresh the case. Mark step 5 done.",
+     "The supervisor sees the case, the amount and the reason, and approves.",
+     "Approved (not yet tested in this tenant - confirm in P3). Step 5 done. [untested]"
+    ],
+    [
+     "5",
+     "Back as presenter: from the paste list, Fee sheet date = D, Payment due = D+14, Fee reminder date = D+21, Fee valid until = D+30. Stage = FSN Fee sent. Save. Step 6 Send fee sheet: mark done.",
+     "VAL-NSV-01 makes sure a reason is recorded. The approval itself runs through AP-NSV-01 and step 5. A hard block on approval status is a next-step design item. In the real process the fee sheet goes to the builder by e-mail. Customer e-mails are not sent automatically in this tenant.",
+     "Stage FSN Fee sent. Step 6 done."
+    ],
+    [
+     "6",
+     "Step 7 Signed fee sheet received: mark done. Stage = FAC Fee accepted. Save.",
+     "The builder signed and returned the fee sheet.",
+     "Stage FAC Fee accepted. Step 8 open."
+    ],
+    [
+     "7",
+     "Step 8 Create miscellaneous contract account. If P7 found MSH-NSV-01 on the case: open it and close it at the sign-in page. If it is not placed: show screenshot U30. Contract account = 999000110. Save. Mark step 8 done.",
+     "MSH-NSV-01 (CAA1) is configured. In live use, CAA1 opens in S/4HANA with the business partner. Here we record the number by hand.",
+     "Contract account 999000110. Step 8 done. Fee phase complete, Payment phase active."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.2,
+    2.15,
+    1.8
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fallback",
+   "title": "Fallback - Act 3",
+   "lines": [
+    "No error on save: check Approval reason is really empty (not None). Else show screenshot U07.",
+    "Case stuck in Z3 Pending Approval: the approver approves from their own machine. Else switch to prepared case TEST NSV DEMO Act 4.",
+    "Approver not available or the approval does not arrive: show screenshots U12 and U17. Say approvals need a manager user. Jump to case TEST NSV DEMO Act 4.",
+    "Never type credentials into the MSH-NSV-01 sign-in page."
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U07_VAL01_created.jpg",
+   "caption": "VAL-NSV-01: stage Fee sent with deviation amount > 0 and no approval reason raises an Error.",
+   "width": 6.0
+  },
+  {
+   "t": "shot",
+   "file": "U12_AP01_saved.png",
+   "caption": "AP-NSV-01 Fee deviation: Case Type ZNSV and Approval reason FDV, approver Manager of processor.",
+   "width": 6.0
+  },
+  {
+   "t": "h2",
+   "text": "4.4 Act 4 - Payment gate (minutes 21-26)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Do (click path)",
+    "Say (talk track)",
+    "Expect on screen"
+   ],
+   "rows": [
+    [
+     "1",
+     "Step 9 Post fee and record numbers. Read the help text. FI-CA fee document = 999000140. Premise = 999000120. Installation = 999000130. Save. Mark done.",
+     "Step 9 needs the contract account. Accounting posts the fee in S/4HANA FI-CA. TMD creates the new service: SOP A 14-19 and I 7-9, or change equipment for SDF (SOP B 35-41). We record premise and installation now.",
+     "Fields filled. Step 9 done."
+    ],
+    [
+     "2",
+     "Stage = AWP Awaiting payment. Save. Open step 13 in the Construction phase.",
+     "This is the payment gate. The NSI order cannot be released before the builder pays.",
+     "Step 13 should show as locked (precondition stage Paid or reason ROV). Not yet tested at runtime - check in dry run. [untested]"
+    ],
+    [
+     "3",
+     "Step 10 Send payment link: mark done.",
+     "Step 10 opens only when the FI-CA fee document is filled. The link goes from S/4HANA or the Self Service Portal. Talk track only here.",
+     "Step 10 done."
+    ],
+    [
+     "4",
+     "Step 11 Confirm payment: mark done. Stage = PAD Paid. Save.",
+     "Accounting confirms the payment. Step 11 is mandatory.",
+     "Stage PAD Paid. Step 11 done."
+    ],
+    [
+     "5",
+     "Open the notification bell.",
+     "When the stage becomes Paid, the team is told to release the order. That is AF-NSV-02.",
+     "Notice 'Paid - release the order / send the sewer request' in the bell, if the presenter is in the case's responsible team (confirm in dry run P4; goes to 06 Responsible team for case)."
+    ],
+    [
+     "6",
+     "Skipped by default. Skip step 12 Request release override (optional; mark it skipped if the flow asks). Show it only if time.",
+     "If a builder needs the order before payment, the technician sets reason ROV and AP-NSV-02 asks the supervisor. Not needed today.",
+     "Step 12 skipped. Payment phase complete, Construction phase active (confirm in dry run)."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.2,
+    2.15,
+    1.8
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fallback",
+   "title": "Fallback - Act 4",
+   "lines": [
+    "No notice: show screenshot U26.",
+    "Step 10 locked: check FI-CA fee document is filled.",
+    "Short on time: jump to case TEST NSV DEMO Act 5."
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U26_AF02_active.png",
+   "caption": "AF-NSV-02: stage changed to PAD Paid sends a notice to the team.",
+   "width": 6.0
+  },
+  {
+   "t": "h2",
+   "text": "4.5 Act 5 - Construction and WMIS (minutes 26-31)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Do (click path)",
+    "Say (talk track)",
+    "Expect on screen"
+   ],
+   "rows": [
+    [
+     "1",
+     "Step 13 Release NSI order (payment gate). Read the help text. Open the TMD Dashboard section.",
+     "Now step 13 is open, because the stage is Paid. TMD Dashboard > Create NSI Order (SOP B 45-56). The NSI order is released in S/4HANA.",
+     "Step 13 active. Sign-in page in the TMD Dashboard. [untested]"
+    ],
+    [
+     "2",
+     "Add a note: 'NSI order 999000150 released'. Mark step 13 done. Stage = CON In construction. Save.",
+     "We have no order number field yet, so the number goes in a note.",
+     "Note saved. Stage CON."
+    ],
+    [
+     "3",
+     "Step 14 Tap data complete. Read the help text. Mark done.",
+     "TMD Dashboard > Display Tap, Edit Device Location, Connection Object change (SOP F 2-10).",
+     "Step 14 done."
+    ],
+    [
+     "4",
+     "Step 15 Forward coordination meeting request: mark done.",
+     "The construction coordinator gets the meeting request. Talk track: no e-mail is sent from the tenant.",
+     "Step 15 done."
+    ],
+    [
+     "5",
+     "Step 16 WMIS work order number on the case. Add a note: 'WMIS work order WMIS-TEST-0012'. Mark done.",
+     "Field crews work in WMIS. The work order number is kept on the case so everyone can find it.",
+     "Step 16 done. Construction phase complete."
+    ],
+    [
+     "6",
+     "Installation date = D+50. Stage = INS Installed - ready for move-in. Save.",
+     "The meter is set. The house can now be handed to the buyer.",
+     "Stage INS. Move-in phase active."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.2,
+    2.15,
+    1.8
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fallback",
+   "title": "Fallback - Act 5",
+   "lines": [
+    "Step 13 still locked: check stage is PAD Paid, then save and refresh.",
+    "TMD Dashboard missing: show screenshot U50.",
+    "Short on time: jump to case TEST NSV DEMO Act 6 (stage INS is already set there)."
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U50_layout_tmd_mashup_bindings.jpg",
+   "caption": "TMD Dashboard section: MSH-NSV-08 bound to Account Default External BP ID, Contract account and Premise.",
+   "width": 6.0
+  },
+  {
+   "t": "h2",
+   "text": "4.6 Act 6 - Meter and customer move-in (minutes 31-39)"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Do (click path)",
+    "Say (talk track)",
+    "Expect on screen"
+   ],
+   "rows": [
+    [
+     "1",
+     "Open the notification bell.",
+     "Stage Installed starts AF-NSV-04. The team knows the move-in is due.",
+     "Notice 'Move-in due' in the bell, if the presenter is in the case's responsible team (confirm in dry run P4; goes to 06 Responsible team for case)."
+    ],
+    [
+     "2",
+     "Step 17 Meter programmed: mark done.",
+     "Steps 17 and 18 open only at stage Installed - ready for move-in.",
+     "Step 17 done. [untested]"
+    ],
+    [
+     "3",
+     "Step 18 Move-in for the End Customer. Read the help text. Add a note: 'End customer TEST Home Buyer moved in'. Mark done.",
+     "The move-in is done in S/4HANA with the move-in wizard. This is talk track. TMD Dashboard > NSI List, Display/Edit Device (SOP H p.102-109).",
+     "Step 18 done."
+    ],
+    [
+     "4",
+     "Move-in date = D+56. Save. Step 19 First-bill check: mark done.",
+     "Step 19 needs the move-in date. Billing checks the first bill.",
+     "Step 19 done."
+    ],
+    [
+     "5",
+     "Switch to the spare case TEST NSV DEMO Act 6-VAL (stage DON, Premise and Installation filled, Move-in date empty). Try to complete it with the control found in P7.",
+     "What if someone closes the case without a move-in date? We test this on a spare case, never on the main case.",
+     "Error: 'Enter the move-in date before you complete this new service case.' [untested]"
+    ],
+    [
+     "6",
+     "Back to the main case. Move-in date is D+56. Stage = DON Moved in / Certified / Completed. Save.",
+     "The check protects the first bill and the reports.",
+     "Stage DON. Move-in date D+56."
+    ],
+    [
+     "7",
+     "Step 20 Add Resolution Details, Classify and Complete. Show the gate: stage DON and Premise and Installation filled. Add resolution details. Complete with the control found in P7 (for example 'Status > Completed > Save' or 'Step 20 > Complete case').",
+     "Step 20 is the last gate. TMD Dashboard > Data Environment final check. The case is complete.",
+     "Case status Completed (step 20 gate not yet tested at runtime). All 5 phases done. [untested]"
+    ],
+    [
+     "8",
+     "Show the case header, then the notes.",
+     "The header shows stage DON, the move-in date and all 5 phases done. The notes list NSI order 999000150, WMIS-TEST-0012 and 'End customer TEST Home Buyer moved in'.",
+     "Completed case with all phases done."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.2,
+    2.15,
+    1.8
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fallback",
+   "title": "Fallback - Act 6",
+   "lines": [
+    "Step 20 locked: check stage DON, Premise 999000120 and Installation 999000130. The gate is not yet tested at runtime. If it still fails, show screenshot U45, then open the spare case TEST NSV DEMO Closure and show the Completed state.",
+    "VAL-NSV-02 does not show an error: check category level 2 is MF_NSV_NSI. Else show screenshot U08.",
+    "No notice: show screenshot U27."
+   ]
+  },
+  {
+   "t": "shot",
+   "file": "U27_AF04_active.png",
+   "caption": "AF-NSV-04: stage changed to INS Installed - ready for move-in sends the 'Move-in due' notice.",
+   "width": 6.0
+  },
+  {
+   "t": "shot",
+   "file": "U45_ZNSV_v2_step20_conditions.jpg",
+   "caption": "Step 20 precondition: stage Moved in / Certified / Completed AND Premise and Installation filled.",
+   "width": 6.0
+  },
+  {
+   "t": "box",
+   "kind": "talk",
+   "title": "Closing line (say this)",
+   "lines": [
+    "One case, one flow, from the builder e-mail to the customer move-in.",
+    "Service Cloud guides the team. S/4HANA and WMIS do the back-office work.",
+    "Next: the e-mail channel, an e-mail sender, approver users and the real S/4HANA host."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "5 What is real vs simulated"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Item",
+    "Live in tenant",
+    "Talk track only",
+    "Not built"
+   ],
+   "rows": [
+    [
+     "Case Type ZNSV version 2, 5 phases, 20 steps",
+     "Yes",
+     "",
+     ""
+    ],
+    [
+     "New Service fields (15) and stage values",
+     "Yes (fields exist; shown only once the layout fix P1 is done)",
+     "",
+     ""
+    ],
+    [
+     "Layout NewServiceCaseLayout at runtime",
+     "Built, but colleague layout ZCL1 wins today",
+     "",
+     "Fix is a prep item"
+    ],
+    [
+     "Validations VAL-NSV-01, 02, 03",
+     "Yes (active)",
+     "",
+     ""
+    ],
+    [
+     "Approvals AP-NSV-01 to 05",
+     "Yes (active)",
+     "",
+     "Approver users; approval start, Z3, approve and reject not tested"
+    ],
+    [
+     "Autoflows AF-NSV-09, 07, 02, 04 (in-app notices)",
+     "Yes (active)",
+     "",
+     ""
+    ],
+    [
+     "Scheduled autoflow AF-NSV-08 (1 day after Fee valid until, stage to CAN)",
+     "Yes (active)",
+     "Shown as talk track",
+     ""
+    ],
+    [
+     "Customer e-mails (AF-NSV-01, 03, 05) and step 21",
+     "6 templates exist",
+     "Yes",
+     "No outbound e-mail sender"
+    ],
+    [
+     "Case created by hand from the builder e-mail",
+     "Yes",
+     "",
+     ""
+    ],
+    [
+     "Mashups MSH-NSV-01, 03, 04, 05, 08",
+     "Saved and active",
+     "",
+     "Real S/4HANA host (placeholder today)"
+    ],
+    [
+     "S/4HANA fee posting, contract account, NSI order, move-in, meter",
+     "",
+     "Yes (numbers typed on the case)",
+     ""
+    ],
+    [
+     "WMIS work order",
+     "",
+     "Yes (number in a note)",
+     "No integration, no field"
+    ],
+    [
+     "Fee dates +14/+21/+30, stage on create",
+     "",
+     "Set by hand",
+     "No add-days function"
+    ],
+    [
+     "End Customer party role, order number field",
+     "",
+     "Note on the case",
+     "Deferred"
+    ],
+    [
+     "Known gap: Approval reason = NONE passes VAL-NSV-01",
+     "Yes (as built)",
+     "",
+     "Design fix"
+    ],
+    [
+     "Known gap: VAL-NSV-01 and step 13 check the reason, not the approval result",
+     "Yes (as built)",
+     "",
+     "Design fix"
+    ],
+    [
+     "Known gap: AF-NSV-08 does not check payment",
+     "Yes (as built)",
+     "",
+     "Design fix"
+    ]
+   ],
+   "widths": [
+    2.3,
+    1.5,
+    1.3,
+    1.4
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "6 Fallback and recovery plan"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Problem",
+    "Recovery",
+    "Time cost"
+   ],
+   "rows": [
+    [
+     "P1 no-go: case opens with layout ZCL1 (no New Service / TMD sections)",
+     "Plan B. Say at the start of the demo that Acts 3-6 run from screenshots. Run Act 1 (without the stage field) and Act 2 steps 1-4 live: case create, category, case flow, step 2 help text. From Act 3 on, switch to the screenshot deck (U49, U50, U51, U07, U12, U26, U27, U45) and explain. The rule priority fix is a prep item (P1).",
+     "Same 45 minutes"
+    ],
+    [
+     "Tenant slow or down",
+     "Switch to the screenshot deck (Appendix B) and explain the same acts.",
+     "0-1 min"
+    ],
+    [
+     "Approver user not available",
+     "Show U12 and U17. Jump to prepared case for Act 4.",
+     "1 min"
+    ],
+    [
+     "Case stuck in Z3 Pending Approval",
+     "The approver approves from their own machine. Else switch to prepared case TEST NSV DEMO Act 4.",
+     "1 min"
+    ],
+    [
+     "A step is locked",
+     "Check the precondition in the act table (stage or field). Save and refresh. Else jump to the next prepared case.",
+     "1 min"
+    ],
+    [
+     "No in-app notice",
+     "Show the autoflow screenshot (U24, U26, U27). Check the responsible team after the demo.",
+     "30 s"
+    ],
+    [
+     "Mashup asks for sign-in",
+     "Expected. Close it. Never type credentials.",
+     "0"
+    ],
+    [
+     "Running late (more than 2 minutes behind a checkpoint in 1.3)",
+     "Open the next prepared case. VAL-NSV-03 (Act 1) and step 12 (Act 4) are already skipped by default.",
+     "Saves 3-5 min"
+    ],
+    [
+     "VAL-NSV-03 warning not shown",
+     "Show U09 and U10.",
+     "30 s"
+    ],
+    [
+     "Case create blocked (mandatory Account or missing category)",
+     "Fill Account = Test Account and the MF_NSV category, save again. Else open prepared case TEST NSV DEMO Act 2.",
+     "1 min"
+    ],
+    [
+     "Step 20 locked",
+     "Show U45. Open the spare case TEST NSV DEMO Closure (completed in the dry run) and show the Completed state.",
+     "1 min"
+    ]
+   ],
+   "widths": [
+    2.2,
+    3.4,
+    0.9
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rows marked [untested] in the act tables depend on behaviour not yet tested at runtime: steps 13-20, the approval (start, approve, reject), VAL-NSV-02, and VAL-NSV-03 with an empty category. Be ready with the fallback there."
+  },
+  {
+   "t": "h1",
+   "text": "7 Likely questions and answers"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "#",
+    "Question",
+    "Answer"
+   ],
+   "rows": [
+    [
+     "1",
+     "Can the e-mail create the case by itself?",
+     "That is the target (option A): an e-mail channel with Case Type = ZNSV that forwards to the tenant inbound address. It is not built or tested in this tenant yet. Today the technician creates the case by hand from the e-mail."
+    ],
+    [
+     "2",
+     "Why is the stage set by hand?",
+     "The tenant cannot set a code field to a fixed value on create, and has no add-days function. Stage and fee dates are typed by hand for now."
+    ],
+    [
+     "3",
+     "Does the builder get e-mails?",
+     "Six e-mail templates exist (20, 42, 37, 22, 23, 24). They are not sent automatically because no outbound e-mail sender is configured."
+    ],
+    [
+     "4",
+     "Who approves the fee deviation?",
+     "AP-NSV-01 sends it to the manager of the processor. Second approvers (for example Accounting) are not built yet."
+    ],
+    [
+     "5",
+     "What stops the order being released before payment?",
+     "Step 13 opens only at stage PAD Paid, or when Approval reason = ROV Release override. Setting ROV also starts approval AP-NSV-02 for the supervisor. Today the step precondition checks the reason, not the approval result (open point)."
+    ],
+    [
+     "6",
+     "Is S/4HANA really connected?",
+     "Not in this demo. The mashups point to a placeholder host and show an SAP sign-in page. The S/4HANA results are typed on the case."
+    ],
+    [
+     "7",
+     "What is the TMD Dashboard?",
+     "Mashup MSH-NSV-08 is a placeholder for the planned TMD Dashboard (tcode ZTMD_TBC, to be confirmed). It passes the business partner, contract account and premise from the case. In this tenant it points to a placeholder host and shows an SAP sign-in page. The step help text tells the user which TMD action and which SOP section to use. ZTMD_TBC is itself a placeholder: the real TMD app or transaction is still to be confirmed with the S/4 team."
+    ],
+    [
+     "8",
+     "How does WMIS fit in?",
+     "Field work is done in WMIS. In this version the WMIS work order number is kept on the case as a note. An integration is a later item."
+    ],
+    [
+     "9",
+     "What happens if the builder never pays?",
+     "AF-NSV-08 runs 1 day after Fee valid until on every ZNSV case that has that date, and sets the stage to CAN Cancelled. It does not check payment yet (known gap). It changes only the stage, not the case status. AF-NSV-07 sends its notice only when someone sets the status to Z8 Cancelled."
+    ],
+    [
+     "10",
+     "Can the case be closed too early?",
+     "VAL-NSV-02 blocks completion without a move-in date for NSI, SDF and SPDE categories. Step 20 also needs stage DON plus Premise and Installation. The step 20 gate is not yet tested at runtime."
+    ],
+    [
+     "11",
+     "Can the builder use the Self Service Portal?",
+     "Self-Service is set to No on ZNSV today. Portal intake is a later design item."
+    ],
+    [
+     "12",
+     "How many custom fields are used?",
+     "The tenant uses 17 of 150 case custom fields. 15 of them are New Service fields."
+    ],
+    [
+     "13",
+     "What about a refund or a validity exception?",
+     "Approvals AP-NSV-03 (reason RFD, deviation amount > 0) and AP-NSV-04 (reason VEX) are active."
+    ],
+    [
+     "14",
+     "What must happen before go-live?",
+     "Layout by role, e-mail channel and sender, approver users, the real S/4HANA host for the mashups, and a full test of steps 13-20."
+    ],
+    [
+     "15",
+     "Can someone bypass the approval by typing a reason?",
+     "Partly, today. VAL-NSV-01 checks only that an Approval reason is filled, not that AP-NSV-01 was approved, and Approval reason = NONE passes the check (known gap). Whether the case is locked while in Z3: answer from the P3 dry-run result. A hard block on approval status is a next-step design item."
+    ],
+    [
+     "16",
+     "What if the supervisor rejects or is away?",
+     "Not yet tested. Answer from the P3 dry-run result. There is one approver step (07 Manager of processor); a deputy or second approver is not built."
+    ],
+    [
+     "17",
+     "How do we report on new services?",
+     "Today: case list views and filters on Case Type ZNSV and the New service stage field. Analytics or reports on extension fields: to confirm. No dashboard or aging report is built. Fee dates and stage are set by hand, so aging depends on team discipline."
+    ],
+    [
+     "18",
+     "How will S/4HANA numbers get back to the case?",
+     "Today they are typed by hand. Target: mashups on the real S/4HANA launchpad host, and an integration or API for the fee document and order number (to be designed). The order number field and the End Customer role are deferred."
+    ],
+    [
+     "19",
+     "Can e-mail set the case type and reply to the builder?",
+     "The design is an e-mail channel with Case Type = ZNSV. Case type determination by business rules or AI is off. The acknowledgement (template 20, AF-NSV-01) needs an outbound e-mail sender, which is not configured."
+    ],
+    [
+     "20",
+     "Why a stage field and not the status?",
+     "The status schema ZF has few statuses (for example In Process, Z3 Pending Approval, Z8 Cancelled). The stage field gives the 11 New Service milestones without adding statuses, and the step preconditions, checks and notices use it."
+    ]
+   ],
+   "widths": [
+    0.35,
+    2.15,
+    4.0
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "8 Reset after the demo"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "Do not delete anything. Rename demo cases with the prefix TEST NSV DEMO DONE, or set them to Cancelled if they did not finish (AF-NSV-07 sends a notice; that is fine).",
+    "AF-NSV-08 will set demo cases to stage CAN 1 day after Fee valid until. This is expected.",
+    "Leave case 136 as it is, unless the team agrees to reset it.",
+    "If the layout rule priority was changed only for the demo, ask the layout owner to set it back.",
+    "Do not change colleague channels, layouts or autoflows.",
+    "Clear the notifications from the demo.",
+    "Sign out in the browser. Close the placeholder sign-in pages without typing.",
+    "Write down any issue seen (step, button name, error text) for the next build round."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Appendix A Configuration objects referenced"
+  },
+  {
+   "t": "table",
+   "headers": [
+    "Object",
+    "ID",
+    "Description"
+   ],
+   "rows": [
+    [
+     "Case type",
+     "ZNSV",
+     "New service, version 2 active (version 1 inactive)"
+    ],
+    [
+     "Status schema",
+     "ZF",
+     "Field: includes In Process, Z3 Pending Approval and Z8 Cancelled (confirm the full list, including a Completed or Closed status, in the dry run P7)"
+    ],
+    [
+     "Party schema",
+     "ZP",
+     "Case parties: Account mandatory, Approver role"
+    ],
+    [
+     "Catalog / categories",
+     "UC_MF",
+     "Metering & Field: MF_NSV, level 2 MF_NSV_NSI, MF_NSV_SDF, MF_NSV_SPDE, MF_NSV_DEMO, MF_NSV_ADJ"
+    ],
+    [
+     "Case field",
+     "NSVStage",
+     "New service stage, 11 values RCV to CAN"
+    ],
+    [
+     "Case field",
+     "NSVApprovalReason",
+     "Approval reason: FDV, ROV, RFD, VEX, DEX"
+    ],
+    [
+     "Validation",
+     "VAL-NSV-01 NSVValFeeSent",
+     "Error: Fee sent with deviation > 0 and no approval reason"
+    ],
+    [
+     "Validation",
+     "VAL-NSV-02 NSVValCompleteMoveIn",
+     "Error: completed without move-in date (NSI, SDF, SPDE)"
+    ],
+    [
+     "Validation",
+     "VAL-NSV-03 NSVValCategory",
+     "Warning: ZNSV case without MF_NSV category"
+    ],
+    [
+     "Approval",
+     "AP-NSV-01",
+     "Fee deviation (reason FDV)"
+    ],
+    [
+     "Approval",
+     "AP-NSV-02",
+     "Release override (reason ROV)"
+    ],
+    [
+     "Approval",
+     "AP-NSV-03",
+     "Refund or fee reversal (reason RFD, deviation > 0.00 USD)"
+    ],
+    [
+     "Approval",
+     "AP-NSV-04",
+     "Fee validity exception (reason VEX)"
+    ],
+    [
+     "Approval",
+     "AP-NSV-05",
+     "Demo disconnect exception (reason DEX, category MF_NSV_DEMO)"
+    ],
+    [
+     "Autoflow",
+     "AF-NSV-09 (212)",
+     "Case created: notice 'New service request'"
+    ],
+    [
+     "Autoflow",
+     "AF-NSV-07 (217)",
+     "Status Z8 Cancelled: notice 'New service case cancelled'"
+    ],
+    [
+     "Autoflow",
+     "AF-NSV-02 (222)",
+     "Stage PAD Paid: release-the-order notice"
+    ],
+    [
+     "Autoflow",
+     "AF-NSV-04 (227)",
+     "Stage INS Installed: notice 'Move-in due'"
+    ],
+    [
+     "Autoflow (scheduled)",
+     "AF-NSV-08 (228)",
+     "1 day after Fee valid until: stage CAN"
+    ],
+    [
+     "E-mail templates",
+     "20, 42, 37, 22, 23, 24",
+     "Acknowledgement, Payment received, Meter programming, Service active, Flow test fee paid, Cancellation"
+    ],
+    [
+     "Mashup",
+     "MSH-NSV-01 (CM5004)",
+     "Create contract account (CAA1)"
+    ],
+    [
+     "Mashup",
+     "MSH-NSV-03 (CM5005)",
+     "Display or release NSI order (IW33)"
+    ],
+    [
+     "Mashup",
+     "MSH-NSV-04 (CM5006)",
+     "Display premise (ES62)"
+    ],
+    [
+     "Mashup",
+     "MSH-NSV-05 (CM5007)",
+     "BP financial overview (F2429)"
+    ],
+    [
+     "Mashup",
+     "MSH-NSV-08 (CM5008)",
+     "TMD Dashboard placeholder (ZTMD_TBC; BusinessPartner, ContractAccount, Premise)"
+    ],
+    [
+     "Page layout / rule",
+     "NewServiceCaseLayout / NewServiceLayoutRule",
+     "Sections New Service (15 fields) and TMD Dashboard"
+    ],
+    [
+     "Inbound address",
+     "inbound_my1000733@mail.us.crm.cloud.sap",
+     "Tenant e-mail forwarding address (for option A)"
+    ]
+   ],
+   "widths": [
+    1.5,
+    2.2,
+    2.8
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Appendix B Screenshot list"
+  },
+  {
+   "t": "p",
+   "text": "Use these for the backup deck. All show tenant my1000733. Business data is fictitious. Check each screenshot for colleague user names before you share the deck."
+  },
+  {
+   "t": "table",
+   "headers": [
+    "File",
+    "Shows / used in"
+   ],
+   "rows": [
+    [
+     "U24_AF09_active.jpg",
+     "AF-NSV-09 active (Act 1)"
+    ],
+    [
+     "U48_test_case_136_v2_flow.jpg",
+     "Case 136 on the ZNSV v2 case flow (Act 1)"
+    ],
+    [
+     "U53_runtime_step2_tmd_helptext.png",
+     "Step 2 TMD help text at runtime (Act 2)"
+    ],
+    [
+     "U51_layout_tmd_mashup_embedded.jpg",
+     "MSH-NSV-08 embedded, sign-in page (Act 2)"
+    ],
+    [
+     "U07_VAL01_created.jpg",
+     "VAL-NSV-01 (Act 3)"
+    ],
+    [
+     "U12_AP01_saved.png",
+     "AP-NSV-01 Fee deviation (Act 3)"
+    ],
+    [
+     "U26_AF02_active.png",
+     "AF-NSV-02 Paid notice (Act 4)"
+    ],
+    [
+     "U50_layout_tmd_mashup_bindings.jpg",
+     "TMD Dashboard bindings (Act 5)"
+    ],
+    [
+     "U27_AF04_active.png",
+     "AF-NSV-04 Move-in due (Act 6)"
+    ],
+    [
+     "U45_ZNSV_v2_step20_conditions.jpg",
+     "Step 20 gate (Act 6)"
+    ],
+    [
+     "U52_runtime_case_136_layout.jpg",
+     "Known layout issue (prep)"
+    ],
+    [
+     "U08_VAL02_created.jpg",
+     "VAL-NSV-02 (backup, Act 6)"
+    ],
+    [
+     "U17_approvals_list.png",
+     "Approvals AP-NSV-01 to 05 (backup)"
+    ],
+    [
+     "U49_layout_new_service_section.jpg",
+     "New Service section, 15 fields (backup)"
+    ],
+    [
+     "U29_AF_list.jpg",
+     "Five New Services autoflows active (backup)"
+    ],
+    [
+     "U37_ZNSV_active.jpg",
+     "ZNSV version 1 at first activation, 5 phases / 20 steps (backup; version 2 is live now, see U46)"
+    ],
+    [
+     "U46_ZNSV_v2_active.jpg",
+     "ZNSV version 2 activated (backup)"
+    ],
+    [
+     "U44_ZNSV_v2_step2_helptext.jpg",
+     "Step 2 TMD help text in the case flow (backup, Act 2)"
+    ],
+    [
+     "U30_MSH01_saved.jpg",
+     "MSH-NSV-01 Create contract account (Act 3 row 7, if not placed)"
+    ],
+    [
+     "U09_VAL03_blocks.jpg",
+     "VAL-NSV-03 rule (backup, Act 1)"
+    ],
+    [
+     "U10_VAL03_created.jpg",
+     "VAL-NSV-03 saved and active (backup, Act 1)"
+    ]
+   ],
+   "widths": [
+    2.9,
+    3.6
+   ]
+  }
+ ]
+}
