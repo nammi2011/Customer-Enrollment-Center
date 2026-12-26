@@ -1,10 +1,10 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.3.docx",
+ "file": "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
  "title": "New Services - End-to-End Solution Design",
  "subtitle": "SAP Service Cloud Version 2 and SAP S/4HANA Utilities - New Services and Development Requests (BPD-10)",
  "header": "NNWW  |  SCv2 New Services End-to-End Solution Design",
- "version": "1.3",
+ "version": "1.4",
  "date": "26 December 2026",
  "status": "Draft for review",
  "intro": [
@@ -32,6 +32,11 @@
    "1.3",
    "26 December 2026",
    "E-mail intake and AI enrichment: new subsection 5.14 (how an inbound e-mail becomes a ZNSV case, case type determination options, AI case categorization and business information extraction, ZNSV extraction field map, guardrails and phasing) with the e-mail channel test of 24 December 2026 (case 278, configuration record v1.2 section 14); OD-NSV-04 answered; key decision 17; CFG-NSV-12; open decisions OD-NSV-45 to -47; 5.1, traceability and Appendix D updated."
+  ],
+  [
+   "1.4",
+   "26 December 2026",
+   "Review of 5.14 applied (14 findings): 5.1 Business Information Extraction feature switched on in a new ZNSV version for phase 2; extraction never fills the Contract account field; stale default-category text removed in 4.2 T01, 4.3.3, 5.1 and 5.2; NNWW Default Party to agree; 5.14 routing and test-count wording corrected; 5.13 build row 12 with channel lessons; Appendix C SS-NSV-15 linked to the test; OD-NSV-04 refined; report RPT-NSV-20; Request purpose in the field map; neutral test-tenant wording in 5.10."
   ]
  ],
  "sections": [
@@ -1191,8 +1196,8 @@
        "Requestor",
        "E-mail; phone; MiPortal (G15)",
        "Submits the request to the New Services mailbox, by phone (agent creates the case) or through MiPortal.",
-       "Integration: e-mail channel creates ZNSV (case type and default account per channel, SG p.87-88). Default category per channel [confirm in tenant, OD-NSV-04]; otherwise the technician sets MF_NSV_NSI at triage. G15 [confirm].",
-       "ZNSV case, status 01, stage Received; form attached",
+       "Integration: e-mail channel creates ZNSV (case type and default account per channel, SG p.87-88). The channel has no default category (OD-NSV-04 answered, 5.14); the technician sets MF_NSV_NSI at step 1 (T02). G15 [confirm].",
+       "ZNSV case, status 01 (stage RCV set by the technician); e-mail on the timeline; form attached",
        "SOP p.6; BPD-10 10"
       ],
       [
@@ -1842,7 +1847,7 @@
     },
     {
      "t": "p",
-     "text": "**Trigger.** Demolition application to the demolition mailbox (SOP p.70). The demolition e-mail channel creates a ZNSV case (SG p.87). Category MF_NSV_DEMO is set by the channel if the tenant offers it [confirm, OD-NSV-04], else at triage."
+     "text": "**Trigger.** Demolition application to the demolition mailbox (SOP p.70). The demolition e-mail channel creates a ZNSV case (SG p.87). The channel has no default category (OD-NSV-04 answered, 5.14). The technician sets MF_NSV_DEMO at step 1."
     },
     {
      "t": "table",
@@ -1860,7 +1865,7 @@
        "System",
        "SCv2",
        "Demolition mailbox creates the case MF_NSV_DEMO; application attached.",
-       "E-mail channel (SG p.87); category [confirm]; T21.",
+       "E-mail channel (SG p.87, 5.14); technician sets MF_NSV_DEMO at step 1; T21.",
        "BPD-10 10.2.4"
       ],
       [
@@ -2854,7 +2859,7 @@
        "Business Information Extraction",
        "Off",
        "BS 5.12 B",
-       "Until an e-mail extraction scenario exists."
+       "Off at go-live. Switch on in a new ZNSV version for phase 2 (5.14, CFG-NSV-12, OD-NSV-46)."
       ],
       [
        "Complaint Item",
@@ -2878,7 +2883,7 @@
        "Mandatory at create",
        "Subject, Type, Account (standard)",
        "SG p.135",
-       "E-mail channel sets the type; unknown senders get the channel default account (SG p.87) [confirm which default account]. AF-NSV-01 sends the acknowledgement only when the account is not the channel default account [propose]; otherwise the technician sends it by hand at T02."
+       "E-mail channel sets the type; unknown senders get the channel Default Party (SG p.87; tested 24 Dec 2026, 5.14); which NNWW account is the Default Party [confirm]. AF-NSV-01 sends the acknowledgement only when the account is not the channel default account [propose]; otherwise the technician sends it by hand at T02."
       ],
       [
        "Phases",
@@ -2890,7 +2895,7 @@
        "Inbound e-mail channels",
        "New Services mailbox and demolition mailbox, object Case, case type ZNSV",
        "SG p.87-88",
-       "Limit 20 channels per tenant (SG p.87). SG names case type and default account only; a default category per channel (MF_NSV_NSI, MF_NSV_DEMO) is [confirm in tenant]. If not offered, the technician sets the category at triage. Tested 24 Dec 2026 in a demo tenant: the channel offers Case Type and Default Party, no default category (5.14, OD-NSV-04 answered)."
+       "Limit 20 channels per tenant (SG p.87). Tested 24 Dec 2026 in a demo tenant: the channel offers Case Type and Default Party, no default category (OD-NSV-04 answered). The technician sets the MF_NSV category at step 1 (5.14). Activate each channel with the one-time code; a channel in status Pending creates no case."
       ]
      ],
      "widths": [
@@ -2978,7 +2983,7 @@
        "Demolition",
        "D",
        "Built (active, tenant build 23 Dec 2026)",
-       "Default of the demolition mailbox [confirm]."
+       "Set by the technician at step 1 on demolition mailbox cases (no channel default category, OD-NSV-04); later by AI case categorization (5.14)."
       ],
       [
        "2",
@@ -4671,7 +4676,7 @@
     },
     {
      "t": "p",
-     "text": "Tenant note (CR-NSV-TMD, 24 Dec 2026): MSH-NSV-08 is created in the Utility Client test tenant with ZNSV version 2. It uses placeholder host my300047 and placeholder transaction ZTMD_TBC, so it cannot open the real TMD Dashboard yet. Swap the host and the code at build."
+     "text": "Tenant note (CR-NSV-TMD, 24 Dec 2026): MSH-NSV-08 is created in a test tenant with ZNSV version 2. It uses a placeholder host and placeholder transaction ZTMD_TBC, so it cannot open the real TMD Dashboard yet. Swap the host and the code at build."
     },
     {
      "t": "shot",
@@ -4840,7 +4845,7 @@
      "items": [
       "**Steps stay To-Do steps.** In SCv2 a To-Do step cannot carry a mashup. Steps 2, 4, 9, 13, 14, 18 and 20 stay To-Do steps. Each step's help text names 'Open mashup MSH-NSV-08 TMD Dashboard' and the action. The mashup is reachable from the case (mashup tab or side pane) [confirm in tenant]. A Mashup step is used only where the step exists to launch the transaction. No new step numbers.",
       "**Case resolution control** [propose]. Case fields Premise (XF-NSV-05) and Installation (XF-NSV-06) are built (they were deferred in the first tenant build). Step 9 help text: record both from the Create New Service result. Step 20 precondition: stage = Moved in / Certified / Completed AND Premise not empty AND Installation not empty. The case cannot complete without technical master data.",
-      "**ZNSV version 2.** Case type ZNSV version 2 carries the help-text and precondition changes. It is built in the Utility Client test tenant on 24 Dec 2026, where MSH-NSV-08 is created with the placeholder.",
+      "**ZNSV version 2.** Case type ZNSV version 2 carries the help-text and precondition changes. It is built in the a test tenant on 24 Dec 2026, where MSH-NSV-08 is created with the placeholder.",
       "**No CRM Dashboards menu.** The TMD Dashboard is no longer opened from CRM > Dashboards. It is opened from the case."
      ]
     },
@@ -5244,7 +5249,7 @@
       [
        "12",
        "After activation",
-       "SL-NSV and SL rule row; routing to team row; e-mail channels for both mailboxes; saved searches",
+       "SL-NSV and SL rule row; routing to team row; e-mail channels for both mailboxes: Case Type ZNSV and Default Party (set after the first save), activate with the one-time code, mailbox forwarding to the tenant address (5.14); saved searches",
        "Rules need an active case type in the value help (BS 1)."
       ],
       [
@@ -5329,13 +5334,13 @@
        "6",
        "Customer",
        "The sender address is matched with existing contacts and accounts. Unknown senders get the channel Default Party. Auto-create Individual Customer can create a new customer.",
-       "Unknown sender tested: Default Party set, Auto-create off. Known-sender match not tested."
+       "Unknown sender tested: Default Party set, Auto-create off. Known-sender match not tested. NNWW Default Party to agree, for example an account 'New Services - unknown sender' [confirm]; AF-NSV-01 uses it."
       ],
       [
        "7",
        "Owner and flow",
-       "Routing rules set the processor and team. The case opens on Intake step 1 'Capture request details' and the e-mail is kept on the timeline.",
-       "Tested: flow and timeline correct. The tenant's existing routing assigned a demo team, not New Services (5.8 routing row is needed)."
+       "Routing (5.8) sets the processor and team [confirm in the NNWW tenant]. The case opens on Intake step 1 'Capture request details' and the e-mail is kept on the timeline.",
+       "Tested: flow and timeline correct. Processor and team came from the tenant's existing demo assignment, not the New Services team (TC-14.7); the 5.8 routing row is needed."
       ]
      ],
      "widths": [
@@ -5419,7 +5424,7 @@
        "Business information extraction",
        "Generative AI",
        "Reads the e-mail text during e-mail-to-case creation and fills standard or custom header fields, for example contract account external ID, product or serial ID, or category levels 1-4.",
-       "Pre-fills step 1 'Capture request details': address or lot, meter size, request purpose, contract account. The technician checks the values instead of typing them.",
+       "Pre-fills step 1 'Capture request details': address or lot, meter size and request purpose. The technician checks the values instead of typing them.",
        "AI entitlement [confirm, OD-NSV-45]; field mapping agreed (OD-NSV-46); support for extension fields in the tenant release [confirm]."
       ]
      ],
@@ -5465,14 +5470,14 @@
       [
        "Type of request",
        "Request purpose and category",
-       "New domestic service -> MF_NSV_NSI",
+       "New domestic service -> category MF_NSV_NSI; purpose [confirm value]",
        "Category from extraction or from case categorization, not both [confirm, OD-NSV-46]."
       ],
       [
        "Contract account or customer number, if given",
-       "Contract account",
+       "Case description (note for the technician) [confirm target]",
        "999000110",
-       "Never overwrite a value already on the case."
+       "Never fill the Contract account field: it holds the miscellaneous contract account created at step 8 and unlocks step 9."
       ],
       [
        "Builder company and contact",
@@ -5499,7 +5504,7 @@
       "AI never changes master data (business partner, contract account, premise) and never sends anything to the builder.",
       "Fee amounts, approval reason and stage are never filled by AI.",
       "If the AI fills nothing or the wrong category, the case still opens as ZNSV on step 1; the technician corrects it. VAL-NSV-03 warns when the category is not MF_NSV.",
-      "Measure accuracy in hypercare: share of e-mail cases where the technician changed the category or an extracted field (RPT-NSV report [propose])."
+      "Measure accuracy in hypercare: share of e-mail cases where the technician changed the category or an extracted field (a new report RPT-NSV-20 'E-mail intake AI accuracy' in the Reports and Dashboards document [propose])."
      ]
     },
     {
@@ -5521,7 +5526,7 @@
       ],
       [
        "Phase 2",
-       "Business information extraction for the ZNSV fields of the map above.",
+       "Switch on the ZNSV feature 'Business Information Extraction' (5.1) in a new case type version. Business information extraction for the ZNSV fields of the map above.",
        "OD-NSV-45 and OD-NSV-46 closed; test with 20 fictitious builder e-mails [propose]."
       ],
       [
@@ -5538,7 +5543,7 @@
     },
     {
      "t": "p",
-     "text": "Tests: the channel tests TC-14.1 to TC-14.7 are in the Configuration and Test Record v1.2, section 14 (five passed; category empty and assignment to a demo team are the two findings this subsection answers). Still to test in the NNWW tenant: forwarding from the real mailbox, a reply to a case e-mail, a known sender, the routing rule to the New Services team and, in phase 2-3, the AI features with fictitious builder e-mails."
+     "text": "Tests: the channel tests TC-14.1 to TC-14.7 are in the Configuration and Test Record v1.2, section 14 (five passed; TC-14.6 category empty is noted for information and TC-14.7 assignment to a demo team is a finding; this subsection answers both). Still to test in the NNWW tenant: forwarding from the real mailbox, a reply to a case e-mail, a known sender, the routing rule to the New Services team and, in phase 2-3, the AI features with fictitious builder e-mails."
     }
    ]
   },
@@ -7518,9 +7523,9 @@
       ],
       [
        "OD-NSV-04",
-       "Answered (test of 24 Dec 2026): the e-mail channel sets Case Type and Default Party only, no default category. The technician sets the category at step 1, or AI case categorization fills it (5.14, OD-NSV-47).",
+       "Answered (test of 24 Dec 2026): the e-mail channel sets Case Type and Default Party only, no default category. The technician sets the category at step 1, or AI case categorization fills it (5.14; OD-NSV-45 to -47) [confirm in the NNWW tenant release].",
        "SCv2 lead (tenant check)",
-       "5.1, T01",
+       "5.1, 5.2, 5.14, T01, 4.3.3",
        "SG p.87-88"
       ],
       [
@@ -8707,9 +8712,9 @@
        "Inbound e-mail channel for the New Services mailbox (case type ZNSV)",
        "User Menu > System Settings > All Settings > Emails > Channels (SG2026 p.754)",
        "R-NSV-11",
-       "SD 5.1; Cutover Plan",
+       "SD 5.1, 5.14; Cutover Plan",
        "Build step 12",
-       "Not yet"
+       "Demo tenant: Configuration and Test Record v1.2 s.14 (E01-E04); NNWW tenant: not yet"
       ],
       [
        "SS-NSV-16",
@@ -10248,7 +10253,7 @@
     },
     {
      "t": "p",
-     "text": "The pack documents proposed these IDs after version 1.0 of this design. Each number is used with one meaning only in the whole pack. The design owner moves the open decisions to section 10 and the screenshots to Appendix C when they are agreed [confirm]. SS-NSV-85 and up, OD-NSV-48 and up (OD-NSV-44 to -47 are used in section 10), CFG-NSV-13 and up, TS-NSV-43 and up are the next free numbers."
+     "text": "The pack documents proposed these IDs after version 1.0 of this design. Each number is used with one meaning only in the whole pack. The design owner moves the open decisions to section 10 and the screenshots to Appendix C when they are agreed [confirm]. SS-NSV-85 and up, OD-NSV-48 and up (OD-NSV-44 to -47 are used in section 10), CFG-NSV-13 and up, RPT-NSV-21 and up (RPT-NSV-20 is proposed in 5.14), TS-NSV-43 and up are the next free numbers."
     },
     {
      "t": "table",
