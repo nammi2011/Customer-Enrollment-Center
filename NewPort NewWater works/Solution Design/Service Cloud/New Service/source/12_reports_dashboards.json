@@ -1,11 +1,11 @@
 {
  "kind": "docx",
- "file": "NNWW_SCv2_New_Services_Reports_and_Dashboards_v1.1.docx",
+ "file": "NNWW_SCv2_New_Services_Reports_and_Dashboards_v1.2.docx",
  "title": "SCv2 New Services - Reports and Dashboards",
- "subtitle": "Specifications of RPT-NSV-01 to RPT-NSV-19 and the end-to-end KPI dashboard",
+ "subtitle": "Specifications of RPT-NSV-01 to RPT-NSV-20 and the end-to-end KPI dashboard",
  "header": "NNWW  |  SCv2 New Services Reports and Dashboards",
- "version": "1.1",
- "date": "24 December 2026",
+ "version": "1.2",
+ "date": "26 December 2026",
  "status": "Draft for review",
  "intro": [
   "Document DOC-NSV-17 of the New Services delivery pack. Audience: New Services Supervisor (R-NSV-05), Accounting (R-NSV-04), Billing back office (R-NSV-09), Integration support (R-NSV-12) and the SCv2 and S/4 build teams.",
@@ -21,6 +21,11 @@
    "1.1",
    "24 December 2026",
    "CR-NSV-TMD: optional columns Premise (XF-NSV-05) and Installation (XF-NSV-06) on the New Services case list RPT-NSV-01, so the team sees cases that step 20 of ZNSV version 2 will block. Mockup, Appendix A and open point 13 updated."
+  ],
+  [
+   "1.2",
+   "26 December 2026",
+   "New report RPT-NSV-20 E-mail intake AI accuracy (section 5.10), proposed in the End-to-End Solution Design v1.4, 5.14: share of e-mail ZNSV cases where the technician changed the AI category or an extracted field, empty-category baseline and the Contract account guardrail. Calculation rules CR-22 to CR-24, gap G-09, open points 14 to 16, catalogue, audience, refresh, build step 8, KPI matrix and Appendix A updated."
   ]
  ],
  "sections": [
@@ -30,7 +35,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "This document specifies the reports and dashboards of the New Services process at Newport News Waterworks (NNWW). It gives one specification for each report RPT-NSV-01 to RPT-NSV-19 of the master design, Appendix D.3. Each specification states the purpose, the audience role, the source system and tool, filters, dimensions and measures, calculation rules, refresh, the KPI of design 4.4 it supports, and a mockup layout."
+     "text": "This document specifies the reports and dashboards of the New Services process at Newport News Waterworks (NNWW). It gives one specification for each report RPT-NSV-01 to RPT-NSV-19 of the master design, Appendix D.3, and for RPT-NSV-20, proposed in design v1.4, 5.14. Each specification states the purpose, the audience role, the source system and tool, filters, dimensions and measures, calculation rules, refresh, the KPI of design 4.4 it supports, and a mockup layout."
     },
     {
      "t": "p",
@@ -106,7 +111,7 @@
      "rows": [
       [
        "R-NSV-05 New Services Supervisor / Approver",
-       "Owner of the T30 controls and the KPI dashboard: RPT-NSV-01 to -09, -11, -17, -18; reads -15, -16"
+       "Owner of the T30 controls and the KPI dashboard: RPT-NSV-01 to -09, -11, -17, -18, -20; reads -15, -16"
       ],
       [
        "R-NSV-01 New Services Administrative Technician",
@@ -130,7 +135,7 @@
       ],
       [
        "R-NSV-11 SCv2 administrator",
-       "Builds the reports (10.3); Rule Logs for RPT-NSV-06, -19"
+       "Builds the reports (10.3); Rule Logs for RPT-NSV-06, -19; RPT-NSV-20 (AI set-up and tuning, design 5.14)"
       ],
       [
        "Steering group (programme)",
@@ -150,6 +155,7 @@
      "t": "bullets",
      "items": [
       "DOC-NSV-01 End-to-End Solution Design v1.0: KPIs (4.4), alerts and work lists (5.7), saved searches (5.8), extension fields (5.9), S/4 objects (6), Appendix D.3.",
+      "DOC-NSV-01 End-to-End Solution Design v1.4, 5.14: e-mail intake and AI enrichment (case categorization, business information extraction), the source of RPT-NSV-20.",
       "DOC-NSV-20 Data Model and Field Mapping workbook: sheet 'Report field mapping' (same RPT IDs).",
       "DOC-NSV-10 User Manual Supervisor / Approver: how the supervisor uses the work lists and the KPIs.",
       "DOC-NSV-03 Test Scripts: scripts that check the reports (for example TS-NSV-01, -08, -10, -16, -19).",
@@ -294,7 +300,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "All 19 reports and dashboards of design Appendix D.3. Names, systems, KPIs and audiences are the design's; tool details and refresh are specified here. K-labels are the KPIs of design 4.4 (section 4.1)."
+     "text": "All 19 reports and dashboards of design Appendix D.3, plus RPT-NSV-20 of design 5.14 [propose]. Names, systems, KPIs and audiences are the design's; tool details and refresh are specified here. K-labels are the KPIs of design 4.4 (section 4.1)."
     },
     {
      "t": "table",
@@ -498,6 +504,16 @@
        "R-NSV-12",
        "Live",
        "Daily"
+      ],
+      [
+       "RPT-NSV-20",
+       "E-mail intake AI accuracy",
+       "Control list and monthly view",
+       "SCv2 saved search 'NSV - e-mail cases' [propose] with the case change log; monthly workbook (option B) or SAC story",
+       "- (design 5.14)",
+       "R-NSV-05, R-NSV-11",
+       "Weekly in pilot",
+       "Monthly"
       ]
      ],
      "widths": [
@@ -808,6 +824,24 @@
        "Interim payment e-mail count",
        "Number of outbound case e-mails with subject starting 'NSV - Payment confirmation to Accounting' in the period [confirm search by subject].",
        "RPT-NSV-16, -17"
+      ],
+      [
+       "CR-22",
+       "E-mail case",
+       "ZNSV case whose origin is an inbound e-mail channel (New Services or demolition mailbox) [confirm origin field, G-09].",
+       "RPT-NSV-20"
+      ],
+      [
+       "CR-23",
+       "AI value changed",
+       "A field filled at creation (category, or a field of the design 5.14 extraction map) whose value a user changed before step 1 'Capture request details' was set to done. Correct = not changed. Rate = correct / filled. A value filled by a user, not by AI, is not counted [confirm how the change log shows the AI or system user, G-09]. Fields that extraction left empty are not counted; they show only in the empty-category baseline (category) or by sample (G-09).",
+       "RPT-NSV-20"
+      ],
+      [
+       "CR-24",
+       "Contract account guardrail",
+       "Number of e-mail cases where the Contract account field was filled at creation. Target 0: extraction must never fill it (design 5.14).",
+       "RPT-NSV-20"
       ]
      ],
      "widths": [
@@ -869,12 +903,12 @@
    ]
   },
   {
-   "h": "5. Report specifications - SCv2 (RPT-NSV-01 to -09)",
+   "h": "5. Report specifications - SCv2 (RPT-NSV-01 to -09, -20)",
    "level": 1,
    "blocks": [
     {
      "t": "p",
-     "text": "SCv2 reports RPT-NSV-01 to RPT-NSV-09. Saved searches are built after the case type is active (design 5.13 row 12; CFG-NSV-08). Saved search names follow design 5.8; names not in 5.8 are [propose]."
+     "text": "SCv2 reports RPT-NSV-01 to RPT-NSV-09 and RPT-NSV-20 (5.10). Saved searches are built after the case type is active (design 5.13 row 12; CFG-NSV-08). Saved search names follow design 5.8; names not in 5.8 are [propose]."
     },
     {
      "t": "h2",
@@ -2131,6 +2165,188 @@
       0.5,
       0.8,
       1.05
+     ],
+     "size": 7.5
+    }
+   ]
+  },
+  {
+   "h": "5.10 RPT-NSV-20 E-mail intake AI accuracy",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "headers": [
+      "Item",
+      "Specification"
+     ],
+     "rows": [
+      [
+       "Purpose",
+       "Show how often the AI enrichment of design 5.14 is right on e-mail ZNSV cases: case categorization (category) and business information extraction (step 1 fields). Before AI is switched on (go-live phase) it shows the baseline: e-mail cases that reach step 1 with an empty category. It gives the facts for the phase 2 and phase 3 decisions and for tuning."
+      ],
+      [
+       "Audience",
+       "R-NSV-05 New Services Supervisor (decides on the phases); R-NSV-11 SCv2 administrator (AI set-up and tuning)."
+      ],
+      [
+       "Source and tool",
+       "SCv2 saved search 'NSV - e-mail cases' [propose name]: case type ZNSV, origin e-mail (CR-22). Changed values from the case change log (Changes tab: field, old value, new value, changed by, changed on [confirm in tenant, G-09]). Monthly: export to the workbook of 10.3 step 6 (option B) or a SAC story if OD-NSV-28 allows extension data sources. Whether the change log can be exported in bulk is [confirm in tenant, G-09]."
+      ],
+      [
+       "Filters",
+       "Case type = ZNSV; origin = e-mail (CR-22); created in the period; channel (New Services or demolition mailbox)."
+      ],
+      [
+       "Dimensions",
+       "Month; channel; category level 2 (MF_NSV_*); field of the extraction map (service address (case address or description [confirm target]), Lot / subdivision, Meter size requested, Request purpose; design 5.14 map); processor."
+      ],
+      [
+       "Measures",
+       "E-mail cases; with category at creation; category changed by a user (CR-23); category correct (%); empty category at step 1 (baseline); per extraction field: filled at creation, changed (CR-23), correct (%); Contract account filled at creation (CR-24, must be 0)."
+      ],
+      [
+       "Calculation rules",
+       "CR-22, CR-23, CR-24 (4.2)."
+      ],
+      [
+       "Refresh",
+       "Monthly from go-live (baseline: empty category at step 1, Contract account check); weekly during the phase 2 and phase 3 pilots; monthly after that."
+      ],
+      [
+       "KPI (4.4)",
+       "No KPI of design 4.4. Pilot targets [propose]: category correct at least 90 %, each extracted field correct at least 85 %, Contract account filled by AI = 0. Supports K2 Case created from e-mail."
+      ],
+      [
+       "Related IDs",
+       "Design 5.14; CFG-NSV-12; OD-NSV-45, -46, -47; VAL-NSV-03; Configuration and Test Record v1.2, TC-14.6 (category empty) and TC-14.7 (assignment)."
+      ],
+      [
+       "Field mapping",
+       "Data Model and Field Mapping workbook (DOC-NSV-20), sheet 'Report field mapping', rows RPT-NSV-20 [to add in the next version of DOC-NSV-20]."
+      ]
+     ],
+     "widths": [
+      1.45,
+      5.55
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "RPT-NSV-20 mockup layout"
+    },
+    {
+     "t": "p",
+     "text": "Monthly view. Columns in display order. Example rows use fictitious test data only. The phase 2 row assumes the category comes from case categorization in phase 3, not from extraction (OD-NSV-46 open)."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Month",
+      "Channel",
+      "E-mail cases",
+      "Category at creation",
+      "Category correct",
+      "Empty category at step 1",
+      "Fields filled",
+      "Fields correct",
+      "Contract account by AI"
+     ],
+     "rows": [
+      [
+       "2027-03 (go-live)",
+       "New Services",
+       "40",
+       "0",
+       "-",
+       "40",
+       "0",
+       "-",
+       "0"
+      ],
+      [
+       "2027-06 (phase 2)",
+       "New Services",
+       "45",
+       "0",
+       "-",
+       "45",
+       "120",
+       "88 %",
+       "0"
+      ],
+      [
+       "2027-10 (phase 3)",
+       "New Services",
+       "50",
+       "48",
+       "92 %",
+       "2",
+       "135",
+       "90 %",
+       "0"
+      ]
+     ],
+     "widths": [
+      1.0,
+      0.9,
+      0.65,
+      0.75,
+      0.7,
+      0.8,
+      0.65,
+      0.7,
+      0.85
+     ],
+     "size": 7.5
+    },
+    {
+     "t": "p",
+     "text": "Detail view (drill-down from a month). Example rows are fictitious."
+    },
+    {
+     "t": "table",
+     "headers": [
+      "Case",
+      "Field",
+      "Value at creation",
+      "Value at step 1 done",
+      "Changed by",
+      "Correct"
+     ],
+     "rows": [
+      [
+       "9990301",
+       "Category",
+       "MF_NSV_NSI",
+       "MF_NSV_NSI",
+       "-",
+       "Yes"
+      ],
+      [
+       "9990302",
+       "Meter size requested",
+       "5/8 inch",
+       "1 inch",
+       "R-NSV-01 test user",
+       "No"
+      ],
+      [
+       "9990302",
+       "Lot / subdivision",
+       "Lot 12 TEST Subdivision",
+       "Lot 12 TEST Subdivision",
+       "-",
+       "Yes"
+      ]
+     ],
+     "widths": [
+      0.75,
+      1.4,
+      1.4,
+      1.4,
+      1.2,
+      0.6
      ],
      "size": 7.5
     }
@@ -3765,7 +3981,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "P = primary source of the KPI value; S = supporting view or the dashboard. Every KPI of design 4.4 has one primary report. RPT-NSV-02, -07 and -14 support capacity and workload and have no 4.4 KPI."
+     "text": "P = primary source of the KPI value; S = supporting view or the dashboard. Every KPI of design 4.4 has one primary report. RPT-NSV-02, -07 and -14 support capacity and workload and have no 4.4 KPI. RPT-NSV-20 checks AI enrichment of e-mail cases (design 5.14) and supports K2."
     },
     {
      "t": "table",
@@ -3786,7 +4002,8 @@
       "16",
       "17",
       "18",
-      "19"
+      "19",
+      "20"
      ],
      "rows": [
       [
@@ -3805,6 +4022,7 @@
        "",
        "",
        "S",
+       "",
        "",
        ""
       ],
@@ -3825,7 +4043,8 @@
        "",
        "S",
        "",
-       ""
+       "",
+       "S"
       ],
       [
        "K3 Initial review (triage done)",
@@ -3843,6 +4062,7 @@
        "",
        "",
        "S",
+       "",
        "",
        ""
       ],
@@ -3863,6 +4083,7 @@
        "",
        "S",
        "",
+       "",
        ""
       ],
       [
@@ -3881,6 +4102,7 @@
        "",
        "",
        "S",
+       "",
        "",
        ""
       ],
@@ -3901,6 +4123,7 @@
        "",
        "S",
        "",
+       "",
        ""
       ],
       [
@@ -3919,6 +4142,7 @@
        "",
        "",
        "S",
+       "",
        "",
        ""
       ],
@@ -3939,7 +4163,8 @@
        "",
        "S",
        "",
-       "P"
+       "P",
+       ""
       ],
       [
        "K9 Closure on the case",
@@ -3958,7 +4183,8 @@
        "",
        "S",
        "S",
-       "P"
+       "P",
+       ""
       ],
       [
        "K10 Closed NSI orders moved in",
@@ -3977,6 +4203,7 @@
        "",
        "S",
        "P",
+       "",
        ""
       ],
       [
@@ -3995,6 +4222,7 @@
        "S",
        "",
        "S",
+       "",
        "",
        ""
       ],
@@ -4015,6 +4243,7 @@
        "",
        "S",
        "",
+       "",
        ""
       ],
       [
@@ -4033,6 +4262,7 @@
        "",
        "P",
        "S",
+       "",
        "",
        ""
       ],
@@ -4053,27 +4283,29 @@
        "",
        "S",
        "",
+       "",
        ""
       ]
      ],
      "widths": [
-      2.3,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45,
-      0.45
+      2.0,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43,
+      0.43
      ],
      "landscape": true,
      "size": 7
@@ -4107,14 +4339,14 @@
       ],
       [
        "Weekly (T30)",
-       "RPT-NSV-02, -04, -06, -07, -08, -09, -10, -13, -14, -18",
+       "RPT-NSV-02, -04, -06, -07, -08, -09, -10, -13, -14, -18, -20 (pilot)",
        "Monday; T30 meeting [propose day]",
        "R-NSV-05 with R-NSV-01, R-NSV-04",
        "Weekly control log; actions on cases"
       ],
       [
        "Monthly",
-       "RPT-NSV-16, -17 (snapshot)",
+       "RPT-NSV-16, -17 (snapshot), -20",
        "3rd business day [propose]",
        "R-NSV-05",
        "Steering pack (PDF of the dashboard)"
@@ -4257,9 +4489,16 @@
       [
        "7",
        "Test",
-       "Check each report with the test cases of the test scripts (for example TS-NSV-01, -08, -10, -16, -19) and fictitious data",
+       "Check each report with the test cases of the test scripts (for example TS-NSV-01, -08, -10, -16, -19) and fictitious data; RPT-NSV-20 with 20 fictitious builder e-mails before phase 2 (step 8) [propose]",
        "Steps 1-6",
        "-"
+      ],
+      [
+       "8",
+       "E-mail intake AI accuracy",
+       "Saved search 'NSV - e-mail cases' (CR-22); export of the case change log (weekly during the pilots, monthly after) for RPT-NSV-20 to the workbook of step 6 [propose]",
+       "Steps 1 and 6; e-mail channels active (design 5.13 row 12); before phase 2 of design 5.14",
+       "CFG-NSV-11 [propose]; uses CFG-NSV-12 (phase 2-3, design 5.14)"
       ]
      ],
      "widths": [
@@ -4336,6 +4575,12 @@
        "S/4 release date and Cityworks close time in the lists.",
        "CR-11, CR-12, CR-13",
        "Confirm the IW38 status date field and the D5 payload field [confirm]."
+      ],
+      [
+       "G-09",
+       "The case origin (e-mail channel) and the user or system that filled a value at creation are not confirmed as report fields; bulk export of the case change log is not confirmed.",
+       "CR-22, CR-23; RPT-NSV-20",
+       "Check in the tenant which field holds the origin channel and how AI or system changes show in the change log; else sample 20 e-mail cases a month by hand [confirm]."
       ]
      ],
      "widths": [
@@ -4396,6 +4641,11 @@
        "Saved searches",
        "'NSV - open by stage', 'NSV - open by jurisdiction', 'NSV - released without paid', 'NSV - deviation no approval'",
        "[propose] names, in addition to design 5.8"
+      ],
+      [
+       "RPT-NSV-20",
+       "E-mail intake AI accuracy (5.10); CR-22 to CR-24; G-09; saved search 'NSV - e-mail cases'",
+       "[propose]; proposed in design v1.4, 5.14 and named in the design's next-free note (RPT-NSV-21 and up); not yet in design Appendix D.3"
       ]
      ],
      "widths": [
@@ -4494,6 +4744,24 @@
        "Saved search filter 'is empty' on the text fields Premise and Installation for the RPT-NSV-01 optional view (CR-NSV-TMD) [confirm in tenant]",
        "SCv2 lead",
        "RPT-NSV-01"
+      ],
+      [
+       "14",
+       "Field that holds the case origin (e-mail channel) and how AI-filled values show in the change log (G-09) [confirm in tenant]",
+       "SCv2 lead",
+       "RPT-NSV-20"
+      ],
+      [
+       "15",
+       "Pilot targets for AI accuracy (category 90 %, fields 85 %) [propose]; agree with the New Services Supervisor",
+       "New Services Supervisor",
+       "RPT-NSV-20"
+      ],
+      [
+       "16",
+       "Add RPT-NSV-20 rows to DOC-NSV-20, sheet 'Report field mapping'",
+       "SCv2 lead",
+       "RPT-NSV-20"
       ]
      ],
      "widths": [
@@ -4524,12 +4792,12 @@
       [
        "Case ID, Created On, Changed On, Status, Category, Priority, Processor, Team",
        "SCv2 case (standard)",
-       "01-09, 16-18"
+       "01-09, 16-18, 20"
       ],
       [
        "Origin / source channel [confirm field]",
        "SCv2 case (standard)",
-       "01, 03, 17"
+       "01, 03, 17, 20"
       ],
       [
        "Initial Review Due On, Initial Response Due On",
@@ -4544,7 +4812,7 @@
       [
        "Request purpose, Jurisdiction",
        "SCv2 case extension (code lists)",
-       "01, 02, 04, 17"
+       "01, 02, 04, 17 (purpose: 20)"
       ],
       [
        "Fee sheet date, Payment due, Fee reminder date, Fee valid until",
@@ -4564,7 +4832,7 @@
       [
        "Contract account, FI-CA fee document",
        "SCv2 case extension (texts)",
-       "04, 10, 17"
+       "04, 10, 17 (Contract account: 20)"
       ],
       [
        "S/4 order number, S/4 order status, Cityworks work order",
@@ -4620,6 +4888,16 @@
        "Tap equipment and connection object change documents",
        "S/4 (IE02, ES56) [confirm report]",
        "14"
+      ],
+      [
+       "Lot / subdivision, Meter size requested",
+       "SCv2 case extension (text; code list)",
+       "20"
+      ],
+      [
+       "Case change log (Changes tab): field, old value, new value, changed by, changed on",
+       "SCv2 case (standard) [confirm columns and export]",
+       "20"
       ]
      ],
      "widths": [
