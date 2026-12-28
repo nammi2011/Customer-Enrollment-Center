@@ -20,7 +20,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from nnww_docx_style import BrandedDoc
 import build_nnww_scv2_bpd_workbooks_v3 as WB
 
-VER, DATE = "2.0", "28 December 2026"
+VER, DATE = "2.1", "28 December 2026"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LD = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs")
 SRC = os.path.join(LD, "source", "workshop_pack_v3")
@@ -48,6 +48,7 @@ KEYS = [("Customer Service", r"(?i:customer service|contact cent|trainers|team l
         ("Partners", r"(?i:avertra|zoom|vendor|payment processor|HRSD)")]
 KICK = 22          # W4 Tue, kickoff: questionnaires are handed out here
 FIXES = os.path.join(LD, "source", "workshop_plan_v2", "later_fixes.json")
+QFIXES = os.path.join(LD, "source", "workshop_plan_v2", "question_fixes.json")
 IDS = re.compile(r"\s*\(?\b(?:IN-\d+|MP-D\d+|SC-D\d+|AD-D\d+|AF-NSV-\d+|AP-NSV-\d+|S4-NSV-\d+|MSH-NSV-\d+|CG-\d+|OD-NSV-\d+|XF-NSV-\d+)"
                  r"(?:\s*(?:,|/|and|to|–)\s*(?:IN-\d+|MP-D\d+|SC-D\d+|AD-D\d+|AF-NSV-\d+|AP-NSV-\d+|S4-NSV-\d+|MSH-NSV-\d+|CG-\d+|\d+))*\b\)?")
 
@@ -374,8 +375,62 @@ def main():
     content.update(new_content)
     order = {r[0]: i for i, r in enumerate(rows)}
     allq = qrows + new_q
+    # ---------- question corrections from the Business Questionnaire Pack review (source/workshop_plan_v2/question_fixes.json)
+    qf = json.load(open(QFIXES, encoding="utf-8")) if os.path.exists(QFIXES) else {"edits": []}
+    title_of = {r[0]: r[8] for r in rows}
+    qmiss = []
+    for e in qf["edits"]:
+        hit = lambda r: r[5] == e["q"] and (not e.get("ws") or r[1] == e["ws"])
+        if e.get("add"):
+            for i, dep in enumerate(e["departments"]):
+                allq.append([dep, e["ws"], title_of.get(e["ws"], ""), None, None, e["q"], e["text"], "Lead" if i == 0 else "Contribute", "", "", "", "Open"])
+            continue
+        m = [r for r in allq if hit(r)]
+        if not m:
+            qmiss.append(f"{e.get('ws') or ''} {e['q']}")
+            continue
+        if e.get("delete"):
+            allq = [r for r in allq if not hit(r)]
+            continue
+        if e.get("new_q"):
+            for r in m:
+                r[5] = e["new_q"]
+        if e.get("text"):
+            for r in m:
+                r[6] = e["text"]
+        if e.get("lead"):
+            for wid in dict.fromkeys(r[1] for r in m):
+                mw = [r for r in m if r[1] == wid]
+                for r in mw:
+                    r[7] = "Contribute"
+                ex = [r for r in mw if r[0] == e["lead"]]
+                if ex:
+                    ex[0][7] = "Lead"
+                else:
+                    allq.append([e["lead"]] + mw[0][1:7] + ["Lead", "", "", "", "Open"])
+        for dep in e.get("contribute_add", []):
+            for wid in dict.fromkeys(r[1] for r in m):
+                if not any(r[0] == dep and r[1] == wid and r[5] == m[0][5] for r in allq):
+                    allq.append([dep] + [r for r in m if r[1] == wid][0][1:7] + ["Contribute", "", "", "", "Open"])
+    if qmiss:
+        print("question fixes not matched:", qmiss)
+    # every row: send and due date from its workshop (fixes the v1.7 send formulas)
+    sched_of = {r[0]: r for r in rows}
+    for q in allq:
+        r = sched_of[q[1]]
+        o = off(int(r[2]), r[3])
+        q[2], q[3], q[4] = r[8], fdate(send_off(o)), fdate(o - 7)
     allq.sort(key=lambda r: (DEPTS.index(r[0]) if r[0] in DEPTS else 99, order.get(r[1], 9999),
                              [int(x) if x.isdigit() else x for x in re.split(r"[.]", str(r[5]))] if re.match(r"\d", str(r[5])) else [999, str(r[5])]))
+
+    qby = collections.defaultdict(list)
+    for q in sorted(allq, key=lambda r: ([int(x) if x.isdigit() else x for x in re.split(r"[.]", str(r[5]))] if re.match(r"\d", str(r[5])) else [999, str(r[5])])):
+        qby[q[1]].append(q[5])
+    for r in rows:
+        if r[1] != "S1":
+            qs_ = list(dict.fromkeys(qby.get(r[0], [])))
+            r[13] = ", ".join(qs_) or None
+            r[14] = fdate(off(int(r[2]), r[3]) - 7) if qs_ else None
 
     def clean(v):
         if not isinstance(v, str) or v.startswith("="):
@@ -384,6 +439,10 @@ def main():
         v = re.sub(r"\[to confirm with ([^\]]+)\]", r"(\1 to confirm)", v)
         v = re.sub(r"\s*\[(?:confirm|to confirm)\]", "", v)
         v = v.replace("(session 1 of [n])", "(first of several sessions)").replace("[n]", "N")
+        v = re.sub(r"\(payment processor decision MP-D05\)", "(payment processor decision, question 08.21)", v)
+        v = re.sub(r"\(processor from decision MP-D05\)", "(processor chosen in question 08.21)", v)
+        v = re.sub(r"\(decision MP-D05\)", "(question 08.21)", v)
+        v = v.replace(", decision MP-D12)", ")").replace("decision MP-D12", "the MiPortal address decision")
         return re.sub(r"\[([^\]]{3,60})\]", r"(\1)", v)
     rows = [[clean(x) for x in r] for r in rows]
     for r in rows:
@@ -407,7 +466,13 @@ def main():
               f"follow the BPD owners in the 10 BPDs (CTI, alerts, analytics and interaction history moved to BPD-09; new service to BPD-10); {n_new} "
               "workshops added (design walkthroughs for developments that had none, BPD-09 and BPD-10 refinement, UAT and training). Department "
               "'Engineering / New Service' is now 'New Services'. Sprints 1 and 6–26 keep their v1.7 IDs; added workshops take the next free ID.")
-    st["A6"] = f"{n_ws} workshops · {n_q} questions · departments: {', '.join(DEPTS)}\n{hist}\nVersion {VER}, {DATE}: {change}"
+    change21 = (f"Questions reviewed together with Business Questionnaire Pack v2.0: duplicate questions merged, technical questions for the "
+                "project team or vendors removed, open 'please provide' lines rewritten as full questions, unclear question IDs renamed (EXT, MSH, "
+                "CL, ILD, IHM, G13, RSN, IVR, SVO, D3D7, NSV, PRT), and some lead departments corrected (for example 03.40 to Water Quality, "
+                "02.31 to Metering, 02.38 and 02.39 to Billing). All send dates now follow the weekly batch rule. No workshop was added or "
+                f"moved. {n_q} questions.")
+    st["A6"] = (f"{n_ws} workshops · {n_q} questions · departments: {', '.join(DEPTS)}\n{hist}\nVersion 2.0, {DATE}: {change}"
+                f"\nVersion {VER}, {DATE}: {change21}")
 
     def refill(ws, data, ncols):
         ws.delete_rows(2, ws.max_row)
@@ -457,7 +522,7 @@ def main():
     D = BrandedDoc("Newport News Waterworks  |  Workshop Plan by Sprint  |  SAP Service Cloud V2", f"v{VER}  |  {DATE}")
     D.title("Workshop Plan by Sprint – SAP Service Cloud V2", "Every business workshop from Sprint 1 to Sprint 26: schedule, content and clubbed questionnaires",
             "Newport News Waterworks – S/4HANA Migration Project (Contract 26-2778-1108), Service Cloud V2")
-    D.table(["Version", "Description", "Date", "Author"], hist_rows + [[VER, change, DATE, "Nammiai"]], [0.6, 4.6, 1.1, 0.7], size=7.4)
+    D.table(["Version", "Description", "Date", "Author"], hist_rows + [["2.0", change, DATE, "Nammiai"], [VER, change21, DATE, "Nammiai"]], [0.6, 4.6, 1.1, 0.7], size=7.4)
     D.h("1. Purpose and Planning Rules", 1)
     D.body(f"This plan lists all {n_ws} business workshops across the programme, with the exact week, day and slot, the NNWW and integrator "
            "participants, and the full content of each workshop. The Discover workshops follow the 10 business process designs (BPD-01 to BPD-10) and the "

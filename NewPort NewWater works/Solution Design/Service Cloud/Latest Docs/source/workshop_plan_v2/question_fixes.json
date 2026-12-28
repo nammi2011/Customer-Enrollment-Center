@@ -1,0 +1,557 @@
+{
+ "edits": [
+  {
+   "q": "D1.Q2",
+   "ws": "WS-S06-01",
+   "delete": true
+  },
+  {
+   "q": "D1.Q3",
+   "ws": "WS-S06-01",
+   "text": "Which field order should each move situation create (turn-on, turn-off, read only, meter install), and is today's list of order types complete?",
+   "contribute_add": [
+    "Field Services",
+    "Metering & AMI"
+   ]
+  },
+  {
+   "q": "D1.Q4",
+   "ws": "WS-S06-01",
+   "text": "Please confirm the move decision rules agreed in 02.18 and 02.22 (WS-S02-11): order type, final-account payment method and dunning procedure per move situation."
+  },
+  {
+   "q": "D1.Q1",
+   "ws": "WS-S07-01",
+   "delete": true
+  },
+  {
+   "q": "D1.Q2",
+   "ws": "WS-S07-01",
+   "delete": true
+  },
+  {
+   "q": "D1.Q3",
+   "ws": "WS-S07-01",
+   "new_q": "D1.Q5",
+   "text": "Please confirm the deposit, advance-fee and back-dating rules that must be checked when a move is saved, as agreed in 02.5 and 02.26 (WS-S02-11) and 02.2 (WS-S02-05)."
+  },
+  {
+   "q": "initial load (data migration).Q1",
+   "ws": "WS-S11-08",
+   "new_q": "ILD.Q1",
+   "text": "Which customers are in scope for the initial load: active customers only, or also inactive customers, and if so for how many years?"
+  },
+  {
+   "q": "initial load (data migration).Q2",
+   "ws": "WS-S11-08",
+   "new_q": "ILD.Q2",
+   "text": "Who owns each cleansing rule (duplicates, addresses, locks, extra NNWW fields), and by when can corrections be made in S/4?"
+  },
+  {
+   "q": "initial load (data migration).Q1",
+   "ws": "WS-S11-01",
+   "new_q": "ILD.Q3",
+   "text": "Which customer data do you know to be wrong or incomplete today (for example duplicates, old addresses, missing e-mail addresses), and roughly how many records are affected?"
+  },
+  {
+   "q": "interaction-history migration.Q1",
+   "ws": "WS-S12-01",
+   "delete": true
+  },
+  {
+   "q": "interaction-history migration.Q2",
+   "ws": "WS-S12-01",
+   "delete": true
+  },
+  {
+   "q": "interaction-history migration.Q5",
+   "ws": "WS-S12-01",
+   "delete": true
+  },
+  {
+   "q": "interaction-history migration.Q3",
+   "ws": "WS-S12-01",
+   "new_q": "IHM.Q3",
+   "text": "Which CRM interaction and service-request types must be migrated (for example call notes, service requests, complaints), given that types not listed will not be migrated?"
+  },
+  {
+   "q": "interaction-history migration.Q4",
+   "ws": "WS-S12-01",
+   "new_q": "IHM.Q4",
+   "text": "Please confirm the proposed mapping of open CRM items at cutover to SCv2 case type, status and priority (signed by each process owner), and whether CRM priority High becomes Urgent or Normal."
+  },
+  {
+   "q": "interaction-history migration.Q6",
+   "ws": "WS-S12-01",
+   "new_q": "IHM.Q6",
+   "text": "On the customer timeline, should migrated history show the original CRM date or the date of the migration?"
+  },
+  {
+   "q": "interaction-history migration.Q1",
+   "ws": "WS-S12-04",
+   "new_q": "IHM.Q1",
+   "text": "Starting from your answer to 09.8 (WS-S02-07), which CRM interaction classes and actions are still used, and which SCv2 category should each map to?"
+  },
+  {
+   "q": "interaction-history migration.Q2",
+   "ws": "WS-S12-04",
+   "new_q": "IHM.Q2",
+   "text": "How should history older than 24 months be kept (archive, Laserfiche, not kept)?"
+  },
+  {
+   "q": "extension fields (configuration).Q1",
+   "ws": "WS-S06-04",
+   "new_q": "EXT.Q1",
+   "text": "Please confirm the list of extra NNWW fields that agents need to see on the customer, contract account and premise (starting from your answer to 01.3 in WS-S02-13), and which of them agents may change."
+  },
+  {
+   "q": "extension fields (configuration).Q2",
+   "ws": "WS-S06-04",
+   "delete": true
+  },
+  {
+   "q": "mashups (configuration).Q1",
+   "ws": "WS-S07-03",
+   "new_q": "MSH.Q1",
+   "text": "Which S/4 screens must agents open from the Customer Hub with one click (for example owner allocation, back-office exceptions, implausible reads, account balance)?"
+  },
+  {
+   "q": "mashups (configuration).Q2",
+   "ws": "WS-S07-03",
+   "delete": true
+  },
+  {
+   "q": "mashups (configuration).Q3",
+   "ws": "WS-S07-03",
+   "new_q": "MSH.Q3",
+   "text": "For the account balance display, do agents prefer the classic SAP GUI screen they know today or the newer SAP Fiori app, if both show the same data?"
+  },
+  {
+   "q": "SC-X02.Q1",
+   "ws": "WS-S07-03",
+   "new_q": "PRT.Q1",
+   "text": "Please confirm your answer to 08.27 (WS-S03-17) on the 'View customer portal' button: which roles should see it?"
+  },
+  {
+   "q": "custom logic (configuration).Q1",
+   "ws": "WS-S08-03",
+   "delete": true
+  },
+  {
+   "q": "custom logic (configuration).Q2",
+   "ws": "WS-S08-03",
+   "new_q": "CL.Q2",
+   "text": "Which S/4 order statuses count as 'still open', so that agents are warned before they create a second order for the same work?",
+   "contribute_add": [
+    "Field Services"
+   ]
+  },
+  {
+   "q": "G13 (contingent).Q1",
+   "ws": "WS-S11-02",
+   "delete": true
+  },
+  {
+   "q": "G13 (contingent).Q3",
+   "ws": "WS-S11-02",
+   "delete": true
+  },
+  {
+   "q": "G13 (contingent).Q2",
+   "ws": "WS-S11-02",
+   "new_q": "G13.Q2",
+   "text": "Sewer and solid-waste services at move-in: option A – the agent adds them in the move wizard; option B – S/4 adds them automatically after the water move-in. Which option do you prefer, and are there premises where they must not be added?"
+  },
+  {
+   "q": "reason-code configuration.Q2",
+   "ws": "WS-S11-03",
+   "delete": true
+  },
+  {
+   "q": "reason-code configuration.Q3",
+   "ws": "WS-S11-03",
+   "delete": true
+  },
+  {
+   "q": "reason-code configuration.Q1",
+   "ws": "WS-S11-03",
+   "new_q": "RSN.Q1",
+   "text": "Which meter-reading reasons do agents need when they enter or correct a read (for example customer read, check read, move-in, move-out), and is any reason used today missing from the list agreed in WS-S03-01?"
+  },
+  {
+   "q": "IVR APIs.Q3",
+   "ws": "WS-S11-04",
+   "delete": true
+  },
+  {
+   "q": "IVR APIs.Q1",
+   "ws": "WS-S11-04",
+   "new_q": "IVR.Q1",
+   "text": "Please confirm the final list of IVR self-service functions from your answer to 08.5 (WS-S04-07), and whether customers can pay through the IVR at go-live."
+  },
+  {
+   "q": "IVR APIs.Q2",
+   "ws": "WS-S11-04",
+   "new_q": "IVR.Q2",
+   "text": "Please confirm the IVR verification method agreed in 09.47 (WS-S02-15): last 4 of SSN or Federal Tax ID, or the service ZIP if no identification is on file."
+  },
+  {
+   "q": "standard service-order integration.Q1",
+   "ws": "WS-S11-05",
+   "delete": true
+  },
+  {
+   "q": "standard service-order integration.Q2",
+   "ws": "WS-S11-05",
+   "delete": true
+  },
+  {
+   "q": "standard service-order integration.Q3",
+   "ws": "WS-S11-05",
+   "new_q": "SVO.Q3",
+   "text": "Please confirm the Clevest completion status codes from your answer to 06.6 (WS-S03-09), and what the agent should see on the case for each.",
+   "lead": "Field Services"
+  },
+  {
+   "q": "SC-I06.Q1",
+   "ws": "WS-S12-02",
+   "text": "When a MiPortal request cannot be passed to SCv2, who at NNWW should be told, and how quickly must it be handled?"
+  },
+  {
+   "q": "D8.Q2",
+   "ws": "WS-S08-02",
+   "text": "If Zoom's own adapter is used, are any of the CTI rules agreed in WS-S02-15 less important to you (for example click-to-dial or automatic call logging)?"
+  },
+  {
+   "q": "G11.Q2",
+   "ws": "WS-S13-01",
+   "delete": true
+  },
+  {
+   "q": "G11.Q3",
+   "ws": "WS-S13-01",
+   "text": "After an agent takes a card payment, should a confirmation appear on the customer's SCv2 timeline, or is the payment on the contract account enough?"
+  },
+  {
+   "q": "D9.Q2",
+   "ws": "WS-S12-03",
+   "text": "Please confirm the approval amount bands and the approver for each band for credits, refunds and charges started from a case (starting from your answer to 04.19 in WS-S02-10)."
+  },
+  {
+   "q": "D9.Q3",
+   "ws": "WS-S12-03",
+   "text": "Which posting types must be possible from the case (for example courtesy credit, leak credit, refund, fee), and which accounting transaction does Finance use for each today?",
+   "contribute_add": [
+    "Finance"
+   ]
+  },
+  {
+   "q": "D9.Q4",
+   "ws": "WS-S12-03",
+   "delete": true
+  },
+  {
+   "q": "D3 / D7.Q1",
+   "ws": "WS-S11-07",
+   "new_q": "D3D7.Q1"
+  },
+  {
+   "q": "D3 / D7.Q2",
+   "ws": "WS-S11-07",
+   "new_q": "D3D7.Q2"
+  },
+  {
+   "q": "D3 / D7.Q3",
+   "ws": "WS-S11-07",
+   "new_q": "D3D7.Q3",
+   "text": "How often should letters be printed and sent to Datamatx (daily, or several times a day), and on which days?"
+  },
+  {
+   "q": "D3 / D7.Q4",
+   "ws": "WS-S11-07",
+   "new_q": "D3D7.Q4",
+   "text": "Can Datamatx keep today's print-file format, or does Datamatx plan any change?"
+  },
+  {
+   "q": "D3 / D7.Q5",
+   "ws": "WS-S11-07",
+   "new_q": "D3D7.Q5",
+   "text": "Please confirm the final letter list agreed in 08.14 (WS-S03-04)."
+  },
+  {
+   "q": "G10.Q2",
+   "ws": "WS-S06-03",
+   "text": "Please confirm the status of the City approval for sending customer addresses to SAP DQM, which you answered in 01.39 (WS-S03-08)."
+  },
+  {
+   "q": "G10.Q3",
+   "ws": "WS-S06-03",
+   "text": "How should addresses from MiPortal (already checked by SAP DQM in S/4), from other interfaces and from the data migration be checked?"
+  },
+  {
+   "q": "08.21",
+   "ws": "WS-S03-17",
+   "text": "Which payment processor should serve MiPortal, the IVR, the walk-in counter, agent card payments (G11) and New Services fees? We recommend InvoiceCloud, subject to Avertra confirming the MiPortal integration. Who at NNWW decides, and by when?"
+  },
+  {
+   "q": "08.5",
+   "ws": "WS-S04-07",
+   "text": "Which IVR self-service functions are required in the new IVR (balance, last payment, arrangements, payment), given that IVR payments use the payment processor chosen in 08.21 (WS-S03-17)?"
+  },
+  {
+   "q": "G15.Q2",
+   "ws": "WS-S12-02",
+   "text": "Which NNWW team should own the handling of MiPortal requests that become cases (G15), across all departments?"
+  },
+  {
+   "q": "09.50",
+   "ws": "WS-S02-07",
+   "text": "Would agents use AI help at go-live (for example case summaries or suggested replies) if NNWW licenses it, and which uses would help most?"
+  },
+  {
+   "q": "SC-I08.Q1",
+   "ws": "WS-S08-06",
+   "text": "Please confirm your answer to 09.9 (WS-S02-07): measure for 4 weeks after go-live, and build the automatic interaction only if 5 % or more of agent cases have no interaction."
+  },
+  {
+   "q": "SC-I07.Q1",
+   "ws": "WS-S08-06",
+   "text": "Which SMS provider will NNWW use, if SMS is in scope as answered in 09.4 (WS-S02-01)?"
+  },
+  {
+   "q": "SC-I09.Q1",
+   "ws": "WS-S12-02",
+   "text": "Please confirm your answer to 08.7 (WS-S03-17): are completed MiPortal transactions on the customer timeline needed at go-live, or can they wait?"
+  },
+  {
+   "q": "05.3",
+   "ws": "WS-S02-04",
+   "text": "Promise-to-pay and instalment rules: what are the eligibility rules, the maximum terms, the broken-promise handling, and the limits that CSRs and supervisors may approve?"
+  },
+  {
+   "q": "05.25",
+   "ws": "WS-S02-04",
+   "text": "Which payment-arrangement limits apply to self-service in MiPortal and the IVR, and how should they differ from the CSR and supervisor limits asked in 05.3 (WS-S02-04)?"
+  },
+  {
+   "q": "05.7",
+   "ws": "WS-S02-12",
+   "text": "What are the rules for deposit interest and for releasing and refunding deposits?"
+  },
+  {
+   "q": "05.24",
+   "ws": "WS-S02-12",
+   "text": "Apart from interest and refunds (asked in 05.7, WS-S02-12), what is the deposit amount based on, and which non-cash options (for example a letter of credit or a bond) are accepted from commercial customers?"
+  },
+  {
+   "q": "05.28",
+   "ws": "WS-S02-12",
+   "delete": true
+  },
+  {
+   "q": "05.8",
+   "ws": "WS-S02-12",
+   "text": "How are returned payments (NSF) handled, who approves write-offs, and how do refunds work through City Finance / MUNIS, including the refund threshold and the unclaimed-property rule?"
+  },
+  {
+   "q": "05.9",
+   "ws": "WS-S02-12",
+   "text": "How many HRSD, JCSA and York County requests do you receive per month, per jurisdiction?"
+  },
+  {
+   "q": "05.26",
+   "ws": "WS-S02-12",
+   "text": "What file formats, frequencies and agreements (please attach samples) apply to HRSD, JCSA and York County cut-off and reconnect requests, and who pays the field charge?"
+  },
+  {
+   "q": "05.45",
+   "ws": "WS-S02-12",
+   "text": "For each jurisdiction (HRSD, JCSA, York County), what notice lead time and reconnect service level apply, and which tasks belong to NNWW agents and which to the jurisdiction?"
+  },
+  {
+   "q": "05.5",
+   "ws": "WS-S02-08",
+   "text": "Dunning and disconnection policy: which steps and notices apply, and what is the weather rule (weather guard or moratorium)?"
+  },
+  {
+   "q": "05.22",
+   "ws": "WS-S02-08",
+   "text": "Which customers are protected from shut-off (critical-need and medical holds with the certificate duration, critical facilities, master-metered buildings)?"
+  },
+  {
+   "q": "02.37",
+   "ws": "WS-S02-05",
+   "text": "At move-in, must the agent capture the new customer's identification (the types listed in 01.6, WS-S03-08) before the move can be saved, or may it be added later?"
+  },
+  {
+   "q": "01.21",
+   "ws": "WS-S03-08",
+   "text": "What is accepted at account opening when a customer refuses to give an SSN or driver licence?"
+  },
+  {
+   "q": "01.22",
+   "ws": "WS-S03-08",
+   "text": "For lobby contacts, does the phone verification policy in 09.6 (WS-S02-07) also apply at the counter, or is photo ID required?"
+  },
+  {
+   "q": "03.10",
+   "ws": "WS-S02-09",
+   "text": "Which regulatory or ordinance time limits apply to responding to customers (for example complaints, water quality, disputes)?"
+  },
+  {
+   "q": "03.11",
+   "ws": "WS-S02-09",
+   "text": "Apart from the adjustment, waiver and leak-credit limits (asked in 03.34, WS-S02-09, and 04.19, WS-S02-10), who approves write-offs and holds today?"
+  },
+  {
+   "q": "09.46",
+   "ws": "WS-S04-01",
+   "text": "Should the mandatory contact reason (confirmed in 03.47, WS-S02-03) apply to CSRs, senior CSRs and supervisors alike, and should wrong-number, silent and vendor calls get their own contact reason (CR_NOSVC)?"
+  },
+  {
+   "q": "09.29",
+   "ws": "WS-S04-01",
+   "text": "Please confirm the wording of the 15 contact reasons (CR_BILL to CR_OTH) proposed in 03.41 (WS-S02-03)."
+  },
+  {
+   "q": "09.2",
+   "ws": "WS-S02-01",
+   "text": "What is the planned go-live date of the new Zoom Contact Center and IVR?"
+  },
+  {
+   "q": "D8.Q3",
+   "ws": "WS-S08-02",
+   "text": "Please confirm the call data passed from the IVR to the agent, as agreed in 09.11 (WS-S02-15), and the 10 CTI business rules agreed in WS-S02-15, including MiPortal chat through the Zoom widget."
+  },
+  {
+   "q": "D8.Q4",
+   "ws": "WS-S08-02",
+   "text": "Who may play back call recordings (the retention period is asked in 09.17, WS-S02-15)?"
+  },
+  {
+   "q": "08.18",
+   "ws": "WS-S04-07",
+   "text": "IVR (the authentication factor is asked in 09.47, WS-S02-15): how many failed attempts are allowed before transfer to an agent (3 proposed), do commercial accounts authenticate with the account number, and which requests can be completed without an agent at go-live?"
+  },
+  {
+   "q": "08.1",
+   "ws": "WS-S03-04",
+   "text": "For each of today's 13 CSR letters, what starts it, and is it printed or e-mailed?"
+  },
+  {
+   "q": "08.14",
+   "ws": "WS-S03-04",
+   "text": "Please confirm the final list of CSR letters, the owner of each and which need approval."
+  },
+  {
+   "q": "02.33",
+   "ws": "WS-S04-05",
+   "text": "Should owner allocations support seasonal validity periods (for example only between tenants in summer months)?"
+  },
+  {
+   "q": "02.30",
+   "ws": "WS-S03-15",
+   "text": "Given the back-dating limit asked in 02.2 (WS-S02-05), how many billed periods may be reversed automatically when a move is back-dated (one proposed)?"
+  },
+  {
+   "q": "S4-NSV.Q1",
+   "ws": "WS-S12-07",
+   "new_q": "NSV.Q1",
+   "text": "Please confirm your answer to 10.37 (WS-S03-10): can the S/4 standard apps replace the TMD Dashboard, or which function is still missing?"
+  },
+  {
+   "q": "06.4",
+   "ws": "WS-S03-05",
+   "text": "How are meter-test requests received, and how many are there per month?"
+  },
+  {
+   "q": "07.24",
+   "ws": "WS-S03-03",
+   "text": "What are the service-level numbers (response and close, in hours or days) per category ZW1 to ZW4?"
+  },
+  {
+   "q": "07.13",
+   "ws": "WS-S03-03",
+   "text": "Which after-hours routing applies to priority-1 water-quality complaints?"
+  },
+  {
+   "q": "07.4",
+   "ws": "WS-S03-12",
+   "text": "Backflow: how many devices are there, what is the test cycle, what letter volumes do you send, and how are disputes handled?"
+  },
+  {
+   "q": "03.40",
+   "ws": "WS-S02-03",
+   "text": "Please confirm that, for water-quality cases (ZWQL), the Water Quality back office creates the S/4 water-quality notification and order from the case (after-hours handling is asked in 07.23, WS-S03-07, and the service levels per category in 07.24, WS-S03-03).",
+   "lead": "Water Quality & Cross-Connection"
+  },
+  {
+   "q": "02.31",
+   "ws": "WS-S02-11",
+   "lead": "Metering & AMI"
+  },
+  {
+   "q": "02.38",
+   "ws": "WS-S02-05",
+   "lead": "Billing"
+  },
+  {
+   "q": "02.39",
+   "ws": "WS-S02-05",
+   "lead": "Billing",
+   "contribute_add": [
+    "New Services"
+   ]
+  },
+  {
+   "q": "01.16",
+   "ws": "WS-S02-13",
+   "lead": "Billing"
+  },
+  {
+   "q": "09.27",
+   "ws": "WS-S04-01",
+   "text": "Analytics: which KPIs need data from outside SCv2 (Zoom AHT / abandon rate, billing and payment figures, MiPortal statistics), and is there a City BI or enterprise BI tool that should receive SCv2 data for a combined view?"
+  },
+  {
+   "q": "TRN-Field / dispatch.Q1",
+   "ws": "WS-S25-03",
+   "new_q": "TRN-FLD.Q1"
+  },
+  {
+   "q": "TRN-New Services.Q1",
+   "ws": "WS-S25-08",
+   "new_q": "TRN-NSV.Q1"
+  },
+  {
+   "q": "02.43",
+   "ws": "WS-S04-11",
+   "text": "Which Virginia utility regulations apply to NNWW service rules and deposits?"
+  },
+  {
+   "q": "02.44",
+   "ws": "WS-S04-11",
+   "add": true,
+   "text": "What sample size should the monthly move call-quality review use (5 calls per agent proposed)?",
+   "departments": [
+    "Customer Service"
+   ]
+  },
+  {
+   "q": "G12.Q2",
+   "ws": "WS-S07-02",
+   "text": "Please confirm the final alert list, wording and priorities agreed in WS-S03-11, including the new alert 'New service in progress' for accounts with an open New Services case."
+  },
+  {
+   "q": "G14.Q1",
+   "ws": "WS-S08-01",
+   "text": "After WS-S02-17, do the standard move defaults for the mailing / forwarding address meet your needs, and if not, which cases are missing?"
+  },
+  {
+   "q": "Analytics.Q1",
+   "ws": "WS-S13-02",
+   "text": "Please confirm the KPI set, targets, day-one dashboards and contact reasons agreed in WS-S04-01."
+  }
+ ],
+ "notes": "F1-F4 skipped (document text, fixed in code). F26 redirect rows (09.53, 05.27, 03.48, 01.24, 03.46, 01.32, 08.24) not edited: marked 'No answer needed' in code; F25(d) asked to delete 09.53, kept because of the F26 instruction. Deviations from the reviewer: D1.Q4/D1.Q5 cite 02.18/02.22 and 02.5/02.26 (WS-S02-11) and 02.2 (WS-S02-05) instead of the workshop only; EXT.Q2, MSH.Q2, CL.Q1, G13.Q1/Q3, RSN.Q2/Q3, IVR.Q3, SVO.Q1/Q2, IHM.Q5, G11.Q2, D9.Q4 deleted (technical / vendor items for the project team); SC-I06.Q1 and D8.Q2 replaced with business questions rather than deleted; 05.3, 05.5, 05.7 also reworded so that no content is lost when 05.25, 05.22, 05.24 are narrowed; D8.Q3 reworded (F31 overlap, removes 'CAD fields' and 'BPD-09 workshop 3'); 02.44 added with Customer Service only (call-quality review is not a Metering topic). Extra edits outside F5-F42: G12.Q2, G14.Q1, Analytics.Q1 replace 'BPD-0x workshop n' with WS-S03-11, WS-S02-17, WS-S04-01. Kept IDs as proposed (SVO.Q3, CL.Q2, G13.Q2, D1.Q5 are not renumbered to Q1). Numeric IDs (10.01 etc.) unchanged. After these edits no row starts with 'Please provide the NNWW decision or input:'. Not changed: schedule titles still containing MP-D05 (WS-S13-01 departments) and other internal codes in workshop titles; many older numeric questions still end with '.' rather than '?'. Verification pass: 03.40 reworded to start with 'Please confirm'. 01.16 needs no contribute_add for IT & Records (IT & Records already contributes). D1.Q1 (WS-S06-01) and D3D7.Q1/Q2 (WS-S11-07) keep their original text ('Please confirm the business rules, volumes and test cases in the Dx functional specification ...'), as the reviewer asked to keep D1.Q1. The Schedule sheet Questionnaire column must be regenerated from the edited rows (it still lists the old slug IDs, deleted IDs and lacks 02.44)."
+}
