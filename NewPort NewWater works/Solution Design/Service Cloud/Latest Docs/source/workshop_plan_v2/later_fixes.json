@@ -1,0 +1,1864 @@
+{
+ "cells": [
+  {
+   "id": "WS-S01-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "BPD list (10 BPDs)\nWorkshop calendar (this plan)\nPre-Workshop Questionnaires v2.0 (per department)"
+  },
+  {
+   "id": "WS-S01-01",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Metering & AMI, IT & Records, Credit & Collections, Field Services, New Services, Finance, Communications, Water Quality & Cross-Connection"
+  },
+  {
+   "id": "WS-S24-10",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Approver (Customer Service) and co-approver (IT telephony / Zoom)"
+  },
+  {
+   "id": "WS-S24-11",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Approver (New Services Supervisor, Asset Sustainability / Linear Assets branch – to be confirmed by NNWW) and co-approver (Distribution Services, Cityworks field execution and closure – to be confirmed by NNWW); WW Accounting consulted for fee transactions, payment posting and approval thresholds"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Schedule",
+   "col": "Workshop",
+   "value": "D2 Mass, Portal and Hydrant Move Programs (no CRM leg) – design walkthrough"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Content",
+   "col": "Workshop",
+   "value": "D2 Mass, Portal and Hydrant Move Programs (no CRM leg) – design walkthrough"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-02"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service key users, Metering & AMI (co-approver), owner-allocation and back-office key users"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Metering & AMI"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Content",
+   "col": "Objectives",
+   "value": "Walk through FS / TDD of D2 with the business\nClose business open points before build\nConfirm the test cases and test data"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D2 (sent with the invitation)\nBPD-02 workshop 5 decisions (owner allocation, hydrant, bankruptcy and mass moves)"
+  },
+  {
+   "id": "WS-S06-02",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Mass move-in / move-out, hydrant full install and move-in, bankruptcy moves and the owner-allocation mass tool in scope for go-live\nSEW portal leg (SEW mass move-out run and move-in requests) retired, because MiPortal calls S/4 in real time (SC-I06)\nWho runs each mass program and how the result is tracked on the case"
+  },
+  {
+   "id": "WS-S06-03",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service key users; New Services key user (applicant and new-premise addresses)"
+  },
+  {
+   "id": "WS-S06-03",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, New Services"
+  },
+  {
+   "id": "WS-S06-03",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Please confirm the business rules, volumes and test cases in the G10 functional specification – address validation with SAP DQM (option B, confirmed).\nThe City's approval to send customer addresses to SAP DQM (DQM is in scope since 18 Dec 2026; the licence is no longer open)\nHow addresses from MiPortal (checked on the S/4 side, decision MP-D12), other interfaces and the migration are checked (rule to agree)\nWhat the agent does when DQM is not available or does not know the address, for example new construction (option B)"
+  },
+  {
+   "id": "WS-S06-05",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S06-05",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Key users of BPD-01, BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S06-05",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "10 min – Sprint goal and dependencies\n10 min – ST-01.001 3.1 Create / change business partner and contacts\n10 min – ST-01.002 3.2 Address maintenance and DQM address validation\n10 min – ST-01.007 3.5 Locks and billing blocks\n10 min – ST-01.008 9.4 Paperless / e-bill enrolment\n10 min – ST-09.002 1.2 Find and verify a customer; ST-09.003 1.3 One timeline for every contact\n10 min – ST-09.006 1.7 Knowledge and AI summaries\n10 min – ST-03.007 2.1 Create a case with type, category and guided steps\n10 min – Ready / not ready decisions"
+  },
+  {
+   "id": "WS-S06-05",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "SAFe Backlog v2.0\nStory acceptance criteria"
+  },
+  {
+   "id": "WS-S06-06",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-09"
+  },
+  {
+   "id": "WS-S06-06",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-01, BPD-09"
+  },
+  {
+   "id": "WS-S06-06",
+   "sheet": "Content",
+   "col": "Objectives",
+   "value": "Demonstrate 3 user stories and 0 completed developments\nCollect acceptance and feedback"
+  },
+  {
+   "id": "WS-S06-06",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 3.3 Contract account, invoice delivery and correspondence options; 3.4 Bank data and payment methods (ACH); 1.4 E-mail intake to cases (BPD-09)\n25 min – Demo developments: none completed in this sprint (the AMI indicator is removed, AMI is outside SCv2); runway status\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S07-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-09"
+  },
+  {
+   "id": "WS-S07-02",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service key users; alert owners from Credit & Collections and Water Quality / Cross-Connection; New Services (alert AL-NSV-24)"
+  },
+  {
+   "id": "WS-S07-02",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Credit & Collections, Water Quality & Cross-Connection, New Services"
+  },
+  {
+   "id": "WS-S07-02",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Please confirm the business rules, volumes and test cases in the G12 functional specification – S/4HANA logic for external business alerts (catalogue A01–A08).\nFinal alert list, wording and priorities (BPD-09 workshop 4 Business alerts and customer insights), including the BPD-10 entry AL-NSV-24 New service in progress"
+  },
+  {
+   "id": "WS-S07-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-09, BPD-02, BPD-04, BPD-06"
+  },
+  {
+   "id": "WS-S07-03",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service key users; owner-allocation (BPD-02), BPEM (Billing) and implausible-read (Metering & AMI) key users"
+  },
+  {
+   "id": "WS-S07-03",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Metering & AMI"
+  },
+  {
+   "id": "WS-S07-03",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Final Fiori intents per app (owner allocation, BPEM, implausible reads)\nAuthentication pattern for the HTML mashup to API Management\nKeep M08 (CAA1 web GUI) or use Fiori app\nSC-X02 'View customer portal' URL mashup to MiAdmin (configuration only)"
+  },
+  {
+   "id": "WS-S07-04",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S07-04",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Key users of BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S07-04",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Credit & Collections"
+  },
+  {
+   "id": "WS-S07-04",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – ST-03.011 1.6 Business alerts (collections, safety, critical-need, bankruptcy)",
+   "replace": "10 min – ST-09.007 1.6 Prioritised alerts on customer open (collections, safety, critical-need, bankruptcy)"
+  },
+  {
+   "id": "WS-S07-04",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – … and 4 more stories",
+   "replace": "10 min – ST-04.003 6.3 Bill correction; ST-05.001 7.1 Balance and payments; ST-05.003 7.3 Promise to pay and instalment plans; ST-05.004 7.4 PromisePay enrolment"
+  },
+  {
+   "id": "WS-S07-04",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "SAFe Backlog v2.0\nStory acceptance criteria"
+  },
+  {
+   "id": "WS-S07-05",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S07-05",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-01, BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S08-01",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Confirm whether the standard move defaults suffice; G14 is not in the BPD-02 development list – cancel this walkthrough if the need is not confirmed by BPD-02 workshop 3"
+  },
+  {
+   "id": "WS-S08-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-09"
+  },
+  {
+   "id": "WS-S08-02",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service key users, IT telephony (co-approver), Zoom (vendor)"
+  },
+  {
+   "id": "WS-S08-02",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, IT & Records"
+  },
+  {
+   "id": "WS-S08-02",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Please confirm the business rules, volumes and test cases in the D8 functional specification – Zoom Contact Center adapter for SCv2.\nWhether Zoom delivers an SCv2 adapter (D8 is built only if not), BPD-09 workshop 3\nFinal CAD / IVR call-data field list and the 10 CTI business rules (BPD-09 workshop 3), including MiPortal chat through the embedded Zoom widget\nRecording retention and playback rights"
+  },
+  {
+   "id": "WS-S08-04",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-02, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S08-04",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Key users of BPD-02, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S08-04",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Metering & AMI, Billing, Credit & Collections"
+  },
+  {
+   "id": "WS-S08-04",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – … and 8 more stories",
+   "replace": "10 min – ST-09.001 1.1 Caller's account opens on call accept; ST-09.005 1.5 Callbacks; ST-04.004 6.4 Budget billing; ST-04.006 2.3 BPEM exceptions; ST-05.005–ST-05.008 Deposits, dunning and disconnection, returns and refunds, third-party jurisdictions"
+  },
+  {
+   "id": "WS-S08-04",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "SAFe Backlog v2.0\nStory acceptance criteria"
+  },
+  {
+   "id": "WS-S08-05",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S08-05",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S08-05",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Credit & Collections"
+  },
+  {
+   "id": "WS-S09-04",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-02, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S09-04",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-01, BPD-02, BPD-04, BPD-05, BPD-09"
+  },
+  {
+   "id": "WS-S09-01",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "70 min – Developments (22), integration and data migration",
+   "replace": "70 min – Developments of the 10 BPDs, integration and data migration"
+  },
+  {
+   "id": "WS-S09-01",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "IT & Records, Customer Service, Billing, Metering & AMI, Credit & Collections, Field Services, New Services, Finance, Communications, Water Quality & Cross-Connection"
+  },
+  {
+   "id": "WS-S17-01",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Metering & AMI, IT & Records, Credit & Collections, Field Services, New Services, Finance, Communications, Water Quality & Cross-Connection"
+  },
+  {
+   "id": "WS-S20-05",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Metering & AMI, IT & Records, Credit & Collections, Field Services, New Services, Finance, Communications, Water Quality & Cross-Connection"
+  },
+  {
+   "id": "WS-S22-01",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Metering & AMI, IT & Records, Credit & Collections, Field Services, New Services, Finance, Communications, Water Quality & Cross-Connection"
+  },
+  {
+   "id": "WS-S24-09",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Metering & AMI, IT & Records, Credit & Collections, Field Services, New Services, Finance, Communications, Water Quality & Cross-Connection"
+  },
+  {
+   "id": "WS-S09-03",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "Walk the foundation sprints F1–F4: customer and account model, move wizard, contact-centre and case framework, core payments, SAP integration packages through end-to-end business scenarios",
+   "replace": "Walk the foundation sprints F1–F4: customer and account model, move wizard, agent desktop and contact centre (BPD-09) and case framework (BPD-03), core payments, SAP integration packages through end-to-end business scenarios"
+  },
+  {
+   "id": "WS-S11-10",
+   "sheet": "Schedule",
+   "col": "Workshop",
+   "value": "Business playback 2 – build sprint 1 increment"
+  },
+  {
+   "id": "WS-S11-10",
+   "sheet": "Content",
+   "col": "Workshop",
+   "value": "Business playback 2 – build sprint 1 increment"
+  },
+  {
+   "id": "WS-S11-10",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "Walk the SOW sprint 1 (sprints 1a–1b)",
+   "replace": "Walk build sprint 1 (sprints 1a–1b)"
+  },
+  {
+   "id": "WS-S13-04",
+   "sheet": "Schedule",
+   "col": "Workshop",
+   "value": "Business playback 3 – build sprint 2 increment"
+  },
+  {
+   "id": "WS-S13-04",
+   "sheet": "Content",
+   "col": "Workshop",
+   "value": "Business playback 3 – build sprint 2 increment"
+  },
+  {
+   "id": "WS-S13-04",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "Walk the SOW sprint 2 (sprints 2a–2b): metering, AMI and service orders; regulatory cases; communications; partner integrations through end-to-end business scenarios",
+   "replace": "Walk build sprint 2 (sprints 2a–2b): metering, AMI and service orders; new service and development requests (BPD-10); regulatory cases; communications; partner integrations through end-to-end business scenarios"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Schedule",
+   "col": "Workshop",
+   "value": "D4 S/4 Events to the SCv2 Timeline and Cases, with D5 Cityworks Work-Order Number to the Case – design walkthrough"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Content",
+   "col": "Workshop",
+   "value": "D4 S/4 Events to the SCv2 Timeline and Cases, with D5 Cityworks Work-Order Number to the Case – design walkthrough"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-03, BPD-06"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service, Billing and Credit & Collections key users (D4); Field Services key users and New Services (D5, also on New Services cases)"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Credit & Collections, Field Services, New Services"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "Walk through FS / TDD of D4 with the business",
+   "replace": "Walk through FS / TDD of D4 (owned by BPD-03) and D5 (owned by BPD-06) with the business"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D4 and D5 (sent with the invitation)\nBPD-03 workshop 5 and BPD-06 workshop 3 decisions"
+  },
+  {
+   "id": "WS-S11-06",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Please confirm the business rules, volumes and test cases in the D4 functional specification – S/4HANA events to the SCv2 timeline (and case where mapped).\nPlease confirm the business rules, volumes and test cases in the D5 functional specification – Cityworks work-order number to the case.\nFinal event list and trigger technique per event\nCityworks event route (direct to Integration Suite or through S/4)\nD5 also covers S/4 NSI orders, so the Cityworks work-order number and closure reach New Services cases (BPD-10)"
+  },
+  {
+   "id": "WS-S11-07",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-08"
+  },
+  {
+   "id": "WS-S11-07",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service, Billing, Communications and Customer Service back-office key users"
+  },
+  {
+   "id": "WS-S11-07",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Communications"
+  },
+  {
+   "id": "WS-S11-07",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "Please confirm the business rules, volumes and test cases in the D3 functional specification – letter programs and 11 forms in S/4HANA correspondence.\nPlease confirm the business rules, volumes and test cases in the D7 functional specification – one-click letter from a case.\nS/4 correspondence creation function and print-run schedule\nDatamatx print-file format unchanged vs. today\nFinal letter catalogue (BPD-08 workshop 1)"
+  },
+  {
+   "id": "WS-S11-11",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-06, BPD-09"
+  },
+  {
+   "id": "WS-S11-11",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-06, BPD-09"
+  },
+  {
+   "id": "WS-S11-11",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Field Services, Metering & AMI, Customer Service, IT & Records"
+  },
+  {
+   "id": "WS-S11-11",
+   "sheet": "Content",
+   "col": "Objectives",
+   "value": "Demonstrate 12 user stories (3 of BPD-06, 9 of BPD-09) and the completed developments\nCollect acceptance and feedback"
+  },
+  {
+   "id": "WS-S11-11",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "20 min – Sprint goal and results\n30 min – Demo BPD-06: 5.1 Customer meter reading entry, 5.2 Consumption and usage inquiry, 5.3 AMI meter status and history\n40 min – Demo BPD-09: call transfer with context, recording a call when the CTI widget is down, leak report by text message, search and Create menu by team, walk-in contacts, 'View customer portal' button, team page layouts\n15 min – Demo developments: reason-code configuration; SC-I07 inbound SMS (if SMS is in scope)\n15 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S12-01",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-09, BPD-03"
+  },
+  {
+   "id": "WS-S12-01",
+   "sheet": "Content",
+   "col": "Decisions",
+   "find": "(BPD-03 mapping workshop)",
+   "replace": "(BPD-09 Interaction Log mapping; open-case types and legacy notes ZMIG with BPD-03 workshop 4)"
+  },
+  {
+   "id": "WS-S12-04",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-09, BPD-03"
+  },
+  {
+   "id": "WS-S15-01",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S21-05",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-08, BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-06, BPD-07, BPD-09, BPD-10"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service key users, IT, Avertra (MiPortal); key users of the BPDs whose cases G15 creates: BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-06, BPD-07, BPD-10"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, IT & Records, Billing, Credit & Collections, Field Services, Water Quality & Cross-Connection, New Services"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "MiPortal API contract for SC-I06 and G15 (payload, error codes) agreed with Avertra (to be confirmed by Avertra)\nCustomer-creation rules for new customers from MiPortal\nG15 owner BPD to be agreed (cross-BPD open point X1); G15 is used by BPD-01, BPD-02, BPD-03, BPD-04, BPD-05, BPD-06, BPD-07, BPD-08, BPD-09 and BPD-10\nWhich MiPortal requests create a case, the case type per request and the case status shown in MiPortal\nSC-I09 MiPortal activity on the customer timeline (BPD-09): in or out of the baseline (change to the agreed scope)"
+  },
+  {
+   "id": "WS-S12-05",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-03, BPD-04, BPD-06, BPD-07, BPD-08, BPD-10"
+  },
+  {
+   "id": "WS-S12-05",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Key users of BPD-03, BPD-04, BPD-06, BPD-07, BPD-08, BPD-10"
+  },
+  {
+   "id": "WS-S12-05",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Field Services, Metering & AMI, Water Quality & Cross-Connection, New Services"
+  },
+  {
+   "id": "WS-S12-05",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – ST-06.010 10.2 New service and construction intake (Cityworks)",
+   "replace": "10 min – ST-10.001 10.2 New Services and demolition mailbox e-mails to ZNSV cases; ST-10.006 10.2.1 ZNSV case ID on the S/4 NSI order"
+  },
+  {
+   "id": "WS-S12-05",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – … and 3 more stories",
+   "replace": "10 min – ST-07.001 8.3 Water-quality case; ST-07.002 8.4 Backflow cases; ST-08.001 9.1 Letter request from the case"
+  },
+  {
+   "id": "WS-S12-05",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "SAFe Backlog v2.0\nStory acceptance criteria"
+  },
+  {
+   "id": "WS-S13-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-09"
+  },
+  {
+   "id": "WS-S13-02",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Customer Service management, team leads, analyst"
+  },
+  {
+   "id": "WS-S13-02",
+   "sheet": "Content",
+   "col": "Decisions",
+   "value": "KPI set and targets, day-one dashboards and contact reasons (BPD-09 workshop 5)\nSCv2 integration user name for channel derivation"
+  },
+  {
+   "id": "WS-S13-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-04, BPD-05, BPD-08, BPD-09"
+  },
+  {
+   "id": "WS-S13-03",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Key users of BPD-04, BPD-05, BPD-08, BPD-09"
+  },
+  {
+   "id": "WS-S13-03",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Credit & Collections"
+  },
+  {
+   "id": "WS-S13-03",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – ST-03.012 11.1 Contact-centre KPIs and case analytics",
+   "replace": "10 min – ST-09.008 11.1 SLA and backlog dashboards"
+  },
+  {
+   "id": "WS-S13-03",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "10 min – ST-03.013 11.2 Move and portal statistics",
+   "replace": "10 min – ST-09.009 11.2 Move and portal statistics"
+  },
+  {
+   "id": "WS-S13-03",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "SAFe Backlog v2.0\nStory acceptance criteria"
+  },
+  {
+   "id": "WS-S13-05",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-03, BPD-04, BPD-06, BPD-07, BPD-08, BPD-10"
+  },
+  {
+   "id": "WS-S13-05",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-03, BPD-04, BPD-06, BPD-07, BPD-08, BPD-10"
+  },
+  {
+   "id": "WS-S13-05",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service, Billing, Field Services, Metering & AMI, Water Quality & Cross-Connection, New Services"
+  },
+  {
+   "id": "WS-S14-01",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-03, BPD-04, BPD-05, BPD-08, BPD-09"
+  },
+  {
+   "id": "WS-S14-01",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-03, BPD-04, BPD-05, BPD-08, BPD-09"
+  },
+  {
+   "id": "WS-S15-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-10"
+  },
+  {
+   "id": "WS-S15-03",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "BPD product owners, key users of BPD-10"
+  },
+  {
+   "id": "WS-S15-03",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "New Services, Finance, Field Services"
+  },
+  {
+   "id": "WS-S15-03",
+   "sheet": "Content",
+   "col": "Objectives",
+   "value": "Demonstrate the BPD-10 New Services stories built in Sprints 13–15 and the completed developments\nCollect acceptance and feedback"
+  },
+  {
+   "id": "WS-S15-03",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "20 min – Sprint goal and results\n60 min – Demo: ZNSV intake and fees, payment and NSI order release, Cityworks closure and move-in, demolition and flow tests\n20 min – Demo developments: S/4 New Service function, D5 for NSI orders, SC-I10 / SC-I11 if agreed\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S20-03",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "Walk through 33 acceptance tests and UAT scripts for BPD-03",
+   "replace": "Walk through the acceptance tests and UAT scripts for BPD-03 (5 stories)"
+  },
+  {
+   "id": "WS-S20-03",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service"
+  },
+  {
+   "id": "WS-S21-02",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "Walk through 20 acceptance tests and UAT scripts for BPD-06",
+   "replace": "Walk through the acceptance tests and UAT scripts for BPD-06 (11 stories)"
+  },
+  {
+   "id": "WS-S21-02",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Field Services, Metering & AMI"
+  },
+  {
+   "id": "WS-S24-06",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Approver (Field Services / Metering); co-approver to be confirmed by NNWW"
+  },
+  {
+   "id": "WS-S24-06",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Field Services, Metering & AMI"
+  },
+  {
+   "id": "WS-S23-06",
+   "sheet": "Schedule",
+   "col": "NNWW participants",
+   "value": "Approver (Customer Service)"
+  },
+  {
+   "id": "WS-S23-06",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Customer Service"
+  },
+  {
+   "id": "WS-S24-09",
+   "sheet": "Content",
+   "col": "Objectives",
+   "value": "Confirm UAT completion and the 10 BPD acceptances"
+  },
+  {
+   "id": "WS-S22-04",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Billing"
+  },
+  {
+   "id": "WS-S23-01",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Credit & Collections"
+  },
+  {
+   "id": "WS-S23-02",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Metering & AMI"
+  },
+  {
+   "id": "WS-S23-03",
+   "sheet": "Schedule",
+   "col": "Departments",
+   "value": "Field Services"
+  },
+  {
+   "id": "WS-S22-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-02, BPD-03, BPD-08, BPD-09"
+  },
+  {
+   "id": "WS-S24-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-01, BPD-02, BPD-03, BPD-08, BPD-09"
+  },
+  {
+   "id": "WS-S22-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S24-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-03, BPD-09"
+  },
+  {
+   "id": "WS-S22-04",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-04"
+  },
+  {
+   "id": "WS-S24-04",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-04"
+  },
+  {
+   "id": "WS-S23-01",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-05"
+  },
+  {
+   "id": "WS-S25-01",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-05"
+  },
+  {
+   "id": "WS-S23-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-06"
+  },
+  {
+   "id": "WS-S25-02",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-06"
+  },
+  {
+   "id": "WS-S23-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-06"
+  },
+  {
+   "id": "WS-S25-03",
+   "sheet": "Schedule",
+   "col": "BPD",
+   "value": "BPD-06"
+  },
+  {
+   "id": "WS-S06-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D1 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S06-03",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD G10 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S06-04",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD extension fields (configuration) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S07-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D1 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S07-02",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD G12 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S07-03",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD mashups (configuration) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S08-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD G14 (contingent) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S08-02",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D8 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S08-03",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD custom logic (configuration) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S11-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD initial load (data migration) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S11-02",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD G13 (contingent) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S11-03",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD reason-code configuration (sent with the invitation)"
+  },
+  {
+   "id": "WS-S11-04",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD IVR APIs (outside SCv2) (sent with the invitation)"
+  },
+  {
+   "id": "WS-S11-05",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD standard service-order integration (sent with the invitation)"
+  },
+  {
+   "id": "WS-S11-07",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D3 / D7 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S12-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD interaction-history migration (sent with the invitation)"
+  },
+  {
+   "id": "WS-S12-03",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD D9 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S13-01",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD G11 (sent with the invitation)"
+  },
+  {
+   "id": "WS-S13-02",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "FS / TDD standard analytics (sent with the invitation)"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Content",
+   "col": "Inputs",
+   "find": "FS SC-I06 MiPortal Self-Service APIs v0.2",
+   "replace": "FS SC-I06 MiPortal Self-Service APIs (sent with the invitation)"
+  },
+  {
+   "id": "WS-S06-01",
+   "sheet": "Content",
+   "col": "Decisions",
+   "find": "FDD (Gap Designs pack)",
+   "replace": "functional specification"
+  },
+  {
+   "id": "WS-S07-01",
+   "sheet": "Content",
+   "col": "Decisions",
+   "find": "FDD (Gap Designs pack)",
+   "replace": "functional specification"
+  },
+  {
+   "id": "WS-S12-03",
+   "sheet": "Content",
+   "col": "Decisions",
+   "find": "FDD (Gap Designs pack)",
+   "replace": "functional specification"
+  },
+  {
+   "id": "WS-S13-01",
+   "sheet": "Content",
+   "col": "Decisions",
+   "find": "FDD (Gap Designs pack)",
+   "replace": "functional specification"
+  },
+  {
+   "id": "WS-S11-04",
+   "sheet": "Schedule",
+   "col": "Workshop",
+   "value": "IVR Self-Service APIs (outside SCv2) – design walkthrough"
+  },
+  {
+   "id": "WS-S11-04",
+   "sheet": "Content",
+   "col": "Workshop",
+   "value": "IVR Self-Service APIs (outside SCv2) – design walkthrough"
+  },
+  {
+   "id": "WS-S11-04",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "IVR APIs (outside SvC)",
+   "replace": "IVR APIs (outside SCv2)"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Schedule",
+   "col": "Workshop",
+   "value": "MiPortal Self-Service APIs (SC-I06, outside SCv2) and Portal Request to Case (G15) – design walkthrough"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Content",
+   "col": "Workshop",
+   "value": "MiPortal Self-Service APIs (SC-I06, outside SCv2) and Portal Request to Case (G15) – design walkthrough"
+  },
+  {
+   "id": "WS-S12-02",
+   "sheet": "Content",
+   "col": "Objectives",
+   "find": "(SC-I06, outside SvC)",
+   "replace": "(SC-I06, outside SCv2)"
+  },
+  {
+   "id": "WS-S09-03",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "live in the SvC test tenant",
+   "replace": "live in the SCv2 test tenant"
+  },
+  {
+   "id": "WS-S11-10",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "live in the SvC test tenant",
+   "replace": "live in the SCv2 test tenant"
+  },
+  {
+   "id": "WS-S13-04",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "live in the SvC test tenant",
+   "replace": "live in the SCv2 test tenant"
+  },
+  {
+   "id": "WS-S15-02",
+   "sheet": "Content",
+   "col": "Agenda",
+   "find": "live in the SvC test tenant",
+   "replace": "live in the SCv2 test tenant"
+  },
+  {
+   "id": "WS-S07-05",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 3.1 Create and change customers, 3.2 Address validation by SAP DQM, 3.5 Locks, 9.4 Paperless billing; 1.2 Find and verify a customer, 1.3 One timeline for every contact, 1.7 Knowledge and AI summaries (BPD-09); 2.1 Create a case (BPD-03)\n25 min – Demo developments: G10 / extension fields (configuration)\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S08-05",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 3.6 Premise services, devices and status, 3.7 Consent and communication preferences, 4.8 Rate category change, 2.2 Case routing and escalation, 1.6 Prioritised alerts on customer open (BPD-09), 6.1 Invoice copies, 6.3 Reverse and rebill, 7.1 Balance and payments, 7.3 Promise to pay and instalment plans, 7.4 PromisePay enrolment\n25 min – Demo developments: G12 (BPD-09) / mashups (configuration)\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S09-04",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 4.1 Guided move-in, 4.2 Guided move-out and final bill, 4.3 Transfer of service, 4.4 Move date change and reversal, 4.6 Owner allocation, 4.7 Hydrant, bankruptcy and mass moves; 1.1 Account opens on call accept and 1.5 Callbacks (BPD-09); 6.4 Budget billing, 2.3 BPEM exceptions; 7.5 Deposits, 7.6 Dunning and disconnection, 7.7 Returns and refunds, 10.1 Third-party jurisdictions\n25 min – Demo developments: D1 / G14 (contingent) / D8 (BPD-09) / custom logic (configuration)\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S12-06",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 4.5 Sewer and solid-waste services in the move, 2.5 Automatic cases and interactions from S/4 events, 5.5 Cases from leak and continuous-flow alerts, 5.6 Read corrections from the premise\n25 min – Demo developments: initial load (data migration) / G13 (contingent) / D4\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S13-05",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 2.4 Complaints, claims and compliments, 6.2 High-bill investigation, 5.4 Reconnection status after payment, 8.1 Service order from a case, 10.3 Main-break cases; 10.2 New Services e-mails to ZNSV cases and case ID on the NSI order (BPD-10); 8.3 Water-quality case, 8.4 Backflow cases; 9.1 Letter request from the case\n25 min – Demo developments: standard service-order integration / D3 / D7 (BPD-08)\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S14-01",
+   "sheet": "Content",
+   "col": "Agenda",
+   "value": "25 min – Sprint goal and results\n50 min – Demo: 11.1 SLA and backlog dashboards, 11.2 Move and portal statistics (BPD-09); 6.5 Approval of credits above the threshold; 7.2 Card payment by agents; 9.2 Portal requests, 9.3 IVR balance and payment arrangement\n25 min – Demo developments: interaction-history migration / G11 / IVR APIs (outside SCv2) / MiPortal self-service APIs (SC-I06, outside SCv2) and portal request to case (G15) / standard analytics / D9\n20 min – Feedback, acceptance, next sprint"
+  },
+  {
+   "id": "WS-S22-05",
+   "sheet": "Content",
+   "col": "Inputs",
+   "value": "Cutover plan (version for review)"
+  }
+ ],
+ "questions_replace": {
+  "WS-S06-02": [
+   {
+    "q": "D2.Q1",
+    "text": "Which mass programs do you still need at go-live: mass move-in / move-out (for example apartment complexes), hydrant installation and move-in, bankruptcy moves and the owner-allocation mass tool? About how many records per run, and how often?",
+    "departments": [
+     "Customer Service",
+     "Metering & AMI"
+    ]
+   },
+   {
+    "q": "D2.Q2",
+    "text": "Who runs these mass programs today, who should run them in S/4, and should each run be tracked on a case?",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D2.Q3",
+    "text": "Do you agree that the SEW mass move-out run and the SEW move-in requests are no longer needed, because MiPortal moves reach S/4 in real time?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S06-03": [
+   {
+    "q": "G10.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the G10 functional specification – address validation with SAP DQM (option B).",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "G10.Q2",
+    "text": "Has the City approved sending customer addresses to SAP DQM? If not, who approves it and by when?",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "G10.Q3",
+    "text": "How should addresses from MiPortal (checked on the S/4 side, decision MP-D12), other interfaces and the data migration be checked?",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "G10.Q4",
+    "text": "What should the agent do when DQM is not available or does not know the address (for example a new-construction address for a new service)?",
+    "departments": [
+     "Customer Service",
+     "New Services"
+    ]
+   }
+  ],
+  "WS-S07-02": [
+   {
+    "q": "G12.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the G12 functional specification – S/4HANA logic for external business alerts (catalogue A01–A08).",
+    "departments": [
+     "Customer Service",
+     "Credit & Collections",
+     "Water Quality & Cross-Connection"
+    ]
+   },
+   {
+    "q": "G12.Q2",
+    "text": "Please confirm the final alert list, wording and priorities from BPD-09 workshop 4, including the new alert 'New service in progress' for accounts with an open New Services case.",
+    "departments": [
+     "Customer Service",
+     "Credit & Collections",
+     "Water Quality & Cross-Connection",
+     "New Services"
+    ]
+   }
+  ],
+  "WS-S08-01": [
+   {
+    "q": "G14.Q1",
+    "text": "After BPD-02 workshop 3, do the standard move defaults for the mailing / forwarding address meet your needs? If not, which cases are missing?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S08-02": [
+   {
+    "q": "D8.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D8 functional specification – Zoom Contact Center adapter for SCv2.",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   },
+   {
+    "q": "D8.Q2",
+    "text": "Has Zoom confirmed a delivered adapter for SAP Service Cloud V2? D8 is built only if it has not.",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   },
+   {
+    "q": "D8.Q3",
+    "text": "Please confirm the call data passed from the IVR to the agent (CAD fields) and the 10 CTI business rules agreed in BPD-09 workshop 3, including MiPortal chat through the Zoom widget.",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   },
+   {
+    "q": "D8.Q4",
+    "text": "How long must call recordings be kept, and who may play them back?",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   }
+  ],
+  "WS-S11-06": [
+   {
+    "q": "D4.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D4 functional specification – S/4HANA events to the SCv2 timeline (and case where mapped).",
+    "departments": [
+     "Customer Service",
+     "Billing",
+     "Credit & Collections"
+    ]
+   },
+   {
+    "q": "D4.Q2",
+    "text": "Please confirm the final event list (for example instalment-plan deactivation, move date change, bankruptcy, charge / credit, back-office exceptions) and which events create a case and which only a timeline entry.",
+    "departments": [
+     "Customer Service",
+     "Billing",
+     "Credit & Collections"
+    ]
+   },
+   {
+    "q": "D5.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D5 functional specification – Cityworks work-order number to the case.",
+    "departments": [
+     "Field Services",
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D5.Q2",
+    "text": "Should D5 also write the Cityworks work-order number and closure to New Services cases (NSI orders)?",
+    "departments": [
+     "Field Services",
+     "New Services"
+    ]
+   }
+  ],
+  "WS-S12-02": [
+   {
+    "q": "SC-I06.Q1",
+    "text": "Please confirm the MiPortal API contract for SC-I06 and G15 (payload, error codes) agreed with Avertra.",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   },
+   {
+    "q": "SC-I06.Q2",
+    "text": "Which rules apply when a new customer registers in MiPortal: who creates the business partner, and which checks are needed?",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "G15.Q1",
+    "text": "Which MiPortal requests need a person and should create a case (for example service requests, forms, complaints, review-first moves, owner, contractor and assistance requests), and which case type should each create?",
+    "departments": [
+     "Customer Service",
+     "Billing",
+     "Credit & Collections",
+     "Field Services",
+     "Water Quality & Cross-Connection",
+     "New Services"
+    ]
+   },
+   {
+    "q": "G15.Q2",
+    "text": "Which NNWW team should own the portal-request-to-case function (G15) across all BPDs (cross-BPD open point X1)?",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   },
+   {
+    "q": "SC-I09.Q1",
+    "text": "Do agents need completed MiPortal transactions (payment, paperless, move, profile change) on the customer timeline at go-live (SC-I09, a change to the agreed scope), or can this wait?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S13-02": [
+   {
+    "q": "Analytics.Q1",
+    "text": "Please confirm the KPI set, targets, day-one dashboards and contact reasons agreed in BPD-09 workshop 5.",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "Analytics.Q2",
+    "text": "Who owns each report and dashboard after go-live, and who may change them?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S20-03": [
+   {
+    "q": "UAT-BPD-03.Q1",
+    "text": "Name two UAT testers for BPD-03 and their availability in the UAT sprint.",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "UAT-BPD-03.Q2",
+    "text": "List the real-life scenarios and sample customers / premises you want tested for BPD-03.",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "UAT-BPD-03.Q3",
+    "text": "Who signs the BPD-03 acceptance, and are there conditions for sign-off?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S21-02": [
+   {
+    "q": "UAT-BPD-06.Q1",
+    "text": "Name two UAT testers for BPD-06 and their availability in the UAT sprint.",
+    "departments": [
+     "Field Services",
+     "Metering & AMI"
+    ]
+   },
+   {
+    "q": "UAT-BPD-06.Q2",
+    "text": "List the real-life scenarios and sample customers / premises you want tested for BPD-06.",
+    "departments": [
+     "Field Services",
+     "Metering & AMI"
+    ]
+   },
+   {
+    "q": "UAT-BPD-06.Q3",
+    "text": "Who signs the BPD-06 acceptance, and are there conditions for sign-off?",
+    "departments": [
+     "Field Services",
+     "Metering & AMI"
+    ]
+   }
+  ],
+  "WS-S06-01": [
+   {
+    "q": "D1.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D1 functional specification – move-in / move-out defaults and order-type rule.",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D1.Q2",
+    "text": "Please provide the NNWW decision or input: released hook point in move-in / move-out processing for the target S/4 release (else fallback D1)",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D1.Q3",
+    "text": "Please provide the NNWW decision or input: NNWW PM order types / activity types per action",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D1.Q4",
+    "text": "Please provide the NNWW decision or input: final decision-table rules from BPD-02 workshop 2",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S07-01": [
+   {
+    "q": "D1.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D1 functional specification – move-in / move-out defaults and order-type rule.",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D1.Q2",
+    "text": "Please provide the NNWW decision or input: suitability of ES_ISU_C4C_MOVE_EDIT for validations vs. another released hook",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "D1.Q3",
+    "text": "Please provide the NNWW decision or input: deposit and backdating parameters and rules (BPD-02 workshops)",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S11-07": [
+   {
+    "q": "D3 / D7.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D3 functional specification – letter programs and 11 forms in S/4HANA correspondence.",
+    "departments": [
+     "Customer Service",
+     "Billing",
+     "Communications"
+    ]
+   },
+   {
+    "q": "D3 / D7.Q2",
+    "text": "Please confirm the business rules, volumes and test cases in the D7 functional specification – one-click letter from a case.",
+    "departments": [
+     "Customer Service",
+     "Communications"
+    ]
+   },
+   {
+    "q": "D3 / D7.Q3",
+    "text": "Please provide the NNWW decision or input: S/4 correspondence creation function and print-run schedule",
+    "departments": [
+     "Customer Service",
+     "Billing"
+    ]
+   },
+   {
+    "q": "D3 / D7.Q4",
+    "text": "Please provide the NNWW decision or input: Datamatx print-file format unchanged vs. today",
+    "departments": [
+     "Customer Service",
+     "Billing"
+    ]
+   },
+   {
+    "q": "D3 / D7.Q5",
+    "text": "Please provide the NNWW decision or input: final letter catalogue (BPD-08 workshop 1)",
+    "departments": [
+     "Customer Service",
+     "Billing",
+     "Communications"
+    ]
+   }
+  ],
+  "WS-S12-03": [
+   {
+    "q": "D9.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the D9 functional specification – credit and refund approval started from a case.",
+    "departments": [
+     "Billing"
+    ]
+   },
+   {
+    "q": "D9.Q2",
+    "text": "Please provide the NNWW decision or input: approval thresholds and approvers (NNWW Finance)",
+    "departments": [
+     "Billing",
+     "Finance"
+    ]
+   },
+   {
+    "q": "D9.Q3",
+    "text": "Please provide the NNWW decision or input: main / sub transactions per posting type",
+    "departments": [
+     "Billing"
+    ]
+   },
+   {
+    "q": "D9.Q4",
+    "text": "Please provide the NNWW decision or input: flexible workflow vs. Build Process Automation final decision",
+    "departments": [
+     "Billing"
+    ]
+   }
+  ],
+  "WS-S13-01": [
+   {
+    "q": "G11.Q1",
+    "text": "Please confirm the business rules, volumes and test cases in the G11 functional specification – embedded secure card-payment page for agents.",
+    "departments": [
+     "Credit & Collections"
+    ]
+   },
+   {
+    "q": "G11.Q2",
+    "text": "Please provide the NNWW decision or input: payment processor confirmation of the hosted page and session API for agents (processor from decision MP-D05; SEW is no longer the card gateway)",
+    "departments": [
+     "Credit & Collections"
+    ]
+   },
+   {
+    "q": "G11.Q3",
+    "text": "Please provide the NNWW decision or input: optional confirmation callback to the SCv2 timeline",
+    "departments": [
+     "Credit & Collections"
+    ]
+   }
+  ],
+  "WS-S11-01": [
+   {
+    "q": "initial load (data migration).Q1",
+    "text": "Which customers are in scope for the initial load: active customers only, or also inactive customers, and if so for how many years?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ],
+  "WS-S11-08": [
+   {
+    "q": "initial load (data migration).Q1",
+    "text": "Which customers are in scope for the initial load: active customers only, or also inactive customers, and if so for how many years?",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   },
+   {
+    "q": "initial load (data migration).Q2",
+    "text": "Who owns each cleansing rule (duplicates, addresses, locks, Z-fields) and by when can corrections be made in S/4?",
+    "departments": [
+     "Customer Service",
+     "IT & Records"
+    ]
+   }
+  ],
+  "WS-S11-04": [
+   {
+    "q": "IVR APIs.Q1",
+    "text": "Please provide the NNWW decision or input: IVR vendor and final function list (payment posting via IVR in or out of scope)",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "IVR APIs.Q2",
+    "text": "Please provide the NNWW decision or input: verification method: ZIP vs. PIN",
+    "departments": [
+     "Customer Service"
+    ]
+   },
+   {
+    "q": "IVR APIs.Q3",
+    "text": "Please provide the NNWW decision or input: exact S/4 service technical names verified in the system",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ]
+ },
+ "questions_add": {
+  "WS-S07-03": [
+   {
+    "q": "SC-X02.Q1",
+    "text": "Which staff should see the 'View customer portal' button that opens MiAdmin for the customer's account, and must the agent sign on to MiAdmin without a second login?",
+    "departments": [
+     "Customer Service"
+    ]
+   }
+  ]
+ },
+ "new_rows": [
+  {
+   "sprint": "S8",
+   "week": 18,
+   "day": "Tue",
+   "slot": "13:30",
+   "duration": "1.5 h",
+   "type": "Design walkthrough",
+   "workshop": "SC-I07 Inbound SMS and SC-I08 Automatic Interaction from Case – design walkthrough",
+   "bpd": "BPD-09",
+   "participants": "Customer Service key users, IT telephony, SMS provider (if selected)",
+   "integrator": "BPD team lead, developer, functional owner, test analyst",
+   "departments": "Customer Service, IT & Records",
+   "objectives": "Walk through FS / TDD of SC-I07 and SC-I08 with the business\nAgree the SMS scope for go-live and the rule for building SC-I08\nConfirm the test cases and test data",
+   "agenda": "15 min – Requirement and scope recap (FS)\n30 min – Solution walkthrough (TDD): text message to interaction and case, case number sent back by text; automatic interaction for agent cases older than 30 minutes without one\n30 min – Open points and decisions\n15 min – Test cases and test data",
+   "inputs": "FS / TDD SC-I07 and SC-I08 (sent with the invitation)\nBPD-09 workshop 1 and 2 decisions (SMS scope, SC-I08 rule)",
+   "decisions": "SMS at go-live, in a later phase or not at all; SMS provider and webhook\nWhich text-message topics create a case (for example leak reports) and the reply text with the case number\nSC-I08: measure the share of agent cases without an interaction for 4 weeks after go-live; build only if it is 5 % or more",
+   "outputs": "Decisions logged; TDD updated\nDefinition of Ready confirmed",
+   "questions": [
+    {
+     "q": "SC-I07.Q1",
+     "text": "Which SMS provider will NNWW use, and should customers be able to report issues by text message at go-live, in a later phase or not at all?",
+     "departments": [
+      "Customer Service",
+      "IT & Records"
+     ]
+    },
+    {
+     "q": "SC-I07.Q2",
+     "text": "Which text-message topics should create a case (for example a leak report), and what should the reply with the case number say?",
+     "departments": [
+      "Customer Service"
+     ]
+    },
+    {
+     "q": "SC-I08.Q1",
+     "text": "Do you agree to measure, for 4 weeks after go-live, how many agent cases have no interaction, and to build the automatic interaction only if this is 5 % or more?",
+     "departments": [
+      "Customer Service"
+     ]
+    }
+   ]
+  },
+  {
+   "sprint": "S10",
+   "week": 23,
+   "day": "Wed",
+   "slot": "13:30",
+   "duration": "1.5 h",
+   "type": "Backlog refinement",
+   "workshop": "Backlog refinement for Sprint 11 – BPD-09 Agent Desktop and channels",
+   "bpd": "BPD-09",
+   "participants": "Key users of BPD-09 (Customer Service leads, team leads of billing, field and specialist teams), IT telephony",
+   "integrator": "Product Management, BPD team leads",
+   "departments": "Customer Service, IT & Records",
+   "objectives": "Refine the 9 BPD-09 user stories and 3 enabler stories not yet refined (ST-09.010–ST-09.023, without the D8 and G12 enablers ST-09.014 and ST-09.015)\nConfirm acceptance criteria and test data",
+   "agenda": "10 min – Sprint goal and dependencies (D8, SC-I07, SC-I08)\n15 min – ST-09.010 1.1 Call transfer with context; ST-09.011 1.3 Recording a call when the CTI widget is down\n15 min – ST-09.012 1.8 Leak report by text message and ST-09.016 SC-I07; ST-09.013 1.9 and ST-09.017 SC-I08 automatic interaction (conditional)\n15 min – ST-09.018 1.2 Search entities per role; ST-09.019 1.2 Create menu per team; ST-09.023 1.2 Team page layouts\n15 min – ST-09.020 1.3 Walk-in contact in the Interaction Log; ST-09.021 1.2 'View customer portal' button (SC-X02); ST-09.022 SC-I09 MiPortal activity on the timeline (optional)\n20 min – Ready / not ready decisions",
+   "inputs": "SAFe Backlog v2.0\nStory acceptance criteria\nBPD-09 workshop 2 decisions (search, Create menu, page layouts)",
+   "decisions": "Stories Ready for Sprint 11\nSC-I09 kept out of the baseline or added by change request",
+   "outputs": "Refined stories; DoR met",
+   "questions": []
+  },
+  {
+   "sprint": "S12",
+   "week": 26,
+   "day": "Wed",
+   "slot": "09:00",
+   "duration": "2 h",
+   "type": "Design walkthrough",
+   "workshop": "BPD-10 Case-Stage Integrations SC-I10 / SC-I11 and S/4 New Service Functions – design walkthrough",
+   "bpd": "BPD-10",
+   "participants": "New Services key users (Supervisor, Administrative Technician, Engineering Specialist), Distribution Services, WW Accounting, Metering & AMI, S/4HANA programme (TMD, PM, IS-U)",
+   "integrator": "BPD team lead, developer, functional owner, test analyst",
+   "departments": "New Services, Finance, Field Services, Metering & AMI",
+   "objectives": "Walk through FS / TDD of SC-I10, SC-I11 and the S/4 New Service functions with the business\nAgree which case-stage integrations are built\nConfirm the test cases and test data",
+   "agenda": "15 min – Requirement and scope recap (FS)\n45 min – Solution walkthrough: fee cleared to the case (SC-I10), device installed to the case (SC-I11), S/4 New Service function, NSI order, Cityworks interfaces #27 / #18, TMD Dashboard from the case\n45 min – Open points and decisions\n15 min – Test cases and test data",
+   "inputs": "FS / TDD SC-I10, SC-I11 and the S/4 New Service functions (sent with the invitation)\nBPD-10 workshops 2, 3 and 5 decisions",
+   "decisions": "SC-I10 NSI fee cleared to the case (stage Paid): agreed or not; own flow or an extra D4 event\nSC-I11 S/4 event 'DeviceInstalled' to the case (stage Installed – ready for move-in): agreed or not, or closure through D5 only\nS/4 New Service function (S4-NSV-01): fee lines and unreleased NSI order with the case ID; SDF variant\nCreate NSI Order (S4-NSV-02) remediated or retired; ZFPE1M mass posting (S4-NSV-04) retired in favour of Manual Posting (to be confirmed by the S/4HANA programme)\nNSI Work Order Details report (S4-NSV-03) as the daily move-in list when D5 / SC-I11 are not used\nInterfaces #27 and #18 carry the case ID to and from Cityworks\nTMD Dashboard from the case: keep the custom transaction or move to S/4 standard apps",
+   "outputs": "Decisions logged; TDD updated\nDefinition of Ready confirmed",
+   "questions": [
+    {
+     "q": "SC-I10.Q1",
+     "text": "Should the case move to stage Paid automatically when the fee is cleared (SC-I10), or will the New Services technician set it after checking the account?",
+     "departments": [
+      "New Services",
+      "Finance"
+     ]
+    },
+    {
+     "q": "SC-I11.Q1",
+     "text": "When the NSI work is completed, which signal should set the case to 'Installed – ready for move-in': the Cityworks work-order closure (D5), the S/4 'DeviceInstalled' event (SC-I11), or the daily report only?",
+     "departments": [
+      "New Services",
+      "Field Services",
+      "Metering & AMI"
+     ]
+    },
+    {
+     "q": "S4-NSV.Q1",
+     "text": "Do New Services staff still need the TMD Dashboard as it works today, or can the S/4 standard apps for connection objects, premises, installations and devices replace it?",
+     "departments": [
+      "New Services"
+     ]
+    }
+   ]
+  },
+  {
+   "sprint": "S12",
+   "week": 27,
+   "day": "Wed",
+   "slot": "13:30",
+   "duration": "1.5 h",
+   "type": "Backlog refinement",
+   "workshop": "Backlog refinement for Sprints 13–15 – BPD-10 New Services",
+   "bpd": "BPD-10",
+   "participants": "Key users of BPD-10 (New Services Supervisor, Administrative Technician, Engineering Specialist); WW Accounting; Distribution Services",
+   "integrator": "Product Management, BPD team leads",
+   "departments": "New Services, Finance, Field Services",
+   "objectives": "Refine the 33 BPD-10 stories not yet refined (ST-10.002–ST-10.035, without ST-10.006) and split them over Sprints 13–15\nConfirm acceptance criteria and test data",
+   "agenda": "10 min – Sprint goals and dependencies (S/4 New Service function, Cityworks #27 / #18, G15)\n15 min – Intake and fee sheet: ST-10.002, ST-10.003, ST-10.014, ST-10.016, ST-10.018, ST-10.021\n15 min – Posting, payment and approvals: ST-10.004, ST-10.005, ST-10.015, ST-10.019, ST-10.020, ST-10.025\n15 min – Orders, closure and move-in: ST-10.007, ST-10.008, ST-10.012, ST-10.013, ST-10.017, ST-10.022, ST-10.023, ST-10.024, ST-10.026\n15 min – Demolition and flow tests: ST-10.009, ST-10.010, ST-10.011; enabler stories ST-10.027–ST-10.035\n20 min – Ready / not ready and sprint split decisions",
+   "inputs": "SAFe Backlog v2.0\nStory acceptance criteria",
+   "decisions": "Stories Ready for Sprint 13 and their split over Sprints 13–15\nStories that wait for open S/4HANA programme items (S4-NSV-01, #27 / #18, TMD Dashboard)",
+   "outputs": "Refined stories; DoR met",
+   "questions": []
+  },
+  {
+   "sprint": "S13",
+   "week": 28,
+   "day": "Tue",
+   "slot": "09:00",
+   "duration": "1.5 h",
+   "type": "Design walkthrough",
+   "workshop": "D6 PromisePay Plan Status on the Contract Account – design walkthrough",
+   "bpd": "BPD-05",
+   "participants": "Credit & Collections key users, Customer Service key users (balance answers)",
+   "integrator": "BPD team lead, developer, functional owner, test analyst",
+   "departments": "Credit & Collections, Customer Service",
+   "objectives": "Walk through FS / TDD of D6 with the business\nDecide between D6 and the fallback without development\nConfirm the test cases and test data",
+   "agenda": "15 min – Requirement and scope recap (FS)\n30 min – Solution walkthrough (TDD): PromisePay plan status on the contract account and in the Customer Hub\n30 min – Open points and decisions\n15 min – Test cases and test data",
+   "inputs": "FS / TDD D6 (sent with the invitation)\nBPD-05 workshop 1 decision on D6",
+   "decisions": "Build D6 or use the fallback (PromisePay enrolment shown as a lock and an alert)\nPromisePay status values shown to the agent and how often they are refreshed",
+   "outputs": "Decisions logged; TDD updated\nDefinition of Ready confirmed",
+   "questions": [
+    {
+     "q": "D6.Q1",
+     "text": "Is the fallback (PromisePay enrolment shown as a lock and an alert on the account) enough for agents, or do you need the plan status itself on the contract account (D6)?",
+     "departments": [
+      "Credit & Collections",
+      "Customer Service"
+     ]
+    },
+    {
+     "q": "D6.Q2",
+     "text": "Which PromisePay status values must agents see, and how current must they be (real time or daily)?",
+     "departments": [
+      "Credit & Collections"
+     ]
+    }
+   ]
+  },
+  {
+   "sprint": "S13",
+   "week": 28,
+   "day": "Wed",
+   "slot": "09:00",
+   "duration": "1.5 h",
+   "type": "Design walkthrough",
+   "workshop": "OS-P02 Processor Postings, Returns and Refunds to FI-CA as a Payment Lot (outside SCv2) – design walkthrough",
+   "bpd": "BPD-05, BPD-10",
+   "participants": "Credit & Collections and Finance key users, WW Accounting, New Services (fees on miscellaneous contract accounts), S/4HANA FI-CA team, payment processor",
+   "integrator": "BPD team lead, S/4HANA FI-CA consultant, integration developer, test analyst",
+   "departments": "Credit & Collections, Finance, New Services",
+   "objectives": "Walk through the design of OS-P02 (built in the S/4HANA FI-CA workstream, outside SCv2) with the business\nConfirm how processor payments, returns and refunds reach FI-CA and what agents see in SCv2\nConfirm the test cases and test data",
+   "agenda": "15 min – Requirement and scope recap: the SEW payment interfaces and reports it replaces\n30 min – Solution walkthrough: processor file or API to the FI-CA payment lot, returns, refunds, clearing and reports\n30 min – Open points and decisions\n15 min – Test cases and test data",
+   "inputs": "FS / TDD OS-P02 (sent with the invitation)\nBPD-05 workshops 1 and 3 and BPD-10 workshop 2 decisions",
+   "decisions": "Payment processor (decision MP-D05) and the file or API format for payments, returns and refunds\nPosting as a standard FI-CA payment lot; owner of clarification and error handling\nMiscellaneous contract accounts for New Services fees (BPD-10) covered in the same way\nReconciliation reports that replace today's SEW payment reports",
+   "outputs": "Decisions logged; TDD updated\nDefinition of Ready confirmed",
+   "questions": [
+    {
+     "q": "OS-P02.Q1",
+     "text": "Which payment processor and file or API format will deliver payments, returns and refunds, and how often (real time, several times a day or daily)?",
+     "departments": [
+      "Credit & Collections",
+      "Finance"
+     ]
+    },
+    {
+     "q": "OS-P02.Q2",
+     "text": "Who in WW Accounting clears payments that cannot be assigned to an account, and which reconciliation reports do you need in place of today's SEW payment reports?",
+     "departments": [
+      "Finance",
+      "Credit & Collections"
+     ]
+    },
+    {
+     "q": "OS-P02.Q3",
+     "text": "Must processor payments for New Services fees post to the miscellaneous contract accounts in the same way?",
+     "departments": [
+      "New Services",
+      "Finance"
+     ]
+    }
+   ]
+  },
+  {
+   "sprint": "S23",
+   "week": 48,
+   "day": "Tue",
+   "slot": "13:30",
+   "duration": "3 h",
+   "type": "Training",
+   "workshop": "Train-the-trainer – New Services",
+   "bpd": "BPD-10",
+   "participants": "New Services super-users / trainers",
+   "integrator": "Change lead, trainer",
+   "departments": "New Services",
+   "objectives": "Prepare trainers for New Services end-user training",
+   "agenda": "110 min – Role scenarios in SCv2: ZNSV case intake, fee sheet and payment, NSI order release, closure and move-in\n35 min – Training material and WalkMe\n35 min – Session plan",
+   "inputs": "Training material\nWalkMe content",
+   "decisions": "None",
+   "outputs": "Certified trainers",
+   "questions": []
+  },
+  {
+   "sprint": "S25",
+   "week": 52,
+   "day": "Wed",
+   "slot": "13:30",
+   "duration": "3 h",
+   "type": "Training",
+   "workshop": "End-user training – New Services (session 1 of [n])",
+   "bpd": "BPD-10",
+   "participants": "New Services users",
+   "integrator": "Change lead, trainer",
+   "departments": "New Services",
+   "objectives": "Train New Services users on SCv2",
+   "agenda": "110 min – Hands-on role scenarios: ZNSV cases, fees and payment, NSI order release, closure and move-in\n35 min – WalkMe and help\n35 min – Assessment",
+   "inputs": "Training material",
+   "decisions": "None",
+   "outputs": "Users trained; attendance recorded",
+   "questions": [
+    {
+     "q": "TRN-New Services.Q1",
+     "text": "How many New Services users need training, on which shifts, and which dates are blocked?",
+     "departments": [
+      "New Services"
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": "Applied F01–F37 (except as noted) and, from the Discover review, the WS-S01-01 kickoff inputs and the WS-S24-10 / WS-S24-11 participants. All facts checked against bpd01–bpd10.json, SAFe Backlog v2.0 and Sprint Backlog v1.4 (old sprint allocation used to map ST-03.xxx to ST-09.xxx and ST-06.010 to ST-10.001 / ST-10.006). F09: WS-S06-02 (removed AMI item, ST-06.013 no longer in SAFe Backlog v2.0) is re-used for the D2 walkthrough; WS-S06-06 demo line updated. F21: instead of loading the BPD-09 stories into WS-S10-01, a separate BPD-09 refinement row is added (S10 W23 Wed 13:30) and the Sprint 11 review WS-S11-11 now covers BPD-09; BPD-10 refinement row added in S12 W27 and WS-S15-03 turned into the BPD-10 increment review. The sprint split of the BPD-10 stories (Sprints 13–15) and of ST-09.010–023 (Sprint 11) is a planning assumption until the Sprint Backlog is re-issued from SAFe Backlog v2.0. F26: G15 kept in WS-S12-02; BPD lists all 10 BPDs that use G15 (BPD-08 first); decisions and question G15.Q2 say the owner is to be agreed (cross-BPD open point X1); the pack text in bpd07/bpd09.json is not changed (outside this file). F23: payment-posting line and question removed from WS-S12-02 (WS-S12-02 decisions and questions fully replaced). F24: SC-I09 added to WS-S12-02. Not taken over from the findings (client-facing rules): F09 'Effort about 10–15 days [confirm]' line and 'FS v0.1 / TDD v1.0 draft' inputs; F22 person-days; F25 '[confirm]'; F29 'BPD Workshop Pack v3.1' input (first-review wording used instead); F11/F12/F14/F17/F18 'Workshop Pack v3.1 story IDs' (inputs now 'SAFe Backlog v2.0'); F30 'FRICE-W ... Workshop Pack v3.1' (now 'Developments of the 10 BPDs'); F35 '[to confirm]' (now '(to be confirmed by NNWW)'); F24 IN-16 / IN-18 codes and 'SOW change' wording; F28 'FRICE-W' wording. 'Partners' is not in the allowed department list: dropped from the Departments I rewrote (WS-S08-02, WS-S12-02; partners named in participants instead); in the all-department rows WS-S01-01, S09-01, S17-01, S20-05, S22-01 and S24-09, Finance and Communications are added and 'Partners' is dropped (full value). Extra fixes in touched rows: 'SOW sprint' wording removed from playbacks WS-S11-10 and WS-S13-04 (titles and objectives); 'FDD (Gap Designs pack)' wording replaced in the decisions and questions I rewrote; BPD column set on refinement / review rows that said 'All'; training rows for Billing, Collections, Metering and Field also get their BPD. Check pass, client-facing clean-up in S1 and S6–S26 rows: 'FS X v0.1 / TDD X v1.0 draft' inputs replaced by 'FS / TDD X (sent with the invitation)' (19 walkthroughs, plus SC-I06 v0.2 in WS-S12-02); 'FDD (Gap Designs pack)' replaced by 'functional specification' in WS-S06-01, S07-01, S12-03, S13-01 decisions and in the questions of WS-S06-01, S07-01, S11-07, S12-03, S13-01 (duplicate question lines dropped; Billing / Communications added as contributors on the BPD-08 letter questions, Finance on the D9 threshold question); 'SvC' changed to 'SCv2' in WS-S11-04 and WS-S12-02 titles and objectives, the playback agendas WS-S09-03, S11-10, S13-04, S15-02 and the IVR question IDs of WS-S11-04 (now 'IVR APIs.Qn'); truncated demo lines rewritten in the sprint reviews WS-S07-05, S08-05, S09-04, S12-06, S13-05, S14-01 (story titles from SAFe Backlog v2.0); '[x] years' placeholder in the initial-load questions (WS-S11-01, S11-08) reworded; WS-S22-05 'Cutover plan draft' reworded. Open: test-case counts in the new walkthrough objectives are not stated (not in the sources); there is no Water Quality / Cross-Connection training row (not in the findings); the end-user training titles keep the existing '(session 1 of [n])' pattern until the session count is known; the G15 owner text in bpd07.json / bpd09.json is still inconsistent (pack, outside this file); WS-S10-02 (Sprint 10 review) still shows 0 stories, as no Sprint 10 stories exist in the current allocation."
+}
