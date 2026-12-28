@@ -1,0 +1,242 @@
+{
+ "bpd": "BPD-07",
+ "title": "Water Quality, Backflow and Regulatory Cases",
+ "source": "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6 (saved 20 December 2026)",
+ "approver": "Water Quality / Cross-Connection",
+ "co_approver": "—",
+ "wave": "2",
+ "forms": "ZNN_FRM_WQ water-quality intake form (category sections ZW1–ZW4); FRM_BKF backflow form; lead service-line replacement consent form; ZREG note template; D3 Flow Test letter (existing); MiPortal water-quality form and backflow test-report upload (Avertra)",
+ "overview": [
+  "BPD-07 covers the customer-facing side of NNWW's drinking-water obligations: water-quality complaints (taste, odour, discoloured or cloudy water, particles, suspected illness, customer-requested flow (pressure) tests), the cross-connection control / backflow programme, and Lead and Copper Rule (LCRR) inquiries. All are regulatory cases in SCv2 with their own case types (ZWQL, ZBKF), restricted-visibility categories, service levels and a complete log that may have to be evidenced to VDH ODW or EPA [confirm reporting obligations].",
+  "The main design change since v2.1 is the water-quality redesign of 18 Dec 2026. The CSR now works a ZWQL case only: form ZNN_FRM_WQ, triage, and closure steps. There is no SCv2 service order for water quality. The Water Quality back office creates the S/4 WQ notification (catalog WAT, codes ZW1–ZW4, planning plant 1001, CUST22 / CUST24) and the PM order, and enters the numbers on the case; autoflow sets Z2 / Z5. The $25 flow-test fee (ZW3, 12 GPM or more on a 5/8-inch meter) is posted in FI-CA with FPE1. No new development is needed.",
+  "SCv2 is the intake, tracking and customer-communication layer. S/4 holds WQ notifications, PM orders, flushing orders, backflow assemblies as EAM equipment with maintenance plans, the regulatory disconnection variant and (to confirm) the lead service-line inventory. Clevest executes field work through the re-platformed #36 / #38 / #345. Lab results stay in LIMS. Avertra MiPortal replaces SEW: the MiPortal water-quality form and backflow test-report upload create ZWQL / ZBKF cases through the reused interface G15."
+ ],
+ "chapters": [
+  {
+   "id": "CS-12",
+   "title": "Handle Water Quality, Backflow and Regulatory Cases",
+   "summary": "Water-quality complaints with structured intake, triage and a back-office hand-off to S/4; backflow, cross-connection and LCRR inquiries linked to S/4 EAM data; regulatory review before closure.",
+   "processes": [
+    {
+     "id": "8.3",
+     "v21_ref": "8.3",
+     "name": "Water quality complaints",
+     "sap_delivery": "Water-quality case type ZWQL (form ZNN_FRM_WQ) → back-office hand-off (R4, status Z1) → S/4 WQ notification + PM order created by the Water Quality back office → Clevest; no SCv2 service order; flow-test fee posted with FPE1",
+     "model_object": "Case (water quality) + S/4 WQ notification and PM order created by the back office",
+     "fit": "Fit - configuration",
+     "gap_resolution": "— (G15 reused for the MiPortal form; D3 Flow Test letter reused)",
+     "legacy_replaced": "#36, #38 (re-platformed with #345; no longer depend on CSR-created notifications)"
+    },
+    {
+     "id": "8.4",
+     "v21_ref": "8.4",
+     "name": "Backflow, cross-connection and LCRR inquiries",
+     "sap_delivery": "Case type ZBKF / lead service-line case; backflow data from S/4 EAM via deep link; maintenance-plan notices; regulatory disconnection variant; service orders for service-line verification and lead sample kits",
+     "model_object": "Case (backflow) + S/4 EAM",
+     "fit": "Fit - configuration",
+     "gap_resolution": "— (G15 reused for the MiPortal test-report upload)",
+     "legacy_replaced": "Backflow letters"
+    }
+   ]
+  }
+ ],
+ "config_decisions": [
+  {"topic": "Case types", "decision": "ZWQL water quality (form ZNN_FRM_WQ; no SCv2 service order – the back office creates the S/4 WQ notification); ZBKF backflow (FRM_BKF); regulatory schema ZR", "ref": "CG-04 5.0.0H"},
+  {"topic": "Service levels", "decision": "SL-URG for health risk, SL-REG regulatory register, SL-STD for ZW3 flow tests [confirm]", "ref": "CG-04 5.0.0L, 5.0.0LA"},
+  {"topic": "Mailboxes", "decision": "waterquality@ and backflow@ routed to their teams", "ref": "CG-03 4.3"},
+  {"topic": "Alerts", "decision": "A07 lead service line, A08 backflow overdue, A09 open regulatory complaint", "ref": "CG-04 5.0.0JA"},
+  {"topic": "ZWQL case flow", "decision": "Phases Intake, Investigate, Back office, Resolve, Close; mandatory To-Do steps with preconditions form the closure checklist; Input, Assignment and optional Mashup steps", "ref": "CG-04 5.0.0H / 5.0.0Q"},
+  {"topic": "ZWQL extension fields", "decision": "WQ code, whole house / isolated, glass test, fee accepted, flow result GPM, fee due, fee waiver reason, S/4 notification no., S/4 order no., scheduled date, lab result, threshold exceeded, root cause", "ref": "CG 6.1"},
+  {"topic": "ZWQL autoflow", "decision": "Category → WQ code; Z1 on hand-off; Z2 when the S/4 order no. is filled; Z5 when the field result is filled; Fee due for ZW3 at 12 GPM or more; customer e-mails", "ref": "CG 5.0.0E"},
+  {"topic": "Category to S/4 code mapping", "decision": "RG_WQL_TASTE → ZW1; RG_WQL_COLOR and RG_WQL_FLUSH → ZW2; RG_WQL_FLOW → ZW3 (new category); RG_WQL_ILLNESS → ZW4. Low pressure from a main problem stays ZFLD / MF_FLD_PRESSURE (BPD-06) [confirm boundary]", "ref": "BPD-07 Master Data Considerations"},
+  {"topic": "S/4 settings re-used", "decision": "Notification type WQ, catalog WAT (ZW1–ZW4), planning plant 1001, work centres CUST22 / CUST24 [confirm], WQ order type [confirm]; new FI-CA main / sub transaction 'Flow test fee' [confirm with Billing]; classes WATER_QUAL_* kept in S/4 for history only, not migrated [confirm]", "ref": "BPD-07 Master Data Considerations"},
+  {"topic": "Water-quality redesign (18 Dec 2026)", "decision": "CSR works the ZWQL case in SCv2 only; Water Quality back office creates the S/4 WQ notification and PM order; STD-11 / STD-12 do not carry ZWQL; configuration only, no new development", "ref": "BPD-07 Design Decisions"},
+  {"topic": "MiPortal", "decision": "MiPortal replaces SEW (MP-D01). MiPortal water-quality forms and backflow test-report uploads create ZWQL / ZBKF cases through G15 only (MP-D04). SCv2 sends acknowledgement, status and closure e-mails; S/4 / Datamatx sends backflow and lead letters (MP-D07, MP-D13)", "ref": "BPD-07 Design Decisions; MiPortal Impact and Integration Design v1.0"},
+  {"topic": "Backflow termination", "decision": "Separate disconnection processing variant 'Regulatory – backflow' (not dunning) with its own reasons; Cross-Connection Inspector approval; manager approval for critical premises", "ref": "BPD-07 Master Data Considerations; BPD-05"},
+  {"topic": "Access", "decision": "Business roles Z_WATER_QUALITY and Z_CROSS_CONNECTION; regulatory, illness and executive-referral categories visible only to Water Quality and Customer Service management", "ref": "Security, Roles and Identity Design; C-07-03"}
+ ],
+ "frice": {
+  "developments": [
+   {"id": "G15", "type": "I", "name": "Portal request to case and status (reused)", "description": "MiPortal water-quality form creates a ZWQL case; MiPortal backflow test-report upload creates a ZBKF case with the report attached; the portal reads case status. Built under BPD-09 / the MiPortal design; no BPD-07 development of its own.", "status": "Reused – built under BPD-09", "effort": "— (counted in BPD-09)"},
+   {"id": "D3", "type": "F", "name": "Flow Test letter (existing)", "description": "Existing letter reused to tell the customer the ZW3 flow result and fee.", "status": "Reused – no change [confirm]", "effort": "—"},
+   {"id": "EV-09", "type": "I", "name": "S/4 event to D4 for WQ notification / order status (optional)", "description": "Optional later step to update the case automatically from S/4. Not at go-live; the manual back-office update and control C-07-08 cover the volumes.", "status": "Deferred – not at go-live", "effort": "—"}
+  ],
+  "legacy": [
+   {"no": "36", "object": "CLEVEST to SAP (Water Quality Notifications)", "type": "I", "domain": "Field work", "disposition": "Re-platform – Integration Suite; carries the back-office WQ notifications / orders as today"},
+   {"no": "38", "object": "SAP to CLEVEST (Water Quality Notifications)", "type": "I", "domain": "Field work", "disposition": "Re-platform – Integration Suite; carries the back-office WQ notifications / orders as today"},
+   {"no": "345", "object": "Clevest water-quality interface [confirm object name]", "type": "I", "domain": "Field work", "disposition": "Re-platform with #36 / #38 [confirm]"}
+  ]
+ },
+ "backlog": {
+  "epic": {
+   "id": "EP-07",
+   "title": "Regulatory water-quality and backflow case handling",
+   "hypothesis": "For NNWW water-quality and cross-connection teams who must respond to complaints and inquiries within regulatory timelines, the SCv2 regulatory case types give an evidence-based case process that captures structured intake, hands field visits to the back office and records evidence and regulatory review before closure. Unlike phone notes and paper forms, our solution proves compliance with a complete, time-stamped record.",
+   "outcomes": "Regulatory cases closed within required timelines = 100%; complete evidence on audited cases = 100%",
+   "leading": "Water-quality cases open beyond milestone; % cases with completed intake form; ZWQL cases in Z1 more than 1 business day",
+   "mvp": "Water-quality complaint case with intake form, back-office hand-off for the S/4 notification and order, and regulatory service level",
+   "nfr": "Evidence retention per regulation; restricted access to regulatory notes"
+  },
+  "features": [
+   {"id": "FE-07.1", "type": "Business", "feature": "Water quality, backflow and LCRR cases", "benefit": "Structured regulatory cases ensure compliant response and complete evidence.", "ac": "ZWQL / ZBKF with forms, regulatory service levels, closure checklist and review step; ZWQL handed off to the Water Quality back office (Z1) for the S/4 WQ notification and PM order; no SCv2 service order for water quality; backflow data visible from S/4 EAM."},
+   {"id": "EN-07", "type": "Enabler", "feature": "Reused integrations for regulatory cases", "benefit": "Customers can report water-quality problems and testers can upload reports through MiPortal, and Clevest keeps receiving WQ work, without new development.", "ac": "G15 creates ZWQL / ZBKF cases from MiPortal and returns status; re-platformed #36 / #38 / #345 carry back-office WQ notifications and orders to Clevest; D3 Flow Test letter produced for ZW3 results."}
+  ],
+  "stories": [
+   {"id": "ST-07.001", "feature": "FE-07.1", "ref": "8.3", "story": "As a water-quality specialist, I want a water-quality case with intake form and a back-office hand-off so that complaints are investigated in time.", "ac": "Given a ZWQL case where the problem is isolated to one tap, when the CSR completes triage, then the case closes with 'Customer plumbing – advice given' and no S/4 notification is created. / Given a ZWQL case handed off, when Water Quality enters the S/4 notification and order numbers, then the case moves to Z2 and the customer receives the visit e-mail. / Given a ZW3 flow test with a result of 12 GPM or more on a 5/8-inch meter and the fee accepted, when the result is recorded, then Fee due is set to Yes and the case cannot close until the FI-CA document number or a waiver reason is entered; below 12 GPM, Fee due is No."},
+   {"id": "ST-07.002", "feature": "FE-07.1", "ref": "8.4", "story": "As a cross-connection specialist, I want backflow cases linked to S/4 device data so that disputes are resolved with facts.", "ac": "Given a ZBKF case, when I open the backflow link, then the S/4 backflow device record opens. / Given a test dispute, when I save the form, then mandatory fields are enforced. / Given a private-side lead service-line replacement request from a tenant, when the CSR saves the case, then the case waits for the property owner's consent."},
+   {"id": "ST-07.003", "feature": "EN-07", "ref": "8.3, 8.4 (G15)", "story": "As a customer using MiPortal, I want my water-quality report or backflow test report to create a case so that NNWW handles it the same way as a phone call.", "ac": "Given a MiPortal water-quality form, when it is submitted, then a ZWQL case is created through G15 against the premise and the portal shows its status. / Given a tester uploads a backflow test report in MiPortal, when it is submitted, then a ZBKF case is created with the report attached [tester access to confirm with Avertra]."},
+   {"id": "ST-07.004", "feature": "EN-07", "ref": "8.3 (#36 / #38 / #345)", "story": "As a Water Quality back-office user, I want the WQ notifications and orders I create in S/4 to reach Clevest as today so that field crews receive the work without change.", "ac": "Given a WQ notification and PM order released in S/4, when the re-platformed interface runs, then Clevest receives the work. / Given Clevest completes the work, when the result returns to S/4, then the back office can record the field result on the case and autoflow sets Z5."}
+  ]
+ },
+ "workshops": [
+  {
+   "no": 1,
+   "title": "Water-quality intake and triage",
+   "type": "Fit-to-standard + design",
+   "processes": "8.3 (steps 10–60)",
+   "hours": 2.5,
+   "attendees": "Water Quality, Customer Service, Compliance",
+   "objective": "Confirm how CSRs take water-quality contacts on every channel, complete form ZNN_FRM_WQ, triage and close at first contact where possible.",
+   "content": "Demo a ZWQL case from phone and from the MiPortal form (G15): premise identification incl. non-customers, categories RG_WQL_* and the WQ code autoflow, form ZNN_FRM_WQ common and category sections (ZW1–ZW4), glass test and isolated-tap triage, priority 1 routing to on-call, known-cause check and cluster alert, knowledge article and closure 'Advice given – resolved'.",
+   "decisions": [
+    "Water-quality complaint categories, volumes and reporting obligations (07.1)",
+    "Confirm case types and form (07.6) and service levels per category (07.7, 07.24)",
+    "Priority-1 response times and after-hours routing (07.13)",
+    "Cluster rule: 3 or more cases in a pressure zone within 24 h [confirm]",
+    "MiPortal form questions, urgent-call text and fee text (07.28)",
+    "Boundary between ZW3 flow test and low pressure from a main problem (07.25)",
+    "Mailboxes waterquality@ and backflow@ (07.8)"
+   ]
+  },
+  {
+   "no": 2,
+   "title": "Water-quality back office, field result, fee and closure",
+   "type": "Design",
+   "processes": "8.3 (steps 70–140)",
+   "hours": 2.5,
+   "attendees": "Water Quality back office and lead, Billing, Field operations, Compliance",
+   "objective": "Agree the hand-off from the ZWQL case to the S/4 WQ notification and PM order, the field result, the flow-test fee and the closure checklist.",
+   "content": "Walk through status Z1 work list, creation of the WQ notification (catalog WAT, planning plant 1001, CUST22 / CUST24) and PM order in S/4, Clevest execution via #36 / #38 / #345, entry of numbers and result on the case (Z2 / Z5), FPE1 fee posting for ZW3, lab result and threshold flag (Z6), closure checklist, D3 letter, complaint log and controls C-07-08 / C-07-09.",
+   "decisions": [
+    "Work centre rule CUST22 / CUST24 (07.18) and WQ order type; does Clevest need the order or only the notification (07.19)",
+    "Water-quality crews stay on Clevest (07.20)",
+    "Who posts the flow-test fee, amount, FI-CA transaction and thresholds for other meter sizes (07.22)",
+    "After-hours ZW4 notification: on-call or next morning (07.23)",
+    "Structured case-ID field on the notification (07.26) and migration of WATER_QUAL_* data (07.21, 07.27)",
+    "Sampling, lab result communication, evidence and retention (07.2, 07.5); flushing credit and water-loss booking (07.17)"
+   ]
+  },
+  {
+   "no": 3,
+   "title": "Backflow and cross-connection",
+   "type": "Fit-to-standard + design",
+   "processes": "8.4 (steps 10–80)",
+   "hours": 2,
+   "attendees": "Cross-Connection Control, Customer Service, Billing",
+   "objective": "Confirm the backflow programme in S/4 EAM and SCv2: notices, tester submissions, failed and overdue tests and termination.",
+   "content": "Demo the ZBKF case and deep link to S/4 EAM equipment (IE03), maintenance-plan notices (IP10), tester report via MiPortal upload (G15) or e-mail and IK11 results, tester certification check, overdue notices on the SCv2 timeline, inspector worklist and the 'Regulatory – backflow' disconnection variant.",
+   "decisions": [
+    "Backflow volumes, test cycle and dispute handling (07.4)",
+    "Test report channel and automatic posting to S/4 EAM (07.11)",
+    "Notice and termination timelines in the ordinance (07.12)",
+    "Backflow / inspection fees and contract (07.15)",
+    "Health-hazard premise flag for priority [confirm]",
+    "Alerts A07 / A08 / A09 (07.9)"
+   ]
+  },
+  {
+   "no": 4,
+   "title": "Lead service line and LCRR inquiries",
+   "type": "Design",
+   "processes": "8.4 (steps 90–140)",
+   "hours": 1.5,
+   "attendees": "Water Quality, Compliance, Customer Service",
+   "objective": "Agree the service-line inventory source, verification and sampling orders, replacement consent and lead notices.",
+   "content": "Walk through service-line material on the premise (utility and customer side), service orders for verification and lead sample kits, owner consent for private-side work, replacement PM order, lead notices (BPD-08) and the regulatory log.",
+   "decisions": [
+    "System of record for the lead service-line inventory and edit or view only (07.10, 07.3)",
+    "Show backflow due dates and service-line material in MiPortal (07.16)",
+    "Regulatory reports for VDH / EPA and format (07.14)",
+    "Annual lead notice rule [confirm current rule]"
+   ]
+  },
+  {
+   "no": 5,
+   "title": "BPD-07 playback and sign-off",
+   "type": "Playback",
+   "processes": "All",
+   "hours": 1.5,
+   "attendees": "Approver (Water Quality / Cross-Connection), Customer Service manager, Compliance",
+   "objective": "Walk the approver through the finished BPD and close remaining open questions before sign-off.",
+   "content": "End-to-end ZWQL and ZBKF cases, controls C-07-01 to C-07-09, reports, open [confirm] items and the backlog.",
+   "decisions": [
+    "Regulatory milestones, evidence and retention, escalation to Water Quality (draft 'to confirm')",
+    "Sign-off of BPD-07"
+   ]
+  }
+ ],
+ "questions": [
+  {"q": "07.1", "workshop": 1, "question": "What are the water-quality complaint categories and volumes, and which regulatory response or reporting obligations apply?", "status": "kept", "v21_ref": "07.1"},
+  {"q": "07.2", "workshop": 2, "question": "How does sampling work today, and how are results told to customers?", "status": "kept", "v21_ref": "07.2"},
+  {"q": "07.3", "workshop": 4, "question": "LCRR service-line inventory inquiries: what is the data source, which letters are sent, and what do customers ask for?", "status": "kept", "v21_ref": "07.3"},
+  {"q": "07.4", "workshop": 3, "question": "Backflow: how many devices, what test cycle, how do testers submit, what letter volumes, and how are disputes handled?", "status": "kept", "v21_ref": "07.4"},
+  {"q": "07.5", "workshop": 2, "question": "What evidence and retention rules apply to regulatory cases?", "status": "kept", "v21_ref": "07.5"},
+  {"q": "07.6", "workshop": 1, "question": "Please confirm: case types ZWQL water quality (form ZNN_FRM_WQ; no SCv2 service order – the back office creates the S/4 WQ notification) and ZBKF backflow (FRM_BKF); regulatory schema ZR (CG-04 5.0.0H). If not, what should change?", "status": "reworded", "v21_ref": "07.6"},
+  {"q": "07.7", "workshop": 1, "question": "Please confirm: service levels SL-URG for health risk, SL-REG regulatory register and SL-STD for ZW3 flow tests (CG-04 5.0.0L, 5.0.0LA). If not, what should change?", "status": "reworded", "v21_ref": "07.7"},
+  {"q": "07.8", "workshop": 1, "question": "Please confirm: mailboxes waterquality@ and backflow@ routed to their teams (CG-03 4.3). If not, what should change?", "status": "reworded", "v21_ref": "07.8"},
+  {"q": "07.9", "workshop": 3, "question": "Please confirm: alerts A07 lead service line, A08 backflow overdue, A09 open regulatory complaint (CG-04 5.0.0JA). If not, what should change?", "status": "reworded", "v21_ref": "07.9"},
+  {"q": "07.10", "workshop": 4, "question": "Which system is the record for the lead service-line inventory (S/4 connection object, GIS, separate tool), and must agents edit it or only view it?", "status": "new", "v21_ref": ""},
+  {"q": "07.11", "workshop": 3, "question": "Is the backflow test report submitted through MiPortal (G15 upload to a ZBKF case), a third-party tester portal or paper, and should results flow automatically into S/4 EAM?", "status": "new", "v21_ref": ""},
+  {"q": "07.12", "workshop": 3, "question": "What are the notice and termination timelines in NNWW's cross-connection control ordinance?", "status": "new", "v21_ref": ""},
+  {"q": "07.13", "workshop": 1, "question": "What priority-1 response times and after-hours routing apply to water-quality complaints?", "status": "new", "v21_ref": ""},
+  {"q": "07.14", "workshop": 4, "question": "Which regulatory reports (VDH, EPA) must be produced from the complaint and backflow data, and in what format?", "status": "new", "v21_ref": ""},
+  {"q": "07.15", "workshop": 3, "question": "Are backflow and inspection fees (e.g. non-compliance or retest fee) billed through S/4, and on which contract?", "status": "new", "v21_ref": ""},
+  {"q": "07.16", "workshop": 4, "question": "Should customers see backflow due dates and service-line material in MiPortal? Which data source (S/4 EAM, connection object or GIS) and read API (to confirm with Avertra)?", "status": "new", "v21_ref": ""},
+  {"q": "07.17", "workshop": 2, "question": "Is flushing water done at NNWW request credited to the customer, and how is it recorded for water-loss accounting?", "status": "new", "v21_ref": ""},
+  {"q": "07.18", "workshop": 2, "question": "Which work centre is CUST22 and which CUST24, and is the rule by code or by crew?", "status": "new", "v21_ref": ""},
+  {"q": "07.19", "workshop": 2, "question": "Which order type is used for WQ orders, and does Clevest need the order or only the notification (#36 / #38 / #345)?", "status": "new", "v21_ref": ""},
+  {"q": "07.20", "workshop": 2, "question": "Do water-quality crews stay on Clevest (not Cityworks)?", "status": "new", "v21_ref": ""},
+  {"q": "07.21", "workshop": 2, "question": "What are the characteristics of classes WATER_QUAL_TASTE, WATER_QUAL_DISCOLO and WATER_QUAL_ILLNESS (export from ECC with CL03 / CT04)?", "status": "new", "v21_ref": ""},
+  {"q": "07.22", "workshop": 2, "question": "Who posts the flow-test fee (Water Quality or Billing)? Is it still $25? Which new FI-CA main / sub transaction? What are the thresholds for meter sizes other than 5/8-inch?", "status": "new", "v21_ref": ""},
+  {"q": "07.23", "workshop": 2, "question": "Who creates the S/4 notification after hours for ZW4 illness (on-call or next morning)?", "status": "new", "v21_ref": ""},
+  {"q": "07.24", "workshop": 1, "question": "What are the service-level numbers per category (ZW1–ZW4)?", "status": "new", "v21_ref": ""},
+  {"q": "07.25", "workshop": 1, "question": "Where is the boundary between a ZW3 flow test (ZWQL) and low pressure from a main problem (ZFLD / MF_FLD_PRESSURE / ZPF, BPD-06)?", "status": "new", "v21_ref": ""},
+  {"q": "07.26", "workshop": 2, "question": "Is a structured case-ID field on the S/4 notification wanted (needed only for a later D4 event EV-09)?", "status": "new", "v21_ref": ""},
+  {"q": "07.27", "workshop": 2, "question": "Should historic WQ classification data be migrated, or kept in S/4 only (recommended: S/4 only)?", "status": "new", "v21_ref": ""},
+  {"q": "07.28", "workshop": 1, "question": "Which water-quality questions and fee text will the MiPortal form show (Avertra)?", "status": "new", "v21_ref": ""}
+ ],
+ "answered_since_v21": [],
+ "facilitator_notes": {
+  "open_points": [
+   "Regulatory milestones, evidence and retention, and escalation to Water Quality are still 'to confirm' in the draft.",
+   "Many numbers carry [confirm]: priority-1 targets (contact 1 h, site 4 h), cluster rule, backflow notice days (-30 / 0 / +30 / +45), $25 fee and 12 GPM threshold, retention of the complaint log.",
+   "Legacy #345 is named in the draft as part of the Clevest WQ path but has no v2.1 row; confirm its name and disposition.",
+   "Owner consent for lead replacement depends on BPD-02 4.6 owner allocation; lead notices depend on BPD-08; backflow termination depends on the BPD-05 disconnection mechanism.",
+   "MiPortal form content, tester access and the read API for due dates / service-line material are open with Avertra."
+  ],
+  "risks": [
+   "The ZWQL status update after the S/4 notification is manual (no D4 event at go-live). If the back office does not enter the numbers, cases stall in Z1 / Z2; control C-07-08 must be run daily.",
+   "Flow-test fee posted manually with FPE1; wrong postings below 12 GPM must be caught by C-07-09.",
+   "NNWW may push back on removing the CSR-created notification and the supervisor date check; the rejected alternatives (a)–(d) should be ready to explain.",
+   "Lead service-line inventory system of record is undecided; this can affect data migration and the MiPortal display.",
+   "Regulatory reporting formats (VDH / EPA) are unknown and may add report scope."
+  ],
+  "preparation": [
+   "Tenant: ZWQL with form ZNN_FRM_WQ and its category sections, categories RG_WQL_*, autoflow for WQ code and Z1 / Z2 / Z5, closure To-Do steps; ZBKF with FRM_BKF; restricted categories.",
+   "S/4 sandbox: notification type WQ with catalog WAT ZW1–ZW4, planning plant 1001, CUST22 / CUST24, a WQ order type, a backflow assembly as EAM equipment with a maintenance plan, a premise with service-line attributes.",
+   "Demo data: one isolated-tap case (closes at intake), one whole-house discoloured case (handed off), one ZW3 flow test above and one below 12 GPM, one illness case (priority 1), one overdue backflow assembly.",
+   "Mock-up or Avertra screenshots of the MiPortal water-quality form and backflow upload if G15 is not yet available.",
+   "Bring the rejected alternatives for 8.3 and a sample D3 Flow Test letter; ask NNWW for the ECC class export (CL03 / CT04) and the cross-connection ordinance before workshop 2."
+  ]
+ },
+ "changes_vs_v21": [
+  "8.3 redesigned (decision 18 Dec 2026): no SCv2 service order; the CSR works a ZWQL case and the Water Quality back office creates the S/4 WQ notification and PM order; v2.1 'case → SCv2 service order → S/4 → Clevest' removed.",
+  "Form renamed FRM_WQ → ZNN_FRM_WQ with category sections ZW1–ZW4, glass test and isolated-tap triage; new category RG_WQL_FLOW for flow tests.",
+  "New $25 flow-test fee rule (ZW3, 12 GPM or more on a 5/8-inch meter) posted with FPE1; D3 Flow Test letter reused; SL-STD added for flow tests.",
+  "SEW replaced by Avertra MiPortal: MiPortal water-quality form and backflow test-report upload create ZWQL / ZBKF cases through reused G15; enabler feature EN-07 and stories ST-07.003 / ST-07.004 added.",
+  "Configuration references moved from Configuration Guide v1.4 to volumes CG-03 / CG-04; new config rows for case flow, extension fields, autoflow, S/4 settings re-used and the backflow disconnection variant.",
+  "Legacy #345 added beside #36 / #38; EV-09 noted as optional, not at go-live.",
+  "Epic hypothesis, leading indicators and MVP updated to the back-office hand-off; ST-07.001 acceptance criteria rewritten.",
+  "Workshops expanded from 3 to 5 (water-quality intake, back office and fee, backflow, lead service line, playback); questions 07.10–07.28 added from the draft's Appendix B."
+ ]
+}

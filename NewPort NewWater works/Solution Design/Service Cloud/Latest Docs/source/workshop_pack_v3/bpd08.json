@@ -1,0 +1,208 @@
+{
+ "bpd": "BPD-08",
+ "title": "Customer Communications and Self-Service",
+ "source": "BPD 08 Customer Communications and Self-Service v0.6 (saved 20 December 2026)",
+ "approver": "Customer Service",
+ "co_approver": "IT (MiPortal / IVR)",
+ "wave": "2 (as in v2.1) [confirm]",
+ "forms": "13 CSR letter types requested from the case (D7); letter programs and 11 forms in S/4HANA correspondence, printed through Datamatx (D3)",
+ "overview": [
+  "BPD-08 covers 2 process areas and 3 processes: CSR letter requests (9.1), MiPortal self-service (9.2) and IVR self-service (9.3). Correspondence covers automatic, manual (the 13 CSR letter types) and mass correspondence, plus inbound documents that are stored against BP / contract account / premise and logged as an interaction.",
+  "S/4HANA output management generates and archives letters (FI-CA correspondence, D3, printed through Datamatx). SCv2 shows the standard correspondence history and lets the agent request a letter through a custom service (D7). The channel follows the customer's communication preferences and the invoice delivery method. Every document sent or received creates a customer contact in S/4 and an entry on the SCv2 timeline.",
+  "Client decision of 18 December 2026 (MP-D01): SEW is decommissioned and Avertra MiPortal (MiCustomer platform) is the customer portal and app. MiPortal reads and writes account, bill, payment, plan, move and profile data only in S/4, through Integration Suite (SC-I06, outside SvC). Requests that need a person become SCv2 cases through G15 (the only SCv2-side build for MiPortal); S/4 exceptions still reach SCv2 through D4. The new Zoom IVR calls S/4 APIs outside SvC and transfers to an agent with the account context.",
+  "One payment processor serves portal, IVR, walk-in counter, agents (G11) and New Services fees (MP-D05, InvoiceCloud preferred [to confirm with Avertra]); postings reach FI-CA as a payment lot and create no customer contact. One sender per message type (MP-D07, MP-D13): MiComm for portal, billing, payment, AMI and outage notices; SCv2 for case e-mails; S/4 / Datamatx for letters and legal notices. Avertra functions are vendor claims [to confirm with Avertra]."
+ ],
+ "chapters": [
+  {
+   "id": "CS-17",
+   "title": "Manage Customer Correspondence and Notifications",
+   "summary": "CSR letter requests for the 13 letter types, e-mail templates and branding, correspondence history and customer notifications from cases and service orders. The MiPortal decision does not change letters.",
+   "processes": [
+    {
+     "id": "9.1",
+     "v21_ref": "",
+     "name": "CSR letter request (13 letter types)",
+     "sap_delivery": "Correspondence history is standard (isu_c4c_v2_corresp_hist_get); requesting a letter is not - custom service to S/4 output management. S/4 output with Datamatx produces letters, bills and legal dunning and disconnection notices.",
+     "model_object": "Correspondence history + letter request service",
+     "fit": "Gap - NNWW extension",
+     "gap_resolution": "D3 letter programs and 11 forms in S/4 correspondence; D7 one-click letter from a case",
+     "legacy_replaced": "#215, #304, #306–#315, #318, #319"
+    }
+   ]
+  },
+  {
+   "id": "CS-18",
+   "title": "Manage Customer Self-Service Integration (MiPortal and IVR)",
+   "summary": "MiPortal account, bill, payment, plan, move and profile transactions on released S/4 APIs (SC-I06); portal service requests and review-first requests as SCv2 cases (G15); IVR self-service on S/4 APIs; exceptions raised as cases (D4).",
+   "processes": [
+    {
+     "id": "9.2",
+     "v21_ref": "",
+     "name": "MiPortal self-service (account, bills, payments, plans, moves, requests, usage)",
+     "sap_delivery": "MiPortal → API Management → Cloud Integration → released S/4 APIs (SC-I06, /portal/v1, outside SvC). Requests that need a person reach SCv2 through G15; S/4 exceptions through D4 (EV-07 ZMOV, EV-05 ZBPM). Payments through the payment processor (MP-D05) as an FI-CA payment lot. Agent 'View customer portal' via SC-X02 URL mashup to MiAdmin (configuration).",
+     "model_object": "S/4 APIs (MiPortal, SC-I06) + case (G15)",
+     "fit": "Fit - partner system",
+     "gap_resolution": "G15 portal request to case and status (proposed SOW change)",
+     "legacy_replaced": "#47–#59 (except #52, see 9.3), #377–#389 (MP-D11)"
+    },
+    {
+     "id": "9.3",
+     "v21_ref": "",
+     "name": "IVR self-service (balance, last payment, arrangement, payment)",
+     "sap_delivery": "New Zoom IVR → S/4HANA APIs (outside SvC); IVR card and bank payments go to the selected payment processor (OS-P07, MP-D05); exceptions reach SvC as ZBPM cases via D4; CTI screen pop with account context.",
+     "model_object": "S/4 APIs (IVR)",
+     "fit": "Fit - partner system",
+     "gap_resolution": "—",
+     "legacy_replaced": "#52"
+    }
+   ]
+  }
+ ],
+ "config_decisions": [
+  {"topic": "Letters", "decision": "S/4 correspondence (D3) with Datamatx; request from case optional (D7).", "ref": "CG-03; D3, D7"},
+  {"topic": "E-mail", "decision": "Mailboxes, templates and channel-organization restrictions.", "ref": "CG-03 4.3"},
+  {"topic": "Surveys", "decision": "Post-case surveys with critical-need exclusion.", "ref": "CG-03 4.8.2"},
+  {"topic": "Portal and agent workspace", "decision": "SEW is decommissioned; MiPortal (Avertra MiCustomer) is the customer portal and app (MP-D01). SCv2 is the only agent workspace; MiAgent is not licensed; MiAdmin is used only for portal administration, user support and mirroring (MP-D02) [for NNWW sign-off]. The D2 portal batch leg is retired; SEW interfaces #47–#59 and reports #377–#389 are retired or replaced (MP-D11).", "ref": "Design Decisions MP-D01, MP-D02, MP-D11"},
+  {"topic": "Self-service", "decision": "MiPortal integrates with S/4 through Integration Suite, outside SvC (SC-I06); portal requests reach SvC through G15. Zoom IVR integrates with S/4, outside SvC.", "ref": "CG-08; Solution Design v1.2 §6.0; MP-D03, MP-D04"},
+  {"topic": "Notifications", "decision": "One sender per message type: MiComm (portal, bill-ready, payment, AutoPay, AMI, outage notices and campaigns), SCv2 (case acknowledgement, status and closure e-mails, SC-I07 SMS reply), S/4 / Datamatx (letters, bills, legal notices). S/4 is the consent master.", "ref": "MP-D07, MP-D13"},
+  {"topic": "Payments", "decision": "One payment processor for portal, IVR, counter, G11 and New Services fees; postings enter FI-CA as a payment lot; no card data in MiPortal, S/4 or SCv2. [to confirm - NNWW Finance]", "ref": "MP-D05"},
+  {"topic": "Live chat", "decision": "Zoom Contact Center widget embedded in MiPortal (ZOOM_CHAT_PORTAL); any bot hands off into the Zoom queue; agents work chats in SCv2 through D8. [to confirm - City IT]", "ref": "MP-D06"},
+  {"topic": "Agent view of portal", "decision": "'View customer portal' button = MiAdmin URL mashup under SC-X02 (configuration). SC-I09 portal activity to timeline is optional.", "ref": "MP-D10"},
+  {"topic": "Usage and outage", "decision": "Interval usage from Sentryx Consumption API directly (OS-P04); billed usage from S/4. Outage map = MiOutage fed by GIS / Cityworks, if licensed; SCv2 is not the source.", "ref": "MP-D09, MP-D08"},
+  {"topic": "Portal address check", "decision": "Portal addresses checked by SAP DQM through the S/4-side integration; G10 stays SvC-side. [to confirm]", "ref": "MP-D12"},
+  {"topic": "Case types", "decision": "ZPAY and ZMOV for payment and move exceptions; G15 creates ZINC, ZWQL, ZHBL, ZMTR, ZBKF, ZCMP, ZFLD, ZACC, ZCOL [category to confirm] and ZNSV from MiPortal forms; review-first moves and owner agreements use ZMOV.", "ref": "CG-04 5.0.0H / 5.0.0Q build sheet"},
+  {"topic": "E-mail drafter prompts", "decision": "AI prompts P01–P06: high bill, payment arrangement, move-in, water quality, complaint, leak alert. AI-drafted e-mails are reviewed by the agent before sending.", "ref": "AI Configuration Design"}
+ ],
+ "frice": {
+  "developments": [
+   {"id": "D3", "type": "F", "name": "Letter programs and 11 forms in S/4HANA correspondence", "description": "Letter programs and forms - Adjustment No Basis, Cross Meter, Unauthorized Use, High Bill follow-up, Deceased, Flow Test, Payment on Closed Account and 11 forms - printed through Datamatx. Owned by BPD-08.", "status": "Required", "effort": "20–30 days (complexity H)"},
+   {"id": "D7", "type": "E", "name": "One-click letter from a case", "description": "Request part of the Customer Letter Dashboard: agent requests an S/4 letter from the case; request logged on the timeline. Owned by BPD-08.", "status": "Optional", "effort": "8–12 days (complexity M)"},
+   {"id": "G15", "type": "I", "name": "Portal request to case and status", "description": "MiPortal forms, review-first moves, owner, contractor and assistance requests create SCv2 cases with attachments; the portal pulls the status (GET /requests/{id}). Idempotency key = MiPortal request ID. The only SCv2-side build MiPortal needs; SC-I09 is optional.", "status": "Proposed (SOW change)", "effort": "13–19 days plus about 3–5 days for the extra request types [estimate] (complexity M)"}
+  ],
+  "legacy": [
+   {"no": "47–51, 53–55", "object": "SEW portal interfaces (names per RFP Attachment A) [confirm]", "type": "I", "domain": "SEW portal", "disposition": "Retire or replace - MiPortal self-service APIs (SC-I06) / OS-P01 to OS-P07 (MP-D11)"},
+   {"no": "52", "object": "SEW IVR to SAP (IVR Phone Call)", "type": "I", "domain": "SEW / payments", "disposition": "Retire - IVR payments go to the payment processor (OS-P07)"},
+   {"no": "56", "object": "SEW to SAP (Budget Bill Requests)", "type": "I", "domain": "SEW portal", "disposition": "Retire - replaced by the MiPortal self-service APIs (SC-I06)"},
+   {"no": "57", "object": "SEW to SAP (Portal Move-In Requests)", "type": "I", "domain": "SEW portal", "disposition": "Retire - replaced by the MiPortal self-service APIs (SC-I06)"},
+   {"no": "58", "object": "SEW to SAP (Portal Move-Out Requests)", "type": "I", "domain": "SEW portal", "disposition": "Retire - replaced by the MiPortal self-service APIs (SC-I06)"},
+   {"no": "59", "object": "SEW to SAP (Portal Transfer Requests)", "type": "I", "domain": "SEW portal", "disposition": "Retire - replaced by the MiPortal self-service APIs (SC-I06)"},
+   {"no": "377–379, 381–389", "object": "SEW reports and programs (names per RFP Attachment A) [confirm]", "type": "R", "domain": "SEW portal", "disposition": "Retire or replace (MP-D11)"},
+   {"no": "380", "object": "Process MCF Move-In requests", "type": "R", "domain": "SEW / payments", "disposition": "Retire - replaced by the MiPortal self-service APIs (SC-I06)"},
+   {"no": "215", "object": "Customer Letter Dashboard", "type": "R", "domain": "CRM Interaction Center", "disposition": "Retire - request part replaced by D7"},
+   {"no": "304", "object": "Adjustment Letter - Manually Triggered", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "306", "object": "Customer Credit Reference Letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "307", "object": "Customer Follow Up Letters", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "308", "object": "Customer Follow Up Letters", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "309", "object": "Customer Follow Up Letters - Adjustment Letter - No Basis", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "310", "object": "Customer Follow Up Letters - Cross Meter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "311", "object": "Customer Follow Up Letters - Unauthorized Use Letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "312", "object": "Deceased Letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "313", "object": "Flow Test Letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "314", "object": "Payment Received on Closed Account Letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "315", "object": "Report for high bill complaint follow-up", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "318", "object": "Thank you letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"},
+   {"no": "319", "object": "Water Shut-Off Letter", "type": "R", "domain": "Correspondence", "disposition": "Replace - S/4 correspondence (D3)"}
+  ]
+ },
+ "backlog": {
+  "epic": {
+   "id": "EP-08",
+   "title": "Consistent customer communications and self-service integration",
+   "hypothesis": "For NNWW customers using letters, e-mail, the MiPortal customer portal and app and the IVR who expect timely, consistent communication and self-service, the SCv2 communications and S/4 self-service APIs form an API-based communication layer that sends branded letters and e-mails from cases and lets portal and IVR transactions use the same S/4 rules. Unlike custom letter programs and point-to-point portal / IVR interfaces, our solution keeps one rule set and full correspondence history.",
+   "outcomes": "Portal / IVR transactions processed without manual rework ≥ [x]%; letters requested from cases logged in history = 100%",
+   "leading": "Portal exceptions raised as cases per week; IVR containment rate",
+   "mvp": "Letter request for top 5 CSR letters, e-mail templates, MiPortal move, account and request APIs (SC-I06, G15)",
+   "nfr": "IVR API response < [2] s; API Management security (OAuth 2.0); user-to-BP / CA binding checked on every portal call"
+  },
+  "features": [
+   {"id": "FE-08.1", "type": "Business", "feature": "Correspondence and notifications", "benefit": "Letters and e-mails from the case keep communication consistent and recorded.", "ac": "Letter request for the 13 CSR letters with approval for flagged types; branded e-mail templates; correspondence history and resend of the archived copy; one sender per message type (MP-D07)"},
+   {"id": "FE-08.2", "type": "Business", "feature": "Self-service integration (MiPortal and IVR)", "benefit": "Portal and IVR use the same S/4 rules as agents, reducing exceptions and calls.", "ac": "MiPortal account, bill, payment, plan, move and profile APIs (SC-I06); portal requests that need a person become cases (G15); IVR balance, arrangement and payment flows; payments through one processor as an FI-CA payment lot; exceptions create cases (D4) or transfers; agent 'View customer portal' (SC-X02)"},
+   {"id": "EN-08", "type": "Enabler", "feature": "Customer Communications and Self-Service - extensions and integrations", "benefit": "Building D3, D7 and G15 closes the gaps in this BPD with clean-core extensions, so the business features work end to end.", "ac": "Each enabler story accepted; clean-core rules met (released APIs, no SAP object modification); monitoring and error handling in place"}
+  ],
+  "stories": [
+   {"id": "ST-08.001", "feature": "FE-08.1", "ref": "9.1", "story": "As a CSR, I want to request a standard letter from the case so that customers receive consistent letters.", "ac": "Given a case, when I request a letter type, then the letter is produced in S/4 and logged in correspondence history and on the timeline. / Given a letter type flagged 'approval required', when I submit it, then it goes to the lead's approval queue and is not generated until approved. / Given a letter sent recently, when I choose resend, then the archived copy is sent, not a regenerated one."},
+   {"id": "ST-08.002", "feature": "FE-08.2", "ref": "9.2", "story": "As a customer, I want portal requests processed with the same rules as agents so that my move or payment is handled correctly.", "ac": "Given a MiPortal move-in, when it is submitted, then it is processed through the S/4 move service (SC-I06) with the same rules. / Given a portal request that fails validation, when it is processed, then a ZMOV case is created for follow-up through D4 (EV-07); a request that needs review creates a case through G15. / Given a portal payment, when the processor confirms it, then it posts to FI-CA as a payment lot and no customer contact is created."},
+   {"id": "ST-08.003", "feature": "FE-08.2", "ref": "9.3", "story": "As a customer, I want to hear my balance and arrange payment in the IVR so that I don't need an agent.", "ac": "Given an authenticated IVR caller, when balance is requested, then the balance and last payment are returned within [2] seconds. / Given an eligible account, when a promise to pay is requested, then it is created in S/4 within the rules. / Given an API error or a zero-out, when the caller is transferred, then the agent gets a screen pop with the account already found."},
+   {"id": "ST-08.004", "feature": "EN-08", "ref": "D3", "story": "As the solution team, we need letter programs and 11 forms in S/4HANA correspondence (D3) so that customer letters are produced by S/4HANA correspondence with the City's 11 forms and printed through Datamatx.", "ac": "Given a contract account and the letter type High Bill follow-up, when the correspondence is requested in S/4, then the Adobe form is printed via Datamatx and shown in the correspondence history."},
+   {"id": "ST-08.005", "feature": "EN-08", "ref": "D7", "story": "As the solution team, we need one-click letter from a case (D7) so that an agent can request a letter from the case in one click.", "ac": "Given a ZHBL case, when the agent runs Request Letter, then the S/4 correspondence is triggered and the request is logged on the case timeline."},
+   {"id": "ST-08.006", "feature": "EN-08", "ref": "G15", "story": "As the solution team, we need portal request to case and status (G15) so that a MiPortal request that needs a person (service request, form, complaint, review-first move, owner, contractor or assistance request) becomes an SCv2 case and MiPortal reads the case status.", "ac": "Given a MiPortal form, when it is submitted, then G15 creates one SCv2 case of the mapped type with the attachments and the portal shows the case number. / Given a second call with the same MiPortal request ID, when it is processed, then no duplicate case is created. / Given an open case, when the customer opens the request, then the portal shows the mapped customer status read from G15. / Given the case is closed, then SCv2 sends the closure e-mail and MiComm sends no duplicate notice."}
+  ]
+ },
+ "workshops": [
+  {"no": 1, "title": "Correspondence, letters and e-mail notifications", "type": "Fit-to-standard + design", "processes": "9.1", "hours": 2.5, "attendees": "Customer Service, Billing, Communications, Customer Service back office", "objective": "Confirm the letter catalogue, channel rules, approvals and the D3 / D7 scope, and agree one sender per message type.", "content": "Demo SCv2 correspondence history and resend of an archived copy; walk through the letter request flow (steps 10–120): type list filtered by account situation, channel default from preferences, locked legal text, PDF preview, approval queue, S/4 output and Datamatx routing, returned mail / bounce task. Show e-mail templates and AI drafter prompts P01–P06. Review the proposed 13 letter types and the automatic correspondence inventory.", "decisions": ["Final 13 CSR letter types, owners and which need approval (08.1, 08.14)", "E-mail vs print and channel rules; legal notices always by US mail", "Template ownership, branding and languages (08.2, 08.17)", "Confirm D3 (Required) and D7 (Optional) or the no-development fallback (08.12, 08.13)", "Print / mail vendor, e-mail / SMS service and archive repository (08.15, 08.16)", "Confirm CG-03 decisions on letters, e-mail and surveys (08.8–08.10)", "Retention period per the NNWW records schedule"]},
+  {"no": 2, "title": "MiPortal self-service and portal requests (G15)", "type": "Design", "processes": "9.2", "hours": 3, "attendees": "Customer Service, IT, Finance / Payments, Communications, Avertra (MiPortal), payment processor", "objective": "Agree the MiPortal go-live scope, the G15 request-to-case mapping, payments and notification owners.", "content": "Walk through the 9.2 flow (steps 10–120): registration and BP / CA linking, account and usage reads (S/4, Sentryx), payments on the processor page and FI-CA payment lot, paperless / AutoPay / budget billing, arrangements, start / stop / transfer, landlord and contractor personas, portal forms to G15 cases, live chat (Zoom, D8), preferences and consent, MiComm notices, exception cases (G15 / D4), and the agent 'View customer portal' mashup (SC-X02). Review the G15 case-type mapping and status values.", "decisions": ["MiPortal functions in scope at go-live and SEW user / AutoPay / token / paperless migration (08.4)", "Payment processor and who decides (08.21, MP-D05)", "Notification owners per message type (08.6, MP-D07, MP-D13)", "Timeline needs: is SC-I09 needed (08.7)", "Document upload handling with G15 (08.19)", "Mass notification tool for boil-water / main-break (08.20)", "Confirm the self-service decision (08.11)", "Portal registration verification factors and MFA (08.22)", "ZCOL category for bill-assistance cases (08.24)", "Confirm G15 as a SOW change", "MiAdmin only for portal administration, user support and mirroring; MiAgent not licensed (MP-D02) [for NNWW sign-off]"]},
+  {"no": 3, "title": "IVR self-service and agent hand-off", "type": "Design", "processes": "9.3", "hours": 2, "attendees": "Customer Service, contact centre management, IT, IVR vendor, payment processor", "objective": "Agree IVR intents, authentication, payment and arrangement rules and the transfer / screen-pop design.", "content": "Walk through the 9.3 flow (steps 10–110): interruption announcement, ANI matching and authentication, balance read-out, processor IVR payment flow (OS-P07), arrangement offer, no-water / leak reporting, customer contact read-back, transfer by intent with CTI data to SCv2 (Custom_1-4), fallback call flow.", "decisions": ["IVR self-service functions at go-live (08.5)", "Authentication factors and attempt limits; commercial accounts (08.18)", "Payment limits: future-dated payments, cancellations, overpayments (08.25)", "Arrangement offer rules when disconnection is pending (08.23)", "Phone number clean-up (E.164) for ANI matching"]},
+  {"no": 4, "title": "BPD-08 playback and sign-off", "type": "Playback", "processes": "All", "hours": 1.5, "attendees": "Approver (Customer Service) + co-approver (IT - MiPortal / IVR)", "objective": "Walk the approvers through the finished BPD-08 and agree sign-off.", "content": "Summary of processes, design decisions MP-D01 to MP-D13, FRICE-W (D3, D7, G15), legacy dispositions, controls, reports, open [confirm] items and the backlog.", "decisions": ["Sign-off of BPD-08", "Remaining open items owners and dates"]}
+ ],
+ "questions": [
+  {"q": "08.1", "workshop": 1, "question": "Which of the 13 CSR letters are still needed; triggers, approvals, print vs e-mail?", "status": "kept", "v21_ref": "08.1"},
+  {"q": "08.2", "workshop": 1, "question": "Branding and template standards for e-mail and letters; languages.", "status": "kept", "v21_ref": "08.2"},
+  {"q": "08.3", "workshop": 1, "question": "What correspondence history must agents see?", "status": "kept", "v21_ref": "08.3"},
+  {"q": "08.4", "workshop": 2, "question": "Which MiPortal functions are in scope at go-live (17 functional areas, RFP §2.3), and how are the ≈111,000 SEW users, AutoPay set-ups, card tokens and paperless flags migrated (OS-P08) [to confirm with Avertra]? Does MiPortal go live with S/4 and SCv2?", "status": "reworded", "v21_ref": "08.4"},
+  {"q": "08.5", "workshop": 3, "question": "Which IVR self-service functions are required in the new IVR (balance, last payment, arrangements, payment)? IVR payments use the selected payment processor (MP-D05).", "status": "kept", "v21_ref": "08.5"},
+  {"q": "08.6", "workshop": 2, "question": "Proactive notifications (outage, bill ready, payment due) - channels and owners. Proposed: MiComm for portal, bill-ready, payment, AutoPay, AMI and outage notices; SCv2 for case e-mails; S/4 / Datamatx for letters and legal notices (MP-D07). Please confirm.", "status": "reworded", "v21_ref": "08.6"},
+  {"q": "08.7", "workshop": 2, "question": "Which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's timeline? Is the optional SC-I09 interface needed, or are the S/4 data and the MiAdmin view (SC-X02) enough?", "status": "reworded", "v21_ref": "08.7"},
+  {"q": "08.8", "workshop": 1, "question": "Please confirm the proposed decision - Letters: S/4 correspondence (D3) with Datamatx; request from case optional (D7) (CG-03). If not, what should change?", "status": "reworded", "v21_ref": "08.8"},
+  {"q": "08.9", "workshop": 1, "question": "Please confirm the proposed decision - E-mail: mailboxes, templates and channel-organization restrictions (CG-03 4.3). If not, what should change?", "status": "reworded", "v21_ref": "08.9"},
+  {"q": "08.10", "workshop": 1, "question": "Please confirm the proposed decision - Surveys: post-case surveys with critical-need exclusion (CG-03 4.8.2). If not, what should change?", "status": "reworded", "v21_ref": "08.10"},
+  {"q": "08.11", "workshop": 2, "question": "Please confirm the proposed decision - Self-service: MiPortal integrates with S/4 through Integration Suite, outside SvC (SC-I06), and portal requests reach SvC through G15; the Zoom IVR integrates with S/4, outside SvC (CG-08). If not, what should change?", "status": "reworded", "v21_ref": "08.11"},
+  {"q": "08.12", "workshop": 1, "question": "Development D3 - letter programs and 11 forms in S/4HANA correspondence (Required, indicative 20–30 person-days): please confirm the business need, rules and volumes in the D3 FDD. If it is not agreed under the SOW, is the no-development fallback acceptable?", "status": "kept", "v21_ref": "08.12"},
+  {"q": "08.13", "workshop": 1, "question": "Development D7 - one-click letter from a case (Optional, indicative 8–12 person-days): please confirm the business need, rules and volumes in the D7 FDD. If it is not agreed under the SOW, is the no-development fallback acceptable?", "status": "kept", "v21_ref": "08.13"},
+  {"q": "08.14", "workshop": 1, "question": "Confirm the final 13 CSR letter types, their owners and which need approval.", "status": "new", "v21_ref": ""},
+  {"q": "08.15", "workshop": 1, "question": "Which print / mail vendor and e-mail / SMS service will S/4 output use, and is SCv2 e-mail used for any customer letters?", "status": "new", "v21_ref": ""},
+  {"q": "08.16", "workshop": 1, "question": "Document archive: S/4 archive link to which content repository?", "status": "new", "v21_ref": ""},
+  {"q": "08.17", "workshop": 1, "question": "Which languages must letters, portal and IVR support? Avertra does not publish which languages MiPortal supports [to confirm with Avertra].", "status": "new", "v21_ref": ""},
+  {"q": "08.18", "workshop": 3, "question": "IVR authentication factors and attempt limits (proposed: 3 attempts, then transfer); do commercial accounts re-authenticate with the account number? Which intents can be completed without an agent at go-live?", "status": "new", "v21_ref": ""},
+  {"q": "08.19", "workshop": 2, "question": "Should MiPortal allow document upload (lease, ID) and how are uploads stored and routed? Proposed: uploads go with the G15 request as case attachments and are routed with the case.", "status": "new", "v21_ref": ""},
+  {"q": "08.20", "workshop": 2, "question": "Mass notification tool for boil-water / main-break messages: MiComm / MiOutage (if licensed), IVR outbound, or a separate emergency notification service? SCv2 is not a campaign tool.", "status": "new", "v21_ref": ""},
+  {"q": "08.21", "workshop": 2, "question": "Which payment processor serves the portal, IVR, walk-in counter, agents (G11) and New Services fees (MP-D05)? InvoiceCloud is recommended if Avertra confirms the integration. Who decides, and by when?", "status": "new", "v21_ref": ""},
+  {"q": "08.22", "workshop": 2, "question": "Which verification factors link a portal user to the BP / contract account at registration (account number + service ZIP + last payment amount or PIN), and is MFA used [to confirm with Avertra]?", "status": "new", "v21_ref": ""},
+  {"q": "08.23", "workshop": 3, "question": "Confirm that payment arrangements are not offered in MiPortal or the IVR when the account is disconnected or disconnection is pending.", "status": "new", "v21_ref": ""},
+  {"q": "08.24", "workshop": 2, "question": "Which ZCOL category is used for bill-assistance applications and plans outside the limits raised from MiPortal through G15?", "status": "new", "v21_ref": ""},
+  {"q": "08.25", "workshop": 3, "question": "Confirm that the IVR does not allow future-dated payments, cancellations or overpayments.", "status": "new", "v21_ref": ""},
+  {"q": "08.26", "workshop": 1, "question": "What is the retention period for outbound and inbound documents under the NNWW records retention schedule, and which e-mail / SMS consent rules apply?", "status": "new", "v21_ref": ""},
+  {"q": "08.27", "workshop": 2, "question": "Can the 'View customer portal' button deep link to the customer in MiAdmin with agent SSO [to confirm with Avertra]?", "status": "new", "v21_ref": ""}
+ ],
+ "answered_since_v21": [
+  {"q": "08.4 (SEW exception handling part)", "answer": "No longer needed: SEW is decommissioned (MP-D01). MiPortal exceptions become SCv2 cases through G15 (review first) or D4 (S/4 exception); SEW interfaces #47–#59 and reports #377–#389 are retired or replaced (MP-D11). The question is reworded to MiPortal scope and SEW migration.", "source": "BPD-08 v0.6 Overview; Design Decisions MP-D01, MP-D04, MP-D11"},
+  {"q": "08.7 (SC-I09 premise)", "answer": "SC-I09 is optional and not planned; agents use the S/4 data and the MiAdmin mirror (SC-X02, configuration). The question now asks only whether SC-I09 is still needed.", "source": "BPD-08 v0.6 9.2; MP-D10"}
+ ],
+ "facilitator_notes": {
+  "open_points": [
+   "SOP 9 maps to '9.4 Paperless / e-bill enrolment', but the draft has no process 9.4 (paperless enrolment is step 40 of 9.2). Align the SOP mapping before the workshop.",
+   "Legacy #47–#51, #53–#55 and #377–#389 are named in the draft only as ranges; get the object names from RFP Attachment A.",
+   "G15 is a proposed SOW change (13–19 days plus 3–5 days for extra request types); commercial agreement is needed before build.",
+   "Letter type list storage (CDD-05 / S/4 table) [confirm].",
+   "Integration Suite check that the portal technical user acts only for the linked BP / CA [to confirm with SAP].",
+   "All Avertra functions (landlord / contractor personas, MiComm, MiOutage, MiAdmin deep link, MFA, languages) are vendor claims [to confirm with Avertra].",
+   "Benefit target 'portal / IVR transactions without manual rework ≥ [x]%' and IVR API response time [2] s still to be set."
+  ],
+  "risks": [
+   "Payment processor (MP-D05) not yet chosen; this blocks portal, IVR, counter and G11 payment design and the payment-lot reconciliation.",
+   "SEW migration (≈111,000 users, AutoPay, card tokens, paperless flags) depends on Avertra and the processor; poor migration drives calls at go-live.",
+   "Vendor custom ABAP in S/4 for MiPortal needs a clean-core exception (MP-D03) [NNWW IT / RISE].",
+   "Duplicate notices if one-sender-per-message-type (MP-D07, MP-D13) is not enforced between MiComm and SCv2.",
+   "Legacy letter inventory has many near-duplicates; it must be rationalised before D3 build.",
+   "Phone numbers not clean in E.164 format reduce IVR ANI matching and push calls to agents."
+  ],
+  "preparation": [
+   "Tenant: SCv2 correspondence history on a test BP / CA with sample letters; a ZHBL case for the D7 request-letter walk-through (mock if D7 not built).",
+   "Sample letters and forms for the 13 CSR letter types and the 11 D3 forms; the automatic correspondence inventory template.",
+   "Signavio flows for 9.1, 9.2 and 9.3 (package v1.4, folder BPD-08).",
+   "G15 case-type mapping table (ZINC, ZWQL, ZHBL, ZMTR, ZBKF, ZCMP, ZFLD, ZACC, ZCOL, ZNSV, ZMOV) and the customer status values.",
+   "Notification owner matrix (MP-D07, MP-D13) per message type.",
+   "MiPortal Impact and Integration Design v1.0 and decisions MP-D01 to MP-D13; invite Avertra, the IVR vendor and the payment processor candidate.",
+   "Send the questionnaire two weeks before each workshop; request current desk guides, sample letters, volume reports and audit findings."
+  ]
+ },
+ "changes_vs_v21": [
+  "Source moved to BPD 08 v0.6 (20 December 2026); configuration references now point to split Configuration Guide volumes CG-03, CG-04 and CG-08.",
+  "FRICE-W corrected: v2.1 said 'no developments'; v3.0 lists D3 (F, Required, 20–30 days), D7 (E, Optional, 8–12 days) and G15 (I, proposed SOW change).",
+  "9.2 legacy scope widened to SEW #47–#59 (except #52) and #377–#389 per MP-D11; #215 disposition linked to D7.",
+  "9.2 now covers landlord / contractor personas, Zoom live chat (D8), MiComm notices, Sentryx interval usage, MiOutage and the MiAdmin 'View customer portal' mashup (SC-X02).",
+  "Configuration decisions added for payments (MP-D05), notification owners (MP-D07, MP-D13), live chat, usage / outage, DQM portal address check and G15 case types.",
+  "Workshops split: MiPortal (9.2) and IVR (9.3) now have separate design workshops; 4 workshops instead of 3.",
+  "Questions 08.14–08.21 added from the draft, plus 08.22–08.27 from [confirm] items; 08.4, 08.6–08.11 reworded.",
+  "Stories: acceptance criteria extended for approval, resend, payment lot, IVR transfer and G15 closure without duplicate notice; NFR adds user-to-BP / CA binding check."
+ ]
+}

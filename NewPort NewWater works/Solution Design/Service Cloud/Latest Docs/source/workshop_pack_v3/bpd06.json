@@ -1,0 +1,196 @@
+{
+ "bpd": "BPD-06",
+ "title": "Metering, AMI and Field Service Orders",
+ "source": "BPD 06 Metering, AMI and Field Service Orders v0.6 (saved 20 December 2026)",
+ "approver": "Field Services / Metering",
+ "co_approver": "[confirm] - v2.1 named Engineering (new service); new service moved to BPD-10, so a co-approver for BPD-06 is no longer stated in the draft",
+ "wave": "2",
+ "forms": "Main-break report form [confirm]; Meter Test Result letter (output in BPD-08 9.1)",
+ "overview": [
+  "BPD-06 covers 3 process areas and 9 processes (the draft heading still says 10 because it counts 10.2): meter, usage and AMI inquiries (5.1-5.6), field service requests and service orders (8.1, 8.2, 8.5), and main breaks and service interruptions (10.3). New service and development requests (10.2) moved to BPD-10 New Services and Development Requests.",
+  "Metering and AMI work stays in S/4HANA Utilities and Sentryx. SCv2 shows the data and starts the transaction through the utilities add-on services. AMI / MDM integration with S/4 is outside the SvC scope. A field order is created only when the problem cannot be solved remotely (AMI-first rule).",
+  "Customer field work starts as a case or SCv2 service order, replicates through Integration Suite (API_SERVICE_ORDER_SRV) to an S/4HANA maintenance service order that generates the PM order, and is dispatched to Clevest (customer and meter work) or Cityworks (main, hydrant and valve work). Status flows back to the SCv2 order and the case. The agent only picks an NNWW order code; it drives order type, activity type, work center, priority and reference object.",
+  "Avertra MiPortal replaces SEW. Portal requests become SCv2 cases through G15 and MiPortal reads status through G15 (GET). MiComm sends AMI leak alerts and outage notices; SCv2 sends only case and order-status e-mails. MiOutage, fed from GIS / Cityworks, is the outage map. Reconnection payments run through the single NNWW payment processor."
+ ],
+ "chapters": [
+  {
+   "id": "CS-10",
+   "title": "Handle Meter, Usage and AMI Inquiries",
+   "summary": "Customer meter-read entry, billed and hourly usage, AMI ping, remote reconnect, leak / continuous-flow / tamper alerts, implausible reads, re-reads and meter tests. Field-discovered tampering is a Meter Operations back-office process; SCv2 shows the result.",
+   "processes": [
+    {"id": "5.1", "v21_ref": "", "name": "Customer meter reading entry", "sap_delivery": "isu_c4c_v2_meter_read: estimate, validate, save, override; reading reasons 02, 09, 10 only. MiPortal read entry only if NNWW needs it [confirm]; MiPortal sends the read to S/4 through Integration Suite (SC-I06) and S/4 runs the same plausibility checks", "model_object": "Premise - meter reading", "fit": "Fit - standard", "gap_resolution": "—", "legacy_replaced": "—"},
+    {"id": "5.2", "v21_ref": "", "name": "Consumption and usage inquiry", "sap_delivery": "Billed consumption 12 cycles (isu_c4c_v2_consumption), downloadable; hourly AMI usage from Sentryx as read-only mashup. MiPortal shows billed history from S/4 (SC-I06) and interval usage directly from Sentryx (OS-P04, decision MP-D09)", "model_object": "Premise - Services / consumption", "fit": "Fit - standard", "gap_resolution": "—", "legacy_replaced": "#225"},
+    {"id": "5.3", "v21_ref": "", "name": "AMI meter status (ping) and history", "sap_delivery": "isu_c4c_v2_ami_ping; S/4 AMI framework queries Sentryx; no-response after retry raises an AMI communication BPEM for Metering", "model_object": "Premise - AMI ping", "fit": "Fit - standard", "gap_resolution": "—", "legacy_replaced": "AMI-BR3 status tools"},
+    {"id": "5.4", "v21_ref": "", "name": "Remote reconnect after payment", "sap_delivery": "AMI Remote Reconnect (isu_c4c_v2_ami) when the disconnection document is 'carried out'; S/4 reconnection order sends valve-open to Sentryx through standard AMI services; failure creates a priority-1 fallback PM order (TO-RECON) to Clevest", "model_object": "Premise - AMI remote reconnect", "fit": "Fit - standard", "gap_resolution": "—", "legacy_replaced": "#7, #12 (Sentryx reconnect)"},
+    {"id": "5.5", "v21_ref": "", "name": "Leak / continuous-flow / tamper alert follow-up", "sap_delivery": "AMI alarms handled in S/4 / Sentryx back office; the agent sees the BPEM case on the Exceptions tab and opens a case if the customer must be contacted. Alert to the customer sent by MiComm (OS-P05, replaces SEW notifier AMI-12; decision MP-D07). Field-discovered tampering handled in S/4, Clevest and Sentryx with the tamper order code; SCv2 shows premise note, order status and tampering fee", "model_object": "S/4 AMI events -> BPEM -> case", "fit": "Fit - S/4 standard (from SCv2)", "gap_resolution": "—", "legacy_replaced": "#13 (meter alerts)"},
+    {"id": "5.6", "v21_ref": "", "name": "Implausible reads, re-reads and meter tests", "sap_delivery": "S/4 BPEM / Fiori (EL27); implausible-read count on the premise card; AMI on-demand read before any re-read order; meter test result letter", "model_object": "S/4 BPEM / meter-reading correction", "fit": "Fit - S/4 standard (from SCv2)", "gap_resolution": "—", "legacy_replaced": "#209"}
+   ]
+  },
+  {
+   "id": "CS-11",
+   "title": "Manage Field Service Requests and Service Orders",
+   "summary": "Customer field work as SCv2 service orders replicated to S/4HANA maintenance service orders and PM orders executed in Clevest; order codes, priorities, chargeable items, status back to the case and the customer, cancellation.",
+   "processes": [
+    {"id": "8.1", "v21_ref": "", "name": "Service request -> field order (leak check, meter test, pressure, turn-on / off on request)", "sap_delivery": "SCv2 service order from the case / customer, replicated by API_SERVICE_ORDER_SRV to an S/4 maintenance service order that generates the PM order; NNWW utilities extension maps premise, installation and device. MiPortal forms arrive as cases through G15", "model_object": "Service order -> S/4HANA Service MSO -> PM order", "fit": "Fit - standard", "gap_resolution": "—", "legacy_replaced": "#212, #390-#397"},
+    {"id": "8.2", "v21_ref": "", "name": "Field dispatch and completion (Clevest)", "sap_delivery": "PM order -> Clevest via Integration Suite; completion on the PM order flows to the maintenance service order and back to the SCv2 service order; not-completed orders create a follow-up task and are re-issued with the same priority", "model_object": "PM order <-> Clevest", "fit": "Fit - partner system", "gap_resolution": "—", "legacy_replaced": "#35-#38"},
+    {"id": "8.5", "v21_ref": "", "name": "Order status updates to the customer", "sap_delivery": "Order status replicated from S/4 to the SCv2 service order (ServiceOrderNotification_Out); autoflow updates the case and e-mails / texts the customer. MiPortal reads status through G15 (GET); SCv2 is the only sender of case and order-status messages at go-live (decision MP-D13). Completion details read on the S/4 order through a Fiori mashup", "model_object": "Service-order status + autoflow", "fit": "Fit - standard", "gap_resolution": "—", "legacy_replaced": "—"}
+   ]
+  },
+  {
+   "id": "CS-15",
+   "title": "Handle Main Breaks and Service Interruptions",
+   "summary": "Main-break, no-water and low-pressure reports (also from non-customers) linked to one interruption event as parent-child cases; Cityworks work order; proactive notices by MiComm and the MiOutage map.",
+   "processes": [
+    {"id": "10.3", "v21_ref": "", "name": "Main break / service interruption reports", "sap_delivery": "ZINC case type (parent / child); trouble order (MB-BREAK, NW-NOWATER, LP-PRESS) routed to Cityworks or Clevest; interruption event and affected-premise list via Integration Suite; notices by MiComm; MiOutage map fed by GIS / Cityworks (OS-P06)", "model_object": "Case (parent-child)", "fit": "Fit - configuration", "gap_resolution": "D5 - Cityworks work-order number to the case", "legacy_replaced": "—"}
+   ]
+  }
+ ],
+ "config_decisions": [
+  {"topic": "Case types", "decision": "ZMTR meter / AMI, ZFLD field service, ZINC main break (parent / child, Immediate); ZHBL high bill / usage investigation also used. ZNSV new service is designed in BPD-10", "ref": "CG-04 5.0.0H / 5.0.0Q build sheet"},
+  {"topic": "Service orders", "decision": "SAP-delivered service-order content; no configuration build", "ref": "CG-07 and CG-04, 8.1, 5.0.0AH"},
+  {"topic": "Service order types (proposed)", "decision": "ZLK leak investigation, ZMT meter test, ZTO turn-on / off on request, ZPF pressure / flow check, ZWQ water-quality visit, ZMS meter size change [confirm], ZHY hydrant meter", "ref": "BPD-06 v0.6 Service order types"},
+  {"topic": "Order code catalog", "decision": "Each NNWW order code is a maintenance service product under one maintenance service transaction type (MSO1 or copy); maintained once in S/4 and value-mapped to SCv2. Keep existing codes (about 50 under ECC type ZMTR) so CSR and Clevest mappings do not change; do not reuse ZMTR as both S/4 order type and SCv2 case type", "ref": "BPD-06 v0.6 Master Data Considerations"},
+  {"topic": "Cityworks", "decision": "Work-order number to the case (D5)", "ref": "CG-04, D5"},
+  {"topic": "Sub-cases", "decision": "ZINC copy sub-case keeps the parent link; attachments not copied", "ref": "CG-04 5.0.0QA"},
+  {"topic": "AMI", "decision": "AMI / MDM integration with S/4 outside SvC scope; Sentryx by link / mashup; AMI-first rule before any field order", "ref": "CG-06, Solution Design v1.2 §6.0"},
+  {"topic": "Customer messages", "decision": "MiComm sends AMI alerts and outage notices; SCv2 sends only case and order-status messages and is the only sender of these at go-live", "ref": "Decisions MP-D07, MP-D13"},
+  {"topic": "Portal requests and status", "decision": "MiPortal requests become SCv2 cases through G15; MiPortal pulls order status through G15 (GET), no status events at go-live", "ref": "G15, IN-14, decision MP-D04"},
+  {"topic": "Priorities and same-day work", "decision": "P1 dispatched within 1 hour 24x7; P2 same business day; P3 within 3 business days; P4 by appointment [confirm]. Same-day orders outside the listed exceptions need supervisor approval on the ZFLD case", "ref": "BPD-06 v0.6 Business Rules"}
+ ],
+ "frice": {
+  "developments": [
+   {"id": "D5", "type": "I", "name": "Cityworks work-order number to the case", "description": "Cityworks interaction-record update: the Cityworks work-order number is stored on the case and visible to the agent. Replaces D4 + D5 (part). BPD-10 does not depend on D5; if agreed, the mapping should also cover S/4 NSI orders (ZNSV case ID on the order and in interface #27).", "status": "Required to keep today's automation; owned by BPD-06", "effort": "3-5 person-days (complexity L)"},
+   {"id": "G15", "type": "I", "name": "MiPortal request to case and status read", "description": "MiPortal service requests and main-break reports become SCv2 cases; MiPortal reads case / order status (GET). Used by 8.1, 8.5 and 10.3.", "status": "Dependency - not owned by BPD-06 [confirm owner]", "effort": "[confirm]"}
+  ],
+  "legacy": [
+   {"no": "7", "object": "SAP to SENTRYX - NNWW Disconnections", "type": "I", "domain": "AMI", "disposition": "Replace - S/4 standard"},
+   {"no": "12", "object": "SENTRYX to SAP - NNWW Disconnections", "type": "I", "domain": "AMI", "disposition": "Replace - S/4 standard"},
+   {"no": "13", "object": "SENTRYX to SAP - NNWW Reconnections", "type": "I", "domain": "AMI", "disposition": "Replace - S/4 standard (the draft maps #13 to meter alerts in 5.5)"},
+   {"no": "35", "object": "CLEVEST to SAP (Service Orders)", "type": "I", "domain": "Field work", "disposition": "Re-platform - Integration Suite / SCv2"},
+   {"no": "36", "object": "CLEVEST to SAP (Water Quality Notifications)", "type": "I", "domain": "Field work", "disposition": "Re-platform - Integration Suite / SCv2"},
+   {"no": "37", "object": "SAP to CLEVEST (Service Orders)", "type": "I", "domain": "Field work", "disposition": "Re-platform - Integration Suite / SCv2"},
+   {"no": "38", "object": "SAP to CLEVEST (Water Quality Notifications)", "type": "I", "domain": "Field work", "disposition": "Re-platform - Integration Suite / SCv2"},
+   {"no": "209", "object": "Correct Implausible read from CRM", "type": "R", "domain": "CRM Interaction Center", "disposition": "Retire"},
+   {"no": "212", "object": "Create Hydrant Meter Full Install from CRM", "type": "R", "domain": "CRM Interaction Center", "disposition": "Retire"},
+   {"no": "225", "object": "Report to display billed consumption history for a customer from transaction launcher", "type": "R", "domain": "CRM Interaction Center", "disposition": "Retire"},
+   {"no": "343-346", "object": "Custom RFC programs that send ECC field orders to Clevest", "type": "[confirm]", "domain": "Field work", "disposition": "Replace - Integration Suite PM order to Clevest [confirm]"},
+   {"no": "390", "object": "Automation of Schedule Records", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "391", "object": "General Service Order", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "392", "object": "Meter Service Order", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "393", "object": "Mobility Dashboard", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "394", "object": "Report to Update Service Order", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "395", "object": "Report to replace connection object in Service Order reference location with Device location", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "396", "object": "Service Order Dashboard", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"},
+   {"no": "397", "object": "Test Service Order", "type": "R", "domain": "Service orders", "disposition": "Replace - S/4 standard"}
+  ]
+ },
+ "backlog": {
+  "epic": {
+   "id": "EP-06",
+   "title": "Metering inquiries and field service orders from SCv2 to S/4HANA Service and Clevest",
+   "hypothesis": "For NNWW customers needing a field visit and the metering / field teams who report meter, leak and service problems, SCv2 service orders with S/4HANA Service and PM form an integrated field-service chain that creates the order once in SCv2, executes it in S/4 PM and Clevest, and returns live status to the case. Unlike manual order creation in ECC and RFC to Clevest, our solution gives agents live order status and bills chargeable work automatically.",
+   "outcomes": "Field orders created without re-keying = 100%; customer status calls about open orders reduced by [x]%; leak alerts contacted within [x] hours",
+   "leading": "Service-order replication failures per week; % orders with status returned to SCv2; S/4 leak and read exceptions worked as cases within SLA; remote reconnect success rate",
+   "mvp": "Meter reads, billed consumption, S/4 leak exceptions as cases and three service-order types (leak investigation, meter test, turn-on / off on request)",
+   "nfr": "Order number returned to SCv2 < [2] minutes; cancellation removes the Clevest job; P1 orders dispatched within 1 hour 24x7; S/4HANA Service licence confirmed"
+  },
+  "features": [
+   {"id": "FE-06.1", "type": "Business", "feature": "Meter, usage and AMI inquiries", "benefit": "Agents answer meter and usage questions with S/4 reading data, AMI ping and Sentryx by link, avoiding field visits.", "ac": "Meter-read entry, consumption, ping and remote reconnect available in SCv2; leak and read exceptions from S/4 visible as BPEM / cases; AMI-first rule applied before any field order"},
+   {"id": "FE-06.2", "type": "Business", "feature": "Field service requests and service orders", "benefit": "Creating orders in SCv2 and executing them through S/4HANA Service and Clevest gives live status and no re-keying.", "ac": "SCv2 service order replicates to MSO and PM order; order code drives all technical values; status returns to SCv2, the case and MiPortal; cancellation withdraws the Clevest job"},
+   {"id": "FE-06.4", "type": "Business", "feature": "Main breaks and service interruptions", "benefit": "Parent-child cases and one interruption event keep all affected customers informed from one incident.", "ac": "Reports linked to one event / parent case; affected premises show an alert; closing the parent completes subcases; notices sent by MiComm"},
+   {"id": "EN-06", "type": "Enabler", "feature": "Metering, AMI and Field Service Orders - extensions and integrations", "benefit": "Building D5 keeps today's Cityworks automation with a clean-core extension, so the business features work end to end.", "ac": "Each enabler story accepted; clean-core rules met (released APIs, no SAP object modification); monitoring and error handling in place"}
+  ],
+  "stories": [
+   {"id": "ST-06.001", "feature": "FE-06.1", "ref": "5.1", "story": "As a CSR, I want to enter a customer meter read so that bills are based on actual reads.", "ac": "Given a plausible read with reason 02, 09 or 10, when I validate and save, then the read is saved in S/4. / Given an implausible read, when I save, then a warning is shown and override needs a note and the lead role. / Given an AMI meter with a daily Sentryx read for the date, when I open the card, then I see that no customer read is needed."},
+   {"id": "ST-06.002", "feature": "FE-06.1", "ref": "5.2", "story": "As a CSR, I want to see billed consumption and reading history so that I explain usage to customers.", "ac": "Given a premise, when I open the Consumption card, then 12 billed periods in HCF are shown and downloadable. / Given an AMI meter, when the customer asks about hourly usage, then the Sentryx mashup opens from the meter; no interval data is stored in SCv2."},
+   {"id": "ST-06.003", "feature": "FE-06.1", "ref": "5.3", "story": "As a CSR, I want to check an AMI meter's status so that I can answer communication questions.", "ac": "Given an AMI meter, when I choose Ping on the meter in the premise Services tab (isu_c4c_v2_ami_ping), then the S/4 AMI status is shown in SCv2; Sentryx opens by link only for hourly usage. / Given no response after retry, when the ping ends, then an AMI communication BPEM is raised for Metering and no field order is created."},
+   {"id": "ST-06.004", "feature": "FE-06.1", "ref": "5.4", "story": "As a collections specialist, I want to see the reconnection status after payment so that I can tell the customer when service returns.", "ac": "Given a disconnection document in status 'carried out' and payment received, when S/4 creates the reconnection order, then the document and order status are visible in SCv2. / Given the remote command fails after retry, when S/4 gets the negative confirmation, then a priority-1 fallback order flagged 'AMI failed' goes to Clevest."},
+   {"id": "ST-06.005", "feature": "FE-06.1", "ref": "5.5", "story": "As a metering specialist, I want leak and continuous-flow alerts to create cases so that customers are contacted before bills spike.", "ac": "Given a continuous-flow event processed in S/4 (AMI outside SvC), when the BPEM case is created, then an SCv2 case is linked to the account [confirm case type and whether D4 still applies]. / Given the customer has alert consent, when the event is confirmed, then MiComm sends the alert and SCv2 sends only the case e-mail. / Given no consent, when the case is created, then it is routed for an outbound call or letter."},
+   {"id": "ST-06.006", "feature": "FE-06.1", "ref": "5.6", "story": "As a metering specialist, I want to open S/4 correction from the premise so that implausible reads are fixed quickly.", "ac": "Given a premise with implausible reads, when I use the deep link, then the S/4 correction app opens for that premise. / Given an AMI meter, when a re-read is needed, then an on-demand read is requested before a re-read order is created."},
+   {"id": "ST-06.007", "feature": "FE-06.2", "ref": "8.1", "story": "As a CSR, I want to create a service order from a case so that field work starts without re-keying.", "ac": "Given a ZFLD case, when I create a ZLK service order with premise and order code, then it replicates to an S/4 maintenance service order and PM order. / Given an open order with the same code at the premise, when I try to create another, then the system blocks it. / Given a replicated order, when S/4 confirms, then the S/4 order number is shown in SCv2."},
+   {"id": "ST-06.008", "feature": "FE-06.2", "ref": "8.2", "story": "As a field dispatcher, I want orders sent to Clevest and completions returned so that technicians work from one queue.", "ac": "Given a PM order, when it is released, then it is sent to Clevest. / Given a not-completed code from Clevest, when the status reaches SCv2, then a task goes to the case owner and the order is re-issued with its original priority. / Given a cancelled SCv2 service order, when the cancellation replicates, then the PM order is set to do not execute and the Clevest job is withdrawn."},
+   {"id": "ST-06.009", "feature": "FE-06.2", "ref": "8.5", "story": "As a customer, I want to be told when my field order is completed so that I know the issue is resolved.", "ac": "Given an order completed in S/4, when the status reaches SCv2, then the case moves to Field Work Completed and I receive an e-mail / SMS by my preference. / Given I check MiPortal, when it reads the status through G15, then it shows the same status as SCv2."},
+   {"id": "ST-06.011", "feature": "FE-06.4", "ref": "10.3", "story": "As a field dispatcher, I want a parent main-break case with linked customer cases so that all affected customers are updated.", "ac": "Given a parent ZINC case, when I link affected customers, then subcases are created. / Given an active event at the location, when a new report comes in, then it is linked to the event and no new work order is created. / Given the parent is completed, when status changes, then subcases complete and customers are notified."},
+   {"id": "ST-06.012", "feature": "EN-06", "ref": "D5", "story": "As the solution team, we need the Cityworks work-order number on the case (D5) so that agents see the Cityworks work order.", "ac": "Given a Cityworks work order linked to a case, when Cityworks sends the work-order number, then the number is stored on the case and visible to the agent."}
+  ]
+ },
+ "workshops": [
+  {"no": 1, "title": "Meter reads, usage and AMI status", "type": "Fit-to-standard demo", "processes": "5.1, 5.2, 5.3", "hours": 2, "attendees": "Metering, Meter reading lead, Customer Service", "objective": "Confirm the agent meter-read, consumption and AMI ping functions fit NNWW and agree what stays in Sentryx.", "content": "Demo isu_c4c_v2_meter_read (estimate, validate, override), Consumption card in HCF, Sentryx hourly-usage mashup, AMI ping and history; MiPortal read entry option.", "decisions": ["Customer-read rules and whether MiPortal read entry is needed", "Override role for implausible reads", "Ping throttle (one per device per 15 minutes)", "Confirm AMI hourly usage, alarms and valve status stay in Sentryx / S/4"]},
+  {"no": 2, "title": "Remote reconnect, AMI alerts, tampering, implausible reads and meter tests", "type": "Design", "processes": "5.4, 5.5, 5.6", "hours": 2.5, "attendees": "Metering, Meter Operations, Billing, Collections, Customer Service", "objective": "Agree which AMI events reach SCv2, how customers are alerted, and the back-office rules for reconnect, tampering and meter tests.", "content": "Walk through reconnect after payment and fallback order, Sentryx event to BPEM to case, MiComm alerts, tampering back-office flow and SCv2 view, EL27 implausible-read worklist, meter test and result letter.", "decisions": ["Which AMI alerts create cases, and the case type", "Suppression window and auto-close rule", "Same-day reconnection hours and after-hours fee", "Meter-test fee, tolerance and refund rule"]},
+  {"no": 3, "title": "Service orders end to end (SCv2 -> S/4HANA Service -> PM -> Clevest)", "type": "Fit-to-standard + design", "processes": "8.1, 8.2, 8.5", "hours": 3, "attendees": "Field Services, Dispatch, Customer Service, Clevest admin, IT", "objective": "Prove the service-order chain and status return, and agree change / cancel and customer notification rules.", "content": "Demo case -> SCv2 service order -> MSO / PM order -> Clevest -> completion and status back; duplicate check, change restriction after dispatch, not-completed handling, MiPortal status read (G15), completion details via S/4 Fiori mashup.", "decisions": ["Order types starting in SCv2 vs S/4-generated", "Clevest status codes and cancellation behaviour", "Customer messages per status and appointment windows", "Confirm D5 need and Cityworks vs Clevest routing"]},
+  {"no": 4, "title": "Order code catalog, priorities and chargeable work", "type": "Design", "processes": "8.1, 8.2", "hours": 2, "attendees": "Field Services, Metering, Billing, Finance, Customer Service supervisors", "objective": "Agree the order code catalog, priority SLAs, same-day approval rules and fees for chargeable orders.", "content": "Current NNWW order codes (about 50) mapped to maintenance service products; priority SLAs; same-day exceptions and ZFLD approval; fee schedule (re-read, SPTO second trip, meter test); follow-up orders.", "decisions": ["Final order code list and which are customer-facing in SCv2", "Priority SLAs and after-hours coverage per code", "Fee amounts and waiver rules", "Automatic follow-up orders and timing", "ZMS meter size change in scope"]},
+  {"no": 5, "title": "Main breaks and service interruptions", "type": "Design", "processes": "10.3", "hours": 1.5, "attendees": "Distribution, Field Services, Customer Service, Communications, GIS", "objective": "Agree the event model, affected-premise source and customer communications for interruptions.", "content": "Walk through report intake (incl. non-customers and MiPortal), event check and linking, trouble order to Cityworks / Clevest, event iFlow and premise alerts, MiComm notices, MiOutage map, aged-order closure.", "decisions": ["Parent-case / event trigger", "Source of the affected-premise list", "Boil-water advisories: MiComm or separate tool", "Quiet hours and suppression rules"]},
+  {"no": 6, "title": "BPD-06 playback and sign-off", "type": "Playback", "processes": "All", "hours": 1.5, "attendees": "Approver (Field Services / Metering) + co-approver [confirm]", "objective": "Play back the agreed design and decisions and get sign-off of BPD-06.", "content": "Summary of decisions, open items, D5 status, backlog EP-06.", "decisions": ["Sign-off of BPD-06", "Owner and date for each remaining open point"]}
+ ],
+ "questions": [
+  {"q": "06.1", "workshop": 1, "question": "Customer meter-read submissions: channels, validation and volumes. Is read entry in MiPortal needed?", "status": "reworded", "v21_ref": "06.1"},
+  {"q": "06.2", "workshop": 1, "question": "Which meter data do agents need in SCv2 (device, reading history, consumption)? Please confirm that AMI hourly usage, alarms and valve status stay in Sentryx / S/4 and are opened by link.", "status": "kept", "v21_ref": "06.2"},
+  {"q": "06.3", "workshop": 2, "question": "AMI events handled in S/4 / Sentryx (leak, continuous flow, tamper): which of them should reach SCv2 as a case, and which are handled fully outside SCv2?", "status": "reworded", "v21_ref": "06.3"},
+  {"q": "06.4", "workshop": 2, "question": "Meter-test requests: fees, process and results letter.", "status": "kept", "v21_ref": "06.4"},
+  {"q": "06.5", "workshop": 3, "question": "Field order types today and monthly volumes; which start from a CSR and which are system-generated?", "status": "kept", "v21_ref": "06.5"},
+  {"q": "06.6", "workshop": 3, "question": "Clevest: order types supported, status codes returned, cancellation behaviour, appointment windows.", "status": "kept", "v21_ref": "06.6"},
+  {"q": "06.7", "workshop": 3, "question": "Should customers receive appointment windows or order-status notifications? The draft proposes messages on Dispatched, En route (optional), Completed and Not completed.", "status": "reworded", "v21_ref": "06.7"},
+  {"q": "06.8", "workshop": 4, "question": "Chargeable services and price list (meter test, re-read, SPTO second trip); billing method. New connection and hydrant meter fees are covered in BPD-10.", "status": "reworded", "v21_ref": "06.8"},
+  {"q": "06.10", "workshop": 5, "question": "Main-break and outage communication process; how affected customers are identified and notified.", "status": "kept", "v21_ref": "06.10"},
+  {"q": "06.11", "workshop": 2, "question": "Customer timeline (information only, no case): should leak or high-usage notices already sent by MiComm (S/4 / Sentryx triggers) show on the customer's timeline? Which notice types?", "status": "reworded", "v21_ref": "06.11"},
+  {"q": "06.12", "workshop": 3, "question": "Customer timeline (information only, no case): should completed field orders (turn-on, meter exchange, repair) show on the customer's timeline with the completion date?", "status": "kept", "v21_ref": "06.12"},
+  {"q": "06.13", "workshop": 5, "question": "Customer timeline (information only, no case): should outage or main-break notices show on the timeline of affected customers? Which system is the source and how are the affected premises identified?", "status": "kept", "v21_ref": "06.13"},
+  {"q": "06.14", "workshop": 1, "question": "Please confirm the proposed decision - Case types: ZMTR meter / AMI, ZFLD field service, ZINC main break (parent / child, Immediate) (CG-04 / 5.0.0H). ZNSV is now in BPD-10. If not, what should change?", "status": "reworded", "v21_ref": "06.14"},
+  {"q": "06.15", "workshop": 3, "question": "Please confirm the proposed decision - Service orders: SAP-delivered service-order content; no standard service-order integration build (CG-07 and CG-04 / 8.1, 5.0.0AH). If not, what should change?", "status": "reworded", "v21_ref": "06.15"},
+  {"q": "06.16", "workshop": 3, "question": "Please confirm the proposed decision - Cityworks: work-order number to the case (D5) (CG-04 / D5). If not, what should change?", "status": "reworded", "v21_ref": "06.16"},
+  {"q": "06.17", "workshop": 5, "question": "Please confirm the proposed decision - Sub-cases: ZINC copy sub-case keeps the parent link; attachments not copied (CG-04 / 5.0.0QA). If not, what should change?", "status": "reworded", "v21_ref": "06.17"},
+  {"q": "06.18", "workshop": 1, "question": "Please confirm the proposed decision - AMI: AMI / MDM integration with S/4 outside SvC scope; Sentryx by link (CG-06 / Solution Design v1.2 §6.0). If not, what should change?", "status": "reworded", "v21_ref": "06.18"},
+  {"q": "06.19", "workshop": 3, "question": "Development D5 - Cityworks work-order number to the case (required to keep today's automation, indicative 3-5 person-days): please confirm the business need, rules and volumes in the D5 FDD. If it is not agreed under the SOW, is the no-development fallback acceptable?", "status": "kept", "v21_ref": "06.19"},
+  {"q": "06.20", "workshop": 4, "question": "Final list of NNWW order codes and which ones are customer-facing in SCv2 versus back-office only.", "status": "new", "v21_ref": ""},
+  {"q": "06.21", "workshop": 3, "question": "Which work goes to Cityworks and which to Clevest (hydrant flushing, curb-stop repair, service-line leaks)?", "status": "new", "v21_ref": ""},
+  {"q": "06.22", "workshop": 5, "question": "Source of the affected-premise list for main breaks (GIS valve isolation trace, manual street list, pressure zone)?", "status": "new", "v21_ref": ""},
+  {"q": "06.23", "workshop": 4, "question": "Priority SLAs and after-hours coverage per order code; after-hours fee rules.", "status": "new", "v21_ref": ""},
+  {"q": "06.24", "workshop": 3, "question": "Should customers be able to pick appointment windows (MiPortal / agent) from Clevest capacity, or only a preferred date? [to confirm with Avertra]", "status": "new", "v21_ref": ""},
+  {"q": "06.25", "workshop": 5, "question": "Are boil-water advisories issued through MiComm or a separate emergency notification tool? (SCv2 is not a campaign tool, decision MP-D07)", "status": "new", "v21_ref": ""},
+  {"q": "06.26", "workshop": 2, "question": "Meter test tolerance, fee and refund rule; letter wording for meter test results.", "status": "new", "v21_ref": ""},
+  {"q": "06.27", "workshop": 4, "question": "Automatic follow-up orders (e.g. turn-on after customer repair): which codes and after how many days?", "status": "new", "v21_ref": ""},
+  {"q": "06.28", "workshop": 2, "question": "AMI event handling: is a 72-hour suppression window per device and event type right, and should the case auto-close after three days with no continuous flow?", "status": "new", "v21_ref": ""},
+  {"q": "06.29", "workshop": 2, "question": "Same-day reconnection after payment: what is the commitment in hours, and when does the after-hours reconnection fee apply?", "status": "new", "v21_ref": ""},
+  {"q": "06.30", "workshop": 1, "question": "Which role may override an implausible customer read (proposed: Customer Service Lead), and what is the re-read / check-meter order code (e.g. ZCKM)?", "status": "new", "v21_ref": ""},
+  {"q": "06.31", "workshop": 3, "question": "Should a satisfaction survey be sent when all orders on a case are closed? Which completion details do agents need from the S/4 order?", "status": "new", "v21_ref": ""},
+  {"q": "06.32", "workshop": 4, "question": "Is a meter size change (ZMS, meter exchange without a new tap or New Services fee) an SCv2 order type, or handled in BPD-10?", "status": "new", "v21_ref": ""},
+  {"q": "06.33", "workshop": 4, "question": "Order history at go-live: how long should completed legacy orders stay read-only (proposed 24 months), and what are field-order volumes per year and peak per day during main breaks?", "status": "new", "v21_ref": ""}
+ ],
+ "answered_since_v21": [],
+ "facilitator_notes": {
+  "open_points": [
+   "5.5 case type is not consistent: 5.5 text says the agent opens a ZMTR case, step 40 says case type 'Leak / High Usage', ST-06.005 says ZBPM (not in the case-type list). Confirm before workshop 2.",
+   "D4 still appears in the MVP and ST-06.005, but the FRICE-W inventory says D5 replaces D4 + D5 (part). Clarify if any D4 scope is left.",
+   "Co-approver for BPD-06 is not stated now that new service moved to BPD-10.",
+   "G15 owner and status are not in this BPD; confirm with the BPD that owns MiPortal integration.",
+   "Whether the standard service-order integration returns the order long text (completion remarks) is to be confirmed in build.",
+   "Legal / regulatory requirements are 'N/A - to be confirmed in workshop'."
+  ],
+  "risks": [
+   "S/4HANA Service licence still to confirm; the whole service-order chain depends on it.",
+   "Every active premise needs a functional location for order reference; migration must create them.",
+   "District derivation from city + ZIP needs a mapping table (source GIS [confirm]); location-only orders fail without it.",
+   "If D5 is not agreed, agents lose today's Cityworks work-order visibility on the case.",
+   "MiOutage map only if licensed (decision MP-D08); appointment windows depend on Avertra confirmation."
+  ],
+  "preparation": [
+   "Tenant demo data: premise with AMI meter (Sentryx mashup working), non-AMI meter, a carried-out disconnection document, an implausible read in EL27, an open BPEM leak case.",
+   "End-to-end service-order test path SCv2 -> MSO / PM -> Clevest test instance, with status return.",
+   "Current NNWW order code list (about 50 codes under ECC type ZMTR) and current fee schedule.",
+   "ZINC parent / sub-case set-up and a sample interruption event with affected premises.",
+   "Signavio process flows (package v1.4, folder BPD-06) for each process."
+  ]
+ },
+ "changes_vs_v21": [
+  "Process 10.2 New service and construction intake moved to BPD-10; chapter CS-14, FE-06.3, ST-06.010, workshop 4 (new service) and questions 06.9 (and new-connection part of 06.8) moved to BPD-10.",
+  "Cityworks legacy interfaces #17-#30 moved with new service to BPD-10; #343-#346 RFC programs to Clevest added [confirm disposition].",
+  "SEW replaced by Avertra MiPortal: MiPortal read entry option (5.1), interval usage from Sentryx (5.2), single payment processor (5.4), MiComm alerts and outage notices (5.5, 10.3), G15 portal requests and status read (8.1, 8.5), MiOutage map (10.3).",
+  "FRICE-W: D5 Cityworks work-order number is now an owned development (I, L, 3-5 days, replaces D4 + D5 part); v2.1 said 'no developments'.",
+  "Field-discovered tampering process and rules added to 5.5; remote reconnect (5.4) now covered in a workshop.",
+  "New order code model, priority SLAs, same-day approval rules, fee rules and proposed service order types (ZLK, ZMT, ZTO, ZPF, ZWQ, ZMS, ZHY) added; new design workshop 4 on order codes, priorities and fees.",
+  "ZHBL case type added to the case list; ZNSV now designed in BPD-10.",
+  "Configuration Guide references now point to split volumes CG-04, CG-06 and CG-07.",
+  "Stories ST-06.003 to ST-06.011 acceptance criteria updated to the draft (ping in SCv2, fallback order, MiComm, duplicate check, re-issue, MiPortal status).",
+  "Questions 06.20-06.27 added from the draft's Appendix B, and 06.28-06.33 from [confirm] items."
+ ]
+}
