@@ -1,0 +1,337 @@
+{
+ "questions": {
+  "01.2": {
+   "text": "Who may create or change customers today (CSR, billing, back office), and does any change need approval? In future only the master-data team changes customer master data directly in S/4; please confirm who is in that team."
+  },
+  "01.12": {
+   "text": "When and why are contract accounts created outside a move today? Volume per month? Do agents need to create a stand-alone contract account from SCv2?",
+   "internal_part": "Decide whether the CAA1 mashup is needed for stand-alone CA creation.",
+   "owner": "build team"
+  },
+  "01.13": {
+   "text": "Bankruptcy handling: steps, evidence documents and owners. Deceased customer: please confirm the proposed process (verify the death; ask for legal documents only if the death cannot be verified; survivor move-in or back-office estate handling) and the time allowed to provide paperwork."
+  },
+  "01.15": {
+   "text": "Please confirm the proposed decision – account maintenance requests use one case type (ZACC); deceased and bankruptcy evidence is stored as a legal-document attachment, not as separate case types. If not, what should change?"
+  },
+  "01.16": {
+   "text": "Please confirm the proposed decision – number ranges: S/4 owns the business partner, contract account and premise numbers; SCv2 either assigns no contract account / premise numbers of its own or uses a range reserved in S/4. Please also confirm that today's numbers are kept (BP 10 digits starting with 1; CA 12 digits starting with 2 or 22)."
+  },
+  "01.17": {
+   "text": "Please confirm the proposed decision – party roles: property manager / landlord (Z01) and authorised party (Z02) are held as a relationship and party role; no automatic e-mails go to authorised parties. If not, what should change?"
+  },
+  "01.18": {
+   "text": "Decision confirmed – addresses are validated by SAP DQM. Please agree the exception rule for an address DQM does not know (for example new construction) and how migrated addresses are checked. MiPortal addresses are checked by the same SAP DQM service in S/4.",
+   "internal_part": "Confirm the S/4-side SAP DQM set-up for MiPortal addresses (MP-D12).",
+   "owner": "S4 team"
+  },
+  "01.19": {
+   "text": "Please confirm the proposed decision – agent alerts for an invalid e-mail address (A11) and for an authorised party on file (A12). If not, what should change?"
+  },
+  "01.20": {
+   "text": "Address validation with SAP DQM (confirmed): please confirm the business rules for address checks and the expected number of address checks per month, so that DQM capacity can be sized."
+  },
+  "01.24": {
+   "see": "08.17 (BPD-08)"
+  },
+  "01.26": {
+   "text": "Will recurring card payments be offered, and will card details be stored in S/4 or only at the payment processor (one processor is proposed for all channels)?"
+  },
+  "01.27": {
+   "text": "What are the retention and deletion periods for inactive customers, bank data and ID numbers (Virginia records retention schedule)?"
+  },
+  "01.28": {
+   "text": "Is a 'group' customer type needed (for example homeowners' associations), or are these set up as organizations?"
+  },
+  "01.29": {
+   "text": "What are the rules for removing auto-pay after ACH returns (proposed: 2 returns in 12 months, or 1 return with code R02, R03 or R04) and for switching paperless back to paper after e-mail bounces (proposed: 2 consecutive bounces)?"
+  },
+  "01.31": {
+   "text": "Do agents need to see on the contract account whether the customer is registered in MiPortal?",
+   "internal_part": "Is the MiPortal user-to-BP / contract-account link held only in MiPortal, or is a portal-registration flag needed on the contract account (S/4 key-user extension)?",
+   "owner": "Avertra / S4 team"
+  },
+  "01.32": {
+   "see": "08.4 (BPD-08)"
+  },
+  "01.33": {
+   "text": "The CSR may set the dunning lock 'Payment guarantee (agency pledge)' for up to 10 calendar days. Is a weekly supervisor review of these locks enough, or must the system stop CSRs from setting other lock reasons or longer periods?",
+   "internal_part": "Decide enforcement: SCv2 role / code-list restriction or weekly lock review (the add-on calls S/4 with a technical user).",
+   "owner": "build team"
+  },
+  "01.36": {
+   "text": "Premise history and notes: how far back must occupant history be migrated (today since 2007), and must migrated CRM premise notes stay visible to agents?",
+   "internal_part": "Decide the target object for migrated CRM premise notes (ZMIG).",
+   "owner": "build team"
+  },
+  "01.37": {
+   "text": "Master-data conventions, please confirm each: (a) names are held in mixed case for display and bill print; (b) commercial and municipal organisations carry a NAICS industry code; (c) SD customer roles are set up only if miscellaneous billing in SD is used."
+  },
+  "01.38": {
+   "internal": true,
+   "owner": "Avertra",
+   "action": "Confirm that MiComm reads consent in S/4 (not copied to MiPortal), reports e-mail hard bounces, and is covered by the licence."
+  },
+  "02.1": {
+   "text": "Monthly volumes of move-in, move-out and transfer by channel: agent, MiPortal (completed automatically), MiPortal (reviewed by an agent first), MiPortal moves that fail and need follow-up, IVR, and mass / apartment complexes. Today's SEW volumes are the baseline."
+  },
+  "02.6": {
+   "text": "Service-order rule for moves: when is it turn-on versus install meter? Which rules apply to hydrants? (AMI remote valve operations run in S/4 / Sentryx, outside the SCv2 scope.)"
+  },
+  "02.13": {
+   "text": "Which documents are required for a move (lease, landlord letter, Tenant Authorization Form, deed, ID), and should they all be stored as attachments on the owner-allocation case?"
+  },
+  "02.16": {
+   "text": "Owner allocation: how do landlords request a new or changed allocation – phone, e-mail, MiPortal landlord account or paper form – and is a document (deed, management agreement) required?"
+  },
+  "02.17": {
+   "text": "Please confirm the proposed decision – normal moves use the standard move wizard; a move case (ZMOV) is created only for move exceptions. If not, what should change?"
+  },
+  "02.18": {
+   "text": "Please confirm the proposed decision – move defaults: order type, final-account payment method and dunning procedure are set by an S/4 rule (development D1); the hydrant, bankruptcy, mass and owner-allocation move programs are adapted to work without the old CRM and SEW steps (development D2). If not, what should change?"
+  },
+  "02.19": {
+   "text": "Please confirm the proposed decision – owner allocation is maintained in S/4 and opened by a link from the premise; landlord requests are logged as a move case (ZMOV) or an account maintenance case (ZACC). If not, what should change?"
+  },
+  "02.20": {
+   "text": "Please confirm the proposed decision – alerts in the move wizard are shown expanded; alerts for critical need (A01) and lead service line (A07). If not, what should change?"
+  },
+  "02.21": {
+   "text": "Please confirm the proposed decision – adding sewer / solid-waste services in the move wizard and capturing a forwarding address (G13 / G14) are planned only after SAP has confirmed how the standard product supports them. If not, what should change?"
+  },
+  "02.22": {
+   "text": "Development D1 – move-in / move-out defaults and order-type rule (required): please confirm the business need, the rules and the monthly volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "02.23": {
+   "text": "Development D2 – mass, portal and hydrant move programs without the CRM step (required once the SEW portal is retired): please confirm the business need, the rules and the monthly volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "02.24": {
+   "text": "Should sewer and solid-waste services be added automatically when a customer moves in?",
+   "internal_part": "How are installations with division categories outside 01/02/03/91 handled in the add-on move wizard – S/4 request exit or category mapping?",
+   "owner": "SAP"
+  },
+  "02.32": {
+   "text": "MiPortal: will customers be able to request a transfer of service (move from one premise to another) in MiPortal?",
+   "internal_part": "SAP: may MiPortal reuse isu_c4c_v2_move, or must it use the MCF parked document? Avertra: is transfer of service supported in MiPortal?",
+   "owner": "SAP / Avertra"
+  },
+  "02.36": {
+   "text": "SOP 30 'Override Revert One Time': is this a one-time override of the automatic revert to the default customer (owner) at move-out? When is it used, and who may request it?",
+   "internal_part": "Confirm how the one-time revert override works with S/4 move-out and owner allocation when it is requested from SCv2.",
+   "owner": "S4 team"
+  },
+  "02.41": {
+   "text": "Name removal (cut-on / cut-off): is it allowed only at zero contract-account balance, or may a non-zero balance pass to the remaining holder?"
+  },
+  "03.16": {
+   "text": "Notes: which CRM 7.0 text types are used today on interaction records and service requests (e.g. call note, internal note, reply, resolution)? Approximate volume, and which must be migrated? All migrated notes go to one read-only legacy note type unless you need some kept separate (e.g. resolutions)."
+  },
+  "03.17": {
+   "text": "Notes: which note types do agents need going forward (proposal: customer statement, internal, resolution, field note, regulatory)? Which are internal only and which may the customer see in letters? Note: MiPortal shows only the five customer status texts; case notes are never shown in the portal."
+  },
+  "03.24": {
+   "text": "Please confirm the proposed decision – interactions vs cases: a routine inquiry is recorded as an entry on the customer timeline; a case is created only for work that needs tracking. If not, what should change?"
+  },
+  "03.25": {
+   "text": "Please confirm the proposed decision – routing: cases are routed by case type and category to the nine service-unit queues; cross-trained staff can belong to more than one team. If not, what should change?"
+  },
+  "03.26": {
+   "text": "Please confirm the proposed decision – case statuses include Awaiting approval, Awaiting third party and Cancelled. If not, what should change?"
+  },
+  "03.27": {
+   "text": "Please confirm the proposed decision – priorities: Immediate / Urgent / Normal / Low (no High); incidents (ZINC) are Immediate; critical need and disconnection pending are Urgent. If not, what should change?"
+  },
+  "03.28": {
+   "text": "Please confirm the proposed decision – default case type by role: CSR billing inquiry (ZBIL), Billing adjustment (ZADJ), Collections collections case (ZCOL), Water Quality water-quality case (ZWQL), and so on. If not, what should change?"
+  },
+  "03.29": {
+   "text": "Please confirm the proposed decision – back-office exception cases (ZBPM) are created automatically from S/4 events (development D4). If not, what should change?"
+  },
+  "03.30": {
+   "text": "Please confirm the proposed decision – complaints (ZCMP) use the Regulatory catalog first, with Customer & Account as an additional catalog; the response needs approval and is submitted manually. If not, what should change?"
+  },
+  "03.32": {
+   "text": "Development D4 – S/4 events shown on the SCv2 customer timeline (and as a case where mapped), required to keep today's automation: please confirm the business need, the rules and the monthly volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "03.36": {
+   "text": "AMI leak alerts are sent by MiComm (e-mail / SMS). Which channel does each customer get by default, and does every leak alert create a case or only above a threshold?"
+  },
+  "03.38": {
+   "text": "WICM: does Operations still create repair work orders in WICM that write interaction records into CRM (reason 'Repair Work Order Created'), or has Cityworks replaced WICM? Should CSRs be able to open the work order read-only?",
+   "internal_part": "If WICM stays, the repair-event leg of D4 (former D5) needs a second source; check URL access and licence for a read-only work-order view.",
+   "owner": "build team"
+  },
+  "03.39": {
+   "text": "MiPortal forms: please confirm the case type and category for each portal form (service request, complaint, assistance, contractor, owner) and the expected monthly volume per form."
+  },
+  "03.41": {
+   "text": "Service catalog model: please confirm the proposal – four case catalogs chosen by the case type (NNWW_BP Billing & Payments, NNWW_CA Customer & Account, NNWW_MF Metering & Field, NNWW_RG Regulatory) and a separate one-level Contact Reasons catalog (NNWW_CR, 15 reasons) for phone, chat and e-mail. If not, what should change?"
+  },
+  "03.42": {
+   "text": "Case categories: please confirm the category trees of the four case catalogs, including the rows marked Proposal, and the categories still missing – water quality cloudy / particles, the complaint categories, claim, bill correction and budget billing. Category IDs cannot be changed after activation."
+  },
+  "03.46": {
+   "see": "09.8 (BPD-09)"
+  },
+  "03.47": {
+   "text": "Mandatory categorisation: please confirm that a case cannot be saved without category / sub-category and an interaction cannot be saved without a contact reason. If the system cannot enforce this, is a report 'Contacts without a reason' an acceptable fallback?",
+   "internal_part": "Confirm whether SCv2 can enforce mandatory category / contact reason (SC-D02).",
+   "owner": "SAP"
+  },
+  "03.48": {
+   "see": "08.10 (BPD-08)"
+  },
+  "04.2": {
+   "text": "Please confirm the proposed high-bill steps: compare with the same period last year and the 3-period average, open the Sentryx hourly view by link, check the read, then order a field check. Which leak threshold should we use for continuous flow (for example > 0 gal every hour for 24 h)?"
+  },
+  "04.5": {
+   "text": "The adjustment categories cover leak, frozen pipes, cross-meter, no-basis and courtesy credit. Which limits and rules apply to each type other than leak, and who approves them?"
+  },
+  "04.7": {
+   "text": "Which letters are sent after adjustments or investigations, and which of them must agents be able to request from the case?"
+  },
+  "04.13": {
+   "text": "Please confirm the proposed decision – case types: billing inquiry (ZBIL); high bill (ZHBL) with an adjustment sub-case; adjustment (ZADJ) with an adjustment form; back-office exception follow-up (ZBPM). If not, what should change?"
+  },
+  "04.14": {
+   "text": "Please confirm the proposed decision – adjustments are approved by amount bands in the SCv2 approval step; the case is submitted automatically and locked while it awaits approval; a separate approval workflow (development D9) only if it is still wanted. If not, what should change?"
+  },
+  "04.15": {
+   "text": "Please confirm the proposed decision – letters are produced by S/4 correspondence (D3); requesting a letter from the case is optional (D7). If not, what should change?"
+  },
+  "04.16": {
+   "text": "Please confirm the proposed decision – an alert shows when the bill is based on estimated reads (A06). If not, what should change?"
+  },
+  "04.17": {
+   "text": "Development D9 – credit and refund approval started from a case (optional; the standard SCv2 approval and S/4 dual control are used first): after the approval demo, is D9 still needed? If yes, please confirm the business need, the rules and the monthly volumes."
+  },
+  "04.18": {
+   "text": "We propose to apply the Water Bill Adjustment Policy (revised 1 December 2021): online form within 60 days of the due date, proof of repair, 50% of water and sewer consumption charges above the 12-month average, at most 3 periods, 4x / 7x cap, no adjustment within 12 months at the same premise, 5 adjustments per 50 service locations per year. Is this still the policy, and how are frozen pipes treated?"
+  },
+  "04.23": {
+   "text": "Which billing inquiry SLAs will NNWW commit to (first-contact resolution target, days to close)? Proposed: 90% within 10 business days and 100% within 30 days."
+  },
+  "04.24": {
+   "text": "Budget billing: how often should plans be reviewed (proposed: every 6 months), how is the true-up treated (refund or carry-forward), and should the +/-20% change rule and cancellation after 2 unpaid instalments apply (not in the current NNWW procedure)?"
+  },
+  "04.26": {
+   "text": "MiPortal (replaces SEW): which billing functions should go live in MiPortal (bill history depth and PDFs, paperless, budget billing, leak-adjustment form), and should MiPortal and SCv2 show the same bill image?",
+   "internal_part": "Confirm that MiPortal shows bill images from the same S/4 source as SCv2.",
+   "owner": "Avertra"
+  },
+  "04.30": {
+   "internal": true,
+   "owner": "S4 team",
+   "action": "Confirm whether NNWW contract accounts use CA budget billing procedure 3 with payment plan category BBP or classic budget billing plans (EA61); the add-on supports only BBP, not AMB."
+  },
+  "04.33": {
+   "text": "Which legal or regulatory requirements apply to billing inquiries, corrections and adjustments? We currently assume there are none; please confirm."
+  },
+  "05.1": {
+   "text": "Payment channels and monthly volumes (MiPortal web and app, IVR, counter, ACH, PromisePay). We propose that all card channels use one payment processor. Today's SEW volumes are the baseline. Please confirm and give volumes."
+  },
+  "05.2": {
+   "text": "How do agents take card payments today and how is PCI handled? Proposed: SEW is decommissioned; agents use the secure payment page of the selected processor, and PCI scope stays with the processor."
+  },
+  "05.6": {
+   "text": "Disconnection and reconnection orders: dunning run vs agent request, reconnection fees, after-hours reconnect. Please confirm the proposed 2:00 pm same-day field reconnect rule and AMI reconnect after 2:00 pm. (AMI remote operations run in S/4, outside the SCv2 scope.)"
+  },
+  "05.10": {
+   "text": "Customer timeline (information only, no case): should payments received (PromisePay, MiPortal, IVR) and broken arrangements show on the timeline? Proposed: the contract account view is enough; MiPortal activity shows on the timeline only if the MiPortal activity interface is approved."
+  },
+  "05.11": {
+   "text": "Please confirm the proposed decision – case types: payment arrangement (ZPAY), collections / disconnection (ZCOL), third-party jurisdiction (ZTPJ). If not, what should change?"
+  },
+  "05.12": {
+   "text": "Please confirm the proposed decision – a medical hold on a collections case (ZCOL) needs approval, and the case is locked while it awaits approval. If not, what should change?"
+  },
+  "05.13": {
+   "text": "Please confirm the proposed decision – a payment case marked 'Disconnection pending' gets priority Urgent. If not, what should change?"
+  },
+  "05.14": {
+   "text": "Please confirm the proposed decision – agent alerts for critical need (A01), disconnection pending (A02), bankruptcy (A03), payment arrangement (A04) and cash only (A05). If not, what should change?"
+  },
+  "05.15": {
+   "text": "Please confirm the proposed decision – the collections@ mailbox is restricted to the Credit & Collections team. If not, what should change?"
+  },
+  "05.16": {
+   "text": "Please confirm the proposed decision – showing the PromisePay plan status on the contract account is optional (development D6). If not, what should change?"
+  },
+  "05.17": {
+   "text": "Please confirm the proposed decision – agents take card payments on the secure (PCI) payment page of the selected processor, opened by a link; a page embedded in SCv2 is optional (G11). If not, what should change?"
+  },
+  "05.18": {
+   "text": "Development D6 – PromisePay plan status on the contract account (optional): please confirm the business need, the rules and the monthly volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "05.19": {
+   "text": "Development G11 – secure card-payment page embedded in the agent screen (optional): please confirm the business need, the rules and the monthly volumes. Is opening the payment page by link acceptable if this is not built?"
+  },
+  "05.27": {
+   "see": "02.31 (BPD-02)"
+  },
+  "05.29": {
+   "text": "SOP 18 'Syncing Bad Debt Collection Assignments & Other Updates Between CIS & OIS': what is OIS, and will NNWW keep sending accounts to collection agencies after go-live?",
+   "internal_part": "Confirm the collection-agency interface in S/4 (FI-CA collection agency files / API).",
+   "owner": "S4 team"
+  },
+  "05.30": {
+   "text": "SOP 43 'Posting Memo Payments': what is a memo payment (for example a note of a pending or promised payment), and how is it used today?",
+   "internal_part": "Map memo payments to an S/4 payment lot or a promise to pay.",
+   "owner": "S4 team"
+  },
+  "05.31": {
+   "text": "SOP 45 'Posting Loan Over Payments': what is the loan programme (for example service-line or connection financing), and how does it work today?",
+   "internal_part": "Decide whether the loan is an FI-CA instalment plan or another S/4 object.",
+   "owner": "S4 team"
+  },
+  "05.32": {
+   "text": "SOP 46 'Posting an Early Loan Payoff Payments': how does an early payoff of a loan work today, and how often does it happen?",
+   "internal_part": "Decide which S/4 object holds the loan and its early payoff (as for SOP 45).",
+   "owner": "S4 team"
+  },
+  "05.33": {
+   "see": "08.21 (BPD-08)",
+   "text": "Which card terminals does the counter use? (The payment processor question is asked in 08.21.)",
+   "internal_part": "Avertra: confirm the InvoiceCloud integration and how SEW autopay enrolments and card tokens are migrated (OS-P08).",
+   "owner": "Avertra"
+  },
+  "05.34": {
+   "text": "Agency pledges: which mailbox receives pledges by e-mail or fax-to-e-mail, is 10 calendar days the right default lock, and should agencies also be able to pledge through MiPortal?"
+  },
+  "05.35": {
+   "text": "Who is the sender of the agent payment-confirmation e-mail (we propose one sender per message type)?"
+  },
+  "05.36": {
+   "text": "Which collections case category should be used for bill-assistance applications and payment plans outside the limits that customers submit in MiPortal?"
+  },
+  "05.37": {
+   "text": "Agent payments: is there a convenience fee, and what are the maximum amount and the future-date window?"
+  },
+  "05.38": {
+   "text": "Instalment plans outside CSR limits: do you accept approval on a collections case ('Arrangement approval' in SCv2) instead of the S/4 approval workflow?"
+  },
+  "05.39": {
+   "text": "Payment research: should a temporary dunning lock 'Payment research' of 5 business days be set on overdue items while a missing payment is researched?"
+  },
+  "05.41": {
+   "text": "Customer refunds / voids: please confirm the valid reasons, the approval amount bands on the adjustment case, and that payments made through a third party are not refunded to the customer."
+  }
+ },
+ "answered": {
+  "01.30": {
+   "drop": true
+  },
+  "01.20 (licence part)": {
+   "answer": "SAP DQM is in scope, so the licence question is closed. Question 01.20 now asks only for the number of address checks per month, for capacity sizing."
+  },
+  "02.32 (MiPortal path part)": {
+   "drop": true
+  },
+  "02.1 / 02.16 (portal part)": {
+   "answer": "The future portal is Avertra MiPortal, not SEW. Questions 02.1 and 02.16 now ask about the MiPortal paths (completed automatically, reviewed by an agent first, failed moves) and the MiPortal landlord account."
+  },
+  "04.3": {
+   "answer": "Eligibility is set: monthly-billed residential account with a single meter, an active water and sewer (or water only) contract that is not disconnected, 12 months of consumption history, a clean dunning history and no returned payments. The plan amount is the 12-month average at current rates. Review frequency, true-up and cancellation stay open in 04.24."
+  }
+ }
+}

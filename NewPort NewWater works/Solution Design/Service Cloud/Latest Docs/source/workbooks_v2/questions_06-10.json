@@ -1,0 +1,407 @@
+{
+ "questions": {
+  "06.7": {
+   "text": "Should customers receive appointment-window or order-status notifications? We propose messages on Dispatched, En route (optional), Completed and Not completed."
+  },
+  "06.14": {
+   "text": "Please confirm the proposed case types: ZMTR meter / AMI, ZFLD field service and ZINC main break (a parent case with child cases, Immediate priority). New service requests (ZNSV) are now covered in BPD-10. If not, what should change?"
+  },
+  "06.15": {
+   "text": "Please confirm the proposed decision: field service orders use the standard SAP-delivered service-order content, and no extra service-order interface is built. If not, what should change?"
+  },
+  "06.16": {
+   "text": "Please confirm the proposed decision: the Cityworks work-order number is sent back to the SCv2 case (development D5). If not, what should change?"
+  },
+  "06.17": {
+   "text": "Please confirm the proposed decision: for a main break (ZINC), a copied sub-case keeps the link to its parent case, but attachments are not copied. If not, what should change?"
+  },
+  "06.18": {
+   "text": "Please confirm the proposed decision: the AMI / meter data management integration with S/4 is outside SCv2 scope, and agents open Sentryx by link. If not, what should change?"
+  },
+  "06.19": {
+   "text": "Development D5 - Cityworks work-order number to the case (needed to keep today's automation): please confirm the business need, the rules and the volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "06.24": {
+   "text": "Should customers be able to pick an appointment window (in MiPortal or through an agent) from Clevest capacity, or only a preferred date?",
+   "internal_part": "Avertra to confirm whether MiPortal can offer Clevest appointment windows.",
+   "owner": "Avertra"
+  },
+  "06.25": {
+   "text": "Are boil-water advisories issued through MiComm or a separate emergency notification tool? (SCv2 is not a campaign tool.)"
+  },
+  "06.32": {
+   "text": "Is a meter size change (ZMS, a meter exchange without a new tap or New Services fee) an SCv2 field order type, or is it handled as a New Services request (BPD-10)?"
+  },
+  "07.6": {
+   "text": "Please confirm the proposed case types: ZWQL water quality (no SCv2 service order; the back office creates the S/4 water-quality notification) and ZBKF backflow, each with its own intake form, and a separate regulatory case schema. If not, what should change?"
+  },
+  "07.7": {
+   "text": "Please confirm the proposed service levels: urgent (SL-URG) for health risks, regulatory (SL-REG) for the regulatory register, and standard (SL-STD) for ZW3 flow tests. If not, what should change?"
+  },
+  "07.8": {
+   "text": "Please confirm the proposed decision: the waterquality@ and backflow@ mailboxes are routed to their own teams. If not, what should change?"
+  },
+  "07.9": {
+   "text": "Please confirm the proposed agent alerts: A07 lead service line, A08 backflow test overdue and A09 open regulatory complaint. If not, what should change?"
+  },
+  "07.11": {
+   "text": "Is the backflow test report submitted through MiPortal (as an upload to a backflow case), a third-party tester portal or on paper, and should results flow automatically into S/4 asset management?"
+  },
+  "07.16": {
+   "text": "Should customers see backflow due dates and service-line material in MiPortal? Which data source should be used (S/4 asset management, connection object or GIS)?",
+   "internal_part": "Avertra to confirm which read API MiPortal can use for backflow due dates and service-line material.",
+   "owner": "Avertra"
+  },
+  "07.19": {
+   "text": "Which order type is used for water-quality orders, and do Clevest crews need the order or only the notification?",
+   "internal_part": "Confirm which of the reused interfaces #36 / #38 / #345 carry water-quality notifications and orders to Clevest.",
+   "owner": "S4 team"
+  },
+  "07.21": {
+   "text": "Export the characteristics of classes WATER_QUAL_TASTE, WATER_QUAL_DISCOLO and WATER_QUAL_ILLNESS from ECC.",
+   "internal": true,
+   "owner": "S4 team",
+   "action": "Export the class characteristics from ECC (CL03 / CT04) and review them with Water Quality in the workshop."
+  },
+  "07.22": {
+   "text": "Who posts the flow-test fee (Water Quality or Billing)? Is it still $25? What are the thresholds for meter sizes other than 5/8-inch?",
+   "internal_part": "Define the new FI-CA main / sub-transaction for the flow-test fee.",
+   "owner": "S4 team"
+  },
+  "07.25": {
+   "text": "Where is the boundary between a ZW3 flow test (water-quality case) and low pressure caused by a main problem (field service case, BPD-06)?"
+  },
+  "07.26": {
+   "text": "Do you want the SCv2 case number stored in its own field on the S/4 water-quality notification? It is needed only if the case is later updated automatically from S/4."
+  },
+  "07.28": {
+   "text": "Which water-quality questions and fee text should the MiPortal form show?",
+   "internal_part": "Avertra builds the MiPortal water-quality form from the NNWW answer.",
+   "owner": "Avertra"
+  },
+  "08.4": {
+   "text": "Which MiPortal functions are in scope at go-live (the 17 functional areas in the RFP), and how should the ≈111,000 SEW users, AutoPay set-ups, card tokens and paperless flags be migrated? Does MiPortal go live together with S/4 and SCv2?",
+   "internal_part": "Avertra to confirm the migration approach for SEW users, AutoPay set-ups, card tokens and paperless flags (OS-P08).",
+   "owner": "Avertra"
+  },
+  "08.6": {
+   "text": "Proactive notifications (outage, bill ready, payment due): channels and owners. We propose: MiComm for portal, bill-ready, payment, AutoPay, AMI and outage notices; SCv2 for case e-mails; S/4 with Datamatx for letters and legal notices. Please confirm."
+  },
+  "08.7": {
+   "text": "Which MiPortal transactions (move request, budget billing sign-up, payment arrangement, profile change) should show on the customer's SCv2 timeline? This would need an optional extra interface. Or is it enough for agents to see the S/4 data and the customer's portal view in MiAdmin?"
+  },
+  "08.8": {
+   "text": "Please confirm the proposed decision: customer letters are produced by S/4 correspondence (development D3) and printed by Datamatx; requesting a letter from a case is optional (development D7). If not, what should change?"
+  },
+  "08.9": {
+   "text": "Please confirm the proposed e-mail set-up: shared mailboxes, e-mail templates, and which teams may send from which mailbox. If not, what should change?"
+  },
+  "08.10": {
+   "text": "Please confirm the proposed decision: a survey is sent after a case is closed, except to customers flagged with a critical need. If not, what should change?"
+  },
+  "08.11": {
+   "text": "Please confirm the proposed decision: MiPortal connects to S/4 directly (outside SCv2), and portal requests that need review reach SCv2 as cases (G15); the Zoom IVR also connects to S/4 directly, outside SCv2. If not, what should change?"
+  },
+  "08.12": {
+   "text": "Development D3 - letter programs and 11 forms in S/4 correspondence (required): please confirm the business need, the rules and the volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "08.13": {
+   "text": "Development D7 - one-click letter from a case (optional): please confirm the business need, the rules and the volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "08.16": {
+   "text": "Document archive: in which document repository should S/4 letters and documents be stored?"
+  },
+  "08.17": {
+   "text": "Which languages must letters, MiPortal and the IVR support?",
+   "internal_part": "Avertra to confirm which languages MiPortal supports.",
+   "owner": "Avertra"
+  },
+  "08.19": {
+   "text": "Should MiPortal allow document upload (lease, ID), and how are uploads stored and routed? We propose: uploads go with the portal request as case attachments and are routed with the case."
+  },
+  "08.22": {
+   "text": "Which verification factors should link a portal user to their business partner and contract account at registration (account number + service ZIP + last payment amount or PIN), and should multi-factor authentication be used?",
+   "internal_part": "Avertra to confirm the MiPortal registration verification and MFA options.",
+   "owner": "Avertra"
+  },
+  "08.24": {
+   "text": "See 05.36 (asked in BPD-05).",
+   "see": "05.36 (BPD-05)"
+  },
+  "08.27": {
+   "text": "Do agents need a 'View customer portal' button that opens the customer in MiAdmin without a second login?",
+   "internal_part": "Avertra to confirm whether MiAdmin can be deep-linked to the customer with agent SSO.",
+   "owner": "Avertra"
+  },
+  "09.4": {
+   "text": "SMS: at go-live, in Phase 2 or not at all? Should an SMS create a case without an agent, or should agents handle SMS through the provider widget? Which consent and opt-out rules apply?"
+  },
+  "09.9": {
+   "text": "Walk-ins, and calls taken while the phone widget is down: may we measure for 4 weeks after go-live and add the optional interface that creates the missing interactions only if 5% or more of agent cases have no interaction?"
+  },
+  "09.11": {
+   "text": "CTI - IVR hand-off: please confirm the call data passed from the IVR to the agent: contract account, authentication level, IVR intent code and IVR transaction reference."
+  },
+  "09.20": {
+   "text": "Please confirm the proposed approach: use Zoom's delivered adapter for SCv2 first, and build our own adapter (development D8) only if none exists. If not, what should change?",
+   "internal_part": "Confirm with Zoom and SAP whether Zoom Contact Center has a delivered SAP Service Cloud V2 adapter.",
+   "owner": "build team"
+  },
+  "09.21": {
+   "text": "Development D8 - Zoom Contact Center adapter for SCv2 (only if Zoom has no delivered adapter): please confirm the business need, the rules and the volumes. Is a manual alternative acceptable if this is not built?"
+  },
+  "09.23": {
+   "text": "Development G12 - S/4 logic for external business alerts (alerts A01-A08, required): please confirm the business need, the rules and the volumes, and the meaning of the collection strategy that replaces dunning procedure 07. Is a manual alternative acceptable if this is not built?"
+  },
+  "09.29": {
+   "text": "Contact reasons: please confirm the single-level contact-reason list with the 15 reasons (CR_BILL to CR_OTH), and that a reason is mandatory at wrap-up."
+  },
+  "09.30": {
+   "text": "Agent Desktop search: which entities do CSRs and back-office roles need besides customers, contract accounts, premises and cases? May Registered Products, Employees, Suppliers, Supplier Contacts and Installed Bases be hidden for everyone?"
+  },
+  "09.31": {
+   "text": "Create menu: please confirm the Create entries per role. May CSRs create service orders, or only dispatch and metering? Is the Utilities Sales Contract wizard not needed (regulated water tariffs)?"
+  },
+  "09.32": {
+   "text": "Page layouts: should there be four team layouts (front office, billing and collections, field and metering, specialist), one front-office and one back-office layout, or the same screen for all roles?"
+  },
+  "09.33": {
+   "text": "Is a meter-number search needed on the Agent Desktop? It needs extra set-up in S/4."
+  },
+  "09.34": {
+   "text": "Interaction fields: please confirm the Verification Status values (Verified, IVR-verified, Authorized contact, Account inquiry (limited), Not verified) and the call results (reached, voicemail, no answer, wrong number, Transferred External). Are the earlier identity-check and contact-outcome codes, with a callback date, still wanted on top?"
+  },
+  "09.35": {
+   "text": "Note templates: please confirm one note template per contact reason plus an 'Identity verification' template, who owns the text, and how agents use them in the Interaction Log."
+  },
+  "09.46": {
+   "text": "Mandatory contact reason: please confirm that a reason is mandatory for CSRs, senior CSRs and supervisors, and that a 'Contacts without a reason' report is used until the rule is switched on. Should wrong-number, silent and vendor calls get their own reason (CR_NOSVC)?",
+   "internal_part": "Raise the SAP support ticket that makes the contact reason mandatory (dynamic properties, SC-D02).",
+   "owner": "SAP"
+  },
+  "09.50": {
+   "text": "Is Joule / generative AI licensed for go-live?"
+  },
+  "09.53": {
+   "text": "Portal activity on the SCv2 timeline: see 08.7 (asked in BPD-08).",
+   "see": "08.7 (BPD-08)",
+   "internal_part": "Avertra: (a) can the Zoom chat widget be embedded in MiPortal and the app, and can any bot hand off into the Zoom queue? (b) is MiAdmin mirroring read-only or transactional, audited, and reachable by a deep link with the contract account and agent SSO? (d) can MiCustomer portal statistics be exported to the City BI?",
+   "owner": "Avertra"
+  },
+  "09.57": {
+   "text": "Move statistics: how should moves made in MiPortal be identified in reports?",
+   "internal_part": "Define the channel code on the S/4 move document or customer contact that identifies MiPortal moves.",
+   "owner": "S4 team"
+  },
+  "10.01": {
+   "text": "Must the NSI, SDF, adjustment and sever work wait for full payment before it is released? Who may override the rule, and how is the override approved and recorded?"
+  },
+  "10.02": {
+   "text": "Payment processor choice: see 08.21 (asked in BPD-08). If the processor is not InvoiceCloud, what changes for the New Services payment link and the convenience fee?",
+   "see": "08.21 (BPD-08)"
+  },
+  "10.03": {
+   "text": "Is development D5 (Cityworks work-order number to the case) agreed for New Services requests? If yes, should the New Services case number be stored on the S/4 NSI order and sent to Cityworks?",
+   "internal_part": "Confirm the case ID can be stored on the NSI order and carried by interface #27 (OD-NSV-17).",
+   "owner": "S4 team"
+  },
+  "10.04": {
+   "text": "Do New Services users still need the custom 'Create New Service', 'Create NSI Order' and NSI close-date report after go-live, or can they work with standard S/4 transactions plus FPE1?",
+   "internal_part": "Provide the S/4 inventory ids of the four custom objects and the programme decision (OD-NSV-10).",
+   "owner": "S4 team"
+  },
+  "10.05": {
+   "text": "Should New Services post fees from SCv2 (a Financials section on the New Services case), or keep posting them in S/4 (FPE1)?"
+  },
+  "10.06": {
+   "text": "Do you need to record the end customer (the future occupant) on a New Services request?",
+   "internal_part": "Decide whether End Customer is a new custom party role (Z05) or an extension field (OD-NSV-18).",
+   "owner": "build team"
+  },
+  "10.07": {
+   "text": "Who runs the NSI move-in after go-live: New Services (with move rights) or Customer Service? Is the move-in date always the installation date?"
+  },
+  "10.08": {
+   "text": "Who owns demolitions (New Services per the SOP, Engineering Services per the Visio)? Who runs the demolition move-out, how is an owner allocation ended, and who approves a demolition exception (for example a sever before the account is closed)?"
+  },
+  "10.10": {
+   "text": "Why must the customer account be closed for a service adjustment? How does the adjustment reach Distribution (an S/4 order sent to Cityworks, or another path)?"
+  },
+  "10.11": {
+   "text": "Do SDF and SPDE requests always get a signed fee sheet and a payment link (this is not shown in SOP sections B and I)?"
+  },
+  "10.13": {
+   "text": "Do you agree that New Services creates stand-alone contract accounts from the case, as decided for BPD-01? Is one miscellaneous contract account per developer reused?"
+  },
+  "10.14": {
+   "text": "At the New Services move-in, must agents also select the sewer and solid-waste installations (development G13)? Is the rate UNAS_MON always used only as a placeholder?"
+  },
+  "10.16": {
+   "text": "Hydrant field test: fee amount and transaction; who performs and reports the test; is the flow-test letter (D3) part of this process?"
+  },
+  "10.17": {
+   "text": "Who programs the AMI meter after installation, and could this be triggered in S/4 or Sentryx instead of by e-mail? Does the meter group still need a notice? If yes, should it be an e-mail to the meter-group mailbox or a notification in SCv2?",
+   "internal_part": "Check whether interface #20 already gives the meter group the installation data (OD-NSV-19).",
+   "owner": "S4 team"
+  },
+  "10.18": {
+   "text": "Should hydrant meter rental be covered in full in New Services (BPD-10), or stay an order code in Field Services (BPD-06)?"
+  },
+  "10.19": {
+   "text": "What does a tap release start in other systems (Cityworks, GIS)? The SOP filters on 07/01/2007: what is this date filter for, and is it still needed?",
+   "internal_part": "Check whether the 07/01/2007 filter is a custom report variant.",
+   "owner": "S4 team"
+  },
+  "10.21": {
+   "text": "How many days usually pass between the Cityworks install date and the NSI move-in? The answer sets the date tolerance for moves."
+  },
+  "10.22": {
+   "text": "How should the system recognise a demolition move-out (no turn-off order is needed), given that the guided move-out has no reason field? (D1 rule)"
+  },
+  "10.23": {
+   "text": "Is SAP Build Work Zone licensed by the programme? If not, the New Services tiles sit in the S/4 SAP Fiori launchpad with no extra component.",
+   "internal": true,
+   "owner": "build team",
+   "action": "Confirm the SAP Build Work Zone licence; if not licensed, place the New Services tiles in the S/4 Fiori launchpad (OD-NSV-22)."
+  },
+  "10.24": {
+   "text": "Is MiPortal contractor / developer intake in go-live scope? Which forms and which case stages should the portal user see? Should the NSI request form be part of the portal-to-case flow (G15)?"
+  },
+  "10.25": {
+   "text": "Does the S/4 New Service function post the fee documents on the miscellaneous contract account?",
+   "internal": true,
+   "owner": "S4 team",
+   "action": "Confirm the fee-posting behaviour of the S/4 New Service function (OD-NSV-10)."
+  },
+  "10.26": {
+   "text": "Today, is the NSI order released as soon as the New Service function creates it?",
+   "internal_part": "S/4 programme: will the remediated New Service function get a case ID field, leave the order unreleased, drop the Cash Desk pop-up and add an SDF variant (OD-NSV-10)?",
+   "owner": "S4 team"
+  },
+  "10.27": {
+   "text": "If the fee is not paid within 30 days, who reverses the fee document, cancels the unreleased order and cleans up the new technical master data?"
+  },
+  "10.28": {
+   "text": "How is the open fee item kept out of dunning and interest while the requestor has 14 to 30 days to pay?"
+  },
+  "10.29": {
+   "text": "Should the 'Waterworks Miscellaneous Fees' payment page be kept? From which date must New Services fee payments go through the new payment processor?",
+   "internal_part": "Avertra / processor: can a payment be taken against a miscellaneous contract account with the balance shown, and does OS-P02 include these payments (OD-NSV-13)?",
+   "owner": "Avertra"
+  },
+  "10.31": {
+   "text": "Should New Services users be able to open the S/4 New Service function directly from the case, with the business partner and contract account already filled in, or is a launchpad tile enough?"
+  },
+  "10.32": {
+   "text": "Tenant check: do autoflow actions run on API updates (D5, SC-I10 / SC-I11)? Do e-mail templates support case extension fields as placeholders? Are scheduled rules available in the NNWW tenant release?",
+   "internal": true,
+   "owner": "SAP",
+   "action": "Confirm tenant behaviour for autoflow on API updates, extension-field placeholders and scheduled rules (OD-NSV-08, -09, -05, -28)."
+  },
+  "10.33": {
+   "text": "How often does interface #27 run, and can the release trigger it at once?",
+   "internal": true,
+   "owner": "S4 team",
+   "action": "Confirm the #27 schedule and whether the NSI release can trigger it immediately (OD-NSV-20)."
+  },
+  "10.34": {
+   "text": "Do you want the case to be updated automatically when the NSI fee is paid, and when the meter is installed (both optional)?",
+   "internal_part": "Decide whether SC-I10 and SC-I11 are built as their own flows or as extra D4 events (OD-NSV-17).",
+   "owner": "build team"
+  },
+  "10.35": {
+   "text": "Is the InvoiceCloud payment sheet also no longer sent for SDF, adjustment, demolition and hydrant field test requests? We propose yes: one 'Payment link' e-mail template for all of them."
+  },
+  "10.37": {
+   "text": "Do New Services users need the custom TMD Dashboard, or can they work with the standard S/4 apps (Manage Connection Objects / Premises / Installations / Devices)?",
+   "internal_part": "S/4 programme decision: keep the TMD Dashboard as a transaction, or replace it with standard apps and CDS queries (OD-NSV-44).",
+   "owner": "S4 team"
+  },
+  "10.38": {
+   "text": "What is the real transaction code or app intent for MSH-NSV-08 (placeholder ZTMD_TBC)? The SOP opens the dashboard from the CRM menu and never shows the code.",
+   "internal": true,
+   "owner": "S4 team",
+   "action": "Provide the TMD Dashboard transaction code or app intent to replace placeholder ZTMD_TBC (OD-NSV-44)."
+  },
+  "10.39": {
+   "text": "What are the URL parameter names for the business partner, contract account and premise in MSH-NSV-08?",
+   "internal": true,
+   "owner": "S4 team",
+   "action": "Provide the URL parameter names for BP, contract account and premise for the TMD Dashboard link."
+  },
+  "10.40": {
+   "text": "Which New Services roles may change technical master data, and which may only view it? (Proposed: the Administrative Technician changes, the Engineering Specialist views.)",
+   "internal_part": "Define the S/4 authorisation (S_TCODE or app catalogues) for the two roles (OD-NSV-29).",
+   "owner": "S4 team"
+  },
+  "10.41": {
+   "text": "How should information-only and flow-test requests pass the technical master data step, which needs a premise and an installation: by a rule per request type, or with an agreed 'N/A' value?",
+   "internal_part": "Confirm the case fields Premise (XF-NSV-05) and Installation (XF-NSV-06) are built and filled in the tenant (OD-NSV-27).",
+   "owner": "build team"
+  },
+  "10.42": {
+   "text": "Please send the current New Services fee schedule and confirm the FI-CA main / sub-transaction for each fee line (meter, service tap, SDF, adjustment, relocation, abandonment, permit, pavement / VDOT repair, demo, flow test, credit). Is the pavement repair fee trued up after the work?"
+  },
+  "10.43": {
+   "text": "What are the approval thresholds for fee deviations that go to WW Accounting, and for refunds? Do you agree that scheduled fees need no approval?"
+  },
+  "10.44": {
+   "text": "Do you agree to the New Services intake service level: initial review within 1 business day and first response within 2 business days, on the NNWW working-day calendar? Should the clock stop while the case waits for the customer?"
+  },
+  "10.45": {
+   "text": "Do you want an optional category for bulk tap work (MF_NSV_TAP)? It must be decided before the category list is activated, because activation cannot be undone."
+  },
+  "10.48": {
+   "text": "Should agents opening an account see an alert 'New service in progress' when a New Services case is open on it?"
+  },
+  "10.50": {
+   "text": "Please confirm the proposed KPI targets: fee sheet sent within 5 business days of the request; 95% of closed NSI orders moved in within 5 business days; approval turnaround 2 business days; no request paid but not released for more than 2 business days."
+  },
+  "10.53": {
+   "text": "NSI orders: who sets the order to technically complete (the Cityworks closure interface or the technician), and is a notification needed with the order?",
+   "internal_part": "Collect the current NSI PM order type id, planner group, work centre, priority and settlement rule (OD-NSV-30, OD-NSV-21).",
+   "owner": "S4 team"
+  },
+  "10.55": {
+   "text": "Lot-based premises for subdivisions: are they created in bulk by a custom program today? What starts a tap update (locality address list, developer request, NSI research)?",
+   "internal_part": "Confirm whether the bulk-creation custom program is in S/4 remediation scope.",
+   "owner": "S4 team"
+  },
+  "10.56": {
+   "text": "Please confirm the proposed decisions: fees are charged up front on a miscellaneous contract account (not through a quotation); there is no SCv2 service order or quote for New Services; and the fee is posted before the payment link is sent, for every request type. If not, what should change?"
+  },
+  "10.57": {
+   "text": "Meter size code list for the case (from 5/8 inch up to 2 inch and larger): please confirm the values used on the fee sheets."
+  }
+ },
+ "answered": {
+  "08.4 (SEW exception handling part)": {
+   "answer": "No longer needed: the SEW portal is decommissioned. Exceptions from MiPortal become SCv2 cases, either for review first or as an S/4 exception, and the SEW interfaces and reports are retired or replaced. The question is now about MiPortal scope and the SEW migration (see 08.4).",
+   "drop": false
+  },
+  "08.7 (SC-I09 premise)": {
+   "answer": "The optional interface that shows portal activity on the SCv2 timeline is not planned. Agents use the S/4 data and the customer's portal view in MiAdmin. The question now asks only whether that interface is still needed (see 08.7).",
+   "drop": false
+  },
+  "09.2 (vendor part)": {
+   "answer": "The new phone system and IVR are Zoom Contact Center and the Zoom IVR, used from SCv2. IVR card payments go to the payment processor NNWW selects, not SEW. The go-live date and the call data are still open (09.2, 09.11).",
+   "drop": false
+  },
+  "09.17 (where recordings are kept)": {
+   "answer": "Recordings stay in Zoom Contact Center; SCv2 stores only a link to the recording on the phone-call record. Consent and retention are still open (09.17).",
+   "drop": false
+  },
+  "09.7 (where knowledge is kept)": {
+   "answer": "The public FAQ stays in MiPortal and the agent knowledge base stays in SCv2; knowledge authors keep both aligned. Ownership is still open (09.7).",
+   "drop": false
+  },
+  "06.9": {
+   "answer": "New service and construction requests are owned by New Services (Asset Sustainability / Linear Assets): one New Services case per request, from the New Services and demolition mailboxes, from an agent or from MiPortal. Data captured: purpose, jurisdiction, address or lot, meter size, end customer and research fields. Cityworks carries out the new service installation, adjustment and sever work; the Engineering Specialist does the research. Open points moved to 10.08 and 10.24.",
+   "drop": false
+  },
+  "06.8 (new-connection part)": {
+   "answer": "New connection fees are not billed from a chargeable service order. They are charged up front from the fee sheet on a miscellaneous contract account and are not billed again when the work is done. Fee amounts and transactions are still open (10.42).",
+   "drop": false
+  }
+ }
+}

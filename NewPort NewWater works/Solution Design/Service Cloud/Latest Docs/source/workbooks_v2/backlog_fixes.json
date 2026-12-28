@@ -1,0 +1,1163 @@
+{
+ "stories": {
+  "ST-01.001": {
+   "title": "Create and change customers with BP replication to S/4"
+  },
+  "ST-01.002": {
+   "title": "Address validation by SAP DQM"
+  },
+  "ST-01.003": {
+   "title": "Premise services, devices and status view"
+  },
+  "ST-01.004": {
+   "title": "Consent and communication preferences"
+  },
+  "ST-01.005": {
+   "title": "Invoice delivery and correspondence options"
+  },
+  "ST-01.006": {
+   "title": "Bank details for ACH direct debit"
+  },
+  "ST-01.007": {
+   "title": "Set and remove locks with reasons"
+  },
+  "ST-01.008": {
+   "title": "Paperless billing enrolment"
+  },
+  "ST-01.009": {
+   "title": "SAP DQM standard integration (G10 option B)"
+  },
+  "ST-02.001": {
+   "title": "Guided move-in"
+  },
+  "ST-02.002": {
+   "title": "Sewer and solid-waste services in the move"
+  },
+  "ST-02.003": {
+   "title": "Change an eligible rate category"
+  },
+  "ST-02.004": {
+   "title": "Guided move-out and final bill"
+  },
+  "ST-02.005": {
+   "title": "Transfer service to a new NNWW address"
+  },
+  "ST-02.006": {
+   "title": "Change a move date or reverse a move"
+  },
+  "ST-02.007": {
+   "title": "Open S/4 owner allocation from the case"
+  },
+  "ST-02.008": {
+   "title": "Hydrant, bankruptcy and mass moves in S/4 with case tracking"
+  },
+  "ST-02.009": {
+   "title": "Move defaults and order-type rule (D1)"
+  },
+  "ST-02.010": {
+   "title": "Mass, portal and hydrant move programs without the CRM leg (D2)"
+  },
+  "ST-02.011": {
+   "title": "Sewer and solid-waste installations in the move wizard (G13, contingent)"
+  },
+  "ST-03.007": {
+   "title": "Create a case with type, category and guided steps"
+  },
+  "ST-03.008": {
+   "title": "Case routing and escalation on SLA breach"
+  },
+  "ST-03.009": {
+   "title": "Automatic cases and interactions from S/4 events"
+  },
+  "ST-03.010": {
+   "title": "Approval of formal complaint responses"
+  },
+  "ST-03.015": {
+   "title": "S/4HANA events to the SvC timeline and cases (D4)"
+  },
+  "ST-04.001": {
+   "title": "Show and send invoice copies"
+  },
+  "ST-04.002": {
+   "title": "Guided high-bill investigation"
+  },
+  "ST-04.003": {
+   "title": "Reverse and rebill an invoice"
+  },
+  "ST-04.004": {
+   "title": "Set up budget billing"
+  },
+  "ST-04.005": {
+   "title": "Approval of credits above the threshold"
+  },
+  "ST-04.006": {
+   "title": "BPEM exceptions with notes on the contract account"
+  },
+  "ST-04.007": {
+   "title": "Credit and refund approval started from a case (D9)"
+  },
+  "ST-05.001": {
+   "title": "Balance, open items and payments view"
+  },
+  "ST-05.002": {
+   "title": "PCI-compliant card payment by agents"
+  },
+  "ST-05.003": {
+   "title": "Promise to pay and instalment plans"
+  },
+  "ST-05.004": {
+   "title": "PromisePay enrolment view"
+  },
+  "ST-05.005": {
+   "title": "Calculate, release or refund deposits"
+  },
+  "ST-05.006": {
+   "title": "Dunning and disconnection status explained"
+  },
+  "ST-05.007": {
+   "title": "Payment returns and refund requests"
+  },
+  "ST-05.008": {
+   "title": "Third-party cut-off documents (HRSD / JCSA / York)"
+  },
+  "ST-05.009": {
+   "title": "Embedded secure card-payment page for agents (G11)"
+  },
+  "ST-05.010": {
+   "title": "PromisePay plan status on the contract account (D6)"
+  },
+  "ST-05.011": {
+   "title": "MiPortal payment history and payment plan within limits"
+  },
+  "ST-05.012": {
+   "title": "Agency pledge with collections hold"
+  },
+  "ST-06.001": {
+   "title": "Enter a customer meter read"
+  },
+  "ST-06.002": {
+   "title": "Billed consumption and reading history"
+  },
+  "ST-06.003": {
+   "title": "AMI meter status check"
+  },
+  "ST-06.004": {
+   "title": "Reconnection status after payment"
+  },
+  "ST-06.005": {
+   "title": "Cases from leak and continuous-flow alerts"
+  },
+  "ST-06.006": {
+   "title": "Open S/4 read correction from the premise"
+  },
+  "ST-06.007": {
+   "title": "Create a service order from a case"
+  },
+  "ST-06.008": {
+   "title": "Orders to Clevest and completions returned"
+  },
+  "ST-06.009": {
+   "title": "Customer notice on field order completion"
+  },
+  "ST-06.011": {
+   "title": "Main-break parent case with linked customer cases"
+  },
+  "ST-06.012": {
+   "title": "Cityworks work-order number on the case (D5)"
+  },
+  "ST-07.001": {
+   "title": "Water-quality case with intake form and back-office hand-off"
+  },
+  "ST-07.002": {
+   "title": "Backflow cases linked to S/4 device data"
+  },
+  "ST-07.003": {
+   "title": "MiPortal water-quality and backflow reports to cases (G15)",
+   "story": "As the solution team, we need G15 to create ZWQL / ZBKF cases from MiPortal water-quality forms and backflow test reports and return the case status so that portal reports are handled the same way as a phone call."
+  },
+  "ST-07.004": {
+   "title": "Re-platformed #36 / #38 / #345 WQ orders to Clevest",
+   "story": "As the solution team, we need the re-platformed #36 / #38 / #345 interfaces to carry the WQ notifications and orders created in S/4 to Clevest and return the results so that field crews receive water-quality work without change."
+  },
+  "ST-08.001": {
+   "title": "Request a standard letter from the case"
+  },
+  "ST-08.002": {
+   "title": "Portal requests processed with agent rules"
+  },
+  "ST-08.003": {
+   "title": "IVR balance and payment arrangement"
+  },
+  "ST-08.004": {
+   "title": "Letter programs and 11 forms in S/4HANA correspondence (D3)"
+  },
+  "ST-08.005": {
+   "title": "One-click letter from a case (D7)"
+  },
+  "ST-08.006": {
+   "title": "Portal request to case and status (G15)",
+   "ac": "Given a MiPortal form, when it is submitted, then G15 creates one SCv2 case of the mapped type with the attachments and the portal shows the case number. / Given a second call with the same MiPortal request ID, when it is processed, then no duplicate case is created. / Given an open case, when the customer opens the request, then the portal shows the mapped customer status read from G15. / Given an open case created by G15, when the case is closed, then SCv2 sends the closure e-mail and MiComm sends no duplicate notice."
+  },
+  "ST-09.001": {
+   "title": "Automatic account screen-pop on call accept"
+  },
+  "ST-09.002": {
+   "title": "Find and verify a customer"
+  },
+  "ST-09.003": {
+   "title": "One timeline for every contact"
+  },
+  "ST-09.004": {
+   "title": "Shared-mailbox e-mails to cases in the right queue"
+  },
+  "ST-09.005": {
+   "title": "Schedule a callback"
+  },
+  "ST-09.006": {
+   "title": "Suggested knowledge articles and AI summaries"
+  },
+  "ST-09.007": {
+   "title": "Prioritised alerts on customer open"
+  },
+  "ST-09.008": {
+   "title": "SLA and backlog dashboards"
+  },
+  "ST-09.009": {
+   "title": "Move and portal statistics"
+  },
+  "ST-09.010": {
+   "title": "Call transfer with context"
+  },
+  "ST-09.011": {
+   "title": "Record a call when the CTI widget is down"
+  },
+  "ST-09.012": {
+   "title": "Report a leak by text message (SC-I07 proposal)"
+  },
+  "ST-09.013": {
+   "title": "Interaction for every agent case (SC-I08 conditional)"
+  },
+  "ST-09.014": {
+   "title": "Zoom Contact Center adapter for SvC (D8)"
+  },
+  "ST-09.015": {
+   "title": "S/4HANA logic for external business alerts A01-A08 (G12)"
+  },
+  "ST-09.016": {
+   "title": "Inbound SMS to interaction and case (SC-I07)"
+  },
+  "ST-09.017": {
+   "title": "Automatic interaction for agent cases without a contact (SC-I08)"
+  },
+  "ST-09.018": {
+   "title": "Agent Desktop search limited to used entities",
+   "previous_parent": "FE-09.1"
+  },
+  "ST-09.019": {
+   "title": "Create menu limited by team",
+   "previous_parent": "FE-09.1"
+  },
+  "ST-09.020": {
+   "title": "Record a walk-in contact in the Interaction Log"
+  },
+  "ST-09.021": {
+   "title": "'View customer portal' button on the account (SC-X02)"
+  },
+  "ST-09.022": {
+   "title": "Completed MiPortal transactions on the timeline (SC-I09, optional)"
+  },
+  "ST-09.023": {
+   "title": "Team page layouts in the Customer Hub"
+  },
+  "ST-10.001": {
+   "title": "New Services and demolition mailbox e-mails to ZNSV cases"
+  },
+  "ST-10.002": {
+   "title": "Send fee sheet and record signed acceptance"
+  },
+  "ST-10.003": {
+   "title": "Applicant and miscellaneous contract account from SCv2"
+  },
+  "ST-10.004": {
+   "title": "Post the SDF with Manual Posting before the payment link"
+  },
+  "ST-10.005": {
+   "title": "Processor or cheque payment visible on the account"
+  },
+  "ST-10.006": {
+   "title": "ZNSV case ID on the S/4 NSI order"
+  },
+  "ST-10.007": {
+   "title": "Daily list of closed NSI orders (fallback)"
+  },
+  "ST-10.008": {
+   "title": "End Customer move-in from the case without turn-on order"
+  },
+  "ST-10.009": {
+   "title": "Demolition premise open account as a move-out sub-case"
+  },
+  "ST-10.010": {
+   "title": "Sever request to Distribution Administration from the case"
+  },
+  "ST-10.011": {
+   "title": "Engineer notice when the flow-test fee is paid"
+  },
+  "ST-10.012": {
+   "title": "Fiori launchpad tiles for tap update and order release"
+  },
+  "ST-10.013": {
+   "title": "Closed NSI orders without a move-in list"
+  },
+  "ST-10.014": {
+   "title": "Contractor new-service request and status in MiPortal"
+  },
+  "ST-10.015": {
+   "title": "'Release NSI order' step gated by Paid or approved override"
+  },
+  "ST-10.016": {
+   "title": "Next-steps e-mail with installation guidelines at release"
+  },
+  "ST-10.017": {
+   "title": "Stage 'Installed - ready for move-in' and Metering & AMI notice"
+  },
+  "ST-10.018": {
+   "title": "One payment e-mail with link, account number and amount"
+  },
+  "ST-10.019": {
+   "title": "Approval of fee credits and non-schedule amounts [propose]"
+  },
+  "ST-10.020": {
+   "title": "Payment due, reminder and expiry dates from fee sheet [propose]"
+  },
+  "ST-10.021": {
+   "title": "Request acknowledgement with case number [propose]"
+  },
+  "ST-10.022": {
+   "title": "New move-ins list for first-bill check [propose]"
+  },
+  "ST-10.023": {
+   "title": "DeviceInstalled event sets the case stage [propose]"
+  },
+  "ST-10.024": {
+   "title": "TMD Dashboard from the case with BP, CA and premise [propose]"
+  },
+  "ST-10.025": {
+   "title": "Adjustment fee and adjustment order release after payment"
+  },
+  "ST-10.026": {
+   "title": "SPDE sprinkler service through the New Service function"
+  },
+  "ST-10.027": {
+   "title": "D1 rule entries for NSI move-in and demolition move-out"
+  },
+  "ST-10.028": {
+   "title": "D5 extended to S/4 NSI orders"
+  },
+  "ST-10.029": {
+   "title": "Cleared fee item sets case stage Paid (SC-I10) [propose]"
+  },
+  "ST-10.030": {
+   "title": "DeviceInstalled event sets the case stage (SC-I11) [propose]"
+  },
+  "ST-10.031": {
+   "title": "ZNSV cases from MiPortal with status (G15)"
+  },
+  "ST-10.032": {
+   "title": "'New service in progress' account alert (G12) [propose]"
+  },
+  "ST-10.033": {
+   "title": "S/4 New Service function remediation R1-R8 (S4-NSV-01)"
+  },
+  "ST-10.034": {
+   "title": "Case id on #27, #18 and S4-NSV-03"
+  },
+  "ST-10.035": {
+   "title": "TMD Dashboard decision and authorisation (MSH-NSV-08)"
+  }
+ },
+ "features": {
+  "FE-01.1": {
+   "chapter": "CS-01",
+   "ac_list": [
+    "Individual customers, accounts, contacts and relationships replicate both ways with S/4",
+    "Addresses entered in SCv2 validated by SAP DQM",
+    "Duplicate check warns before save and overrides need a reason",
+    "Consent replicates to S/4 as consent master",
+    "MiPortal changes made in S/4 appear in SCv2"
+   ]
+  },
+  "FE-01.2": {
+   "chapter": "CS-02",
+   "ac_list": [
+    "Invoice delivery, fixed address, bank data and locks maintained from SCv2 and posted to S/4",
+    "Role restrictions applied to locks and bank data",
+    "MiPortal paperless and ACH enrolments shown on the SCv2 CA"
+   ]
+  },
+  "EN-01": {
+   "chapter": "CS-01",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ]
+  },
+  "FE-02.1": {
+   "chapter": "CS-03",
+   "ac_list": [
+    "Move-in creates the S/4 move-in document, contract, deposit request, Account Fee and CA",
+    "Order determination per BRFplus (D1)",
+    "Sewer and solid-waste services start with water",
+    "Rate change filtered to eligible rates"
+   ]
+  },
+  "FE-02.2": {
+   "chapter": "CS-04",
+   "ac_list": [
+    "AMI or validated final read, forwarding address and final-account settings applied",
+    "Turn-off order determined automatically (D1)",
+    "Owner moved in where an owner allocation exists"
+   ]
+  },
+  "FE-02.3": {
+   "chapter": "CS-05",
+   "ac_list": [
+    "Transfer creates both legs and moves the deposit",
+    "Date change and reversal update related orders",
+    "Review-first and failed MiPortal moves handled as ZMOV cases",
+    "Owner allocation, hydrant, bankruptcy and mass moves handled in S/4 via deep link"
+   ]
+  },
+  "EN-02": {
+   "chapter": "CS-03, CS-04, CS-05",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ],
+   "title": "Move-In, Move-Out and Transfer – extensions and integrations"
+  },
+  "FE-03.2": {
+   "chapter": "CS-07",
+   "ac_list": [
+    "16 case types with flows, four case catalogs and status schemas",
+    "Category / sub-category mandatory on save",
+    "Service levels and routing rules active, also for cases created by G15 and D4",
+    "Escalation to supervisors on SLA breach"
+   ]
+  },
+  "FE-03.3": {
+   "chapter": "CS-13",
+   "ac_list": [
+    "ZCMP case with severity level and approval of Level 2 / 3 closure and formal responses",
+    "Claims routed to Risk Management",
+    "Compliments trigger thank-you letter request"
+   ]
+  },
+  "EN-03": {
+   "chapter": "CS-07",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring, reconciliation and error handling in place"
+   ]
+  },
+  "FE-04.1": {
+   "chapter": "CS-08",
+   "ac_list": [
+    "Invoices, consumption and reading history in one view",
+    "Reversal / rebill only for the Billing role",
+    "Adjustments above the CSR limit approved by amount band",
+    "Leak adjustments follow the NNWW policy"
+   ]
+  },
+  "FE-04.2": {
+   "chapter": "CS-20",
+   "ac_list": [
+    "BPEM exceptions visible with notes",
+    "ZBPM cases from S/4 escalations that need customer contact"
+   ]
+  },
+  "EN-04": {
+   "chapter": "CS-08",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ]
+  },
+  "FE-05.1": {
+   "chapter": "CS-09",
+   "ac_list": [
+    "Payments, promise to pay and instalment plans from SCv2",
+    "Card payments only on the processor payment page (MP-D05)",
+    "Reconnection status from S/4 after payment",
+    "Agency pledges hold collections with a 'Payment guarantee' lock",
+    "MiPortal requests outside limits arrive as ZCOL cases (G15)"
+   ]
+  },
+  "FE-05.2": {
+   "chapter": "CS-16",
+   "ac_list": [
+    "Third-party disconnection documents visible",
+    "Disputes tracked as ZTPJ cases"
+   ]
+  },
+  "EN-05": {
+   "chapter": "CS-09",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ]
+  },
+  "FE-06.1": {
+   "chapter": "CS-10",
+   "ac_list": [
+    "Meter-read entry, consumption, ping and remote reconnect available in SCv2",
+    "Leak and read exceptions from S/4 visible as BPEM / cases",
+    "AMI-first rule applied before any field order"
+   ]
+  },
+  "FE-06.2": {
+   "chapter": "CS-11",
+   "ac_list": [
+    "SCv2 service order replicates to MSO and PM order",
+    "Order code drives all technical values",
+    "Status returns to SCv2, the case and MiPortal",
+    "Cancellation withdraws the Clevest job"
+   ]
+  },
+  "FE-06.4": {
+   "chapter": "CS-15",
+   "ac_list": [
+    "Reports linked to one event / parent case",
+    "Affected premises show an alert",
+    "Closing the parent completes subcases",
+    "Notices sent by MiComm"
+   ]
+  },
+  "EN-06": {
+   "chapter": "CS-11",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ],
+   "title": "Metering, AMI and Field Service Orders – extensions and integrations"
+  },
+  "FE-07.1": {
+   "chapter": "CS-12",
+   "ac_list": [
+    "ZWQL / ZBKF with forms, regulatory service levels, closure checklist and review step",
+    "ZWQL handed off to the Water Quality back office (Z1) for the S/4 WQ notification and PM order",
+    "No SCv2 service order for water quality",
+    "Backflow data visible from S/4 EAM"
+   ]
+  },
+  "EN-07": {
+   "chapter": "CS-12",
+   "ac_list": [
+    "G15 creates ZWQL / ZBKF cases from MiPortal and returns status",
+    "Re-platformed #36 / #38 / #345 carry back-office WQ notifications and orders to Clevest",
+    "D3 Flow Test letter produced for ZW3 results",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ]
+  },
+  "FE-08.1": {
+   "chapter": "CS-17",
+   "ac_list": [
+    "Letter request for the 13 CSR letters with approval for flagged types",
+    "Branded e-mail templates",
+    "Correspondence history and resend of the archived copy",
+    "One sender per message type (MP-D07)"
+   ]
+  },
+  "FE-08.2": {
+   "chapter": "CS-18",
+   "ac_list": [
+    "MiPortal account, bill, payment, plan, move and profile APIs (SC-I06)",
+    "Portal requests that need a person become cases (G15)",
+    "IVR balance, arrangement and payment flows",
+    "Payments through one processor as an FI-CA payment lot",
+    "Exceptions create cases (D4) or transfers",
+    "Agent 'View customer portal' (SC-X02)"
+   ]
+  },
+  "EN-08": {
+   "chapter": "CS-17, CS-18",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ],
+   "title": "Customer Communications and Self-Service – extensions and integrations"
+  },
+  "FE-09.1": {
+   "chapter": "CS-06",
+   "ac_list": [
+    "CTI screen-pop with IVR context",
+    "E-mail, chat and MiPortal forms create interactions or cases",
+    "Every interaction has a contact reason from NNWW_CR",
+    "Timeline shows all channels incl. migrated history"
+   ]
+  },
+  "FE-09.2": {
+   "chapter": "CS-19",
+   "ac_list": [
+    "External alerts from S/4 with priority shown in the banner on open",
+    "Internal alerts for repeat contacts",
+    "Handling rule per alert in knowledge"
+   ]
+  },
+  "FE-09.3": {
+   "chapter": "CS-21",
+   "ac_list": [
+    "SAC stories for case insights and SLA compliance",
+    "Contact reports R1–R6",
+    "Move statistics from S/4 CDS and portal statistics from MiCustomer"
+   ]
+  },
+  "FE-09.4": {
+   "chapter": "CTI",
+   "ac_list": [
+    "Caller identified by number on accept",
+    "IVR call data shown",
+    "Transfers keep the interaction",
+    "Contact reason at wrap-up",
+    "Widget-down procedure in place"
+   ]
+  },
+  "FE-09.5": {
+   "chapter": "AD",
+   "ac_list": [
+    "Global hides in the main layout",
+    "Search and Create per role as agreed",
+    "Team page layouts or the PL_BACK_OFFICE fallback assigned by business role",
+    "Tested per role with a test user (K-tests)"
+   ]
+  },
+  "EN-09": {
+   "chapter": "CS-06, CS-19, CTI",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring, retry queue and error handling in place"
+   ]
+  },
+  "FE-10.1": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Mailbox e-mails and MiPortal requests create ZNSV cases with attachments",
+    "Stage Received set",
+    "Acknowledgement and team notice sent",
+    "SL-NSV applies"
+   ]
+  },
+  "FE-10.2": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Fee sheet from the Library sent from the case",
+    "Signed reply on the case",
+    "Fee dates set",
+    "Next-steps e-mail at release"
+   ]
+  },
+  "FE-10.3": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "BP with DQM",
+    "Miscellaneous CA via MSH-NSV-01 stored on the case",
+    "End Customer recorded (Z05 or field)"
+   ]
+  },
+  "FE-10.4": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Z_NEW_SERVICE posts only New Services transactions",
+    "Fee posted before the payment link",
+    "FI-CA document on the case"
+   ]
+  },
+  "FE-10.5": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "One payment-link e-mail",
+    "Payment lot clears the fee item",
+    "Payment visible in CA Financials",
+    "AF-NSV-02 notice at stage Paid"
+   ]
+  },
+  "FE-10.6": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Order created unreleased with case id",
+    "Step 13 only at Paid or with AP-NSV-02",
+    "#27 creates the Cityworks WO",
+    "Weekly 'Released without Paid' view"
+   ]
+  },
+  "FE-10.7": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Stage INS set by D5, SC-I11 or from S4-NSV-03",
+    "AF-NSV-04 notifies New Services and Metering & AMI"
+   ]
+  },
+  "FE-10.8": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Move-in wizard with install read, no turn-on order, real rate category",
+    "F3133 / F3134 check",
+    "'NSV - Service active' sent"
+   ]
+  },
+  "FE-10.9": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "ZMOV sub-case for an active account",
+    "Demo fee paid",
+    "Sever request from the case",
+    "Reply threads into the case",
+    "Certification date recorded"
+   ]
+  },
+  "FE-10.10": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "FLOWTEST fee posted and paid",
+    "AF-NSV-06 e-mails the engineer",
+    "AF-NSV-02 does not fire"
+   ]
+  },
+  "FE-10.11": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Tiles for ES56, IE02, IW38 / IW32",
+    "MSH-NSV-08 opens with BP, CA and premise",
+    "Step 20 blocked without Premise and Installation"
+   ]
+  },
+  "FE-10.12": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Saved searches and S/4 reports available",
+    "Weekly reconciliation of S4-NSV-03 with open cases"
+   ]
+  },
+  "FE-10.13": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Five approval processes active",
+    "Automatic Approval Off",
+    "Approval e-mails sent",
+    "VAL-NSV-01 blocks Fee sent with an unapproved deviation"
+   ]
+  },
+  "FE-10.14": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "DET-NSV-01 sets the three dates",
+    "Work lists show the cases on those dates",
+    "Version 1 autoflow rules fire"
+   ]
+  },
+  "EN-10": {
+   "chapter": "CS-14",
+   "ac_list": [
+    "Each enabler story accepted",
+    "Clean-core rules met (released APIs, no SAP object modification)",
+    "Monitoring and error handling in place"
+   ],
+   "title": "New Services – extensions, integrations and S/4 programme dependencies"
+  }
+ },
+ "changes_vs_v14": [
+  {
+   "id": "FE-03.1",
+   "change": "Gap (no change)",
+   "detail": "FE-03.1 was retired before v1.4; the gap is kept so IDs stay stable. BPD-03 features start at FE-03.2."
+  },
+  {
+   "id": "FE-06.3",
+   "change": "Moved",
+   "detail": "Moved to BPD-10: intake to FE-10.1 (e-mail channels, MiPortal intake, ZNSV case) and the chargeable order to FE-10.6 (S/4 NSI order, release after payment). The FE-06.3 gap in BPD-06 is kept."
+  },
+  {
+   "id": "ST-06.010",
+   "change": "Moved",
+   "detail": "Split into two BPD-10 stories: ST-10.001 (intake part, parent FE-10.1) and ST-10.006 (chargeable order part, parent FE-10.6)."
+  },
+  {
+   "id": "EN-06",
+   "change": "Moved (part)",
+   "detail": "New Services enabler scope moved to EN-10 (Previous ID 'EN-06 (part)'). ST-06.012 (D5 Cityworks WO number) stays under EN-06; its NSI scope is covered by ST-10.028 under EN-10."
+  },
+  {
+   "id": "ST-02.011",
+   "change": "New",
+   "detail": "New story under EN-02: Sewer and solid-waste installations in the move wizard (G13, contingent)."
+  },
+  {
+   "id": "FE-03.2",
+   "change": "Title changed",
+   "detail": "'Case framework' -> 'Case framework (CS-07)'"
+  },
+  {
+   "id": "FE-03.3",
+   "change": "Title changed",
+   "detail": "'Complaints, claims and compliments' -> 'Complaints, claims and compliments (CS-13)'"
+  },
+  {
+   "id": "ST-05.011",
+   "change": "New",
+   "detail": "New story under FE-05.1: MiPortal payment history and payment plan within limits."
+  },
+  {
+   "id": "ST-05.012",
+   "change": "New",
+   "detail": "New story under FE-05.1: Agency pledge with collections hold."
+  },
+  {
+   "id": "FE-06.1",
+   "change": "Title changed",
+   "detail": "'Meter and usage inquiries' -> 'Meter, usage and AMI inquiries'"
+  },
+  {
+   "id": "FE-07.1",
+   "change": "Title changed",
+   "detail": "'Water quality and backflow cases' -> 'Water quality, backflow and LCRR cases'"
+  },
+  {
+   "id": "EN-07",
+   "change": "New",
+   "detail": "New feature under EP-07: Reused integrations for regulatory cases. Enabler for reused integrations (G15, #36 / #38 / #345, D3 Flow Test letter); stories ST-07.003 / ST-07.004 in enabler voice."
+  },
+  {
+   "id": "ST-07.003",
+   "change": "New",
+   "detail": "New story under EN-07: MiPortal water-quality and backflow reports to cases (G15)."
+  },
+  {
+   "id": "ST-07.004",
+   "change": "New",
+   "detail": "New story under EN-07: Re-platformed #36 / #38 / #345 WQ orders to Clevest."
+  },
+  {
+   "id": "FE-08.2",
+   "change": "Title changed",
+   "detail": "'Self-service integration' -> 'Self-service integration (MiPortal and IVR)'"
+  },
+  {
+   "id": "ST-08.006",
+   "change": "New",
+   "detail": "New story under EN-08: Portal request to case and status (G15)."
+  },
+  {
+   "id": "FE-09.1",
+   "change": "Title changed",
+   "detail": "'Omnichannel interaction handling' -> 'Omnichannel interaction handling (CS-06)'"
+  },
+  {
+   "id": "FE-09.2",
+   "change": "Title changed",
+   "detail": "'Business alerts' -> 'Business alerts (CS-19)'"
+  },
+  {
+   "id": "FE-09.3",
+   "change": "Title changed",
+   "detail": "'Supervision and analytics' -> 'Supervision and analytics (CS-21)'"
+  },
+  {
+   "id": "FE-09.4",
+   "change": "Title changed",
+   "detail": "'Phone and CTI integration' -> 'Phone and CTI integration (CTI)'"
+  },
+  {
+   "id": "FE-09.5",
+   "change": "New",
+   "detail": "New feature under EP-09: Agent Desktop by role – search, Create menu and page layouts (AD)."
+  },
+  {
+   "id": "ST-09.018",
+   "change": "Re-parented",
+   "detail": "Parent FE-09.1 in v1.4, now FE-09.5 (new feature FE-09.5 Agent Desktop by role)."
+  },
+  {
+   "id": "ST-09.019",
+   "change": "Re-parented",
+   "detail": "Parent FE-09.1 in v1.4, now FE-09.5 (new feature FE-09.5 Agent Desktop by role)."
+  },
+  {
+   "id": "ST-09.021",
+   "change": "New",
+   "detail": "New story under FE-09.1: 'View customer portal' button on the account (SC-X02)."
+  },
+  {
+   "id": "ST-09.022",
+   "change": "New",
+   "detail": "New story under EN-09: Completed MiPortal transactions on the timeline (SC-I09, optional)."
+  },
+  {
+   "id": "ST-09.023",
+   "change": "New",
+   "detail": "New story under FE-09.5: Team page layouts in the Customer Hub."
+  },
+  {
+   "id": "EP-10",
+   "change": "New",
+   "detail": "New epic under -: New Services and Development Requests."
+  },
+  {
+   "id": "FE-10.1",
+   "change": "New",
+   "detail": "New feature under EP-10: New Services e-mail channels, MiPortal intake (G15) and ZNSV case categories, stages, phases and team. Replaces FE-06.3 (intake)."
+  },
+  {
+   "id": "FE-10.2",
+   "change": "New",
+   "detail": "New feature under EP-10: Fee sheet, signed acceptance and e-mail templates."
+  },
+  {
+   "id": "FE-10.3",
+   "change": "New",
+   "detail": "New feature under EP-10: Requestor, End Customer and miscellaneous contract account."
+  },
+  {
+   "id": "FE-10.4",
+   "change": "New",
+   "detail": "New feature under EP-10: Up-front fee posting with restricted Manual Posting."
+  },
+  {
+   "id": "FE-10.5",
+   "change": "New",
+   "detail": "New feature under EP-10: Payment visibility (processor postings through OS-P02 and cheques to FI-CA, Financials view)."
+  },
+  {
+   "id": "FE-10.6",
+   "change": "New",
+   "detail": "New feature under EP-10: S/4 NSI order with case ID, release after payment (step 13 gate) and hand-off to Cityworks. Replaces FE-06.3 (part)."
+  },
+  {
+   "id": "FE-10.7",
+   "change": "New",
+   "detail": "New feature under EP-10: Closure to the case (D5 recommended; SC-I11 option; S4-NSV-03 fallback) and meter-programming notice."
+  },
+  {
+   "id": "FE-10.8",
+   "change": "New",
+   "detail": "New feature under EP-10: NSI move-in from the case with the D1 NSI rule and first-bill check."
+  },
+  {
+   "id": "FE-10.9",
+   "change": "New",
+   "detail": "New feature under EP-10: Demo disconnect with move-out sub-case, Distribution Administration hand-off and certification."
+  },
+  {
+   "id": "FE-10.10",
+   "change": "New",
+   "detail": "New feature under EP-10: Hydrant field test charge and engineer notification."
+  },
+  {
+   "id": "FE-10.11",
+   "change": "New",
+   "detail": "New feature under EP-10: Tap update and release from SAP Fiori launchpad tiles and the TMD Dashboard from the case (MSH-NSV-08)."
+  },
+  {
+   "id": "FE-10.12",
+   "change": "New",
+   "detail": "New feature under EP-10: New Services reports and reconciliation (RPT-NSV-01 to -19)."
+  },
+  {
+   "id": "FE-10.13",
+   "change": "New",
+   "detail": "New feature under EP-10: Exception approvals AP-NSV-01 to -05 with Pending Approval status and approval templates [propose]."
+  },
+  {
+   "id": "FE-10.14",
+   "change": "New",
+   "detail": "New feature under EP-10: Autoflow alerts, fee-date determination and work lists (AF-NSV, AL-NSV, DET-NSV-01) [propose]."
+  },
+  {
+   "id": "EN-10",
+   "change": "New",
+   "detail": "New feature under EP-10: New Services – extensions, integrations and S/4 programme dependencies. Takes over part of EN-06 (New Services)."
+  },
+  {
+   "id": "ST-10.001",
+   "change": "New",
+   "detail": "New story under FE-10.1: New Services and demolition mailbox e-mails to ZNSV cases. Replaces ST-06.010 (intake part)."
+  },
+  {
+   "id": "ST-10.002",
+   "change": "New",
+   "detail": "New story under FE-10.2: Send fee sheet and record signed acceptance."
+  },
+  {
+   "id": "ST-10.003",
+   "change": "New",
+   "detail": "New story under FE-10.3: Applicant and miscellaneous contract account from SCv2."
+  },
+  {
+   "id": "ST-10.004",
+   "change": "New",
+   "detail": "New story under FE-10.4: Post the SDF with Manual Posting before the payment link."
+  },
+  {
+   "id": "ST-10.005",
+   "change": "New",
+   "detail": "New story under FE-10.5: Processor or cheque payment visible on the account."
+  },
+  {
+   "id": "ST-10.006",
+   "change": "New",
+   "detail": "New story under FE-10.6: ZNSV case ID on the S/4 NSI order. Replaces ST-06.010 (chargeable order part)."
+  },
+  {
+   "id": "ST-10.007",
+   "change": "New",
+   "detail": "New story under FE-10.7: Daily list of closed NSI orders (fallback)."
+  },
+  {
+   "id": "ST-10.008",
+   "change": "New",
+   "detail": "New story under FE-10.8: End Customer move-in from the case without turn-on order."
+  },
+  {
+   "id": "ST-10.009",
+   "change": "New",
+   "detail": "New story under FE-10.9: Demolition premise open account as a move-out sub-case."
+  },
+  {
+   "id": "ST-10.010",
+   "change": "New",
+   "detail": "New story under FE-10.9: Sever request to Distribution Administration from the case."
+  },
+  {
+   "id": "ST-10.011",
+   "change": "New",
+   "detail": "New story under FE-10.10: Engineer notice when the flow-test fee is paid."
+  },
+  {
+   "id": "ST-10.012",
+   "change": "New",
+   "detail": "New story under FE-10.11: Fiori launchpad tiles for tap update and order release."
+  },
+  {
+   "id": "ST-10.013",
+   "change": "New",
+   "detail": "New story under FE-10.12: Closed NSI orders without a move-in list."
+  },
+  {
+   "id": "ST-10.014",
+   "change": "New",
+   "detail": "New story under FE-10.1: Contractor new-service request and status in MiPortal."
+  },
+  {
+   "id": "ST-10.015",
+   "change": "New",
+   "detail": "New story under FE-10.6: 'Release NSI order' step gated by Paid or approved override."
+  },
+  {
+   "id": "ST-10.016",
+   "change": "New",
+   "detail": "New story under FE-10.2: Next-steps e-mail with installation guidelines at release."
+  },
+  {
+   "id": "ST-10.017",
+   "change": "New",
+   "detail": "New story under FE-10.7: Stage 'Installed - ready for move-in' and Metering & AMI notice."
+  },
+  {
+   "id": "ST-10.018",
+   "change": "New",
+   "detail": "New story under FE-10.5: One payment e-mail with link, account number and amount."
+  },
+  {
+   "id": "ST-10.019",
+   "change": "New",
+   "detail": "New story under FE-10.13: Approval of fee credits and non-schedule amounts [propose]."
+  },
+  {
+   "id": "ST-10.020",
+   "change": "New",
+   "detail": "New story under FE-10.14: Payment due, reminder and expiry dates from fee sheet [propose]."
+  },
+  {
+   "id": "ST-10.021",
+   "change": "New",
+   "detail": "New story under FE-10.1: Request acknowledgement with case number [propose]."
+  },
+  {
+   "id": "ST-10.022",
+   "change": "New",
+   "detail": "New story under FE-10.8: New move-ins list for first-bill check [propose]."
+  },
+  {
+   "id": "ST-10.023",
+   "change": "New",
+   "detail": "New story under FE-10.7: DeviceInstalled event sets the case stage [propose]."
+  },
+  {
+   "id": "ST-10.024",
+   "change": "New",
+   "detail": "New story under FE-10.11: TMD Dashboard from the case with BP, CA and premise [propose]."
+  },
+  {
+   "id": "ST-10.025",
+   "change": "New",
+   "detail": "New story under FE-10.4: Adjustment fee and adjustment order release after payment."
+  },
+  {
+   "id": "ST-10.026",
+   "change": "New",
+   "detail": "New story under FE-10.6: SPDE sprinkler service through the New Service function."
+  },
+  {
+   "id": "ST-10.027",
+   "change": "New",
+   "detail": "New story under EN-10: D1 rule entries for NSI move-in and demolition move-out."
+  },
+  {
+   "id": "ST-10.028",
+   "change": "New",
+   "detail": "New story under EN-10: D5 extended to S/4 NSI orders. Extends ST-06.012 (D5) to NSI orders."
+  },
+  {
+   "id": "ST-10.029",
+   "change": "New",
+   "detail": "New story under EN-10: Cleared fee item sets case stage Paid (SC-I10) [propose]."
+  },
+  {
+   "id": "ST-10.030",
+   "change": "New",
+   "detail": "New story under EN-10: DeviceInstalled event sets the case stage (SC-I11) [propose]."
+  },
+  {
+   "id": "ST-10.031",
+   "change": "New",
+   "detail": "New story under EN-10: ZNSV cases from MiPortal with status (G15)."
+  },
+  {
+   "id": "ST-10.032",
+   "change": "New",
+   "detail": "New story under EN-10: 'New service in progress' account alert (G12) [propose]."
+  },
+  {
+   "id": "ST-10.033",
+   "change": "New",
+   "detail": "New story under EN-10: S/4 New Service function remediation R1-R8 (S4-NSV-01)."
+  },
+  {
+   "id": "ST-10.034",
+   "change": "New",
+   "detail": "New story under EN-10: Case id on #27, #18 and S4-NSV-03."
+  },
+  {
+   "id": "ST-10.035",
+   "change": "New",
+   "detail": "New story under EN-10: TMD Dashboard decision and authorisation (MSH-NSV-08)."
+  }
+ ]
+}
