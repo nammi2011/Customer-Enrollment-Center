@@ -13,7 +13,7 @@ import sys
 
 from nnww_docx_style import BrandedDoc
 
-VER, DATE = "3.0", "28 December 2026"
+VER, DATE = "3.1", "28 December 2026"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LD = os.path.join(ROOT, "Solution Design", "Service Cloud", "Latest Docs")
 SRC = os.path.join(LD, "source", "workshop_pack_v3")
@@ -42,12 +42,54 @@ def load():
     return out
 
 
+def apply_overrides(B):
+    """v3.1: take over the review rewrites used in Questionnaires v2.0 and SAFe Backlog v2.0 (source/workbooks_v2)."""
+    import build_nnww_scv2_bpd_workbooks_v3 as WB
+    QO, AO = WB.ovr("questions_*.json").get("questions", {}), None
+    BO = WB.ovr("backlog_*.json")
+    SO, FO = BO.get("stories", {}), BO.get("features", {})
+    for b in B:
+        keep, vend = [], []
+        for q in b.get("questions", []):
+            o = QO.get(q["q"], {})
+            if o.get("internal"):
+                vend.append({"q": q["q"], "owner": o.get("owner", ""), "action": o.get("action") or q["question"]})
+                continue
+            if o.get("internal_part"):
+                vend.append({"q": q["q"], "owner": o.get("owner", ""), "action": o["internal_part"]})
+            if o.get("text"):
+                q = dict(q, question=o["text"])
+            if o.get("see"):
+                sid = str(o["see"]).split(" ")[0]
+                q = dict(q, question=(q["question"] if o.get("text") and sid in q["question"] else
+                                      (f"{q['question']} (For the rest of this topic, see {o['see']}.)" if o.get("text")
+                                       else f"Same question as {o['see']}. Answer it there.")))
+            keep.append(q)
+        b["questions"], b["vendor_questions"] = keep, vend
+        for f in b.get("backlog", {}).get("features", []):
+            o = FO.get(f["id"], {})
+            if o.get("title"):
+                f["feature"] = o["title"]
+            if o.get("ac_list"):
+                f["ac"] = "; ".join(o["ac_list"])
+        for st in b.get("backlog", {}).get("stories", []):
+            o = SO.get(st["id"], {})
+            for k in ("story", "ac"):
+                if o.get(k):
+                    st[k] = o[k]
+            if o.get("title"):
+                st["story"] = f"{o['title']}. {st['story']}"
+            if o.get("previous_parent"):
+                st["feature"] = f"{st['feature']} (was {o['previous_parent']})"
+    return B
+
+
 def procs(b):
     return [p for c in b.get("chapters", []) for p in c.get("processes", [])]
 
 
 def main():
-    B = load()
+    B = apply_overrides(load())
     D = BrandedDoc("Newport News Waterworks  |  SCv2 BPD Workshop Pack  |  Internal (HCLTech)", f"v{VER}  |  {DATE}")
     D.title("BPD Workshop Pack", "Facilitator pack per BPD: processes, fit-to-standard, FRICE-W, backlog, workshops, decisions and questions",
             "Newport News Waterworks - SAP Service Cloud V2 front office (RFP #26-2778-1108)  |  Internal (HCLTech)")
@@ -55,9 +97,10 @@ def main():
         ["Document", f"NNWW SCv2 BPD Workshop Pack v{VER} - internal facilitator pack (HCLTech)"],
         ["Audience", "HCLTech workshop facilitators, solution architects and consultants. Contains internal notes, risks and open design points: do not send to NNWW as is. The NNWW-facing questions are in the questionnaire sections."],
         ["Basis", "; ".join(f"{b['bpd']}: {b.get('source', '')}" for b in B)],
+        ["Change in v3.1", f"{DATE}: same wording as Pre-Workshop Questionnaires v2.0 and SAFe Backlog v2.0. Questions use the client-safe rewrites (no effort, SOW or internal document references; duplicates point to the owning question). Questions for SAP, Avertra, the S/4 team or the build team move to a new 'Vendor and team questions' table per BPD. Stories start with a short title; feature titles and acceptance criteria as in the backlog; ST-07.003 / ST-07.004 in enabler voice, ST-08.006 acceptance criteria corrected; re-parented stories show their v1.4 parent. Companion files are now in step with this pack."],
         ["Change in v3.0", f"{DATE}: rewritten from the latest BPD drafts. Every BPD chapter now follows its current draft (processes, numbering, case types, configuration decisions, FRICE-W, open questions). New BPD-10 New Services and Development Requests (process 10.2 moved from BPD-06). New per workshop: objective, demo content and decisions to take. New per BPD: questions answered since v2.1, facilitator notes (open points, risks, preparation) and the changes against v2.1. New section 3.2 lists the open points across BPDs. v2.1 IDs are kept where the item still exists."],
-        ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v1.9.xlsx and NNWW_SCv2_SAFe_Backlog_v1.4.xlsx still follow v2.1. Regenerate them from this pack before they are sent [open]."],
-        ["Previous version", "NNWW_SCv2_BPD_Workshop_Pack_v2.1.docx (22 December 2026) - change history v1.1 to v2.1 is kept in that file."]],
+        ["Companion files", "NNWW_SCv2_BPD_PreWorkshop_Questionnaires_v2.0.xlsx (the NNWW-facing questions of this pack, with answer columns) and NNWW_SCv2_SAFe_Backlog_v2.0.xlsx (import-ready backlog, changes against v1.4, vendor and team questions)."],
+        ["Previous version", "NNWW_SCv2_BPD_Workshop_Pack_v3.0.docx (28 December 2026); change history v1.1 to v2.1 is kept in v2.1."]],
         [1.4, 5.6], size=7.6)
 
     D.h("1. How to Use This Pack", 1)
@@ -215,6 +258,11 @@ def main():
             D.h("Questions answered since v2.1", 3)
             D.table(["v2.1 Q", "Answer", "Source"], [[s(a.get("q")), s(a.get("answer")), s(a.get("source"))] for a in ans],
                     [0.6, 5.0, 1.4], size=7.1)
+        vq = b.get("vendor_questions", [])
+        if vq:
+            D.h("Vendor and team questions (not sent to NNWW)", 3)
+            D.table(["Q", "Owner", "Question / action"], [[s(x.get("q")), s(x.get("owner")), s(x.get("action"))] for x in vq],
+                    [0.55, 1.0, 5.45], size=7.1)
 
     D.save(OUT)
     print(OUT, "| BPDs", len(B), "| processes", tot[0], "| workshops", tot[4], "| questions", tot[5], "| stories", tot[6])
