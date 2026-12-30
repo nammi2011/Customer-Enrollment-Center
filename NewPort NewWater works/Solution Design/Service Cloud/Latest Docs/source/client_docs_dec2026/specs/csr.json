@@ -1,753 +1,756 @@
 {
-  "source": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Component_Scope_and_Rationale_v1.2.docx",
-  "output": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Component_Scope_and_Rationale_v1.3.docx",
-  "ops": [
+ "source": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Component_Scope_and_Rationale_v1.2.docx",
+ "output": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Component_Scope_and_Rationale_v1.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Replacement of SAP CRM 7.0  |  Draft for review in the workshops",
+   "with": "Replacement of SAP CRM 7.0  |  Version 1.3, 30 December 2026  |  Draft for review in the workshops",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "v1.2  |  20 December 2026",
+   "with": "v1.3  |  30 December 2026",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Change in v1.2 (20 December 2026):",
+   "with": "Change in v1.3 (30 December 2026): updated from client documents received 23-30 Dec 2026 and the new CDD / BPD / development versions (impact register). No component changes its scope class. What is included and what is open changed for 22 components; 3 items were added to the left-out list and 11 decisions to section 6. See 'Changes in this version' in section 1.\nChange in v1.2 (20 December 2026):",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "A further 10 groups of functions are left out on purpose or moved to Phase 2.",
+   "with": "A further 13 groups of functions are left out on purpose, retired or moved to Phase 2.",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "1. Summary",
+   "where": "end",
+   "blocks": [
     {
-      "op": "replace",
-      "find": "Replacement of SAP CRM 7.0  |  Draft for review in the workshops",
-      "with": "Replacement of SAP CRM 7.0  |  Version 1.3, 30 December 2026  |  Draft for review in the workshops",
-      "count": 1
+     "h": "Changes in this version",
+     "level": 2
     },
     {
-      "op": "replace",
-      "find": "v1.2  |  20 December 2026",
-      "with": "v1.3  |  30 December 2026",
-      "count": 1
+     "p": "Version 1.3 applies the client documents received 23-30 December 2026 (impact register IMP-01 to IMP-107) and the new design versions listed in section 7. Only points that change what is in scope, what is left out or how it is delivered are taken over; configuration detail stays in the CDDs and BPDs."
     },
     {
-      "op": "replace",
-      "find": "Change in v1.2 (20 December 2026):",
-      "with": "Change in v1.3 (30 December 2026): updated from client documents received 23-30 Dec 2026 and the new CDD / BPD / development versions (impact register). No component changes its scope class. What is included and what is open changed for 22 components; 3 items were added to the left-out list and 11 decisions to section 6. See 'Changes in this version' in section 1.\nChange in v1.2 (20 December 2026):",
-      "count": 1
-    },
-    {
-      "op": "replace",
-      "find": "A further 10 groups of functions are left out on purpose or moved to Phase 2.",
-      "with": "A further 13 groups of functions are left out on purpose, retired or moved to Phase 2.",
-      "count": 1
-    },
-    {
-      "op": "insert",
-      "heading": "1. Summary",
-      "where": "end",
-      "blocks": [
-        {
-          "h": "Changes in this version",
-          "level": 2
-        },
-        {
-          "p": "Version 1.3 applies the client documents received 23-30 December 2026 (impact register IMP-01 to IMP-107) and the new design versions listed in section 7. Only points that change what is in scope, what is left out or how it is delivered are taken over; configuration detail stays in the CDDs and BPDs."
-        },
-        {
-          "table": {
-            "header": [
-              "#",
-              "Change",
-              "IMP",
-              "Source"
-            ],
-            "rows": [
-              [
-                "1",
-                "Version 1.3: cover, footer, version note",
-                "All",
-                "-"
-              ],
-              [
-                "2",
-                "6 Customers: more relationship types, non-US and backflow addresses, middle name, account password; full SSN is a decision",
-                "IMP-03 to IMP-08",
-                "BP search decks; CDD 02 v0.3; BPD-01 v0.10"
-              ],
-              [
-                "3",
-                "7 Search: Utilities object search required; premise search shows former customers",
-                "IMP-01, IMP-02, IMP-12",
-                "BP Identification Search deck; BPD-09 v0.9"
-              ],
-              [
-                "4",
-                "8 Account view: defaults per account category, budget billing labels and eligibility, CSR invoice reversal, legacy list fields",
-                "IMP-27, IMP-29, IMP-46, IMP-47, IMP-51, IMP-52",
-                "Contract Account Finance and Billing decks; CDD 06 v0.2; BPD-04 v0.7"
-              ],
-              [
-                "5",
-                "9 Collections: Poquoson, shut-off on customer request, reconnection basis, bankruptcy details, payment processors named",
-                "IMP-25, IMP-55, IMP-59, IMP-62 to IMP-64, IMP-67",
-                "Disconnections deck; Master List; BPD-05 v0.7"
-              ],
-              [
-                "6",
-                "10 Moves: Match move-in, automatic owner account (D2), owner allocation and bankruptcy conversion as decisions, note for reversals, vacancy rule",
-                "IMP-17 to IMP-24, IMP-65",
-                "Match SOPs; Owner Allocation and Contract Management decks; BPD-02 v0.7"
-              ],
-              [
-                "7",
-                "11 Premise and meter: premise fields, reading reason 01, premise change rights, implausible reads, sewer read copy",
-                "IMP-09, IMP-10, IMP-48 to IMP-50",
-                "Technical Master Data and Billing decks; BPD-06 v0.7"
-              ],
-              [
-                "8",
-                "12 and 13 Cases: S/4HANA exception (BPEM) categories, ZCCP retired, automatic contact logging, legacy contact classes mapped 1:1",
-                "IMP-33, IMP-34, IMP-39 to IMP-41",
-                "Interaction Records and Emma Cases decks; BPD-03 v0.9; BPD-09 v0.9"
-              ],
-              [
-                "9",
-                "15 Approvals: bands from NNWW's approval procedure; leak credit calculation",
-                "IMP-56, IMP-57",
-                "Master List IS-U (FICA) and (Billing)"
-              ],
-              [
-                "10",
-                "17 Alerts: one catalogue of 17 S/4HANA alerts (A01a to A20); G12 effort 10 to 14 days; icons not rebuilt",
-                "IMP-28 to IMP-32",
-                "Alerts and Special deck; G12 v1.2; CDD 03 v0.2"
-              ],
-              [
-                "11",
-                "20 and 21 Field work: NNWW order codes, no water-quality order type, same-day rule, fee products",
-                "IMP-63, IMP-68 to IMP-73, IMP-76",
-                "Service Order deck; same-day and NPCO / NPMO SOPs; CDD 07 v0.2"
-              ],
-              [
-                "12",
-                "1, 2, 3, 5, 18 Contact: S/4HANA quick links, broadcast messages, demolition mailbox, cash desk, demolition form",
-                "IMP-15, IMP-37, IMP-45, IMP-97, IMP-100, IMP-102",
-                "BP search and Interaction Records decks; demolition workflow; BPD-09 v0.9; BPD-10 v0.6"
-              ],
-              [
-                "13",
-                "26 to 28 Foundation: possible interaction write-back, own fields (SC-X03), S/4HANA licences for CSR links, CSR rights",
-                "IMP-07, IMP-10, IMP-14, IMP-37, IMP-59",
-                "Security Questions deck; FS SC-X03 v0.2; TDD SC-X03 v1.1"
-              ],
-              [
-                "14",
-                "29 and 30: letter catalogue (D3 / D7), plan letters; CRM-native contact history only; ZCCP cut-over",
-                "IMP-36, IMP-40, IMP-42, IMP-43",
-                "Emma Cases and Interaction Records decks; BPD-08 v0.7"
-              ],
-              [
-                "15",
-                "Section 4: CRM special icons, water-quality order type and ZCCP added",
-                "IMP-32, IMP-40, IMP-71",
-                "As above"
-              ],
-              [
-                "16",
-                "Section 6: decisions 10 to 20 added, decision 8 updated",
-                "Several",
-                "As above"
-              ],
-              [
-                "17",
-                "Section 7: client documents and new design versions added",
-                "All",
-                "-"
-              ]
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "1. Agent Desktop and Customer Hub",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "One workspace to find the customer by name, contract account or premise; a timeline of calls, e-mails, cases and moves; actions started from the same screen. A limited set of Customer Insights: open cases, activities and own highlights. Quick links to S/4HANA apps (SC-X02), such as the GIS meter map, My Inbox and open-item transfer."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "1. Agent Desktop and Customer Hub",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Live views depend on S/4HANA and Integration Suite being available. The S/4HANA targets of the quick links are still to confirm."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "2. Phone and contact centre (CTI)",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Build D8 is needed if Zoom has no delivered adapter for V2. D8 is a custom integration, so the SOW requires explicit agreement. Open: are supervisor broadcast messages still needed, for example in a main break, and where (question 09.60)?"
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "3. E-mail",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Mailboxes for customer service, billing, collections, water quality, backflow and New Services demolition requests create cases. Templates for acknowledgement, information needed, field visit and resolution."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "5. In-person interactions",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Only for individual customers; how to log commercial visitors is still to be agreed. Taking payments at the cash desk stays in S/4HANA and is not part of this component."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "5. In-person interactions",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Decide which visit types to count. The cash desk works with S/4HANA customer contacts: write-back of interactions is decision 19. Decide how New Services takes walk-in payments: a cash desk tile or Customer Service (question 10.63)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "6. Customers and contacts",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Individual customers, commercial accounts, contacts such as property managers, and relationships such as landlord and tenant, roommate, spouse, employer and co-applicant. Mailing addresses outside the US and separate backflow addresses. Middle name and an account password field. Two-way replication with the S/4HANA business partner."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "6. Customers and contacts",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "S/4HANA business partner conversion must be complete first. G10 checks addresses with SAP DQM through SAP's standard integration (option B; DQM licence open). NNWW must decide on the full SSN (decision 10) and the account password (decision 11)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "7. Duplicate check and global search",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Search across customers, contract accounts, premises and cases, and by meter number, device location, installation, contract, print document and S/4HANA order (Utilities object search). Premise search shows current and former customers; the agent confirms one. A saved filter shows active customers only. Warning when a new customer looks like an existing one."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "7. Duplicate check and global search",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Only one type of check can be active: rule-based or AI. The AI check uses AI Units. Search and duplicate check by SSN depend on decision 10. Test which objects the Utilities search returns, and the active-customers filter. Subdivision search is open (question 09.58)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "8. Contract account and billing view",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Balance, open items, invoices with PDF, financial documents, locks, bank data, invoice reversal and rebill, manual postings, budget billing plan with NNWW's own labels, and an alert when a customer is not eligible for it. Default values per account category, including the owner account, are set in S/4HANA."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "8. Contract account and billing view",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Billing runs, rates and bill print stay in S/4HANA. Financial documents show the last 365 days. About 40 custom CRM list fields are not rebuilt one for one; a gap check decides which are still needed."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "8. Contract account and billing view",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "S/4HANA records these changes under a technical user. The add-on's audit table shows the agent, so it must be kept and reported. CSRs reverse and rebill invoices today; the design gives this to Billing (decision 15). Do CSRs still create collective and miscellaneous accounts (question 01.43)?"
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "9. Payments, arrangements and collections",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Payment history, promise to pay, instalment plan, security deposit, dunning history and disconnection documents. Shut-off for non-payment and on customer request, with the basis for reconnection. Bankruptcy details on the contract account. Third-party non-pay for HRSD, James City, York County and the City of Poquoson."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "9. Payments, arrangements and collections",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Dunning runs, write-off, bankruptcy steps and collection agency work stay in S/4HANA. PromisePay stays with its vendor. The payment processors (Kubra, InvoiceCloud, Chase Paymentech) post to S/4HANA. The worklist of open disconnection documents stays in S/4HANA. No card numbers in Service Cloud."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "9. Payments, arrangements and collections",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Optional builds: D6 shows the PromisePay plan status, G11 opens a secure card page (re-check its effort once the processor is chosen). Shut-off on customer request: decision 17. Account maintenance, open-item transfer and return history: back office or S/4HANA link."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "10. Move-in, move-out and transfer",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Guided steps with a check before saving, deposit, new contract account, date change and reversal. A Match move-in on the day after an open move-out is allowed and flagged on the field order. Every reversal or date change needs a reason and a note."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "10. Move-in, move-out and transfer",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Builds D1 (move rules, now with the Match rule) and D2 (mass, portal and hydrant programs, now also the automatic owner account; re-estimate) in S/4HANA. SAP must confirm that sewer and solid-waste services appear in the move steps. CSRs do owner allocation and bankruptcy conversion in the call today (decisions 15 and 16). Agree the vacant-premise rule (decision 18)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "11. Premise, meter and consumption view",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Services at the premise, owner, device data, meter reading entry, and billed consumption for 12 billing periods. Regional structure group, lot number and MRU in the premise view (read-only)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "11. Premise, meter and consumption view",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Hourly interval data stays in Sentryx and opens by link. AMI integration belongs to another project track. As delivered, the add-on supports three reading reasons (02, 09, 10). Changes to premise and technical data stay in S/4HANA. Releasing implausible reads moves from CSRs to the back office."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "11. Premise, meter and consumption view",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "The meter status check and remote reconnect buttons are part of the add-on, but work only once the AMI track delivers. Reading reason 01 (periodic read) needs SC-E05, unless CSRs stop entering periodic reads with AMI (question 06.30). Open: premise change rights for CSRs (decision 15), and whether the water read is still copied to sewer (question 04.27)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "12. Case Management",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "16 case types: billing, high bill, adjustment, payment, collections, moves, account, meter, field, water quality, backflow, new service, third party, complaint, incident and billing exception. Each has its own steps and statuses. Parent and child cases for main breaks. S/4HANA exceptions (BPEM) that need a customer contact link to a case through D4."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "12. Case Management",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "A call answered in full does not need a case; it stays an interaction. Closed cases cannot be reopened. Complaints are no longer S/4HANA exceptions (ZCCP); new complaints are Service Cloud cases."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "12. Case Management",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Case types must be agreed in the workshops. Build D4 brings S/4HANA events to the timeline; D5 adds the Cityworks work-order number. S/4HANA logs a customer contact for each utilities process; extra D4 events only where it cannot. Some exception categories D4 needs (AMI, move and letter failures) do not exist yet in S/4HANA."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "13. Service categories",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Four catalogues: billing and payments, customer and account, metering and field, regulatory. Three to four levels each. A contact reason for each legacy S/4HANA contact class and action, mapped one to one."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "13. Service categories",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Using the CRM class and action codes as case categories. The codes stay on the S/4HANA contacts (about 2.5 million)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "13. Service categories",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Category IDs cannot be changed later. Agree the list before it is loaded. The contact map must cover every legacy code, or replication fails."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "15. Routing, automation and approvals",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Approval amounts come from NNWW's existing Credit and Adjustment Approval Procedure (decision 8). Build D9 only if the standard approval is not enough. Leak credits use a custom S/4HANA calculation today (ZLEAK_AMOUNT): keep it, or replace it with case fields and the approval."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "17. Business alerts",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "17 alerts from S/4HANA in one catalogue (A01a to A20): critical facility, critical-need customer, disconnection pending with jurisdiction, bankruptcy, active arrangement, certified funds only, repeated estimated reads, lead or galvanised line, overdue backflow test, write-off, budget billing plan, not eligible for budget billing, dunning lock, pending non-pay move-out, meter outs, owner allocation, future-dated move. Also alerts from Service Cloud itself, such as an open complaint."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "17. Business alerts",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Alerts are not copied from CRM. They are worked out live from current data. The 13 CRM special icons are not rebuilt; they map to alerts. Alert texts show no medical detail."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "17. Business alerts",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Build G12 in S/4HANA (now 10 to 14 person-days). It must be fast, because it runs each time the customer is opened. NNWW must agree the list and wording (decision 14)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "18. Forms",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Structured intake for water quality, leak adjustment, backflow and main-break cases. Proposed: demolition request details from the City demo form (question 10.68)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "20. Service orders",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Seven order types on request: leak, pressure, turn-on or off (with customer shut-off and reconnection), meter test, meter size change, new connection, hydrant meter. NNWW's own order codes map to these types and to Clevest. Sent to S/4HANA, carried out in Clevest, status returned."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "20. Service orders",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Orders created by the system, such as move, dunning and AMI orders, stay in S/4HANA. Crew planning stays in Clevest. A water-quality visit is a case plus a back-office notification (BPD-07), not a Service Cloud order. Delivery, internal test and campaign codes are back office only."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "20. Service orders",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "SAP must switch the function on. S/4HANA Service must be configured and its licence confirmed. Clevest must accept the new orders. NNWW must approve the order-code mapping (decision 12) and the same-day rule (decision 13)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "21. Products",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Fees from the SOPs are proposed: re-read, second trip, non-pay cut-off (NPCO / NPMO), customer meter test. Confirm the amounts and the full product list."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "26. Integration with S/4HANA",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Portal, IVR and payment interfaces connect to S/4HANA. AMI to GIS feeds belong to the AMI track. Extra custom flows need explicit agreement under the SOW."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "26. Integration with S/4HANA",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Integration Suite is no longer a named line on the Bill of Materials. Confirm that the BTP credits cover it. Possible new flows: write-back of interactions to S/4HANA for the cash desk (decision 19), and extra D4 events where S/4HANA cannot log contacts."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "27. Extensibility",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "About 15 own case fields. Own fields on the contract account (bankruptcy details, MiPortal registration), the premise (regional structure group, lot number, MRU, owner allocation) and the customer (account password). Page layouts per role, checks, and links to other systems."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "27. Extensibility",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "SAP must switch on custom logic. Request it early. SSN and driver's licence use standard fields."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "28. Users, roles and data protection",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Confirm that 50 users cover agents, supervisors and back office. S/4HANA users behind S/4HANA links count toward the FUE licence (decision 20). Some CSR rights change (decision 15)."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "29. Letters and output",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "E-mail templates in Service Cloud. An optional one-click letter request from a case for the 9 letters agents print today."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "29. Letters and output",
-        "nth": 0
-      },
-      "row_contains": "What is not included",
-      "col": 1,
-      "text": "Bills, notices and letters are produced by S/4HANA and printed by Datamatx. Printing letters at the desk is retired."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "29. Letters and output",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Build D3 in S/4HANA: 12 letters (the 9 CSR letters plus deceased, flow test and payment on closed account) and 11 forms; effort to re-check. Instalment and budget billing plan letters as S/4HANA correspondence. D7 (letter request) is optional."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "30. Data import and migration",
-        "nth": 0
-      },
-      "row_contains": "What is included",
-      "col": 1,
-      "text": "Customers, accounts and premises by replication from S/4HANA. 24 months of contact history by import, CRM records only; S/4HANA contacts are not loaded twice. Open follow-ups are closed or entered again as cases. Open ZCCP complaint exceptions are worked off or entered again as cases."
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "30. Data import and migration",
-        "nth": 0
-      },
-      "row_contains": "Depends on or open",
-      "col": 1,
-      "text": "Data clean-up in S/4HANA and successful cutover rehearsals. Decide how the 2.5 million historic S/4HANA contacts reach the timeline: read live or loaded once."
-    },
-    {
-      "op": "add_rows",
-      "table": {
-        "heading": "4. Components left out, and why",
-        "nth": 0
-      },
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
       "rows": [
-        [
-          "CRM 7.0 special status icons (13)",
-          "Not used",
-          "Replaced by business alerts and the Customer Hub status.",
-          "If an icon has no alert (question 09.62)"
-        ],
-        [
-          "Water-quality service order type",
-          "Not used",
-          "A water-quality visit is a case plus a back-office notification in S/4HANA (BPD-07).",
-          "No trigger expected"
-        ],
-        [
-          "S/4HANA complaint exceptions (ZCCP)",
-          "Retired",
-          "New complaints are Service Cloud cases. Open ones are worked off at cut-over.",
-          "No trigger expected"
-        ]
+       [
+        "1",
+        "Version 1.3: cover, footer, version note",
+        "All",
+        "-"
+       ],
+       [
+        "2",
+        "6 Customers: more relationship types, non-US and backflow addresses, middle name, account password; full SSN is a decision",
+        "IMP-03 to IMP-08",
+        "BP search decks; CDD 02 v0.3; BPD-01 v0.10"
+       ],
+       [
+        "3",
+        "7 Search: Utilities object search required; premise search shows former customers",
+        "IMP-01, IMP-02, IMP-12",
+        "BP Identification Search deck; BPD-09 v0.9"
+       ],
+       [
+        "4",
+        "8 Account view: defaults per account category, budget billing labels and eligibility, CSR invoice reversal, legacy list fields",
+        "IMP-27, IMP-29, IMP-46, IMP-47, IMP-51, IMP-52",
+        "Contract Account Finance and Billing decks; CDD 06 v0.2; BPD-04 v0.7"
+       ],
+       [
+        "5",
+        "9 Collections: Poquoson, shut-off on customer request, reconnection basis, bankruptcy details, payment processors named",
+        "IMP-25, IMP-55, IMP-59, IMP-62 to IMP-64, IMP-67",
+        "Disconnections deck; Master List; BPD-05 v0.7"
+       ],
+       [
+        "6",
+        "10 Moves: Match move-in, automatic owner account (D2), owner allocation and bankruptcy conversion as decisions, note for reversals, vacancy rule",
+        "IMP-17 to IMP-24, IMP-65",
+        "Match SOPs; Owner Allocation and Contract Management decks; BPD-02 v0.7"
+       ],
+       [
+        "7",
+        "11 Premise and meter: premise fields, reading reason 01, premise change rights, implausible reads, sewer read copy",
+        "IMP-09, IMP-10, IMP-48 to IMP-50",
+        "Technical Master Data and Billing decks; BPD-06 v0.7"
+       ],
+       [
+        "8",
+        "12 and 13 Cases: S/4HANA exception (BPEM) categories, ZCCP retired, automatic contact logging, legacy contact classes mapped 1:1",
+        "IMP-33, IMP-34, IMP-39 to IMP-41",
+        "Interaction Records and Emma Cases decks; BPD-03 v0.9; BPD-09 v0.9"
+       ],
+       [
+        "9",
+        "15 Approvals: bands from NNWW's approval procedure; leak credit calculation",
+        "IMP-56, IMP-57",
+        "Master List IS-U (FICA) and (Billing)"
+       ],
+       [
+        "10",
+        "17 Alerts: one catalogue of 17 S/4HANA alerts (A01a to A20); G12 effort 10 to 14 days; icons not rebuilt",
+        "IMP-28 to IMP-32",
+        "Alerts and Special deck; G12 v1.2; CDD 03 v0.2"
+       ],
+       [
+        "11",
+        "20 and 21 Field work: NNWW order codes, no water-quality order type, same-day rule, fee products",
+        "IMP-63, IMP-68 to IMP-73, IMP-76",
+        "Service Order deck; same-day and NPCO / NPMO SOPs; CDD 07 v0.2"
+       ],
+       [
+        "12",
+        "1, 2, 3, 5, 18 Contact: S/4HANA quick links, broadcast messages, demolition mailbox, cash desk, demolition form",
+        "IMP-15, IMP-37, IMP-45, IMP-97, IMP-100, IMP-102",
+        "BP search and Interaction Records decks; demolition workflow; BPD-09 v0.9; BPD-10 v0.6"
+       ],
+       [
+        "13",
+        "26 to 28 Foundation: possible interaction write-back, own fields (SC-X03), S/4HANA licences for CSR links, CSR rights",
+        "IMP-07, IMP-10, IMP-14, IMP-37, IMP-59",
+        "Security Questions deck; FS SC-X03 v0.2; TDD SC-X03 v1.1"
+       ],
+       [
+        "14",
+        "29 and 30: letter catalogue (D3 / D7), plan letters; CRM-native contact history only; ZCCP cut-over",
+        "IMP-36, IMP-40, IMP-42, IMP-43",
+        "Emma Cases and Interaction Records decks; BPD-08 v0.7"
+       ],
+       [
+        "15",
+        "Section 4: CRM special icons, water-quality order type and ZCCP added",
+        "IMP-32, IMP-40, IMP-71",
+        "As above"
+       ],
+       [
+        "16",
+        "Section 6: decisions 10 to 20 added, decision 8 updated",
+        "Several",
+        "As above"
+       ],
+       [
+        "17",
+        "Section 7: client documents and new design versions added",
+        "All",
+        "-"
+       ]
       ]
+     }
     },
     {
-      "op": "set_cell",
-      "table": {
-        "heading": "6. Decisions needed from NNWW",
-        "nth": 0
-      },
-      "row_contains": "Set approval amounts",
-      "col": 1,
-      "text": "Set approval amounts (from NNWW's Credit and Adjustment Approval Procedure) and service level targets"
-    },
-    {
-      "op": "set_cell",
-      "table": {
-        "heading": "6. Decisions needed from NNWW",
-        "nth": 0
-      },
-      "row_contains": "Set approval amounts",
-      "col": 2,
-      "text": "Needed to configure approvals and due dates, and to decide if D9 is needed"
-    },
-    {
-      "op": "add_rows",
-      "table": {
-        "heading": "6. Decisions needed from NNWW",
-        "nth": 0
-      },
-      "rows": [
-        [
-          "10",
-          "Store the full SSN (masked) or only the last four",
-          "Decides SSN search and the SSN duplicate check",
-          "Customer Service, Privacy"
-        ],
-        [
-          "11",
-          "Approve an account password field and its rules",
-          "Needs masking, verification rules and roles",
-          "Customer Service, IT security"
-        ],
-        [
-          "12",
-          "Approve the mapping of NNWW order codes to Service Cloud order types and Clevest",
-          "Order types, fees and the Clevest link are built from it",
-          "Field Services, Meter Operations"
-        ],
-        [
-          "13",
-          "Confirm the same-day rule, and who approves other same-day requests",
-          "Needs an approval step to the Customer Service Lead",
-          "Customer Service, Field Services"
-        ],
-        [
-          "14",
-          "Agree the alert list and wording",
-          "G12 is built and tested from one list; texts must not show medical detail",
-          "Customer Service, Collections"
-        ],
-        [
-          "15",
-          "Decide CSR rights that differ from today: invoice reversal, owner allocation, premise changes, release of implausible reads",
-          "CSRs do these today; the design moves them to the back office",
-          "Customer Service, Billing"
-        ],
-        [
-          "16",
-          "Decide bankruptcy conversion: CSR move steps or back office",
-          "Changes roles and training",
-          "Collections, Customer Service"
-        ],
-        [
-          "17",
-          "Decide how a shut-off on customer request creates the disconnection document (order code recommended)",
-          "S/4HANA needs it for billing and reconnection",
-          "Collections, Field Services"
-        ],
-        [
-          "18",
-          "Agree the vacant-premise rule",
-          "Vacant premises are shut off automatically today; the design differs",
-          "Customer Service, Field Services"
-        ],
-        [
-          "19",
-          "Decide if interactions are written back to S/4HANA customer contacts",
-          "The cash desk relies on them; a yes needs a new integration",
-          "Customer Service, Finance"
-        ],
-        [
-          "20",
-          "Confirm S/4HANA FUE licences for CSRs who use S/4HANA links",
-          "Each S/4HANA dialog user counts toward the licence",
-          "IT, SAP"
-        ]
-      ]
-    },
-    {
-      "op": "insert",
-      "heading": "7. Sources",
-      "where": "after",
-      "blocks": [
-        {
-          "b": "Client documents received 23-30 December 2026, in the impact register IMP-01 to IMP-107: CRM 7.0 training decks (business partner search, technical master data, contract management, owner allocation, contract account finance, billing and invoicing, interaction records, alerts and special icons, letters and EMMA cases, service orders, disconnections and reconnections, CRM overview), CSR SOPs (such as Match, same-day orders, NPCO and NPMO), Security Questions deck, Business Processes Management Master List, New Service user manual, demolition workflow and Demo Request form, Sensus meter testing SOP, ME-01 and MD-06 AMI specifications, Excergy AMI to GIS review"
-        },
-        {
-          "b": "New design versions of 30 December 2026: CDD 02 v0.3, CDD 03 v0.2, CDD 06 v0.2, CDD 07 v0.2; G12 FDD / TDD v1.2; FS SC-X03 v0.2 and TDD SC-X03 v1.1; BPD-01 v0.10, BPD-02 and BPD-04 to BPD-08 v0.7, BPD-03 v0.9, BPD-09 v0.9, BPD-10 v0.6"
-        }
-      ]
+     "p": "IMP = a finding in the client-document impact register (December 2026). Each IMP number links a change to the client document it came from; the same numbers are used in the updated BPDs, CDDs and the BPD Workshop Pack."
     }
-  ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Agent Desktop and Customer Hub",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "One workspace to find the customer by name, contract account or premise; a timeline of calls, e-mails, cases and moves; actions started from the same screen. A limited set of Customer Insights: open cases, activities and own highlights. Quick links to S/4HANA apps (SC-X02), such as the GIS meter map, My Inbox and open-item transfer."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Agent Desktop and Customer Hub",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Live views depend on S/4HANA and Integration Suite being available. The S/4HANA targets of the quick links are still to confirm."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "2. Phone and contact centre (CTI)",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Build D8 is needed if Zoom has no delivered adapter for V2. D8 is a custom integration, so the SOW requires explicit agreement. Open: are supervisor broadcast messages still needed, for example in a main break, and where (question 09.60)?"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. E-mail",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Mailboxes for customer service, billing, collections, water quality, backflow and New Services demolition requests create cases. Templates for acknowledgement, information needed, field visit and resolution."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. In-person interactions",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Only for individual customers; how to log commercial visitors is still to be agreed. Taking payments at the cash desk stays in S/4HANA and is not part of this component."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. In-person interactions",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Decide which visit types to count. The cash desk works with S/4HANA customer contacts: write-back of interactions is decision 19. Decide how New Services takes walk-in payments: a cash desk tile or Customer Service (question 10.63)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "6. Customers and contacts",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Individual customers, commercial accounts, contacts such as property managers, and relationships such as landlord and tenant, roommate, spouse, employer and co-applicant. Mailing addresses outside the US and separate backflow addresses. Middle name and an account password field. Two-way replication with the S/4HANA business partner."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "6. Customers and contacts",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "S/4HANA business partner conversion must be complete first. G10 checks addresses with SAP DQM through SAP's standard integration (option B; DQM licence open). NNWW must decide on the full SSN (decision 10) and the account password (decision 11)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "7. Duplicate check and global search",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Search across customers, contract accounts, premises and cases, and by meter number, device location, installation, contract, print document and S/4HANA order (Utilities object search). Premise search shows current and former customers; the agent confirms one. A saved filter shows active customers only. Warning when a new customer looks like an existing one."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "7. Duplicate check and global search",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Only one type of check can be active: rule-based or AI. The AI check uses AI Units. Search and duplicate check by SSN depend on decision 10. Test which objects the Utilities search returns, and the active-customers filter. Subdivision search is open (question 09.58)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "8. Contract account and billing view",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Balance, open items, invoices with PDF, financial documents, locks, bank data, invoice reversal and rebill, manual postings, budget billing plan with NNWW's own labels, and an alert when a customer is not eligible for it. Default values per account category, including the owner account, are set in S/4HANA."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "8. Contract account and billing view",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Billing runs, rates and bill print stay in S/4HANA. Financial documents show the last 365 days. About 40 custom CRM list fields are not rebuilt one for one; a gap check decides which are still needed."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "8. Contract account and billing view",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "S/4HANA records these changes under a technical user. The add-on's audit table shows the agent, so it must be kept and reported. CSRs reverse and rebill invoices today; the design gives this to Billing (decision 15). Do CSRs still create collective and miscellaneous accounts (question 01.43)?"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "9. Payments, arrangements and collections",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Payment history, promise to pay, instalment plan, security deposit, dunning history and disconnection documents. Shut-off for non-payment and on customer request, with the basis for reconnection. Bankruptcy details on the contract account. Third-party non-pay for HRSD, James City, York County and the City of Poquoson."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "9. Payments, arrangements and collections",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Dunning runs, write-off, bankruptcy steps and collection agency work stay in S/4HANA. PromisePay stays with its vendor. The payment processors (Kubra, InvoiceCloud, Chase Paymentech) post to S/4HANA. The worklist of open disconnection documents stays in S/4HANA. No card numbers in Service Cloud."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "9. Payments, arrangements and collections",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Optional builds: D6 shows the PromisePay plan status, G11 opens a secure card page (re-check its effort once the processor is chosen). Shut-off on customer request: decision 17. Account maintenance, open-item transfer and return history: back office or S/4HANA link."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "10. Move-in, move-out and transfer",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Guided steps with a check before saving, deposit, new contract account, date change and reversal. A Match move-in on the day after an open move-out is allowed and flagged on the field order. Every reversal or date change needs a reason and a note."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "10. Move-in, move-out and transfer",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Builds D1 (move rules, now with the Match rule) and D2 (mass, portal and hydrant programs, now also the automatic owner account; re-estimate) in S/4HANA. SAP must confirm that sewer and solid-waste services appear in the move steps. CSRs do owner allocation and bankruptcy conversion in the call today (decisions 15 and 16). Agree the vacant-premise rule (decision 18)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "11. Premise, meter and consumption view",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Services at the premise, owner, device data, meter reading entry, and billed consumption for 12 billing periods. Regional structure group, lot number and MRU in the premise view (read-only)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "11. Premise, meter and consumption view",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Hourly interval data stays in Sentryx and opens by link. AMI integration belongs to another project track. As delivered, the add-on supports three reading reasons (02, 09, 10). Changes to premise and technical data stay in S/4HANA. Releasing implausible reads moves from CSRs to the back office."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "11. Premise, meter and consumption view",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "The meter status check and remote reconnect buttons are part of the add-on, but work only once the AMI track delivers. Reading reason 01 (periodic read) needs SC-E05, unless CSRs stop entering periodic reads with AMI (question 06.30). Open: premise change rights for CSRs (decision 15), and whether the water read is still copied to sewer (question 04.27)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "12. Case Management",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "16 case types: billing, high bill, adjustment, payment, collections, moves, account, meter, field, water quality, backflow, new service, third party, complaint, incident and billing exception. Each has its own steps and statuses. Parent and child cases for main breaks. S/4HANA exceptions (BPEM) that need a customer contact link to a case through D4."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "12. Case Management",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "A call answered in full does not need a case; it stays an interaction. Closed cases cannot be reopened. Complaints are no longer S/4HANA exceptions (ZCCP); new complaints are Service Cloud cases."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "12. Case Management",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Case types must be agreed in the workshops. Build D4 brings S/4HANA events to the timeline; D5 adds the Cityworks work-order number. S/4HANA logs a customer contact for each utilities process; extra D4 events only where it cannot. Some exception categories D4 needs (AMI, move and letter failures) do not exist yet in S/4HANA."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "13. Service categories",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Four catalogues: billing and payments, customer and account, metering and field, regulatory. Three to four levels each. A contact reason for each legacy S/4HANA contact class and action, mapped one to one."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "13. Service categories",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Using the CRM class and action codes as case categories. The codes stay on the S/4HANA contacts (about 2.5 million)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "13. Service categories",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Category IDs cannot be changed later. Agree the list before it is loaded. The contact map must cover every legacy code, or replication fails."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "15. Routing, automation and approvals",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Approval amounts come from NNWW's existing Credit and Adjustment Approval Procedure (decision 8). Build D9 only if the standard approval is not enough. Leak credits use a custom S/4HANA calculation today (ZLEAK_AMOUNT): keep it, or replace it with case fields and the approval."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "17. Business alerts",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "17 alerts from S/4HANA in one catalogue (A01a to A20): critical facility, critical-need customer, disconnection pending with jurisdiction, bankruptcy, active arrangement, certified funds only, repeated estimated reads, lead or galvanised line, overdue backflow test, write-off, budget billing plan, not eligible for budget billing, dunning lock, pending non-pay move-out, meter outs, owner allocation, future-dated move. Also alerts from Service Cloud itself, such as an open complaint."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "17. Business alerts",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Alerts are not copied from CRM. They are worked out live from current data. The 13 CRM special icons are not rebuilt; they map to alerts. Alert texts show no medical detail."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "17. Business alerts",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Build G12 in S/4HANA (now 10 to 14 person-days). It must be fast, because it runs each time the customer is opened. NNWW must agree the list and wording (decision 14)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "18. Forms",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Structured intake for water quality, leak adjustment, backflow and main-break cases. Proposed: demolition request details from the City demo form (question 10.68)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "20. Service orders",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Seven order types on request: leak, pressure, turn-on or off (with customer shut-off and reconnection), meter test, meter size change, new connection, hydrant meter. NNWW's own order codes map to these types and to Clevest. Sent to S/4HANA, carried out in Clevest, status returned."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "20. Service orders",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Orders created by the system, such as move, dunning and AMI orders, stay in S/4HANA. Crew planning stays in Clevest. A water-quality visit is a case plus a back-office notification (BPD-07), not a Service Cloud order. Delivery, internal test and campaign codes are back office only."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "20. Service orders",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "SAP must switch the function on. S/4HANA Service must be configured and its licence confirmed. Clevest must accept the new orders. NNWW must approve the order-code mapping (decision 12) and the same-day rule (decision 13)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "21. Products",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Fees from the SOPs are proposed: re-read, second trip, non-pay cut-off (NPCO / NPMO), customer meter test. Confirm the amounts and the full product list."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "26. Integration with S/4HANA",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Portal, IVR and payment interfaces connect to S/4HANA. AMI to GIS feeds belong to the AMI track. Extra custom flows need explicit agreement under the SOW."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "26. Integration with S/4HANA",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Integration Suite is no longer a named line on the Bill of Materials. Confirm that the BTP credits cover it. Possible new flows: write-back of interactions to S/4HANA for the cash desk (decision 19), and extra D4 events where S/4HANA cannot log contacts."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "27. Extensibility",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "About 15 own case fields. Own fields on the contract account (bankruptcy details, MiPortal registration), the premise (regional structure group, lot number, MRU, owner allocation) and the customer (account password). Page layouts per role, checks, and links to other systems."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "27. Extensibility",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "SAP must switch on custom logic. Request it early. SSN and driver's licence use standard fields."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "28. Users, roles and data protection",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Confirm that 50 users cover agents, supervisors and back office. S/4HANA users behind S/4HANA links count toward the FUE licence (decision 20). Some CSR rights change (decision 15)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "29. Letters and output",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "E-mail templates in Service Cloud. An optional one-click letter request from a case for the 9 letters agents print today."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "29. Letters and output",
+    "nth": 0
+   },
+   "row_contains": "What is not included",
+   "col": 1,
+   "text": "Bills, notices and letters are produced by S/4HANA and printed by Datamatx. Printing letters at the desk is retired."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "29. Letters and output",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Build D3 in S/4HANA: 12 letters (the 9 CSR letters plus deceased, flow test and payment on closed account) and 11 forms; effort to re-check. Instalment and budget billing plan letters as S/4HANA correspondence. D7 (letter request) is optional."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "30. Data import and migration",
+    "nth": 0
+   },
+   "row_contains": "What is included",
+   "col": 1,
+   "text": "Customers, accounts and premises by replication from S/4HANA. 24 months of contact history by import, CRM records only; S/4HANA contacts are not loaded twice. Open follow-ups are closed or entered again as cases. Open ZCCP complaint exceptions are worked off or entered again as cases."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "30. Data import and migration",
+    "nth": 0
+   },
+   "row_contains": "Depends on or open",
+   "col": 1,
+   "text": "Data clean-up in S/4HANA and successful cutover rehearsals. Decide how the 2.5 million historic S/4HANA contacts reach the timeline: read live or loaded once."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "4. Components left out, and why",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "CRM 7.0 special status icons (13)",
+     "Not used",
+     "Replaced by business alerts and the Customer Hub status.",
+     "If an icon has no alert (question 09.62)"
+    ],
+    [
+     "Water-quality service order type",
+     "Not used",
+     "A water-quality visit is a case plus a back-office notification in S/4HANA (BPD-07).",
+     "No trigger expected"
+    ],
+    [
+     "S/4HANA complaint exceptions (ZCCP)",
+     "Retired",
+     "New complaints are Service Cloud cases. Open ones are worked off at cut-over.",
+     "No trigger expected"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "6. Decisions needed from NNWW",
+    "nth": 0
+   },
+   "row_contains": "Set approval amounts",
+   "col": 1,
+   "text": "Set approval amounts (from NNWW's Credit and Adjustment Approval Procedure) and service level targets"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "6. Decisions needed from NNWW",
+    "nth": 0
+   },
+   "row_contains": "Set approval amounts",
+   "col": 2,
+   "text": "Needed to configure approvals and due dates, and to decide if D9 is needed"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "6. Decisions needed from NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "10",
+     "Store the full SSN (masked) or only the last four",
+     "Decides SSN search and the SSN duplicate check",
+     "Customer Service, Privacy"
+    ],
+    [
+     "11",
+     "Approve an account password field and its rules",
+     "Needs masking, verification rules and roles",
+     "Customer Service, IT security"
+    ],
+    [
+     "12",
+     "Approve the mapping of NNWW order codes to Service Cloud order types and Clevest",
+     "Order types, fees and the Clevest link are built from it",
+     "Field Services, Meter Operations"
+    ],
+    [
+     "13",
+     "Confirm the same-day rule, and who approves other same-day requests",
+     "Needs an approval step to the Customer Service Lead",
+     "Customer Service, Field Services"
+    ],
+    [
+     "14",
+     "Agree the alert list and wording",
+     "G12 is built and tested from one list; texts must not show medical detail",
+     "Customer Service, Collections"
+    ],
+    [
+     "15",
+     "Decide CSR rights that differ from today: invoice reversal, owner allocation, premise changes, release of implausible reads",
+     "CSRs do these today; the design moves them to the back office",
+     "Customer Service, Billing"
+    ],
+    [
+     "16",
+     "Decide bankruptcy conversion: CSR move steps or back office",
+     "Changes roles and training",
+     "Collections, Customer Service"
+    ],
+    [
+     "17",
+     "Decide how a shut-off on customer request creates the disconnection document (order code recommended)",
+     "S/4HANA needs it for billing and reconnection",
+     "Collections, Field Services"
+    ],
+    [
+     "18",
+     "Agree the vacant-premise rule",
+     "Vacant premises are shut off automatically today; the design differs",
+     "Customer Service, Field Services"
+    ],
+    [
+     "19",
+     "Decide if interactions are written back to S/4HANA customer contacts",
+     "The cash desk relies on them; a yes needs a new integration",
+     "Customer Service, Finance"
+    ],
+    [
+     "20",
+     "Confirm S/4HANA FUE licences for CSRs who use S/4HANA links",
+     "Each S/4HANA dialog user counts toward the licence",
+     "IT, SAP"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "7. Sources",
+   "where": "after",
+   "blocks": [
+    {
+     "b": "Client documents received 23-30 December 2026, in the impact register IMP-01 to IMP-107: CRM 7.0 training decks (business partner search, technical master data, contract management, owner allocation, contract account finance, billing and invoicing, interaction records, alerts and special icons, letters and EMMA cases, service orders, disconnections and reconnections, CRM overview), CSR SOPs (such as Match, same-day orders, NPCO and NPMO), Security Questions deck, Business Processes Management Master List, New Service user manual, demolition workflow and Demo Request form, Sensus meter testing SOP, ME-01 and MD-06 AMI specifications, Excergy AMI to GIS review"
+    },
+    {
+     "b": "New design versions of 30 December 2026: CDD 02 v0.3, CDD 03 v0.2, CDD 06 v0.2, CDD 07 v0.2; G12 FDD / TDD v1.2; FS SC-X03 v0.2 and TDD SC-X03 v1.1; BPD-01 v0.10, BPD-02 and BPD-04 to BPD-08 v0.7, BPD-03 v0.9, BPD-09 v0.9, BPD-10 v0.6"
+    }
+   ]
+  }
+ ]
 }
