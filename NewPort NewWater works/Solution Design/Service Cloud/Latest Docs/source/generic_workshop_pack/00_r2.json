@@ -1,0 +1,5 @@
+{
+ "t0.3.1.0": "Standard fits; a client extension adds client data or rules (see FRICE-W)",
+ "t0.5.1.0": "Fulfilled by a partner system (for example the Self Service Portal, the MWM system, WMIS) through Integration Suite",
+ "t1.1.1.0": "Show SAP standard in the client sandbox and capture the deltas."
+}
