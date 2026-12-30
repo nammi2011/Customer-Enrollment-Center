@@ -1,0 +1,71 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 08 Customer Communications and Self-Service v0.6.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 08 Customer Communications and Self-Service v0.7.docx",
+ "ops": [
+  {"op":"replace","find":"BPD 08 Customer Communications and Self-Service v0.6","with":"BPD 08 Customer Communications and Self-Service v0.7"},
+  {"op":"replace","find":"Version 0.6","with":"Version 0.7"},
+  {"op":"set_cell","table":{"index":0},"row_contains":"Version Saved","col":1,"text":"30 December 2026"},
+  {"op":"set_cell","table":{"heading":"Document Control"},"row_contains":"[NNWW review comments incorporated]","col":1,"text":"Updated from client documents received 23-30 Dec 2026 (impact register IMP-05, IMP-42, IMP-72): CSR letter catalogue set to the client's letter list, legacy letter objects listed, backflow letter address (NWBFI / NWBFT) and hand delivery orders (ZDCC / ZHDB). See 'Changes in this version'."},
+  {"op":"set_cell","table":{"heading":"Document Control"},"row_contains":"Updated from client documents received","col":2,"text":"30 December 2026"},
+  {"op":"set_cell","table":{"heading":"Document Control"},"row_contains":"Updated from client documents received","col":3,"text":"Nammiai"},
+  {"op":"add_rows","table":{"heading":"Document Control"},"after_row_contains":"Updated from client documents received","rows":[["0.8","[NNWW review comments incorporated]","[Date]","[Author]"]]},
+  {"op":"insert","heading":"Document Control","where":"end","blocks":[
+    {"h":"Changes in this version","level":2},
+    {"p":"Version 0.7 (30 December 2026) applies the impact register findings below. Sources are the client CRM 7.0 training decks received 23-30 Dec 2026."},
+    {"table":{"header":["#","Change","IMP","Client source"],"rows":[
+      ["1","Version 0.7, file name, document control","All","–"],
+      ["2","CSR letter catalogue: 9 dashboard letters plus Deceased, Flow Test and Payment on Closed Account; '13 letter types' wording replaced","IMP-42","Customer Letters- Interfaces- Emma Cases.pptx, slides 14, 26 (CRM-95-405)"],
+      ["3","FRICE-W D3 and D7 rows: letter list, D7 picklist = 9 dashboard letters, D3 effort to re-check","IMP-42","Same, slide 26"],
+      ["4","New table 'Legacy CRM objects replaced' (#215, #304–#319, CRM-95-405, CRM-20-105)","IMP-42, IMP-05","Same; Business Partner Search- Create and Update.pptx, slide 37"],
+      ["5","Backflow inspection and test letters use address usage NWBFI / NWBFT if present","IMP-05","Business Partner Search- Create and Update.pptx, slides 22, 37 (CRM-20-105)"],
+      ["6","Hand delivery channel: ZDCC Deliver Customer Correspondence, ZHDB Hand Deliver Bill","IMP-72","Service Order.pptx, slide 15"],
+      ["7","Questions 08.1 and 08.14 partly answered; new questions 08.22–08.24","IMP-42, IMP-72, IMP-05","As above"]
+    ]}}
+  ]},
+  {"op":"replace","find":"or manual, requested by an agent for a specific customer (the 13 CSR letter types)","with":"or manual, requested by an agent for a specific customer (the CSR letter catalogue: 9 dashboard letters plus 3 back-office letters)"},
+  {"op":"replace","find":"The 13 CSR letters are produced by custom programs (#304, #306–#315, #318, #319)","with":"CSR letters are printed today from the CRM Customer Letter Dashboard (#215) by custom programs (#304, #306–#315, #318, #319). The client's list for the new system has 9 CSR letters (CRM-95-405)"},
+  {"op":"replace","find":"9.1 CSR letter request (13 letter types)","with":"9.1 CSR letter request (CSR letter catalogue)"},
+  {"op":"replace","find":"CSR letter requests for the 13 letter types,","with":"CSR letter requests (9 dashboard letters plus Deceased, Flow Test and Payment on Closed Account),"},
+  {"op":"replace","find":"Replaces legacy objects #215, #304, #306–#315, #318, #319.","with":"Replaces legacy objects #215, #304, #306–#315, #318, #319 and CRM-95-405 (dashboard letter list); see 'Legacy CRM objects replaced'."},
+  {"op":"replace","find":"Key design decisions to confirm: Letter catalogue; e-mail vs print; template ownership.","with":"Key design decisions to confirm: Letter catalogue (partly answered: 9 CSR dashboard letters, CRM-95-405; #307 / #308 and the Account Statement source still open); e-mail vs print; template ownership."},
+  {"op":"replace","find":"choose one of the 13 letter types;","with":"choose a letter type from the CSR letter catalogue (D7 picklist = the 9 dashboard letters);"},
+  {"op":"replace","find":"local print for counter customers","with":"local print for counter customers, or hand delivery by a field order (ZDCC Deliver Customer Correspondence, ZHDB Hand Deliver Bill) [confirm still used]"},
+  {"op":"replace","find":"Other letters use the preferred channel from communication preferences, with US mail as the default.","with":"Other letters use the preferred channel from communication preferences, with US mail as the default. Hand delivery by service order ZDCC (letter) or ZHDB (bill) is a back-office choice only [confirm still used]. Letter address: the CA fixed correspondence address if maintained, else the BP standard address; backflow inspection and backflow test letters use address usage NWBFI or NWBFT if present (CDD-02)."},
+  {"op":"replace","find":"Letter type master (13 CSR letter types) with attributes: channel allowed, approval required, editable fields, language versions, account-status filter, retention [confirm list]. Proposed examples (the first two are the most used letters today and are required at go-live): customer account statement (account / payment history – FI-CA account statement where possible), customer credit reference letter (good payment history), balance / no-balance confirmation, move-in confirmation, final bill explanation, deposit refund letter, meter test result, leak adjustment decision, high-bill investigation result, payment arrangement confirmation, service order / appointment confirmation, landlord / third-party authorisation, general customer letter.","with":"Letter type master (CSR letter catalogue) with attributes: channel allowed, approval required, editable fields, language versions, account-status filter, retention [confirm]. CSR dashboard letters (CRM-95-405): Adjustment Letter – Manually Triggered; Adjustment Letter – No Basis; Cross Meter Letter; Customer Account Statement; Customer Reference Letter; High Bill Complaint Follow-up Letter; Thank you letter; Unauthorized Use Letter; Water Shut-Off letter. Back-office letters: Deceased; Flow Test; Payment Received on Closed Account. Customer Follow Up Letters #307 / #308 [confirm]. The Account Statement and the Reference Letter are the most used letters today and are required at go-live; the Account Statement may use the S/4 FI-CA standard account statement [confirm]."},
+  {"op":"replace","find":"Correspondence address vs service address: the fixed correspondence address on the contract account is used when maintained.","with":"Correspondence address vs service address: the fixed correspondence address on the contract account is used when maintained. Backflow inspection and backflow test letters use the BP address usage NWBFI (Backflow inspection) or NWBFT (Backflow test) if present, else the standard address (CDD-02; replaces CRM-20-105) [confirm codes]."},
+  {"op":"add_rows","table":{"header":["Topic","Decision (Configuration Guide section)"]},"after_row_contains":"S/4 correspondence (D3) with Datamatx","rows":[["Letter address and delivery","Backflow letters use NWBFI / NWBFT if present, else the standard address (CDD-02). Hand delivery by order ZDCC / ZHDB (CDD-07) [confirm still used]"]]},
+  {"op":"set_cell","table":{"heading":"FRICE-W Inventory"},"row_contains":"D3 (owned here)","col":1,"text":"Letter programs and 11 forms in S/4HANA correspondence [form count to re-check] – 9 CSR dashboard letters (Adjustment – Manually Triggered, Adjustment – No Basis, Cross Meter, Customer Account Statement, Customer Reference, High Bill Complaint Follow-up, Thank you, Unauthorized Use, Water Shut-Off) plus Deceased, Flow Test, Payment on Closed Account; #307 / #308 Customer Follow Up [confirm]; Account Statement may use FI-CA standard correspondence [confirm]. Status: Required. Effort 20–30 days [re-check: 5 letters added]. Replaces #304, #306–#315, #318, #319."},
+  {"op":"set_cell","table":{"heading":"FRICE-W Inventory"},"row_contains":"D7 (owned here)","col":1,"text":"One-click letter from a case – request part of the Customer Letter Dashboard. Picklist = the 9 CSR dashboard letters (CRM-95-405). Status: Optional. Effort 8–12 days. Replaces #215 and CRM-95-405."},
+  {"op":"insert","heading":"FRICE-W Inventory","where":"end","blocks":[
+    {"h":"Legacy CRM objects replaced","level":3},
+    {"p":"CRM 7.0 objects for this BPD and what replaces them (client RICEFW list and Customer Letters deck)."},
+    {"table":{"header":["Legacy object","Name","Disposition"],"rows":[
+      ["#215","Customer Letter Dashboard","Retire – request part replaced by D7"],
+      ["CRM-95-405","Dashboard letter list (9 letters)","Replace – D7 picklist; letters in D3"],
+      ["#304","Adjustment Letter – Manually Triggered","Replace – D3"],
+      ["–","Customer Account Statement (no legacy row)","D3 or FI-CA standard account statement [confirm]"],
+      ["#306","Customer Credit Reference Letter","Replace – D3"],
+      ["#307, #308","Customer Follow Up Letters","Replace – D3 [confirm still used]"],
+      ["#309","Adjustment Letter – No Basis","Replace – D3"],
+      ["#310","Cross Meter Letter","Replace – D3"],
+      ["#311","Unauthorized Use Letter","Replace – D3"],
+      ["#312","Deceased Letter","Replace – D3"],
+      ["#313","Flow Test Letter","Replace – D3"],
+      ["#314","Payment Received on Closed Account Letter","Replace – D3"],
+      ["#315","High Bill Complaint Follow-up","Replace – D3"],
+      ["#318","Thank you letter","Replace – D3"],
+      ["#319","Water Shut-Off Letter","Replace – D3"],
+      ["CRM-20-105","Backflow inspection and test address types","Replace – S/4 address usages NWBFI / NWBFT (CDD-02, BPD-01); used for letter address here"]
+    ]}}
+  ]},
+  {"op":"add_rows","table":{"heading":"Design Decisions / Assumptions"},"after_row_contains":"MP-D04 G15","rows":[["Decision","Letter catalogue (IMP-42): the 9 CSR dashboard letters of CRM-95-405 plus Deceased, Flow Test and Payment on Closed Account. D7 offers only the 9 dashboard letters. Backflow letters use NWBFI / NWBFT if present (IMP-05)."]]},
+  {"op":"set_cell","table":{"heading":"Design Decisions / Assumptions"},"row_contains":"Letter catalogue; e-mail vs print","col":1,"text":"Letter catalogue: #307 / #308 and the Account Statement source; e-mail vs print; template ownership; hand delivery orders ZDCC / ZHDB still used?"},
+  {"op":"set_cell","table":{"heading":"Appendix B – Open Questions for NNWW"},"row_contains":"Which of the 13 CSR letters","col":1,"text":"Which CSR letters are still needed; triggers, approvals, print vs e-mail. Partly answered (30 Dec 2026, Customer Letters deck slides 14, 26, CRM-95-405): 9 CSR letters – Adjustment Manually Triggered, Adjustment No Basis, Cross Meter, Account Statement, Reference Letter, High Bill Complaint Follow-up, Thank you, Unauthorized Use, Water Shut-Off. Open: triggers, approvals, print vs e-mail."},
+  {"op":"set_cell","table":{"heading":"Appendix B – Open Questions for NNWW"},"row_contains":"Confirm the final 13 CSR letter types","col":1,"text":"Confirm the final CSR letter types, their owners and which need approval. Partly answered (CRM-95-405): 9 dashboard letters plus Deceased, Flow Test, Payment on Closed Account. Open: #307 / #308 Customer Follow Up, owners, approvals."},
+  {"op":"add_rows","table":{"heading":"Appendix B – Open Questions for NNWW"},"rows":[
+    ["08.22","Customer Account Statement: D3 letter, or the S/4 FI-CA standard account statement? (IMP-42)"],
+    ["08.23","Are the hand delivery orders ZDCC (correspondence) and ZHDB (bill) still used? If yes, which letters and who decides? (IMP-72)"],
+    ["08.24","Backflow letters: confirm address usage codes NWBFI / NWBFT and that inspection and test notices go to them first (IMP-05)."]
+  ]}
+ ]
+}

@@ -1,0 +1,587 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-02 AMI Meter Reading and Validation v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.2",
+   "with": "Version 0.3"
+  },
+  {
+   "op": "replace",
+   "find": "AMI-BPD-02 AMI Meter Reading and Validation v0.2",
+   "with": "AMI-BPD-02 AMI Meter Reading and Validation v0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "0.3",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-74, IMP-78, IMP-81, IMP-86, IMP-88, IMP-89). Large, compound and retrofit meter reads; HCF unit and register factor 10 / 100; 3-day read window with automatic on-demand read before estimation; Eastern-time midnight; posting volume decision; legacy upload program; open questions C02, C03, C04, 02.R2 updated.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ],
+   "after_row_contains": "18 December 2026"
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 applies the client documents received 23-30 Dec 2026. The IMP column gives the impact register finding."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.3, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Large (3-10 in) Sensus Omni / Neptune and compound meters: read rule in A2.2 (step 55), master data, question 02.R6",
+        "IMP-74",
+        "Master List IS-U (DM-AMI), MM-SO-Proc-QM; SOP Program Register ID (Sensus Omni, Neptune)"
+       ],
+       [
+        "3",
+        "Register unit: ECC is HCF with 2 decimals; Sentryx sends cu ft without multiplier; retrofit factor 10 / 100; C03 answered; migration and test cases",
+        "IMP-78",
+        "MD-06 Billing Response FSD s.4.3; SOP Program Register ID Neptune"
+       ],
+       [
+        "4",
+        "Missing reads (A2.6): latest actual read not older than billing date - 3, with its own date; then automatic on-demand read; then Clevest check order (ZCKM); then estimate (+ 3 days [confirm]); C04 partly answered; legacy manual ODR replaced",
+        "IMP-81",
+        "MD-06 Billing Response FSD s.4.2-4.3 and comments"
+       ],
+       [
+        "5",
+        "Midnight read = Eastern prevailing time (EST / EDT); AM-I02 converts from UTC; C02 partly answered; question 02.R7",
+        "IMP-86",
+        "MD-06 Billing Response FSD s.4.2-4.3 and comment"
+       ],
+       [
+        "6",
+        "No SEW reference left; customer reads come through MiPortal / IVR",
+        "IMP-88",
+        "Client decision 18 Dec 2026"
+       ],
+       [
+        "7",
+        "Post only reads with an open MR order (about 7,000 a day) or all 133,500 daily: design decision; 02.R2 partly answered",
+        "IMP-89",
+        "MD-06 Billing Response FSD s.4.5 and comments"
+       ],
+       [
+        "8",
+        "Legacy list: ZCS_METERREAD_UPLOAD (ZDM10, job Z_MASTER_MAIN), manual ODR in Mi.Host, skip code 99",
+        "IMP-78, IMP-81",
+        "MD-06 Billing Response FSD s.4.3, s.6"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "that posts 133,500 reads by 06:30",
+   "with": "that receives 133,500 midnight reads by 06:30, posts the reads billing needs (proposed: only meters with an open MR order, about 7,000 a day [confirm])"
+  },
+  {
+   "op": "replace",
+   "find": "Missing reads are covered by standard estimation based on the prior-year period",
+   "with": "Missing reads are first covered by the latest actual read up to 3 days old, then by an automatic on-demand read and a Clevest investigate order, and only then by standard estimation based on the prior-year period"
+  },
+  {
+   "op": "replace",
+   "find": "field read, customer read, estimate)",
+   "with": "field read, customer read via MiPortal / IVR, estimate)"
+  },
+  {
+   "op": "insert",
+   "heading": "Current Pain Points for NNWW",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "No remote read for 3 days: Waterworks requests a manual on-demand read in Mi.Host, then sends a field agent (MD-06)"
+    },
+    {
+     "b": "Retrofit meters over 2 in need a register factor of 10 or 100; Sentryx sends the value without multiplier (MD-06)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Sentryx daily export for 133,500 meters by 06:00 →",
+   "with": "Sentryx daily export for 133,500 meters by 06:00 (midnight in Eastern prevailing time; posting filtered to open MR orders – proposed) →"
+  },
+  {
+   "op": "replace",
+   "find": "(encoder value in cubic feet with timestamp and quality flags)",
+   "with": "(encoder value in cubic feet, without multiplier, with timestamp and quality flags)"
+  },
+  {
+   "op": "replace",
+   "find": "[Sentryx; 133,500 meters; delivery target 06:00.]",
+   "with": "[Sentryx; 133,500 meters; delivery target 06:00; midnight = 24:00 of the read date, Eastern prevailing time (EST / EDT) [confirm with Mueller].]"
+  },
+  {
+   "op": "replace",
+   "find": "maps endpoint to S/4 device / register and unit,",
+   "with": "maps endpoint to S/4 device / register and unit (no multiplier in the mapping: S/4 applies the register factor; cu ft / 100 if registers are HCF), converts the UTC time stamp to America/New_York with daylight saving time,"
+  },
+  {
+   "op": "replace",
+   "find": "[Integration Suite; Filtering avoids posting 133,500 results daily [confirm].]",
+   "with": "[Integration Suite; Proposed: filter on – post only devices with an open MR order, about 7,000 a day as today (MD-06 s.4.5); posting all daily reads = about 48 M MR documents a year [confirm].]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.2 Bill-cycle meter reading orders and results",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "55",
+     "Large (3-10 in) Sensus Omni / Neptune and compound meters: each register is read and posted on its own (compound = two registers); the register factor (1, 10 or 100) converts the read to HCF. [S/4HANA; Read per NNWW SOP - Reading Meters (Large, Compound & Multipliers) – SOP requested [confirm].]",
+     "MR result upload / register factor",
+     "System"
+    ]
+   ],
+   "after_row_contains": "Non-communicating or non-AMI meters"
+  },
+  {
+   "op": "replace",
+   "find": "Result posted from the midnight read of the scheduled date (or field read), validated and released.",
+   "with": "Result posted from the midnight read of the scheduled read date (billing date - 1); if it is missing, the latest actual read not older than billing date - 3 with its own read date (A2.6); or a field read; validated and released."
+  },
+  {
+   "op": "replace",
+   "find": "Standard estimation after policy days; estimation streak counted; on-demand read after the third consecutive estimate. Fit to standard: Standard + configuration; development AM-E05. Replaces legacy objects #99.",
+   "with": "Latest actual read not older than billing date - 3 is used with its own read date; none → automatic on-demand read; failure → Clevest check order, then standard estimation (at scheduled read date + 3 days [confirm]); estimation streak counted. Fit to standard: Standard + configuration; development AM-E05, AM-I04. Replaces legacy objects #99 and the manual ODR in Mi.Host."
+  },
+  {
+   "op": "replace",
+   "find": "As a metering specialist, I want estimation streaks trigger an on-demand read so that long estimation periods are avoided.",
+   "with": "As a metering specialist, I want a missing read to trigger an on-demand read and a field check before any estimate so that estimated bills are avoided."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.6 Missing reads and estimation",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Standard estimation; streak counted",
+   "col": 2,
+   "text": "MR order on-demand; AM-E05 / AM-I04"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.6 Missing reads and estimation",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "No read by due date + policy days",
+   "col": 1,
+   "text": "No read for the scheduled date: latest actual read not older than billing date - 3 used (own date)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.6 Missing reads and estimation",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Standard estimation; streak counted",
+   "col": 1,
+   "text": "None for 3 days: automatic on-demand read"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.6 Missing reads and estimation",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "On-demand read after third estimate",
+   "col": 1,
+   "text": "On-demand read fails: Clevest check order, then estimate; streak counted"
+  },
+  {
+   "op": "replace",
+   "find": "After the scheduled read date plus policy days, open periodic MR orders are selected for automatic estimation.",
+   "with": "If the midnight read of the scheduled read date is missing, the latest actual midnight read not older than billing date - 3 (billing date 05/12: reads of 05/09 to 05/11) is posted to the MR order with its own read date; billing extrapolates to the bill date."
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; Policy days 2 [confirm].]",
+   "with": "[S/4HANA; Same 3-day window as today (MD-06 s.4.2); bill read date to confirm (02.R8).]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.6 Missing reads and estimation",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "latest actual midnight read not older than",
+   "col": 2,
+   "text": "MR result upload / extrapolation"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A2.6 Missing reads and estimation",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "12",
+     "No actual read in the 3-day window: AM-E05 creates an automatic on-demand read (AM-I04). [S/4HANA; Replaces today's manual ODR in Mi.Host.]",
+     "MR order on-demand",
+     "System"
+    ],
+    [
+     "14",
+     "On-demand read fails: Clevest check order (ZCKM Check Meter [confirm]); the field agent checks and reads the meter. [Clevest; Same as today (MD-06 s.4.3).]",
+     "Field check order",
+     "System"
+    ],
+    [
+     "16",
+     "Open periodic MR orders still without a read at the scheduled read date + 3 days [confirm] are estimated automatically. [S/4HANA; Was + 2 days; see 02.R9.]",
+     "Mass estimation job",
+     "System"
+    ]
+   ],
+   "after_row_contains": "latest actual midnight read not older than"
+  },
+  {
+   "op": "replace",
+   "find": "Third consecutive estimate triggers an on-demand read and, if that fails, a Clevest field-read / investigate order.",
+   "with": "Third consecutive estimate raises a priority Clevest field-read / check order (an on-demand read is already tried before each estimate)."
+  },
+  {
+   "op": "replace",
+   "find": "Billing uses the midnight read of the MR due date",
+   "with": "Billing uses the midnight read of the scheduled read date (billing date - 1, 24:00 Eastern prevailing time [confirm]); if it is missing, the latest actual read not older than billing date - 3, posted with its own read date"
+  },
+  {
+   "op": "replace",
+   "find": "No more than three consecutive estimates without a field or on-demand read attempt [confirm].",
+   "with": "No estimate without an on-demand read attempt first; no more than three consecutive estimates without a field read attempt [confirm]."
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "No actual read in the 3-day window: automatic on-demand read; if it fails, Clevest check order; estimate only after that (scheduled read date + 3 days [confirm])."
+    },
+    {
+     "b": "An actual read keeps its own read date on the MR document and the bill; billing extrapolates to the bill date (standard). An older read is never shown with a later date [confirm, 02.R8]."
+    },
+    {
+     "b": "Sentryx sends register values without multiplier; S/4 applies the register factor (1, 10 or 100). Retrofit meters over 2 in use factor 10 or 100."
+    },
+    {
+     "b": "Only reads for devices with an open MR order are posted (proposed) [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Wrong register factor on a retrofit meter (10 / 100)",
+     "Tolerance limit (usage 10x or 100x off)",
+     "Analyst checks meter size and register factor; corrects factor and read; rebill (owner: Metering & AMI)"
+    ],
+    [
+     "No actual read in the 3-day window",
+     "No actual read from billing date - 3 to billing date - 1",
+     "Auto – on-demand read (AM-E05 / AM-I04); on failure Clevest check order (ZCKM); then estimate (owner: AMI operations)"
+    ],
+    [
+     "Read on the wrong day around a DST change",
+     "Read date one day off the scheduled read date",
+     "Check UTC to Eastern conversion in AM-I02; repost (owner: AMI operations)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Unit of measure: register records cubic feet; billing in CCF via register factor or rate conversion [confirm CCF vs kgal].",
+   "with": "Unit of measure: ECC registers are HCF (CCF) with 2 decimals; Sentryx (Mi.Host) sends whole cubic feet without multiplier (1234567 cu ft = 12345.67 HCF) (MD-06 s.4.3). Decide in CDD-A01: HCF registers (ECC-compatible) or FT3 registers with billing in CCF [confirm]."
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Register factor 1, 10 or 100 on every meter (NNWW SOP Program Register ID); retrofit meters over 2 in use 10 or 100 and need own register groups (for example WR1-R10, WR1-R100) in CDD-A01 [confirm]."
+    },
+    {
+     "b": "Manufacturers MUELLER, SENSUS, NEPTUNE with own device categories and register groups; compound meters have two registers (CDD-A01 / CDD-A02) [confirm count by manufacturer and size]."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-I02",
+   "col": 1,
+   "text": "AM-I02 Daily midnight reads (MNRR) upload – 133,500 midnight register reads by 06:00 from Sentryx Billing API or SFTP into the MR result bulk service with crosswalk validation; filter to devices with an open MR order (proposed); UTC to Eastern time with DST; no multiplier in the mapping (AMI-04)"
+  },
+  {
+   "op": "replace",
+   "find": "NNWW plausibility annotations and estimation-streak count before standard validation (EN-06)",
+   "with": "NNWW plausibility annotations, estimation-streak count and automatic on-demand read when no actual read for 3 days, before standard validation (EN-06)",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Legacy objects from the client documents (Dec 2026):"
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Today",
+       "Disposition",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "ZCS_METERREAD_UPLOAD (ZDM10, job Z_MASTER_MAIN)",
+        "Uploads the Mi.Host billing response file once a day (about 19:00 Eastern)",
+        "Replace – AM-I02 / AM-I03 standard MR result services [confirm legacy # (#2)]",
+        "IMP-78 IMP-81"
+       ],
+       [
+        "Manual ODR in Mi.Host",
+        "Auditing team requests a read after 3 days without a remote read, or for an implausible read",
+        "Replace – automatic on-demand read (AM-E05 / AM-I04); EL43 / SCv2 for CSR",
+        "IMP-81"
+       ],
+       [
+        "Skip code 99 zero read",
+        "Mueller sends a zero read with skip code 99 when there is no read",
+        "No longer needed – no result means missing read, handled per A2.6 [confirm]",
+        "IMP-81"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "ECC today: Custom response upload once per cycle (#2)",
+   "with": "ECC today: Custom response file once a day for the due cycle, about 7,000 meters (#2, ZCS_METERREAD_UPLOAD)"
+  },
+  {
+   "op": "replace",
+   "find": "bill-cycle order filled from the due-date read (AM-I02)",
+   "with": "posted only for devices with an open MR order (proposed); bill-cycle order filled from the scheduled-date read (AM-I02)"
+  },
+  {
+   "op": "replace",
+   "find": "ECC today: Estimate when the file or read is missing",
+   "with": "ECC today: Latest midnight read up to 3 days old; then manual ODR in Mi.Host; then field agent; estimate when still missing"
+  },
+  {
+   "op": "replace",
+   "find": "S/4HANA with SAP AMI: Estimation-streak rule: on-demand read on the 3rd estimate",
+   "with": "S/4HANA with SAP AMI: Same 3-day window; automatic on-demand read, then Clevest check order (ZCKM), then estimate; streak counted"
+  },
+  {
+   "op": "replace",
+   "find": "estimation streak rule; on-demand quota per user",
+   "with": "estimation streak rule; on-demand quota per user; post all daily reads or only open MR orders; register unit HCF or FT3; 3-day read window and midnight time zone"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "To confirm",
+     "Post only reads for devices with an open MR order (proposed, about 7,000 a day) or all 133,500 daily (about 48 M MR documents a year); sets the AM-I02 filter, the ISU_EABL number range and the AM-I02 performance test (IMP-89)"
+    ],
+    [
+     "To confirm",
+     "Register unit: HCF with 2 decimals (ECC-compatible) or FT3; retrofit register groups with factor 10 / 100 (CDD-A01) (IMP-78)"
+    ],
+    [
+     "To confirm",
+     "Missing read: latest actual read not older than billing date - 3, with its own read date (standard extrapolation); then automatic on-demand read, Clevest check order, estimate at + 3 days (IMP-81)"
+    ],
+    [
+     "To confirm",
+     "Midnight read = 24:00 of the scheduled read date, Eastern prevailing time; AM-I02 converts from UTC with DST (IMP-86)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Design Decisions / Assumptions",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Data Migration, Testing and Training",
+     "level": 2
+    },
+    {
+     "b": "Migration (AM-C01): ECC read history is HCF with 2 decimals; convert per meter size and retrofit flag if S/4 registers are FT3; load the register factor (1, 10, 100) per register (IMP-78)."
+    },
+    {
+     "b": "Period consumption for estimation loaded from 12-month actual history in the same unit (IMP-78)."
+    },
+    {
+     "b": "Test: retrofit reads 123456[0] (factor 10 → 12345.60 HCF) and 123456[00] (factor 100 → 123456.00 HCF); compound meter with two registers; DST start and end days; read 1-3 days old; on-demand read failure (IMP-74, IMP-78, IMP-81, IMP-86)."
+    },
+    {
+     "b": "Performance test AM-I02 with the chosen daily volume (about 7,000 or 133,500 reads) (IMP-89)."
+    },
+    {
+     "b": "Training: metering analysts – register factors, compound meters, 3-day read window and automatic on-demand reads; billing and customer service – read date on the bill (IMP-74, IMP-78, IMP-81)."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Given a third consecutive estimate, when billing estimates the read, then an on-demand read is requested automatically",
+   "with": "Given no actual read in the 3-day window, when the daily check runs, then an on-demand read is requested automatically, and if it fails a Clevest check order is created before the read is estimated"
+  },
+  {
+   "op": "replace",
+   "find": "and are they identical between SAP registers and Sentryx channels today?",
+   "with": "and are they identical between SAP registers and Sentryx channels today? – Answered (units): ECC registers are HCF with 2 decimals; Sentryx sends cubic feet without multiplier; retrofit meters over 2 in use factor 10 or 100 (MD-06 FSD s.4.3). Dial counts by class still open."
+  },
+  {
+   "op": "replace",
+   "find": "who corrects, and is there a regulatory limit?",
+   "with": "who corrects, and is there a regulatory limit? – Partly answered: today the latest midnight read up to 3 days old is used; none for 3 days → manual ODR in Mi.Host; then a field agent investigates; implausible AMI reads → Auditing team takes an ODR (MD-06 FSD s.4.2-4.3). Limit on consecutive estimates still open (02.R4)."
+  },
+  {
+   "op": "replace",
+   "find": "Are bill cycles daily, and how many contracts per cycle?",
+   "with": "Are bill cycles daily, and how many contracts per cycle? – Partly answered: billing uses the midnight read of the day before the scheduled billing date (billing date 05/21 → read 05/20 midnight), loaded once a day; about 7,000 meters a day (MD-06 FSD s.4.3, 4.5). Time zone of midnight to confirm (02.R7)."
+  },
+  {
+   "op": "replace",
+   "find": "or only the scheduled-date read (volume and archiving impact)?",
+   "with": "or only the scheduled-date read (volume and archiving impact)? – Partly answered: today only the due meters, about 7,000 a day, go to SAP (MD-06 FSD s.4.5). Proposed: post only reads with an open MR order (design decision)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "02.R6",
+     "How many large (3-10 in) Sensus Omni, Neptune and compound meters are there, do they carry Sentryx nodes, and what register factor does each have? Please send SOP - Reading Meters (Large, Compound & Multipliers). (See AMI-BPD-01 01.R7 / 01.R8.)"
+    ],
+    [
+     "02.R7",
+     "Mueller: is the Sentryx midnight read 24:00 of the read date in Eastern prevailing time (EST / EDT), or 00:00 / UTC?"
+    ],
+    [
+     "02.R8",
+     "When an older actual read is used (for example a 05/09 read for billing date 05/12), should the bill show the read's own date with usage extrapolated to the bill date (proposed), or another date? (Client comment in MD-06, never answered.)"
+    ],
+    [
+     "02.R9",
+     "On which day after the scheduled read date should automatic estimation run: + 3 days (proposed) or later, to leave time for the on-demand read and the field check?"
+    ],
+    [
+     "02.R10",
+     "Should S/4 registers be HCF with 2 decimals (same as ECC) or cubic feet with billing in CCF?"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "I want all midnight reads posted by 06:30",
+   "with": "I want the midnight reads billing needs posted by 06:30"
+  },
+  {
+   "op": "replace",
+   "find": "then ≥ 98.5 % of meters have a posted read by 06:30",
+   "with": "then ≥ 98.5 % of meters in scope (open MR orders if the filter is on – IMP-89) have a posted read by 06:30"
+  }
+ ]
+}

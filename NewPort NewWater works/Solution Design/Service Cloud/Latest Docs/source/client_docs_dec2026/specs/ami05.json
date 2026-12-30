@@ -1,0 +1,456 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.2.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.2",
+   "with": "Version 0.3"
+  },
+  {
+   "op": "replace",
+   "find": "AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.2",
+   "with": "AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "after_row_contains": "18 December 2026",
+   "rows": [
+    [
+     "0.3",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-82, IMP-83). New process A5.7 AMI network and alert data to GIS (five Sentryx / Mi.Host exports; route to GIS to decide); daily Device to Hub load for storm mode per collector (AM-I07) and the AMI network report; GIS question E06 partly answered; new questions 05.R3-05.R6.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 applies the client documents received 23-30 Dec 2026 (impact register IMP-nn)."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.3, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "New process A5.7 AMI network and alert data to GIS: GPS coordinates, collectors, device to hub, meter alerts, ArkNET export",
+        "IMP-82",
+        "Excergy NNWW AMI to GIS Integration Review p.3, 6-11"
+       ],
+       [
+        "3",
+        "Route to GIS to decide: direct Sentryx export (outside SAP) or Integration Suite (then RICEFW row + CDD-A06)",
+        "IMP-82",
+        "Excergy GIS review p.3, 6"
+       ],
+       [
+        "4",
+        "Daily Device to Hub load into an Integration Suite data store: per-collector grouping for storm mode (AM-I07)",
+        "IMP-83",
+        "Excergy GIS review p.9"
+       ],
+       [
+        "5",
+        "Collector reference list and new AMI network report (collectors, last contact, devices per collector)",
+        "IMP-83",
+        "Excergy GIS review p.8-9"
+       ],
+       [
+        "6",
+        "Question E06 (GIS) partly answered; new questions 05.R3-05.R6",
+        "IMP-82, IMP-83",
+        "Excergy GIS review p.3-4"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "It covers 6 processes.",
+   "with": "It covers 7 processes (A5.7 AMI network and alert data to GIS added in v0.3)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Associated SAP Standard Processes",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "A5.7",
+     "Sentryx (Mi.Host) GIS exports; route A: none in SAP; route B: Cloud Integration iFlow (SFTP) [confirm]; Integration Suite data store for Device to Hub (AM-I07)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Key design decisions to confirm: Cockpit scope; KPI targets; audit retention; monitoring and paging model.",
+   "with": "Key design decisions to confirm: Cockpit scope; KPI targets; audit retention; monitoring and paging model; route of AMI network data to GIS (A5.7)."
+  },
+  {
+   "op": "replace",
+   "find": "command audit and the operational ping.",
+   "with": "command audit, the operational ping and AMI network data to GIS."
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Design",
+    "A5.6 Status query and operational ping"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "A5.7 AMI network and alert data to GIS",
+     "level": 3
+    },
+    {
+     "p": "NNWW GIS (ESRI) is to get AMI data from Sentryx (Mi.Host): meter info and coordinates, collector info and coordinates, alarm / event info and meter-to-collector links (Excergy GIS review p.3). Sentryx has five exports for this: GPS Coordinate report, Collector report, Device to Hub report, Meter Alerts report and ArkNET Full Export (p.6). Route to decide: A – Sentryx export goes straight to GIS, outside SAP (no SAP development); B – Integration Suite moves the files to GIS (then a new RICEFW row and a CDD-A06 interface). Either way the Device to Hub and Collector data are loaded daily into an Integration Suite data store, so AM-I07 can group events per collector (storm mode, AMI-BPD-04) and the AMI network report can list collectors. The existing SAP–GIS interfaces are not changed here: SAP to GIS nightly sync (#40, #444) and GIS to SAP TMD update with device location (#41). Fit to standard: Partner system (route A) or Standard + extension (route B); development AM-I07 (Device to Hub load); GIS feed New [confirm route]. No legacy object replaced (new need)."
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Flows",
+    "A5.6 Status query and operational ping"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "A5.7 AMI network and alert data to GIS",
+     "level": 2
+    },
+    {
+     "p": "As a GIS analyst, I want meters, collectors, meter-to-collector links and alerts from Sentryx on the GIS map so that network issues can be seen by location."
+    },
+    {
+     "h": "Process Flow Steps",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Description",
+       "Transaction",
+       "Role"
+      ],
+      "rows": [
+       [
+        "10",
+        "Sentryx produces the GIS exports (coordinates, collectors, device to hub, alerts, ArkNET)",
+        "Sentryx (Mi.Host) reports",
+        "Sentryx (Mueller)"
+       ],
+       [
+        "20",
+        "Route A: GIS loads the exports into ESRI, outside SAP",
+        "Sentryx export / ESRI load",
+        "NNWW GIS"
+       ],
+       [
+        "30",
+        "Route B: Integration Suite picks up the files and sends them to GIS",
+        "Cloud Integration iFlow (SFTP) [confirm]",
+        "Integration Suite"
+       ],
+       [
+        "40",
+        "Device to Hub and Collector data loaded daily to a data store for AM-I07",
+        "Integration Suite data store (AM-I07)",
+        "Integration Suite"
+       ],
+       [
+        "50",
+        "GIS shows meters, collectors, links and alerts on the map",
+        "ESRI GIS",
+        "NNWW GIS"
+       ],
+       [
+        "60",
+        "Collector list and devices per collector in the AMI network report",
+        "AMI network report",
+        "AMI operations"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Detailed Procedure Steps",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Description",
+       "Transaction",
+       "Role"
+      ],
+      "rows": [
+       [
+        "10",
+        "GPS Coordinate report: Device Id, Socket Id, Account Id, Street, Latitude, Longitude. / [Sentryx; Frequency [confirm]; coordinate master see AMI-BPD-01 (IMP-84).]",
+        "GPS Coordinate Report",
+        "System"
+       ],
+       [
+        "20",
+        "Collector report: Ccom ID, latitude, longitude, street, install date, last contact date, alive time and interval, connection type, GPRS hostname, current IP, server URL. / [Sentryx]",
+        "Collector Report",
+        "System"
+       ],
+       [
+        "30",
+        "Device to Hub report: Device Id, Socket Id, street, primary hub, hops, primary upload parent, parent distance, latitude, longitude. / [Sentryx; Daily [confirm].]",
+        "Device to Hub Report",
+        "System"
+       ],
+       [
+        "40",
+        "Meter Alerts report: record id, account id, street, device id, alert text (for example Large Leak Detected, No Flow Detected, Unable to Read Device), date time, customer id, meter size. / [Sentryx; Alerts to SAP still come by AM-I06 / AM-I07; alert texts map to LEAK / NOFLOW / COMM (AMI-BPD-04).]",
+        "Meter Alerts Report",
+        "System"
+       ],
+       [
+        "50",
+        "ArkNET Full Export: sequence / route, billing cycle, last and first name, city, state, zip, phone, e-mail, account type, primary hub, rate code, service type, install date. / [Sentryx; Holds customer data – privacy check before GIS use [confirm].]",
+        "ArkNET Full Export",
+        "NNWW GIS"
+       ],
+       [
+        "60",
+        "Integration Suite loads Device to Hub daily into a data store: Device Id / Socket ID → primary hub (Ccom ID), hops. AM-I07 uses it to count events per collector. / [Integration Suite; Not SAP master data.]",
+        "Data store (AM-I07)",
+        "System"
+       ],
+       [
+        "70",
+        "Collector reference list (Ccom ID, location, last contact) refreshed daily; collectors with no contact for [confirm] hours flagged in the AMI network report. / [Integration Suite]",
+        "AMI network report",
+        "AMI operations"
+       ],
+       [
+        "80",
+        "GIS checks the map layers after each load; records with no coordinates or unknown Socket ID go to AMI operations. / [ESRI GIS; Fixed in Sentryx or S/4 (A1.6).]",
+        "GIS load check",
+        "NNWW GIS"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Sentryx is the source of collector data and meter-to-collector links (two-tier, B-1); S/4 does not store them. The daily Device to Hub load in Integration Suite is the only copy used by SAP-side processes (AM-I07) [confirm]."
+    },
+    {
+     "b": "AMI data goes to GIS only from Sentryx; the existing SAP–GIS interfaces stay as they are (SAP to GIS #40, #444; GIS to SAP #41)."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Reports and Monitoring",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "AMI network (collector) report",
+     "Collectors, last contact, devices per collector, hops; from the Sentryx Collector and Device to Hub reports [confirm tool: Sentryx UI or SAP] / Frequency: Daily | Audience: AMI operations, NNWW GIS"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Meter-to-collector link (primary hub, hops) is not SAP master data; it is read daily from the Sentryx Device to Hub report, keyed by Device Id / Socket ID (IMP-83)."
+    },
+    {
+     "b": "Meter coordinates: master to decide (GIS #41, or Sentryx / Clevest at install) – see AMI-BPD-01, question 01.R10 (IMP-84)."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "I",
+     "AM-I07 Meter and network events with storm mode – adds a daily Device to Hub load (Device Id / Socket ID → primary hub) into an Integration Suite data store for per-collector grouping, and a collector reference list for the AMI network report (A5.7)",
+     "M",
+     "Owned by AMI-BPD-04"
+    ],
+    [
+     "I",
+     "AMI network and alert data to GIS (proposed – only if route B) – Sentryx GPS coordinates, collectors, device to hub and meter alerts to ESRI GIS by SFTP iFlow; no legacy object replaced",
+     "M",
+     "New – ID to assign in RICEFW; CDD-A06 [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Impact – ECC Today vs S/4HANA with SAP AMI",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "GIS network data",
+     "ECC today: GIS gets device and consumption data from SAP nightly; no AMI network data [confirm] / S/4HANA with SAP AMI: GIS also gets meter coordinates, collectors, meter-to-collector links and alerts from Sentryx (A5.7) / Impact: Medium – NNWW GIS, AMI operations"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Device to Hub load missing or failed",
+     "No file by [confirm] time / iFlow error",
+     "Auto – alert e-mail; AM-I07 uses the last good load (owner: AMI operations)"
+    ],
+    [
+     "GIS export or load fails",
+     "Missing file / ESRI load error",
+     "Manual – GIS re-runs the load; AMI operations informed (owner: NNWW GIS)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "To confirm",
+     "Route of AMI network and alert data to GIS: direct Sentryx export (no SAP development) or Integration Suite (new RICEFW row, CDD-A06) (IMP-82)"
+    ],
+    [
+     "To confirm",
+     "Daily Device to Hub load into an Integration Suite data store for storm mode per collector and the AMI network report (AM-I07) (IMP-83)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix A – Agile Backlog (SAFe 6)",
+    "nth": 1
+   },
+   "after_row_contains": "AST-05.006",
+   "rows": [
+    [
+     "AST-05.011 / (A5.7)",
+     "As a GIS analyst, I want meters, collectors, meter-to-collector links and alerts from Sentryx on the GIS map so that network issues can be seen by location. / Acceptance criteria: / Given the daily Sentryx exports, when the GIS load runs, then each meter has coordinates and a primary hub, and each collector has its location and last contact date"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Terminology",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Collector (hub)",
+     "Mueller network gateway that reads the endpoints; Ccom ID in Sentryx reports"
+    ],
+    [
+     "GIS",
+     "Geographic information system (NNWW: ESRI)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "E06",
+   "col": 1,
+   "text": "Which GIS is in use (ESRI?), what premise and asset data does it exchange with SAP, and at what frequency? Does it hold feeder or district information usable for storm mode? – Partly answered: ESRI. SAP sends TMD, water quality and deletion indicator, and device / consumption data nightly (#40); GIS sends the TMD update with device location to SAP (#41); GIS is to get meter, collector, alarm and meter-to-collector data from Mi.Host (Excergy GIS review p.3-4). Feeder / district data still open."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "05.R3",
+     "Which Mi.Host / Sentryx GIS reports are live today (GPS Coordinate, Collector, Device to Hub, Meter Alerts, ArkNET Full Export), how often, and how does GIS load them? (The 2020 Excergy review left next steps open.)"
+    ],
+    [
+     "05.R4",
+     "Should AMI data go to GIS straight from Sentryx (outside SAP) or through Integration Suite?"
+    ],
+    [
+     "05.R5",
+     "May the ArkNET Full Export (customer name, phone, e-mail) go to GIS, or must customer fields be removed?"
+    ],
+    [
+     "05.R6",
+     "Can Sentryx send the Device to Hub and Collector reports daily by API or SFTP for storm mode (AM-I07)? Is the primary hub id the same as the Ccom ID? (Same as 04.R4 in AMI-BPD-04.)"
+    ]
+   ]
+  }
+ ]
+}

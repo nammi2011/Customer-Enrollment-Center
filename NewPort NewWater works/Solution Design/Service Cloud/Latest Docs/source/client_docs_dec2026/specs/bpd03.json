@@ -1,0 +1,48 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 03 Case Management and Complaints v0.8.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 03 Case Management and Complaints v0.9.docx",
+ "ops": [
+  {"op": "replace", "find": "Version 0.8", "with": "Version 0.9"},
+  {"op": "set_cell", "table": {"index": 0}, "row_contains": "File Name", "col": 1, "text": "BPD 03 Case Management and Complaints v0.9"},
+  {"op": "set_cell", "table": {"index": 0}, "row_contains": "Version Saved", "col": 1, "text": "30 December 2026"},
+  {"op": "set_cell", "table": {"heading": "Document Control", "nth": 0}, "row_contains": "[NNWW review comments incorporated]", "col": 0, "text": "0.10"},
+  {"op": "add_rows", "table": {"heading": "Document Control", "nth": 0}, "after_row_contains": "Service catalog model aligned", "rows": [["0.9", "Updated from client documents received 23-30 Dec 2026 (impact register IMP-40, IMP-44). The ECC BPEM complaint category ZCCP is retired: new complaints use ZCMP only, open ZCCP cases are worked off or recreated at cut-over. Legacy letters #315 and #318 now 'Replace – S/4 correspondence (D3)', as in BPD-08.", "30 December 2026", "Nammiai"]]},
+  {"op": "insert", "heading": "Document Control", "where": "end", "blocks": [
+   {"h": "Changes in this version", "level": 2},
+   {"p": "Version 0.9 applies the client documents received 23-30 December 2026 (impact register). Emma Cases deck = Customer Letters- Interfaces- Emma Cases.pptx."},
+   {"table": {"header": ["#", "Change", "IMP", "Client source"], "rows": [
+    ["1", "ZCCP (ECC BPEM category 'Customer Complaint') retired: new complaints only as ZCMP; deactivate ZCCP at cut-over. Text in 2.4, rules, decisions, terminology and legacy list.", "IMP-40", "Emma Cases deck, slide 24"],
+    ["2", "New section Data Migration and Cut-over: open ZCCP cases worked off or closed and recreated as ZCMP (SC-C02 / SC-C01); closed ZCCP cases read-only on the Exceptions tab. FRICE-W conversion row added.", "IMP-40", "Emma Cases deck, slide 24"],
+    ["3", "New open question 03.49 (workshop 3): ZCCP volumes and cut-over rule.", "IMP-40", "Emma Cases deck, slide 24"],
+    ["4", "Legacy #315 (high bill complaint follow-up) and #318 (thank-you letter): 'Replace – S/4 correspondence (D3)', same as BPD-08. Both letters named in the D3 row; new legacy objects table.", "IMP-44", "Emma Cases deck, slide 14"]
+   ]}}
+  ]},
+  {"op": "replace", "find": "Complaints, claims and compliments are not tracked with a controlled approval of the formal response; thank-you letters come from a custom program (#318)", "with": "Complaints, claims and compliments are not tracked with a controlled approval of the formal response; some complaints are ECC BPEM cases (category ZCCP, Customer Complaint); high bill follow-up (#315) and thank-you letters (#318) come from custom programs"},
+  {"op": "add_rows", "table": {"heading": "Terminology", "nth": 0}, "rows": [["ZCCP", "ECC BPEM case category 'Customer Complaint' (IS-U Customer Service). Retired: no new ZCCP cases in S/4; complaints use ZCMP."]]},
+  {"op": "replace", "find": "Complaint case type with approval step; follow-up letter requested from the case. Fit to standard: Fit – configuration + extension; development D3, D7. Replaces legacy objects #315, #318.", "with": "Complaint case type with approval step; follow-up letter requested from the case. Fit to standard: Fit – configuration + extension; development D3, D7. Replaces legacy objects #315 High Bill Complaint Follow-up letter and #318 Thank you letter: Replace – S/4 correspondence (D3), as in BPD-08. Replaces the ECC BPEM complaint category ZCCP: all new complaints are ZCMP cases; ZCCP is deactivated at cut-over (see Data Migration and Cut-over)."},
+  {"op": "set_cell", "table": {"heading": "Configuration Decisions (Configuration Guide CG-04 and CG-03)", "nth": 0}, "row_contains": "ZCMP primary catalog", "col": 1, "text": "ZCMP primary catalog Regulatory + additional Customer & Account; response approval, manual submit (5.0.0QA). ZCMP is the only complaint object: the ECC BPEM category ZCCP is not used for new complaints and is deactivated at cut-over."},
+  {"op": "replace", "find": "All complaints are recorded as Complaint cases, including those resolved at first contact.", "with": "All complaints are recorded as Complaint cases (ZCMP), including those resolved at first contact. No complaint is recorded as a BPEM case; the ECC category ZCCP is retired."},
+  {"op": "add_rows", "table": {"heading": "Design Decisions / Assumptions", "nth": 0}, "after_row_contains": "Decision 18 Dec 2026", "rows": [["Decision", "Complaints use ZCMP only. The ECC BPEM category ZCCP (Customer Complaint) is retired for new complaints and deactivated at cut-over. Open ZCCP cases are worked off before go-live or closed and recreated as ZCMP cases [confirm]; closed ZCCP cases stay read-only on the Exceptions tab [confirm] (IMP-40)."], ["Decision", "Legacy #315 High Bill Complaint Follow-up and #318 Thank you letter: Replace – S/4 correspondence (D3), same disposition as BPD-08 (IMP-44)."]]},
+  {"op": "replace", "find": "Adjustment No Basis, Cross Meter, Unauthorized Use, High Bill follow-up, Deceased,", "with": "Adjustment No Basis, Cross Meter, Unauthorized Use, High Bill Complaint Follow-up (#315), Thank you letter (#318), Deceased,"},
+  {"op": "add_rows", "table": {"heading": "FRICE-W Inventory", "nth": 0}, "rows": [["C", "Retire ZCCP complaint cases – open ECC BPEM cases of category ZCCP are worked off before go-live or closed and recreated as ZCMP cases; closed cases stay read-only on the Exceptions tab. Status: New, volumes [confirm] (03.49).", "L [confirm]", "SC-C02 / SC-C01 (owned by data migration)"]]},
+  {"op": "insert", "heading": "FRICE-W Inventory", "where": "end", "blocks": [
+   {"p": "The CRM 7.0 and ECC objects below are replaced or retired by this BPD.", "bold_lead": "Legacy objects replaced."},
+   {"table": {"header": ["Legacy object", "Description", "Disposition"], "rows": [
+    ["#211", "Create contacts for bankruptcy move-in", "Retire (covered by D4)"],
+    ["#222", "Interaction record on instalment plan deactivation", "Retire (covered by D4)"],
+    ["#315", "Report for high bill complaint follow-up", "Replace – S/4 correspondence (D3)"],
+    ["#318", "Thank you letter", "Replace – S/4 correspondence (D3)"],
+    ["ZCCP", "ECC BPEM category 'Customer Complaint' (IS-U Customer Service)", "Retire for new complaints (ZCMP); deactivate at cut-over"]
+   ]}}
+  ]},
+  {"op": "insert", "heading": "Exception Management Impacts", "where": "end", "blocks": [
+   {"h": "Data Migration and Cut-over", "level": 2},
+   {"p": "Today some complaints are ECC BPEM clarification cases of category ZCCP (Customer Complaint). The target uses the SCv2 case type ZCMP only."},
+   {"b": "Before cut-over: stop creating ZCCP cases; work off open ZCCP cases, or close them and recreate them as ZCMP cases with the ZCCP case number in the BPEM case reference field (SC-C02 / SC-C01) [confirm]."},
+   {"b": "At cut-over: deactivate case category ZCCP in S/4 so no new ZCCP case can be created."},
+   {"b": "History: closed ZCCP cases are not migrated to SCv2; agents see them read-only on the Exceptions tab of the contract account [confirm]."},
+   {"b": "Training: CSRs and back office record every complaint as a ZCMP case; no complaint as a BPEM case."}
+  ]},
+  {"op": "add_rows", "table": {"heading": "Appendix B – Open Questions for NNWW", "nth": 0}, "rows": [["03.49", "ZCCP complaint cases (workshop 3): how many ZCCP BPEM cases are open today and created per year? Should open cases be worked off before go-live or closed and recreated as ZCMP cases? Must closed ZCCP cases stay visible (Exceptions tab) and for how long? (IMP-40)"]]}
+ ]
+}

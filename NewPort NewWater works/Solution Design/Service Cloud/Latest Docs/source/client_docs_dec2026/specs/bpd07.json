@@ -1,0 +1,273 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 07 Water Quality, Backflow and Regulatory Cases v0.7.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.6",
+   "with": "Version 0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 07 Water Quality, Backflow and Regulatory Cases v0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 3
+   },
+   "after_row_contains": "Configuration Guide references point",
+   "rows": [
+    [
+     "0.7",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-05, IMP-69, IMP-70, IMP-91): backflow letters use the backflow address usages NWBFI / NWBFT (replaces CRM-20-105); backflow termination uses order code ZMTC Emergency Cut-Off (BHP/RPR) and reconnection ZRCN; legacy flow-test code ZFLT against WQ ZW3 is an open question; the SAP to GIS nightly sync (#40 / #444) carries Water Quality data. See 'Changes in this version'.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 3
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.8"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 4
+   },
+   "after_row_contains": "FRICE-W",
+   "rows": [
+    [
+     "GIS",
+     "Geographic Information System (ESRI)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 4
+   },
+   "after_row_contains": "MSO",
+   "rows": [
+    [
+     "NWBFI / NWBFT",
+     "S/4 address usages Backflow inspection address / Backflow test address (CDD-02) [confirm codes]"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects Backflow letters.",
+   "with": "Replaces legacy objects Backflow letters and CRM-20-105 (backflow inspection and test address types, now S/4 address usages NWBFI / NWBFT)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 5
+   },
+   "rows": [
+    [
+     "Backflow letter address",
+     "Address usage NWBFT Backflow test / NWBFI Backflow inspection if present, else the standard address (CDD-02 D-02-04) [confirm codes]"
+    ],
+    [
+     "Backflow cut-off order",
+     "ZMTC Emergency Cut-Off (BHP/RPR): S/4 ZW02, meter, FS-METER, P1, back office only; reconnection ZRCN (CDD-07)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Notice lists approved certified testers (link on MiPortal).]",
+   "with": "Notice lists approved certified testers (link on MiPortal). Test notices go to the backflow test address (NWBFT), inspection notices to the backflow inspection address (NWBFI); if none, the standard address.]"
+  },
+  {
+   "op": "replace",
+   "find": "Each notice logged on the SCv2 timeline as system interaction.]",
+   "with": "Each notice logged on the SCv2 timeline as system interaction. Same address rule as step 30 (NWBFT / NWBFI, else standard address).]"
+  },
+  {
+   "op": "replace",
+   "find": "for hazardous cross-connections, service can be terminated immediately.",
+   "with": "for hazardous cross-connections, service can be terminated immediately (order ZMTC, priority P1)."
+  },
+  {
+   "op": "replace",
+   "find": "creates a turn-off field order; reconnection only after passing test and any fee.",
+   "with": "creates turn-off order ZMTC Emergency Cut-Off (BHP/RPR) (S/4 ZW02, work centre FS-METER, priority P1, back office; disconnection reason [confirm]); reconnection order ZRCN from the disconnection document, only after a passed test and any fee."
+  },
+  {
+   "op": "replace",
+   "find": "Disconnection document (regulatory variant) -> Clevest",
+   "with": "Disconnection document (regulatory variant) -> ZMTC / ZRCN -> Clevest"
+  },
+  {
+   "op": "replace",
+   "find": "an optional mashup step opens Find / Change Maintenance Notification from the case.]",
+   "with": "an optional mashup step opens Find / Change Maintenance Notification from the case. The legacy device-level order code ZFLT Flow Test is not used for ZWQL flow tests [confirm retirement, 07.29].]"
+  },
+  {
+   "op": "replace",
+   "find": "termination eligible at due date plus 45 days [confirm against ordinance].",
+   "with": "termination eligible at due date plus 45 days [confirm against ordinance]. Backflow test notices go to address usage NWBFT and inspection notices to NWBFI when the customer has one; otherwise the standard address."
+  },
+  {
+   "op": "replace",
+   "find": "requires Cross-Connection Inspector approval; health-hazard cross-connections may be terminated immediately.",
+   "with": "requires Cross-Connection Inspector approval; health-hazard cross-connections may be terminated immediately. The cut-off is order code ZMTC Emergency Cut-Off (BHP/RPR), created by the back office only (not from SCv2); reconnection is ZRCN."
+  },
+  {
+   "op": "replace",
+   "find": "Low pressure from a main or system problem stays ZFLD / MF_FLD_PRESSURE (BPD-06) [confirm boundary].",
+   "with": "Low pressure from a main or system problem stays ZFLD / MF_FLD_PRESSURE (BPD-06) [confirm boundary]. Meter-accuracy complaints are customer-requested meter test ZCTS with fee FEE-METERTEST (BPD-06), not a ZWQL case; hydrant meter tests are ZHMT (BPD-10). Legacy code ZFLT Flow Test overlaps ZW3 [confirm, 07.29]."
+  },
+  {
+   "op": "replace",
+   "find": "Disconnection processing variant 'Regulatory – backflow' with its own reasons and approval, separate from dunning variants (BPD-05).",
+   "with": "Disconnection processing variant 'Regulatory – backflow' with its own reasons and approval, separate from dunning variants (BPD-05). Order codes ZMTC (cut-off) and ZRCN (reconnection) per CDD-07; CDD-07 has reasons 01 non-payment and 03 customer request only, so the backflow reason is [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "Certified tester master data: BP with role 'Backflow tester', certification number and expiry, gauge serial and calibration date.",
+   "with": "Certified tester master data: BP with role 'Backflow tester', certification number and expiry, gauge serial and calibration date. Backflow addresses: S/4 address usages NWBFI Backflow inspection and NWBFT Backflow test on the BP, replicated to SCv2 (CDD-02) [confirm codes]. Data migration: backflow inspection / test addresses from CRM move to these usages [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "Geographic view of open and recent water-quality cases",
+   "with": "Geographic view of open and recent water-quality cases; may use the GIS layer fed by the nightly sync #40 / #444 [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 11
+   },
+   "rows": [
+    [
+     "Configuration (replaces legacy)",
+     "Address usages NWBFI Backflow inspection and NWBFT Backflow test (S/4 standard, CDD-02 D-02-04), replicated to SCv2. Replaces CRM-20-105 (Web IC backflow address types). No development.",
+     "L",
+     "CRM-20-105 -> CDD-02"
+    ],
+    [
+     "Configuration (CDD-07)",
+     "Order codes ZMTC Emergency Cut-Off (BHP/RPR) and ZRCN Reconnection for backflow termination. Back office only; no SCv2 order.",
+     "L",
+     "CDD-07"
+    ],
+    [
+     "Interface (reused, CDD-08)",
+     "SAP to GIS nightly sync: scope is TMD, Water Quality data, deletion indicator and device / consumption info, not TMD only. Which WQ fields [confirm, 07.31].",
+     "—",
+     "#40, #444"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 13
+   },
+   "after_row_contains": "To confirm",
+   "rows": [
+    [
+     "To confirm",
+     "Flow test (IMP-70): this BPD keeps the 18 Dec 2026 design (ZWQL case + WQ notification ZW3, $25). Legacy order code ZFLT Flow Test (CDD-07: ZW02, FS-SVC, P3, mapped to ZPF [confirm]) should be retired for flow tests [confirm, 07.29]."
+    ],
+    [
+     "Decision",
+     "Backflow letters use address usage NWBFT / NWBFI if present, else the standard address (usage codes [confirm, 07.30]); backflow cut-off is ZMTC and reconnection ZRCN (CDD-02 v0.3, CDD-07 v0.2)."
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 16
+   },
+   "rows": [
+    [
+     "07.29",
+     "Flow test: keep the ZWQL case + WQ ZW3 notification for the $25 test and retire legacy order code ZFLT, or keep ZFLT (CDD-07)? (Service Order.pptx slide 28.)"
+    ],
+    [
+     "07.30",
+     "Backflow: confirm address usage codes NWBFI / NWBFT, whether test notices also go to the tester, and the disconnection reason for backflow termination with ZMTC (CDD-07 has only 01 and 03). What does 'BHP/RPR' in ZMTC mean?"
+    ],
+    [
+     "07.31",
+     "Which Water Quality data does the SAP to GIS nightly sync (#40 / #444) send (WQ notifications ZW1-ZW4, LCRR material, backflow status), and does GIS feed the complaint cluster map? (Excergy GIS review p.4.)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.7 applies the client documents received 23-30 December 2026. Codes and names are the same as in CDD-02 v0.3, CDD-07 v0.2 and G12 v1.2."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Backflow test and inspection letters go to address usage NWBFT / NWBFI if present, else the standard address. Replaces CRM-20-105.",
+        "IMP-05",
+        "Business Partner Search- Create and Update.pptx, slides 22, 37"
+       ],
+       [
+        "2",
+        "Backflow termination: turn-off order code ZMTC Emergency Cut-Off (BHP/RPR); reconnection by ZRCN from the disconnection document.",
+        "IMP-69",
+        "Service Order.pptx, slide 32"
+       ],
+       [
+        "3",
+        "Legacy flow-test code ZFLT overlaps the ZWQL / WQ ZW3 flow test ($25). Design keeps ZW3; new question 07.29. Meter tests ZCTS / ZMTT / ZHMT are outside this BPD.",
+        "IMP-70",
+        "Service Order.pptx, slide 28"
+       ],
+       [
+        "4",
+        "SAP to GIS nightly sync (#40 / #444) carries Water Quality data and the deletion indicator, not TMD only. New question 07.31.",
+        "IMP-91",
+        "Excergy NNWW AMI to GIS Integration Review.pdf, p.4"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

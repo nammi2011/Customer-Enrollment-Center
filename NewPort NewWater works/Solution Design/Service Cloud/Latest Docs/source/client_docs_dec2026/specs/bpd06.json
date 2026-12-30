@@ -1,0 +1,1064 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 06 Metering, AMI and Field Service Orders v0.7.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.6",
+   "with": "Version 0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 06 Metering, AMI and Field Service Orders v0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "header": [
+     "Version",
+     "Description of Change",
+     "Date",
+     "Author"
+    ]
+   },
+   "row_contains": "[NNWW review comments incorporated]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Version",
+     "Description of Change",
+     "Date",
+     "Author"
+    ]
+   },
+   "rows": [
+    [
+     "0.7",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-33, IMP-41, IMP-45, IMP-48, IMP-49, IMP-50, IMP-54, IMP-63, IMP-64, IMP-66, IMP-68, IMP-69, IMP-70, IMP-71, IMP-72, IMP-73, IMP-75, IMP-76)",
+     "30 December 2026",
+     "Nammiai"
+    ],
+    [
+     "0.8",
+     "[NNWW review comments incorporated]",
+     "[Date]",
+     "[Author]"
+    ]
+   ],
+   "after_row_contains": "Configuration Guide references point to the split volumes"
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.7 (30 December 2026) applies the client documents received 23-30 December 2026. Codes and IDs are the same as in CDD 07 v0.2, CDD 06 v0.2 and G12 v1.2. Values not given by the client are marked [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.7: cover, file name, footer, document control",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Placeholder order codes in steps 5.1, 5.2, 5.4, 5.5, 5.6 and 10.3 replaced by NNWW codes; ZCMK corrected to ZMCK; new table of order codes by group",
+        "IMP-68",
+        "Service Order.pptx slides 15, 25, 28, 32"
+       ],
+       [
+        "3",
+        "Customer shut-off (ZDSF, ZDST, ZSTO), same-party turn-on ZMTS, emergency cut-off ZMTC, illegal-connection removal ZRMU / ZRMI and ZCFY mapped",
+        "IMP-69",
+        "Service Order.pptx slides 15, 32"
+       ],
+       [
+        "4",
+        "Meter tests split: ZCTS customer (fee), ZMTT internal, ZHMT hydrant, ZFLT flow test (question)",
+        "IMP-70",
+        "Service Order.pptx slide 28"
+       ],
+       [
+        "5",
+        "Annual on-site test of large meters, AWWA M6 tolerance, calibration results; question 06.26 partly answered",
+        "IMP-75",
+        "SOP - Adjust Calibration Sensus Meter Testing (Policy Highlights, steps 7-11)"
+       ],
+       [
+        "6",
+        "Water-quality order type ZWQ marked not used (ZWQL case, BPD-07); ZDRM back office",
+        "IMP-71",
+        "Service Order.pptx slide 33; BPD-07"
+       ],
+       [
+        "7",
+        "Delivery and third-party recommendation codes (ZDWR, ZRTP, ZRWP and others) back office only; question",
+        "IMP-72",
+        "Service Order.pptx slide 15"
+       ],
+       [
+        "8",
+        "AMI swap order ZSMA, print job Z_CHILD_SERVICE_ORDER_CS and ZAMI_MME_SO added",
+        "IMP-73",
+        "ME-01 SWAP FSD v2.1 s.4.3, s.6"
+       ],
+       [
+        "9",
+        "Box reset / raise and temporary door stop: question and SOP request",
+        "IMP-76",
+        "Business Processes Management Master List (MM-SO-Proc-QM)"
+       ],
+       [
+        "10",
+        "Meter-reading reasons 01 / 02 / 09 / 10 for CSR read entry",
+        "IMP-48",
+        "Billing And Invoicing.pptx slides 27-31, 53"
+       ],
+       [
+        "11",
+        "Water read copied to sewer today (CRM-70-707): question",
+        "IMP-49",
+        "Billing And Invoicing.pptx slide 51"
+       ],
+       [
+        "12",
+        "Implausible reads: as-is (CSR saves and releases) and target (Lead override, back-office release); training item",
+        "IMP-50",
+        "Billing And Invoicing.pptx slides 31, 35, 38, 41-44"
+       ],
+       [
+        "13",
+        "Customer-request disconnection document (reason 03): options A / B / C, A recommended",
+        "IMP-63",
+        "Disconnections and Reconnections.pptx slides 18-20, 36"
+       ],
+       [
+        "14",
+        "Reconnection: ZRCN for reason 01; turn-on ZMTS for reason 03",
+        "IMP-64",
+        "Disconnections and Reconnections.pptx slides 24-29"
+       ],
+       [
+        "15",
+        "ZBWC and CRM-80-802 / 804 / 806 / 807 / 808 in the legacy table",
+        "IMP-66",
+        "Disconnections and Reconnections.pptx slides 12, 17, 33-37; ME-01 FSD s.4.1, 4.3"
+       ],
+       [
+        "16",
+        "Automatic interaction for meter reads, orders and reconnection (business rule)",
+        "IMP-33",
+        "Interaction Records.pptx slides 15, 32, 33; Billing And Invoicing.pptx slides 49, 52"
+       ],
+       [
+        "17",
+        "Deep links: meter-read correction, control MR order, bulk completion, GIS map",
+        "IMP-45",
+        "Billing And Invoicing.pptx slides 53-54; Service Order.pptx slide 44; Customer Letters- Interfaces- Emma Cases.pptx slide 27"
+       ],
+       [
+        "18",
+        "Legacy CRM Web IC RICEFW table; CRM-90 order-list requirements in 8.5",
+        "IMP-54",
+        "Service Order.pptx slides 47-58"
+       ],
+       [
+        "19",
+        "BPEM categories for AMI and disconnection exceptions do not exist today: question",
+        "IMP-41",
+        "Customer Letters- Interfaces- Emma Cases.pptx slide 24"
+       ],
+       [
+        "20",
+        "Open questions: 06.1, 06.4, 06.5, 06.20, 06.26 partly answered; 06.28-06.42 added",
+        "Several",
+        "As above"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Term or Acronym"
+    ]
+   },
+   "rows": [
+    [
+     "AWWA",
+     "American Water Works Association; meter accuracy per the AWWA M6 manual"
+    ]
+   ],
+   "after_row_contains": "Advanced Metering Infrastructure"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Term or Acronym"
+    ]
+   },
+   "rows": [
+    [
+     "NPCO / NPMO",
+     "Non-pay cut-off / non-pay move-out"
+    ]
+   ],
+   "after_row_contains": "Newport News Waterworks"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Term or Acronym"
+    ]
+   },
+   "rows": [
+    [
+     "SPTO",
+     "Same Party Turn-On (order code ZMTS)"
+    ]
+   ],
+   "after_row_contains": "Service level agreement"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Term or Acronym"
+    ]
+   },
+   "rows": [
+    [
+     "TECO",
+     "Technical completion of an S/4 order"
+    ]
+   ],
+   "after_row_contains": "Technical Master Data"
+  },
+  {
+   "op": "replace",
+   "find": "estimate, validate, save, override; standard reading reasons 02, 09, 10 only.",
+   "with": "estimate, validate, save, override; reading reasons 02, 09, 10 (standard) and 01 periodic only if SC-E05 is kept [confirm]. Today CSRs enter reads with reasons 01, 02 and 09 in CRM and can save an implausible (yellow) read. Today CRM also copies the water read to the sewer installation (CRM-70-707); the target is open (question 06.29)."
+  },
+  {
+   "op": "replace",
+   "find": "S/4 BPEM / Fiori; implausible-read count visible on premise card. Fit to standard: Fit – S/4 standard (from SCv2). Replaces legacy objects #209.",
+   "with": "S/4 BPEM / Fiori; implausible-read count visible on premise card. Fit to standard: Fit – S/4 standard (from SCv2). Replaces legacy objects #209, CRM-70-712 (control MR order) and CRM-70-713 (EL28 / EABICO launcher) by SC-X02 deep links [confirm]. Meter tests use ZCTS (customer requested, fee) and ZMTT (internal, incl. the annual on-site test of large meters)."
+  },
+  {
+   "op": "replace",
+   "find": "NNWW utilities extension maps premise, installation and device. Fit to standard: Fit – standard. Replaces legacy objects #212, #390–#397.",
+   "with": "NNWW utilities extension maps premise, installation and device. The order code list is the 65 NNWW codes (CDD-07 v0.2). Fit to standard: Fit – standard. Replaces legacy objects #212, #390–#397 (incl. #396 service order dashboard with bulk work-order completion) and CRM-90-901 to CRM-90-923 (see Legacy objects table)."
+  },
+  {
+   "op": "replace",
+   "find": "Fit to standard: Fit – partner system via Integration Suite. Replaces legacy objects #35–#38.",
+   "with": "Fit to standard: Fit – partner system via Integration Suite. Replaces legacy objects #35–#38 and the ZBWC bulk completion tool [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "customer-read rules; meter-test fee",
+   "with": "customer-read rules (reasons 01 / 02 / 09 / 10, override by Lead); meter-test fee amount (tolerance AWWA M6)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Topic",
+     "Decision (Configuration Guide section)"
+    ]
+   },
+   "rows": [
+    [
+     "Order codes",
+     "65 NNWW order codes plus ZRCN and ZSMA as S/4 maintenance service products under ZW01 / ZW02 / ZW03 (CDD-07 v0.2)"
+    ],
+    [
+     "Disconnection",
+     "Reason 01 non-payment, 03 customer request; status 20 / 22 / 99; reason 03 document from ZDSF / ZDST / ZSTO [confirm] (CDD-06 v0.2, CDD-07 v0.2)"
+    ],
+    [
+     "Meter-reading reasons",
+     "02, 09, 10 standard; 01 only if SC-E05 is kept [confirm] (CDD-06 v0.2)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Leak investigation",
+   "col": 1,
+   "text": "Leak investigation – ZMLK, ZVLR, ZPRD"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Meter test",
+   "col": 1,
+   "text": "Meter test – ZCTS customer requested (fee); ZMTT internal is back office"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Turn-on / off on request",
+   "col": 1,
+   "text": "Turn-on / off on request – ZDSF, ZDST, ZSTO (disconnection reason 03), ZMTS same-party turn-on, ZRCN reconnection"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Pressure / flow check",
+   "col": 1,
+   "text": "Pressure / flow check – ZNWC; ZFLT flow test [confirm, question 06.36]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Water-quality visit",
+   "col": 1,
+   "text": "Not used – water quality is a ZWQL case and a back-office WQ notification (BPD-07); ZDRM Deliver Rust Remover is back office"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Meter size change",
+   "col": 1,
+   "text": "Meter size change (meter exchange without a new tap or New Services fee) – ZEXC / ZEXG [to confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types (proposed)",
+    "nth": 0
+   },
+   "row_contains": "Hydrant meter",
+   "col": 1,
+   "text": "Hydrant meter – ZHMT Hydrant Meter Test (BPD-10)"
+  },
+  {
+   "op": "insert",
+   "heading": "Service order types (proposed)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "NNWW order codes",
+     "level": 2
+    },
+    {
+     "p": "NNWW keeps its 65 current order codes (Service Order.pptx slides 15, 25, 28, 32) plus ZRCN and ZSMA. CDD-07 v0.2 holds the full list with S/4 order type, reference object, work center, priority and fee. The CSR / back-office split is a proposal [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "Group",
+       "Order codes"
+      ],
+      "rows": [
+       [
+        "Premise general (slide 15)",
+        "ZPRD, ZEXM, ZVLR, ZVAT, ZNWC, ZCFY, ZDWR, ZDCC, ZDRM, ZHDB, ZTAG, ZWWI, ZDSF, ZDST, ZRTP, ZRWP, ZSTO, ZOTH"
+       ],
+       [
+        "Premise meter (slide 25)",
+        "ZPLM, ZPLB, ZMMS, ZLAV, ZITS, ZCMV"
+       ],
+       [
+        "Device test (slide 28)",
+        "ZHMT, ZFLT, ZCTS, ZMTT"
+       ],
+       [
+        "Device meter (slide 32)",
+        "ZEXC, ZEXG, ZECR, ZEXI, ZCHP, ZEXR, ZRSG, ZRBG, ZRBL, ZRBR, ZRFR, ZRST, ZRSP, ZRMM, ZRMW, ZRMD, ZRMU, ZRED, ZRMT, ZCOB, ZLCM, ZFLS, ZMLK, ZCKM, ZMCK, ZRMI, ZRCA, ZFTF, ZDSP, ZDSY, ZDSJ, ZRMH, ZRMJ, ZRMY, ZRMP, ZMTC, ZMTS"
+       ],
+       [
+        "Other",
+        "ZRCN Reconnection (from the disconnection document); ZSMA SWAP Meter Order - AMI (system-created)"
+       ],
+       [
+        "CSR can create (proposal)",
+        "ZPRD, ZEXM, ZVLR, ZNWC, ZDSF, ZDST, ZSTO, ZOTH, ZMMS, ZCMV, ZCTS, ZECR, ZRST, ZRED, ZMLK, ZCKM, ZRCA, ZMTS [confirm]"
+       ],
+       [
+        "Back office only",
+        "ZRMU, ZRMI (revenue protection); ZMTC (BPD-07 backflow); ZMCK, ZMTT, ZSMA; non-pay ZDSP, ZDSY, ZDSJ, ZRMH, ZRMJ, ZRMY, ZRMP (BPD-05); delivery ZHDB, ZDCC, ZTAG, ZDWR, ZDRM; ZRTP, ZRWP; ZCFY (BPD-02); all other codes"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "select reading reason (02 interim with billing, 09 interim without billing, 10 control reading)",
+   "with": "select reading reason (01 periodic, against a scheduled MR order, only if SC-E05 is kept [confirm]; 02 interim with billing; 09 interim without billing; 10 control reading)"
+  },
+  {
+   "op": "replace",
+   "find": "upper / lower limit by rate category]",
+   "with": "upper / lower limit by rate category. Today CRM copies the water read to the sewer installation (CRM-70-707); target open (06.29)]"
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; Override is limited to Customer Service Lead role [confirm]]",
+   "with": "[SCv2; Today the CSR can save a yellow (implausible) read and release it. Target: override only by the Customer Service Lead; release by the back office (5.6) [confirm, 06.31]]"
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; Customer contact also written in S/4 for audit]",
+   "with": "[SCv2; Customer contact also written in S/4 for audit; replaces CRM-70-704 / CRM-70-708]"
+  },
+  {
+   "op": "replace",
+   "find": "(NNWW re-read / check-meter order code, e.g. ZCKM Check Meter [confirm the re-read code])",
+   "with": "(re-read ZRED Read Meter or ZRCA Re-Read for Customer Accounts; check meter ZCKM Check Meter)"
+  },
+  {
+   "op": "replace",
+   "find": "create a meter investigation service order",
+   "with": "create a check-meter order ZCKM, or ZCMV Crossed Meter Validation for crossed meters"
+  },
+  {
+   "op": "replace",
+   "find": "Service order (MT-INVEST)",
+   "with": "Service order (ZCKM / ZCMV)"
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; Only when the document status is 'disconnection carried out']",
+   "with": "[S/4HANA; Only when the document status is 'disconnection carried out'. Reason 01 (non-payment) only; a reason 03 customer-request shut-off is turned on with ZMTS (8.1) [confirm]]"
+  },
+  {
+   "op": "replace",
+   "find": "a reconnect field order (order code TO-RECON, priority 1)",
+   "with": "a reconnect field order (order code ZRCN Reconnection, generated from the disconnection document; priority 1 [confirm, CDD-07 shows P2 – 06.42])"
+  },
+  {
+   "op": "replace",
+   "find": "BPEM case created for Metering with device, premise and event duration",
+   "with": "BPEM case created for Metering with device, premise and event duration (the BPEM category must be created by the S/4 / AMI programme; today only EB, EI and ZCCP exist – 06.28)"
+  },
+  {
+   "op": "replace",
+   "find": "Create a leak-check service order (LC-CUST) when a field visit is needed",
+   "with": "Create a leak service order (ZMLK Meter Leak, or ZPRD Problem Determination; SCv2 type ZLK) when a field visit is needed"
+  },
+  {
+   "op": "replace",
+   "find": "Meter reading analyst reviews the read with AMI history and decides: accept, correct, estimate, or re-read",
+   "with": "Meter reading analyst reviews the read with AMI history and decides: accept, correct, estimate, release or re-read; if needed creates a control MR order (reason 10) in S/4 (replaces CRM-70-712) [confirm]. Today CSRs can also release implausible reads in CRM; in the target only the back office releases"
+  },
+  {
+   "op": "replace",
+   "find": "create a re-read order (MR-REREAD) with the expected range in the notes",
+   "with": "create a re-read order (ZRCA Re-Read for Customer Accounts; ZRED Read Meter if the customer asked, $25) with the expected range in the notes"
+  },
+  {
+   "op": "replace",
+   "find": "create a meter test / exchange order (MT-TEST or MX-EXCH)",
+   "with": "create a meter test or exchange order (test: ZMTT internal, ZCTS customer requested; check ZMCK Check Meter (Meter Shop); exchange: ZEXC 5/8 to 1 in, ZEXG 1 1/2 in and above, ZECR customer request, ZEXI internal test)"
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; Customer-requested meter test may carry a fee refunded if the meter tests outside tolerance [confirm]]",
+   "with": "[S/4HANA; Customer-requested test ZCTS carries a fee, refunded if the meter tests outside AWWA M6 tolerance [confirm amount]]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "5.6 Implausible reads, re-reads and meter tests",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "65",
+     "Large meters (3 to 10 in) are tested every year on site with a ZMTT order from an S/4 maintenance plan [confirm]. The Field Coordinator sets the calibration (range -8 to +8) until the result is within AWWA M6 limits and records as-found %, offset and as-left %\n[S/4HANA / field; SOP - Adjust Calibration Sensus Meter Testing; result fields as measurement document or completion code COMP-08 / COMP-09 (CDD-07) [confirm]]",
+     "Maintenance plan / ZMTT order",
+     "Back office"
+    ]
+   ],
+   "after_row_contains": "create a meter test or exchange order"
+  },
+  {
+   "op": "replace",
+   "find": "(e.g. temporary disconnect: leak inside / leak outside / repairs; check meter: why it is checked)",
+   "with": "(e.g. temporary disconnect ZDST: leak inside / leak outside / repairs; frozen pipes ZDSF; sprinkler cut-off ZSTO; check meter ZCKM: why it is checked)"
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; Order code is mandatory; access and hazard notes are separate note types]",
+   "with": "[SCv2; Order code is mandatory; access and hazard notes are separate note types; only CSR codes are offered (see NNWW order codes)]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "8.1 Service request → field order (leak check, meter test, pressure, turn-on / off on request)",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "75",
+     "For a customer shut-off (ZDSF, ZDST, ZSTO) S/4 creates the disconnection document with reason 03 and status 20; it is completed with the order. Turn-on after a reason 03 shut-off uses ZMTS (Trip 2 fee $50 if the meter registers)\n[S/4HANA; Option A, recommended [confirm, 06.35]; replaces CRM-80-807 launcher; fallback B: back office EC85]",
+     "Disconnection document",
+     "System"
+    ]
+   ],
+   "after_row_contains": "S/4 creates the maintenance service order and PM order"
+  },
+  {
+   "op": "replace",
+   "find": "S/4 posts completion: confirms and technically completes the PM order, posts reads and device changes, updates the maintenance service order",
+   "with": "S/4 posts completion: confirms and technically completes the PM order, posts reads and device changes, updates the maintenance service order and completes any reason 03 disconnection document. This replaces manual completion with ZBWC; errors go to a BPEM rework queue [confirm]"
+  },
+  {
+   "op": "replace",
+   "find": "SCv2 service order status is updated and shown in the customer's order list",
+   "with": "SCv2 service order status is updated and shown in the customer's order list. The list shows equipment, device and functional location and only orders of the confirmed account / contract account (CRM-90-913, CRM-90-923) [confirm]"
+  },
+  {
+   "op": "replace",
+   "find": "create the trouble order (order code MB-BREAK, NW-NOWATER or LP-PRESS)",
+   "with": "create the trouble order (ZNWC No Water Check for a premise without water; a main break is a ZW03 Cityworks order with no legacy CRM code; low pressure ZPRD Problem Determination [confirm])"
+  },
+  {
+   "op": "replace",
+   "find": "re-read $25 (check AMI / Sentryx reads first), Same Party Turn-On (SPTO) second trip $50, flow test $25 (BPD-07)",
+   "with": "re-read $25 on ZRED, ZRCA fee [confirm] (check AMI / Sentryx reads first), Same Party Turn-On (SPTO, ZMTS) second trip $50, flow test $25 (ZFLT or WQ ZW3 in BPD-07, question 06.36)"
+  },
+  {
+   "op": "replace",
+   "find": "Customer meter reads are accepted only with reading reasons 02, 09 and 10. An override of an implausible read needs a note and the lead role.",
+   "with": "Customer meter reads are accepted with reading reasons 02, 09 and 10, and 01 against a scheduled MR order only if SC-E05 is kept [confirm]. An override of an implausible read needs a note and the Customer Service Lead role. CSRs no longer release implausible reads; the back office does (today CSRs can)."
+  },
+  {
+   "op": "replace",
+   "find": "Customer-requested meter test: the fee is charged only if the meter tests within tolerance [confirm tolerance, e.g. AWWA accuracy limits].",
+   "with": "Customer-requested meter test (ZCTS): the fee is charged only if the meter tests within tolerance. Tolerance is the AWWA M6 standard. Internal tests (ZMTT) have no fee."
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Back-office-only codes are not offered to CSRs: ZRMU / ZRMI (illegal connection, revenue protection), ZMTC (emergency cut-off BHP / RPR, created from the BPD-07 backflow non-compliance step), ZMCK, ZMTT, ZSMA, third-party non-pay codes (BPD-05) and delivery codes."
+    },
+    {
+     "b": "A customer shut-off (ZDSF frozen pipes, ZDST seasonal / temporary, ZSTO sprinkler) needs the reason in the notes and creates the S/4 disconnection document with reason 03 [confirm option A]. Turn-on after it uses ZMTS. A non-pay (reason 01) reconnection uses ZRCN from the disconnection document; the reconnection basis is set on the ZCOL case (BPD-05)."
+    },
+    {
+     "b": "ZSMA (SWAP Meter Order - AMI) is created by the system for the AMI meter swap. It is not sent to Clevest and not printed [confirm keep or retire]."
+    },
+    {
+     "b": "Every meter read entry, read correction / release, meter service order and reconnection logs an interaction on the SCv2 timeline with the process and outcome. A note is mandatory in dialog steps. First choice: the S/4 automatic customer contact replicated to the timeline [confirm add-on triggers it]; fallback: new D4 timeline events."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "start from the current NNWW order codes – about 50 today under ECC order type ZMTR, e.g. ZCKM Check Meter, ZCMK Check Meter (Meter Shop), ZCOB Clean Out Box, ZCMV Crossed Meter Validation, ZMTC Emergency Cut-Off, ZEXR Exchange Register, ZFLS Flush Meter, ZDST Temporary Disconnection, ZFTF Leave Tag / Field Trip Fee – rationalise, but keep the existing codes so CSRs and Clevest mappings do not change; add '5YR-USABLE – check service inactive 5+ years before move-in', replacing CRM ZGEN 'Check for 5 Yr Usable Serv'",
+   "with": "the 65 current NNWW order codes (Service Order.pptx slides 15, 25, 28, 32) plus ZRCN and ZSMA, listed in CDD-07 v0.2 with S/4 order type ZW01 / ZW02 / ZW03, reference object, work center, priority, fee and CSR / back-office flag, e.g. ZCKM Check Meter, ZMCK Check Meter (Meter Shop), ZCOB Clean Out Box, ZCMV Crossed Meter Validation, ZMTC Emergency Cut-Off (BHP/RPR), ZEXR Exchange Register, ZFLS Flush Meter, ZDST Seasonal Disconnection (Temporary), ZFTF Leave Tag / Field Trip Fee – rationalise, but keep the existing codes so CSRs and Clevest mappings do not change; ZCFY Check for 5 Year Usable Service replaces the proposed '5YR-USABLE' and CRM ZGEN 'Check for 5 Yr Usable Serv'"
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Data migration: open legacy orders keep their NNWW order code. Open water-quality notifications stay in S/4 (no SCv2 order)."
+    },
+    {
+     "b": "Data migration: disconnection documents keep reason codes 01 / 03 (vacant and third-party codes [confirm]) and statuses 20 / 22 / 99, so SCv2 and the AMI remote-eligible list read the same values."
+    },
+    {
+     "b": "Large meters (3 to 10 in) need a maintenance plan for the annual on-site ZMTT test; last test date from legacy [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "E",
+     "SC-E05 Additional meter-reading reasons – changed: add reason 01 against a scheduled MR order (EL28 logic), or drop SC-E05 if CSRs no longer enter periodic reads [confirm]. If sewer bills from its own register, a BAdI may copy the water read (CRM-70-707) [confirm 06.29]",
+     "L",
+     "SC-E05 (IMP-48, IMP-49)"
+    ],
+    [
+     "E",
+     "SC-X02 deep links – new links for this BPD: meter-read correction (EL28 / Fiori; extends M03 implausible-read correction), MR monitor (EL31), bulk work-order completion target (part of #396 dashboard), GIS map (MapIT URL with premise / order ID, reuse MSH-NSV-06) [confirm S/4 targets]",
+     "L",
+     "SC-X02, owned by BPD-09 (IMP-45)"
+    ],
+    [
+     "I",
+     "D4 S/4 events – fallback only: timeline events for read entered / corrected / released, reconnection and order completion if the S/4 customer contact does not reach the timeline",
+     "M",
+     "D4 (IMP-33)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy objects replaced or retired",
+     "level": 3
+    },
+    {
+     "p": "CRM Web IC RICEFW IDs from the client training decks and ECC objects from the client specifications that this BPD replaces. Attachment A numbers are shown where the same object is listed there."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Function today",
+       "Target / disposition",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "CRM-90-901 / 902",
+        "Create general, meter and test order from premise / device node",
+        "Replace – SCv2 order from the case; code list by level",
+        "IMP-54"
+       ],
+       [
+        "CRM-90-903",
+        "WQ notification from device node",
+        "Retire – ZWQL case (BPD-07)",
+        "IMP-54, IMP-71"
+       ],
+       [
+        "CRM-90-904",
+        "Order codes at premise and device level",
+        "Replace – order code list by level (CDD-07)",
+        "IMP-54, IMP-68"
+       ],
+       [
+        "CRM-90-905 / 906",
+        "Display / Change in ECC buttons",
+        "Retire – S/4 deep link from the SCv2 order (SC-X02 M06)",
+        "IMP-54"
+       ],
+       [
+        "CRM-90-907 (#390–#397)",
+        "Order dashboard: lists, create, WQ list, bulk completion (#396), GIS map",
+        "Replace – SCv2 order list; bulk completion and GIS map by SC-X02 [confirm]",
+        "IMP-45, IMP-54"
+       ],
+       [
+        "CRM-90-913",
+        "Order list shows equipment, device, functional location",
+        "Keep requirement – columns on SCv2 order list (8.5) [confirm]",
+        "IMP-54"
+       ],
+       [
+        "CRM-90-915",
+        "Overview shows WQ notifications only",
+        "Retire – ZWQL cases on the timeline",
+        "IMP-54, IMP-71"
+       ],
+       [
+        "CRM-90-919",
+        "Interaction record per meter order",
+        "Keep requirement – order linked to case; timeline (8.1 step 100)",
+        "IMP-33, IMP-54"
+       ],
+       [
+        "CRM-90-923",
+        "Order list only for confirmed BP and CA",
+        "Keep requirement – list filtered by account / CA (8.5) [confirm]",
+        "IMP-54"
+       ],
+       [
+        "CRM-70-704 / 708",
+        "Interaction record for read entry and plausible / implausible change",
+        "Replace – S/4 customer contact to timeline; fallback D4",
+        "IMP-33"
+       ],
+       [
+        "CRM-95-207 (reconnection items)",
+        "Dialog interaction for Create Reconnection, Recon - Manual SO",
+        "Replace – timeline entry with note (business rule)",
+        "IMP-33"
+       ],
+       [
+        "CRM-70-707",
+        "Water read copied to sewer",
+        "Open – question 06.29",
+        "IMP-49"
+       ],
+       [
+        "CRM-70-712",
+        "Create control MR order (reason 10)",
+        "Replace – back office in S/4 [confirm]",
+        "IMP-45"
+       ],
+       [
+        "CRM-70-713",
+        "Launcher for EL28 and EABICO",
+        "Replace – SC-X02 deep link [confirm]",
+        "IMP-45"
+       ],
+       [
+        "CRM-95-704",
+        "GIS map on dashboard",
+        "Replace – SC-X02 GIS map link (MapIT) [confirm]",
+        "IMP-45"
+       ],
+       [
+        "CRM-80-802 / 806",
+        "Edit / unlock disconnection document (EC86)",
+        "Retire – S/4 EC86 back office / deep link",
+        "IMP-66"
+       ],
+       [
+        "CRM-80-804",
+        "Interaction record for Reconnection 01 / 03",
+        "Retire – timeline (business rule)",
+        "IMP-64, IMP-66"
+       ],
+       [
+        "CRM-80-807",
+        "Launcher to create disconnection document",
+        "Retire – ZDSF / ZDST / ZSTO create reason 03 document [confirm]",
+        "IMP-63, IMP-66"
+       ],
+       [
+        "CRM-80-808",
+        "Reconnection / manual reconnection action",
+        "Retire – ZRCN (reason 01), ZMTS (reason 03), ZCOL basis (BPD-05)",
+        "IMP-64, IMP-66"
+       ],
+       [
+        "ZBWC",
+        "Bulk work-order completion; completes disconnection documents",
+        "Replace – S/4 standard completion on TECO / AMI status, EC86, Clevest completion + BPEM WDM1 rework; see #98 / #105 [confirm]",
+        "IMP-45, IMP-66"
+       ],
+       [
+        "Z_CHILD_SERVICE_ORDER_CS",
+        "Service order print job (ZSMA excluded)",
+        "Replace – S/4 output management, or retire (orders go to Clevest) [confirm]",
+        "IMP-73"
+       ],
+       [
+        "ZAMI_MME_SO (alias of #94)",
+        "Mass ZSMA orders per MRU for the AMI swap",
+        "Retire after AMI deployment, or keep in S/4; if kept, record its output fields [confirm 06.40]",
+        "IMP-73"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Description of Exception",
+     "Triggering Event",
+     "Creation"
+    ]
+   },
+   "row_contains": "Clevest completion error",
+   "col": 2,
+   "text": "Auto – BPEM; rework in S/4 replaces manual ZBWC completion [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Description of Exception",
+     "Triggering Event",
+     "Creation"
+    ]
+   },
+   "rows": [
+    [
+     "Customer shut-off without disconnection document",
+     "ZDSF / ZDST / ZSTO released but no reason 03 document in S/4",
+     "BPEM to the Customer Accounts back office; document created in EC85 [confirm] (owner: Customer Accounts)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "No current NNWW SOP maps to this BPD. The procedures for this process area are written new from the signed BPD.",
+   "with": "Client SOPs that map to this BPD: SOP - Adjust Calibration Sensus Meter Testing (5.6); SOP - Requesting Box Reset or Raise and SOP - Temporary Door Stop - Meter Shop (8.1; listed in the Master List, not yet received – 06.41). Other procedures for this process area are written new from the signed BPD."
+  },
+  {
+   "op": "insert",
+   "heading": "Existing NNWW SOPs Impacted",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Training and Change Impacts",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Change for users",
+       "Who",
+       "Action"
+      ],
+      "rows": [
+       [
+        "CSRs no longer release implausible reads; override only by the Customer Service Lead",
+        "CSR, CS Lead, meter reading analyst",
+        "Training and OCM message (IMP-50)"
+       ],
+       [
+        "Periodic reads (reason 01) entered by CSRs only if SC-E05 is kept",
+        "CSR",
+        "Training [confirm] (IMP-48)"
+       ],
+       [
+        "Same NNWW order codes, but only CSR codes offered in SCv2",
+        "CSR, dispatcher",
+        "Code list quick card (IMP-68, IMP-69)"
+       ],
+       [
+        "Customer shut-off by order code; no ECC launcher",
+        "CSR",
+        "Training (IMP-63)"
+       ],
+       [
+        "Interactions logged automatically; note mandatory in dialog steps",
+        "CSR",
+        "Training (IMP-33)"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Action",
+     "Description"
+    ]
+   },
+   "rows": [
+    [
+     "Decision",
+     "Keep the 65 NNWW order codes plus ZRCN and ZSMA (CDD-07 v0.2); placeholder codes are dropped; ZWQ is not used (ZWQL, BPD-07)"
+    ],
+    [
+     "To confirm",
+     "Customer-request disconnection (reason 03): A (recommended) ZDSF / ZDST / ZSTO creates the S/4 document; B back office EC85 deep link; C new development from the SCv2 case"
+    ],
+    [
+     "To confirm",
+     "Reconnection: ZRCN for reason 01 from the document; ZMTS for reason 03; reconnection basis on ZCOL (BPD-05)"
+    ],
+    [
+     "To confirm",
+     "Reading reason 01 for CSRs (SC-E05) or no CSR periodic reads with AMI"
+    ],
+    [
+     "To confirm",
+     "Control MR order (reason 10) created by the back office in S/4, not by a service order"
+    ],
+    [
+     "To confirm",
+     "Bulk completion: S/4 standard completion replaces ZBWC (#396); target named in SC-X02"
+    ],
+    [
+     "To confirm",
+     "Interactions: S/4 automatic customer contact first; D4 events as fallback"
+    ]
+   ],
+   "after_row_contains": "Parent-case trigger"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "06.1",
+   "col": 1,
+   "text": "Customer meter-read submissions: channels, validation, volumes. Is read entry in MiPortal needed? Partly answered (30 Dec 2026): today CSRs enter reads with reasons 01, 02 and 09 in CRM (Billing And Invoicing.pptx slides 27-38). MiPortal need still open."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "06.4",
+   "col": 1,
+   "text": "Meter-test requests: fees, process, results letter. Partly answered (30 Dec 2026): ZCTS customer requested (fee), ZMTT internal, ZHMT hydrant (Service Order.pptx slide 28). Fee and letter still open."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "06.5",
+   "col": 1,
+   "text": "Field order types today and monthly volumes; which start from a CSR and which are system-generated? Partly answered (30 Dec 2026): 65 order codes (Service Order.pptx slides 15, 25, 28, 32). Volumes still open."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "06.20",
+   "col": 1,
+   "text": "Final list of NNWW order codes and which ones are customer-facing in SCv2 versus back-office only. Partly answered (30 Dec 2026): the 65 codes are known (Service Order.pptx slides 15, 25, 28, 32); the CSR / back-office split in 'NNWW order codes' is a proposal – please confirm."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "06.26",
+   "col": 1,
+   "text": "Meter test tolerance, fee and refund rule; letter wording for meter test results. Partly answered (30 Dec 2026): tolerance is AWWA M6; large meters are tested on site every year and calibrated in the range -8 to +8 (SOP - Adjust Calibration Sensus Meter Testing). Fee, refund and letter still open."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "06.28",
+     "BPEM categories for AMI no-response, AMI leak and disconnection exceptions do not exist today (only EB, EI, ZCCP). Will the S/4 / AMI programme create and name them before the D4 build? (IMP-41)"
+    ],
+    [
+     "06.29",
+     "Today CRM copies the water read to the sewer installation (CRM-70-707). In S/4, does sewer have its own register or bill from the water quantity? Preferred: sewer bills from the water quantity, no copy. (IMP-49)"
+    ],
+    [
+     "06.30",
+     "Should CSRs still enter periodic reads (reason 01) against scheduled MR orders, or does AMI remove this need? (IMP-48)"
+    ],
+    [
+     "06.31",
+     "Please confirm: only the Customer Service Lead overrides an implausible read and only the back office releases it (today CSRs can). (IMP-50)"
+    ],
+    [
+     "06.32",
+     "Control MR order (reason 10) after an implausible read is made plausible: back office in S/4, or a deep link for CSRs? (IMP-45)"
+    ],
+    [
+     "06.33",
+     "Which S/4 app or tool replaces ZBWC bulk work-order completion (#396)? Who uses it? (IMP-45, IMP-66)"
+    ],
+    [
+     "06.34",
+     "GIS map: what is the MapIT URL format (premise or order ID) for the SCv2 link? (IMP-45)"
+    ],
+    [
+     "06.35",
+     "Customer-request disconnection (reason 03): option A (order creates the document), B (back office EC85) or C (new development)? (IMP-63)"
+    ],
+    [
+     "06.36",
+     "Flow test $25: ZFLT service order or WQ notification ZW3 (BPD-07)? (IMP-70)"
+    ],
+    [
+     "06.37",
+     "Does a large meter that fails its test lead to a bill adjustment (BPD-04)? How far back? (IMP-75)"
+    ],
+    [
+     "06.38",
+     "Where are as-found %, calibration offset and as-left % stored: measurement documents or completion codes? (IMP-75)"
+    ],
+    [
+     "06.39",
+     "Are ZDWR, ZDCC, ZHDB, ZTAG, ZRTP and ZRWP still used? (IMP-72)"
+    ],
+    [
+     "06.40",
+     "ZSMA: keep as an AMI campaign code (not sent to Clevest) or retire? If ZAMI_MME_SO (#94) is kept, which output fields are used for Mueller? (IMP-73)"
+    ],
+    [
+     "06.41",
+     "Box reset / raise and temporary door stop: do ZRST / ZRSP and the Clevest forms cover them? Please send the two SOPs. (IMP-76)"
+    ],
+    [
+     "06.42",
+     "Reconnection order ZRCN: priority 1 (this BPD) or priority 2 (CDD-07 v0.2)? (IMP-64)"
+    ]
+   ]
+  }
+ ]
+}

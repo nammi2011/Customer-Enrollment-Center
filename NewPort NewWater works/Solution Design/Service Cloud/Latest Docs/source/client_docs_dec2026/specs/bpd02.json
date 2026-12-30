@@ -1,0 +1,870 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 02 Move-In, Move-Out and Transfer v0.7.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.6",
+   "with": "Version 0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 02 Move-In, Move-Out and Transfer v0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.8"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "0.7",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-08, IMP-17, IMP-19, IMP-20, IMP-21, IMP-22, IMP-24, IMP-25, IMP-26, IMP-27, IMP-28, IMP-33, IMP-41, IMP-65, IMP-69)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ],
+   "after_row_contains": "Configuration Guide references point to the split volumes"
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.7 (30 December 2026) applies the client documents received 23-30 Dec 2026 (CRM 7.0 training decks, SOPs and the Business Processes Management Master List). Codes and IDs are the same as in CDD 02 v0.3, CDD 03 v0.2, CDD 06 v0.2, CDD 07 v0.2, G12 v1.2 and FS SC-X03 v0.2. Values not in the client documents are marked [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.7, file name, document control",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "New BP: mailing address defaults to the premise address (4.1 step 20)",
+        "IMP-08",
+        "Business Partner Search- Create and Update.pptx slides 15, 35 (CRM-20-102)"
+       ],
+       [
+        "3",
+        "Match move-in (move-out + 1 day, weekends included) allowed; Match on both orders; CA never reused; Match SOPs mapped",
+        "IMP-17",
+        "Match process.doc; 21 The new Match pop up process.doc; Master List (Customer Service)"
+       ],
+       [
+        "4",
+        "Owner CA (category 02) created automatically with defaults (4.6 step 20, D2)",
+        "IMP-19",
+        "Owner Allocation.pptx slides 15-17, 22, 26 (CRM-95-308)"
+       ],
+       [
+        "5",
+        "CSRs do owner allocation in the call today: 02.15 and 02.33 answered; actor decision 02.46; SC-X02 M01 modes",
+        "IMP-20",
+        "Owner Allocation.pptx slides 12, 14, 18-20 (CRM-95-301)"
+       ],
+       [
+        "6",
+        "Legacy #78 custom workflow to assess / remediate; CRM-95-301/302/308/309 and default product added",
+        "IMP-21",
+        "Owner Allocation.pptx slides 22, 24-27"
+       ],
+       [
+        "7",
+        "Bankruptcy conversion options A (CSR wizard) / B (back office) (4.7 step 50, 02.34)",
+        "IMP-22",
+        "Contract Mangement.pptx slides 15-21, 58; Wrtie off Accounts and Bankruptcy Accounts .docx"
+       ],
+       [
+        "8",
+        "Reason and note mandatory for every reversal / date change (4.4 step 35); active / past moves to confirm (02.10)",
+        "IMP-24",
+        "Contract Mangement.pptx slides 36-53"
+       ],
+       [
+        "9",
+        "Bankruptcy after the petition: new question 02.44",
+        "IMP-25",
+        "Master List IS-U (Billing); Wrtie off Accounts and Bankruptcy Accounts .docx"
+       ],
+       [
+        "10",
+        "Automatic owner move-in confirmed: 02.11 partly answered, 02.19 confirmed in part",
+        "IMP-26",
+        "Owner Allocation.pptx slides 12, 22; 9 Owner Allocation.doc"
+       ],
+       [
+        "11",
+        "CA categories and default values per category (master data, 4.1 step 70); CRM-60-627",
+        "IMP-27",
+        "Contract Account Finance.pptx slides 12, 67"
+       ],
+       [
+        "12",
+        "Move alerts aligned with the G12 v1.2 catalogue (A01a / A01b, A02, A07, A16, A18, A20); CRM-95-110/111",
+        "IMP-28",
+        "Alerts and Special.pptx slide 12; Owner Allocation.pptx slides 21, 25"
+       ],
+       [
+        "13",
+        "Automatic contact logging per move process; CRM-95-206/207/309; question 02.47",
+        "IMP-33",
+        "Interaction Records.pptx slides 15, 32, 33; Owner Allocation.pptx slide 27"
+       ],
+       [
+        "14",
+        "Move BPEM categories do not exist today: question 02.45",
+        "IMP-41",
+        "Customer Letters- Interfaces- Emma Cases.pptx slide 24"
+       ],
+       [
+        "15",
+        "Vacancy: today's automatic vacant disconnection recorded (4.2 step 70, 02.28)",
+        "IMP-65",
+        "Disconnections and Reconnections.pptx slide 17"
+       ],
+       [
+        "16",
+        "5-year usable order is ZCFY; same-party turn-on is ZMTS",
+        "IMP-69",
+        "Service Order.pptx slides 15, 32; 14 Five year usable.docx"
+       ],
+       [
+        "17",
+        "New sections: legacy CRM objects; training and data migration",
+        "IMP-19 to IMP-33",
+        "As above"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Terminology",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Match",
+     "Move-in the day after a pending move-out at the same premise; flagged on both field orders"
+    ]
+   ],
+   "after_row_contains": "Interactive voice response"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Terminology",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "NPCO / NPMO",
+     "Non-pay cut-off / non-pay move-out"
+    ]
+   ],
+   "after_row_contains": "Newport News Waterworks"
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #219, #213, #72.",
+   "with": "Replaces legacy objects #219, #213, #72, CRM-20-102 and CRM-60-627."
+  },
+  {
+   "op": "replace",
+   "find": "Move-in / move-out date change and reversal from the Moving In & Out card; validations in S/4.",
+   "with": "Move-in / move-out date change and reversal from the Moving In & Out card; validations in S/4. Reason and note are mandatory. The card shows future move documents only; active or past moves to confirm with SAP (02.10)."
+  },
+  {
+   "op": "replace",
+   "find": "Not in the add-on (owner only displayed on premise); S/4 owner allocation (EC70/EC71) via deep link. Fit to standard: Fit – S/4 standard (from SCv2). Replaces legacy objects #78, #368, #370, #372, #374.",
+   "with": "Not in the add-on (owner only displayed on premise; alert A18 shows an active owner allocation); S/4 owner allocation (EC70/EC71) via SC-X02 M01 deep link with BP ID and premise ID (create / display / change / cancel). Fit to standard: Fit – S/4 standard (from SCv2); the custom owner-allocation workflow and owner CA defaults are assessed in D2. Replaces legacy objects #78, #368 (incl. CRM-95-301), #370, #372, #374, CRM-95-302, CRM-95-308 and CRM-95-309."
+  },
+  {
+   "op": "replace",
+   "find": "owner / landlord allocation, hydrant, bankruptcy, deceased and mass moves handled in S/4 from the case.",
+   "with": "owner / landlord allocation, hydrant, bankruptcy, deceased and mass moves handled in S/4 from the case (owner allocation and bankruptcy conversion may stay with the CSR – decisions 02.46 and 02.34)."
+  },
+  {
+   "op": "replace",
+   "find": "Key design decisions to confirm: Which exceptions stay in S/4; reversal authorisations.",
+   "with": "Key design decisions to confirm: Which exceptions stay in S/4; reversal authorisations; owner allocation actor (02.46); bankruptcy conversion route (02.34)."
+  },
+  {
+   "op": "replace",
+   "find": "A01 critical need, A07 lead service line",
+   "with": "A01a critical facility / A01b critical-need customer, A07 lead service line, A02 / A16 pending non-pay cut-off / move-out with jurisdiction, A18 owner allocation, A20 future-dated move (G12 v1.2 catalogue)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-04, CG-06 and CG-05)",
+    "nth": 0
+   },
+   "row_contains": "Owner allocation",
+   "col": 1,
+   "text": "S/4 owner-allocation app by SC-X02 M01 deep link with BP ID and premise ID (create / display / change / cancel); Z_CSR access or back office only – Workshop 5 decision (02.46); landlord request logged as ZMOV / ZACC (6 (mashups))"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-04, CG-06 and CG-05)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Owner CA",
+     "Created automatically, CA category 02, defaults per CDD 06; S/4 CA category defaults or D2-R06 [confirm] (02.48)"
+    ],
+    [
+     "CA defaults",
+     "Per CA category: 01 utility, collective [confirm], 02 owner, 04 miscellaneous – S/4 CA category customising (CDD 06); replaces CRM-60-627"
+    ],
+    [
+     "Match",
+     "Move-in = move-out + 1 day allowed and flagged Match on both orders; new CA (CDD 06 R10, SC-E02 V2)"
+    ],
+    [
+     "Contact logging",
+     "S/4 customer contact per move process to the timeline [confirm]; fallback D4 events (02.47)"
+    ],
+    [
+     "Reversal / date change",
+     "Reason and note mandatory (contact reason MOV, CDD 06 M11)"
+    ]
+   ],
+   "after_row_contains": "Owner allocation"
+  },
+  {
+   "op": "replace",
+   "find": "Search the business partner; if none exists run duplicate check and create the BP (person or organisation) with ID, phone, e-mail and mailing address",
+   "with": "Search the business partner; if none exists run duplicate check and create the BP (person or organisation) with ID, phone and e-mail. The mailing address defaults to the premise address when the BP is created from the premise or in the move-in wizard (as CRM-20-102 today); the CSR changes it if mail goes elsewhere"
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; Duplicate check by name + phone / e-mail / tax ID; SSN or driver licence captured per NNWW identification policy [confirm]]",
+   "with": "[SCv2; Premise-address default to be tested in the add-on wizard; if not available the CSR copies the premise address (no rebuild). Duplicate check by name + phone / e-mail / tax ID; SSN or driver licence captured per NNWW identification policy [confirm]]"
+  },
+  {
+   "op": "replace",
+   "find": "check current occupancy, open move-out, pending move-in, locks,",
+   "with": "check current occupancy, open move-out (a move-out today or later with the move-in the next day is a Match – allowed, see business rules), pending move-in, locks, alerts (A02 / A16 pending non-pay cut-off or move-out, A18 owner allocation, A20 future-dated move),"
+  },
+  {
+   "op": "replace",
+   "find": "until the 5-year usable check order is completed",
+   "with": "until the 5-year usable check order ZCFY (Check for 5 Year Usable Service) is completed"
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; Residential CA cannot be reused for a commercial installation and vice versa (BRFplus check)]",
+   "with": "[SCv2; Residential CA cannot be reused for a commercial installation and vice versa (BRFplus check). The CA category sets the default CA fields (tolerance group, clearing category, account determination ID, dunning procedure, payment terms, bill form and others) from S/4 CA category customising (CDD 06; replaces CRM-60-627). A Match move-in never reuses the outgoing customer's CA]"
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; Default NNWW policy: leave water on at vacant premises unless requested [confirm]]",
+   "with": "[S/4HANA; As-is: a vacant disconnection document is created automatically from the back end when the premise is vacant after a move-out, and batch ZBWC completes it (Disconnections and Reconnections.pptx slide 17). To-be rule (days, exceptions such as owner allocation and fire lines) open – 02.28; same rule in BPD-05 and AMI-BPD-03]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.4 Move date change and move reversal",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "35",
+     "Enter the reason and a note for the reversal or date change. Both are mandatory (contact reason MOV); the note goes to the interaction and timeline, like the 'Interaction Record Notes' today [SCv2; Reason code list per CDD 06 M11; active or past move documents: SCv2 or ZMOV case to back office – confirm with SAP (02.10)]",
+     "Moving In & Out card – reason and note; interaction",
+     "CSR"
+    ]
+   ],
+   "after_row_contains": "Select Change Date or Reverse"
+  },
+  {
+   "op": "replace",
+   "find": "creates a turn-on (SPTO) order with the restore fee and trip fee",
+   "with": "creates a same-party turn-on order ZMTS (SPTO) with the restore fee and trip fee"
+  },
+  {
+   "op": "replace",
+   "find": "Log reason and outcome on interaction; close case",
+   "with": "Log reason and outcome on the interaction (logged automatically by the process, see business rules); close case"
+  },
+  {
+   "op": "replace",
+   "find": "As a back-office specialist, I want to open S/4 owner allocation from the case so that landlord premises revert correctly.",
+   "with": "As a CSR or back-office specialist, I want to open S/4 owner allocation from the premise or case so that landlord premises revert correctly."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.6 Owner / landlord allocation and vacancy",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Validate owner identity and ownership",
+   "col": 3,
+   "text": "CSR or back office (02.46)"
+  },
+  {
+   "op": "replace",
+   "find": "Validate owner identity and ownership; create or find the owner BP and a dedicated owner contract account",
+   "with": "Validate owner identity and ownership; find or create the owner BP. S/4 creates the owner contract account automatically with CA category 02 and the CDD 06 default values; nobody keys CA fields (today CRM-95-308)"
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; One CA per property object]",
+   "with": "[S/4HANA; One CA per property object; build route S/4 CA category defaults or D2-R06 [confirm] (02.48)]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.6 Owner / landlord allocation and vacancy",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Create the property (owner allocation)",
+   "col": 3,
+   "text": "CSR or back office (02.46)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.6 Owner / landlord allocation and vacancy",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Create the property (owner allocation)",
+   "col": 2,
+   "text": "Property / owner allocation (EC70 / EC71; ES51–ES54) via SC-X02 M01 deep link from SCv2 (BP ID and premise ID passed)"
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; Connection object reference used for apartment complexes]",
+   "with": "[S/4HANA; Connection object reference used for apartment complexes; tick 'create event' so the premise returns to the owner at tenant move-out (9 Owner Allocation SOP); a contact is logged (today CRM-95-309)]"
+  },
+  {
+   "op": "replace",
+   "find": "Tenant move-out raises the property event; the workflow creates the owner move-in",
+   "with": "Tenant move-out raises the property event; the workflow (today a custom ECC workflow – assess in D2, legacy #78) creates the owner move-in"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.6 Owner / landlord allocation and vacancy",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Maintain or cancel the agreement",
+   "col": 3,
+   "text": "CSR or back office (02.46)"
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; Cancellation letter sent to owner]",
+   "with": "[S/4HANA; Cancellation letter sent to owner. Today the CSR cancels the property in the call when the owner sells (Owner Allocation.pptx slides 12, 20)]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.7 Hydrant, bankruptcy and mass moves",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Bankruptcy: on petition date",
+   "col": 2,
+   "text": "Option A: SCv2 transfer wizard (move-out reason 06, variant NNWI-BKR); option B: EC55 + EC50E same day-plus-one; new CA"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "4.7 Hydrant, bankruptcy and mass moves",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Bankruptcy: on petition date",
+   "col": 3,
+   "text": "CSR (option A) or back office (option B)"
+  },
+  {
+   "op": "replace",
+   "find": "Bankruptcy: on petition date, move the customer out of pre-petition contracts and move back in on post-petition contracts with a new CA so balances are segregated",
+   "with": "Bankruptcy: on the petition date move the customer out of the pre-petition contracts and back in on post-petition contracts with a new CA, so balances are kept apart. Today CRM has a CSR 'Convert to Bankruptcy' tab (move-out date, then move-in at the same or a new premise) and Customer Accounts starts the new CA from the filing date. Workshop 5 decision (02.34): A – CSR uses the SCv2 transfer wizard with move-out reason 06 Bankruptcy and move-in variant NNWI-BKR; B – back office from a ZMOV case, with OCM"
+  },
+  {
+   "op": "replace",
+   "find": "[S/4HANA; No field order; post-petition deposit may be requested within legal limits [confirm]]",
+   "with": "[S/4HANA; No field order; new CA, no Account Fee, no deposit for NNWI-BKR [confirm]; post-petition deposit only within legal limits [confirm]; option A needs a same-premise transfer – confirm with SAP]"
+  },
+  {
+   "op": "replace",
+   "find": "creates one service order '5YR-USABLE' from the premise (with any 'place meter / leave on or off' instruction in the order text – no separate turn-on order).",
+   "with": "creates one service order ZCFY 'Check for 5 Year Usable Service' from the premise, as today (CDD 07 proposes back office [confirm]). Any 'place meter / leave on or off' instruction goes in the order text – no separate turn-on order."
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Match: when a move-out is pending (today or later) and the new customer moves in the next day, the move-in is allowed, weekends included. SC-E02 rule V2 (ZCS_MVAL 002) errors only when the move-in overlaps the open move-out. The D1 rule sets Match on both the move-out and the move-in order to Clevest [confirm indicator code]; only a final read is needed, no turn-on. The new customer always gets a new CA; the outgoing customer's CA is never reused (today the Match pop-up must be answered No)."
+    },
+    {
+     "b": "Every move reversal and date change needs a reason and a note (contact reason MOV), as the mandatory interaction record note today."
+    },
+    {
+     "b": "Each move process logs a contact automatically when it completes: move-in, move-out, transfer, reversal, date change, forced move-out, owner allocation create / cancel and bankruptcy conversion, with the legacy class / action [confirm]. In dialog processes the CSR note is mandatory. Route: S/4 automatic customer contact replicated to the timeline [confirm the add-on wizards trigger it]; fallback D4 events within the limit of 30 custom timeline events."
+    },
+    {
+     "b": "Contract-account fields are defaulted per CA category (01 utility, collective [confirm], 02 owner, 04 miscellaneous) from S/4 CA category customising (CDD 06); BRFplus in D1 only where a value depends on the premise. The owner CA (category 02) is created automatically when the owner allocation is created."
+    },
+    {
+     "b": "Vacant premises: today a vacant disconnection document is created automatically when the premise is vacant after a move-out (batch ZBWC). The to-be rule is open (02.28) and must be the same in BPD-05 and AMI-BPD-03."
+    },
+    {
+     "b": "Bankruptcy conversion move-in (variant NNWI-BKR): new CA, no Account Fee, no deposit [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Contract account category (residential / commercial / owner / hydrant / final) drives payment terms, dunning procedure and CA determination ID at move-in.",
+   "with": "Contract account category (CDD 06): 01 utility – residential or commercial by billing class [confirm]; collective [confirm]; 02 owner; 04 miscellaneous (new-service charges, BPD-10). Hydrant and final accounts by category or by CA determination [confirm]. The category defaults about 17 CA fields at move-in (payment terms, dunning procedure, CA determination ID and others), as CRM-60-627 does today."
+  },
+  {
+   "op": "replace",
+   "find": "Property (owner allocation) number range and owner CA must exist before landlord agreement conversion.",
+   "with": "Property (owner allocation) number range and owner CA (category 02) must exist before landlord agreement conversion."
+  },
+  {
+   "op": "replace",
+   "find": "validation parts of the six move workflows. Status: Required.",
+   "with": "validation parts of the six move workflows; Match rule (SC-E02 V2: error only when the move-in overlaps the open move-out; move-out + 1 day allowed and flagged Match). Status: Required."
+  },
+  {
+   "op": "replace",
+   "find": "owner-allocation mass tool. The SEW portal leg",
+   "with": "owner-allocation mass tool; custom owner-allocation workflow (#78) assessed and remediated, or replaced by S/4 standard; owner CA category 02 auto-create (D2-R06) unless S/4 CA category defaults cover it [confirm, re-estimate]; bankruptcy moves leave D2 if option A is chosen (02.34). The SEW portal leg"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "E",
+     "Business alerts (used here, owned by BPD-09) – A01a / A01b, A02, A07, A16 pending non-pay move-out, A18 owner allocation, A20 future-dated move in the move wizard (catalogue A01a–A20). Effort 10–14 days [confirm].",
+     "M",
+     "G12"
+    ],
+    [
+     "E",
+     "Timeline events and BPEM cases (used here, owned by BPD-09) – EV-07 failed MiPortal move; new events for owner allocation, reversal and date change only if S/4 customer contacts do not reach the timeline [confirm].",
+     "[confirm]",
+     "D4"
+    ],
+    [
+     "E",
+     "Owner allocation deep link (used here) – SC-X02 M01 passes BP ID and premise ID; modes create / display / change / cancel.",
+     "[confirm]",
+     "SC-X02"
+    ],
+    [
+     "E",
+     "Owner allocation status field on the premise (used here) – read-only from S/4; same source as alert A18.",
+     "[confirm]",
+     "SC-X03"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy CRM objects in the client documents",
+     "level": 3
+    },
+    {
+     "p": "CRM 7.0 developments named in the client training decks that touch moves, and their target. Billing and collections items (CRM-60-601, CRM-60-604/605, CRM-70-703/704/708) are in BPD-04, BPD-05 and BPD-09."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy ID",
+       "Function today",
+       "Target",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "CRM-20-102",
+        "New BP gets the premise address",
+        "Replace – wizard / premise default [test]; else CSR copies; no rebuild",
+        "IMP-08"
+       ],
+       [
+        "CRM-60-627",
+        "About 17 CA fields filled at move-in per CA type",
+        "Replace – S/4 CA category defaults (CDD 06); BRFplus in D1 if premise-dependent",
+        "IMP-27"
+       ],
+       [
+        "#78 Owner Move-In",
+        "Custom ECC owner-allocation workflow; creates owner CA",
+        "Assess and remediate in D2, or prove S/4 standard covers it",
+        "IMP-21"
+       ],
+       [
+        "CRM-95-301",
+        "Dashboard: create, display, edit, cancel owner allocation",
+        "Replace – SC-X02 M01 deep link (maps to #368)",
+        "IMP-20, IMP-21"
+       ],
+       [
+        "CRM-95-302",
+        "Owner allocation status on the 80% screen",
+        "Replace – G12 alert A18 / SC-X03 status field",
+        "IMP-21, IMP-28"
+       ],
+       [
+        "CRM-95-308",
+        "Owner CA category 02 fields auto-filled",
+        "Remediate – D2-R06 or S/4 category 02 defaults [confirm]",
+        "IMP-19, IMP-21"
+       ],
+       [
+        "CRM-95-309",
+        "Interaction record when owner allocation created",
+        "Replace – S/4 contact to timeline or D4 event; else manual note",
+        "IMP-21, IMP-33"
+       ],
+       [
+        "Default CRM product",
+        "ECC move-in assigns a default product to the contract",
+        "Retire – no CRM product in SCv2 moves [confirm]",
+        "IMP-21"
+       ],
+       [
+        "CRM-95-110 / 111",
+        "23 alerts after BP confirm",
+        "Replace – G12 catalogue A01a–A20",
+        "IMP-28"
+       ],
+       [
+        "CRM-95-206",
+        "Background contacts: owner allocation, reverse move-in / out, cancel property, forced move-out",
+        "Replace – S/4 contact per process to timeline [confirm]; fallback D4",
+        "IMP-33"
+       ],
+       [
+        "CRM-95-207",
+        "Dialog contacts with note: move-in, move-out, transfer, bankruptcy, edit move-in / out",
+        "Replace – mandatory reason and note (contact reason MOV)",
+        "IMP-24, IMP-33"
+       ],
+       [
+        "Convert to Bankruptcy",
+        "CRM contract-management tab for CSRs",
+        "Option A transfer wizard NNWI-BKR or option B back office (02.34)",
+        "IMP-22"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "When this occurs, a BPEM case or integration alert directs the activity to the appropriate team.",
+   "with": "When this occurs, a BPEM case or integration alert directs the activity to the appropriate team. The move BPEM case categories do not exist today (only billing EB, invoicing EI and ZCCP); the S/4 programme creates them before the D4 build (02.45)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Reversal or date change not possible in SCv2",
+     "Move document is active or in the past and the add-on card cannot change it [confirm with SAP]",
+     "ZMOV case (category Move reversal) to the back office, with the CSR reason and note (owner: Customer Service back office)"
+    ]
+   ],
+   "after_row_contains": "Back-dated move beyond front-office tolerance"
+  },
+  {
+   "op": "replace",
+   "find": "8 current NNWW Standard Operating Procedures map to this BPD: 2 SCv2+S4; 5 S4; 1 CONFIRM.",
+   "with": "10 current NNWW Standard Operating Procedures and process documents map to this BPD: 4 SCv2+S4; 5 S4; 1 CONFIRM."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Existing NNWW SOPs Impacted",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Match Process (Master List 'Match Process')",
+     "4.1 Move-in; SCv2+S4 – rewrite",
+     "Move-in the day after a pending move-out (weekends included) is allowed; the D1 rule sets Match on both orders (SC-E02 V2, CDD 06 R10); the CSR no longer types Match on the orders"
+    ],
+    [
+     "21 The new Match pop up process (Master List 'New Match Pop Up Process')",
+     "4.1 Move-in; SCv2+S4 – retire the pop-up",
+     "No pop-up; S/4 never reuses the outgoing customer's CA (today the CSR must answer No). Not part of the BP duplicate check"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Decision",
+     "Match: a move-in the day after a pending move-out (weekends included) is allowed and flagged Match on both orders; the outgoing customer's CA is never reused (SC-E02 V2, CDD 06 R10)"
+    ],
+    [
+     "To confirm",
+     "Owner allocation in the call (Workshop 5): A – Z_CSR gets the S/4 owner-allocation app through SC-X02 M01, as today; B – back office only, with OCM (02.46)"
+    ],
+    [
+     "To confirm",
+     "Owner CA category 02 created automatically: S/4 CA category defaults or D2-R06 (02.48)"
+    ],
+    [
+     "To confirm",
+     "Bankruptcy conversion (Workshop 5, CDD 06 MD-15): A – CSR transfer wizard, reason 06, variant NNWI-BKR; B – back office from a ZMOV case (02.34)"
+    ],
+    [
+     "To confirm",
+     "Vacant premises after move-out: keep today's automatic vacant disconnection or leave water on; days and exceptions (02.28)"
+    ],
+    [
+     "To confirm",
+     "Reversal / date change of active or past move documents from SCv2 – SAP to confirm; else ZMOV case to back office (02.10)"
+    ],
+    [
+     "To confirm",
+     "Automatic contact logging per move process: S/4 customer contact to the timeline, or D4 events (02.47)"
+    ],
+    [
+     "Assumption",
+     "The S/4 programme creates the move BPEM case categories before the D4 build (02.45)"
+    ]
+   ],
+   "after_row_contains": "Which exceptions stay in S/4"
+  },
+  {
+   "op": "insert",
+   "heading": "Design Decisions / Assumptions",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Training and Data Migration Impacts",
+     "level": 2
+    },
+    {
+     "b": "Training: CSRs no longer answer a Match pop-up or type Match on the orders; the D1 rule sets it."
+    },
+    {
+     "b": "Training: every move reversal or date change needs a reason and a note (contact reason MOV)."
+    },
+    {
+     "b": "Training / OCM: if owner allocation (02.46) or bankruptcy conversion (02.34) moves to the back office, CSRs log a ZMOV case instead of doing it in the call."
+    },
+    {
+     "b": "Training: the 5-year usable order is ZCFY; the same-party turn-on is ZMTS (CDD 07)."
+    },
+    {
+     "b": "Training: the new BP mailing address defaults to the premise address; CSRs check it with the customer."
+    },
+    {
+     "b": "Data migration: owner allocations migrate with their owner CA (category 02) and the create-event flag; owner CA default values per CDD 06 [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Frequency and authorisation of move-date changes",
+   "col": 1,
+   "text": "Frequency and authorisation of move-date changes and reversals; impact on issued orders. Today CSRs reverse and re-date active contracts with a mandatory note (Contract Mangement.pptx slides 36-53). The SCv2 Moving In & Out card shows only future move documents: SAP to confirm whether active or past move documents can be changed from SCv2; if not, ZMOV case to back office (OCM)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Owner / landlord allocation: number of landlord agreements",
+   "col": 1,
+   "text": "Partly answered (30 Dec 2026, Owner Allocation.pptx slides 12, 22): the owner move-in after a tenant move-out is automatic today through the custom ECC workflow, which also creates the owner CA. Still open: number of landlord agreements and automatic owner move-ins per month."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "who creates and changes them today",
+   "col": 1,
+   "text": "Answered (30 Dec 2026, Owner Allocation.pptx slides 12, 14, 18-20): CSRs create, display, edit and cancel owner allocations during the call from CRM dashboard links that open ECC; the BP is filled in and the CSR enters the premise. The SCv2 actor is decision 02.46."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Please confirm the proposed decision – Owner allocation",
+   "col": 1,
+   "text": "Please confirm the proposed decision – Owner allocation: S/4 by link with the premise (SC-X02 M01 with BP ID and premise ID); landlord request logged as ZMOV / ZACC (Configuration Guide CG-05 / reference 6 (mashups)). Confirmed in part: owner allocation is opened from CRM links today (Owner Allocation.pptx slide 12). If not, what should change?"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Is water left on at vacant premises",
+   "col": 1,
+   "text": "Today a vacant disconnection document is created automatically from the back end when the premise is vacant after a move-out (batch ZBWC; Disconnections and Reconnections.pptx slide 17). Should this continue, or should water be left on? After how many days, and with which exceptions (owner allocation, fire lines)? Is the change intended?"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Is owner allocation (landlord agreement) offered today",
+   "col": 1,
+   "text": "Answered (30 Dec 2026, Owner Allocation.pptx slide 12; 9 Owner Allocation.doc): yes, owner allocation is used today and the premise returns to the owner automatically at tenant move-out ('create event' ticked). Still open: should seasonal validity periods be supported?"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Which roles may execute bankruptcy",
+   "col": 1,
+   "text": "Partly answered (30 Dec 2026, Contract Mangement.pptx slides 15-21, 58): CRM has a CSR 'Convert to Bankruptcy' tab (move-out, then move-in at the same or a new premise); the SOP says Customer Accounts starts the new CA from the filing date. Still open: option A (CSR transfer wizard, NNWI-BKR) or B (back office) in SCv2; roles for mass moves; mass-move file format."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "02.44",
+     "Bankruptcy after the petition (detail in BPD-05): when a case is dismissed, is the customer moved back to one CA? Today the balance moves to an active account when dismissed and stays on the bankruptcy CA when discharged (Write off Accounts and Bankruptcy Accounts). Is a D4 EV-04 'ended' event needed? Please send the four 'Customer Billing Bankruptcy' PDFs listed in the Master List."
+    ],
+    [
+     "02.45",
+     "Today only billing (EB), invoicing (EI) and ZCCP BPEM categories exist (Customer Letters- Interfaces- Emma Cases.pptx slide 24). Who creates and names the move categories this BPD needs (no move order rule, move-in without meter, owner allocation workflow error, failed MiPortal move D4 EV-07, AMI connection status) before the D4 build?"
+    ],
+    [
+     "02.46",
+     "Owner allocation in SCv2 (Workshop 5 decision): today CSRs create, display, edit and cancel it in the call. A – Z_CSR gets the S/4 owner-allocation app through SC-X02 M01 (create / display / change / end validity); B – back office only, with OCM. Which one?"
+    ],
+    [
+     "02.47",
+     "Today 19 processes log a contact automatically, including move-in, move-out, transfer, reversals, date changes, forced move-out, owner allocation, cancel property and bankruptcy conversion (CRM-95-206 / 207). Please confirm the move list and the contact class / action per process. Is an S/4 customer contact on the timeline enough, or are D4 events needed?"
+    ],
+    [
+     "02.48",
+     "Owner CA: today it is created automatically with category 02 and about 20 defaulted fields (Owner Allocation.pptx slide 17). Please give the default value per field (CDD 06 table). Can S/4 CA category defaults do this, or is D2-R06 needed?"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Appendix B – Open Questions for NNWW",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Version 0.7: questions 02.11, 02.15, 02.33 and 02.34 are answered or partly answered from the client documents of 23-30 Dec 2026. New questions start at 02.44, because 02.37 to 02.43 are used in the BPD Workshop Pack."
+    }
+   ]
+  }
+ ]
+}

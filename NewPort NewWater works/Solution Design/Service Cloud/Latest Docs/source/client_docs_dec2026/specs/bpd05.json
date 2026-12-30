@@ -1,0 +1,1006 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 05 Payments, Collections and Third-Party Jurisdictions v0.7.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.6",
+   "with": "Version 0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control"
+   },
+   "after_row_contains": "Configuration Guide references point to the split volumes",
+   "rows": [
+    [
+     "0.7",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-25, IMP-28, IMP-33, IMP-43, IMP-45, IMP-51, IMP-55, IMP-58, IMP-59, IMP-60, IMP-61, IMP-62, IMP-63, IMP-64, IMP-65, IMP-66, IMP-67, IMP-72)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Document Control"
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.8"
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.7 (30 December 2026) applies the client documents received 23-30 December 2026. Values not given by the client are marked [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.7, file name, document control",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Bankruptcy lifecycle: conversion, trustee payment, dismissed, discharged, closed; discharged balance stays on the account",
+        "25",
+        "Wrtie off Accounts and Bankruptcy Accounts .docx; Contract Mangement.pptx s.15-21; Master List IS-U (Billing)"
+       ],
+       [
+        "3",
+        "Alerts per G12 v1.2: A01a / A01b, A02 with jurisdiction, A13 write-off, A15 dunning lock, A16, A17; written-off account step 7.7 / 85",
+        "28",
+        "Alerts and Special.pptx s.12, 21, 22; Contract Account Finance.pptx s.50"
+       ],
+       [
+        "4",
+        "Payment and collection processes log an interaction automatically (rule, 7.3 step 55)",
+        "33",
+        "Contract Account Finance.pptx s.53; Disconnections and Reconnections.pptx s.34"
+       ],
+       [
+        "5",
+        "Instalment-plan letter as FI-CA correspondence; 'print locally' retired",
+        "43",
+        "Contract Account Finance.pptx s.51"
+       ],
+       [
+        "6",
+        "Account maintenance, open-item transfer, return history: back office or deep link (decision)",
+        "45",
+        "Contract Account Finance.pptx s.40-42, 57"
+       ],
+       [
+        "7",
+        "Legacy list fields gap check (question)",
+        "51",
+        "Contract Account Finance.pptx s.58-61, 68, 69"
+       ],
+       [
+        "8",
+        "Today's processors Kubra, InvoiceCloud, Chase Paymentech named; SOPs mapped",
+        "55",
+        "Master List IS-U (FICA)"
+       ],
+       [
+        "9",
+        "ZAMI_STOP_DUNN, ZMOB_DB and 'Create Dunning Order' mapped",
+        "58",
+        "Master List IS-U (Billing)"
+       ],
+       [
+        "10",
+        "Bankruptcy details read from CA fields Z_BANKR_*; Biller Direct tab replaced",
+        "59",
+        "Contract Account Finance.pptx s.56, 70, 71"
+       ],
+       [
+        "11",
+        "Water-extension agreement charges and misc billing (question)",
+        "60",
+        "Master List IS-U (FICA)"
+       ],
+       [
+        "12",
+        "Late-payment SOP referenced in question 05.20",
+        "61",
+        "Master List IS-U (FICA)"
+       ],
+       [
+        "13",
+        "City of Poquoson added as fourth jurisdiction; cut-off and remove-meter codes per jurisdiction",
+        "62",
+        "Service Order.pptx s.32; Alerts and Special.pptx s.12, 21"
+       ],
+       [
+        "14",
+        "Customer-request shut-off (reason 03) created from an order code (decision, 7.6 step 55)",
+        "63",
+        "Disconnections and Reconnections.pptx s.18-20, 36"
+       ],
+       [
+        "15",
+        "Disconnection reasons 01 / 03, statuses 20 / 21 / 22 / 99, reconnection basis, reason-03 reconnection",
+        "64",
+        "Disconnections and Reconnections.pptx s.24-29, 37; NPCO NPMO Reconnection Process; 30 NPCO & NPMO SOP"
+       ],
+       [
+        "16",
+        "Vacant-premise shut-off recorded as-is; rule to align (question)",
+        "65",
+        "Disconnections and Reconnections.pptx s.17"
+       ],
+       [
+        "17",
+        "ZBWC and CRM-80-802 / 804 / 806 / 807 / 808 retired or replaced",
+        "66",
+        "Disconnections and Reconnections.pptx s.12, 17, 33-37"
+       ],
+       [
+        "18",
+        "Cross-account disconnection document worklist in S/4 (report)",
+        "67",
+        "Disconnections and Reconnections.pptx s.30-31"
+       ],
+       [
+        "19",
+        "Door hanger order code ZTAG / ZDCC named (7.6 step 20)",
+        "72",
+        "Service Order.pptx s.15"
+       ],
+       [
+        "20",
+        "New sections: legacy objects replaced; data migration and training",
+        "Several",
+        "As above"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "InvoiceCloud is preferred if Avertra confirms the integration [to confirm with Avertra]. The processor sends",
+   "with": "InvoiceCloud is preferred if Avertra confirms the integration [to confirm with Avertra]. Today NNWW uses Kubra, InvoiceCloud and Chase Paymentech, each with its own posting, return and reconciliation SOPs. The processor sends"
+  },
+  {
+   "op": "replace",
+   "find": "neighbouring jurisdictions (JCSA, York County); these third-party requests",
+   "with": "neighbouring jurisdictions (James City County – JCC / JCSA, York County and the City of Poquoson); these third-party requests"
+  },
+  {
+   "op": "replace",
+   "find": "Payments arrive through SEW portal, SEW IVR, counter and ACH, with manual reconciliation (#377)",
+   "with": "Payments arrive through SEW portal, SEW IVR, counter, ACH and the processors Kubra, InvoiceCloud and Chase Paymentech, with manual postings, return-lot clarification and reconciliation (#377)"
+  },
+  {
+   "op": "insert",
+   "heading": "Current Pain Points for NNWW",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "CSRs create customer-request shut-offs in ECC through a transaction launcher (CRM-80-807); custom jobs ZBWC and ZAMI_STOP_DUNN complete disconnection documents and stop the BR3 dunning run"
+    },
+    {
+     "b": "Bankruptcy details sit in contract-account Z-fields on a CRM Bankruptcy tab; bankruptcy notices are e-mailed to Customer Accounts"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "HRSD / JCSA / York",
+   "with": "HRSD / JCSA / York / Poquoson"
+  },
+  {
+   "op": "replace",
+   "find": "HRSD, James City County and York County requests",
+   "with": "HRSD, James City County (JCC / JCSA), York County and City of Poquoson requests"
+  },
+  {
+   "op": "replace",
+   "find": "Dunning history and simulation; Disconnection Documents tab (view only). Fit to standard: Fit – standard.",
+   "with": "Dunning history and simulation; Disconnection Documents tab (view only). A customer-request shut-off (reason 03) is created from a field order code (design decision). Fit to standard: Fit – standard. Replaces legacy objects CRM-80-802, -804, -806, -807, -808 and ZBWC."
+  },
+  {
+   "op": "replace",
+   "find": "Processor returns and refunds reach FI-CA as a payment lot (OS-P02). Fit to standard: Fit – standard. Replaces legacy objects #15, #248.",
+   "with": "Processor returns and refunds reach FI-CA as a payment lot (OS-P02). Bankruptcy details are read from the contract account (Z_BANKR_*, SC-X03). Fit to standard: Fit – standard. Replaces legacy objects #15, #248, CRM-60-611, -632, -633."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-03, CG-04 and CG-06)"
+   },
+   "row_contains": "A01 critical need",
+   "col": 1,
+   "text": "G12 v1.2 catalogue: A01a critical facility, A01b critical-need customer, A02 disconnection pending with jurisdiction (NNWW, HRSD, JCC, York County, Poquoson), A03 bankruptcy, A04 arrangement, A05 cash only, A13 write-off, A15 dunning lock with reason, A16 pending non-pay move-out, A17 meter outs (5.0.0JA, G12)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-03, CG-04 and CG-06)"
+   },
+   "rows": [
+    [
+     "Disconnection reasons",
+     "01 non-payment, 03 customer request, vacant and third-party per jurisdiction [confirm codes]; statuses 20 started, 21 disconnected [confirm], 22 reconnection started, 99 completed (CDD-06 K6, CDD-07)"
+    ],
+    [
+     "Reconnection basis",
+     "ZCOL field: full payment / partial (supervisor) / without payment (supervisor) / arrangement / agency pledge (CDD-06 K6)"
+    ],
+    [
+     "Order codes",
+     "Reconnection ZRCN; reason-03 reconnection ZMTS; customer shut-off ZDST, ZDSF, ZSTO; third-party codes per jurisdiction (10.1; CDD-07)"
+    ],
+    [
+     "Bankruptcy fields",
+     "CA extension fields Z_BANKR_STATUS, _FILE_DATE, _CASE_NO, _CHAPTER, _REF, _RESP_PARTY, _MEMO; role-restricted (SC-X03 5.1)"
+    ],
+    [
+     "Plan letters",
+     "Instalment-plan letter: FI-CA correspondence type, Datamatx print, e-mail if paperless [confirm] (CDD-06 P6a)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Disconnection dispute, reconnection request,",
+   "with": "Disconnection dispute, reconnection request (with reconnection basis), bankruptcy notice (intake only),"
+  },
+  {
+   "op": "replace",
+   "find": "York County cut-off, third-party reconnect",
+   "with": "York County or Poquoson cut-off, third-party reconnect"
+  },
+  {
+   "op": "replace",
+   "find": "Send confirmation letter / e-mail with the schedule.",
+   "with": "Send the instalment-plan letter with the schedule: FI-CA correspondence type printed by Datamatx, e-mail if paperless [confirm] (CDD-06 P6a). The legacy 'print locally' option (CRM-60-602) is retired."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "7.3 Promise to pay and instalment plans",
+     "Process Flow Steps"
+    ]
+   },
+   "after_row_contains": "Arrangements outside policy",
+   "rows": [
+    [
+     "55",
+     "Plan creation logs an interaction on the timeline with the CSR's note (note mandatory); replaces CRM-60-604 [confirm S/4 automatic contact or D4 event]",
+     "Interaction / BP contact",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "-> door hanger / call ->",
+   "with": "-> door hanger (order code ZTAG Leave Tag; ZDCC for hand-delivered notices [confirm still used]) / call ->"
+  },
+  {
+   "op": "replace",
+   "find": "Mass lock removed with FPLKDEL when moratorium ends.",
+   "with": "Mass lock removed with FPLKDEL when moratorium ends. Replaces custom job ZAMI_STOP_DUNN (stop BR3 dunning run): the AMI remote disconnection run is stopped with the AM-E07 weather protection and emergency-stop flag (AMI-BPD-03) [confirm]."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "7.6 Dunning, disconnection and reconnection inquiry",
+     "Process Flow Steps"
+    ]
+   },
+   "after_row_contains": "Disconnection document is created by dunning",
+   "rows": [
+    [
+     "55",
+     "Customer asks for a shut-off (seasonal, frozen pipes, sprinkler): CSR creates a ZTO order with order code ZDST, ZDSF or ZSTO; S/4 creates the disconnection document with reason 03, status 20 [confirm option A, design decision]",
+     "SCv2 ZTO order -> S/4 disconnection document reason 03",
+     "CSR"
+    ],
+    [
+     "57",
+     "Vacant premise (as today): S/4 creates a vacant disconnection document after a move-out with no move-in [confirm days, exceptions and whether the rule changes, question 05.41]",
+     "Vacant disconnection (batch)",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Stopping an issued field order requires the Collections role.",
+   "with": "Stopping an issued field order requires the Collections role. Alerts A02 / A16 show a pending non-pay cut-off / move-out with the jurisdiction, A15 a dunning lock with reason (G12). SCv2 shows documents per premise / contract account only."
+  },
+  {
+   "op": "replace",
+   "find": "with the disconnection document; Collections creates the reconnection order in the S/4 disconnection document (Change Disconnection Document),",
+   "with": "with the disconnection document and the reconnection basis (full payment; partial payment or without payment – supervisor; arrangement; agency pledge); Collections creates the reconnection order ZRCN in the S/4 disconnection document (Change Disconnection Document; status 21 -> 22),"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "7.6 Dunning, disconnection and reconnection inquiry",
+     "Process Flow Steps"
+    ]
+   },
+   "after_row_contains": "If the reconnection is not triggered automatically",
+   "rows": [
+    [
+     "77",
+     "Reconnection of a customer-request shut-off (reason 03): CSR creates a turn-on order (ZTO, code ZMTS); no payment check. Replaces CRM-80-808",
+     "SCv2 ZTO order ZMTS",
+     "CSR"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Field completion updates the disconnection document status; the customer is notified of restoration.",
+   "with": "Field completion (Clevest) or the AMI status completes the disconnection document (status 99) in S/4 standard; the custom batch ZBWC is retired [confirm]. The customer is notified of restoration."
+  },
+  {
+   "op": "replace",
+   "find": "is received from the bank or the payment processor (payment lot, OS-P02).",
+   "with": "is received from the bank or the payment processor (payment lot, OS-P02). Today: Kubra, InvoiceCloud and Chase Paymentech returns, with manual clarification of Kubra return-lot lines."
+  },
+  {
+   "op": "replace",
+   "find": "Write-off above threshold needs Finance approval.",
+   "with": "Write-off above threshold needs Finance approval. A discharged bankruptcy balance stays on the bankruptcy contract account, with no collection, until Finance writes it off [confirm timing]. Mass write-off and exclusions as in today's FP04M SOPs."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "7.7 Returns, write-offs and refunds",
+     "Process Flow Steps"
+    ]
+   },
+   "rows": [
+    [
+     "85",
+     "Customer calls about a written-off account: alert A13 'Write-off' shows once the BP and the written-off contract account are confirmed. A balance still shown means the debt is still due; zero means it was written off. CSR explains; a payment is posted by Payments [confirm reinstatement rule]",
+     "Alert A13; Financials",
+     "CSR"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Partner jurisdiction (HRSD, JCSA, York County) sends",
+   "with": "Partner jurisdiction (HRSD, JCC / JCSA, York County, Poquoson) sends"
+  },
+  {
+   "op": "replace",
+   "find": "Create a disconnection document with processing variant 'Third-party request' and the requesting jurisdiction as reason.",
+   "with": "Create a disconnection document with processing variant 'Third-party request' and the requesting jurisdiction as reason. The field order uses the jurisdiction's order code (table below)."
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Flows",
+    "10.1 Third-party cut-off and reconnect requests (HRSD, JCSA, York County)",
+    "Process Flow Steps"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Third-party non-pay order codes per jurisdiction (Service Order.pptx slide 32; Alerts and Special.pptx slides 12, 21; CDD-07). NPCO = non-pay cut-off, NPMO = non-pay meter out [confirm meaning]."
+    },
+    {
+     "table": {
+      "header": [
+       "Jurisdiction",
+       "Non-pay cut-off (NPCO)",
+       "Non-pay remove meter (NPMO)",
+       "Legacy alert -> SCv2"
+      ],
+      "rows": [
+       [
+        "NNWW",
+        "Disconnection document reason 01",
+        "[confirm]",
+        "Pending NPCO / NPMO Activity -> A02 / A16"
+       ],
+       [
+        "HRSD",
+        "[confirm]",
+        "ZRMH",
+        "[confirm] -> A02 / A16"
+       ],
+       [
+        "James City County (JCC / JCSA)",
+        "ZDSJ",
+        "ZRMJ",
+        "Pending NPCO / NPMO - JCC -> A02 / A16"
+       ],
+       [
+        "York County",
+        "ZDSY",
+        "ZRMY",
+        "Pending NPCO / NPMO - YC -> A02 / A16"
+       ],
+       [
+        "City of Poquoson",
+        "ZDSP",
+        "ZRMP",
+        "Pending NPCO / NPMO - PQ -> A02 / A16"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Disconnection reasons: 01 non-payment (dunning), 03 customer request (from order codes ZDST / ZDSF / ZSTO), vacant premise, third-party per jurisdiction [confirm codes]; each has its own processing variant. Statuses: 20 started, 21 disconnected [confirm], 22 reconnection started, 99 completed."
+    },
+    {
+     "b": "Reconnection without payment or with partial payment needs a supervisor and a reason (reconnection basis on the ZCOL case, C-05-05). Partial payment: half of the amount due including the cut-off fee; the rest goes on an instalment plan, NPCO due in 14 days, NPMO in 7 days."
+    },
+    {
+     "b": "A customer-request shut-off (reason 03) is restored with a turn-on order (ZMTS); no payment check."
+    },
+    {
+     "b": "Bankruptcy: from the filing date a new contract account carries new charges; the pre-petition balance is held and not collected. Dismissed: the held balance moves to the active account if there is one. Discharged: the balance stays on the account until written off. If only one of two responsible parties filed, service is not restored on bankruptcy grounds. Details are read from the CA (Z_BANKR_*); the ZCOL case is for intake only."
+    },
+    {
+     "b": "Each payment and collection process (promise to pay, instalment plan, reconnection, payment reversal) logs an interaction or BP contact on the timeline; the CSR note is mandatory in the instalment-plan dialog. Configuration first (S/4 automatic contact replicated), D4 timeline event only as fallback [confirm]."
+    },
+    {
+     "b": "Vacant premises: today S/4 shuts off vacant premises after move-out automatically; BPD-02 proposes leaving water on. BPD-02, BPD-05 and AMI-BPD-03 must use one rule [confirm, question 05.41]."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Disconnection processing variants: dunning, customer request, vacant premise, third-party jurisdiction, backflow / regulatory non-compliance (BPD-07).",
+   "with": "Disconnection processing variants: dunning (reason 01), customer request (reason 03), vacant premise, third-party jurisdiction (HRSD, JCC / JCSA, York County, Poquoson), backflow / regulatory non-compliance (BPD-07) [confirm vacant and third-party reason codes]."
+  },
+  {
+   "op": "replace",
+   "find": "Partner jurisdiction stored as a BP (organisation, role 'Third-party authority') for requests",
+   "with": "Partner jurisdiction stored as a BP (organisation, role 'Third-party authority'), one each for HRSD, JCC / JCSA, York County and the City of Poquoson, for requests"
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Bankruptcy details on the contract account: Z_BANKR_STATUS, Z_BANKR_FILE_DATE, Z_BANKR_CASE_NO, Z_BANKR_CHAPTER, Z_BANKR_REF, Z_BANKR_RESP_PARTY, Z_BANKR_MEMO (SC-X03 5.1). Z_CSR sees status and file date; case number, chapter, reference and memo only Z_COLLECTIONS and supervisor [confirm]. The CRM Biller Direct tab is replaced by the MiPortal registration flag Z_MIPORTAL_REG; SMS / e-mail / paper bill use standard fields."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "replaces SEW reports #377, #382, #386, #389. Frequency: Daily",
+   "with": "replaces SEW reports #377, #382, #386, #389 and today's Kubra and Chase daily / monthly reconciliation. Frequency: Daily"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Reports and Monitoring"
+   },
+   "rows": [
+    [
+     "Open disconnection documents worklist",
+     "Cross-account list of open documents by status (20, 21, 22) and reason (01, 03, vacant, third party) in S/4 (EC87 / Fiori list [confirm app]); replaces the CRM Disconnection work center search by BP, CA or premise. SCv2 search is per account / Frequency: Daily | Audience: Collections, Field dispatch"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory"
+   },
+   "row_contains": "S/4HANA logic for external business alerts",
+   "col": 1,
+   "text": "S/4HANA logic for external business alerts (G12 v1.2 catalogue A01a–A08, A13–A20) – adds A13 write-off, A15 dunning lock with reason, A16 pending non-pay move-out, A17 meter outs; A02 shows the jurisdiction (incl. Poquoson). Replaces CRM-95-110 / CRM-95-111. Status: Required. Effort 10–14 person-days."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory"
+   },
+   "rows": [
+    [
+     "E",
+     "Contract-account extension fields for bankruptcy details (Z_BANKR_*) and the MiPortal registration flag; role-restricted. Replaces CRM-60-611, -632, -633. Status: Required.",
+     "L",
+     "SC-X03 (owned by another BPD)"
+    ],
+    [
+     "E",
+     "Role-based deep links to S/4 for back-office roles: account maintenance, open-item transfer, return history, change disconnection document [confirm targets]. Replaces CRM-60-612, CRM-80-802, -806. Status: To confirm.",
+     "L",
+     "SC-X02 (owned by another BPD)"
+    ],
+    [
+     "E",
+     "Timeline entry for payment and collection processes (instalment plan, promise to pay, reconnection) – S/4 automatic contact first, D4 event as fallback. Replaces CRM-60-604, CRM-80-804. Status: To confirm.",
+     "L",
+     "D4 (owned by another BPD)"
+    ],
+    [
+     "F",
+     "Instalment-plan letter as FI-CA correspondence type (D3 catalogue or SAP standard [confirm]). Replaces CRM-60-602. Status: To confirm.",
+     "L",
+     "D3 (owned by another BPD)"
+    ],
+    [
+     "E",
+     "Create a reason-03 disconnection document from an SCv2 case – only if option C of the customer-request shut-off decision is chosen. Replaces CRM-80-807. Status: Not needed with option A.",
+     "M",
+     "NEW (IMP-63)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy CRM / ECC objects replaced",
+     "level": 3
+    },
+    {
+     "p": "Legacy developments and custom jobs from the client documents of December 2026 and their future handling."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Function today",
+       "Future handling",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "CRM-95-110 / -111",
+        "23 alerts at BP confirm (write-off, budget billing, dunning lock, pending NPCO / NPMO per jurisdiction)",
+        "Replace – G12 v1.2 A02, A13–A17",
+        "28"
+       ],
+       [
+        "CRM-60-601",
+        "80% screen: cut-offs, meter outs, returns, last return",
+        "Replace – A17; Collections > Returns; others [confirm] (SC-X03 5.2)",
+        "28"
+       ],
+       [
+        "CRM-60-602",
+        "Instalment-plan letter: print locally / no print / back end",
+        "Replace – FI-CA correspondence; print locally retired",
+        "43"
+       ],
+       [
+        "CRM-60-604",
+        "Interaction record on instalment-plan creation, with note",
+        "Replace – automatic contact / D4 [confirm]",
+        "33"
+       ],
+       [
+        "CRM-60-611 / -632 / -633",
+        "Bankruptcy fields, Bankruptcy and Biller Direct tabs, bankruptcy flag",
+        "Replace – Z_BANKR_* (SC-X03); MiPortal flag; A03",
+        "59"
+       ],
+       [
+        "CRM-60-612",
+        "Finance link to ECC: account maintenance, open-item transfer, return history",
+        "Back office in S/4; deep link SC-X02 [confirm]",
+        "45"
+       ],
+       [
+        "CRM-60-613 / -614 / -615 / -616 / -628 / -631",
+        "Extra list fields: open items, advance fee, dunning items, account history, payments",
+        "Retire – review gaps (CDD-06 CA6a)",
+        "51"
+       ],
+       [
+        "CRM-80-802 / -806",
+        "Edit / unlock disconnection document in ECC (EC86)",
+        "Retire – back office in S/4; SC-X02 [confirm]",
+        "66"
+       ],
+       [
+        "CRM-80-804",
+        "Interaction record for reconnection 01 / 03",
+        "Retire – timeline (automatic contact / D4)",
+        "66"
+       ],
+       [
+        "CRM-80-807",
+        "Transaction launcher: create disconnection document",
+        "Retire – order code creates the document",
+        "63"
+       ],
+       [
+        "CRM-80-808",
+        "Reconnection action, pop-up 'without / partial payment'",
+        "Retire – ZCOL reconnection basis; ZRCN",
+        "64"
+       ],
+       [
+        "CRM Disconnection work center search",
+        "Open documents by BP, CA or premise",
+        "Retire – S/4 worklist (Reports); SCv2 per account",
+        "67"
+       ],
+       [
+        "ZBWC",
+        "Batch completes disconnection documents; bulk work-order completion",
+        "Replace – S/4 completion on order / AMI status, EC86, Clevest completion + BPEM WDM1 rework (#98, #105) [confirm]",
+        "66"
+       ],
+       [
+        "ZAMI_STOP_DUNN",
+        "Stops the BR3 (AMI) dunning / remote disconnection run",
+        "Replace – AM-E07 weather protection + emergency-stop flag [confirm]",
+        "58"
+       ],
+       [
+        "ZMOB_DB",
+        "Closes general and meter service orders",
+        "Replace – S/4 / Clevest completion (BPD-06 #393)",
+        "58"
+       ],
+       [
+        "Kubra, InvoiceCloud, Chase Paymentech files",
+        "Payment, return and reconciliation files, manual postings",
+        "Replace – one processor payment lot (OS-P02, MP-D05); re-check G11 effort",
+        "55"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Dismissed: held balance transferred to the active account; discharged: balance written off (7.7) (owner: Collections)",
+   "with": "Dismissed: held balance transferred to the active account if there is one; discharged: balance stays on the bankruptcy account, no collection, until written off (7.7 step 50). Details are kept on the CA (Z_BANKR_*); the case is for intake only (owner: Collections)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts"
+   },
+   "after_row_contains": "Bankruptcy notice",
+   "rows": [
+    [
+     "Bankruptcy conversion",
+     "Filing confirmed by Customer Accounts",
+     "Convert to Bankruptcy: move-out (reason 06) / move-in (variant NNWI-BKR) to a new CA from the filing date (BPD-02 4.7; CDD-06 option A CSR or B back office [confirm]); bankruptcy lock set, A03 shown, Z_BANKR_STATUS 'Filed'. Chapter change [confirm meaning of SOP 'Conversion'] (owner: Customer Accounts)"
+    ],
+    [
+     "Bankruptcy trustee payment",
+     "Payment from the trustee",
+     "Posted to the held pre-petition items, not to new charges [confirm per SOP 'Bankruptcy Payment'] (owner: Payments)"
+    ],
+    [
+     "Bankruptcy dismissed",
+     "Dismissal notice",
+     "Status 'Dismissed'; bankruptcy lock removed (A03 ends); held balance moved to the active account; collections resume (owner: Customer Accounts)"
+    ],
+    [
+     "Bankruptcy discharged",
+     "Discharge order",
+     "Status 'Discharged'; balance stays on the account, no collection, until written off (7.7 step 50); then A13 (owner: Customer Accounts / Finance)"
+    ],
+    [
+     "Bankruptcy closed",
+     "Case closed",
+     "Status 'Closed' [confirm code; SC-X03 lists Filed / Dismissed / Discharged]; lock removed; move back to a single CA and timeline event [confirm, BPD-02] (owner: Customer Accounts)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts"
+   },
+   "rows": [
+    [
+     "Disconnection document not completed",
+     "Order done in Clevest / AMI but document still open (today ZBWC)",
+     "BPEM case (WDM1 [confirm]); Collections completes the document in S/4 (owner: Collections)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "CONFIRM items are resolved in the workshop.",
+   "with": "CONFIRM items are resolved in the workshop. Version 0.7 adds, at the end of the table, the client SOPs of the Business Processes Management Master List and the CRM training decks (December 2026)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Existing NNWW SOPs Impacted"
+   },
+   "rows": [
+    [
+     "Master List IS-U (FICA): KUBRA Procedures; Kubra Manual Payment Postings; Kubra return-lot clarification; Kubra daily and monthly reconciliation; Kubra manual steps / failed transactions",
+     "7.1 / 7.7; S4 – back office",
+     "Replaced by the one processor payment lot (OS-P02); clarification in S/4; processor reconciliation report [confirm MP-D05]"
+    ],
+    [
+     "Master List IS-U (FICA): InvoiceCloud and Chase Paymentech Procedures; Chase reconciliation; InvoiceCloud Customer Link",
+     "7.2 / 7.7; S4 – back office",
+     "As above; InvoiceCloud preferred (MP-D05) [confirm]"
+    ],
+    [
+     "Master List IS-U (FICA): Late payment and interest fees collected",
+     "7.6; S4 – back office",
+     "Late-payment charge rules (question 05.20); SOP to be obtained"
+    ],
+    [
+     "Master List IS-U (FICA): Setting up agreement charges on SAP account; Acknowledge receipt of payment of water ext agreement using DocuSign; How to misc bill in SAP",
+     "CONFIRM",
+     "CSR manual posting or Finance in S/4 (question 05.38)"
+    ],
+    [
+     "Master List IS-U (FICA): Process to run Mass write off (FP04M); Process to exclude accounts from Mass Write off jobs",
+     "7.7; S4 – back office",
+     "Mass write-off and exclusion in S/4 FI-CA; SCv2 shows A13"
+    ],
+    [
+     "Master List IS-U (Billing): Customer Billing Bankruptcy New Case / Conversion / Payment / Dismissed Discharged Closed",
+     "Exceptions – bankruptcy; SCv2+S4",
+     "ZCOL intake case; S/4 lifecycle steps (Exception Management); SOPs to be obtained (05.34)"
+    ],
+    [
+     "Master List IS-U (Billing): Customer Billing Stop BR3 Dunning Job – ZAMI_STOP_DUNN",
+     "7.6 step 40; S4",
+     "AM-E07 emergency-stop flag [confirm] (05.42)"
+    ],
+    [
+     "Master List IS-U (Billing): Customer Billing Create Dunning Order",
+     "7.6 steps 50, 55; S4",
+     "Dunning disconnection document or reason-03 order code"
+    ],
+    [
+     "Master List IS-U (Billing): Close General & Meter Service Orders – ZMOB_DB",
+     "7.6 step 80; S4",
+     "S/4 / Clevest completion (BPD-06)"
+    ],
+    [
+     "Disconnections and Reconnections (CRM training); 30 NPCO & NPMO SOP; NPCO NPMO Reconnection Process",
+     "7.6; SCv2+S4",
+     "Rewrite: reason 03 by order code, reconnection basis on ZCOL, S/4 completion"
+    ],
+    [
+     "Master List MM-SO-Proc-QM: SOP - Landscaping & Property Protection - Leave Tag",
+     "7.6 step 20; CONFIRM",
+     "Order code ZTAG [confirm still used] (05.44)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions"
+   },
+   "rows": [
+    [
+     "To confirm",
+     "Customer-request shut-off (reason 03) (IMP-63): A (recommended) SCv2 ZTO order with code ZDST, ZDSF or ZSTO creates the reason-03 disconnection document in S/4; B back office creates it in S/4 (EC85) through a deep link; C new development from the SCv2 case. CRM-80-807 retired."
+    ],
+    [
+     "To confirm",
+     "Account maintenance, open-item transfer and return history (IMP-45): back office in S/4; CSR sees returns in Collections > Returns and requests transfers by case; deep links (SC-X02) only for Z_COLLECTIONS / Z_BILLING [confirm]."
+    ],
+    [
+     "To confirm",
+     "Vacant premises (IMP-65): today S/4 shuts off vacant premises automatically after move-out (vacant variant, completed by ZBWC). BPD-02 proposes leaving water on. One rule for BPD-02, BPD-05 and AMI-BPD-03 (question 05.41)."
+    ],
+    [
+     "Decision",
+     "Bankruptcy details are read from the CA extension fields Z_BANKR_* (SC-X03); the ZCOL 'Bankruptcy notice' case is for intake only (IMP-59)."
+    ],
+    [
+     "To confirm",
+     "Interaction logging (IMP-33): S/4 automatic customer contact per process, replicated to the timeline; D4 events only as fallback, within the custom timeline event limit."
+    ],
+    [
+     "To confirm",
+     "Payment processors (IMP-55): today Kubra, InvoiceCloud and Chase Paymentech. MP-D05 selects one; the other files are retired at cutover; G11 effort re-checked after MP-D05."
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Process Impacts",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Data Migration and Training",
+     "level": 2
+    },
+    {
+     "h": "Data migration",
+     "level": 3
+    },
+    {
+     "b": "Open disconnection documents migrate with reason (01, 03, vacant, third party) and status (20, 21, 22); the same codes feed the AMI remote-eligible list (AMI-BPD-03) [confirm] (IMP-64)."
+    },
+    {
+     "b": "Bankruptcy fields move from the legacy CA Z-fields to Z_BANKR_* on the S/4 contract account; active bankruptcy locks are kept (IMP-59)."
+    },
+    {
+     "b": "Legacy instalment-plan letters are not migrated (IMP-43)."
+    },
+    {
+     "h": "Training",
+     "level": 3
+    },
+    {
+     "b": "CSRs: no ECC transaction launcher; customer-request shut-off by order code; reconnection basis on the ZCOL case; reason-03 reconnection by ZMTS (IMP-63, IMP-64)."
+    },
+    {
+     "b": "CSRs: alerts A02 with jurisdiction, A13 write-off, A15 dunning lock, A16 pending move-out; how to explain a written-off account (IMP-28)."
+    },
+    {
+     "b": "Collections and back office: S/4 disconnection document worklist; ZBWC and ZAMI_STOP_DUNN retired (IMP-58, IMP-66, IMP-67)."
+    },
+    {
+     "b": "'Print locally' for instalment-plan letters is retired (OCM, IMP-43)."
+    },
+    {
+     "b": "Payments: one processor; Kubra and Chase SOPs retired after cutover [confirm] (IMP-55)."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "today's SEW volumes are the baseline.",
+   "with": "today's SEW volumes are the baseline. Today's processors are Kubra, InvoiceCloud and Chase Paymentech (Master List IS-U FICA): please give volumes per processor and channel."
+  },
+  {
+   "op": "replace",
+   "find": "HRSD, JCSA and York County requests: volumes, service levels, what agents do.",
+   "with": "HRSD, JCSA, York County and City of Poquoson requests: volumes per jurisdiction for cut-off (NPCO) and remove meter (NPMO), service levels, what agents do."
+  },
+  {
+   "op": "replace",
+   "find": "Alerts: A01 critical need, A02 disconnection pending, A03 bankruptcy, A04 arrangement, A05 cash only (Configuration Guide CG-04",
+   "with": "Alerts: A01a / A01b, A02 disconnection pending with jurisdiction, A03 bankruptcy, A04 arrangement, A05 cash only, A13 write-off, A15 dunning lock, A16 pending non-pay move-out, A17 meter outs (G12 v1.2) (Configuration Guide CG-04"
+  },
+  {
+   "op": "replace",
+   "find": "Which late-payment charge applies (percentage or flat fee, grace period, government exemption)?",
+   "with": "Which late-payment charge applies (percentage or flat fee, grace period, government exemption)? Please send the existing SOP 'Late payment and interest fees collected' (Master List IS-U FICA); it is read before the workshop."
+  },
+  {
+   "op": "replace",
+   "find": "for HRSD, JCSA and York County cut-off / reconnect requests; who pays the field charge?",
+   "with": "for HRSD, JCSA, York County and City of Poquoson cut-off, remove-meter and reconnect requests; who pays the field charge?"
+  },
+  {
+   "op": "replace",
+   "find": "and what terminals does the counter use (OS-P07)?",
+   "with": "and what terminals does the counter use (OS-P07)? Are Kubra and Chase Paymentech retired at cutover (IMP-55)?"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "rows": [
+    [
+     "05.34",
+     "Bankruptcy lifecycle (IMP-25): please send the four SOPs (Bankruptcy New Case, Conversion, Payment, Dismissed Discharged Closed). What does 'Conversion' cover (Convert to Bankruptcy, chapter change)? How are trustee payments posted? When is the lock removed and when is a discharged balance written off?"
+    ],
+    [
+     "05.35",
+     "Bankruptcy fields (IMP-59): status values (Filed / Dismissed / Discharged / Closed), chapter values, meaning of 'Responsible Party'; which roles see case number, chapter, reference and memo?"
+    ],
+    [
+     "05.36",
+     "Which legacy list fields (open items, advance fee, dunning items, account history, payments; CRM-60-613 to -631) do Collections and CSRs still need (IMP-51)?"
+    ],
+    [
+     "05.37",
+     "Instalment-plan letter (IMP-43): correspondence type, Datamatx print, e-mail if paperless. Does anyone still need 'print locally'?"
+    ],
+    [
+     "05.38",
+     "Who handles water-extension agreement charges (incl. DocuSign receipt) and miscellaneous billing: CSR manual posting or Finance in S/4? Please send the three SOPs. Links BPD-10 and BPD-01 question 01.37 (IMP-60)."
+    ],
+    [
+     "05.39",
+     "Customer-request shut-off (IMP-63): confirm option A (order code ZDST / ZDSF / ZSTO creates the reason-03 document) or B / C."
+    ],
+    [
+     "05.40",
+     "Disconnection codes (IMP-64): reason codes for vacant and third-party (per jurisdiction), meaning of status 21, reconnection basis values; same codes for migration and the AMI remote-eligible list?"
+    ],
+    [
+     "05.41",
+     "Vacant premises (IMP-65): is water still shut off automatically after move-out? After how many days? Exceptions (owner allocation, fire lines)? Is the BPD-02 change (leave water on) intended?"
+    ],
+    [
+     "05.42",
+     "What is BR3 and the ZAMI_STOP_DUNN job; who runs it and when? Is the AM-E07 emergency-stop flag an adequate replacement (IMP-58)?"
+    ],
+    [
+     "05.43",
+     "Confirm NPCO = non-pay cut-off and NPMO = non-pay meter out; HRSD cut-off code and NNWW's own remove-meter code (IMP-62)."
+    ],
+    [
+     "05.44",
+     "Order codes ZTAG (Leave Tag), ZDCC (Deliver Customer Correspondence) and ZHDB (Hand Deliver Bill): still used for door hangers and delivered notices (IMP-72)?"
+    ],
+    [
+     "05.45",
+     "Cross-account worklist of open disconnection documents: which S/4 report or Fiori app will Collections use (by status / reason) (IMP-67)?"
+    ],
+    [
+     "05.46",
+     "Which payment and collection processes must log a contact automatically (instalment plan, promise to pay, reconnection, reversal), and with which class / action (IMP-33)?"
+    ],
+    [
+     "05.47",
+     "Account maintenance, open-item transfer and return history: back office only, or CSR deep links (SC-X02) (IMP-45)?"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Third-party cut-off and reconnect requests (HRSD, JCSA, York County)",
+   "with": "Third-party cut-off and reconnect requests (HRSD, JCSA, York County, Poquoson)"
+  }
+ ]
+}

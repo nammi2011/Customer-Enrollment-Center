@@ -1,0 +1,683 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 01 Customer and Account Master Data v0.9.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 01 Customer and Account Master Data v0.10.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.9",
+   "with": "Version 0.10"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 01 Customer and Account Master Data v0.10"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Document Control"
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.11"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control"
+   },
+   "after_row_contains": "Configuration Guide references point",
+   "rows": [
+    [
+     "0.10",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-02, IMP-03, IMP-04, IMP-06, IMP-07, IMP-08, IMP-09, IMP-11, IMP-13, IMP-14, IMP-16, IMP-17, IMP-27, IMP-45, IMP-46, IMP-59)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.10 applies the findings below from the client CRM 7.0 training decks, process documents and process list received 23-30 December 2026. Codes and IDs are the same as in CDD-02 v0.3, CDD-06 v0.2 and SC-X03 v0.2. Values still open are marked [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "3.6 steps 10 / 30: premise search confirms the current customer; former occupants in the premise occupant list; no custom search; CRM-20-201 in legacy list",
+        "IMP-02",
+        "Business Partner Identification Search.pptx, slides 24, 31"
+       ],
+       [
+        "2",
+        "Full SSN storage made an open decision (D-02-01, question 01.40); legal text 'no full SSN stored' corrected; SSN duplicate match tied to the decision",
+        "IMP-03",
+        "Business Partner Identification Search.pptx, slides 18, 21, 23; Business Partner Search- Create and Update.pptx, slide 17"
+       ],
+       [
+        "3",
+        "Relationship types roommate NWR007, spouse BUR004, employer BUR010, managing agent NWR002, other NWR008, co-applicant NWR009; question 01.23 partly answered",
+        "IMP-04",
+        "Business Partner Search- Create and Update.pptx, slides 31-34"
+       ],
+       [
+        "4",
+        "3.1 step 60, 3.2 step 20 and business rule: mailing address rules (ZIP US only, PO Box or street, non-US such as Canada allowed, tax jurisdiction defaulted); CRM-20-106/107/108 in legacy list; question 01.42",
+        "IMP-06",
+        "Business Partner Search- Create and Update.pptx, slides 17, 23, 38-40"
+       ],
+       [
+        "5",
+        "3.1 step 60 field list: middle name, employer, organisation point of contact, account password Z_ACCT_PASSWORD; CRM-20-103 / 205 in legacy list",
+        "IMP-07",
+        "Business Partner Search- Create and Update.pptx, slides 17, 36; Business Partner Identification Search.pptx, slide 34"
+       ],
+       [
+        "6",
+        "3.1 step 60: mailing address defaults to the premise address; CRM-20-102 in legacy list",
+        "IMP-08",
+        "Business Partner Search- Create and Update.pptx, slides 15, 35"
+       ],
+       [
+        "7",
+        "3.6 step 80, design decision and question 01.41: CSR change rights for premise and technical master data; CRM-40-400 and process 'Display Premise Note & Edit Premise' added",
+        "IMP-09",
+        "Technical Master Data.pptx, slides 19-21, 28, 32-33, 39, 49; Business Processes Management Master List.xlsx"
+       ],
+       [
+        "8",
+        "CRM-40-411 (rate-category sync to CRM) retired",
+        "IMP-11",
+        "Technical Master Data.pptx, slide 70"
+       ],
+       [
+        "9",
+        "Question 01.22 stays open; facilitator note: get the verification question list and password rules from Customer Service",
+        "IMP-13",
+        "NNWW - Security Questions.pptx, slides 1-6"
+       ],
+       [
+        "10",
+        "Assumption: S/4 dialog users for CSR mashups count toward the S/4 FUE licence (CDD-01, question CC.1)",
+        "IMP-14",
+        "NNWW - Security Questions.pptx, slides 3-6"
+       ],
+       [
+        "11",
+        "3.1 step 120 and new training section: CSRs no longer check BP replication",
+        "IMP-16",
+        "Business Partner Search- Create and Update.pptx, slides 7, 20, 27"
+       ],
+       [
+        "12",
+        "SOP table: 'Match Process' / 'New Match Pop Up Process' mapped to BPD-02 (not the BP duplicate check)",
+        "IMP-17",
+        "Match process.doc; 21 The new Match pop up process.doc; Business Processes Management Master List.xlsx"
+       ],
+       [
+        "13",
+        "3.3 step 20: CA categories reconciled to 01 utility, collective, 04 miscellaneous, 02 owner; defaults per category; CRM-60-627 in legacy list",
+        "IMP-27",
+        "Contract Account Finance.pptx, slides 12, 67; User Manual - Create New Service (Individual).docx, steps 4-5"
+       ],
+       [
+        "14",
+        "3.6 step 45: GIS meter location map quick link; CRM-95-104 / 106 in legacy list; question 01.44",
+        "IMP-45",
+        "CRM Overview.pptx, slides 48, 55, 57; Business Processes Management Master List.xlsx ('Meter Location Map')"
+       ],
+       [
+        "15",
+        "3.3 step 10 and key decision: CSRs create stand-alone collective / miscellaneous CAs today (M08 required) or move to Billing; question 01.43",
+        "IMP-46",
+        "Contract Account Finance.pptx, slide 12"
+       ],
+       [
+        "16",
+        "CA bankruptcy fields Z_BANKR_* and MiPortal flag Z_MIPORTAL_REG (SC-X03); CRM-60-611/632/633 in legacy list; questions 01.3 / 01.31 partly answered",
+        "IMP-59",
+        "Contract Account Finance.pptx, slides 56, 70, 71"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "identification rules; duplicate policy",
+   "with": "identification rules and full SSN storage (D-02-01, question 01.40); duplicate policy; CSR change rights for premise and technical master data (question 01.41)"
+  },
+  {
+   "op": "replace",
+   "find": "Stand-alone CA creation (CAA1 mashup vs move-only)",
+   "with": "Stand-alone CA creation: CSRs keep creating collective and miscellaneous CAs (CAA1 mashup M08 becomes required) or Billing creates them (question 01.43)"
+  },
+  {
+   "op": "replace",
+   "find": "Premise workspace: service status per division, customers, owner, device and AMI quick view. Fit to standard: Fit – standard.",
+   "with": "Premise workspace: service status per division, customers, owner, device and AMI quick view. Fit to standard: Fit – standard. CSR change rights for premise and technical master data are open (question 01.41; today CRM-40-400)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-04 and CG-03)"
+   },
+   "row_contains": "Party roles",
+   "col": 1,
+   "text": "Property manager / landlord (Z01) and authorised party (Z02) as relationship and party role; no automatic e-mails to Z02 (5.0.0O, 5.0.0OA). BP relationship types as in CDD-02 v0.3: BUR001 contact person (also organisation point of contact), NWR001 authorised person, NWR002 property manager (CRM 'Managing agent'), NWR007 roommate, BUR004 spouse, BUR010 employer, NWR008 other related party, NWR009 co-applicant [confirm codes]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-04 and CG-03)"
+   },
+   "after_row_contains": "Party roles",
+   "rows": [
+    [
+     "CA categories",
+     "01 utility (residential; commercial by billing class) [confirm]; collective [confirm]; 04 miscellaneous (terms 21 days); 02 owner (owner allocation). Defaults per category from S/4 CA category settings; BRFplus in D1 where premise-dependent (CDD-06 v0.2)"
+    ],
+    [
+     "Extension fields",
+     "Account: Z_ACCT_PASSWORD (masked). Contract account: Z_BANKR_STATUS, Z_BANKR_FILE_DATE, Z_BANKR_CASE_NO, Z_BANKR_CHAPTER, Z_BANKR_REF, Z_BANKR_RESP_PARTY [confirm meaning], Z_BANKR_MEMO; Z_MIPORTAL_REG (SC-X03 v0.2)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Relationship and document types (proposed)"
+   },
+   "row_contains": "Z-REL",
+   "col": 1,
+   "text": "Landlord–Tenant, Property Manager of (NWR002, also CRM 'Managing agent'), Authorised Party for (NWR001), Critical-Need Contact for, Roommate (NWR007), Spouse (BUR004), Employer (BUR010), Other related party (NWR008), Co-applicant (NWR009) [confirm codes, CDD-02 D-02-03]"
+  },
+  {
+   "op": "replace",
+   "find": "fallback two of phone, e-mail, last payment, account password.",
+   "with": "fallback two of phone, e-mail, last payment, account password (masked field Z_ACCT_PASSWORD; replaces the CRM 7.0 BP 'Password' field). The verification question list is still to come from Customer Service (question 01.22)."
+  },
+  {
+   "op": "replace",
+   "find": "Enter name data, mailing address, phone(s), email and preferred language; capture identification (SSN/ITIN, driver licence, federal EIN for organisations).",
+   "with": "Enter name data (first, middle, last name; organisation name), mailing address, phone(s), email and preferred language; capture identification (SSN/ITIN, driver licence, federal EIN for organisations), employer (relationship BUR010), point of contact for organisations (contact person BUR001) and the account password (Z_ACCT_PASSWORD). When the BP is created from a premise or in the move-in wizard, the mailing address defaults to the premise address [to test add-on wizard]; otherwise the CSR copies it by hand."
+  },
+  {
+   "op": "replace",
+   "find": "SSN is masked to last four digits for all but privileged roles.",
+   "with": "SSN is masked to last four digits for all but privileged roles; whether the full SSN is stored is decision D-02-01 (question 01.40). Mailing address: street, city, state and country required; ZIP required for US only; PO Box or house number + street; non-US (for example Canada) allowed; tax jurisdiction defaulted (process 3.2)."
+  },
+  {
+   "op": "replace",
+   "find": "Match on name + phone, name + email, SSN/EIN, and mailing address.",
+   "with": "Match on name + phone, name + email, SSN/EIN (SSN only if the full SSN is stored, D-02-01), and mailing address."
+  },
+  {
+   "op": "replace",
+   "find": "landlord / property manager, third-party notification contact, contact person for organisations)",
+   "with": "landlord / property manager, third-party notification contact, contact person for organisations; roommate, spouse, employer, other related party; codes in Configuration Decisions)"
+  },
+  {
+   "op": "replace",
+   "find": "Target: all replication errors resolved the same business day.",
+   "with": "Target: all replication errors resolved the same business day by the integration admin. CSRs no longer check in the back end that a BP change replicated (today they check in ECC)."
+  },
+  {
+   "op": "replace",
+   "find": "Premise search by street, house number, unit and ZIP.",
+   "with": "Premise search by street, house number, unit and ZIP. The search confirms the current customer; former occupants are not listed in the result (today CRM suppresses auto-confirm, CRM-20-201) [to test; BPD-09 question 09.59]."
+  },
+  {
+   "op": "replace",
+   "find": "Owner allocation (landlord agreement) displayed if maintained.",
+   "with": "Owner allocation (landlord agreement) displayed if maintained. This occupant list is how CSRs find former customers at the premise; no custom premise search is built."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "3.6 Premise, services and device view",
+     "Process Flow Steps"
+    ]
+   },
+   "after_row_contains": "Review the meter: serial number",
+   "rows": [
+    [
+     "45",
+     "If needed, CSR opens the meter location on the GIS map from the premise (quick link with premise / connection object ID). [SCv2; replaces the CRM 'Map GIS Location' link (MapIT); URL to confirm, question 01.44]",
+     "GIS map quick link (SC-X02)",
+     "CSR"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Back office corrects the data in S/4HANA (premise, connection object, device, device location) and the change is reflected in SCv2.",
+   "with": "Back office corrects the data in S/4HANA (premise, connection object, device, device location) and the change is reflected in SCv2. Today CSRs edit premise type and floor / room, the connection object address and tax jurisdiction, the installation (rate category, billing class, facts, MRU), the tap and the device location in CRM (CRM-40-400). Open decision 01.41: (a) CSRs read-only and raise this correction case, or (b) senior CSRs change through role-restricted S/4 mashups (ES61, ES56, ES31, IE02, ES66; SC-X02) [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "Stand-alone CA create uses the CAA1 GUI mashup.",
+   "with": "Stand-alone CA create uses the CAA1 GUI mashup (SC-X02 M08). Today CSRs create all three business agreement types (utility, collective, miscellaneous). If CSRs keep this, M08 becomes required; otherwise Billing creates collective and miscellaneous CAs (question 01.43)."
+  },
+  {
+   "op": "replace",
+   "find": "Select the CA category that sets defaults (residential, commercial, municipal / government, landlord / owner, miscellaneous).",
+   "with": "Select the CA category that sets defaults: 01 utility (residential; commercial by billing class) [confirm], collective [confirm], 04 miscellaneous, 02 owner (created by owner allocation)."
+  },
+  {
+   "op": "replace",
+   "find": "Defaults payment terms, dunning procedure, account determination ID and tolerance group.",
+   "with": "About 17 fields are defaulted per category from S/4 CA category settings (for example tolerance group, clearing category, business area, account determination ID, BB procedure, bill form, language, account class, grouping, dunning procedure, region, payment terms); BRFplus in D1 where premise-dependent. Misc CA (04): terms 21 days, account determination 'Other Billings', class Commercial. The 21 days differ from the case due date 'fee sheet + 14' [confirm] (CDD-06 v0.2). Replaces CRM-60-627."
+  },
+  {
+   "op": "replace",
+   "find": "full values only for a privileged role, and every full display is logged.",
+   "with": "full values only for a privileged role, and every full display is logged. Whether the full SSN is stored (needed for SSN search and the SSN duplicate check) is decision D-02-01 (question 01.40)."
+  },
+  {
+   "op": "replace",
+   "find": "Migrated addresses are not checked by DQM [rule to agree].",
+   "with": "Migrated addresses are not checked by DQM [rule to agree]. Mailing address fields: street, city, state and country required; ZIP required for US only; PO Box or house number + street; non-US mailing addresses (for example Canada) allowed, never for a premise; tax jurisdiction defaulted by S/4 [confirm] (CDD-02 v0.3)."
+  },
+  {
+   "op": "replace",
+   "find": "Address history is kept for audit and returned-mail research.",
+   "with": "Address history is kept for audit and returned-mail research. Field rules: street, city, state and country required; ZIP required for US only; PO Box or house number + street; non-US mailing addresses (for example Canada) allowed; tax jurisdiction defaulted by S/4 [confirm] (CDD-02 v0.3, question 01.42)."
+  },
+  {
+   "op": "replace",
+   "find": "Service address is maintained only on the connection object / premise in S/4HANA, never on the BP.",
+   "with": "Service address is maintained only on the connection object / premise in S/4HANA, never on the BP. Who may change premise and technical master data from the contact center is open (question 01.41)."
+  },
+  {
+   "op": "replace",
+   "find": "City records and privacy policy: no full SSN stored; identification masked",
+   "with": "City records and privacy policy: identification masked; whether the full SSN may be stored is decision D-02-01 (question 01.40) – CRM 7.0 stores and searches the full SSN today"
+  },
+  {
+   "op": "replace",
+   "find": "SCv2 duplicate check on name, phone, email, SSN/EIN and address",
+   "with": "SCv2 duplicate check on name, phone, email, SSN/EIN (SSN only if the full SSN is stored, D-02-01) and address"
+  },
+  {
+   "op": "replace",
+   "find": "Z_CSR, Z_SUPERVISOR,",
+   "with": "Z_CSR, Z_CSR_SENIOR (only with decision 01.41 option b), Z_SUPERVISOR,"
+  },
+  {
+   "op": "replace",
+   "find": "Z_CROSS_CONNECTION, Z_NEW_SERVICE",
+   "with": "Z_CROSS_CONNECTION, Z_NEW_SERVICE. CSRs get an S/4 dialog user only where an S/4 mashup needs one; each such user counts toward the S/4 FUE licence (CDD-01, question CC.1)"
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Decision D-02-01 (question 01.40): option A stores the full SSN in IBS001, masked to last four, full view only for a privileged role with read-access logging; SSN and driver licence (IBS001 / IBS002) searchable and the SSN duplicate check kept. Option B stores the last four only: no SSN search, no SSN duplicate match. Proposal: option A [confirm].",
+     "bold_lead": "SSN storage (v0.10):"
+    },
+    {
+     "p": "Z_BANKR_STATUS, Z_BANKR_FILE_DATE, Z_BANKR_CASE_NO, Z_BANKR_CHAPTER, Z_BANKR_REF, Z_BANKR_RESP_PARTY [confirm meaning] and Z_BANKR_MEMO replace the CRM business agreement Bankruptcy tab (CRM-60-611 / 632 / 633). They are read-only and role-restricted in SCv2 and set in S/4 by Customer Accounts (BPD-05). The bankruptcy alert A03 (G12) comes from the FI-CA bankruptcy lock. SMS, e-mail and paper bill use the standard invoice delivery and consent fields. Z_MIPORTAL_REG replaces the Biller Direct tab [confirm source: S/4 or MiPortal].",
+     "bold_lead": "Contract account extension fields (SC-X03 v0.2):"
+    },
+    {
+     "p": "CRM uses Utility, Collective and Miscellaneous business agreements and an owner CA; a custom program and CA templates fill about 17 fields. Target: CA categories 01 utility, collective [confirm code], 04 miscellaneous and 02 owner with S/4 category defaults (CDD-06 v0.2).",
+     "bold_lead": "CA categories:"
+    },
+    {
+     "p": "SC-C02 maps the CRM relationship types roommate, spouse, employer, managing agent and others to NWR007, BUR004, BUR010, NWR002 and NWR008; the CRM BP password and the CA bankruptcy Z-fields load into Z_ACCT_PASSWORD and Z_BANKR_* [confirm].",
+     "bold_lead": "Migration (v0.10):"
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory"
+   },
+   "rows": [
+    [
+     "E",
+     "NNWW extension fields (SC-X03 v0.2) used in this BPD: account password Z_ACCT_PASSWORD (masked; replaces CRM-20-103 'Password'); CA bankruptcy fields Z_BANKR_* (read-only, role-restricted; replace CRM-60-611 / 632 / 633); Z_MIPORTAL_REG replaces the Biller Direct tab. Status: Changed.",
+     "M",
+     "SC-X03 (referenced)"
+    ],
+    [
+     "E",
+     "CA default values per CA category (01 utility, collective, 04 miscellaneous, 02 owner) from S/4 CA category settings; BRFplus in D1 where premise-dependent; replaces the CRM program that fills about 17 CA fields at move-in (CRM-60-627). Status: Changed.",
+     "M [confirm]",
+     "D1 / CDD-06 (referenced)"
+    ],
+    [
+     "I",
+     "Role-based S/4 links from SCv2: GIS meter location map quick link (MapIT URL with premise / connection object ID); CAA1 (M08) required if CSRs keep stand-alone CA creation (01.43); TMD change mashups ES61, ES56, ES31, IE02, ES66 only if decision 01.41 option b. Status: New / pending decisions.",
+     "L–M [confirm]",
+     "SC-X02 (referenced)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy CRM objects replaced (client RICEFW list)",
+     "level": 3
+    },
+    {
+     "p": "CRM 7.0 developments from the client training decks that touch this BPD, and what happens to each in SCv2."
+    },
+    {
+     "table": {
+      "header": [
+       "CRM ID",
+       "Legacy function",
+       "SCv2 disposition",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "CRM-20-102",
+        "New BP address filled from the premise address",
+        "Replace – premise address default in the add-on BP create / move-in wizard [to test]; else manual copy; no build",
+        "IMP-08"
+       ],
+       [
+        "CRM-20-103",
+        "Extra BP fields: middle initial, driver licence, employer, contact, password; organisation POC, federal ID",
+        "Replace – standard fields, BUR010 / BUR001 relationships, Z_ACCT_PASSWORD (SC-X03)",
+        "IMP-07"
+       ],
+       [
+        "CRM-20-106",
+        "PO Box or house number + street",
+        "Replace – address field checks (CDD-02)",
+        "IMP-06"
+       ],
+       [
+        "CRM-20-107",
+        "Defaulted tax jurisdiction and other address rules",
+        "Replace – S/4 jurisdiction determination [confirm]",
+        "IMP-06"
+       ],
+       [
+        "CRM-20-108",
+        "ZIP required for US only",
+        "Replace – country-specific address check (CDD-02)",
+        "IMP-06"
+       ],
+       [
+        "CRM-20-201",
+        "Premise search shows all current and former BPs; no auto-confirm",
+        "Replace – standard premise search plus occupant list (3.6 step 30); no custom search [to test]",
+        "IMP-02"
+       ],
+       [
+        "CRM-20-205",
+        "Middle name in BP search",
+        "Replace – standard search field (CDD-02)",
+        "IMP-07"
+       ],
+       [
+        "CRM-40-400",
+        "CSR edit of premise, connection object, installation, tap, device location",
+        "Open – decision 01.41 (read-only + case, or S/4 mashups for senior CSRs)",
+        "IMP-09"
+       ],
+       [
+        "CRM-40-411",
+        "Sync of installation rate-category changes (WICM or manual) back to CRM",
+        "Retire – SCv2 reads installation data at runtime from S/4",
+        "IMP-11"
+       ],
+       [
+        "CRM-60-611",
+        "CA Z-fields: responsible party, bill, credit memo, SMS / e-mail / paper bill, bankruptcy file date, case number, chapter, status, ref, memo text",
+        "Replace – Z_BANKR_* fields incl. Z_BANKR_RESP_PARTY and Z_BANKR_MEMO (SC-X03); SMS / e-mail / paper = standard fields; 'Bill' and 'Credit Memo' [confirm]",
+        "IMP-59"
+       ],
+       [
+        "CRM-60-632",
+        "Biller Direct tab and Bankruptcy tab on the business agreement",
+        "Replace – Z_MIPORTAL_REG and CA bankruptcy section (SC-X03)",
+        "IMP-59"
+       ],
+       [
+        "CRM-60-633",
+        "Bankruptcy flag at the business agreement node in identification",
+        "Replace – bankruptcy alert A03 (G12, from the FI-CA bankruptcy lock); Z_BANKR_STATUS shown on the CA header",
+        "IMP-59"
+       ],
+       [
+        "CRM-60-627",
+        "Program fills about 17 CA fields at move-in",
+        "Replace – S/4 CA category defaults; BRFplus in D1 (CDD-06)",
+        "IMP-27"
+       ],
+       [
+        "CRM-95-104, CRM-95-106",
+        "TMD dashboard (incl. 'Map GIS Location'); Overview and Premise Overview in one work center",
+        "Replace – SCv2 premise workspace (3.6) and SC-X02 quick links",
+        "IMP-45"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "CONFIRM items are resolved in the workshop.",
+   "with": "CONFIRM items are resolved in the workshop. Two processes from the client process list (December 2026) are added at the end of the table."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Existing NNWW SOPs Impacted"
+   },
+   "rows": [
+    [
+     "Display Premise Note & Edit Premise (client process list)",
+     "3.6 Premise, services and device view; SCv2 – Rewrite as SCv2 work instruction in the BPD",
+     "Premise shown in the premise workspace; owner / lease facts as notes on a ZACC / ZMOV case; premise edits per decision 01.41"
+    ],
+    [
+     "Match Process / New Match Pop Up Process (client process list)",
+     "Not BPD-01 – move-in with a pending move-out (BPD-02 4.1); not the BP duplicate check",
+     "Covered in BPD-02 and SC-E02: move-in on move-out + 1 day is allowed and flagged as Match"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions"
+   },
+   "after_row_contains": "Stand-alone CA creation",
+   "rows": [
+    [
+     "To confirm",
+     "CSR change rights for premise and technical master data (question 01.41, CDD-02 D-02-05): (a) read-only, CSR raises a correction case to the TMD team (OCM item: CSRs lose rights they have today, CRM-40-400); (b) senior CSRs change through role-restricted S/4 mashups (ES61, ES56, ES31, IE02, ES66) added to SC-X02 for Z_CSR_SENIOR"
+    ],
+    [
+     "To confirm",
+     "Full SSN storage (decision D-02-01, question 01.40): option A full SSN masked, SSN / driver licence search and SSN duplicate check kept; option B last four only. Proposal: option A"
+    ],
+    [
+     "Decision",
+     "CSRs do not check BP replication in S/4; the integration admin clears replication errors the same business day (EP-01 NFR)"
+    ],
+    [
+     "Assumption",
+     "SCv2 agents get S/4 dialog users only where a mashup needs one, display-only roles where possible; leavers are end-dated, not only locked, because locked users with roles still count toward the S/4 FUE licence (CDD-01, question CC.1)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Process Impacts",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Training and Change Impacts",
+     "level": 2
+    },
+    {
+     "p": "Changes for CSRs found in the client documents (v0.10). They go into the training plan and the OCM plan."
+    },
+    {
+     "table": {
+      "header": [
+       "Topic",
+       "Change for CSRs",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "BP replication check",
+        "CSRs no longer check in ECC / S/4 that a BP change replicated; the integration admin clears errors the same business day",
+        "IMP-16"
+       ],
+       [
+        "Premise and TMD edits",
+        "With 01.41 option (a), CSRs no longer edit premise, connection object, installation, tap or device location; they raise a correction case (OCM item)",
+        "IMP-09"
+       ],
+       [
+        "Former occupants",
+        "Seen in the premise workspace occupant list, not in the premise search result",
+        "IMP-02"
+       ],
+       [
+        "New BP fields",
+        "Middle name searchable; employer and organisation point of contact are relationships; account password is a masked field",
+        "IMP-07"
+       ],
+       [
+        "Address entry",
+        "Premise address defaulted; PO Box or street; ZIP for US only; Canadian addresses allowed",
+        "IMP-06, IMP-08"
+       ],
+       [
+        "Stand-alone CA",
+        "By CSR through CAA1 (M08) or by Billing, per question 01.43",
+        "IMP-46"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "row_contains": "01.3",
+   "col": 1,
+   "text": "Which customer attributes do agents use daily (language, critical-need, bankruptcy, VIP)? Please list current Z-fields on BP / contract account. Partly answered (Contract Account Finance.pptx, slide 56; Business Partner Search- Create and Update.pptx, slide 36): CA Z-fields responsible party, bill, credit memo, SMS / e-mail / paper bill, bankruptcy file date, case number, chapter, status, ref, memo text; BP password. Still open: any other Z-fields."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "row_contains": "01.12",
+   "col": 1,
+   "text": "When and why are contract accounts created outside a move today? Volume per month? Partly answered (Contract Account Finance.pptx, slide 12): CSRs create utility, collective and miscellaneous business agreements in the Business Agreement work center. Still open: volume (see 01.43)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "row_contains": "01.22",
+   "col": 1,
+   "text": "What are the identity verification questions for phone and lobby contacts? Still open: the client file 'NNWW - Security Questions' covers SAP developer keys and FUE licensing, not customer verification. Facilitator: ask Customer Service for the verification question list and the account-password rules (BPD-09 SOP 12)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "row_contains": "01.23",
+   "col": 1,
+   "text": "Will co-applicants / joint account holders be supported, or only one financially responsible party per account? Partly answered (Business Partner Search- Create and Update.pptx, slides 31-34): CRM 7.0 uses roommate, spouse, employer (person) and managing agent, others (organisation); codes NWR007, BUR004, BUR010, NWR002, NWR008 and co-applicant NWR009 proposed [confirm]. Still open: is the co-applicant financially responsible? (CDD-02 D-02-03)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "row_contains": "01.31",
+   "col": 1,
+   "text": "Is the MiPortal user-to-BP / contract-account link held only in MiPortal, or is a portal-registration flag needed on the contract account (S/4 key-user extension) [to confirm with Avertra and the S/4 team]? Partly answered: CRM has a Biller Direct tab on the business agreement (Contract Account Finance.pptx, slide 70); SC-X03 v0.2 proposes Z_MIPORTAL_REG to replace it. Still open: source of the flag (S/4 or MiPortal)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW"
+   },
+   "rows": [
+    [
+     "01.40",
+     "SSN: CRM 7.0 stores the full SSN and CSRs search by SSN and driver licence today. Keep this in SCv2 (full SSN masked, logged full view, SSN search and duplicate check – option A) or store the last four only (option B)? (decision D-02-01)"
+    ],
+    [
+     "01.41",
+     "Premise and technical master data: CSRs edit premise type, floor / room, connection object address, installation (rate category, billing class, facts, MRU), tap and device location today (CRM-40-400). In SCv2: (a) read-only with a correction case, or (b) senior CSRs change through role-restricted S/4 mashups? (CDD-02 D-02-05)"
+    ],
+    [
+     "01.42",
+     "Mailing addresses outside the US: which countries besides Canada are allowed? Confirm ZIP required for US only and tax jurisdiction defaulted by S/4."
+    ],
+    [
+     "01.43",
+     "Stand-alone CAs: do CSRs keep creating collective and miscellaneous CAs (CAA1 mashup M08 required) or does Billing take this over? Misc CA terms are 21 days, the new-service case uses fee sheet + 14 days: which one changes?"
+    ],
+    [
+     "01.44",
+     "GIS meter location map: which MapIT URL and parameter (premise or connection object ID) should the premise quick link use?"
+    ],
+    [
+     "01.45",
+     "Account password: rules to set, change and reset it, and is it replicated to S/4 or kept in SCv2 only? (CDD-02 D-02-06)"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,660 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.2",
+   "with": "Version 0.3"
+  },
+  {
+   "op": "replace",
+   "find": "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2",
+   "with": "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "after_row_contains": "18 December 2026",
+   "rows": [
+    [
+     "0.3",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-66, IMP-73, IMP-74, IMP-75, IMP-77, IMP-79, IMP-80, IMP-84). New process A1.7 endpoint (node) swap and SWAP file exchanges; Socket ID crosswalk key; Sensus / Neptune meters; annual large-meter test; legacy ZBWC, ZSMA, ZAMI_MME_SO, Z_CHILD_SERVICE_ORDER_CS; coordinate master question.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 applies the client documents received 23-30 Dec 2026 (impact register IMP-66, IMP-73, IMP-74, IMP-75, IMP-77, IMP-79, IMP-80, IMP-84)."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.3, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Socket ID (device location + register) is the Sentryx crosswalk key; keys in A1.2, A1.6, master data, AM-C01",
+        "IMP-77",
+        "ME-01 SWAP FSD s.5; MD-06 FSD s.8"
+       ],
+       [
+        "3",
+        "New A1.7 endpoint (node) swap: retrofit keeps the meter, node number updated, SMDS modify",
+        "IMP-79",
+        "ME-01 SWAP FSD s.3, 3.2, 4.3 ME-01-D"
+       ],
+       [
+        "4",
+        "SWAP file exchanges: question if it continues; AM-I09 proposed; #93 / #94 disposition to align",
+        "IMP-80",
+        "ME-01 SWAP FSD s.3, 4.1, 4.3, 6"
+       ],
+       [
+        "5",
+        "ZSMA order code, ZAMI_MME_SO (#94) and print job Z_CHILD_SERVICE_ORDER_CS in the legacy list",
+        "IMP-73",
+        "ME-01 SWAP FSD s.4.3 ME-01-B, s.6"
+       ],
+       [
+        "6",
+        "ZBWC bulk work order completion in the legacy list (replaced by Clevest completion + BPEM WDM1)",
+        "IMP-66",
+        "ME-01 SWAP FSD s.4.1, 4.3; Disconnections and Reconnections.pptx"
+       ],
+       [
+        "7",
+        "Sensus Omni and Neptune meters (3-10 in): device categories, register ID = meter serial, multiplier, questions",
+        "IMP-74",
+        "Master List IS-U (DM-AMI), MM-SO-Proc-QM; SOP Program Register ID Number for Sensus Omni Meters / Neptune Meter"
+       ],
+       [
+        "8",
+        "Large meters (3-10 in) tested on site every year (ZMTT); AWWA M6; as-found / offset / as-left; 01.R2 partly answered",
+        "IMP-75",
+        "SOP Adjust Calibration Sensus Meter Testing"
+       ],
+       [
+        "9",
+        "Coordinate master (GIS, Sentryx or Clevest) added as decision to confirm",
+        "IMP-84",
+        "Excergy NNWW AMI to GIS Integration Review p.7"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "NNWW owns and maintains its 133,500 Mueller water meters and Sentryx endpoints,",
+   "with": "NNWW owns and maintains its 133,500 water meters and Sentryx endpoints (mostly Mueller; large 3-10 in Sensus Omni and Neptune meters are also in service and read through Sentryx [confirm count by manufacturer and size]),"
+  },
+  {
+   "op": "insert",
+   "heading": "Current Pain Points for NNWW",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "AMI meter exchanges reach SAP through a daily Mi.Host SWAP file with a 3-day lag; errors come by e-mail and are fixed by hand in ZBWC (#93, #94)"
+    },
+    {
+     "b": "A node swap on a retrofit meter is a node-number update in EQUI by custom tools (#79, #423)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "It covers 6 processes.",
+   "with": "It covers 7 processes (A1.7 endpoint (node) swap and SWAP file exchanges added in v0.3)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Associated SAP Standard Processes",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "A1.7",
+     "Device change (IQ02 / Manage Devices) for the node number; SMDS modify trigger; EAMICAG (activation group W1N); EG30 for SWAP full replacement"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #93, #94, #95.",
+   "with": "Replaces legacy objects #95 and ZBWC for meter exchanges (Clevest completion + BPEM WDM1 rework). #93 / #94 (SWAP file, ZAMI_MME_SO): disposition open – RICEFW v1.1 says 'Retain – clean-core rebuild'; this BPD proposes standard EG30, plus AM-I09 only if the SWAP file continues (A1.7, question 01.R6) [align]."
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Design",
+    "A1.6 Daily master data and valve-state reconciliation"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "A1.7 Endpoint (node) swap and SWAP file exchanges",
+     "level": 3
+    },
+    {
+     "p": "Retrofit meters (over 2 in) keep the meter and get a new Mueller node: the field record has the same in-meter and out-meter serial, so S/4 changes only the node (endpoint) number and node install date on the device – no EG30 (ME-01 SWAP FSD s.3, 4.3 ME-01-D). The change writes an SMDS modify trigger and resets the activation group to W1N until the new node registers. Campaign exchanges done on the Mi.Tech handheld (NNWW or UPA) come in a daily SWAP file; if this file continues after deployment, AM-I09 posts them as standard full replacements. Fit to standard: Standard + configuration; development AM-I01, AM-E03, AM-I09 (proposed). Replaces legacy objects #79, #423, #93, #94 (if SWAP file retired), ZBWC, ZSMA print exclusion."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Large meters (3 in and up) bench-tested individually [confirm].",
+   "with": "Large meters (3-10 in) are not bench-tested: they are tested on site every year (ZMTT, see A1.3 and business rules)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A1.1 AMI device master data and capability defaults",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Create or extend the device category",
+   "rows": [
+    [
+     "25",
+     "Create device categories for Sensus Omni (T2 / C2 / F2, 3-10 in) and Neptune (3-10 in) meters with their register groups (manufacturers SENSUS, NEPTUNE in CDD-A01 / CDD-A02); compound meters get two registers; register factor (multiplier) 1, 10 or 100. / [S/4HANA; Retrofit meters keep the third-party register with a Mueller node [confirm].]",
+     "EG01 / EG02",
+     "Metering & AMI (master data)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A1.1 AMI device master data and capability defaults",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Post goods receipt with serial numbers",
+   "rows": [
+    [
+     "55",
+     "Large Sensus Omni and Neptune meters (3-10 in) on receipt: check that the register ID (Sensus: Register CUST ID) equals the meter serial (MTR S/N); if not, reprogram it, so the meter number is the same in SAP and Sentryx. Check the multiplier (1, 10 or 100) from the tag. / [Meter shop; SOP - Program Register ID Number for Sensus Omni Meters / Neptune Meter.]",
+     "Sensus tablet (Field Logic) / Neptune Nomad; IQ03 (multiplier)",
+     "Field Coordinator (Meter Operations)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A1.1 AMI device master data and capability defaults",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Record sample-lot",
+   "rows": [
+    [
+     "75",
+     "Maintain the meter-shop test bench per NNWW SOP - Test Bench Maintenance; large, compound and multiplier meters are read per SOP - Reading Meters (Large, Compound & Multipliers). / [Meter shop; SOP files requested [confirm].]",
+     "Test bench log / device inspection",
+     "Meter shop"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A1.2 Meter installation with endpoint pairing",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Technician scans the meter serial",
+   "rows": [
+    [
+     "45",
+     "Large Sensus Omni or Neptune meter: technician checks that the register ID equals the meter serial; if not, the Field Coordinator reprograms it on site before the install is posted (see A1.1 step 55). / [Clevest; A mismatch puts different meter numbers in SAP and Sentryx.]",
+     "Install completion form / Sensus tablet / Neptune Nomad",
+     "Field technician / Field Coordinator"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Sentryx receives the device, POD external id and location, linking endpoint to service point.",
+   "with": "Sentryx receives the device, POD external id (Socket ID per register) and location, linking endpoint to service point."
+  },
+  {
+   "op": "replace",
+   "find": "(installation, removal, replacement, POD change, MR unit change, disconnection status)",
+   "with": "(installation, removal, replacement, endpoint (node) change, POD change, MR unit change, disconnection status)"
+  },
+  {
+   "op": "replace",
+   "find": "Keys: serial + endpoint id.",
+   "with": "Keys: Socket ID (device location + register), serial and endpoint id."
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Flows",
+    "A1.6 Daily master data and valve-state reconciliation"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "A1.7 Endpoint (node) swap and SWAP file exchanges",
+     "level": 2
+    },
+    {
+     "p": "As a metering specialist, I want a node swap or a campaign exchange to update S/4 and Sentryx so that the right node reads the right meter."
+    },
+    {
+     "h": "Process Flow Steps",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Description",
+       "Transaction",
+       "Role"
+      ],
+      "rows": [
+       [
+        "10",
+        "Node swap or exchange done in the field (Clevest, or Mi.Tech for campaign work)",
+        "Clevest mobile / Mi.Tech",
+        "Field technician / UPA"
+       ],
+       [
+        "20",
+        "Completion has same meter serial, new node number and node install date (retrofit)",
+        "Clevest completion",
+        "Clevest (field)"
+       ],
+       [
+        "30",
+        "S/4 changes the node (endpoint) number on the device; no EG30",
+        "Device change (IQ02) via AM-I01",
+        "S/4HANA Utilities"
+       ],
+       [
+        "40",
+        "SMDS modify trigger written; activation group reset W1N",
+        "TEAMI_SMDSTRIGG / EAMICAG (AM-E03)",
+        "S/4HANA Utilities"
+       ],
+       [
+        "50",
+        "Replication (activity MODIFY) to Sentryx; node linked to the Socket ID",
+        "Cloud Integration iFlow (AM-I01, AM-E01)",
+        "Integration Suite"
+       ],
+       [
+        "60",
+        "New node registers; activation group W1N → W1S",
+        "RegisteredNotification_In (A1.4)",
+        "S/4HANA Utilities"
+       ],
+       [
+        "70",
+        "If the SWAP file continues: daily file (ME_SWAP_YYYYMMDD_HHMMSS.csv) via SFTP; one record per Socket ID; full replacement EG30 or node update; ZSMA order completed (or created and closed if none is open)",
+        "AM-I09 (proposed)",
+        "Integration Suite"
+       ],
+       [
+        "80",
+        "Failed records (invalid serial, no installation or device for the device location) become BPEM WDM1 cases; daily summary to the meter shop",
+        "BPEM WDM1",
+        "Meter shop"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Socket ID (device location number + register number, 10 characters) is the Sentryx key for a register; a compound meter has two Socket IDs. Device location numbers are never renumbered and ECC numbers are kept at migration."
+    },
+    {
+     "b": "A node swap on the same meter (retrofit) is a device attribute change with an SMDS modify, not a replacement; changing the meter itself is always EG30."
+    },
+    {
+     "b": "Large meters (3-10 in) are tested on site every year (ZMTT, no fee) from an S/4 maintenance plan [confirm]; tolerance per AWWA M6. As-found %, calibration offset (-8 to +8) and as-left % are recorded with completion codes COMP-08 / COMP-09 (CDD 07)."
+    },
+    {
+     "b": "ZSMA campaign orders are not sent to Clevest and not printed [confirm keep or retire] (CDD 07)."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Reports and Monitoring",
+    "nth": 0
+   },
+   "row_contains": "Certification / test due list",
+   "col": 1,
+   "text": "Large meters (3-10 in) due for the annual on-site test (ZMTT) and sample lots due for accuracy testing or periodic replacement / Frequency: Monthly | Audience: Metering & AMI"
+  },
+  {
+   "op": "replace",
+   "find": "Device location carries meter position (front yard, sidewalk, vault, inside), GIS coordinates and access notes; one device location per meter box / vault.",
+   "with": "Device location carries meter position (front yard, sidewalk, vault, inside), GIS coordinates and access notes; one device location per meter box / vault. Coordinate master is open: GIS (#41), or Sentryx / Clevest at install – Mi.Host can export a GPS coordinate report per Socket ID (Excergy GIS review p.6-7) [confirm]."
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Socket ID = device location + register (ME-01 FSD s.5; MD-06 FSD s.8). PoD external id = Socket ID per register, two for a compound meter (CDD-A02) [confirm]."
+    },
+    {
+     "b": "Manufacturers MUELLER, SENSUS, NEPTUNE with own device categories and register groups (CDD-A01 / CDD-A02) [confirm meter count by manufacturer and size]. For Sensus and Neptune meters the register ID must equal the meter serial; register factor 1, 10 or 100 on the register."
+    },
+    {
+     "b": "Node (endpoint) number and node install date on the device; replacement reason '08 endpoint / node replacement' (CDD-A02) [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-C01",
+   "col": 1,
+   "text": "AM-C01 AMI device attributes and identifier crosswalk migration – Set device-category AMI data, run REAMI_FILL_AMS_AMCG_IN_DEVICE and EAMICAG for converted devices, load endpoint ids and PoD external ids (Socket ID per register), keep ECC device-location numbers, freeze and reconcile the crosswalk per register, initial synchronisation with EAMISYNC"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-I01",
+   "col": 1,
+   "text": "AM-I01 Device master data replication and registration – SMDS replication bulk to Sentryx Installation API with confirmation; modify for node swap; cancellation / retire; endpoint registered notification; validate on Socket ID (AMI-01, AMI-02, AMI-03)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-E03",
+   "col": 1,
+   "text": "AM-E03 AMI activation group default and master data exchange – Default activation group (AMICAG) on create / install / replace / node swap (reset to W1N) via ISU_AMI_DM and NNWW rules in ISU_AMI_DEVICE_MDE (service selection, registered notification handling); AMS and capability group come from standard device-category determination groups (EN-03, EN-04)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "after_row_contains": "AM-I08",
+   "rows": [
+    [
+     "I",
+     "AM-I09 SWAP file inbound to device replacement (proposed – only if the SWAP file continues after deployment) – SFTP iFlow to the standard device replacement API; complete the ZSMA order; errors to BPEM WDM1; daily summary; reuse IF_DM_FIELD_MOVE mapping",
+     "M",
+     "New – owned here [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Legacy objects from the client documents (Dec 2026):"
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Today",
+       "Disposition",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "ZBWC",
+        "Bulk work order completion; SWAP errors fixed here",
+        "Replace – S/4 standard completion on TECO; Clevest completion posts EG30 / EG31 / EG32; rework in BPEM WDM1 (CDD 07)",
+        "IMP-66"
+       ],
+       [
+        "#93 SWAP file program",
+        "Daily Mi.Host file to mass meter exchange",
+        "Open – AM-I09 if file continues, else retire [align RICEFW]",
+        "IMP-80"
+       ],
+       [
+        "#94 ZAMI_MME_SO",
+        "Mass ZSMA orders by MRU",
+        "Retire after deployment, or keep as campaign tool [confirm]",
+        "IMP-73, IMP-80"
+       ],
+       [
+        "ZSMA",
+        "SWAP meter order code – AMI",
+        "Keep as campaign code, not sent to Clevest, or retire [confirm]",
+        "IMP-73"
+       ],
+       [
+        "Z_CHILD_SERVICE_ORDER_CS",
+        "Service order print job (ZSMA excluded)",
+        "Replace – output management; no print for ZSMA",
+        "IMP-73"
+       ],
+       [
+        "#79, #423",
+        "Node number update in EQUI",
+        "Replace – standard device change + SMDS modify (A1.7)",
+        "IMP-79"
+       ],
+       [
+        "#254",
+        "Bulk test and repair order creation",
+        "Meter tests: S/4 maintenance plan creates annual ZMTT orders; RICEFW v1.1 says 'Re-platform' [align]",
+        "IMP-75"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "If #94 is kept, its output fields stay: MRU, premise, device location, Socket ID, route sequence, order number, installation type, meter serial and description (ME-01 FSD s.4.3)."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Impact – ECC Today vs S/4HANA with SAP AMI",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Node swap",
+     "ECC today: Node number updated in EQUI by custom tools (#79, #423) / S/4HANA with SAP AMI: Device change with SMDS modify; activation group reset (A1.7) / Impact: Medium – Metering, Field Services"
+    ],
+    [
+     "Campaign exchanges",
+     "ECC today: ZSMA orders from ZAMI_MME_SO, daily SWAP file, e-mail errors, ZBWC rework / S/4HANA with SAP AMI: Clevest completion; AM-I09 only if the SWAP file stays; errors in BPEM WDM1 / Impact: Medium – Meter shop"
+    ],
+    [
+     "Large meter test",
+     "ECC today: Annual on-site test with the Sensus tablet [confirm how results are kept] / S/4HANA with SAP AMI: ZMTT order from maintenance plan; results as completion codes COMP-08 / COMP-09 / Impact: Medium – Meter shop (training)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "SWAP or exchange record fails (invalid serial, no installation or device for the device location)",
+     "SWAP file (AM-I09) or Clevest posting",
+     "Auto – BPEM WDM1; order stays open (owner: Meter shop)"
+    ],
+    [
+     "Node swap posted but new node not registered",
+     "Monitoring job",
+     "Auto – BPEM AMI_NOT_REGISTERED; activation group stays W1N (owner: AMI operations)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "To confirm",
+     "Socket ID (device location + register) as PoD external id and crosswalk key (IMP-77)"
+    ],
+    [
+     "To confirm",
+     "Node swap on a retrofit meter = device change + SMDS modify, not EG30 (IMP-79)"
+    ],
+    [
+     "To confirm",
+     "SWAP file after deployment: retire, or keep with AM-I09; align #93 / #94 in RICEFW (IMP-80)"
+    ],
+    [
+     "To confirm",
+     "Coordinate master: GIS (#41), or Sentryx / Clevest at install; if Sentryx, no coordinates in SMDS (IMP-84)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix A – Agile Backlog (SAFe 6)",
+    "nth": 1
+   },
+   "rows": [
+    [
+     "AST-01.012 / (A1.7)",
+     "As a metering specialist, I want a node swap or a campaign exchange to update S/4 and Sentryx so that the right node reads the right meter. / Acceptance criteria: / Given a retrofit completion with the same meter serial and a new node, when it is posted, then the device node number changes, an SMDS MODIFY is sent and the activation group is W1N until registration"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "01.R2",
+   "col": 1,
+   "text": "Which acceptance-testing policy applies to new meter lots (sample size, pass criteria) and to large meters in service? – Partly answered: large meters (3-10 in) are tested on site every year, tolerance per AWWA M6, calibration offset -8 to +8 (SOP Adjust Calibration Sensus Meter Testing). New-lot policy still open."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "01.R4",
+   "col": 1,
+   "text": "Which field holds the Sentryx endpoint id and is it also needed on the device location for endpoint-only swaps? – Partly answered: Sentryx keys each register by Socket ID = device location + register (ME-01 FSD s.5; MD-06 FSD s.8); the node number sits on the device. Field choice still in CDD-A02."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "01.R5",
+   "col": 1,
+   "text": "Should an endpoint-only replacement (same meter, new MIU) be a device modification or an SMDS attribute change? – Answered: device modification. For retrofit meters the record has in-meter = out-meter and only the node number is updated, no full replacement (ME-01 FSD s.3, 4.3 ME-01-D). S/4 sends it as SMDS modify (A1.7)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "01.R6",
+     "Does the Mi.Host SWAP file continue after AMI deployment? Who produces it (UPA, NNWW on Mi.Tech) and what is the daily volume? (ME-01 FSD: IDA and full deployment; normal service orders after.)"
+    ],
+    [
+     "01.R7",
+     "How many meters by manufacturer (Mueller, Sensus Omni, Neptune) and size? The register ID SOPs show large Sensus and Neptune meters are in Sentryx: which node / MIU do they use?"
+    ],
+    [
+     "01.R8",
+     "Please send SOP - Test Bench Maintenance and SOP - Reading Meters (Large, Compound & Multipliers) (Master List, MM-SO-Proc-QM). The two register ID SOPs were received."
+    ],
+    [
+     "01.R9",
+     "Does a large meter that fails the annual test trigger a bill adjustment (BPD-04), and how far back?"
+    ],
+    [
+     "01.R10",
+     "Which system is the master for meter coordinates: GIS (#41), Sentryx or Clevest at install?"
+    ]
+   ]
+  }
+ ]
+}

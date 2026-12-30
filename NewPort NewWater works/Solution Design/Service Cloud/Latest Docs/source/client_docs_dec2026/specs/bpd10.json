@@ -1,0 +1,1114 @@
+{
+ "source": "Solution Design/Service Cloud/New Service/BPD 10 New Services and Development Requests v0.5.docx",
+ "output": "Solution Design/Service Cloud/New Service/BPD 10 New Services and Development Requests v0.6.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.5",
+   "with": "Version 0.6"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 10 New Services and Development Requests v0.6"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 3
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.7"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 3
+   },
+   "rows": [
+    [
+     "0.6",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-09, IMP-27, IMP-60, IMP-92, IMP-93, IMP-94, IMP-95, IMP-96, IMP-97, IMP-98, IMP-99, IMP-100, IMP-101, IMP-102, IMP-103, IMP-104, IMP-105, IMP-106). New subsection 'Create TMD variants and built-in rules' (six S4-NSV-01 variants, legacy CRM-40-408 / -413 to -416); fee posting, UNAS_MON and '5YR inactive' answered; demolition: account closed first (client rule), AP-NSV-05 only for an open owner allocation, Meter Operations path, certification sender open, standard premise note, form 11-2026 and 150.00 fee confirmed, mailbox wwdemosvc@nnva.gov; misc CA class 04 defaults; legacy tap category T; walk-in cash desk; legacy IDoc; CSR TMD rights (BPD-01 01.41); New Services ownership from the client Master List; questions 10.42, 10.49, 10.52, 10.57 added and 10.58-10.68 new. See 'Changes in this version'.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ],
+   "after_row_contains": "CR-NSV-TMD: The TMD Dashboard is now part"
+  },
+  {
+   "op": "replace",
+   "find": "Distribution Administration creates and closes the demolition sever work order in Cityworks.",
+   "with": "Distribution Administration creates and closes the demolition sever work order in Cityworks; Meter Operations can do the sever on meters 2 inch and larger (10.59)."
+  },
+  {
+   "op": "replace",
+   "find": "The current-state demolition Visio shows the demo intake in an 'Engineering Services' lane, while the SOP gives it to the New Services Administrative Technician [to confirm which unit owns demolitions, 10.08].",
+   "with": "The current-state demolition Visio shows the demo intake in an 'Engineering Services' lane, but the client Business Processes Management Master List names New Services as owner of Demolition Request, NSI, NSI using TMD and Closing an NSI work order. New Services owns demolition intake (10.08, ownership part answered)."
+  },
+  {
+   "op": "replace",
+   "find": "Demolition customers are not sent back to Customer Service: a move-out sub-case goes to the Customer Service queue.",
+   "with": "Demolition customers need not call Customer Service if NNWW agrees the proposed move-out sub-case to the Customer Service queue (workshop 4, 10.54)."
+  },
+  {
+   "op": "replace",
+   "find": "Demolition intake: New Services per the SOP or Engineering Services per the current-state Visio [to confirm, 10.08]",
+   "with": "Demolition intake: New Services (client Master List, Dec 2026; 10.08). Meter Operations: DEMO sever on meters 2 inch and larger (10.59)"
+  },
+  {
+   "op": "replace",
+   "find": "Validity exception, Demo exception) that drives the approval conditions",
+   "with": "Validity exception, Demo exception = open owner allocation at a demolition premise) that drives the approval conditions"
+  },
+  {
+   "op": "replace",
+   "find": "Stand-alone FI-CA contract account of category Miscellaneous used to charge New Services fees (CRM 'Miscellaneous Billing Account')",
+   "with": "Stand-alone FI-CA contract account of category Miscellaneous used to charge New Services fees (CRM business agreement class 'Miscellaneous Billing Acc - 04'; defaults from the S/4 CA category, CDD-06)"
+  },
+  {
+   "op": "replace",
+   "find": "modelled as the standard IS-U connection (PM equipment category A 'Connection') on the connection object",
+   "with": "modelled as the standard IS-U connection (PM equipment category A 'Connection') on the connection object; legacy taps are custom equipment category T under the device location (10.62)"
+  },
+  {
+   "op": "replace",
+   "find": "Placeholder rate category on new installations [to confirm]",
+   "with": "Placeholder rate category that the New Service function sets on every new installation (WATR, SEWR, SOLW), even when a rate such as WR_M_N_5/8 is entered; the real rate is set at move-in (user manual steps 9, 12)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 4
+   },
+   "rows": [
+    [
+     "Meter Operations",
+     "NNWW meter unit; can sever DEMO services on meters 2 inch and larger (10.59)"
+    ]
+   ],
+   "after_row_contains": "Miscellaneous contract account"
+  },
+  {
+   "op": "replace",
+   "find": "The function runs before the payment request, so the fee is an open item when the requestor pays [to confirm that the function posts the fee, OD-NSV-10].",
+   "with": "The function runs before the payment request, so the fee is an open item when the requestor pays. Today it posts one FI-CA document per fee line (user manual step 10). Variant Individual is used for one lot and variant Developer for subdivision lots (see 'Create TMD variants and built-in rules')."
+  },
+  {
+   "op": "replace",
+   "find": "The account at the premise must be closed first (ZMOV sub-case with D1, or MiPortal stop service MiPortal self-service APIs (outside SvC)) and the demo fee paid (150.00 [confirm, OD-NSV-24]).",
+   "with": "The account at the premise must be closed before the request is processed (client rule). Today the requestor closes it with Customer Service by phone or the portal; a ZMOV sub-case with D1, or MiPortal stop service (MiPortal self-service APIs (outside SvC)), is proposed for workshop 4 (10.54). The demo fee is 150.00 (City Code Chapter 42; Demo Request Fillable 11-2026)."
+  },
+  {
+   "op": "replace",
+   "find": "The sever request to Distribution Administration is the payment gate for DEMO. Distribution severs the service and the requestor gets a certification e-mail. A sever before the account is closed needs AP-NSV-05 [propose].",
+   "with": "The sever request to Distribution Administration (or Meter Operations for meters 2 inch and larger, 10.59) is the payment gate for DEMO. The field crew severs the service and the requestor gets a certification e-mail; who sends it is open (10.58). AP-NSV-05 is only for a premise with an open owner allocation; there is no sever before the account is closed [propose]."
+  },
+  {
+   "op": "replace",
+   "find": "New Services mailbox -> ZNSV; demolition mailbox -> ZNSV (default category",
+   "with": "New Services mailbox [address to confirm, 10.65] -> ZNSV; demolition mailbox wwdemosvc@nnva.gov -> ZNSV (default category"
+  },
+  {
+   "op": "replace",
+   "find": "demo application 11-15-2024",
+   "with": "demo application 'Demo Request Fillable 11-2026'"
+  },
+  {
+   "op": "replace",
+   "find": "created once per applicant with the CAA1 mashup MSH-NSV-01 and reused for later requests [confirm 10.13, OD-NSV-11].",
+   "with": "created once per applicant with the CAA1 mashup MSH-NSV-01 and reused for later requests [confirm 10.13, OD-NSV-11]. Legacy values (user manual steps 4-5): class 'Miscellaneous Billing Acc - 04', account determination 'Other Billings', account class Commercial, BB procedure 'Payment Plan Procedure', terms '21 Days - Mthly/Misc Billing'. The S/4 CA category defaults set them (CDD-06); the CRM CA template CRM40-410 is retired. The 21-day terms differ from 'Payment due' = fee sheet + 14 days (10.66)."
+  },
+  {
+   "op": "replace",
+   "find": "NSI and SPDE: by S4-NSV-01 in the New Service run [confirm Q01, OD-NSV-10].",
+   "with": "NSI and SPDE: by S4-NSV-01 in the New Service run; today it posts one FI-CA document per fee line (user manual step 10)."
+  },
+  {
+   "op": "replace",
+   "find": "the tap as standard IS-U connection (PM equipment category A 'Connection') and the fee lines.",
+   "with": "the tap as standard IS-U connection (PM equipment category A 'Connection') and the fee lines. Legacy taps are custom equipment category T under the device location (user manual step 12); migrate T to A or keep T [confirm, 10.62]."
+  },
+  {
+   "op": "replace",
+   "find": "ZNSV -> ZMOV sub-case to the Customer Service queue for a demolition or adjustment move-out (BPD-02 4.2).",
+   "with": "ZNSV -> ZMOV sub-case to the Customer Service queue for a demolition or adjustment move-out (BPD-02 4.2). For DEMO this is a proposal for workshop 4; today the requestor contacts Customer Service (10.54)."
+  },
+  {
+   "op": "replace",
+   "find": "No payment posting for New Services.",
+   "with": "No payment posting for New Services; walk-in cash at New Services is open (10.63)."
+  },
+  {
+   "op": "replace",
+   "find": "New Service (#22) and GIS NSI updates (#29) no change [confirm];",
+   "with": "New Service (#22) and GIS NSI updates (#29) no change [confirm]; the legacy run sends an IDoc to a legacy system at TMD creation, likely #22 / #29 (10.61);"
+  },
+  {
+   "op": "replace",
+   "find": "Sees premise, installation and order status on the case only (display). No create or change in S/4 from the Contact Center.",
+   "with": "Sees premise, installation and order status on the case only (display). No create or change in S/4 from the Contact Center, unless BPD-01 decision 01.41 option b gives senior CSRs (Z_CSR_SENIOR) S/4 change mashups (ES61, ES56, ES31, IE02, ES66; SC-X02) [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "creates the sever work order for DEMO; replies on the case e-mail.",
+   "with": "creates the sever work order for DEMO; replies on the case e-mail; sends the demolition certification only under option B (10.58)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 6
+   },
+   "rows": [
+    [
+     "Meter Operations (role id [confirm])",
+     "Severs DEMO services on meters 2 inch and larger, or when Distribution crews are busy; replies on the case e-mail. Field system (Cityworks or Clevest) and completion return [confirm, 10.59]. Read of ZNSV (Z_NSV_FIELD_READ) [propose]."
+    ]
+   ],
+   "after_row_contains": "Distribution Services / Distribution Administration (R-NSV-06)"
+  },
+  {
+   "op": "replace",
+   "find": "Demo disconnect exception: sever before the account is closed or with an open owner allocation [propose].",
+   "with": "Demo disconnect exception: sever while an owner allocation is still open [propose]. A sever before the account is closed is not allowed (client rule)."
+  },
+  {
+   "op": "replace",
+   "find": "Approved: sever request sent; ZMOV finished after. Rejected: ZMOV first.",
+   "with": "Approved: sever request sent; owner allocation ended after (10.08). Rejected: end the owner allocation first."
+  },
+  {
+   "op": "replace",
+   "find": "Accounting mailbox (R-NSV-04); e-mail (agent)",
+   "with": "Accounting mailbox WWACCTG@nnva.gov [confirm spelling, 10.65] (R-NSV-04); e-mail (agent)"
+  },
+  {
+   "op": "replace",
+   "find": "Distribution Administration; e-mail (agent)",
+   "with": "Distribution Administration, or Meter Operations for meters 2 inch and larger [propose, 10.59]; e-mail (agent)"
+  },
+  {
+   "op": "replace",
+   "find": "Code list 5/8 inch ... 2 inch and larger [confirm list]",
+   "with": "Code list 5/8 inch ... 2 inch and larger, mapped to the 2-digit S/4 size codes (01 = 5/8 inch; others [confirm], 10.57)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 13
+   },
+   "rows": [
+    [
+     "Services requested (proposed)",
+     "Code list Water, Sewer, Solid Waste, Sprinkler, Irrigation",
+     "S4-NSV-01 input, with premise type and bill cycle",
+     "Proposed; only if the budget allows (OD-NSV-27, 10.67)"
+    ],
+    [
+     "DEMO tap size, service material, action, re-use (proposed)",
+     "Code lists of the City form: 1/2 to 2 inch; 11 materials; Severed / Capped; Yes / No",
+     "DEMO; BPD-07 lead service line inventory",
+     "Proposed; else kept on the ZDMO form and the Cityworks WO (OD-NSV-27, 10.68)"
+    ]
+   ],
+   "after_row_contains": "Date certification sent"
+  },
+  {
+   "op": "replace",
+   "find": "The Customer Service Agent sees premise, installation and order status on the case only; there is no create or change in S/4 from the Contact Center.",
+   "with": "The Customer Service Agent sees premise, installation and order status on the case only; there is no create or change in S/4 from the Contact Center. Today CSRs change premise, connection object, installation, tap and device location in CRM (CRM-40-400); whether senior CSRs keep change rights is BPD-01 decision 01.41 [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "Premise, case id, demolition date",
+   "with": "Premise, case id, demolition date; recipient Distribution Administration or Meter Operations (2 inch and larger) [propose]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 18
+   },
+   "row_contains": "NSV - Demolition certification",
+   "col": 2,
+   "text": "Technician (option A) or Distribution Administration (option B) [confirm, 10.58]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 18
+   },
+   "row_contains": "NSV - Payment confirmation to Accounting",
+   "col": 1,
+   "text": "Interim until OS-P02 is live; sent to WWACCTG@nnva.gov [confirm spelling, 10.65]"
+  },
+  {
+   "op": "replace",
+   "find": "The Federal Tax ID stays only in the attached fee sheet.",
+   "with": "The Federal Tax ID stays only in the attached fee sheet or demo application (ZDMO)."
+  },
+  {
+   "op": "replace",
+   "find": "Meter fee (by meter size)",
+   "with": "Meter fee (by meter size - e.g. 300.00 for 5/8-inch, 2021 example)"
+  },
+  {
+   "op": "replace",
+   "find": "Service (tap) fee",
+   "with": "Service (tap) fee (e.g. 900.00 for 5/8-inch, 2021 example)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Demo disconnect fee (150.00, City Code Chapter 42, as printed on the application)",
+   "with": "Demo disconnect fee (150.00, City Code Chapter 42, on the form 'Demo Request Fillable 11-2026' and the City web page)"
+  },
+  {
+   "op": "replace",
+   "find": "BPD-01 DQM exception rule for new-construction addresses.",
+   "with": "BPD-01 DQM exception rule for new-construction addresses. CSR change rights for premise and TMD: BPD-01 decision 01.41."
+  },
+  {
+   "op": "replace",
+   "find": "with the D1 demolition rule; G13 for sewer / solid waste;",
+   "with": "with the D1 demolition rule; a later move-in at a demolished premise with '5YR inactive' = Yes needs the 5-year usable flow check; G13 for sewer / solid waste;"
+  },
+  {
+   "op": "replace",
+   "find": "security deposit and advance fee at move-in.",
+   "with": "security deposit and advance fee at move-in; who handles water-extension agreement charges and misc billing (10.64)."
+  },
+  {
+   "op": "replace",
+   "find": "Cross-Connection Control follow-up for SPDE detector checks and new fire lines [to confirm, 10.20].",
+   "with": "Cross-Connection Control follow-up for SPDE detector checks and new fire lines [to confirm, 10.20]. A severed Lead or Galvanized service (demo form service type) updates the lead service line inventory [confirm with the LCRR owner, 10.68]."
+  },
+  {
+   "op": "replace",
+   "find": "AMI endpoint removal at demolition by Metering & AMI;",
+   "with": "AMI endpoint removal at demolition by Metering & AMI; Meter Operations DEMO sever path for meters 2 inch and larger (10.59);"
+  },
+  {
+   "op": "replace",
+   "find": "S4-NSV-01 through MSH-NSV-02 [confirm Q01, OD-NSV-10];",
+   "with": "S4-NSV-01 through MSH-NSV-02 (one FI-CA document per fee line today, user manual step 10);"
+  },
+  {
+   "op": "replace",
+   "find": "Replaces the CRM Business Agreement 'Miscellaneous Billing Account'.",
+   "with": "Replaces the CRM Business Agreement 'Miscellaneous Billing Account' (class 04) and its CA template CRM40-410; the S/4 CA category sets the defaults (CDD-06)."
+  },
+  {
+   "op": "replace",
+   "find": "Run the S/4 New Service function (TMD Dashboard > Create New Service): End Customer, services (Yes / No), size, quantity, permit and street-repair quantity and total.",
+   "with": "Run the S/4 New Service function (TMD Dashboard > Create New Service, variant Individual or Developer): End Customer, project / function number (Individual: defaulted, e.g. 22I0001), fee lines Yes / No with the 2-digit size code (01 = 5/8 inch), quantity and total (service, meter, SDF, permit, street repair), service address, premise type, bill cycle and services (water, sewer, solid waste, sprinkler, irrigation)."
+  },
+  {
+   "op": "replace",
+   "find": "requests R1-R8 to the S/4 programme (case id, unreleased order, no Cash Desk pop-up, fee posting, one result screen) [confirm, OD-NSV-10].",
+   "with": "requests R1-R8 to the S/4 programme (case id, unreleased order, Cash Desk pop-up replaced (10.63), fee posting, one result screen) [confirm, OD-NSV-10]. Today the run log shows one FI-CA document per fee line, 'IDOC is sent to legacy system' (10.61) and 'Service Work Order Updated' after 'created'; if that is a release, R2 is required (10.26) (user manual step 10)."
+  },
+  {
+   "op": "replace",
+   "find": "posting clears the fee item. Accounting works only clarification items.",
+   "with": "posting clears the fee item. Accounting works only clarification items. Walk-in payment at New Services: today 'Yes' on the Cash Desk pop-up opens the cash desk (user manual step 11); to-be a cash desk tile (FPCJ) for New Services or a hand-off to Customer Service [confirm, 10.63]."
+  },
+  {
+   "op": "replace",
+   "find": "Initiation 19.0 (Cash Desk pop-up, click No) -> removed if the S/4 programme agrees (R3).",
+   "with": "Initiation 19.0 (Cash Desk pop-up) -> the pop-up goes (R3), but 'Yes' is used today for walk-in payments: a cash desk tile (FPCJ) for New Services or a Customer Service hand-off replaces it [confirm, 10.63]."
+  },
+  {
+   "op": "replace",
+   "find": "Demo Request Fillable 11-15-2024.",
+   "with": "Demo Request Fillable 11-2026."
+  },
+  {
+   "op": "replace",
+   "find": "Record account active / date inactive, device location, service size and type, meter number, BP and CA on the case.",
+   "with": "Record account active / date inactive, 5YR inactive, device location, tap size, service type (material), meter number, BP and CA on the case or the ZDMO form (10.68)."
+  },
+  {
+   "op": "replace",
+   "find": "Meaning of '5YR inactive' [to confirm, 10.09].",
+   "with": "'5YR inactive' = Yes when the service has been inactive 5 years or more: a later move-in needs the BPD-02 5-year usable flow check (client '14 Five year usable')."
+  },
+  {
+   "op": "replace",
+   "find": "If an account is active, create a ZMOV sub-case to the Customer Service queue. The agent runs the guided move-out with the demolition date; D1 creates no turn-off order. Or the customer closes the account with MiPortal stop service.",
+   "with": "If an account is active, the request waits: the account must be closed first (client rule). Today New Services tells the requestor to close it with Customer Service by phone or the portal. Proposal for workshop 4 [propose, 10.54]: New Services creates a ZMOV sub-case to the Customer Service queue, the agent runs the guided move-out with the demolition date and D1 creates no turn-off order; or the customer uses MiPortal stop service."
+  },
+  {
+   "op": "replace",
+   "find": "150.00 [confirm, OD-NSV-24].",
+   "with": "150.00 (City Code Chapter 42; form and City web page). The client notes also describe posting after payment; posting before the link is kept and confirmed in workshop 4 (10.01)."
+  },
+  {
+   "op": "replace",
+   "find": "Add the premise note in S/4. Send 'NSV - Demo sever request' to Distribution Administration (case id in the subject) and complete step 13. This is the payment gate for DEMO. A sever before the account is closed needs AP-NSV-05.",
+   "with": "Add the premise note in S/4 with the standard text 'SEVER CONNECTION PRIOR TO DEMO, LV SVC FOR FUTURE USE (only if kept for re-use), PER: <requestor> / OWNER: <owner>'; the Cityworks WO number is added at unit 110. Send 'NSV - Demo sever request' to Distribution Administration, or to Meter Operations for meters 2 inch and larger (10.59), with the case id in the subject, and complete step 13. This is the payment gate for DEMO. A sever with an open owner allocation needs AP-NSV-05; no sever before the account is closed."
+  },
+  {
+   "op": "replace",
+   "find": "Distribution severs the service and records",
+   "with": "Distribution (or Meter Operations, 10.59) severs the service and records"
+  },
+  {
+   "op": "replace",
+   "find": "The reply to the demolition mailbox threads into the case.",
+   "with": "The reply to wwdemosvc@nnva.gov threads into the case. Form values: action SEVERED / CAPPED; service for re-use YES / NO; tap size 1/2 to 2 inch; service type Cement Asbestos (Transite), Copper, Ductile Iron, Galvanized, Iron, Lead, Plastic, Concrete, Steel, PVC-C900, PEX-A. Kept on the ZDMO form and the Cityworks WO, or as DEMO case fields (10.68)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 33
+   },
+   "row_contains": "Distribution Administration creates the Cityworks sever work order",
+   "col": 3,
+   "text": "Distribution Administration / Meter Operations"
+  },
+  {
+   "op": "replace",
+   "find": "Send 'NSV - Demolition certification', record the date certification sent and complete the case.",
+   "with": "Complete the premise note with the Cityworks WO number ('(REF WO#...)') and the re-use result, so a later move-in sees it. Send 'NSV - Demolition certification' (option A, New Services) or note that Distribution Administration sent its letter (option B, today's practice) [confirm, 10.58]. Record the date certification sent and complete the case."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 33
+   },
+   "row_contains": "Complete the premise note with the Cityworks WO number",
+   "col": 3,
+   "text": "Administrative Technician (option A) / Distribution Administration (option B)"
+  },
+  {
+   "op": "replace",
+   "find": "Sever before account close: AP-NSV-05 [propose] [confirm 10.08].",
+   "with": "Open owner allocation: AP-NSV-05 [propose] [confirm 10.08]. No sever before the account is closed."
+  },
+  {
+   "op": "replace",
+   "find": "Active owner allocation or open contract: ZMOV sub-case first.",
+   "with": "Open contract: the account is closed first (Customer Service, MiPortal or the proposed ZMOV sub-case). Active owner allocation: AP-NSV-05."
+  },
+  {
+   "op": "replace",
+   "find": "UNAS_MON never final [to confirm];",
+   "with": "UNAS_MON never final; the real rate (e.g. WR_M_N_5/8) is chosen here (user manual step 12);"
+  },
+  {
+   "op": "replace",
+   "find": "'Fee reminder date' (21 days) [propose].",
+   "with": "'Fee reminder date' (21 days) [propose]. The miscellaneous CA payment terms are 21 days today; terms and 'Payment due' must be aligned [confirm, 10.66]."
+  },
+  {
+   "op": "replace",
+   "find": "For NSI and SPDE the S/4 New Service function posts it [confirm, OD-NSV-10];",
+   "with": "For NSI and SPDE the S/4 New Service function posts it (one FI-CA document per fee line, user manual step 10);"
+  },
+  {
+   "op": "replace",
+   "find": "A sever before the account is closed needs AP-NSV-05 [propose].",
+   "with": "A sever with an open owner allocation needs AP-NSV-05 [propose]."
+  },
+  {
+   "op": "replace",
+   "find": "Demo disconnect: the premise must have no active contract before the sever request goes to Distribution Administration. An active account is moved out through a ZMOV sub-case with the guided move-out, or by the customer with the MiPortal stop-service function (MiPortal self-service APIs (outside SvC)).",
+   "with": "Demo disconnect: the account must be closed before the request is processed, and the premise must have no active contract before the sever request goes to Distribution Administration or Meter Operations (client demolition workflow). Today the requestor closes the account with Customer Service; a ZMOV sub-case with the guided move-out, or MiPortal stop service (MiPortal self-service APIs (outside SvC)), is proposed for workshop 4 [propose, 10.54]."
+  },
+  {
+   "op": "replace",
+   "find": "The demolition reason is kept on the case category and note.",
+   "with": "The demolition reason is kept on the case category and note. The S/4 premise note uses the standard text and gets the Cityworks WO number (10.2.4 units 80, 110)."
+  },
+  {
+   "op": "replace",
+   "find": "NSI move-in: the real rate category must be chosen. UNAS_MON is never a final rate category [confirm 10.14].",
+   "with": "NSI move-in: the real rate category must be chosen. UNAS_MON is the placeholder the New Service function sets on every new installation, even when a rate such as WR_M_N_5/8 is entered on its screen; it is never final (user manual steps 9, 12)."
+  },
+  {
+   "op": "replace",
+   "find": "Technical master data, tap data and orders are maintained only in S/4. SCv2 shows the replicated premise.",
+   "with": "Technical master data, tap data and orders are maintained only in S/4. SCv2 shows the replicated premise. The New Service function keeps its built-in defaults and checks (see 'Create TMD variants and built-in rules')."
+  },
+  {
+   "op": "replace",
+   "find": "(printed on the application form 11-15-2024) [confirm section and that the amount is current, OD-NSV-24].",
+   "with": "(printed on the application 'Demo Request Fillable 11-2026' and on the City web page, Dec 2026)."
+  },
+  {
+   "op": "replace",
+   "find": "Privacy - the NSI and SDF fee sheets hold the account holder's Federal Tax ID.",
+   "with": "Privacy - the NSI and SDF fee sheets and the demo application (ZDMO) hold the account holder's or requestor's Federal Tax ID."
+  },
+  {
+   "op": "replace",
+   "find": "Keep it only in the attached fee sheet with restricted access",
+   "with": "Keep it only in the attached document with restricted access"
+  },
+  {
+   "op": "replace",
+   "find": "Customer Service Agent display through the case only, no create or change in S/4 from the Contact Center;",
+   "with": "Customer Service Agent display through the case only, no create or change in S/4 from the Contact Center (senior CSR change mashups only with BPD-01 decision 01.41 option b);"
+  },
+  {
+   "op": "replace",
+   "find": "The sever request is not sent while the premise has an active contract. The ZMOV sub-case must be completed first, or AP-NSV-05 approved [propose].",
+   "with": "The request is not processed and the sever request is not sent while the premise has an active contract (client rule). The account is closed first by Customer Service, MiPortal stop service or the proposed ZMOV sub-case; AP-NSV-05 covers only an open owner allocation [propose]."
+  },
+  {
+   "op": "replace",
+   "find": "New Services has read-only access to payments.",
+   "with": "New Services has read-only access to payments. A cash desk for walk-ins at New Services would change this (10.63)."
+  },
+  {
+   "op": "replace",
+   "find": "reused for later requests by the same developer [confirm 10.13, OD-NSV-11].",
+   "with": "reused for later requests by the same developer [confirm 10.13, OD-NSV-11]. Defaults from the S/4 CA category for class 04 (CDD-06): account determination 'Other Billings', account class Commercial, terms 21 days [confirm, 10.66]."
+  },
+  {
+   "op": "replace",
+   "find": "individual agreement numbers change each fiscal year.",
+   "with": "individual agreement numbers change each fiscal year. Legacy taps are equipment category T under the device location; data migration maps them to IS-U connections (category A) or the design keeps T [confirm, 10.62]."
+  },
+  {
+   "op": "replace",
+   "find": "Federal Tax ID on the fee sheet is not copied into case fields or notes.",
+   "with": "Federal Tax ID on the fee sheet or the demo application is not copied into case fields or notes."
+  },
+  {
+   "op": "replace",
+   "find": "SC-I10 and SC-I11 are proposals and are not counted in the builds until agreed.",
+   "with": "SC-I10 and SC-I11 are proposals and are not counted in the builds until agreed. Rows of type 'Legacy' are CRM 7.0 RICEFW objects and legacy functions from the client documents of December 2026 that this BPD replaces, retires or leaves open.",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "New Service function (requests R1-R8 to the S/4 programme)",
+   "with": "New Service function: six create variants and built-in rules (see 'Create TMD variants and built-in rules'); requests R1-R8 to the S/4 programme"
+  },
+  {
+   "op": "replace",
+   "find": "New Service outbound; GIS NSI updates; meter inventory (check only)",
+   "with": "New Service outbound; GIS NSI updates; meter inventory (check only). The TMD create IDoc 'sent to legacy system' is likely #22 / #29 [confirm, 10.61]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 48
+   },
+   "rows": [
+    [
+     "Legacy",
+     "CRM-40-413 Create New Service (Individual) screen: defaults (bill cycle, premise type, project code yyI0001), order code from meter size, 2-digit size, lot / house number, contractor check box, cash receipt with jurisdiction",
+     "Replaced by S4-NSV-01 rules; cash-receipt items open (10.63)",
+     "CRM-40-413"
+    ],
+    [
+     "Legacy",
+     "CRM-40-414 Create New Service (Developer) screen: defaults, lot range, Hold Order default, contractor check box",
+     "Replaced by S4-NSV-01 rules",
+     "CRM-40-414"
+    ],
+    [
+     "Legacy",
+     "CRM-40-415 Create Tap: order code from meter size",
+     "Replaced by S4-NSV-01 rule",
+     "CRM-40-415"
+    ],
+    [
+     "Legacy",
+     "CRM-40-416 TMD screens: contract account editable; Contractor Install check box (Individual, Developer, Create Tap)",
+     "Replaced by S4-NSV-01 rules",
+     "CRM-40-416"
+    ],
+    [
+     "Legacy",
+     "CRM-40-408 Create Hydrant Meter TMD: 'Add Hydrant Meter Installation to Existing Premise' greyed out",
+     "Kept in S4-NSV-01 only if the hydrant variant stays (10.18)",
+     "CRM-40-408"
+    ],
+    [
+     "Legacy",
+     "CRM40-410 CA template for the Miscellaneous account (new service)",
+     "Retire - S/4 CA category defaults (CDD-06)",
+     "CRM40-410"
+    ],
+    [
+     "Legacy",
+     "CRM-40-400 Display / edit actions on connection object, premise, installation (CSR)",
+     "Owned by BPD-01; decision 01.41",
+     "CRM-40-400"
+    ],
+    [
+     "Legacy",
+     "TMD create IDoc 'IDOC is sent to legacy system' (Create New Service run log)",
+     "Open - target, message type, wait for payment (10.61)",
+     "S4-NSV-01 IDoc"
+    ],
+    [
+     "Legacy",
+     "Cash Desk pop-up after Create New Service ('Yes' opens the cash desk)",
+     "Open - FPCJ tile or Customer Service (10.63)",
+     "S4-NSV-01 (R3)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "active account or owner allocation at a demolition premise (ZMOV sub-case or MiPortal stop service, AP-NSV-05);",
+   "with": "active account at a demolition premise (closed first: Customer Service, MiPortal stop service or the proposed ZMOV sub-case) or open owner allocation (AP-NSV-05);"
+  },
+  {
+   "op": "replace",
+   "find": "tap attributes are classification values. No custom object or field is needed for the tap.",
+   "with": "tap attributes are classification values. No custom object or field is needed for the tap. Legacy taps are custom category T under the device location (user manual step 12); data migration maps T to A, or the design keeps T [confirm with the S/4 TMD workstream, 10.62]."
+  },
+  {
+   "op": "replace",
+   "find": "S4-NSV-01 posts the fee, leaves the order unreleased with the case id, drops the Cash Desk pop-up and covers the SDF variant (OD-NSV-10).",
+   "with": "S4-NSV-01 leaves the order unreleased with the case id (today the run log shows 'Work Order Updated', 10.26), replaces the Cash Desk pop-up (10.63), keeps the six variants and their rules, and covers the SDF variant (OD-NSV-10). Fee posting is answered: one FI-CA document per fee line."
+  },
+  {
+   "op": "replace",
+   "find": "Who runs NSI move-ins and demolition move-outs; demolition ownership; AP-NSV-05 approver (OD-NSV-26);",
+   "with": "Who runs NSI move-ins and demolition move-outs; AP-NSV-05 approver (OD-NSV-26) (demolition ownership answered: New Services);"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 50
+   },
+   "rows": [
+    [
+     "Decision",
+     "Demolition: the account must be closed before the request is processed (client rule). AP-NSV-05 is only for an open owner allocation. The ZMOV sub-case for the move-out is a proposal for workshop 4 [propose]."
+    ],
+    [
+     "Decision",
+     "The S/4 New Service function keeps its six variants and built-in rules (defaults, order code from meter size, contractor install, Hold Order, editable contract account) [confirm, OD-NSV-10]."
+    ]
+   ],
+   "after_row_contains": "The case cannot be completed without technical master data: Premise"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 50
+   },
+   "rows": [
+    [
+     "To confirm",
+     "Demolition certification sender: New Services from the case (option A) or Distribution Administration (option B) (10.58); Meter Operations path for meters 2 inch and larger (10.59)."
+    ],
+    [
+     "To confirm",
+     "Senior CSR change rights for premise and technical master data (BPD-01 decision 01.41)."
+    ],
+    [
+     "To confirm",
+     "Walk-in cash payments at New Services (10.63); legacy tap category T (10.62); legacy IDoc (10.61)."
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "US-10.9 (10.2.4) - FE-10.9",
+   "with": "US-10.9 (10.2.4) - FE-10.9 [propose, workshop 4]"
+  },
+  {
+   "op": "replace",
+   "find": "Questions 10.37-10.41 are new in v0.5 (CR-NSV-TMD).",
+   "with": "Questions 10.37-10.41 are new in v0.5 (CR-NSV-TMD). Version 0.6 adds 10.42, 10.49, 10.52, 10.54 and 10.57 from the BPD Workshop Pack (client documents answer them in part) and new questions 10.58-10.68 from the client documents of 23-30 December 2026; 10.01, 10.04, 10.08, 10.09, 10.14, 10.25, 10.26 and 10.38 are updated."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Must the NSI, SDF, adjustment and sever work wait",
+   "col": 1,
+   "text": "Must the NSI, SDF, adjustment and sever work wait for full payment before release? Who may override the rule, and how is it recorded? The client demolition documents differ on posting before or after payment; to confirm in workshop 4 (fee posted before the link is kept). -> OD-NSV-15 (proposed: step 13 gate; override by AP-NSV-02)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Does the S/4 programme keep the custom 'Create New Service'",
+   "col": 1,
+   "text": "Does the S/4 programme keep the custom 'Create New Service', 'Create NSI Order' and NSI close-date report, or move to standard transactions plus FPE1? What are the S/4 programme inventory ids of the four custom objects? The client documents give the CRM ids of the screen changes (CRM-40-408, -413 to -416). -> OD-NSV-10"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Who owns demolitions",
+   "col": 1,
+   "text": "Ownership answered: New Services owns Demolition Request, NSI, NSI using TMD and Closing an NSI work order (client Master List, sheet New Services; future-state links in 'Existing NNWW SOPs Impacted'). Still open: who runs the demolition move-out, how an owner allocation is ended and who approves AP-NSV-05. -> OD-NSV-26"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Which S/4 steps follow the sever",
+   "col": 1,
+   "text": "Which S/4 steps follow the sever (device removal, installation end, premise status, GIS)? -> open (S/4 workstream). Part 2 answered: '5YR inactive' = service inactive 5 years or more; a later move-in needs the 5-year usable flow check (BPD-02; client '14 Five year usable')."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Can the move-in wizard select sewer and solid-waste",
+   "col": 1,
+   "text": "Can the move-in wizard select sewer and solid-waste installations (G13)? -> open (BPD-02). Part 2 answered: UNAS_MON is the placeholder rate on every new installation; the real rate is set at move-in (user manual steps 9, 12)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Does the S/4 New Service function post the fee documents",
+   "col": 1,
+   "text": "Answered: yes. The run posts one FI-CA document per fee line (three 'Finance Document Created' for service, meter and SDF; user manual step 10). R5 is remediation only. -> OD-NSV-10"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "Does the New Service function release the NSI order today?",
+   "col": 1,
+   "text": "Does the New Service function release the NSI order today? Will the S/4 programme change the remediated function: case ID field, order left unreleased, no Cash Desk pop-up, SDF variant? The run log shows 'Service Work Order created' then 'Service Work Order Updated' (user manual step 10): if this is a release, R2 is a required change. -> OD-NSV-10"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 55
+   },
+   "row_contains": "What is the real transaction code or app intent for MSH-NSV-08",
+   "col": 1,
+   "text": "What is the real transaction code or app intent for MSH-NSV-08 (placeholder ZTMD_TBC)? The SOP opens the dashboard from the CRM menu and never shows the code. Still open: the user manual and the TMD deck (slide 52, 'custom transaction code') do not give it either. -> OD-NSV-44"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 55
+   },
+   "rows": [
+    [
+     "10.42",
+     "Please send the current New Services fee schedule and confirm the FI-CA main / sub-transaction for each fee line (meter, service tap, SDF, adjustment, relocation, abandonment, permit, pavement / VDOT repair, demo, flow test, credit). Is the pavement repair fee trued up after the work? Partly answered: user manual example for size 01 (5/8 inch): Service 900.00, Meter 300.00, SDF 2,520.00 (2021). -> OD-NSV-11"
+    ],
+    [
+     "10.49",
+     "Legal and regulatory: typed-name signature and signed fee sheet valid under Virginia UETA; records retention schedule; Federal Tax ID only in the attached document. Part 1 answered: the 150.00 demo fee per City Code Chapter 42 is on the form 'Demo Request Fillable 11-2026' and the City web page. The demo application also holds the Federal Tax ID, so the privacy rule covers ZDMO. -> OD-NSV-24 (demo part closed)"
+    ],
+    [
+     "10.52",
+     "SDF tap classification: when the project status is unclear (project number or individual agreement number yyI####), who decides and how is it recorded? Input: the New Service function defaults the project / function number to yyI0001 for Individual (CRM-40-413; e.g. 22I0001), not for Developer (CRM-40-414). -> open (New Services)"
+    ],
+    [
+     "10.54",
+     "ZMOV sub-case for demolition or adjustment: should the parent ZNSV case be blocked from completion while the ZMOV is open? What reply time applies to Distribution Administration before the Supervisor escalates? For DEMO the client rule is that the account is closed before the request is processed (demolition workflow steps 2-3); New Services creating the ZMOV sub-case, or MiPortal stop service, is a proposal for workshop 4. -> OD-NSV-26"
+    ],
+    [
+     "10.57",
+     "Meter size code list for the case (5/8 inch ... 2 inch and larger): please confirm the values used on the fee sheets. Partly answered: S/4 uses 2-digit size codes (01 = 5/8 inch; user manual step 9; CRM-40-413); other codes [confirm]. -> Data Model"
+    ],
+    [
+     "10.58",
+     "Demolition certification: today Distribution Administration prepares and e-mails the letter. Option A: New Services sends 'NSV - Demolition certification' from the case after Distribution's completion reply. Option B: Distribution Administration sends it and copies wwdemosvc@nnva.gov; the technician records 'Date certification sent'. Which one? -> open (New Services; Distribution)"
+    ],
+    [
+     "10.59",
+     "Meter Operations severs DEMO services on meters 2 inch and larger, or when Distribution crews are busy. Which field system does it use (Cityworks or Clevest), how does completion come back to the case, and does it need read access to ZNSV? -> open (Meter Operations)"
+    ],
+    [
+     "10.60",
+     "What is the 'Create New Unmetered Sewer service TMD' variant used for, which BPD-10 variant does it belong to, and is it kept in S/4? -> OD-NSV-10"
+    ],
+    [
+     "10.61",
+     "The Create New Service run sends an IDoc to a legacy system (user manual step 10). Which target and message type (likely #22 / #29)? Must it wait until the fee is paid? -> open (S/4 programme)"
+    ],
+    [
+     "10.62",
+     "Legacy taps are custom equipment category T under the device location (user manual step 12); the design uses the standard IS-U connection (category A) on the connection object. Migrate T to A, or keep T and change the design? -> open (S/4 TMD workstream; data migration)"
+    ],
+    [
+     "10.63",
+     "Walk-in payments: today 'Yes' on the Cash Desk pop-up opens the cash desk for the new service fees. How often? To-be: a cash desk tile (FPCJ) for New Services (cash desk authorisation) or send walk-ins to Customer Service? What happens to the cash-receipt items of CRM-40-413? -> OD-NSV-10, OD-NSV-29"
+    ],
+    [
+     "10.64",
+     "Water-extension agreement charges, DocuSign receipt of extension-agreement payments and miscellaneous billing (Master List, IS-U (FICA)): after go-live, does New Services post them with Manual Posting, or does WW Accounting / Finance do it in S/4? Linked to BPD-01 01.37 and BPD-05. -> open (WW Accounting; New Services)"
+    ],
+    [
+     "10.65",
+     "Shared mailboxes: the demolition mailbox is wwdemosvc@nnva.gov; Accounting is WWACCTG@nnva.gov (the workflow also writes WWACTG - which is right?). Please give the New Services and Distribution Administration shared mailbox addresses. -> open (New Services)"
+    ],
+    [
+     "10.66",
+     "Miscellaneous CA payment terms are '21 Days - Mthly/Misc Billing' today, but the case 'Payment due' is fee sheet + 14 days (DET-NSV-01). Change the terms to 14 days, or the case to 21 days? -> OD-NSV-11 (CDD-06 OP-02)"
+    ],
+    [
+     "10.67",
+     "Should the case carry 'Services requested' (water, sewer, solid waste, sprinkler, irrigation), premise type and bill cycle for the New Service input, or are they entered only in S/4? -> OD-NSV-27"
+    ],
+    [
+     "10.68",
+     "Demo form values (tap size, service material, action SEVERED / CAPPED, re-use YES / NO): keep them on the ZDMO form and the Cityworks WO, or add DEMO case fields? Does a severed Lead or Galvanized service update the BPD-07 lead service line inventory? -> OD-NSV-27; BPD-07 (LCRR owner)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 56
+   },
+   "row_contains": "OD-NSV-24",
+   "col": 1,
+   "text": "Flow test fee amount (demo fee 150.00 confirmed: City form 11-2026 and web page)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 56
+   },
+   "row_contains": "OD-NSV-10",
+   "col": 1,
+   "text": "S4-NSV-01: unreleased order with case id, cash desk, six variants (R1-R8); fee posting answered (one document per fee line)"
+  },
+  {
+   "op": "insert",
+   "heading": "Technical master data and the TMD Dashboard",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Create TMD variants and built-in rules (S4-NSV-01)",
+     "level": 3
+    },
+    {
+     "p": "The legacy 'Create Technical Master Data' selection screen (user manual step 8; TMD deck slides 52-59, 68-77) has six variants. The S/4 programme keeps them in S4-NSV-01 with requests R1, R2 and R5 and keeps the built-in rules below [confirm, OD-NSV-10]."
+    },
+    {
+     "table": {
+      "header": [
+       "Variant (selection screen)",
+       "BPD-10 use",
+       "Requests",
+       "Legacy RICEFW"
+      ],
+      "rows": [
+       [
+        "Create New Service (Individual)",
+        "10.2.1 NSI for one lot; 10.2.9 SPDE",
+        "R1 case id, R2 unreleased order, R5 fee lines",
+        "CRM-40-413, -416"
+       ],
+       [
+        "Create New Service (Developer)",
+        "10.2.1 NSI for subdivision lots; lot numbers updated in 10.2.6",
+        "R1, R2, R5",
+        "CRM-40-414, -416"
+       ],
+       [
+        "Create Tap For Existing Service",
+        "10.2.1 purpose REL / REPL [confirm]",
+        "R1, R2, R5",
+        "CRM-40-415, -416"
+       ],
+       [
+        "Add Installation To Existing Premise",
+        "Purpose IRR (irrigation meter); 10.2.9 SPDE [confirm]",
+        "R1, R2, R5 [confirm]",
+        "-"
+       ],
+       [
+        "Create Hydrant Meter Technical Master Data",
+        "Hydrant meter (MF_NSV_HYDRANT, 10.18); 'Add Hydrant Meter Installation to Existing Premise' disabled",
+        "Only if 10.18 brings it in",
+        "CRM-40-408"
+       ],
+       [
+        "Create New Unmetered Sewer service TMD",
+        "Not mapped [confirm, 10.60]",
+        "[confirm]",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "header": [
+       "Built-in rule (keep in S/4)",
+       "Variant",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Bill cycle default bi-monthly; monthly can be chosen (user manual example Monthly) [confirm]",
+        "Individual, Developer",
+        "CRM-40-413, -414; user manual step 9"
+       ],
+       [
+        "Premise type default RDS (user manual example RRS) [confirm code]",
+        "Individual, Developer",
+        "CRM-40-413, -414; user manual step 9"
+       ],
+       [
+        "Project / function number = fiscal year + I + 0001 (e.g. 22I0001); not defaulted for Developer",
+        "Individual",
+        "CRM-40-413, -414; 10.52"
+       ],
+       [
+        "Order code defaulted from the meter size",
+        "Individual, Developer, Create Tap",
+        "CRM-40-413 to -415"
+       ],
+       [
+        "Size always 2 digits (01 = 5/8 inch)",
+        "Individual, Developer",
+        "CRM-40-413, -414; 10.57"
+       ],
+       [
+        "Meter check box defaulted; lot and / or house number allowed; lot range check",
+        "Individual, Developer",
+        "CRM-40-413, -414"
+       ],
+       [
+        "Address fields filled from the street; country US; subdivision search not case sensitive",
+        "Individual, Developer",
+        "CRM-40-413, -414"
+       ],
+       [
+        "Hold Order check box defaulted",
+        "Developer",
+        "CRM-40-414"
+       ],
+       [
+        "Contractor Install check box: service unchecked; order with meter and contractor-installed service (2400-series operation code) and contractor long text [confirm logic]",
+        "Individual, Developer, Create Tap",
+        "CRM-40-413, -414, -416"
+       ],
+       [
+        "Contract account editable on the screen",
+        "All",
+        "CRM-40-416"
+       ],
+       [
+        "Rate category entered (e.g. WR_M_N_5/8), but installations created with UNAS_MON; real rate at move-in",
+        "Individual",
+        "User manual steps 9, 12"
+       ],
+       [
+        "Run log: one FI-CA document per fee line; IDoc to legacy system (10.61); work order created, then updated (10.26)",
+        "Individual",
+        "User manual step 10"
+       ],
+       [
+        "Cash Desk pop-up after the run ('Yes' opens the cash desk for walk-ins)",
+        "Individual",
+        "User manual step 11; 10.63"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Existing NNWW SOPs Impacted",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Future-state links for the client Business Processes Management Master List (owner New Services). The Master List future-state columns are empty today; NNWW can enter these sections."
+    },
+    {
+     "table": {
+      "header": [
+       "Master List process",
+       "Future-state section"
+      ],
+      "rows": [
+       [
+        "Demolition Request",
+        "BPD-10 10.2.4"
+       ],
+       [
+        "New Services Install (NSI)",
+        "BPD-10 10.2 and 10.2.1"
+       ],
+       [
+        "NSI Using Technical Master Data",
+        "BPD-10 10.2.1 units 80-90; 'Create TMD variants and built-in rules'"
+       ],
+       [
+        "Closing an NSI Work Order",
+        "BPD-10 10.2.8"
+       ],
+       [
+        "Start/Stop/Transfer: water service disconnect prior to demolition (Customer Service)",
+        "BPD-02 4.2; BPD-10 10.2.4 unit 40"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Training and change: Distribution Administration (certification sender, 10.58), Meter Operations (DEMO path, 10.59), Customer Service (account closed before a demolition request; TMD change rights, BPD-01 01.41) and the New Services walk-in cash desk (10.63) need change notes in the New Services Change and Communication Plan and the role user manuals."
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.6 applies the client documents received 23-30 December 2026. Codes and names are the same as in CDD-02 v0.3, CDD-06 v0.2, CDD-07 v0.2 and BPD-01 v0.10 (decision 01.41)."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP (impact register)",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "New subsection 'Create TMD variants and built-in rules': six S4-NSV-01 variants mapped to 10.2.1, 10.2.6, 10.2.9 and 10.18 with R1 / R2 / R5, and the rule list. CRM-40-408, -413 to -416 added to the FRICE-W legacy rows. Questions 10.52, 10.60.",
+        "IMP-92",
+        "User Manual - Create New Service (Individual).docx, step 8; Technical Master Data.pptx, slides 52-59, 68-77"
+       ],
+       [
+        "2",
+        "Run log: IDoc 'sent to legacy system' and 'Work Order Updated' recorded (10.2.1 unit 90, Cityworks link, FRICE-W #22 / #29); 10.26 updated; question 10.61.",
+        "IMP-93",
+        "User Manual - Create New Service (Individual).docx, step 10"
+       ],
+       [
+        "3",
+        "Fee posting answered: one FI-CA document per fee line (10.2.1, fee posting row, business rule, 10.25). UNAS_MON is the placeholder rate (terminology, rule, 10.2.8 unit 70, 10.14). Example fees 900.00 / 300.00 (10.42).",
+        "IMP-98",
+        "User Manual - Create New Service (Individual).docx, steps 9, 10, 12"
+       ],
+       [
+        "4",
+        "10.2.1 unit 90 lists the screen inputs (project / function number, 2-digit size code, premise type, bill cycle, services); meter size mapped to S/4 codes (10.57); proposed field 'Services requested' (10.67).",
+        "IMP-99",
+        "User Manual - Create New Service (Individual).docx, step 9"
+       ],
+       [
+        "5",
+        "Cash Desk pop-up: kept open for walk-in payments (FPCJ tile or Customer Service); 10.2.1 units 90, 130, traceability, controls; question 10.63.",
+        "IMP-97",
+        "User Manual - Create New Service (Individual).docx, step 11; Technical Master Data.pptx, slide 71"
+       ],
+       [
+        "6",
+        "Legacy tap model: custom equipment category T under the device location; migration T -> A or keep T (terminology, decision, master data, question 10.62).",
+        "IMP-96",
+        "User Manual - Create New Service (Individual).docx, step 12"
+       ],
+       [
+        "7",
+        "Miscellaneous CA: legacy class 04 values and S/4 CA category defaults (CDD-06); CRM40-410 retired; 21-day terms vs 14-day payment due (10.66).",
+        "IMP-27",
+        "Technical Master Data.pptx, slides 66-67; Contract Account Finance.pptx, slides 12, 67; User Manual steps 4-5"
+       ],
+       [
+        "8",
+        "CSR change rights for premise and TMD follow BPD-01 decision 01.41 (roles table, TMD roles, restricted access); CRM-40-400 in the legacy rows.",
+        "IMP-09",
+        "Technical Master Data.pptx, slides 19-21, 28, 39, 49; Master List 'Display Premise Note & Edit Premise'"
+       ],
+       [
+        "9",
+        "Demolition: account closed before the request is processed (client rule); AP-NSV-05 only for an open owner allocation; ZMOV sub-case is a proposal for workshop 4, question 10.54 (10.2.4, approvals, rules, controls, decisions, US-10.9).",
+        "IMP-101",
+        "Water Service Disconnection Prior to Demolition Workflow (1).docx, steps 2-3"
+       ],
+       [
+        "10",
+        "Certification letter: today sent by Distribution Administration; options A / B in 10.2.4 unit 110, template and roles; question 10.58.",
+        "IMP-94",
+        "Water Service Disconnection Prior to Demolition Workflow (1).docx, p.1 and notes"
+       ],
+       [
+        "11",
+        "Meter Operations sever path for meters 2 inch and larger (overview, roles, 10.2.4 units 80-90, AL-NSV-13, template); question 10.59.",
+        "IMP-95",
+        "Water Service Disconnection Prior to Demolition Workflow (1).docx, last note"
+       ],
+       [
+        "12",
+        "Demo form values (tap size, 11 service materials, action, re-use) recorded; proposed DEMO fields; BPD-07 lead inventory hand-off; question 10.68.",
+        "IMP-100",
+        "Demo Request Fillable 11-2026 PDF, page 1"
+       ],
+       [
+        "13",
+        "Demo fee 150.00 confirmed; form reference 'Demo Request Fillable 11-2026'; Federal Tax ID rule extended to the demo application; 10.49 and OD-NSV-24 updated.",
+        "IMP-103",
+        "Demo Request Fillable 11-2026 PDF, page 1; City web page capture in the demolition workflow"
+       ],
+       [
+        "14",
+        "'5YR inactive' = BPD-02 5-year usable condition (10.2.4 unit 30, hand-off BPD-02, 10.09).",
+        "IMP-104",
+        "Demo Request Fillable 11-2026 PDF; 14 Five year usable.docx"
+       ],
+       [
+        "15",
+        "Standard premise note text, completed with the Cityworks WO number at unit 110; posting before payment kept and confirmed in workshop 4 (10.01).",
+        "IMP-105",
+        "Water Service Disconnection Prior to Demolition Workflow (1).docx, p.1 and premise-note image"
+       ],
+       [
+        "16",
+        "Mailboxes: demolition channel wwdemosvc@nnva.gov; interim Accounting WWACCTG@nnva.gov [confirm spelling]; question 10.65.",
+        "IMP-102",
+        "Water Service Disconnection Prior to Demolition Workflow (1).docx, pages 1-2"
+       ],
+       [
+        "17",
+        "New Services owns demolition intake (10.08 ownership answered); Master List future-state links added.",
+        "IMP-106",
+        "Business Processes Management Master List.xlsx, sheets 'New Services' and 'Customer Service'"
+       ],
+       [
+        "18",
+        "New question 10.64: who handles water-extension agreement charges and misc billing; BPD-05 hand-off.",
+        "IMP-60",
+        "Business Processes Management Master List.xlsx, sheet 'IS-U (FICA)'"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

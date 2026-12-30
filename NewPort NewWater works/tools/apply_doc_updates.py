@@ -111,13 +111,14 @@ def replace_in_par(p, a, b):
 def all_pars(d):
     for p in d.paragraphs:
         yield p
-    seen = []
+    keep, seen = [], set()                 # keep the elements alive so id() stays unique
     for t in d.tables:
         for row in t.rows:
             for c in row.cells:
-                if any(c._tc is x for x in seen):
+                if id(c._tc) in seen:
                     continue
-                seen.append(c._tc)
+                seen.add(id(c._tc))
+                keep.append(c._tc)
                 for p in c.paragraphs:
                     yield p
                 for nt in c.tables:
@@ -212,6 +213,22 @@ def new_table(d, header, rows):
             m = max(len(str(r[i])) if i < len(r) else 0 for r in allrows)
             wts.append(max(9, min(m, 70)) ** 0.85)
         ws = [int(total * w / sum(wts)) for w in wts]
+        # no column narrower than its longest word (about 110 twips per character at 9-10 pt, plus cell margins)
+        need = [max((len(x) for r in allrows if i < len(r) for x in str(r[i]).split()), default=4) * 110 + 220 for i in range(n)]
+        for _ in range(3):
+            short = [i for i in range(n) if ws[i] < need[i]]
+            if not short:
+                break
+            extra = sum(need[i] - ws[i] for i in short)
+            donors = [i for i in range(n) if i not in short and ws[i] > need[i]]
+            room = sum(ws[i] - need[i] for i in donors)
+            if room <= 0:
+                break
+            take = min(extra, room)
+            for i in short:
+                ws[i] += int((need[i] - ws[i]) * take / extra)
+            for i in donors:
+                ws[i] -= int((ws[i] - need[i]) * take / room)
         for g in grid.findall(qn('w:gridCol')):
             grid.remove(g)
         for w in ws:
@@ -309,6 +326,35 @@ def body_par_style(d):
     return style_name(d, 'Body Text', 'Normal')
 
 
+def bullet_template(d):
+    """A body paragraph that uses a Word bullet list (numFmt = bullet): reuse its paragraph properties."""
+    try:
+        numbering = d.part.numbering_part.element
+    except Exception:
+        return None
+    fmt = {}
+    for num in numbering.findall(qn('w:num')):
+        aid = num.find(qn('w:abstractNumId')).get(qn('w:val'))
+        fmt[num.get(qn('w:numId'))] = aid
+    bullet_abs = set()
+    for an in numbering.findall(qn('w:abstractNum')):
+        lvl0 = an.find(qn('w:lvl'))
+        nf = lvl0.find(qn('w:numFmt')) if lvl0 is not None else None
+        if nf is not None and nf.get(qn('w:val')) == 'bullet':
+            bullet_abs.add(an.get(qn('w:abstractNumId')))
+    for p in d.paragraphs:
+        pPr = p._p.pPr
+        if pPr is None or pPr.numPr is None or not p.text.strip():
+            continue
+        nid = pPr.numPr.find(qn('w:numId'))
+        ilvl = pPr.numPr.find(qn('w:ilvl'))
+        if nid is None or (ilvl is not None and ilvl.get(qn('w:val')) != '0'):
+            continue
+        if fmt.get(nid.get(qn('w:val'))) in bullet_abs and p._p.getparent() is d.element.body:
+            return p._p
+    return None
+
+
 def insert(d, H, where, blocks):
     items, i = find_heading(d, H)
     hl = hlevel(items[i][1])
@@ -331,7 +377,15 @@ def insert(d, H, where, blocks):
         elif 'p' in b:
             el = make_par(d, b['p'], bstyle, b.get('bold_lead'))
         elif 'b' in b:
-            el = make_par(d, b['b'] if bul == 'List Bullet' else "• " + b['b'], bul or bstyle)
+            tmpl = bullet_template(d)
+            if tmpl is not None:
+                el = copy.deepcopy(tmpl)
+                for r in el.findall(qn('w:r')) + el.findall(qn('w:hyperlink')):
+                    el.remove(r)
+                p_ = Paragraph(el, d)
+                p_.add_run(b['b'])
+            else:
+                el = make_par(d, b['b'] if bul == 'List Bullet' else "• " + b['b'], bul or bstyle)
         elif 'table' in b:
             el = new_table(d, b['table']['header'], b['table']['rows'])
             anchor.addnext(el)

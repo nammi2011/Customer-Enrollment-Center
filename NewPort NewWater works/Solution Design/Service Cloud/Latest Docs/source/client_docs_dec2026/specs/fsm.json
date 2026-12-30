@@ -1,0 +1,514 @@
+{
+ "source": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Functional_Scope_by_Model_v1.2.docx",
+ "output": "Solution Design/Service Cloud/Latest Docs/NNWW_SCv2_Functional_Scope_by_Model_v1.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "v1.2  |  11 December 2026",
+   "with": "v1.3  |  30 December 2026",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "based on SAP standard capability and the RFP",
+   "with": "based on SAP standard capability, the RFP and the client documents of December 2026",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Document",
+   "col": 1,
+   "text": "NNWW SCv2 Functional Scope by Model v1.3 (30 December 2026) – draft for fit-to-standard workshops, updated from client documents"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "NNWW sources",
+   "col": 1,
+   "text": "RFP (§1.1, §1.2, §2.2), Attachment A (§1.5 channels, §1.7 interfaces, §1.9 custom objects, §1.11 forms), Bill of Materials, City IT Standards, RICEFW Register v1.0; client documents received 23-30 Dec 2026 (impact register IMP-01 to IMP-107)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Companion documents",
+   "col": 1,
+   "text": "NNWW SCv2 Solution Design v1.1; NNWW SCv2 Case Management and Extensibility Design v1.1 (aligned on the service-order position); CDD 02 v0.3, CDD 03 v0.2, CDD 06 v0.2, CDD 07 v0.2; G12 FDD / TDD v1.2; FS SC-X03 v0.2; BPD 01-10 (December 2026 versions)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 1
+   },
+   "rows": [
+    [
+     "v1.3",
+     "30 December 2026: updated from client documents received 23-30 Dec 2026 and the new CDD / BPD / development versions (impact register)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "executed through S/4HANA Service, PM orders and Clevest.",
+   "with": "executed through S/4HANA Service, PM orders and Clevest. The client documents of December 2026 change no scope decision; they add detail inside the in-scope areas (alerts, order codes, extension fields, customer model, letters, deep links).",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Case Management",
+   "col": 4,
+   "text": "Case types, flows, number ranges, catalogs, relationship settings; ≈15 case extension fields, validations, determinations, one external hook (extension fields (configuration) / custom logic (configuration)); complaints only as ZCMP (BPEM ZCCP retired); automatic interactions per utilities process (D4 as fallback)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Business Alerts",
+   "col": 4,
+   "text": "Copy communication configuration 'Integrate Customer Insights with Alerts'; show the hidden Alerts section by adaptation; S/4 alert function module and iFlow (G12 v1.2) with one catalogue A01a–A20 (A09–A12 internal)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Products (and Product Groups)",
+   "col": 4,
+   "text": "Communication configuration 'Replicate Product from SAP S/4HANA' and iFlow; service and fee products (re-read, trip, NPCO / NPMO, meter test)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Extensibility",
+   "col": 4,
+   "text": "Page layouts per role; dynamic property rules; custom code lists; Extension fields and mappings (extension fields (configuration)), custom logic (custom logic (configuration)), mashups (mashups (configuration)), letter service (D3 / D7); new CA, BP and premise fields (SC-X03 v0.2); S/4 quick links (SC-X02)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Contacts (and customer model)",
+   "col": 4,
+   "text": "Contact departments, functions, VIP; Relationship and preference extension fields (extension fields (configuration)); duplicate / SSN validations (custom logic (configuration)); new relationship types and backflow address usages; Utilities object search"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Notes (and Attachments)",
+   "col": 4,
+   "text": "Note types and assignment per service (Case, Account, Individual Customer); Migration of CRM notes as case notes / interactions (interaction-history migration) – CRM-native records only"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Scope Summary",
+    "nth": 0
+   },
+   "row_contains": "Service Orders",
+   "col": 4,
+   "text": "SCv2: enable service orders (incident CEC-CRM-SRVO); order types, priorities, user statuses, item categories, rejection reasons, party schema; value mappings; communication configuration 'Integrate Service Order with External System'; Utilities application-extension and extensibility iFlows for premise, installation, device and connection object (replaces the custom case-to-order interface; standard service-order integration re-scoped, Medium); 65 NNWW order codes mapped to the SCv2 order types; no water-quality order type"
+  },
+  {
+   "op": "insert",
+   "heading": "2.5 Case Management",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "Complaints only as ZCMP: the ECC BPEM category ZCCP is retired; open ZCCP cases are worked off or recreated as ZCMP at cut-over (IMP-40)"
+    },
+    {
+     "b": "ZBPM cases use the real ECC BPEM categories (EB01–EB31, EI01 / EI04 / EI05). AMI, move and disconnection BPEM categories do not exist today – the S/4 / AMI programme must create them before the D4 build (IMP-39, IMP-41)"
+    },
+    {
+     "b": "Automatic interactions: each utilities process logs a contact (19 processes today). S/4 automatic contact creation first; new D4 events only as fallback (IMP-33)"
+    },
+    {
+     "b": "Write-back of SCv2 interactions to S/4 BP contacts (cash desk) is an open decision (IMP-37)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Approval thresholds for adjustments, write-offs and waivers",
+   "with": "Approval thresholds for adjustments, write-offs and waivers – take them from the existing NNWW approval procedure (IMP-57)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "External alerts from S/4 on contract account and premise with priority (red / yellow / green)",
+   "with": "External alerts from S/4 on contract account and premise with priority (red / yellow / green), from one catalogue A01a–A20 (G12 v1.2)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Internal alerts: repeat contacts / open complaint, VIP or key account",
+   "with": "Internal alerts A09–A12: repeat contacts / open complaint, VIP or key account",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "PromisePay and returned-payment alerts.",
+   "with": "PromisePay and returned-payment alerts. Today 23 alerts (CRM-95-110 / 111) and 13 special icons (CRM-95-101) are in use.",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "S/4 alert function module and iFlow (G12)",
+   "with": "S/4 alert function module and iFlow (G12 v1.2, 10–14 person-days)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Final alert list and priorities",
+   "with": "Source fields marked [confirm] in G12 v1.2; A01a / A01b wording (09.61); special icons still needed (09.62)",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "2.8 Business Alerts",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "A01 split into A01a Critical facility and A01b Critical-need customer, from the 10 IS-U supply-guarantee reasons; no medical wording (IMP-30)"
+    },
+    {
+     "b": "New external alerts A13 write-off, A14 budget billing plan active, A15 dunning lock, A16 pending non-pay move-out, A17 meter outs (12 months), A18 owner allocation, A19 budget billing not eligible, A20 future-dated move (IMP-28, IMP-29, IMP-32)"
+    },
+    {
+     "b": "A02 and A16 show the jurisdiction (City, PQ, YC, JCC) (IMP-28, IMP-62)"
+    },
+    {
+     "b": "The 13 legacy special icons are not rebuilt: they map to alerts or to the Customer Hub status (IMP-32)"
+    },
+    {
+     "b": "Alerts show after the BP is confirmed; contract-account alerts such as A13 only after the CA is confirmed (IMP-28)"
+    },
+    {
+     "b": "One catalogue only: SC-E03 A1–A7 and CDD 03 P1–P3 numbering retired (IMP-31)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "pressure / flow check, water-quality visit, new connection",
+   "with": "pressure / flow check, new connection",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "2.9 Products (and Product Groups)",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "No water-quality visit product: water-quality work is a ZWQL case, not a service order (IMP-71)"
+    },
+    {
+     "b": "Fee products: customer re-read $25, Trip 2 $50, non-pay cut-off NPCO $50 / NPMO $65, customer-requested meter test (ZCTS only); other amounts [confirm] (IMP-64, IMP-69, IMP-70)"
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "2.10 E-mail and Phone Call Configuration",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "New Services e-mail channels to ZNSV: demolition mailbox wwdemosvc@nnva.gov and a New Services mailbox [address to confirm]; interim Accounting mailbox WWACCTG@nnva.gov for payment confirmations [confirm spelling] (IMP-102)"
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "2.11 Extensibility",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "New contract-account fields (SC-X03 v0.2): bankruptcy fields Z_BANKR_* (file date, case number, chapter, status, reference, responsible party, memo) and MiPortal registration flag Z_MIPORTAL_REG, which replaces the Biller Direct tab (IMP-59)"
+    },
+    {
+     "b": "New BP field Z_ACCT_PASSWORD (account password / passphrase, masked) (IMP-07)"
+    },
+    {
+     "b": "New premise fields regional structure group, lot number and MRU, read-only from S/4; owner allocation status on the premise (IMP-10, IMP-28)"
+    },
+    {
+     "b": "No extension field for SSN / driver's licence (standard BP identification) or for CA defaults (S/4 settings) (IMP-03, IMP-27)"
+    },
+    {
+     "b": "S/4 quick links (SC-X02): GIS map, My Inbox, open-item transfer, account maintenance, return history, meter-read correction, EABICO, MR monitor, bulk work-order completion [confirm targets] (IMP-45)"
+    },
+    {
+     "b": "Letters (D3 / D7): 9 CSR dashboard letters plus Deceased, Flow Test and Payment on Closed Account; instalment-plan and budget billing plan letters as FI-CA correspondence; 'print locally' retired (IMP-42, IMP-43)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Relationships: landlord–tenant, authorised party, critical-need contact (extension)",
+   "with": "Relationships: landlord–tenant, authorised party, critical-need contact (extension); also roommate NWR007, spouse BUR004, employer BUR010, other related party NWR008, co-applicant NWR009; managing agent = NWR002 (IMP-04)",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "2.12 Contacts (and customer model)",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "Address usages NWBFI Backflow inspection and NWBFT Backflow test for backflow letters (IMP-05)"
+    },
+    {
+     "b": "Mailing address rules: ZIP for US only, PO Box or street, non-US (e.g. Canada) allowed; the mailing address defaults to the premise address (IMP-06, IMP-08)"
+    },
+    {
+     "b": "Full SSN storage is an open decision (D-02-01: full SSN masked or last four only) (IMP-03)"
+    },
+    {
+     "b": "Utilities object search is required: device (meter) number, device location, installation, IS-U contract, print document, S/4 order [to test]; premise search shows current and former customers (IMP-01, IMP-02)"
+    },
+    {
+     "b": "Contract account categories 01 utility, collective, 04 miscellaneous and 02 owner, with default values per category set in S/4; the owner CA is created automatically (IMP-19, IMP-27)"
+    },
+    {
+     "b": "CSR change rights for premise and technical master data: open decision 01.41 (IMP-09)"
+    },
+    {
+     "b": "No longer needed: CRM rate-category sync CRM-40-411 – SCv2 reads installation data at runtime from S/4 (IMP-11)"
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "2.13 Notes (and Attachments)",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "Interaction-history migration takes CRM-native records only; the about 2.5 million ECC BP contacts copied into CRM are not loaded again (IMP-36)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Map CRM class / action codes to the new categories for history migration",
+   "with": "Map CRM class / action codes to the new categories for history migration; legacy contact classes / actions are kept or mapped 1:1 (IMP-34)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Agree which order types start in SCv2 and which stay S/4-generated",
+   "with": "Agree which order codes agents create in SCv2 and which stay back office or S/4-generated (BPD-06 workshop 4)",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "2.15 Service Orders",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "",
+     "bold_lead": "Changes in v1.3 (client documents, December 2026):"
+    },
+    {
+     "b": "NNWW order codes: the 65 client codes plus ZRCN and ZSMA replace the placeholder codes. The agent picks one code; S/4 derives order type (ZW01–ZW04), activity type, work center and priority (IMP-68, IMP-73)"
+    },
+    {
+     "b": "SCv2 order types ZLK leak, ZMT meter test, ZTO turn-on / off, ZPF pressure / flow, ZNC new connection, ZMS meter size change, ZHY hydrant meter; to align with the ZFSR … ZAMF list [confirm]"
+    },
+    {
+     "b": "No water-quality order type (ZWQ / ZWQV removed): water-quality visits are ZWQL cases with a back-office WQ notification (BPD-07); ZDRM rust remover stays back office (IMP-71)"
+    },
+    {
+     "b": "Customer shut-off ZDSF / ZDST / ZSTO, same-party turn-on ZMTS, backflow emergency cut-off ZMTC, reconnection ZRCN; meter tests split ZCTS (fee), ZMTT, ZHMT, ZFLT [confirm] (IMP-69, IMP-70)"
+    },
+    {
+     "b": "Customer-request disconnection (reason 03) created in S/4 from the order code (option A, recommended) (IMP-63, IMP-64)"
+    },
+    {
+     "b": "Back office only: illegal-connection removal ZRMU / ZRMI and delivery codes ZDWR, ZDCC, ZHDB, ZTAG, ZRTP / ZRWP [confirm still used] (IMP-69, IMP-72)"
+    },
+    {
+     "b": "Third-party non-pay variants for HRSD, JCSA, York County and the City of Poquoson (IMP-62)"
+    },
+    {
+     "b": "No longer needed: legacy ZBWC – S/4 standard completion; bulk work-order completion target through SC-X02 [confirm] (IMP-45, IMP-66)"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "SCv2 Output Management not used – letters via S/4 (D3 / D7)",
+   "with": "SCv2 Output Management not used – letters via S/4 (D3 / D7; letter list in 2.11)",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "3. Licensing and Enablement Checklist",
+    "nth": 0
+   },
+   "after_row_contains": "Custom logic enablement",
+   "rows": [
+    [
+     "S/4 FUE licences for CSR dialog users",
+     "S/4 mashups and quick links (SC-X02)",
+     "Confirm FUE sizing (CDD-01, question CC.1) (IMP-14)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "1. Scope Summary",
+   "where": "after",
+   "blocks": [
+    {
+     "p": "Version 1.3 (30 December 2026) applies the client documents received 23-30 Dec 2026. No area changes its scope decision.",
+     "bold_lead": "Changes in this version."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 1.3, cover, footer, version history",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Alerts: one catalogue A01a–A20; A01 split; new A13–A20; icons mapped (2.8)",
+        "IMP-28 to IMP-32",
+        "G12 v1.2; CDD 03 v0.2; Alerts and Special.pptx"
+       ],
+       [
+        "3",
+        "Service orders: 65 NNWW order codes plus ZRCN, ZSMA; shut-off, reconnection, meter-test and back-office codes (2.15)",
+        "IMP-62 to IMP-73",
+        "CDD 07 v0.2; BPD 06 v0.7; Service Order.pptx"
+       ],
+       [
+        "4",
+        "Water-quality order type ZWQ / ZWQV removed; ZWQL case instead (2.9, 2.15)",
+        "IMP-71",
+        "CDD 07 v0.2; BPD 07 v0.7"
+       ],
+       [
+        "5",
+        "Fee products: re-read, trip, NPCO / NPMO, meter test (2.9)",
+        "IMP-64, IMP-69, IMP-70",
+        "CDD 07 v0.2"
+       ],
+       [
+        "6",
+        "New fields Z_BANKR_*, Z_MIPORTAL_REG, Z_ACCT_PASSWORD; premise RSG, lot number, MRU (2.11)",
+        "IMP-07, IMP-10, IMP-59",
+        "FS SC-X03 v0.2; TDD SC-X03 v1.1"
+       ],
+       [
+        "7",
+        "S/4 quick links (SC-X02); letter list D3 / D7 (2.11)",
+        "IMP-42, IMP-43, IMP-45",
+        "BPD 08 v0.7; BPD 09 v0.9; CDD 06 v0.2"
+       ],
+       [
+        "8",
+        "Customer model: relationship types, address usages, address rules, SSN decision, object search, CA categories and defaults (2.12)",
+        "IMP-01 to IMP-11, IMP-19, IMP-27",
+        "CDD 02 v0.3; CDD 06 v0.2; BPD 01 v0.10; BPD 09 v0.9"
+       ],
+       [
+        "9",
+        "Cases: ZCCP retired; real BPEM categories; automatic interactions (D4 fallback); write-back open (2.5)",
+        "IMP-33, IMP-37, IMP-39 to IMP-41",
+        "BPD 03 v0.9; BPD 04 v0.7; BPD 09 v0.9"
+       ],
+       [
+        "10",
+        "Interaction migration: CRM-native records only (2.13)",
+        "IMP-36",
+        "BPD 09 v0.9"
+       ],
+       [
+        "11",
+        "Open points for approvals and categories (2.7, 2.14)",
+        "IMP-34, IMP-57",
+        "BPD 04 v0.7; BPD 09 v0.9"
+       ],
+       [
+        "12",
+        "Licensing: S/4 FUE licences for CSR dialog users (3)",
+        "IMP-14",
+        "BPD 01 v0.10"
+       ],
+       [
+        "13",
+        "E-mail: New Services and demolition mailboxes as channels for ZNSV (2.10)",
+        "IMP-102",
+        "BPD 10 v0.6"
+       ],
+       [
+        "14",
+        "Scope Summary key configuration updated",
+        "All above",
+        "–"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

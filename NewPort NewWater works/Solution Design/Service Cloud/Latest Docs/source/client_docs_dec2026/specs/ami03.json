@@ -1,0 +1,515 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-03 Remote Disconnection and Reconnection v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.2",
+   "with": "Version 0.3"
+  },
+  {
+   "op": "replace",
+   "find": "AMI-BPD-03 Remote Disconnection and Reconnection v0.2",
+   "with": "AMI-BPD-03 Remote Disconnection and Reconnection v0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "after_row_contains": "18 December 2026",
+   "rows": [
+    [
+     "0.3",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-58, IMP-64, IMP-65, IMP-66). Disconnection reasons 01 / 03 and document statuses; reconnection basis and reason-03 reconnection; as-is vacant disconnection and one vacancy rule; run suspension replacing ZAMI_STOP_DUNN; legacy ZBWC and CRM-80-802 / 804 / 806 / 807 / 808; data migration and training.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 (30 December 2026) applies the client documents received 23-30 December 2026. Values not given by the client are marked [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.3, file name, document control",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Run suspension by a supervisor (A3.7 step 55) with audit; replaces custom job ZAMI_STOP_DUNN; question 03.R4",
+        "IMP-58",
+        "Master List IS-U (Billing): Stop BR3 Dunning Job – ZAMI_STOP_DUNN"
+       ],
+       [
+        "3",
+        "Disconnection reasons 01 / 03 (vacant, third party [confirm]) and statuses 20 / 21 / 22 / 99; same codes in the remote-eligible list",
+        "IMP-64",
+        "Disconnections and Reconnections.pptx s.19, 24-26; CDD-07"
+       ],
+       [
+        "4",
+        "Manual reconnection: reconnection basis on the ZCOL case (supervisor for partial / without payment); reason-03 reconnection by turn-on ZMTS",
+        "IMP-64",
+        "Disconnections and Reconnections.pptx s.26-29; CDD-07 (basis values)"
+       ],
+       [
+        "5",
+        "As-is vacant disconnection recorded (A3.4 step 40); one vacancy rule with BPD-02 / BPD-05; B11 / 03.R3 partly answered",
+        "IMP-65",
+        "Disconnections and Reconnections.pptx s.17"
+       ],
+       [
+        "6",
+        "ZBWC (document completion batch) replaced by S/4 completion on AMI confirmation or Clevest completion; exception for stuck documents",
+        "IMP-66",
+        "Disconnections and Reconnections.pptx s.12, 17; ME-01 SWAP FSD s.4.1"
+       ],
+       [
+        "7",
+        "CRM-80-802 / 804 / 806 / 807 / 808 retired (legacy table)",
+        "IMP-66",
+        "Disconnections and Reconnections.pptx s.33-37"
+       ],
+       [
+        "8",
+        "New section Data Migration and Training",
+        "IMP-64, IMP-66",
+        "–"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Current Pain Points for NNWW",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Custom jobs run the disconnection documents: batch ZBWC completes them and ZAMI_STOP_DUNN stops the BR3 dunning job; there is no logged suspension step"
+    },
+    {
+     "b": "Manual reconnection without payment or with partial payment is a CRM pop-up (CRM-80-808) with an e-mail to the approver"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Dunning activity for advanced meters creates the disconnection document (processing variant DUNN), one order per advanced meter",
+   "with": "Dunning activity for advanced meters creates the disconnection document (processing variant DUNN, disconnection reason 01 non-payment, document status 20 started), one order per advanced meter"
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #7, #12, #84, #86, #96, #101.",
+   "with": "Replaces legacy objects #7, #12, #84, #86, #96, #101 and batch ZBWC (the AMI confirmation completes the document)."
+  },
+  {
+   "op": "replace",
+   "find": "remote reconnection fee; document completed. Fit to standard: Standard; development AM-I05, AM-E07. Replaces legacy objects #8, #13, #100.",
+   "with": "remote reconnection fee; document completed (status 99). Manual reconnection without full payment needs a supervisor and a reconnection basis on the ZCOL case (full payment / partial payment (supervisor) / without payment (supervisor) / arrangement / agency pledge); Collections then creates the reconnection in the disconnection document (status 21 -> 22; field order code ZRCN when not remote). A customer-request shut-off (reason 03) is restored with a turn-on order (ZTO, code ZMTS), sent remotely when the valve was closed remotely; no payment check. Fit to standard: Standard; development AM-I05, AM-E07. Replaces legacy objects #8, #13, #100, ZBWC, CRM-80-804 and CRM-80-808 (retired)."
+  },
+  {
+   "op": "replace",
+   "find": "Move-out final read (on-demand), vacancy disconnect after policy days;",
+   "with": "Move-out final read (on-demand), vacancy disconnect (as-is: created automatically from the back end when the premise is vacant after move-out, completed by ZBWC; to-be days and exceptions open – 03.R3, one rule with BPD-02 / BPD-05);"
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #5, #6, #10, #11, #82.",
+   "with": "Replaces legacy objects #5, #6, #10, #11, #82 and ZBWC for vacant documents."
+  },
+  {
+   "op": "replace",
+   "find": "Integration Suite emergency-stop flag. Fit to standard: Standard + extension; development AM-W01. Replaces legacy objects #86, #104.",
+   "with": "Integration Suite emergency-stop flag; a supervisor can suspend the remote disconnection run (AM-E07) with reason and audit. Fit to standard: Standard + extension; development AM-W01, AM-E07. Replaces legacy objects #86, #104 and custom job ZAMI_STOP_DUNN (stop BR3 dunning job) [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "Key design decisions to confirm: Notice period and release gate; protected customers; unattended reconnect conditions; retries before truck roll; dual-approval scope.",
+   "with": "Key design decisions to confirm: Notice period and release gate; protected customers; unattended reconnect conditions; retries before truck roll; dual-approval scope; vacancy rule (one rule with BPD-02 / BPD-05); remote-eligible reason codes."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A3.3 Remote reconnection after payment",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Payment clearing the disconnection amount posted",
+   "rows": [
+    [
+     "15",
+     "No full payment: CSR records the reconnection basis on the ZCOL case (partial or without payment need supervisor approval); Collections creates the reconnection in the disconnection document (status 22).\n[SCv2 / S/4HANA; Partial payment = half of the amount incl. cut-off fee, rest on an instalment plan (NPCO 14 days, NPMO 7 days) (CDD-07).]",
+     "ZCOL case; Change Disconnection Document",
+     "CSR; Credit & Collections supervisor"
+    ],
+    [
+     "17",
+     "Reason-03 shut-off (customer request): CSR creates a turn-on order (ZTO, code ZMTS); remote reconnect if the disconnect was remote, else Clevest.\n[SCv2 / S/4HANA; No payment check.]",
+     "ZTO order ZMTS",
+     "CSR"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Remote reconnection fee posted; document completed.",
+   "with": "Remote reconnection fee posted; document completed (status 99) in S/4 standard – no ZBWC batch."
+  },
+  {
+   "op": "replace",
+   "find": "If no move-in within policy days, a vacancy disconnection document (reason vacant) is created and sent remotely.",
+   "with": "As-is: S/4 creates a vacant disconnection document from the back end when the premise is vacant after move-out; ZBWC completes it. To-be: if no move-in within [confirm days], a vacancy document (vacant reason code [confirm]) is created and sent remotely – rule to align with BPD-02 / BPD-05 (03.R3)."
+  },
+  {
+   "op": "replace",
+   "find": "Excludes supply guarantee / fire lines.",
+   "with": "Excludes supply guarantee / fire lines; owner allocation [confirm]."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A3.7 Dual approval, command hold and emergency stop",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Send run checks approval",
+   "rows": [
+    [
+     "35",
+     "Supervisor suspends or resumes the disconnection run (replaces ZAMI_STOP_DUNN)",
+     "AM-E07 run suspension",
+     "NNWW user (S/4 Fiori / SCv2)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A3.7 Dual approval, command hold and emergency stop",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Emergency stop set in Integration Suite",
+   "rows": [
+    [
+     "55",
+     "Supervisor suspends the remote disconnection run (all, or one service area) and later resumes it; suspended orders are re-dated. Today custom job ZAMI_STOP_DUNN stops the BR3 dunning job.\n[S/4HANA; Reason, user and time logged; reconnects not affected [confirm].]",
+     "AM-E07 run suspension (daily limit 0 / run lock)",
+     "Credit & Collections supervisor (Z_AMI_SUPERVISOR)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Disconnection reasons: 01 non-payment (dunning), 03 customer request, vacant and third-party per jurisdiction [confirm codes]; each has its own processing variant. Document statuses: 20 started, 21 disconnected [confirm], 22 reconnection started, 99 completed (CDD-07)."
+    },
+    {
+     "b": "The remote-eligible reason list (ZAMI_RCD_REASON) uses the same reason codes as BPD-05, CDD-07 and data migration."
+    },
+    {
+     "b": "Reconnection without payment or with partial payment needs a supervisor and a reconnection basis on the ZCOL case."
+    },
+    {
+     "b": "A reason-03 shut-off is restored with turn-on code ZMTS, without a payment check."
+    },
+    {
+     "b": "Only a supervisor suspends or resumes the remote disconnection run; every suspension is logged with reason, user and time."
+    },
+    {
+     "b": "The disconnection document is completed by the AMI confirmation or the Clevest completion, never by a separate batch."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "AND the disconnection reason is on the remote-eligible list;",
+   "with": "AND the disconnection reason is on the remote-eligible list (same codes as BPD-05 / CDD-07: 01 non-payment, 03 customer request, vacant and third-party [confirm]);"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Remote Disconnection Operating Model",
+    "nth": 0
+   },
+   "after_row_contains": "Weather and holiday protection",
+   "rows": [
+    [
+     "Run suspension",
+     "A supervisor can suspend the remote disconnection run (all or per service area) and resume it; suspended orders are re-dated; replaces ZAMI_STOP_DUNN\nConfigured in: AM-E07 (daily limit 0 / run lock), audit log"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Remote Disconnection Operating Model",
+    "nth": 0
+   },
+   "after_row_contains": "Completion reads",
+   "rows": [
+    [
+     "Document completion",
+     "Today batch ZBWC completes disconnection documents. Target: the AMI confirmation (status 27 + read) or the Clevest completion completes the document in S/4 standard; EC86 for manual edit [confirm]\nConfigured in: Processing variants; AM-I05"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Disconnection reason codes 01 / 03 / vacant / third-party (HRSD, JCC / JCSA, York County, Poquoson) with processing variants [confirm vacant and third-party codes] (CDD-07)."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-E07",
+   "col": 1,
+   "text": "AM-E07 Remote disconnection eligibility, volume control and weather protection – Valve-capability, protection, notice, moratorium and hold checks; remote-eligible reason list (01, 03, vacant, third party); fallback routing to Clevest (EN-08); daily limit, cut-off time, send slots, weather / holiday re-dating; supervisor run suspension with audit (replaces ZAMI_STOP_DUNN)"
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy CRM / ECC objects replaced",
+     "level": 3
+    },
+    {
+     "p": "Legacy developments and custom jobs from the client documents of December 2026 and their future handling (same as BPD-05 and the RICEFW register)."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Function today",
+       "Future handling",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "ZBWC",
+        "Batch completes disconnection documents; bulk work-order completion",
+        "Replace – S/4 completion on AMI confirmation / order completion, EC86, Clevest completion + BPEM WDM1 rework (#98, #105) [confirm]",
+        "IMP-66"
+       ],
+       [
+        "ZAMI_STOP_DUNN",
+        "Stops the BR3 (AMI) dunning / remote disconnection run",
+        "Replace – AM-E07 run suspension, weather protection + emergency-stop flag [confirm]",
+        "IMP-58"
+       ],
+       [
+        "CRM-80-802 / -806",
+        "Edit / unlock disconnection document in ECC (EC86)",
+        "Retire – back office in S/4; SC-X02 [confirm]",
+        "IMP-66"
+       ],
+       [
+        "CRM-80-804",
+        "Interaction record for reconnection 01 / 03",
+        "Retire – timeline (automatic contact / D4)",
+        "IMP-66"
+       ],
+       [
+        "CRM-80-807",
+        "Transaction launcher: create disconnection document",
+        "Retire – order code creates the document (BPD-05)",
+        "IMP-66"
+       ],
+       [
+        "CRM-80-808",
+        "Reconnection action, pop-up 'without / partial payment'",
+        "Retire – ZCOL reconnection basis; ZRCN / ZMTS",
+        "IMP-64, IMP-66"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "ECC today: No dual approval, hold or emergency stop",
+   "with": "ECC today: No dual approval or hold; run stopped by custom job ZAMI_STOP_DUNN"
+  },
+  {
+   "op": "replace",
+   "find": "ECC today: Custom status repair (#96, #102, #103)",
+   "with": "ECC today: Custom status repair (#96, #102, #103); batch ZBWC completes documents"
+  },
+  {
+   "op": "replace",
+   "find": "ECC today: Manual order after payment",
+   "with": "ECC today: Manual order after payment; CRM pop-up for reconnection without / with partial payment (CRM-80-808)"
+  },
+  {
+   "op": "replace",
+   "find": "ECC today: Custom programs for move valve actions (#5, #6, #10, #11)",
+   "with": "ECC today: Custom programs for move valve actions (#5, #6, #10, #11); vacant premises shut off automatically from the back end"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Valve action done but document still open (today ZBWC)",
+     "Daily exceptions report",
+     "Pending-disconnection worklist (AM-R01); BPEM case WDM1 [confirm] (owner: Credit & Collections)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "To confirm",
+     "ZAMI_STOP_DUNN is replaced by the AM-E07 run suspension and the emergency-stop flag (IMP-58, question 03.R4)"
+    ],
+    [
+     "To confirm",
+     "Remote-eligible reasons: 01 and vacant proposed; 03 and third-party jurisdiction reasons [confirm] (IMP-64, question 03.R5)"
+    ],
+    [
+     "To confirm",
+     "Vacant premises (IMP-65): today shut off automatically after move-out; one rule (days, exceptions) for BPD-02, BPD-05 and AMI-BPD-03 (question 03.R3, BPD-05 05.41)"
+    ],
+    [
+     "To confirm",
+     "ZBWC retired: the AMI confirmation or Clevest completion completes the document (IMP-66)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Business Process Impacts",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Data Migration and Training",
+     "level": 2
+    },
+    {
+     "h": "Data migration",
+     "level": 3
+    },
+    {
+     "b": "Open disconnection documents migrate with reason (01, 03, vacant, third party) and status (20, 21, 22) (AM-C02); the same codes feed the remote-eligible list [confirm] (IMP-64)."
+    },
+    {
+     "b": "ZBWC and ZAMI_STOP_DUNN are switched off at the command-authority cutover; open documents are completed or migrated first (IMP-58, IMP-66)."
+    },
+    {
+     "h": "Training",
+     "level": 3
+    },
+    {
+     "b": "CSRs: reconnection basis on the ZCOL case; reason-03 reconnection by ZMTS; no ECC launcher or CRM pop-up (IMP-64, IMP-66)."
+    },
+    {
+     "b": "Collections supervisors: suspend and resume the remote disconnection run; review the pending-disconnection worklist instead of ZBWC (IMP-58, IMP-66)."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "03.R3",
+   "col": 1,
+   "text": "Should vacancy disconnection be remote by default, and after how many days? – Partly answered: as-is the vacant disconnection is automatic (s.17). Open: days, exceptions (owner allocation, fire lines) and whether BPD-02's 'leave water on' is intended; one rule with BPD-02 (02.28) and BPD-05 (05.41)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "B11",
+   "col": 1,
+   "text": "Move-out: should a vacated premise be disconnected remotely, after how many days, and are there exceptions (landlord agreements, seasonal)? – Partly answered: today a vacant disconnection document is created automatically from the back end after move-out and ZBWC completes it (Disconnections and Reconnections.pptx s.17). Days, exceptions and the to-be rule still open (03.R3)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "03.R4",
+     "What is BR3 and the ZAMI_STOP_DUNN job? Who runs it, when, and for what reason? Is the AM-E07 run suspension with emergency-stop flag an adequate replacement? (IMP-58, BPD-05 05.42)"
+    ],
+    [
+     "03.R5",
+     "Which disconnection reasons may be executed remotely (01, 03, vacant, third party)? What are the vacant and third-party codes and the meaning of status 21? (IMP-64, BPD-05 05.40)"
+    ],
+    [
+     "03.R6",
+     "May a reconnection without payment or with partial payment (supervisor approved) be sent remotely at once? Who approves and is the e-mail to the approver still needed? (IMP-64)"
+    ]
+   ]
+  }
+ ]
+}

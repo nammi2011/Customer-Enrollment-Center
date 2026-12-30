@@ -1,0 +1,398 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.2.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/BPD Drafts/AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.2",
+   "with": "Version 0.3"
+  },
+  {
+   "op": "replace",
+   "find": "AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.2",
+   "with": "AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "after_row_contains": "18 December 2026",
+   "rows": [
+    [
+     "0.3",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-83, IMP-85). Storm mode groups events by collector from the daily Sentryx Device to Hub report; collector reference list; new event type NOFLOW; Sentryx alert-text value map (LEAK, NOFLOW, COMM); open questions D01, F06, F11 partly answered.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 applies the client documents received 23-30 Dec 2026 (impact register IMP-nn)."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.3, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Storm mode (A4.4) groups events by collector: daily Device to Hub report loaded into an Integration Suite data store (new step 05)",
+        "IMP-83",
+        "Excergy AMI to GIS Integration Review p.9"
+       ],
+       [
+        "3",
+        "Collector reference list (Ccom ID, coordinates, last contact) in master data; also used by the AMI-BPD-05 network report",
+        "IMP-83",
+        "Excergy AMI to GIS Integration Review p.8"
+       ],
+       [
+        "4",
+        "F11 partly answered; new question 04.R4 on Device to Hub delivery",
+        "IMP-83",
+        "Excergy AMI to GIS Integration Review p.8-9"
+       ],
+       [
+        "5",
+        "New event type NOFLOW: stopped-meter check (on-demand read, Clevest ZCKM check order); ignored for vacant / locked premises (A4.3 step 45)",
+        "IMP-85",
+        "Excergy AMI to GIS Integration Review p.10"
+       ],
+       [
+        "6",
+        "Sentryx alert-text value map: Large Leak Detected → LEAK, No Flow Detected → NOFLOW, Unable to Read Device → COMM",
+        "IMP-85",
+        "Excergy AMI to GIS Integration Review p.10"
+       ],
+       [
+        "7",
+        "D01 and F06 partly answered; new questions 04.R3 (NOFLOW rules) and 04.R5 (full alert list); new story AST-04.009",
+        "IMP-85",
+        "Excergy AMI to GIS Integration Review p.10"
+       ],
+       [
+        "8",
+        "FRICE-W AM-E08 and AM-I07 scope updated; business rules, exceptions and master data updated",
+        "IMP-83, IMP-85",
+        "Excergy AMI to GIS Integration Review p.8-10"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Integration Suite detects mass communication loss per collector; one summary case; individual cases suppressed.",
+   "with": "Integration Suite detects mass communication loss per collector; one summary case; individual cases suppressed. The device-to-collector link comes from the daily Sentryx Device to Hub report (Device Id, Socket Id, Primary Hub, Hops, Primary Upload Parent), kept in an Integration Suite data store."
+  },
+  {
+   "op": "replace",
+   "find": "Event Management: event type → BRFplus function (based on ISU_AMI_EM_EXPR) creating BPEM case, notification, service order or contact;",
+   "with": "Event Management: event type (LEAK, HIGHUSE, COMM, NOFLOW, TAMPER, HEALTH, VALVE, DATAQ) → BRFplus function (based on ISU_AMI_EM_EXPR) creating BPEM case, notification, service order or contact;"
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Design",
+    "A4.3 Meter and network events"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Sentryx sends alerts as text. One value map in Integration Suite turns each alert text into an SAP event type (mapping owned by AM-E08). Alert texts from the Sentryx Meter Alerts Report:",
+     "bold_lead": "Sentryx alert value map (v0.3)."
+    },
+    {
+     "table": {
+      "header": [
+       "Sentryx alert text",
+       "SAP event type",
+       "Action"
+      ],
+      "rows": [
+       [
+        "Large Leak Detected",
+        "LEAK",
+        "A4.1 leak flow; LEAK_FOLLOWUP rule"
+       ],
+       [
+        "No Flow Detected",
+        "NOFLOW",
+        "Stopped-meter check: on-demand read, then Clevest check order (ZCKM Check Meter [confirm]) if still zero; ignore vacant / locked premises"
+       ],
+       [
+        "Unable to Read Device",
+        "COMM",
+        "Communication loss: counted for storm mode (A4.4); single device → silent endpoint (A1.4)"
+       ],
+       [
+        "Other alert texts",
+        "[confirm]",
+        "Not in the map → unmapped event code integration case"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Tamper / comm loss / reverse flow",
+   "with": "Tamper / comm loss / reverse flow / no flow"
+  },
+  {
+   "op": "replace",
+   "find": "endpoint battery low, no-read).",
+   "with": "endpoint battery low, no-read, no flow)."
+  },
+  {
+   "op": "replace",
+   "find": "Event code list mapped in CDD-A05.",
+   "with": "Event code list mapped in CDD-A05; alert texts mapped by the value map in A4.3."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A4.3 Meter and network events",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Tamper / reverse flow: command hold set",
+   "rows": [
+    [
+     "45",
+     "No flow (NOFLOW): stopped-meter check. On-demand read; if flow is still zero, Clevest check order (ZCKM Check Meter [confirm]) with device location. Vacant or locked premises are ignored.\n[S/4HANA; BRFplus; days of zero flow [confirm].]",
+     "AMI Event Management / on-demand read / Clevest order",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Storm detection per collector",
+   "with": "Storm detection per collector (Device to Hub data store)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A4.4 Storm mode for mass communication loss",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Description",
+   "rows": [
+    [
+     "05",
+     "Daily Device to Hub load",
+     "Cloud Integration iFlow (data store)",
+     "Integration Suite"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "A4.4 Storm mode for mass communication loss",
+     "Detailed Procedure Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Description",
+   "rows": [
+    [
+     "05",
+     "Daily Sentryx Device to Hub report (Device Id, Socket Id, Primary Hub, Hops, Primary Upload Parent) loaded into an Integration Suite data store.\n[Integration Suite; Device without hub → grouped as unknown collector [confirm].]",
+     "Device-to-collector load",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Integration Suite counts communication-loss events per collector within 60 minutes.",
+   "with": "Integration Suite counts communication-loss events per collector (Primary Hub from the data store) within 60 minutes."
+  },
+  {
+   "op": "replace",
+   "find": "Links to collector.]",
+   "with": "Links to collector (Ccom ID).]"
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Controls",
+    "Business Rules"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Sentryx alert texts map to SAP event types by one value map: Large Leak Detected → LEAK, No Flow Detected → NOFLOW, Unable to Read Device → COMM; an unmapped text creates an integration case."
+    },
+    {
+     "b": "No flow (NOFLOW) starts a stopped-meter check; it is ignored for vacant or locked premises."
+    },
+    {
+     "b": "Storm mode groups events by the device's primary hub (collector) from the daily Device to Hub report."
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business Process Controls",
+    "Master Data Considerations"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Collector reference list (Ccom ID, latitude, longitude, install date, last contact date) from the Sentryx Collector Report; used for storm summary cases and the AMI-BPD-05 network report."
+    },
+    {
+     "b": "Device-to-collector link (Device Id, Socket Id, Primary Hub) refreshed daily from the Device to Hub report; not stored in S/4."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "No flow on vacant / locked premise",
+     "NOFLOW event",
+     "Ignored; no case (owner: AMI operations)"
+    ],
+    [
+     "Device not in Device to Hub data",
+     "Storm grouping",
+     "Grouped as unknown collector; reconciliation (A1.6) [confirm] (owner: AMI operations)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-E08 AMI event processing rules",
+   "col": 1,
+   "text": "AM-E08 AMI event processing rules and BPEM mapping – Event types and BRFplus functions (copy of ISU_AMI_EM_EXPR) mapping Sentryx event categories to BPEM cases, holds, on-demand reads and service orders; ISU_AMI_EM_CORE only for a custom result structure (EN-09). v0.3: new event type NOFLOW (stopped-meter check) and Sentryx alert-text value map (LEAK, NOFLOW, COMM)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "AM-I07 Meter and network events",
+   "col": 1,
+   "text": "AM-I07 Meter and network events with storm mode – Device and network events normalised to SAP categories, storm-mode suppression, bulk event create (AMI-13). v0.3: daily Device to Hub load into an Integration Suite data store for per-collector grouping; collector reference list"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Which Sentryx alerts are enabled today",
+   "col": 1,
+   "text": "Which Sentryx alerts are enabled today (continuous flow, high usage, no communication, tamper, reverse flow, battery) and where do they go: portal only, Sentryx queue, e-mail, SAP? Partly answered (v0.3): the Sentryx Meter Alerts Report shows Large Leak Detected, No Flow Detected and Unable to Read Device (Excergy AMI to GIS Integration Review p.10). Where they go: open."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "What is the vendor event catalogue",
+   "col": 1,
+   "text": "What is the vendor event catalogue for the installed meter and node models (codes, severities, clear pairing), and which events can be filtered before they reach SAP? Partly answered (v0.3): three alert texts known and mapped (LEAK, NOFLOW, COMM; Excergy review p.10). Codes, severities and clear pairing: open."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "What monitoring, status API or NOC feed",
+   "col": 1,
+   "text": "What monitoring, status API or NOC feed is available for collector and repeater health, and can the City subscribe to it? Partly answered (v0.3): Sentryx has a Collector Report (Ccom ID, coordinates, install date, last contact date, alive interval) and a Device to Hub Report (Excergy review p.8-9). Status API / NOC feed: open."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "04.R3",
+     "NOFLOW: how many days of zero flow raise the alert, and which premise statuses (vacant, locked, seasonal) suppress it?"
+    ],
+    [
+     "04.R4",
+     "Can Sentryx deliver the Device to Hub and Collector reports daily for all NNWW devices (file or API, time of day)? The report in the Excergy review is an example."
+    ],
+    [
+     "04.R5",
+     "Which other alert texts does the Sentryx Meter Alerts Report use besides Large Leak Detected, No Flow Detected and Unable to Read Device?"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix A – Agile Backlog (SAFe 6)",
+    "nth": 1
+   },
+   "rows": [
+    [
+     "AST-04.009\n(A4.3)",
+     "As a metering specialist, I want no-flow alerts checked so that stopped meters are found early.\nAcceptance criteria:\nGiven a No Flow Detected alert on an occupied premise, when it is processed, then an on-demand read is requested and a Clevest check order (ZCKM) is created if flow is still zero"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,965 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 09 Agent Desktop, Channels and Contact Center v0.9.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.8",
+   "with": "Version 0.9"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "BPD 09 Agent Desktop, Channels and Contact Center v0.9"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.10"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control",
+    "nth": 0
+   },
+   "after_row_contains": "Service catalog model aligned",
+   "rows": [
+    [
+     "0.9",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-01, IMP-02, IMP-10, IMP-12, IMP-13, IMP-15, IMP-28, IMP-29, IMP-30, IMP-32, IMP-33, IMP-34, IMP-36, IMP-37, IMP-38, IMP-45). Utilities object search required; premise search with former customers; RSG, lot number and MRU on the premise; alerts as in the G12 v1.2 catalogue (A01a–A20) and special icons mapped; automatic contacts per utilities process; legacy contact classes; interaction history without duplicate BP contacts; timeline filters; S/4 quick links (SC-X02); legacy objects table and new questions 09.55, 09.58–09.66.",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.9 applies the client documents received 23-30 December 2026 (impact register). Codes and IDs are the same as in G12 FDD/TDD v1.2, CDD 02 v0.3, CDD 03 v0.2 and FS SC-X03 v0.2."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Utilities object search is required: device (meter) number, device location, installation, IS-U contract, print document, S/4 order [to test]. 1.2 step 10, search options, decision; 09.39 answered; new 09.58",
+        "IMP-01",
+        "Business Partner Identification Search.pptx, slides 21, 23, 32"
+       ],
+       [
+        "2",
+        "Premise search shows current and former customers; the agent confirms one. To test; fallback premise occupant list (BPD-01 3.6). Rule, step 20; new 09.59",
+        "IMP-02",
+        "Business Partner Identification Search.pptx, slides 24, 31; CRM Overview.pptx, slides 32-34"
+       ],
+       [
+        "3",
+        "Premise quick view: regional structure group, lot number, MRU (SC-X03, read-only). Notifications per premise [confirm]. 1.2 step 30; 09.55 answered",
+        "IMP-10",
+        "Technical Master Data.pptx, slides 62, 64, 65; CRM Overview.pptx, slide 32"
+       ],
+       [
+        "4",
+        "Saved filter 'Active customers only' [to test]",
+        "IMP-12",
+        "Business Partner Identification Search.pptx, slides 33, 35"
+       ],
+       [
+        "5",
+        "Verification questions stay open: the client file 'Security Questions' covers developer keys and licensing only. Note at 09.6 and 09.30; assumption",
+        "IMP-13",
+        "NNWW - Security Questions.pptx, slides 1-6; Master List, sheet 'Security & Roles'"
+       ],
+       [
+        "6",
+        "New question 09.60 on supervisor broadcast messages; scratch pad replaced by interaction notes (training)",
+        "IMP-15",
+        "Business Partner Identification Search.pptx, slides 15-16"
+       ],
+       [
+        "7",
+        "Alerts use the G12 v1.2 catalogue: new A13 write-off, A14 budget billing plan, A15 dunning lock, A16 pending NPMO, A17 meter outs, A18 owner allocation; A02 with jurisdiction. 'Last Return' from Collections > Returns. G12 effort 10–14 days. 09.22 answered in part",
+        "IMP-28",
+        "Alerts and Special.pptx, slides 12, 21, 22; Contract Account Finance.pptx, slide 50; Owner Allocation.pptx, slides 21, 25"
+       ],
+       [
+        "8",
+        "Budget billing eligibility is the automatic alert A19 'not eligible – reason' (today's ECC logic)",
+        "IMP-29",
+        "Contract Account Finance.pptx, slides 65, 72"
+       ],
+       [
+        "9",
+        "A01 split into A01a Critical facility and A01b Critical-need customer (10 supply-guarantee reasons, no medical wording). New 09.61 (workshop 4)",
+        "IMP-30",
+        "Alerts and Special.pptx, slides 12, 21"
+       ],
+       [
+        "10",
+        "13 special icons not rebuilt: mapped to A01a / A01b, A02, A03, A20 future move or the Customer Hub status. 1.6 step 35; new 09.62",
+        "IMP-32",
+        "Alerts and Special.pptx, slides 16, 20"
+       ],
+       [
+        "11",
+        "Each utilities process logs a contact automatically (19 today): 1.3 step 72, rule, decision; S/4 configuration first, D4 events as fallback. New 09.63",
+        "IMP-33",
+        "Interaction Records.pptx, slides 15, 24, 32, 33; Contract Account Finance.pptx, slides 53-54; Billing And Invoicing.pptx, slides 48, 49, 52; Owner Allocation.pptx, slides 16, 27"
+       ],
+       [
+        "12",
+        "Legacy contact classes and actions kept or mapped 1:1, with a proposed contact reason each. 09.8 answered in part",
+        "IMP-34",
+        "Interaction Records.pptx, slide 24"
+       ],
+       [
+        "13",
+        "New section Data Migration: only CRM-native interaction records; about 2.5 million ECC BP contacts not duplicated; load decision in CDD-03",
+        "IMP-36",
+        "Interaction Records.pptx, slides 25, 27, 29, 31"
+       ],
+       [
+        "14",
+        "Write-back of interactions to S/4 BP contacts (cash desk) is open: new 09.64 and decision to confirm",
+        "IMP-37",
+        "Interaction Records.pptx, slide 30"
+       ],
+       [
+        "15",
+        "Timeline filter by contract account and premise [to test]; training for scratch pad, activity clipboard, notes history",
+        "IMP-38",
+        "Interaction Records.pptx, slides 16-23; CRM Overview.pptx, slide 24"
+       ],
+       [
+        "16",
+        "S/4 quick links (SC-X02): GIS map, My Inbox, open-item transfer, account maintenance, return history, meter read correction, EABICO, MR monitor, bulk work order completion [confirm targets]. New 09.65, 09.66",
+        "IMP-45",
+        "Contract Account Finance.pptx, slides 40-42, 57; Billing And Invoicing.pptx, slides 41-45, 53, 54; CRM Overview.pptx, slides 48-59; Customer Letters- Interfaces- Emma Cases.pptx, slides 17-19, 27; Service Order.pptx, slides 44, 54"
+       ],
+       [
+        "17",
+        "New table 'Legacy objects replaced' with the CRM RICEFW IDs; FRICE-W rows added or changed",
+        "All above",
+        "As above"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Terminology",
+    "nth": 0
+   },
+   "after_row_contains": "MiPortal / MiAdmin",
+   "rows": [
+    [
+     "MRU",
+     "Meter reading unit (S/4)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Terminology",
+    "nth": 0
+   },
+   "after_row_contains": "Newport News Waterworks",
+   "rows": [
+    [
+     "NPCO / NPMO",
+     "Non-pay cut-off / non-pay move-out"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Terminology",
+    "nth": 0
+   },
+   "after_row_contains": "SAP Plant Maintenance order",
+   "rows": [
+    [
+     "RSG",
+     "Regional structure group (S/4 connection object)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Associated SAP Model Processes",
+    "nth": 0
+   },
+   "row_contains": "Customer search, Customer Hub",
+   "col": 1,
+   "text": "Customer search, Customer Hub, ISU object search (required); URL mashup to MiAdmin and S/4 quick links (SC-X02)"
+  },
+  {
+   "op": "replace",
+   "find": "Fit to standard: Fit – standard. Replaces legacy objects #229.",
+   "with": "Fit to standard: Fit – standard; the ISU object search is required (configuration). Replaces legacy objects #229, CRM-20-201, CRM-20-202, CRM-20-204, CRM-20-207, CRM-40-401 and CRM-40-422."
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #223, #224, #227, #228.",
+   "with": "Replaces legacy objects #223, #224, #227, #228, CRM-95-201 to CRM-95-207 and the process contacts CRM-60-604 / 605, CRM-70-703 / 704 / 708 and CRM-95-309."
+  },
+  {
+   "op": "replace",
+   "find": "Fit to standard: Gap – NNWW extension; development G12. Replaces legacy objects #214, #221.",
+   "with": "Fit to standard: Gap – NNWW extension; development G12 (catalogue A01a–A20, G12 v1.2). Replaces legacy objects #214, #221, CRM-95-110 / 111 (23 alerts) and CRM-95-101 (special icons)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Agent Desktop – front-office activities",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Open an S/4 function",
+     "Quick links card (SC-X02) by role: GIS map, My Inbox, open-item transfer, account maintenance, return history, meter read correction, EABICO, meter reading monitor, bulk work order completion [confirm S/4 targets]. Replaces the CRM dashboards"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Search options and how to limit them",
+    "nth": 0
+   },
+   "row_contains": "Utilities objects (meter, installation, device)",
+   "col": 1,
+   "text": "Find the premise or contract account from a device (meter) number, device location, installation, IS-U contract, print document number or S/4 order through the S/4 finder; one object per search (Solution Guide 34.7) [to test which objects the finder returns]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Search options and how to limit them",
+    "nth": 0
+   },
+   "row_contains": "Utilities objects (meter, installation, device)",
+   "col": 2,
+   "text": "Communication configuration 'Get Utilities Object IDs' active, iFlow deployed, SOAP binding isu_c4c_v2_object_search in S/4; custom work center with a mashup. NNWW: required – agents use these keys today (CRM-20-202; question 09.39 answered)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Search options and how to limit them",
+    "nth": 0
+   },
+   "after_row_contains": "Contract account and premise (Utilities add-on)",
+   "rows": [
+    [
+     "Premise search – current and former customers",
+     "All business partners of the premise, current and former; the agent confirms one (no auto-confirm, as today, CRM-20-201)",
+     "[to test] whether the premise search returns former occupants. Fallback: premise workspace occupant list (BPD-01 3.6 step 30); no custom search (question 09.59)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Search options and how to limit them",
+    "nth": 0
+   },
+   "after_row_contains": "Global Search (top bar",
+   "rows": [
+    [
+     "Active customers only (filter)",
+     "Only customers with an active contract (replaces the CRM button 'active BP only', CRM-20-204)",
+     "Global Search > Filter Configuration: saved filter 'Active customers only' [to test that the account status can be filtered]. Move-in / move-out dates come from the premise occupant list (CRM-20-207)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Interaction Log and automatic interaction creation",
+    "nth": 0
+   },
+   "row_contains": "S/4 contacts (BP contacts, events)",
+   "col": 1,
+   "text": "Automatic: replicated to the customer timeline (read-only); not counted as agent contacts. Each utilities process creates a BP contact with today's class / action (process 1.3 step 72)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "1.2 Customer identification and verification",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Agent searches by BP number, name, phone",
+   "col": 1,
+   "text": "Agent searches by BP number, name, phone, e-mail or mailing address in Global Search or the Agent Desktop search (prefix search and the * wildcard). Agent searches by contract account ID or premise ID in the Agent Desktop search, and by service address in the Premises list filter. Agent finds the premise or contract account from a utilities object with the Utilities object search (Get Utilities Object IDs) – required for NNWW: device (meter) number, device location, installation, IS-U contract, print document number and S/4 order [to test which objects the S/4 finder returns]. Legacy account numbers are stored as identification numbers. Identification numbers (last 4 of SSN or Federal Tax ID, driver's licence) narrow a name search only [to test as a searchable field; SSN storage per CDD-02 decision D-02-01]. Subdivision search: question 09.58. / [SCv2; Replaces the CRM search keys of CRM-20-202. One object per search.]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "1.2 Customer identification and verification",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "System returns matches from SCv2",
+   "col": 1,
+   "text": "System returns matches from SCv2 and, for utilities objects, real-time from S/4, showing BP, CA, premise address and account status (active, final, inactive). A premise search lists the current and former business partners of the premise; the agent confirms one (no auto-confirm, as today) [to test: does the premise search return former occupants?]. Fallback: the occupant list in the premise workspace (BPD-01 3.6 step 30); no custom search. The saved filter 'Active customers only' limits the list [to test]. / [SCv2; Replaces CRM-20-201, CRM-20-204, CRM-20-207.]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "1.2 Customer identification and verification",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Agent selects the account; Customer Hub opens",
+   "col": 1,
+   "text": "Agent selects the account; Customer Hub opens with CA, premise, balance, open cases and alerts in the header. This replaces the CRM '80% screen': BP, name, service address and telephone from the customer header; premise address, premise type, owner and service status (disconnected or not) from the premise header; device and device location (with notes) from the meter quick view; regional structure group, lot number and MRU in the premise quick view as read-only SC-X03 fields (Z_REGSTRUCTGRP, Z_LOT_NUMBER, Z_MRU); creditworthiness, security deposit and collective contract account from the CA header, and incoming payment method from the CA quick view; BB difference from the Payment Plan card; disconnection, return and write-off counts from Collection Analysis; last return (date and amount) from Collections > Returns; G12 alerts for budget billing not eligible (A19), meter outs in 12 months (A17), write-off (A13) and owner allocation (A18). Connection object and PM / water quality notifications per premise: placement [confirm] (09.55). / [SCv2; Replaces CRM-40-401, CRM-40-422, CRM-60-601, CRM-95-302.]"
+  },
+  {
+   "op": "replace",
+   "find": "Contact class / action mapped to the contact reason (CDD-03).]",
+   "with": "Today's contact classes / actions are kept in S/4 or mapped 1:1, and each maps to one contact reason (CDD-03; see 'Legacy contact classes and actions').]",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "1.3 Interaction logging and customer timeline",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "BP contacts created in S/4 by batch and dialog processes",
+   "rows": [
+    [
+     "72",
+     "Each utilities process creates a contact automatically, as today: move-in, move-out, force move-out, edit and reverse moves, owner allocation and cancel property, convert to bankruptcy, post charge / credit, back out / rebill, instalment plan, budget billing plan, meter reading entry and plausible / implausible release, edit contract account, reconnection. A note is required where it is today (for example move-in, move-out, post charge / credit, instalment plan, back out / rebill, edit contract account, reconnection); none for reversals, owner allocation, cancel property, BBP letters, force move-out (Interaction Records.pptx slide 24). / [S/4HANA; Configuration first: S/4 automatic customer contact per process, replicated to the timeline [confirm that the add-on wizards trigger it]. Fallback: new D4 timeline events from EV-09 (owner allocation, invoice reversed / rebilled, read corrected / released) within the limit of 30 custom timeline events. Replaces CRM-95-206 / 207, CRM-60-604 / 605, CRM-70-703 / 704 / 708, CRM-95-309.]",
+     "Automatic customer contact (S/4); BCONT replication; D4 (fallback)",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Agent reviews the unified timeline, filtered by channel, type, category or date range.",
+   "with": "Agent reviews the unified timeline, filtered by channel, type, category, date range, contract account or premise [to test the premise filter], and searches on subject or date. This replaces the CRM interaction history, notes history and the activity clipboard filter (CRM-95-202)."
+  },
+  {
+   "op": "replace",
+   "find": "Legacy CRM 7.0 interaction records are shown on the timeline as the read-only Legacy Note type.",
+   "with": "Legacy CRM 7.0 interaction records are shown on the timeline as the read-only Legacy Note type. Only CRM-native records are migrated; CRM copies of ECC BP contacts are not (see Data Migration)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "1.6 Business alerts (collections, safety, critical-need, bankruptcy)",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "row_contains": "S/4 function module (copied from ISU_C4C_V2_ALERTS_GET",
+   "col": 1,
+   "text": "S/4 function module Z_ISU_C4C_V2_ALERTS_GET (copied from ISU_C4C_V2_ALERTS_GET, Note 3618340) evaluates the G12 v1.2 catalogue: A01a critical facility and A01b critical-need customer (S/4 supply guarantee and its reason: hospital, nursing home, dialysis center, fire halls, police, ambulance service, water treatment plant / life support, medical condition, in-home dialysis – no medical wording in the text); A02 pending non-pay cut-off (NPCO) or disconnected, with jurisdiction (NNWW, PQ, YC, JCC); A03 bankruptcy; A04 payment arrangement; A05 cash only; A06 estimated reads; A07 lead service line; A08 backflow overdue; A13 write-off (only after the written-off contract account is confirmed); A14 budget billing plan active; A15 dunning lock with reason; A16 pending non-pay move-out (NPMO) with jurisdiction; A17 meter outs in 12 months; A18 owner allocation active; A19 budget billing not eligible with reason (today's ECC eligibility logic); A20 future-dated move-in or move-out. Not in G12 [confirm]: deceased, safety hazard, open AMI leak flag, the collection strategy that replaces dunning procedure 07. Open high-priority cases are SCv2 internal alerts (A09–A12). / [S/4HANA; Replaces the 23 CRM alerts (CRM-95-110 / 111) and the 80% screen fields (CRM-60-601, CRM-60-625 / 635, CRM-95-302).]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "1.6 Business alerts (collections, safety, critical-need, bankruptcy)",
+     "Process Flow Steps"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Z_ISU_C4C_V2_ALERTS_GET",
+   "rows": [
+    [
+     "35",
+     "The 13 CRM special icons (CRM-95-101) are not rebuilt: Bankruptcy → A03; Disconnection, Contract Cut Off, Contract Disconnected, Installation (Manual / Dunning Cut off Pending) → A02; Supply Guarantee → A01a / A01b; Future Move In / Out → A20; Reconnection, active / inactive contract and Installation Regular → Customer Hub contract status. / [SCv2; Icons still needed: question 09.62.]",
+     "Alerts; Customer Hub status",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Alerts are returned with priority (1 critical, 2 high, 3 information) and text, and displayed in the banner sorted by priority.",
+   "with": "Alerts are returned with group (HIGH red, MEDIUM yellow, INFO green) and text, and displayed in the banner, red first (G12 catalogue A5.1)."
+  },
+  {
+   "op": "replace",
+   "find": "e.g. bankruptcy: no collection discussion, refer to collections;",
+   "with": "e.g. bankruptcy: no collection discussion, refer to collections; write-off: explain how the balance is reinstated (BPD-05 7.7);"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-03, CG-04 and CG-09)",
+    "nth": 0
+   },
+   "row_contains": "External alerts A01–A08",
+   "col": 1,
+   "text": "External alerts A01a–A08 and A13–A20 from S/4 (G12 v1.2 catalogue A5.1) and internal alerts A09–A12, in groups HIGH / MEDIUM / INFO (5.0.0J, 5.0.0JA, G12)"
+  },
+  {
+   "op": "insert",
+   "heading": "Business Rules",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "A premise search shows the current and former business partners of the premise; the agent confirms one."
+    },
+    {
+     "b": "Each utilities process (moves, owner allocation, bankruptcy, charge / credit, back out / rebill, instalment plan, budget billing, meter read entry or release, CA change, reconnection) logs a BP contact with its contact class / action; a note is mandatory where today's list requires it (Interaction Records.pptx slide 24)."
+    },
+    {
+     "b": "Alert texts never name a medical condition; supply-guarantee reasons show only as 'Critical facility' or 'Critical-need customer'."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "S/4 contact class / action is mapped 1:n to the contact reasons for replicated BP contacts.",
+   "with": "Today's S/4 contact classes / actions (CREQ, CMD, BINQ, PAAR, NOPA) are kept in S/4 or mapped 1:1, and each maps to one contact reason for replicated BP contacts; unmapped codes go to the replication error queue (CDD-03) [confirm 'CRED' = CREQ]."
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy contact classes and actions",
+     "level": 3
+    },
+    {
+     "p": "Contacts that CRM / ECC create today without manual work (Interaction Records.pptx, slide 24). MTR, PC and COC are ECC contacts that the current CRM does not show (same slide). Proposed contact reason per code [confirm]; the full map is kept in CDD-03."
+    },
+    {
+     "table": {
+      "header": [
+       "Class",
+       "Actions (process)",
+       "Contact reason [confirm]"
+      ],
+      "rows": [
+       [
+        "CREQ",
+        "MO, MI, MIR / MVFR, MOR, MIC, MOC, MVFC (move in / out, reverse, edit, force move-out)",
+        "CR_MOV"
+       ],
+       [
+        "CRED [confirm = CREQ]",
+        "MO / MI (move out / in for BP)",
+        "CR_MOV"
+       ],
+       [
+        "CREQ",
+        "OWNC, OWNR (owner allocation, cancel property)",
+        "CR_ACC"
+       ],
+       [
+        "CREQ",
+        "MTR (enter meter readings)",
+        "CR_MTR"
+       ],
+       [
+        "CMD",
+        "BMIA / MOB (convert to bankruptcy)",
+        "CR_COL"
+       ],
+       [
+        "CMD",
+        "CAC, PC, COC (edit contract account, premise, connection object)",
+        "CR_ACC"
+       ],
+       [
+        "BINQ",
+        "BPC (post charge / credit)",
+        "CR_ADJ"
+       ],
+       [
+        "BINQ",
+        "BORB (back out / rebill)",
+        "CR_BILL"
+       ],
+       [
+        "PAAR",
+        "IPC (instalment plan), BBC (budget billing plan letters)",
+        "CR_PAY"
+       ],
+       [
+        "NOPA",
+        "RWOP / RWPP (reconnection, manual reconnection order)",
+        "CR_COL"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Data Migration",
+     "level": 2
+    },
+    {
+     "b": "Interaction history (SC-C01, M09): migrate only CRM-native interaction records. CRM records that are copies of ECC BP contacts (BCONT) are left out, because BP contacts reach the timeline through BP contact replication. SC-C01 sets the de-duplication rule and restates the volume (today about 230,000)."
+    },
+    {
+     "b": "Historic ECC BP contacts (about 2.5 million BCONT rows, Interaction Records.pptx slide 25): read at runtime from S/4 or loaded once to the timeline – decision in CDD-03, look-back per 09.8 / 09.33 [confirm]."
+    },
+    {
+     "b": "Today's contact classes and actions stay valid in S/4, so history and new contacts use the same codes."
+    },
+    {
+     "b": "CRM programs CRM-95-201, 203 and 205 (contact mapping, contact replication, BCONT subscription) are retired; standard BP contact replication replaces them."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "S/4HANA logic for external business alerts",
+   "col": 1,
+   "text": "S/4HANA logic for external business alerts (catalogue A01a–A08 and A13–A20, G12 v1.2) – Set Priority for IC Alerts; Customer Alert Count report. Status: Required (S/4 side of the alert catalogue). Effort 10–14 days [confirm]. Replaces G12. Replaces CRM-95-110 / 111, CRM-95-101 and the 80% screen alerts (CRM-60-601, CRM-60-625 / 635, CRM-95-302)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "row_contains": "S/4HANA logic for external business alerts",
+   "col": 2,
+   "text": "M [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "I",
+     "Utilities object search – required: 'Get Utilities Object IDs', iFlow, SOAP binding isu_c4c_v2_object_search and a work-center mashup; objects device, device location, installation, IS-U contract, print document, S/4 order [to test]. Configuration only [confirm]. Replaces CRM-20-202.",
+     "L",
+     "CDD-03 (Search Admin)"
+    ],
+    [
+     "E",
+     "SC-X03 premise fields Z_REGSTRUCTGRP, Z_LOT_NUMBER, Z_MRU, read-only from S/4, in the premise quick view. Replaces CRM-40-401, CRM-40-422.",
+     "L",
+     "SC-X03 (reference)"
+    ],
+    [
+     "E",
+     "SC-X02 quick links by role: GIS map (MapIT URL with premise or connection object ID, reuse MSH-NSV-06), My Inbox (replaces R/3 Inbox), open-item transfer (FPU1), account maintenance, return history, meter read correction (EL28 or Fiori), EABICO, meter reading monitor (EL31), bulk work order completion [confirm S/4 targets]. One new numbered block in SC-X02. Replaces CRM-60-612, CRM-70-712 / 713, CRM-95-102 to 108, CRM-95-704.",
+     "L",
+     "SC-X02 (reference)"
+    ],
+    [
+     "I",
+     "D4 – fallback only: new timeline events from EV-09 (owner allocation, invoice reversed / rebilled, read corrected / released) for processes that S/4 automatic contacts do not cover; within 30 custom timeline events. Replaces CRM-95-206 / 207, CRM-60-604 / 605, CRM-70-703 / 704 / 708, CRM-95-309.",
+     "M [confirm]",
+     "D4 (reference)"
+    ],
+    [
+     "I",
+     "Interaction write-back to an S/4 BP contact (SCv2 interaction event to BCONT through Integration Suite) – only if 09.64 needs it; otherwise not needed. Replaces CRM-95-204.",
+     "M [estimate]",
+     "NEW [confirm] (09.64)"
+    ],
+    [
+     "C",
+     "SC-C01 interaction history: CRM-native records only (no BCONT copies), de-duplication rule, restated volume; BCONT history per the CDD-03 decision.",
+     "M",
+     "SC-C01 (reference)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "The CRM 7.0 objects below (client RICEFW IDs) are replaced or retired by this BPD.",
+     "bold_lead": "Legacy objects replaced."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Description",
+       "Disposition"
+      ],
+      "rows": [
+       [
+        "CRM-20-201",
+        "Premise search with all former BPs; no auto-confirm",
+        "Replace – standard premise search [to test]; fallback premise occupant list (BPD-01 3.6)"
+       ],
+       [
+        "CRM-20-202",
+        "Search by service order, print document, subdivision, device location",
+        "Replace – Utilities object search; subdivision: 09.58"
+       ],
+       [
+        "CRM-20-204",
+        "Button 'active BP only' in BP search",
+        "Replace – saved filter 'Active customers only' [to test]"
+       ],
+       [
+        "CRM-20-207",
+        "Move-in / move-out dates in the BOL tree",
+        "Replace – premise occupant list (BPD-01 3.6)"
+       ],
+       [
+        "CRM-40-401",
+        "80% screen technical fields (RSG, MRU, meter, meter location)",
+        "Replace – Customer Hub premise and meter views; SC-X03 fields"
+       ],
+       [
+        "CRM-40-422",
+        "RSG and lot number on the connection object; device node fields",
+        "Replace – SC-X03 Z_REGSTRUCTGRP, Z_LOT_NUMBER; standard device data"
+       ],
+       [
+        "CRM-60-601",
+        "80% screen finance fields",
+        "Replace – CA header, Collections > Returns, G12 A17 / A19"
+       ],
+       [
+        "CRM-60-604 / 605",
+        "Interaction record after instalment plan / budget billing plan",
+        "Replace – S/4 automatic contact; fallback D4"
+       ],
+       [
+        "CRM-60-612",
+        "Dashboard: return history, open-item transfer, account maintenance",
+        "Replace – SC-X02 quick links"
+       ],
+       [
+        "CRM-60-625 / 635",
+        "Budget billing eligibility check and warning",
+        "Replace – G12 A19 (BPD-04)"
+       ],
+       [
+        "CRM-70-703 / 704 / 708",
+        "Interaction record for back out / rebill, meter read entry, plausible / implausible",
+        "Replace – S/4 automatic contact; fallback D4"
+       ],
+       [
+        "CRM-70-712",
+        "Control meter reading order (reason 10)",
+        "Replace – S/4 link (SC-X02) [confirm handling, BPD-06]"
+       ],
+       [
+        "CRM-70-713",
+        "Launch EL28 and EABICO",
+        "Replace – SC-X02 quick links"
+       ],
+       [
+        "CRM-95-101",
+        "13 special icons in the BOL tree",
+        "Replace – Customer Hub status plus G12 (A01a / A01b, A02, A03, A20)"
+       ],
+       [
+        "CRM-95-102 to 107",
+        "Work centers: finance, billing, contract management, disconnection, overview, interaction record",
+        "Replace – Customer Hub cards, SC-X02 quick links, Interaction Log and timeline"
+       ],
+       [
+        "CRM-95-108",
+        "Remove 'save as incomplete' in contract management",
+        "Retire – not in the SCv2 move wizard"
+       ],
+       [
+        "CRM-95-110 / 111",
+        "23 alerts and their custom logic",
+        "Replace – G12 (A01a–A20)"
+       ],
+       [
+        "CRM-95-201 / 203 / 205",
+        "Map ECC contacts to interaction records; contact replication; BCONT subscription",
+        "Retire – standard BP contact replication"
+       ],
+       [
+        "CRM-95-202",
+        "Interaction filter, scratch pad, activity clipboard, notes history",
+        "Retire – SCv2 timeline and notes (training)"
+       ],
+       [
+        "CRM-95-204",
+        "Write selected interaction records back to ECC contacts (cash desk)",
+        "Open – question 09.64"
+       ],
+       [
+        "CRM-95-206 / 207",
+        "Interaction records created in background / dialog mode",
+        "Replace – S/4 automatic contact; fallback D4"
+       ],
+       [
+        "CRM-95-302",
+        "Owner allocation status on the 80% screen",
+        "Replace – SC-X03 Z_OWNER_ALLOC and G12 A18"
+       ],
+       [
+        "CRM-95-309",
+        "Interaction record after owner allocation",
+        "Replace – S/4 automatic contact; fallback D4"
+       ],
+       [
+        "CRM-95-704",
+        "GIS map on the dashboard",
+        "Replace – SC-X02 GIS map link (MapIT URL)"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Existing NNWW SOPs Impacted",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Training documents – 'Interaction Record' and the IC Web screen (scratch pad, activity clipboard, notes history, broadcast messages)",
+     "1.3 Interaction logging and timeline; SCv2 – Rewrite as SCv2 work instruction",
+     "Scratch pad → interaction note written before save; activity clipboard → interaction linked to customer, contract account and premise; interaction and notes history → timeline with filters (contract account, premise [to test]) and notes; broadcast messages → question 09.60"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions",
+    "nth": 0
+   },
+   "after_row_contains": "MiPortal (Avertra MiCustomer) replaces SEW",
+   "rows": [
+    [
+     "Decision",
+     "The Utilities object search (isu_c4c_v2_object_search) is required, not optional: device, device location, installation, IS-U contract, print document, S/4 order [to test which objects the finder returns]"
+    ],
+    [
+     "Decision",
+     "No custom premise search: former occupants come from the standard premise search if it returns them, otherwise from the premise workspace occupant list (BPD-01 3.6)"
+    ],
+    [
+     "Decision",
+     "Alerts follow the G12 v1.2 catalogue A01a–A20 (one list with CDD-03); the 13 CRM special icons are not rebuilt"
+    ],
+    [
+     "Decision (proposal)",
+     "Each utilities process logs a BP contact with today's class / action, by S/4 configuration first; D4 events only as fallback. Today's classes / actions are kept or mapped 1:1"
+    ],
+    [
+     "Assumption",
+     "The client file 'NNWW - Security Questions' covers developer keys and licensing only; the verification proposal in 1.2 stays open (09.6, 09.30)"
+    ],
+    [
+     "To confirm",
+     "Write-back of SCv2 interactions to S/4 BP contacts for the cash desk: new development or process-created contacts only (09.64)"
+    ],
+    [
+     "To confirm",
+     "S/4 quick links (SC-X02) per role, and per function back office or CSR (BPD-05) (09.65, 09.66)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Caller verification policy, including authorised parties",
+   "col": 1,
+   "text": "Caller verification policy, including authorised parties and third-party callers. Still open (IMP-13): the client file 'NNWW - Security Questions' covers developer keys and licensing, not caller verification. Facilitator: ask Customer Service for the verification question list and the account-password rules (SOP 12)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Which CRM interaction-record classes / actions are used",
+   "col": 1,
+   "text": "Which CRM interaction-record classes / actions are used, and how much history must be migrated? Answered in part (IMP-34, Interaction Records.pptx slide 24): classes CREQ, CMD, BINQ, PAAR, NOPA with actions such as MO, MI, OWNC, BPC, IPC, BORB, CAC, BBC, RWOP / RWPP, MTR (see 'Legacy contact classes and actions'); about 2.5 million ECC contacts exist (slide 25). Open: history to migrate and 'CRED' = CREQ."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Business alerts: please confirm the proposed catalogue",
+   "col": 1,
+   "text": "Business alerts: please confirm the proposed catalogue A01–A12 (critical need, disconnection pending, bankruptcy, arrangement, cash only, estimated reads, lead service line, backflow overdue, open regulatory complaint, open high-bill case, invalid e-mail, authorised party) – wording, colour, owner and agent action. Should a premise alert 'Tampering – charge fee at move-in / meter to be returned' (from the S/4 premise note) be added? Is any alert missing? Answered in part (IMP-28 to IMP-32, Alerts and Special.pptx slides 12, 16, 21, 22): the 23 CRM alerts give the G12 v1.2 catalogue A01a–A20, with write-off, budget billing, dunning lock, NPCO / NPMO with jurisdiction (PQ, YC, JCC), meter outs, owner allocation, budget billing not eligible and future move. Open: wording, colours and the tampering alert."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Development G12 – S/4HANA logic",
+   "col": 1,
+   "text": "Development G12 – S/4HANA logic for external business alerts (catalogue A01a–A08 and A13–A20, G12 v1.2) (Required (S/4 side of the alert catalogue), indicative 10–14 person-days [confirm]): please confirm the business need, rules and volumes in the G12 FDD (Gap Designs pack). If it is not agreed under the SOW, is the no-development fallback acceptable?"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Which second factor does the new IVR use",
+   "col": 1,
+   "text": "Which second factor does the new IVR use for authentication, and which verification questions must agents ask? Still open (IMP-13); Questionnaires v2.1: 09.47."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "How many years of CRM 7.0 interaction history",
+   "col": 1,
+   "text": "How many years of CRM 7.0 interaction history must be migrated? Only CRM-native records are migrated (IMP-36, see Data Migration)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "row_contains": "Is a meter-number search",
+   "col": 1,
+   "text": "Is a meter-number search (S/4 utilities object finder) needed on the Agent Desktop? Answered – yes (IMP-01, Business Partner Identification Search.pptx slides 21, 23, 32): agents search today by device number, device location, service order, print document, contract and subdivision. The Utilities object search is required (Questionnaires v2.1: 09.33)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Appendix B – Open Questions for NNWW",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "09.55",
+     "Customer Hub: regional structure group, lot number and MRU from the CRM '80% screen'. Answered – needed (IMP-10, Technical Master Data.pptx slides 62, 64; CRM-40-401 / 422): built on purpose and used; shown read-only in the premise quick view (SC-X03). Open: placement, the connection object, and PM / water quality notifications per premise (CRM Overview.pptx slide 34)."
+    ],
+    [
+     "09.58",
+     "Search: is a search by subdivision still needed? Is a search by SSN or driver's licence still needed (CDD-02 decision D-02-01)? (IMP-01)"
+    ],
+    [
+     "09.59",
+     "Premise search: today the agent sees all current and former customers of a premise and confirms one (CRM-20-201). If the standard search shows only the current customer, is the premise workspace occupant list (BPD-01 3.6) enough? (IMP-02)"
+    ],
+    [
+     "09.60",
+     "Broadcast messages from supervisors to agents (for example during a main break): still needed? Options: SCv2 announcements, Zoom supervisor messages or a pinned knowledge article [confirm]. The scratch pad is replaced by interaction notes. (IMP-15)"
+    ],
+    [
+     "09.61",
+     "Workshop 4 – alert wording: 'Critical facility' (A01a) and 'Critical-need customer' (A01b) instead of today's texts that name the condition. Do the 10 supply-guarantee reasons stay as today? (IMP-30)"
+    ],
+    [
+     "09.62",
+     "Special icons: which of the 13 CRM icons are still needed (for example Reconnection, Contract Cut Off)? Proposal: none rebuilt; shown by A01a / A01b, A02, A03, A20 or the Customer Hub status. (IMP-32)"
+    ],
+    [
+     "09.63",
+     "Automatic contacts: please confirm the processes that log a contact automatically (19 today) and where a note is mandatory. (IMP-33)"
+    ],
+    [
+     "09.64",
+     "Workshop 2 – which SCv2 interactions must S/4 users (for example the cash desk) see as BP contacts? If any, a write-back development is needed; otherwise the contacts created by the processes are enough. (IMP-37, CRM-95-204)"
+    ],
+    [
+     "09.65",
+     "R/3 Inbox: which ECC workflow work items do CSRs work today, and is S/4 My Inbox the right target? (IMP-45)"
+    ],
+    [
+     "09.66",
+     "GIS map: which MapIT URL and parameters (premise or connection object ID) open the map, and which roles need it? (IMP-45)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Appendix B – Open Questions for NNWW",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Numbering: 09.55 and 09.58 to 09.66 follow the Pre-Workshop Questionnaires v2.1. In v2.1, question 09.30 of this BPD is 09.47 and question 09.39 is 09.33."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "catalogue A01–A08",
+   "with": "catalogue A01a–A08, A13–A20"
+  },
+  {
+   "op": "replace",
+   "find": "Given a customer with a critical-need indicator in S/4, when the alert service is called, then alert A01 is returned in group HIGH (red) with the agreed message.",
+   "with": "Given a customer with a supply-guarantee reason in S/4, when the alert service is called, then alert A01a or A01b is returned in group HIGH (red) with the agreed message and no medical wording."
+  }
+ ]
+}

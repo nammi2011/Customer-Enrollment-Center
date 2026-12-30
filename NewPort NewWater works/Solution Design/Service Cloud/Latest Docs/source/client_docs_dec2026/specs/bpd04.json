@@ -1,0 +1,799 @@
+{
+ "source": "Solution Design/Service Cloud/BPD Drafts/BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+ "output": "Solution Design/Service Cloud/BPD Drafts/BPD 04 Billing Inquiries, Corrections and Exceptions v0.7.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.6",
+   "with": "Version 0.7"
+  },
+  {
+   "op": "replace",
+   "find": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6",
+   "with": "BPD 04 Billing Inquiries, Corrections and Exceptions v0.7"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Document Control"
+   },
+   "row_contains": "[NNWW review comments incorporated]",
+   "col": 0,
+   "text": "0.8"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Document Control"
+   },
+   "after_row_contains": "Nothing else changed.",
+   "rows": [
+    [
+     "0.7",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-29, IMP-33, IMP-39, IMP-43, IMP-47, IMP-49, IMP-51, IMP-52, IMP-53, IMP-56, IMP-57, IMP-61, IMP-75)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Document Control",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.7 adds what the client documents received 23-30 December 2026 show about today's CRM billing functions. Values not in the documents are marked [confirm]. New questions are 04.27 to 04.33 in Appendix B."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Budget billing eligibility checked by the system: alert A19 (6.4 step 20, configuration, legacy list)",
+        "IMP-29",
+        "Contract Account Finance.pptx s.65, 72"
+       ],
+       [
+        "2",
+        "Contacts logged automatically for billing processes; note mandatory in dialog processes (business rule, 6.3-6.5, D4, 04.33)",
+        "IMP-33",
+        "Interaction Records.pptx s.15, 32, 33; Contract Account Finance.pptx s.53-54; Billing And Invoicing.pptx s.48, 49, 52; Owner Allocation.pptx s.16, 27"
+       ],
+       [
+        "3",
+        "Real ECC BPEM categories (EB01-EB31, EI01/04/05, ZCCP) with contact proposal; 04.8 partly answered",
+        "IMP-39",
+        "Customer Letters- Interfaces- Emma Cases.pptx s.24"
+       ],
+       [
+        "4",
+        "Budget billing plan letter step (6.4 step 45); 'print locally' retired",
+        "IMP-43",
+        "Contract Account Finance.pptx s.51, 52"
+       ],
+       [
+        "5",
+        "CSRs back out / rebill today: recorded as-is; role decision for workshop 3 (6.3, rules, C-04-01, 04.12)",
+        "IMP-47",
+        "Billing And Invoicing.pptx s.18-20, 59"
+       ],
+       [
+        "6",
+        "Water read copied to sewer today: question 04.27",
+        "IMP-49",
+        "Billing And Invoicing.pptx s.51"
+       ],
+       [
+        "7",
+        "About 40 custom CRM list fields: gap check, question 04.28",
+        "IMP-51",
+        "Contract Account Finance.pptx s.59-61, 68, 69; Billing And Invoicing.pptx s.50"
+       ],
+       [
+        "8",
+        "Budget billing = FI-CA payment plan BBP at contract account level; labels 'Budget Billing Plan' / 'Advance Payment'; EA61 card not used",
+        "IMP-52",
+        "Contract Account Finance.pptx s.33, 66"
+       ],
+       [
+        "9",
+        "CRM Billing Dashboard questions 04.9 (partly), 04.10, 04.11, 04.12 answered",
+        "IMP-53, IMP-47",
+        "Billing And Invoicing.pptx s.9-12, 15, 18-33, 59"
+       ],
+       [
+        "10",
+        "Legacy object ZLEAK_AMOUNT for leak adjustments; leak documents requested (04.29); migration of leak history",
+        "IMP-56",
+        "Master List IS-U (FICA) / IS-U (Billing)"
+       ],
+       [
+        "11",
+        "Existing NNWW approval procedure to set the bands and decide D9 (6.5 step 30, 04.14, 04.19, 04.30)",
+        "IMP-57",
+        "Master List IS-U (FICA)"
+       ],
+       [
+        "12",
+        "Budget billing SOP and late-payment SOP to answer 04.24 and 6.4 step 80 (04.31)",
+        "IMP-61",
+        "Master List IS-U (FICA) / IS-U (Billing)"
+       ],
+       [
+        "13",
+        "Failed large-meter test: exception row and question 04.32 on bill adjustment",
+        "IMP-75",
+        "SOP - Adjust Calibration Sensus Meter Testing.docx"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Bill corrections follow a strict request / execute split:",
+   "with": "Bill corrections follow a request / execute split (proposed; today CSRs back out and rebill in CRM, so the role split is decided in workshop 3):"
+  },
+  {
+   "op": "replace",
+   "find": "read live from S/4 through SC-I06. Fit to standard: Fit – standard. Replaces legacy objects #206.",
+   "with": "read live from S/4 through SC-I06. Fit to standard: Fit – standard. Replaces legacy objects #206 (CRM 'Billing and Meter Reading' work center of the IC agent role, used per customer: billing overview, print document, back out / rebill, meter reading entry)."
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #315.",
+   "with": "Replaces legacy objects #315 and the ECC leak object ZLEAK_AMOUNT [confirm, 04.29]."
+  },
+  {
+   "op": "replace",
+   "find": "Create Invoice / Bill Now. Fit to standard: Fit – standard. Replaces legacy objects #206.",
+   "with": "Create Invoice / Bill Now. Fit to standard: Fit – standard. Replaces legacy objects #206 and CRM-70-703 (contact on back out / rebill)."
+  },
+  {
+   "op": "replace",
+   "find": "isu_c4c_v2_budget_bill_plan: simulate, create, edit, delete.",
+   "with": "Payment Plan card (isu_c4c_v2_payment_plan, category BBP, labelled 'Budget Billing Plan'): simulate, create, change, delete; eligibility shown by alert A19 (G12)."
+  },
+  {
+   "op": "replace",
+   "find": "Replaces legacy objects #56.",
+   "with": "Replaces legacy objects #56, CRM-60-603, CRM-60-605, CRM-60-625, CRM-60-626 and CRM-60-635."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-03 and CG-04)"
+   },
+   "row_contains": "A06 estimated reads",
+   "col": 1,
+   "text": "A06 estimated reads (5.0.0JA); A19 budget billing not eligible – <reason> (G12 v1.2)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-03 and CG-04)"
+   },
+   "row_contains": "S/4 correspondence (D3)",
+   "col": 1,
+   "text": "S/4 correspondence (D3); request from case optional (D7); budget billing plan letter as FI-CA correspondence, batch print (CDD 06 P6a) (D3, D7)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Decisions (Configuration Guide CG-03 and CG-04)"
+   },
+   "rows": [
+    [
+     "Budget billing",
+     "FI-CA payment plan BBP at contract account level, all contracts at once; labels 'Budget Billing Plan' and 'Advance Payment' (CDD 06 P6)"
+    ],
+    [
+     "Invoice reversal role",
+     "Open: CSR requests and Billing reverses, or 'Billing-lite' CSR role with reason code (CDD 06 MD-16, workshop 3)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "per 50 service locations per customer per calendar year.]",
+   "with": "per 50 service locations per customer per calendar year. Today the leak amount is processed and approved with the ECC custom object ZLEAK_AMOUNT; in S/4 it is remediated or replaced by the ZADJ fields and case approval [confirm, 04.29].]"
+  },
+  {
+   "op": "replace",
+   "find": "Front office never executes reversals; SCv2 reversal actions restricted to the Billing role.",
+   "with": "As-is: CSRs back out / rebill today in the CRM Billing Correction Workbench. Proposed: CSR requests, Billing reverses (option A), or a 'Billing-lite' CSR role with reason code (option B) – decision in workshop 3 (CDD 06 MD-16) [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "[SCv2; Customer contact logged on timeline.]",
+   "with": "[SCv2; Customer contact logged on the timeline automatically for the reversal and rebill (today CRM-70-703), with the agent's note.]"
+  },
+  {
+   "op": "replace",
+   "find": "Budget billing card",
+   "with": "Budget Billing Plan card (Payment Plan card relabelled)"
+  },
+  {
+   "op": "replace",
+   "find": "Check eligibility:",
+   "with": "System checks eligibility:"
+  },
+  {
+   "op": "replace",
+   "find": "The agent checks Collection Analysis and Payment Behavior on the contract account, and Service Status and Billed Consumption Details (12 cycles) on the premise (optional G12 alert).",
+   "with": "When the account is confirmed, alert A19 'Budget billing: not eligible – <reason>' shows the first failed check (G12, same logic as ECC today, CRM-60-625 / 635). The agent checks by hand only if the alert cannot be computed."
+  },
+  {
+   "op": "replace",
+   "find": "Eligibility check can be enforced by S/4 BRFplus in the request exit.",
+   "with": "Optional: the same check gives a warning in the payment plan simulate (ISU_C4C_V2_PAYMENT_PLAN) [confirm]."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "6.4 Budget billing",
+     "Process Flow Steps"
+    ]
+   },
+   "row_contains": "System checks eligibility:",
+   "col": 3,
+   "text": "System / CSR"
+  },
+  {
+   "op": "replace",
+   "find": "Account balance, open items, billing history",
+   "with": "Alert A19 (G12); account balance, open items, billing history"
+  },
+  {
+   "op": "replace",
+   "find": "isu_c4c_v2_budget_bill_plan – simulate",
+   "with": "Payment Plan card – simulate (isu_c4c_v2_payment_plan)"
+  },
+  {
+   "op": "replace",
+   "find": "Payment Plan card – create",
+   "with": "Payment Plan card, labelled 'Budget Billing Plan' – create"
+  },
+  {
+   "op": "replace",
+   "find": "Budget Billing card (isu_c4c_v2_budget_bill_plan, EA61) only if classic budget billing plans are used [confirm procedure 3 / BBP on NNWW contract accounts].",
+   "with": "Budget Billing card (isu_c4c_v2_budget_bill_plan, EA61) not used: today the plan is the payment plan at contract account level, for all contracts at once (CRM-60-626) [confirm procedure 3 with the BB plan SOP]."
+  },
+  {
+   "op": "replace",
+   "find": "Customer confirmation captured on the interaction.",
+   "with": "Customer confirmation captured on the interaction; plan creation logs a contact on the timeline automatically, with the agent's note (today CRM-60-605)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business Process Flows",
+     "6.4 Budget billing",
+     "Process Flow Steps"
+    ]
+   },
+   "after_row_contains": "start month aligned with the next bill",
+   "rows": [
+    [
+     "45",
+     "System creates the budget billing plan letter when the plan is created or changed; it is printed in batch by the print vendor (Datamatx) [confirm], or e-mailed if paperless.\n[S/4HANA; Today the letter goes to the spool and batch print (CRM-60-603). 'Print locally' is retired.]",
+     "FI-CA correspondence for the BB plan [confirm type: SAP standard or D3]",
+     "System"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "budget_bill_plan – edit / delete (EA62)",
+   "with": "Payment Plan card – change / delete (isu_c4c_v2_payment_plan) [confirm]"
+  },
+  {
+   "op": "replace",
+   "find": "dunning cancels the plan and the full balance becomes due.",
+   "with": "dunning cancels the plan and the full balance becomes due [confirm against the revised NNWW budget billing plan SOP, 04.31]."
+  },
+  {
+   "op": "replace",
+   "find": "manager above [confirm upper bands]",
+   "with": "manager above [confirm upper bands from the NNWW 'SAP Credit and Adjustment Approval Procedure', 04.30]"
+  },
+  {
+   "op": "replace",
+   "find": "Posting document number written back to the case.",
+   "with": "Posting document number written back to the case; a contact for the charge / credit is logged on the timeline (today CRM-95-207)."
+  },
+  {
+   "op": "replace",
+   "find": "the SCv2 reversal and 'Bill Now' actions are hidden from the CSR role.",
+   "with": "the SCv2 reversal and 'Bill Now' actions are hidden from the CSR role. This is a change: today CSRs back out and rebill in CRM, so the role is decided in workshop 3 (C-04-01) [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "Budget billing (payment plan) is offered only to",
+   "with": "Budget billing (FI-CA payment plan BBP at contract account level, all contracts at once) is offered only to"
+  },
+  {
+   "op": "replace",
+   "find": "no returned payments; cancellation after unpaid instalments [confirm rule – not in the current NNWW procedure].",
+   "with": "no returned payments (checked by the system, alert A19); cancellation after unpaid instalments [confirm rule – not in the current NNWW procedure; check the revised budget billing plan SOP, 04.31]."
+  },
+  {
+   "op": "replace",
+   "find": "Sewer charges derived from water consumption are corrected together with the water correction;",
+   "with": "Sewer charges derived from water consumption are corrected together with the water correction (today a CRM enhancement copies the water read to the sewer installation, CRM-70-707; the S/4 design is open in 04.27);"
+  },
+  {
+   "op": "replace",
+   "find": "no untracked hand-offs by e-mail.",
+   "with": "no untracked hand-offs by e-mail. Billing processes also log a contact automatically, as CRM does today: budget billing plan created or changed, invoice reversed and rebilled, manual charge / credit, meter read entered or corrected, read set plausible / implausible; in dialog processes (rebill, charge / credit, budget billing plan) the agent's note is mandatory. Configuration first (S/4 automatic customer contact shown on the timeline) [confirm, 04.33]; D4 events only as fallback."
+  },
+  {
+   "op": "replace",
+   "find": "CSRs can create correction and adjustment requests but not execute them. Reviewed in quarterly role recertification.",
+   "with": "CSRs can create correction and adjustment requests but not execute them. Reviewed in quarterly role recertification. As-is CSRs reverse and rebill; option A (request / execute) or option B ('Billing-lite' CSR role with reason code) is decided in workshop 3 [confirm]."
+  },
+  {
+   "op": "replace",
+   "find": "BPEM case categories for billing: implausible read, billing outsort, invoicing outsort, crossed meter review, delayed billing, rate change follow-up, estimated-read streak.",
+   "with": "BPEM case categories for billing: ECC uses EB01-EB31 (IS-U billing), EI01, EI04, EI05 (IS-U invoicing) and ZCCP (customer complaint) today – see the table below. Crossed meter review and estimated-read streak are not ECC categories today [confirm if new S/4 categories are needed]."
+  },
+  {
+   "op": "insert",
+   "heading": "Master Data Considerations",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Proposed customer-contact need for the ECC BPEM categories (full mapping with SCv2 case link and owner team in CDD 04 and D4):"
+    },
+    {
+     "table": {
+      "header": [
+       "ECC category",
+       "Description (client list)",
+       "Customer contact",
+       "SCv2"
+      ],
+      "rows": [
+       [
+        "EB03, EB18, EB23-EB26",
+        "Unbillable order (incorrect reads), reading / billing conflict, missing reads, end-of-period read, move-in read missing",
+        "Often (re-read or customer read)",
+        "ZBPM case [confirm]"
+       ],
+       [
+        "EB06, EI01, EI05",
+        "Billing outsorting, print document outsort, out-of-balance invoice",
+        "When the bill is late or changes",
+        "ZBPM case [confirm]"
+       ],
+       [
+        "EB01, EB02, EB04 / EB07, EB11-EB16, EB19 / EB21, EB22, EB28-EB31",
+        "Rate switching, operands, installation facts, schedule records, table entries, check error, rate type, MRU schedule, prices, contract allocation, secondary installation, no rate",
+        "No (data / configuration)",
+        "Back office only [confirm]"
+       ],
+       [
+        "EB05 / EB20, EB08, EB09, EB10, EB17, EB27, EI04",
+        "Contract blocked, termination, archived bill, order not in selection, final bill done, negative differences, preceding document not invoiced",
+        "Rarely",
+        "Back office; ZBPM if the customer asks [confirm]"
+       ],
+       [
+        "ZCCP",
+        "Customer complaint (manual)",
+        "Yes",
+        "Retire: SCv2 complaint or billing case (BPD-03)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "EB04 = EB07 and EB19 = EB21 have the same text; EB05 and EB20 look the same. The S/4 team merges them [confirm].",
+     "bold_lead": "Duplicate categories:"
+    },
+    {
+     "bold_lead": "Data migration:",
+     "p": "leak-adjustment history (ZLEAK_AMOUNT and leak credit postings) of the last 12 months per premise is needed so the once-per-12-months rule works after go-live [confirm source, 04.29]."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Status: Optional (standard FI-CA dual control first).",
+   "with": "Status: Optional (standard FI-CA dual control first; not needed if standard SvC case approval covers the NNWW 'SAP Credit and Adjustment Approval Procedure', 04.30)."
+  },
+  {
+   "op": "replace",
+   "find": "BP contact on charge / credit; ZBPM back-office exceptions.",
+   "with": "BP contact on charge / credit; ZBPM back-office exceptions; contacts for BB plan created, invoice reversed / rebilled, read entered, corrected or set plausible – only where S/4 automatic customer contact does not cover them (04.33)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "FRICE-W Inventory"
+   },
+   "rows": [
+    [
+     "E",
+     "Business alerts on account confirm – here A19 budget billing not eligible – <reason>, with today's ECC checks (CRM-60-625 / 635). Status: Required. Effort 10–14 days for G12 [confirm].",
+     "M",
+     "G12 (owned by another BPD)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "FRICE-W Inventory",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Legacy CRM objects replaced",
+     "level": 3
+    },
+    {
+     "p": "CRM RICEFW objects and ECC custom objects for this BPD found in the client documents of December 2026, and what replaces them."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy object",
+       "Today",
+       "Disposition",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "CRM-60-625, CRM-60-635",
+        "Budget billing eligibility check (ECC logic) and warning on the BB tab",
+        "Replace – G12 alert A19",
+        "IMP-29"
+       ],
+       [
+        "CRM-60-603",
+        "BB plan letter to spool, batch print",
+        "Replace – FI-CA correspondence, batch print; e-mail if paperless [confirm type]",
+        "IMP-43"
+       ],
+       [
+        "CRM-60-602",
+        "Instalment plan letter: print locally, no print or back end",
+        "Replace – FI-CA correspondence (BPD-05); print locally retired",
+        "IMP-43"
+       ],
+       [
+        "CRM-60-605, CRM-70-703, CRM-70-704, CRM-70-708",
+        "Contact created for BB plan, back out / rebill, read entry, plausible / implausible",
+        "Replace – S/4 automatic customer contact on the timeline [confirm]; D4 fallback",
+        "IMP-33"
+       ],
+       [
+        "CRM-95-206, CRM-95-207",
+        "Contacts in background (e.g. BBP letters) or in dialog with note (e.g. Create BBP, Back Out/Rebill, Post Charge/Credit)",
+        "Replace – as above; note mandatory in dialog processes",
+        "IMP-33"
+       ],
+       [
+        "CRM-60-604, CRM-95-309",
+        "Contact for instalment plan and owner allocation",
+        "Covered in BPD-05 and BPD-02",
+        "IMP-33"
+       ],
+       [
+        "CRM-60-613 to CRM-60-631",
+        "Custom list fields: open items (614), account history (628), payment list (631); 615 and 616 in BPD-05",
+        "Retire – review gaps (CDD 06 CA6a, 04.28)",
+        "IMP-51"
+       ],
+       [
+        "CRM-70-705",
+        "Custom billing overview fields",
+        "Retire – review gaps; Invoices list and Services card [confirm]",
+        "IMP-51"
+       ],
+       [
+        "CRM-60-626",
+        "Labels 'Budget Billing Plan' and 'Advance Payment'",
+        "Replace – label adaptation per role layout (CDD 06)",
+        "IMP-52"
+       ],
+       [
+        "CRM-70-707",
+        "Water read copied to the sewer installation",
+        "Open – sewer bills from water quantity (preferred) or S/4 BAdI in SC-E05 (BPD-06, 04.27)",
+        "IMP-49"
+       ],
+       [
+        "ZLEAK_AMOUNT (ECC)",
+        "Leak-adjustment amount processing and approval",
+        "Remediate in S/4 or replace by ZADJ fields and case approval [confirm, 04.29]",
+        "IMP-56"
+       ],
+       [
+        "Billing and Meter Reading work center (#206)",
+        "IC agent per customer: billing overview, print document, back out / rebill, read entry",
+        "Replace – SCv2 utilities workspace (Invoices, Financials, meter readings); reversal role per C-04-01",
+        "IMP-53, IMP-47"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Exception Management Impacts"
+   },
+   "rows": [
+    [
+     "Large meter fails annual test",
+     "Annual on-site ZMTT test of a large (3-10 in) Sensus meter is fast or slow, outside AWWA M6 tolerance (as-found %)",
+     "Field recalibrates and retests on site (SOP Adjust Calibration Sensus Meter Testing); bill-correction case to Billing if bills are adjusted – how far back to agree [confirm, 04.32] (owner: Meter services / Billing)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Existing NNWW SOPs Impacted",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Training and Change Impacts",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Change for users",
+       "Training / OCM",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "Invoice reversal: today CSRs back out and rebill",
+        "Train the path agreed in workshop 3 (request to Billing, or 'Billing-lite' role)",
+        "IMP-47"
+       ],
+       [
+        "Budget billing eligibility no longer checked by hand",
+        "Alert A19 shows the reason",
+        "IMP-29"
+       ],
+       [
+        "Card labels",
+        "Kept as users know them: 'Budget Billing Plan', 'Advance Payment'",
+        "IMP-52"
+       ],
+       [
+        "Plan letters: 'print locally' retired",
+        "Letters print in batch or go by e-mail",
+        "IMP-43"
+       ],
+       [
+        "Contacts logged automatically",
+        "Agents add the note in dialog processes",
+        "IMP-33"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Design Decisions / Assumptions"
+   },
+   "after_row_contains": "Which BPEM categories need customer contact",
+   "rows": [
+    [
+     "Decision",
+     "Budget billing eligibility is checked by the system (G12 alert A19), not by the agent"
+    ],
+    [
+     "Decision",
+     "Budget billing uses the FI-CA payment plan BBP at contract account level; the EA61 Budget Billing card is not used"
+    ],
+    [
+     "To confirm",
+     "Invoice reversal role: CSR requests and Billing reverses, or 'Billing-lite' CSR role with reason code (workshop 3)"
+    ],
+    [
+     "To confirm",
+     "Contact logging: S/4 automatic customer contact first; D4 events only as fallback (04.33)"
+    ],
+    [
+     "To confirm",
+     "Sewer read: sewer bills from the water quantity, or the read is copied (04.27)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "then the plan is created in S/4 and shown on Payment Arrangements.",
+   "with": "then the plan is created in S/4 and shown on Payment Arrangements as 'Budget Billing Plan'. Given a customer with a returned payment, when the account is confirmed, then alert A19 shows 'not eligible – returned payment'."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "Budget-billing eligibility, enrolment and review rules.",
+   "col": 1,
+   "text": "Budget-billing eligibility, enrolment and review rules. Partly answered (30 Dec 2026): today ECC checks eligibility and CRM shows if the customer is eligible (CRM-60-625 / 635); the plan is created for all contracts of the account at once. Review rules stay open in 04.24. Source: Contract Account Finance.pptx s.33, 65, 72."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "Letters sent after adjustments or investigations.",
+   "col": 1,
+   "text": "Letters sent after adjustments or investigations. Partly answered (30 Dec 2026): a budget billing plan letter is printed in batch when a plan is created; an instalment plan letter exists too (CRM-60-602 / 603). Adjustment letters still open. Source: Contract Account Finance.pptx s.51, 52."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "BPEM case categories that need customer contact, and who wor",
+   "col": 1,
+   "text": "BPEM case categories that need customer contact, and who works them. Partly answered (30 Dec 2026): ECC categories are EB01-EB31, EI01, EI04, EI05 and ZCCP (proposal in Master Data Considerations). Still open: which need contact, and who works them. Source: Customer Letters- Interfaces- Emma Cases.pptx s.24."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "CRM Billing Dashboard (RFP Attachment A, pp. 19 and 42): who",
+   "col": 1,
+   "text": "CRM Billing Dashboard (RFP Attachment A, pp. 19 and 42): who uses it today (CSRs, billing team, back office) and how often? Please share screenshots of the selection screen and the result list. Partly answered (30 Dec 2026): it is the 'Billing and Meter Reading' work center of the IC agent role (CSRs); screens are in the training deck. How often it is used is still open. Source: Billing And Invoicing.pptx s.9-12, 15, 59."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "CRM Billing Dashboard: which meter-reading actions are done ",
+   "col": 1,
+   "text": "CRM Billing Dashboard: which meter-reading actions are done from CRM today – enter, correct, reverse – and with which reading reasons? Answered (30 Dec 2026): CSRs enter reads (reasons 01 periodic, 02 interim with billing, 09 interim), correct reads after a back out, and change implausible reads to plausible; each creates a contact (CRM-70-704 / 708). Reversing a read is not shown. Source: Billing And Invoicing.pptx s.21-22, 27-33, 49, 52."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "CRM Billing Dashboard: is it used per customer (from the cus",
+   "col": 1,
+   "text": "CRM Billing Dashboard: is it used per customer (from the customer screen) or as a worklist (for example all implausible reads for a route or portion)? Answered (30 Dec 2026): per customer – the agent confirms the business partner and premise, then opens Billing Overview; not a worklist. Source: Billing And Invoicing.pptx s.12, 25, 59."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "CRM Billing Dashboard: are invoices created or reversed (ful",
+   "col": 1,
+   "text": "CRM Billing Dashboard: are invoices created or reversed (full or partial) from CRM today, and which roles may do it? Answered (30 Dec 2026): yes – the IC agent (CSR) reverses the invoice and the bill (back out / rebill) in the Billing Correction Workbench and rebills after correcting the read; a contact is created (CRM-70-703). Creating invoices from CRM is not shown [confirm]. SCv2 role: workshop 3 (C-04-01). Source: Billing And Invoicing.pptx s.18-22, 48, 59."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "Please confirm the proposed decision – Approval: ZADJ approv",
+   "col": 1,
+   "text": "Please confirm the proposed decision – Approval: ZADJ approval by amount bands in the SvC approval step; auto-submit and lock while awaiting approval; D9 only if a BPA flow is still wanted (Configuration Guide CG-04 / reference 5.0.0D, 5.0.0QA, D9). If not, what should change? Source to use: NNWW 'SAP Credit and Adjustment Approval Procedure' (client master list, not yet received – 04.30)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "What amount limits apply to CSR, lead, supervisor and manage",
+   "col": 1,
+   "text": "What amount limits apply to CSR, lead, supervisor and manager for manual credits and adjustments? Source to use: NNWW 'SAP Credit and Adjustment Approval Procedure' (client master list, not yet received – 04.30)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "row_contains": "Budget billing: eligibility rules, review frequency and true",
+   "col": 1,
+   "text": "Budget billing: eligibility rules, review frequency and true-up treatment (refund vs carry-forward)? Source to use: 'Customer Budget Billing Plan - SOP revised' (client master list, not yet received – 04.31)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Q",
+     "Question"
+    ]
+   },
+   "rows": [
+    [
+     "04.27",
+     "Sewer read: today a CRM enhancement copies the water read to the sewer installation (CRM-70-707). In S/4, does sewer have its own register or bill from the water quantity? Preferred: bill sewer from the water quantity (no copy); otherwise an S/4 BAdI in SC-E05 copies the read (BPD-06)."
+    ],
+    [
+     "04.28",
+     "Legacy CRM list fields: which of the about 40 custom fields (open items CRM-60-614, account history 628, payment list 631, billing overview CRM-70-705) do agents still need? Gap table in CDD 06 (CA6a); fallback deep link or read-service enhancement."
+    ],
+    [
+     "04.29",
+     "Leak adjustments: please share 'Leak Adjustments-ZLEAK_AMOUNT', 'Customer Billing Approve Leak Adjustments' and 'Customer Billing Processing Water Leak Adjustments'. How is ZLEAK_AMOUNT used, does its approval differ from the ZADJ amount bands, and is the leak history needed in data migration for the 12-month rule?"
+    ],
+    [
+     "04.30",
+     "Approval: please share the 'SAP Credit and Adjustment Approval Procedure'. It sets the ZADJ bands (04.19), the approval SLA (6.5 step 50) and whether D9 is needed; if standard SvC case approval covers it, D9 is not needed."
+    ],
+    [
+     "04.31",
+     "Please share 'Customer Budget Billing Plan - SOP revised' and 'Late payment and interest fees collected'. They should answer 04.24 (review, true-up, cancellation – 6.4 step 80) and the late-payment charge reversal on corrected bills (6.3 step 80)."
+    ],
+    [
+     "04.32",
+     "Large (3-10 in) Sensus meters are tested on site every year (ZMTT order; AWWA M6 tolerance); a failed meter is recalibrated on site (field calibration range, e.g. -8 to 8) and retested. If a meter fails, is the bill adjusted, and how many months back?"
+    ],
+    [
+     "04.33",
+     "Contacts: does S/4 create the customer contact automatically when the add-on actions run (BB plan, invoice reversal / rebill, manual posting, read entry or plausibility)? If not, which D4 events are needed (limit of 30 custom timeline events)?"
+    ]
+   ]
+  }
+ ]
+}
