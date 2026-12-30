@@ -1,0 +1,530 @@
+{
+ "source": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-C01 Interaction History Migration v0.1.docx",
+ "output": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-C01 Interaction History Migration v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Draft v0.1 for functional review",
+   "with": "Draft v0.2 for functional review",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "v0.1  |  26 September 2026",
+   "with": "v0.2  |  30 December 2026",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 1
+   },
+   "after_row_contains": "Initial draft",
+   "rows": [
+    [
+     "0.2",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-34, IMP-36)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Basis",
+   "col": 1,
+   "text": "NNWW SCv2 Data Migration Design v1.0; Test Strategy v1.0 (mocks); BPD 09 v0.9 (Data Migration, legacy contact classes); Functional Scope by Model v1.3; Interaction Records.pptx slides 24-31"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Legacy logic reused",
+   "col": 1,
+   "text": "#226 Set archived contracts in ECC to Completed status in CRM. Retired: CRM-95-201 / 203 / 205 (map ECC contacts to interaction records, contact replication, BCONT subscription) – standard BP contact replication replaces them"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 2
+   },
+   "row_contains": "M09",
+   "col": 2,
+   "text": "CRM 7.0 interaction records – CRM-native only (no copies of ECC BP contacts)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 2
+   },
+   "row_contains": "M09",
+   "col": 5,
+   "text": "[x] CRM-native records – count from mock 1 after de-duplication [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 2
+   },
+   "rows": [
+    [
+     "–",
+     "Historic ECC BP contacts (BCONT, about 2.5 million) – not in SC-C01",
+     "S/4 BP contacts",
+     "SCv2 timeline (BP contact replication)",
+     "Read at runtime from S/4 or one-time load – decision in CDD-03 [confirm]",
+     "≈2.5 million"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 3
+   },
+   "row_contains": "Selection",
+   "col": 1,
+   "text": "CRM-native records created in the last 24 months up to cut-off D1 (bulk) and D1 → freeze (delta); excludes CRM copies of ECC BP contacts and technical / system records agreed in workshop"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 3
+   },
+   "rows": [
+    [
+     "De-duplication",
+     "Leave out every interaction record created from an ECC BP contact (BCONT replication, CRM-95-201 / 203 / 205): it has an ECC contact reference or was created by the middleware user. Exact marker set in the technical design [confirm]. CRM records sent back to ECC as contacts (CRM-95-204, cash desk) are migrated here once; the BCONT side is not loaded again [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 4
+   },
+   "row_contains": "Class / action",
+   "col": 1,
+   "text": "Contact reason (NNWW_CR, one level); legacy class / action kept in extension field Legacy Class / Action [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 4
+   },
+   "row_contains": "Class / action",
+   "col": 2,
+   "text": "Class / action → contact reason map (Appendix A); legacy codes kept or mapped 1:1; unmapped → CR_OTH and listed"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 5
+   },
+   "row_contains": "Volume",
+   "col": 1,
+   "text": "[x] CRM-native records after de-duplication [confirm in mock 1]; the earlier estimate of 230,000+ is restated then"
+  },
+  {
+   "op": "replace",
+   "find": "Step 1. Extract from CRM 7.0",
+   "with": "Step 1. Extract CRM-native records from CRM 7.0; leave out copies of ECC BP contacts (de-duplication rule, section 3)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Step 2. Map class / action to SCv2 categories; map BP / contract account to SCv2 IDs",
+   "with": "Step 2. Map class / action to SCv2 contact reasons (Appendix A); map BP / contract account to SCv2 IDs",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 6
+   },
+   "after_row_contains": "Referential integrity",
+   "rows": [
+    [
+     "No duplicates",
+     "Migrated records vs. replicated BP contacts on the same timeline (ECC contact reference, sample of 50 customers)",
+     "0 duplicates"
+    ],
+    [
+     "Class / action map",
+     "Count by legacy class / action vs. contact reason after load",
+     "100 % mapped; CR_OTH only for listed codes"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "10. Dependencies, Assumptions and Open Points",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Historic ECC BP contacts (about 2.5 million BCONT rows): runtime read from S/4 or one-time load to the timeline – decision in CDD-03, look-back per BPD-09 questions 09.8 / 09.33 [confirm]"
+    },
+    {
+     "b": "Technical marker for CRM copies of ECC contacts (de-duplication rule) confirmed in the technical design and tested in mock 1"
+    },
+    {
+     "b": "'CRED' on slide 24 is the same class as CREQ [confirm] (09.8)"
+    },
+    {
+     "b": "Contact class / action codes on CRM-native records not in Appendix A are listed from the mock 1 extract and mapped before mock 2"
+    },
+    {
+     "b": "ZCCP complaint cases (ECC BPEM) are not interaction records. The cut-over rule is object M22 in SC-C02 v0.3: open cases are worked off, or closed and recreated as ZCMP cases, which are loaded with the SC-C01 case import (as M10); closed ZCCP cases are not migrated [confirm] (IMP-40, BPD-03 question 03.49)"
+    },
+    {
+     "b": "BPD-09 v0.9 (step 100) and CDD-03 show migrated history as the read-only Legacy Note type; this FS loads it as Phone Call / Email / Task with ZMIG notes. Target entity to be aligned [confirm]"
+    },
+    {
+     "b": "Extension field Legacy Class / Action is not yet in FS SC-X03 v0.3 (migration fields: original date, original agent, CRM reference, contract account, premise); add it there [confirm]"
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 7
+   },
+   "row_contains": "TC-C01-03",
+   "col": 4,
+   "text": "Every record has a contact reason (Appendix A); unmapped → CR_OTH and listed"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 7
+   },
+   "after_row_contains": "TC-C01-09",
+   "rows": [
+    [
+     "TC-C01-10",
+     "No duplicate BP contacts",
+     "Customer with CRM-native calls and CRM copies of ECC BP contacts",
+     "Extract and load",
+     "Only CRM-native records loaded; copies left out; timeline shows each contact once",
+     "Negative"
+    ],
+    [
+     "TC-C01-11",
+     "Legacy class / action map",
+     "Records with CREQ / MO, BINQ / BPC, PAAR / IPC, NOPA / RWOP",
+     "Transform and load",
+     "Contact reason as in Appendix A (CR_MOV, CR_ADJ, CR_PAY, CR_COL); legacy class / action kept",
+     "Positive"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "TC-C01-03 Category mapping",
+    "nth": 0
+   },
+   "row_contains": "Check the result",
+   "col": 2,
+   "text": "Every record has a contact reason (Appendix A); unmapped → CR_OTH and listed"
+  },
+  {
+   "op": "insert",
+   "heading": "12. Test Scripts",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "TC-C01-10 No duplicate BP contacts",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to the staging area and SCv2 test tenant (Data Import) as the migration user",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare: Customer with CRM-native calls and CRM copies of ECC BP contacts",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Extract and load",
+        "Run completes",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "Only CRM-native records loaded; copies left out; timeline shows each contact once",
+        ""
+       ],
+       [
+        "5",
+        "Check SCv2 import task log, timeline and reconciliation report",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-C01-11 Legacy class / action map",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to the staging area and SCv2 test tenant (Data Import) as the migration user",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare: Records with CREQ / MO, BINQ / BPC, PAAR / IPC, NOPA / RWOP",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Transform and load",
+        "Run completes",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "Contact reason as in Appendix A (CR_MOV, CR_ADJ, CR_PAY, CR_COL); legacy class / action kept",
+        ""
+       ],
+       [
+        "5",
+        "Check SCv2 import task log, timeline and reconciliation report",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "13. Sign-off",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Appendix A. Contact Class / Action Value Map",
+     "level": 1
+    },
+    {
+     "p": "Legacy contact classes and actions stay valid in S/4, so history and new contacts use the same codes (kept or mapped 1:1). Each maps to one contact reason (NNWW_CR). Codes from Interaction Records.pptx slide 24; contact reasons as in BPD 09 v0.9 [confirm]. CDD-03 is to hold the same map for BP contact replication; CDD 03 v0.2 still shows the proposed classes 0100-0800 [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "Class",
+       "Action",
+       "Process",
+       "Contact reason [confirm]",
+       "Note required"
+      ],
+      "rows": [
+       [
+        "CREQ",
+        "MO, MI [confirm]",
+        "Move out, move in (slide 24 shows MIR / MVFR for move in)",
+        "CR_MOV",
+        "Yes"
+       ],
+       [
+        "CRED [confirm = CREQ]",
+        "MO / MI",
+        "Move out / in for BP",
+        "CR_MOV",
+        "Yes"
+       ],
+       [
+        "CREQ",
+        "MIR / MVFR, MOR",
+        "Reverse move in, reverse move out",
+        "CR_MOV",
+        "No"
+       ],
+       [
+        "CREQ",
+        "MIC, MOC",
+        "Edit move in, edit move out",
+        "CR_MOV",
+        "Yes"
+       ],
+       [
+        "CREQ",
+        "MVFC",
+        "Force move out",
+        "CR_MOV",
+        "No"
+       ],
+       [
+        "CREQ",
+        "OWNC, OWNR",
+        "Create owner allocation, cancel property",
+        "CR_ACC",
+        "No"
+       ],
+       [
+        "CMD",
+        "BMIA / MOB",
+        "Convert to bankruptcy",
+        "CR_COL",
+        "Yes"
+       ],
+       [
+        "CMD",
+        "CAC",
+        "Edit contract account",
+        "CR_ACC",
+        "Yes"
+       ],
+       [
+        "BINQ",
+        "BPC",
+        "Post charge / credit",
+        "CR_ADJ",
+        "Yes"
+       ],
+       [
+        "BINQ",
+        "BORB",
+        "Back out / rebill",
+        "CR_BILL",
+        "Yes"
+       ],
+       [
+        "PAAR",
+        "IPC",
+        "Create instalment plan",
+        "CR_PAY",
+        "Yes"
+       ],
+       [
+        "PAAR",
+        "BBC",
+        "Create BBP letters",
+        "CR_PAY",
+        "No"
+       ],
+       [
+        "NOPA",
+        "RWOP / RWPP",
+        "Create reconnection, manual reconnection order",
+        "CR_COL",
+        "Yes"
+       ],
+       [
+        "CREQ",
+        "MTR",
+        "Enter meter readings (not shown in CRM today)",
+        "CR_MTR",
+        "No"
+       ],
+       [
+        "CMD",
+        "PC, COC",
+        "Edit premise, edit connection object (not shown in CRM today)",
+        "CR_ACC",
+        "No"
+       ],
+       [
+        "Other / unmapped",
+        "–",
+        "Listed from the mock 1 extract",
+        "CR_OTH",
+        "–"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "1. Business Requirement",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "1.1 Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 limits the load to CRM-native records and adds the class / action value map. Sources are the NNWW client documents received 23-30 Dec 2026 and BPD 09 v0.9."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Only CRM-native interaction records are migrated; CRM copies of ECC BP contacts (BCONT, about 2.5 million) are left out (de-duplication rule, sections 2, 3, 6)",
+        "IMP-36",
+        "Interaction Records.pptx slides 25, 27, 29, 31; BPD 09 v0.9"
+       ],
+       [
+        "2",
+        "Volume restated after de-duplication; 230,000+ is no longer the planning figure (sections 2, 5)",
+        "IMP-36",
+        "Interaction Records.pptx slide 25"
+       ],
+       [
+        "3",
+        "Class / action maps to one contact reason (NNWW_CR); legacy codes kept or mapped 1:1; new Appendix A value map",
+        "IMP-34",
+        "Interaction Records.pptx slide 24; BPD 09 v0.9"
+       ],
+       [
+        "4",
+        "New checks and test cases: no duplicates, class / action map (TC-C01-10, TC-C01-11)",
+        "IMP-34, IMP-36",
+        "BPD 09 v0.9"
+       ],
+       [
+        "5",
+        "Open points: BCONT history decision (CDD-03), 'CRED' = CREQ, ZCCP cases (M22 in SC-C02), Legacy Note type, Legacy Class / Action field",
+        "IMP-34, IMP-36; IMP-40",
+        "BPD 09 v0.9 (09.8, 09.33); BPD 03 v0.9; FS SC-C02 v0.3; FS SC-X03 v0.3"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "source": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-C02 Initial Load and Data Cleansing v0.2.docx",
+ "output": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-C02 Initial Load and Data Cleansing v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Draft v0.2 for functional review",
+   "with": "Draft v0.3 for functional review",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "v0.2  |  18 December 2026",
+   "with": "v0.3  |  30 December 2026",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 1
+   },
+   "after_row_contains": "Address validation confirmed",
+   "rows": [
+    [
+     "0.3",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-04, IMP-40)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Owning BPD",
+   "col": 1,
+   "text": "BPD-01 / ST-01.012 (feature EN-01); BPD-03 for the ZCCP complaint cases (M22)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Migration objects",
+   "col": 1,
+   "text": "M01 Business partners – individual customers and accounts, M02 BP relationships and contacts, M03 Contract accounts, M04 Premises and connection objects, M05 Points of delivery and premise–PoD links, M06 Service products, M13 Extension-field values (bankruptcy, critical-need, jurisdiction …), M22 Open ZCCP complaint cases (cut-over rule only)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Basis",
+   "col": 1,
+   "text": "NNWW SCv2 Data Migration Design v1.0; Test Strategy v1.0 (mocks); CDD 02 v0.3 (relationship types); BPD 01 v0.10; BPD 03 v0.9 (ZCCP cut-over)"
+  },
+  {
+   "op": "insert",
+   "heading": "1. Business Requirement",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "1.1 Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 adds the items below. Sources are the NNWW client documents received 23-30 Dec 2026, CDD 02 v0.3 and BPD 03 v0.9."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Relationship type mapping for M02: CRM roommate, spouse, employer, managing agent and others mapped to NWR007, BUR004, BUR010, NWR002, NWR008; co-applicant NWR009 (section 2.1)",
+        "IMP-04",
+        "Business Partner Search- Create and Update.pptx slides 31-34; CDD 02 v0.3"
+       ],
+       [
+        "2",
+        "Cleansing rule and test case for CRM relationships that are not in S/4 (section 4, TC-C02-09)",
+        "IMP-04",
+        "CDD 02 v0.3; BPD 01 v0.10"
+       ],
+       [
+        "3",
+        "New object M22 Open ZCCP complaint cases: cut-over rule (worked off, or closed and recreated as ZCMP); closed ZCCP cases not migrated (section 2.2, TC-C02-10)",
+        "IMP-40",
+        "Customer Letters- Interfaces- Emma Cases.pptx slide 24; BPD 03 v0.9"
+       ],
+       [
+        "4",
+        "Open points: relationship codes (D-02-03), ZCCP volumes (question 03.49) and the new migration object ID M22 (section 10)",
+        "IMP-04, IMP-40",
+        "CDD 02 v0.3; BPD 03 v0.9"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "ID",
+     "Object"
+    ]
+   },
+   "after_row_contains": "M13",
+   "rows": [
+    [
+     "M22 [propose]",
+     "Open ZCCP complaint cases (ECC BPEM category 'Customer Complaint')",
+     "S/4HANA BPEM (EMMA)",
+     "SCv2 Case type ZCMP",
+     "Work off before go-live, or close and recreate as ZCMP (SC-C01 import) [confirm]",
+     "[confirm] (question 03.49)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "2. Objects in Scope",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "2.1 Relationship type mapping (M02)",
+     "level": 2
+    },
+    {
+     "p": "CRM 7.0 activates Roommate, Spouse and Employer for persons and Managing agent and Others for organisations. Relationship codes must be the same in S/4 and SCv2 (CDD 02 v0.3). SC-C02 maps them as below."
+    },
+    {
+     "table": {
+      "header": [
+       "CRM 7.0 relationship",
+       "BP type",
+       "CRM code",
+       "S/4 / SCv2 code",
+       "Note"
+      ],
+      "rows": [
+       [
+        "Roommate",
+        "Person",
+        "[confirm]",
+        "NWR007 Has roommate / Is roommate of",
+        "Secondary BP on the account; code [confirm] (D-02-03)"
+       ],
+       [
+        "Spouse",
+        "Person",
+        "[confirm]",
+        "BUR004 Is married to",
+        "Standard; informational"
+       ],
+       [
+        "Employer",
+        "Person",
+        "[confirm]",
+        "BUR010 Has employee / Is employee of",
+        "Direction [confirm] (D-02-03)"
+       ],
+       [
+        "Managing agent",
+        "Organisation",
+        "[confirm]",
+        "NWR002 Has property manager / Is property manager for",
+        "Landlord or management company"
+       ],
+       [
+        "Others",
+        "Organisation",
+        "[confirm]",
+        "NWR008 Has other related party / Is other related party of",
+        "Code [confirm] (D-02-03)"
+       ],
+       [
+        "Co-applicant (no CRM type today)",
+        "Person",
+        "–",
+        "NWR009 Has co-applicant / Is co-applicant for",
+        "New for move-in (BPD-01); nothing to migrate unless CRM holds co-applicants [confirm]"
+       ],
+       [
+        "Contact person",
+        "Person",
+        "BUR001",
+        "BUR001 Has contact person",
+        "Unchanged"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Relationships with a CRM type not in this list are reported and not loaded."
+    },
+    {
+     "h": "2.2 Open ZCCP complaint cases (M22)",
+     "level": 2
+    },
+    {
+     "p": "Some complaints are ECC BPEM cases of category ZCCP today. The target uses SCv2 case type ZCMP only (BPD 03 v0.9)."
+    },
+    {
+     "b": "Before cut-over: stop creating ZCCP cases. Work off open ZCCP cases, or close them and recreate them as ZCMP cases with the ZCCP case number in the BPEM case reference field (load with SC-C01) [confirm]."
+    },
+    {
+     "b": "At cut-over: deactivate case category ZCCP in S/4."
+    },
+    {
+     "b": "Closed ZCCP cases are not migrated. Agents see them read-only on the Exceptions tab of the contract account [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Cleansing issue"
+    ]
+   },
+   "after_row_contains": "Z-field values only in CRM",
+   "rows": [
+    [
+     "CRM relationships not in S/4 or with an unmapped type",
+     "Move to S/4 with the codes in section 2.1 before conversion so they replicate; report unmapped types",
+     "Integrator + NNWW Customer Service",
+     "M02"
+    ],
+    [
+     "Open ZCCP complaint cases",
+     "Work off before go-live; remaining cases closed and recreated as ZCMP [confirm]",
+     "NNWW supervisors",
+     "M22"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "10. Dependencies, Assumptions and Open Points",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Relationship codes NWR007, NWR008, NWR009, roommate vs standard BUR003 and the BUR010 direction [confirm] (CDD 02 D-02-03, question 01.23); CRM source codes [confirm]"
+    },
+    {
+     "b": "ZCCP volumes, the cut-over rule (work off or recreate as ZCMP) and use of the Exceptions tab [confirm] (BPD 03 question 03.49)"
+    },
+    {
+     "b": "Migration object ID M22 (open ZCCP complaint cases) is the next free ID after M19 (Data Migration Design v1.7) and M20 / M21 (New Services); add M22 to the NNWW SCv2 Data Migration Design [confirm]"
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "ID",
+     "Scenario"
+    ]
+   },
+   "after_row_contains": "TC-C02-08",
+   "rows": [
+    [
+     "TC-C02-09",
+     "Relationship type mapping",
+     "CRM BPs with roommate, spouse, employer, managing agent and others moved to S/4",
+     "Run DRF for BPs",
+     "Relationships in SCv2 as NWR007, BUR004, BUR010, NWR002, NWR008; unmapped types reported",
+     "Positive"
+    ],
+    [
+     "TC-C02-10",
+     "ZCCP cut-over",
+     "Open ZCCP case in S/4 QAS",
+     "Apply cut-over rule; try to create a ZCCP case",
+     "Case worked off or recreated as ZCMP with ZCCP reference; ZCCP category inactive",
+     "Positive"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "12. Test Scripts",
+    "TC-C02-08 Load time"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "TC-C02-09 Relationship type mapping",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to S/4 QAS (DRF / report) and SCv2 test tenant as the migration user",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare: BPs with roommate, spouse, employer, managing agent and others in S/4",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Run DRF for BPs",
+        "Run completes",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "Relationship types NWR007, BUR004, BUR010, NWR002, NWR008 on the account Relationships tab",
+        ""
+       ],
+       [
+        "5",
+        "Check Cloud Integration monitor, SCv2 message monitoring and ID-mapping export",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-C02-10 ZCCP cut-over",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to S/4 QAS and SCv2 test tenant as the migration user",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare: Open ZCCP case in S/4 QAS",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Apply cut-over rule (work off, or close and recreate as ZCMP); deactivate ZCCP",
+        "Run completes",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "ZCMP case with ZCCP reference, or ZCCP case closed; no new ZCCP case can be created",
+        ""
+       ],
+       [
+        "5",
+        "Check the Exceptions tab of the contract account",
+        "Closed ZCCP case read-only [confirm]",
+        ""
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

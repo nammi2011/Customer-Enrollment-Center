@@ -1,0 +1,387 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A01 AMI Foundation and Advanced Metering System v0.1.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A01 AMI Foundation and Advanced Metering System v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD-A01 AMI Foundation and Advanced Metering System v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "v0.2 – 30 December 2026",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-74, IMP-75, IMP-77, IMP-78, IMP-89). HCF register groups with retrofit factor 10 / 100; manufacturers SENSUS and NEPTUNE; Socket ID as crosswalk key; MR document volume."
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 (30 December 2026) applies the client documents received 23-30 Dec 2026 and aligns with AMI-BPD-01 and AMI-BPD-02 v0.3."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.2, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Register unit HCF (hundred cubic feet) with 2 decimals, as in ECC, replaces FT3 factor 1; Sentryx sends whole cubic feet without multiplier",
+        "IMP-78",
+        "MD-06 Billing Response FSD s.4.3"
+       ],
+       [
+        "3",
+        "New register groups WR1-R10 and WR1-R100 for retrofit meters over 2 in (register factor 10 / 100)",
+        "IMP-78",
+        "MD-06 Billing Response FSD s.4.3; SOP Program Register ID Number for Neptune Meter"
+       ],
+       [
+        "4",
+        "Manufacturers SENSUS and NEPTUNE; device categories for large (3-10 in) Sensus Omni T2 / C2 / F2 and Neptune meters; register ID = meter serial",
+        "IMP-74",
+        "SOP Program Register ID Number for Sensus Omni Meters / Neptune Meter; Master List IS-U (DM-AMI)"
+       ],
+       [
+        "5",
+        "Large meters (3-10 in) tested on site every year",
+        "IMP-74, IMP-75",
+        "SOP Adjust Calibration Sensus Meter Testing"
+       ],
+       [
+        "6",
+        "Socket ID (device location + register number, 10 characters) is the Sentryx key per register; ECC device-location numbers kept (mandatory)",
+        "IMP-77",
+        "ME-01 SWAP FSD s.5; MD-06 Billing Response FSD s.8"
+       ],
+       [
+        "7",
+        "ISU_EABL sizing: post only reads with an open MR order (about 7,000 a day, proposed) or all daily reads (about 48 M MR documents a year)",
+        "IMP-89",
+        "MD-06 Billing Response FSD s.4.5"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Open points for this document:"
+    },
+    {
+     "b": "HCF with 2 decimals (proposed, ECC-compatible) or FT3 registers with billing in CCF (AMI-BPD-02 02.R10) [confirm]; number of dials per meter size [confirm]."
+    },
+    {
+     "b": "Meter count by manufacturer and size; which Sentryx node the Sensus and Neptune meters use (AMI-BPD-01 01.R7) [confirm]."
+    },
+    {
+     "b": "Retrofit compound meters: is a two-register group with factor 10 / 100 needed [confirm]?"
+    },
+    {
+     "b": "MR posting volume decision in AMI-BPD-02 (IMP-89) sets the ISU_EABL range [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "At NNWW every meter is an owned, serialized device,",
+   "with": "At NNWW every meter is an owned, serialized device (mostly Mueller; large 3-10 in Sensus Omni and Neptune meters are also in service and read through Sentryx [confirm count by manufacturer and size]),",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "must be confirmed against the Mueller product catalogue",
+   "with": "must be confirmed against the Mueller, Sensus and Neptune product data",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Determination group SX → AMS SENTRYX (default for all Mueller AMI device categories)",
+   "with": "Determination group SX → AMS SENTRYX (default for all AMI device categories: Mueller, Sensus and Neptune meters with a Sentryx node)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "for Mueller encoder meters with node, no valve",
+   "with": "for Mueller encoder meters with node, no valve, and large Sensus / Neptune meters with a Mueller node [confirm]",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "maintained for every Mueller water meter category",
+   "with": "maintained for every water meter category (Mueller, Sensus, Neptune)",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Device category AMI Data tab",
+    "nth": 1
+   },
+   "row_contains": "WPD058E",
+   "col": 1,
+   "text": "5/8 x 3/4 in PD encoder, 1 register HCF (WR1-90); Advanced Meter X, AMS SENTRYX, AMCG W10 – Residential standard [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Device category AMI Data tab",
+    "nth": 1
+   },
+   "after_row_contains": "WTB030E",
+   "rows": [
+    [
+     "WSO030T2 … WSO100T2",
+     "Sensus Omni T2 turbine 3-10 in; manufacturer SENSUS; AMCG W20; register group WR1-90 / WR1-R10 / WR1-R100 by factor [confirm]"
+    ],
+    [
+     "WSO030C2 … WSO100C2",
+     "Sensus Omni C2 compound 3-10 in; 2 registers (WR2-90); AMCG W20 [confirm]"
+    ],
+    [
+     "WSO030F2 … WSO100F2",
+     "Sensus Omni F2 fire service 3-10 in; AMCG W20, excluded from disconnection [confirm]"
+    ],
+    [
+     "WNP030 … WNP100",
+     "Neptune large meter 3-10 in; manufacturer NEPTUNE; AMCG W20; register group by factor (1 / 10 / 100) [confirm types]"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Valve-capable models only in W10 [confirm Mueller models with integrated valve].",
+   "with": "Valve-capable models only in W10 [confirm Mueller models with integrated valve]. Sensus and Neptune codes are proposals [confirm models and sizes].",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 0
+   },
+   "row_contains": "Step 2",
+   "col": 1,
+   "text": "unit HCF (hundred cubic feet, unit code CCF) with 2 decimals, as in ECC [confirm HCF vs FT3]; dials per meter size [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 0
+   },
+   "row_contains": "Step 3",
+   "col": 1,
+   "text": "register factor 1, 10 or 100 on the register; Sentryx sends whole cubic feet without multiplier and S/4 applies the factor (1234567 cu ft = 12345.67 HCF)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 0
+   },
+   "after_row_contains": "Step 3",
+   "rows": [
+    [
+     "Step 3a",
+     "Sentryx keys each register by Socket ID (device location number + register number); a compound meter has two Socket IDs"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 1
+   },
+   "row_contains": "WR1-90",
+   "col": 1,
+   "text": "1 register, HCF, 7 pre-decimals + 2 decimals (9-dial cu ft encoder), factor 1 – meters 5/8 - 2 in, encoder PD standard [confirm dials]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 1
+   },
+   "row_contains": "WR1-80",
+   "col": 1,
+   "text": "1 register, HCF, 6 pre-decimals + 2 decimals (8-dial cu ft encoder), factor 1 [confirm need]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 1
+   },
+   "after_row_contains": "WR1-80",
+   "rows": [
+    [
+     "WR1-R10",
+     "1 register, HCF, 2 decimals, factor 10 – retrofit meters over 2 in (read 123456[0] = 12345.60 HCF)"
+    ],
+    [
+     "WR1-R100",
+     "1 register, HCF, 2 decimals, factor 100 – retrofit meters over 2 in (read 123456[00] = 123456.00 HCF)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 1
+   },
+   "row_contains": "WR1-G6",
+   "col": 1,
+   "text": "1 register, 6 pre-decimals, GAL – Legacy gallon meters [confirm any still in service]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – AMI register groups",
+    "nth": 1
+   },
+   "row_contains": "WR2-90",
+   "col": 1,
+   "text": "2 registers (low / high flow), HCF, 7 pre-decimals + 2 decimals each (9 dials), factor 1 – Compound meters; one Socket ID per register"
+  },
+  {
+   "op": "replace",
+   "find": "External numbering; register code field carries Sentryx channel id if needed.",
+   "with": "External numbering. The Sentryx key per register is the Socket ID (device location + register number), held as PoD external id (CDD-A02), not in the register code.",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Number ranges",
+    "nth": 1
+   },
+   "row_contains": "ISU_EHAU",
+   "col": 1,
+   "text": "Connection object / device location – keep ECC device-location numbers (mandatory: Socket ID = device location + register)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Number ranges",
+    "nth": 1
+   },
+   "row_contains": "ISU_EABL",
+   "col": 1,
+   "text": "MR orders / documents – internal, large range – ~1.7 M periodic orders per year + on-demand if only reads with an open MR order are posted (proposed, about 7,000 a day); about 48 M MR documents a year if all 133,500 daily reads are posted (AMI-BPD-02) [confirm]"
+  },
+  {
+   "op": "replace",
+   "find": "Mueller serials may repeat across models; uniqueness is material + serial [confirm].",
+   "with": "Mueller serials may repeat across models; uniqueness is material + serial [confirm]. For large Sensus Omni and Neptune meters the register ID is programmed to equal the meter serial (MTR S/N), so the meter number is the same in SAP and Sentryx.",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Define manufacturers",
+    "nth": 0
+   },
+   "after_row_contains": "MUELLER",
+   "rows": [
+    [
+     "SENSUS",
+     "Sensus (Omni T2 / C2 / F2 large meters, 3-10 in) – read through Sentryx [confirm node]"
+    ],
+    [
+     "NEPTUNE",
+     "Neptune (large meters) – read through Sentryx [confirm node]"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Values from ECC conversion profiling.",
+   "with": "Values from ECC conversion profiling. Sensus and Neptune: register ID must equal the meter serial (NNWW register ID SOPs).",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Allocate units of measurement to register categories",
+    "nth": 0
+   },
+   "row_contains": "FT3",
+   "col": 1,
+   "text": "Cubic foot – unit Sentryx sends (whole cu ft, no multiplier); register unit only if the FT3 option is chosen [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Allocate units of measurement to register categories",
+    "nth": 0
+   },
+   "row_contains": "CCF",
+   "col": 1,
+   "text": "Hundred cubic feet (HCF) – proposed register and billing unit, 2 decimals as in ECC – 1 HCF = 100 FT3"
+  },
+  {
+   "op": "replace",
+   "find": "Conversion factor via register factor or rate; decide once for all rates.",
+   "with": "Sentryx cubic feet / 100 = HCF in the AM-I02 mapping (CDD-A06); no multiplier in the mapping – S/4 applies the register factor 1 / 10 / 100.",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Mapping to Sentryx channel in Integration Suite.",
+   "with": "Mapping to the Sentryx Socket ID (device location + register number) in Integration Suite (CDD-A06).",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Define certification and sampling (meter testing)",
+    "nth": 0
+   },
+   "row_contains": "Validity period",
+   "col": 1,
+   "text": "Large meters (3-10 in) tested on site every year (SOP Adjust Calibration Sensus Meter Testing); small meters by periodic replacement 20 years [confirm]"
+  }
+ ]
+}

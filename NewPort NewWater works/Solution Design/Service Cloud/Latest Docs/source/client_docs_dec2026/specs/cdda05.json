@@ -1,0 +1,358 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A05 AMI Event Management and BPEM v0.1.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A05 AMI Event Management and BPEM v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD-A05 AMI Event Management and BPEM v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "v0.2 – 30 December 2026",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-85). New event type NOFLOW; Sentryx alert-text value map (LEAK, NOFLOW, COMM); BPEM categories aligned with AMI-BPD-04 v0.3; SWAP file errors in WDM1."
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 (30 December 2026) applies the client documents received 23-30 Dec 2026 and aligns with AMI-BPD-04 v0.3 and AMI-BPD-01 v0.3."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.2, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "New event type NOFLOW: stopped-meter check (on-demand read, then Clevest check order ZCKM [confirm]); ignored for vacant / locked premises",
+        "IMP-85",
+        "Excergy AMI to GIS Integration Review p.10; AMI-BPD-04 v0.3 A4.3 step 45"
+       ],
+       [
+        "3",
+        "Sentryx alert-text value map: Large Leak Detected → LEAK, No Flow Detected → NOFLOW, Unable to Read Device → COMM; other texts → integration case",
+        "IMP-85",
+        "Excergy AMI to GIS Integration Review p.10 (Meter Alerts Report)"
+       ],
+       [
+        "4",
+        "BPEM categories aligned with AMI-BPD-04 v0.3: LEAK_FOLLOWUP, TAMPER_RP, RECON_VALVE, STORM_SUMMARY described; processors updated",
+        "IMP-85",
+        "AMI-BPD-04 v0.3 A4.1, A4.3-A4.5"
+       ],
+       [
+        "5",
+        "WDM1 also covers SWAP file record errors (invalid serial, no installation, no device for the device location); service order stays open; meter shop works the case",
+        "IMP-85",
+        "ME-01 SWAP FSD s.4.4.3, 4.6; AMI-BPD-01 v0.3 A1.7 step 80"
+       ],
+       [
+        "6",
+        "New solution codes R07-R09 for NOFLOW and WDM1 SWAP errors",
+        "IMP-85",
+        "ME-01 SWAP FSD s.4.4.3; AMI-BPD-04 v0.3 A4.3"
+       ],
+       [
+        "7",
+        "Escalation: leak and tamper cases (LEAK_FOLLOWUP, TAMPER_RP) escalate after 3 days",
+        "IMP-85",
+        "AMI-BPD-04 v0.3 (controls: case aging escalation)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Open points for this document:"
+    },
+    {
+     "b": "NOFLOW: days of zero flow that raise the alert, and which premise statuses (vacant, locked, seasonal) suppress it (AMI-BPD-04 04.R3) [confirm]."
+    },
+    {
+     "b": "Clevest check order type for NOFLOW (ZCKM Check Meter) [confirm]."
+    },
+    {
+     "b": "Other Sentryx alert texts besides the three known ones (AMI-BPD-04 04.R5) [confirm]."
+    },
+    {
+     "b": "Leak case owner (AMI-BPD-04 D02) [confirm]."
+    },
+    {
+     "b": "SWAP file errors reach WDM1 only if the SWAP file continues (AM-I09, AMI-BPD-01 01.R6) [confirm]; the meter-shop-only role for reprocessing is in the AMI Security Roles design."
+    },
+    {
+     "b": "The value map is built in Integration Suite (CDD-A06, FS AM-E08); these documents must use the same codes."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "device movement errors from Clevest,",
+   "with": "device movement errors from Clevest and the SWAP file,",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Define settings for event management",
+    "nth": 0
+   },
+   "row_contains": "Step 1",
+   "col": 1,
+   "text": "Event types LEAK, HIGHUSE, COMM, NOFLOW, TAMPER, HEALTH, VALVE, DATAQ with BRFplus function, reject flag and confirmation behaviour"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Define settings for event management",
+    "nth": 1
+   },
+   "after_row_contains": "Leak / continuous flow",
+   "rows": [
+    [
+     "No flow (NOFLOW)",
+     "Stopped-meter check: on-demand read, then Clevest check order if still zero; ignore vacant / locked premises"
+    ],
+    [
+     "Communication loss (COMM)",
+     "Counted for storm mode (STORM_SUMMARY); single device → silent endpoint case"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Configuration Details – Define settings for event management",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Sentryx alert value map",
+     "level": 3
+    },
+    {
+     "p": "Sentryx sends alerts as text (Meter Alerts Report). One value map in Integration Suite turns each text into an event type (CDD-A06, AM-E08). Codes must match the event types above."
+    },
+    {
+     "table": {
+      "header": [
+       "Sentryx alert text",
+       "Event type",
+       "Action"
+      ],
+      "rows": [
+       [
+        "Large Leak Detected",
+        "LEAK",
+        "LEAK_FOLLOWUP rule"
+       ],
+       [
+        "No Flow Detected",
+        "NOFLOW",
+        "Stopped-meter check"
+       ],
+       [
+        "Unable to Read Device",
+        "COMM",
+        "Storm count / silent endpoint"
+       ],
+       [
+        "Other alert texts",
+        "[confirm]",
+        "Not mapped → integration case"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – BRFplus application",
+    "nth": 0
+   },
+   "after_row_contains": "Step 2",
+   "rows": [
+    [
+     "Step 3",
+     "NOFLOW: on-demand read; if flow still zero after [confirm] days, Clevest check order (ZCKM Check Meter [confirm]) with device location; no action for vacant / locked premise (installation status [confirm])"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – BPEM case categories",
+    "nth": 1
+   },
+   "row_contains": "WDM1",
+   "col": 1,
+   "text": "Device movement posting failed (Clevest completion or SWAP file: invalid serial, no installation or no device for the device location) – service order stays open"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – BPEM case categories",
+    "nth": 1
+   },
+   "row_contains": "LEAK_FOLLOWUP",
+   "col": 1,
+   "text": "Leak follow-up – LEAK event with severity high or leak > 72 h; one per installation (AMI-BPD-04 A4.1)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – BPEM case categories",
+    "nth": 1
+   },
+   "after_row_contains": "LEAK_FOLLOWUP",
+   "rows": [
+    [
+     "TAMPER_RP",
+     "Tamper / reverse flow – revenue-protection case; command hold set (A4.3)"
+    ],
+    [
+     "RECON_VALVE",
+     "Valve state change without SAP command – reconciliation case; command hold set (A4.5)"
+    ],
+    [
+     "STORM_SUMMARY",
+     "Mass communication loss – one summary case per collector (Ccom ID) with device count (A4.4)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Case creation from application log",
+    "nth": 0
+   },
+   "after_row_contains": "Device installation service errors",
+   "rows": [
+    [
+     "SWAP file record errors (AM-I09, proposed)",
+     "→ WDM1: Invalid Serial Number Entered; No Installation exists for the given device location; No Device exists for the given device location"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Case processors and org assignment",
+    "nth": 0
+   },
+   "row_contains": "AMI operations",
+   "col": 1,
+   "text": "WDM3, STORM_SUMMARY, RECON_VALVE, AMI events (COMM, NOFLOW)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Case processors and org assignment",
+    "nth": 0
+   },
+   "row_contains": "Revenue protection",
+   "col": 1,
+   "text": "WDC1, TAMPER_RP"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Configuration Details – Case processors and org assignment",
+    "nth": 0
+   },
+   "row_contains": "Meter shop / master data",
+   "col": 1,
+   "text": "WDM1 (incl. SWAP file errors), WDM2, WDM4"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Case processors and org assignment",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Leak case owner",
+     "LEAK_FOLLOWUP – Metering & AMI [confirm] (AMI-BPD-04 D02)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Case resolution / finding codes",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "R07",
+     "Stopped meter confirmed – check order (NOFLOW)"
+    ],
+    [
+     "R08",
+     "Serial number corrected – exchange reposted (WDM1)"
+    ],
+    [
+     "R09",
+     "Device location / installation corrected – exchange reposted (WDM1)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Configuration Details – Case priorities and automatic escalation",
+    "nth": 0
+   },
+   "after_row_contains": "Medium",
+   "rows": [
+    [
+     "Leak / tamper",
+     "LEAK_FOLLOWUP, TAMPER_RP – escalate after 3 days (AMI-BPD-04 v0.3)"
+    ]
+   ]
+  }
+ ]
+}

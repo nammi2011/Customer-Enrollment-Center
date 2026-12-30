@@ -1,0 +1,529 @@
+{
+ "source": "Solution Design/Service Cloud/CDD Drafts/CDD 05 Extensibility v0.1.docx",
+ "output": "Solution Design/Service Cloud/CDD Drafts/CDD 05 Extensibility v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD 05 Extensibility v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Change Date (v0.2)",
+     "30 December 2026"
+    ],
+    [
+     "Change Details (v0.2)",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-03, IMP-07, IMP-09, IMP-10, IMP-25, IMP-28, IMP-59, IMP-62, IMP-99, IMP-100)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Extension field names use the prefix UC_.",
+   "with": "Extension field names use the prefix UC_; fields added in v0.2 use Z_ as in FS SC-X03 v0.3 and CDD-02 v0.3 (one prefix to be agreed, OP-05-01).",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Language preference, critical-need flag, bankruptcy status, owner / tenant",
+   "with": "Language preference, critical-need flag, bankruptcy status, owner / tenant, account password / passphrase (masked)",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 8
+   },
+   "row_contains": "UC_AccountPIN",
+   "col": 1,
+   "text": "Text 20, masked for all roles [confirm length] – Caller verification: agent checks the answer, never shown in clear; Z_CSR sets or changes after ID check; change logged; replaces CRM-20-103 'Password'; SCv2 only or S/4 → SCv2 [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 8
+   },
+   "row_contains": "UC_AccountPIN",
+   "col": 0,
+   "text": "Z_ACCT_PASSWORD"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 8
+   },
+   "row_contains": "UC_SSNLast4",
+   "col": 1,
+   "text": "No extension field: standard BP identification IBS001 / IBS002, masked to last four; full SSN or last four per CDD-02 D-02-01 [confirm]; restricted role"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 8
+   },
+   "row_contains": "UC_SSNLast4",
+   "col": 0,
+   "text": "SSN / driver licence"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 8
+   },
+   "rows": [
+    [
+     "Middle name, employer, point of contact",
+     "No extension field: BP middle name (shown, searchable); relationships BUR010 employer and BUR001 contact person (CDD-02)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Per Case Design §3 (bankruptcy, PromisePay",
+   "with": "Per Case Design §3 and SC-X03 v0.3 §5.1 (bankruptcy status and details, MiPortal registration, PromisePay",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 9
+   },
+   "rows": [
+    [
+     "Step 4",
+     "Premise regional structure group, lot number, MRU, owner allocation status – read-only from S/4"
+    ]
+   ],
+   "after_row_contains": "Step 3"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 10
+   },
+   "rows": [
+    [
+     "CA: Z_BANKR_STATUS",
+     "Code list Filed / Dismissed / Discharged / Closed [confirm codes] – From S/4 FKKVKP Z-field; read-only; set in S/4 by Customer Accounts; CA header and Bankruptcy section"
+    ],
+    [
+     "CA: Z_BANKR_FILE_DATE",
+     "Date – Read-only; not in the future; Bankruptcy section"
+    ],
+    [
+     "CA: Z_BANKR_CASE_NO",
+     "Text 20 [confirm] – Read-only; role-restricted"
+    ],
+    [
+     "CA: Z_BANKR_CHAPTER",
+     "Code list 7 / 11 / 13 [confirm] – Read-only; role-restricted"
+    ],
+    [
+     "CA: Z_BANKR_REF",
+     "Text 20 [confirm] – Read-only; role-restricted"
+    ],
+    [
+     "CA: Z_BANKR_RESP_PARTY",
+     "Text 80 [confirm] – Read-only; meaning [confirm]"
+    ],
+    [
+     "CA: Z_BANKR_MEMO",
+     "Text 255 – Read-only; role-restricted"
+    ],
+    [
+     "CA: Z_MIPORTAL_REG",
+     "Boolean – Read-only; CA header; replaces the CRM Biller Direct tab; source S/4 or MiPortal [confirm]"
+    ],
+    [
+     "CA: SMS / e-mail / paper bill",
+     "No extension field – Standard invoice delivery and communication fields"
+    ],
+    [
+     "Premise: Z_REGSTRUCTGRP",
+     "Text 8 – Connection object EHAUISU-REGIOGROUP; read-only; change in S/4 (decision 01.41)"
+    ],
+    [
+     "Premise: Z_LOT_NUMBER",
+     "Text 20 [confirm] – Connection object Z-field [confirm]; read-only; change in S/4 (decision 01.41)"
+    ],
+    [
+     "Premise: Z_MRU",
+     "Text 8 – Water installation EANLH-ABLEINH [confirm]; read-only; change in S/4 (decision 01.41)"
+    ],
+    [
+     "Premise: Z_OWNER_ALLOC",
+     "Code list Active / Not active [confirm] – S/4 owner allocation of the premise [confirm table]; read-only; premise quick view; G12 alert A18"
+    ],
+    [
+     "Premise: Z_Jurisdiction",
+     "Code list HRSD / JCSA / York / Poquoson (S/4 codes HRSD, JCSA, YORK, POQ [confirm]) – From S/4 premise; read-only; G12 alert A02; as SC-X03 v0.3, TDD SC-X03 v1.2 and the CDD-07 v0.2 district table"
+    ]
+   ],
+   "after_row_contains": "CA: UC_PaperlessDate"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 18
+   },
+   "rows": [
+    [
+     "CA Bankruptcy section",
+     "New section for Z_BANKR_* fields; replaces the CRM Bankruptcy tab"
+    ],
+    [
+     "Bankruptcy details (case no., chapter, reference, memo)",
+     "Visible to Z_COLLECTIONS and supervisor roles only; Z_CSR sees status and file date [confirm]"
+    ]
+   ],
+   "after_row_contains": "Sensitive fields"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 20
+   },
+   "row_contains": "Customer portal admin view",
+   "col": 0,
+   "text": "MiPortal"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 20
+   },
+   "row_contains": "MiPortal",
+   "col": 1,
+   "text": "Customer portal admin view (MiAdmin) by account (SC-X02 M18) [confirm with Avertra]; SEW is decommissioned"
+  },
+  {
+   "op": "replace",
+   "find": "Severity, AtFault, WQIssue, LeakSide, VerifStatus, CustomerClass, Jurisdiction",
+   "with": "Severity, AtFault, WQIssue, LeakSide, VerifStatus, CustomerClass, Jurisdiction, Z_BANKR_STATUS, Z_MIPORTAL_REG, Z_OWNER_ALLOC [confirm]",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Masked identifiers, PIN",
+   "with": "Masked identifiers, Z_ACCT_PASSWORD, bankruptcy case no. / reference / memo",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 26
+   },
+   "row_contains": "SSN / driver license",
+   "col": 1,
+   "text": "Standard IBS001 / IBS002; masked to last four; full SSN storage per CDD-02 D-02-01 [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 26
+   },
+   "row_contains": "Account PIN",
+   "col": 1,
+   "text": "Masked for all roles; agent checks the answer, never reads it; change logged"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 26
+   },
+   "row_contains": "Account PIN",
+   "col": 0,
+   "text": "Account password (Z_ACCT_PASSWORD)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 26
+   },
+   "rows": [
+    [
+     "Bankruptcy details",
+     "Case no., chapter, reference, memo: Z_COLLECTIONS and supervisor roles only [confirm]"
+    ]
+   ],
+   "after_row_contains": "Bank account"
+  },
+  {
+   "op": "replace",
+   "find": "every channel (SCv2, SEW, IVR)",
+   "with": "every channel (SCv2, MiPortal, IVR)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "between SCv2, S/4, IVR, SEW.",
+   "with": "between SCv2, S/4, IVR, MiPortal.",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 28
+   },
+   "row_contains": "SEW form",
+   "col": 1,
+   "text": "Request topic → case type / category, account number (G15)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 28
+   },
+   "row_contains": "SEW form",
+   "col": 0,
+   "text": "MiPortal request → case"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 28
+   },
+   "rows": [
+    [
+     "S/4 → contract account / premise",
+     "Z_BANKR_*, Z_MIPORTAL_REG, Z_REGSTRUCTGRP, Z_LOT_NUMBER, Z_MRU, Z_OWNER_ALLOC, Z_Jurisdiction – custom exits, Premise_ConnOBJ, BAdI ISU_C4C_V2_TECH_OBJS_REPL"
+    ],
+    [
+     "Case (ZNSV) → S/4 New Service",
+     "Meter size requested → 2-digit S/4 size code (IF-NSV-04); services requested only if OD-NSV-27 adds it"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Extension fields – Contract Account / Premise / Move / Service Order",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "The Z_ fields above are mastered in S/4 and replicate through custom exits on the SAP iFlows, the S/4 proxy extension Premise_ConnOBJ and BAdI ISU_C4C_V2_TECH_OBJS_REPL (SC-X03 v0.3, TDD SC-X03 v1.2). They replace the CRM Bankruptcy and Biller Direct tabs (CRM-60-611 / 632 / 633), CRM-40-401 / 422 and CRM-95-302."
+    },
+    {
+     "h": "Extension fields – New service case (ZNSV)",
+     "level": 2
+    },
+    {
+     "p": "Case fields for BPD-10 that the client documents change. The full ZNSV field list (XF-NSV-01 to -28) is in the New Services Data Model; only the changed or proposed fields are listed here."
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "XF-NSV-10 Meter size requested",
+        "Code list M058 (5/8 inch) ... M10P (10 inch and larger) – Mapped to the 2-digit S/4 size code (01 = 5/8 inch; others [confirm], 10.57) in the New Service input (IF-NSV-04)"
+       ],
+       [
+        "Services requested (proposed)",
+        "Code list Water / Sewer / Solid Waste / Sprinkler / Irrigation – S4-NSV-01 input; only if the budget allows (OD-NSV-27, 10.67)"
+       ],
+       [
+        "Premise type, bill cycle",
+        "No case field unless OD-NSV-27 adds them – S4-NSV-01 defaults (premise type RRS / RDS [confirm code]; bill cycle monthly / bi-monthly); project / function number set at TMD creation (e.g. 22I0001)"
+       ],
+       [
+        "DEMO tap size (proposed)",
+        "Code list 1/2 to 2 inch – DEMO only"
+       ],
+       [
+        "DEMO service material (proposed)",
+        "Code list Cement Asbestos, Copper, Ductile Iron, Galvanized, Iron, Lead, Plastic, Concrete, Steel, PVC-C900, PEX-A – Lead / Galvanized to the BPD-07 lead service line inventory [confirm]"
+       ],
+       [
+        "DEMO action (proposed)",
+        "Code list Severed / Capped"
+       ],
+       [
+        "DEMO service for re-use (proposed)",
+        "Code list Yes / No"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The DEMO fields are proposed. Else the values stay on the ZDMO form and the Cityworks WO (OD-NSV-27, 10.68). Field IDs are assigned in the New Services Data Model [confirm]."
+    },
+    {
+     "p": "SCv2: User Menu → System Settings → All Settings → Extensibility → Extensibility Administration → Case → Custom Fields"
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 aligns the extension fields with FS SC-X03 v0.3 / TDD SC-X03 v1.2, CDD-02 v0.3, CDD-07 v0.2, BPD-01 v0.10, BPD-05 v0.7 and BPD-10 v0.6. Values still open are marked [confirm] and listed under Open points."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "UC_AccountPIN renamed Z_ACCT_PASSWORD (account password / passphrase, masked); masking and analytics rows updated",
+        "IMP-07",
+        "Business Partner Search- Create and Update.pptx s.17, 36 (CRM-20-103); CDD-02 v0.3; SC-X03 v0.2 5.1"
+       ],
+       [
+        "2",
+        "SSN / driver licence: no extension field; standard BP identification IBS001 / IBS002. Middle name, employer, point of contact are standard",
+        "IMP-07 (IMP-03 in SC-X03)",
+        "Business Partner Identification Search.pptx s.18, 21, 23, 34; CDD-02 v0.3 D-02-01"
+       ],
+       [
+        "3",
+        "Contract account fields Z_BANKR_STATUS, _FILE_DATE, _CASE_NO, _CHAPTER, _REF, _RESP_PARTY, _MEMO; read-only, role-restricted",
+        "IMP-59",
+        "Contract Account Finance.pptx s.56, 70, 71 (CRM-60-611/632/633); SC-X03 v0.2 5.1"
+       ],
+       [
+        "4",
+        "Z_MIPORTAL_REG replaces the CRM Biller Direct tab; SMS / e-mail / paper bill are standard fields; SEW references changed to MiPortal (SEW decommissioned)",
+        "IMP-59",
+        "Contract Account Finance.pptx s.56, 70; client decision 18 Dec 2026"
+       ],
+       [
+        "5",
+        "Premise fields Z_REGSTRUCTGRP, Z_LOT_NUMBER, Z_MRU, Z_OWNER_ALLOC; read-only from S/4",
+        "IMP-10, IMP-09, IMP-28 (per SC-X03)",
+        "Technical Master Data.pptx s.62, 64 (CRM-40-401/422); Owner Allocation.pptx s.21, 25 (CRM-95-302)"
+       ],
+       [
+        "6",
+        "New section 'Extension fields – New service case (ZNSV)': meter size mapped to the 2-digit S/4 size code; services requested, premise type, bill cycle",
+        "IMP-99",
+        "User Manual - Create New Service (Individual).docx step 9; BPD-10 v0.6; Data Model v1.1"
+       ],
+       [
+        "7",
+        "Proposed DEMO case fields: tap size, service material (11 values), action, re-use; BPD-07 lead service line hand-off",
+        "IMP-100",
+        "Demo Request Fillable 11-2026 PDF p.1; BPD-10 v0.6 (10.68)"
+       ],
+       [
+        "8",
+        "Integration, page layout and security rows for the new fields; open points added",
+        "IMP-07, IMP-59, IMP-99",
+        "SC-X03 v0.2 sections 4, 8, 9"
+       ],
+       [
+        "9",
+        "Bankruptcy status 'Closed' added to Z_BANKR_STATUS; premise jurisdiction row Z_Jurisdiction with HRSD / JCSA / York / Poquoson",
+        "IMP-25, IMP-62",
+        "Business Processes Management Master List.xlsx, IS-U (Billing) 'Customer Billing Bankruptcy Dismissed Discharged Closed'; Service Order.pptx s.32; SC-X03 v0.3; TDD SC-X03 v1.2; CDD-07 v0.2"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "ID",
+       "Open point",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "OP-05-01",
+        "Field prefix: v0.1 fields use UC_, SC-X03 v0.2, CDD-02 v0.3 and the CDD-01 roles use Z_. Rename UC_ fields to Z_ before the build [confirm]",
+        "IMP-07, IMP-59"
+       ],
+       [
+        "OP-05-02",
+        "Z_ACCT_PASSWORD: SCv2 only or replicated to S/4; length; roles that may set it (BPD-09 SOP 12, CDD-02 D-02-06) [confirm]",
+        "IMP-07"
+       ],
+       [
+        "OP-05-03",
+        "Bankruptcy status codes (Filed / Dismissed / Discharged / Closed; BPD-05 question 05.35), chapter values, case number / reference lengths, S/4 FKKVKP Z-field names; meaning of 'Responsible Party' [confirm]",
+        "IMP-59, IMP-25"
+       ],
+       [
+        "OP-05-04",
+        "Source of Z_MIPORTAL_REG: S/4 or MiPortal [confirm with Avertra]",
+        "IMP-59"
+       ],
+       [
+        "OP-05-05",
+        "Lot number source field; MRU from the water installation; owner allocation status table (same as G12 A18) [confirm]",
+        "IMP-10, IMP-28"
+       ],
+       [
+        "OP-05-06",
+        "Services requested, premise type and bill cycle on the ZNSV case, or entered only in S/4 (OD-NSV-27, question 10.67) [confirm]",
+        "IMP-99"
+       ],
+       [
+        "OP-05-07",
+        "Meter size codes M058 ... M10P mapped to S/4 2-digit size codes (01 = 5/8 inch; others [confirm], question 10.57)",
+        "IMP-99"
+       ],
+       [
+        "OP-05-08",
+        "DEMO fields on the case, or kept on the ZDMO form and the Cityworks WO (OD-NSV-27, question 10.68); does a severed Lead / Galvanized service update the BPD-07 lead service line inventory [confirm with LCRR owner]",
+        "IMP-100"
+       ],
+       [
+        "OP-05-09",
+        "Role names UC_CSR_LEAD and UC_READ in this CDD differ from the CDD-01 roles (Z_CSR, Z_CSR_SENIOR, Z_SUPERVISOR, Z_COLLECTIONS) [confirm]",
+        "-"
+       ],
+       [
+        "OP-05-10",
+        "Premise jurisdiction codes HRSD, JCSA, YORK, POQ and the Poquoson service area (CDD-07 v0.2 district table) [confirm]",
+        "IMP-62"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

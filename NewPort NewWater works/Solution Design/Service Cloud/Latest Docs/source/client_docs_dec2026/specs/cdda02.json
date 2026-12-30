@@ -1,0 +1,421 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A02 Device Management and Master Data Synchronization v0.1.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A02 Device Management and Master Data Synchronization v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD-A02 Device Management and Master Data Synchronization v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Change Date (v0.2)",
+     "30 December 2026"
+    ],
+    [
+     "Change Details (v0.2)",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-74, IMP-77, IMP-78, IMP-79, IMP-84)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 applies the client documents received 23-30 December 2026 and aligns with AMI-BPD-01 v0.3. Values still open are marked [confirm] and listed under Open points."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.2, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "PoD external id = Socket ID (device location + register, 10 characters), one per register; replaces 'WSP + 9 digits'",
+        "IMP-77",
+        "ME-01 SWAP FSD s.5; MD-06 FSD s.8"
+       ],
+       [
+        "3",
+        "SMDS: endpoint (node) change trigger (modify), Socket ID in content and keys",
+        "IMP-77, IMP-79",
+        "ME-01 SWAP FSD s.3, 4.3, 5"
+       ],
+       [
+        "4",
+        "Endpoint (node) swap: device change, no EG30; replacement reason 08; activation group back to W1N",
+        "IMP-79",
+        "ME-01 SWAP FSD s.3, 4.3 ME-01-D; AMI-BPD-01 v0.3 A1.7"
+       ],
+       [
+        "5",
+        "New section: Sensus and Neptune meters (manufacturers, register ID = meter serial, register factor)",
+        "IMP-74",
+        "Master List IS-U (DM-AMI), MM-SO-Proc-QM; SOP Program Register ID (Sensus Omni, Neptune)"
+       ],
+       [
+        "6",
+        "GIS coordinates: coordinate master to decide; coordinates in SMDS only if S/4 is master",
+        "IMP-84",
+        "Excergy NNWW AMI to GIS Integration Review p.7"
+       ],
+       [
+        "7",
+        "SMDS register unit HCF and register groups aligned with CDD-A01 v0.2 (was FT3)",
+        "IMP-78 (via CDD-A01 v0.2)",
+        "CDD-A01 v0.2; MD-06 FSD s.4.3"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "ID",
+       "Open point",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "OP-01",
+        "PoD external id type for the Socket ID; how the second Socket ID of a compound meter is held [confirm]",
+        "IMP-77"
+       ],
+       [
+        "OP-02",
+        "Field for node (endpoint) number and node install date on the device (01.R4) [confirm]",
+        "IMP-79"
+       ],
+       [
+        "OP-03",
+        "Replacement reason 08 endpoint / node replacement: code and use [confirm]",
+        "IMP-79"
+       ],
+       [
+        "OP-04",
+        "Meter count by manufacturer and size; node / MIU used by Sensus and Neptune meters (01.R7) [confirm]",
+        "IMP-74"
+       ],
+       [
+        "OP-05",
+        "Coordinate master: GIS (#41), or Sentryx / Clevest at install (01.R10); if Sentryx, no coordinates in SMDS [confirm]",
+        "IMP-84"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Device movements (goods receipt, installation, removal, replacement) are posted",
+   "with": "Device movements (goods receipt, installation, removal, replacement, endpoint (node) swap) are posted",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Define simplified master data synchronization",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Trigger events",
+   "col": 1,
+   "text": "Device installation, removal, replacement, endpoint (node) change (modify), MRU change, PoD change, device location change, disconnection status"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Define simplified master data synchronization",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Content",
+   "col": 1,
+   "text": "Device, registers (unit HCF, code CCF, register factor 1 / 10 / 100 per CDD-A01 v0.2 [confirm HCF vs FT3]), node (endpoint) number, device location, PoD external id (Socket ID per register), installation type; coordinates only if S/4 is the coordinate master [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Define simplified master data synchronization",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Content",
+   "rows": [
+    [
+     "Keys",
+     "Socket ID (device location + register), meter serial, node (endpoint) number"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Fill AMI attributes for converted devices",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Source",
+   "col": 1,
+   "text": "Sentryx inventory at cutover (per Socket ID) + ECC device data"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Fill AMI attributes for converted devices",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Unregistered",
+   "rows": [
+    [
+     "Node swap",
+     "Activation group back to W1N until the new node registers (AM-E03)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – PoD external id",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Step 1",
+   "col": 1,
+   "text": "External id type for the Sentryx Socket ID, one per register, filled for every installation"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – PoD external id",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "External id format",
+   "col": 1,
+   "text": "Socket ID = device location number + register number, 10 characters (ME-01 FSD s.5; MD-06 FSD s.8) [confirm id type]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – PoD external id",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Generated at",
+   "col": 1,
+   "text": "Device installation (device location and register known); kept on node swap"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – PoD external id",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Compound meters",
+     "Two Socket IDs, one per register (register group WR2-90) [confirm field for the second id]"
+    ],
+    [
+     "Device location number",
+     "ECC numbers kept at migration (ISU_EHAU, CDD-A01); never renumbered"
+    ],
+    [
+     "Use",
+     "Crosswalk key for SMDS, MNRR read mapping and conversion reconciliation (AM-C01, AM-I01, AM-I02)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Configuration Details – Fill AMI attributes for converted devices",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Configuration Details – Sensus and Neptune meters",
+     "level": 1
+    },
+    {
+     "p": "Large (3-10 in) Sensus Omni and Neptune meters are in service and read through Sentryx, beside the Mueller meters. They need their own manufacturer, device categories and register data."
+    },
+    {
+     "h": "Configuration Value",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "Manufacturers",
+        "MUELLER, SENSUS, NEPTUNE (CDD-A01 v0.2)"
+       ],
+       [
+        "Device categories",
+        "WSO030T2 … WSO100T2 (Sensus Omni T2), WSO030C2 … WSO100C2 (C2 compound), WSO030F2 … WSO100F2 (F2 fire), WNP030 … WNP100 (Neptune) – per CDD-A01 v0.2 [confirm models]"
+       ],
+       [
+        "Compound meters",
+        "Two registers (WR2-90), two Socket IDs"
+       ],
+       [
+        "Register ID",
+        "Must equal the meter serial (Sensus: Register CUST ID = MTR S/N); reprogrammed at receipt or install if not"
+       ],
+       [
+        "Register factor",
+        "1, 10 or 100 from the meter tag; register group WR1-90 / WR1-R10 / WR1-R100 (CDD-A01 v0.2) [confirm]"
+       ],
+       [
+        "Retrofit meters",
+        "Keep the third-party register with a Mueller node [confirm]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Configuration Location",
+     "level": 3
+    },
+    {
+     "p": "Device category (EG01 / EG02); device and register data (IQ02 / EG30); manufacturers and register groups per CDD-A01 v0.2"
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Device location settings and static notes for field service",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "row_contains": "GIS coordinates",
+   "col": 1,
+   "text": "Latitude / longitude on device location [confirm field] – Master to decide: GIS (#41), or Sentryx / Clevest at install [confirm]. Sent to Clevest; sent to Sentryx by SMDS only if S/4 is master"
+  },
+  {
+   "op": "replace",
+   "find": "Static notes sent with every Clevest order.",
+   "with": "Static notes sent with every Clevest order. Sentryx keeps install-time GPS: the Mi.Host GPS Coordinate report gives Device Id, Socket Id, Account Id, Street, Latitude, Longitude (Excergy GIS review p.7).",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Plants, storage locations and movement types for meters",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Goods receipt from Mueller PO",
+   "col": 1,
+   "text": "Goods receipt from vendor PO (Mueller, Sensus, Neptune)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Device installation basic settings",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Replacement reasons",
+   "col": 1,
+   "text": "01 AMI conversion, 02 failed endpoint, 03 stopped / inaccurate, 04 size change, 05 periodic replacement, 06 damage / tamper, 07 customer request test, 08 endpoint / node replacement – [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Device installation basic settings",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Replacement reasons",
+   "rows": [
+    [
+     "Endpoint (node) swap",
+     "Same meter, new node (retrofit): device change of node number and node install date, no EG30; SMDS modify; activation group W1N (AMI-BPD-01 A1.7)"
+    ],
+    [
+     "Node data on device",
+     "New node number (25 characters) and node install date (ME-01 FSD s.5) [confirm field]"
+    ]
+   ]
+  }
+ ]
+}

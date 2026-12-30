@@ -1,0 +1,680 @@
+{
+ "source": "Solution Design/Service Cloud/CDD Drafts/CDD 04 Case Management v0.1.docx",
+ "output": "Solution Design/Service Cloud/CDD Drafts/CDD 04 Case Management v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD 04 Case Management v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "12/30/2026 (v0.2)",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-39, IMP-40, IMP-41, IMP-62, IMP-101)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 (30 December 2026) applies the client documents received 23-30 Dec 2026. Codes are the same as in BPD-02 v0.7, BPD-03 v0.9, BPD-04 v0.7, BPD-05 v0.7, BPD-06 v0.7, BPD-10 v0.6 and CDD-07 v0.2. Values not in the client documents are marked [confirm]. All other areas are unchanged from v0.1."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.2, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Five generic BPEM categories replaced by the real ECC list EB01-EB31, EI01, EI04, EI05 with customer contact, SCv2 case and owner team; same groups as BPD-04",
+        "IMP-39",
+        "Customer Letters- Interfaces- Emma Cases.pptx slide 24; BPD-04 v0.7"
+       ],
+       [
+        "3",
+        "ZCCP (ECC complaint category) retired: complaints only as ZCMP; cut-over rule for open and closed ZCCP cases",
+        "IMP-40",
+        "Emma Cases deck slide 24; BPD-03 v0.9"
+       ],
+       [
+        "4",
+        "Missing BPEM categories (AMI, move, disconnection, letter) as open point for the S/4 / AMI programme",
+        "IMP-41",
+        "Emma Cases deck slide 24; BPD-02 v0.7 (02.45); BPD-06 v0.7 (06.28); CDD-A05 v0.2; D4 v1.1"
+       ],
+       [
+        "5",
+        "City of Poquoson added as fourth jurisdiction in the JUR catalogue and the ZTPJ case type",
+        "IMP-62",
+        "Service Order.pptx slide 32; Alerts and Special.pptx slides 12, 21; BPD-05 v0.7; CDD-07 v0.2"
+       ],
+       [
+        "6",
+        "ZNSV: no SCv2 service order; AP-NSV-05 only for an open owner allocation; 'Approval reason' code list; ZMOV sub-case for demolition is a proposal",
+        "IMP-101",
+        "Water Service Disconnection Prior to Demolition Workflow (1).docx steps 2-3; BPD-10 v0.6"
+       ],
+       [
+        "7",
+        "Auto-creation sources: SEW form API replaced by MiPortal forms (G15)",
+        "–",
+        "BPD-03 v0.9 (MiPortal replaces SEW)"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points",
+     "level": 2
+    },
+    {
+     "b": "Which BPEM categories need customer contact, and who works them (BPD-04 04.8) [confirm]."
+    },
+    {
+     "b": "Duplicate ECC categories EB04 = EB07, EB19 = EB21, and EB05 / EB20: the S/4 team merges them [confirm]."
+    },
+    {
+     "b": "ZCCP volumes and cut-over rule (BPD-03 03.49) [confirm]."
+    },
+    {
+     "b": "BPEM categories for AMI, move, disconnection and letter exceptions do not exist today: the S/4 / AMI programme creates and names them before the D4 build (IMP-41) [confirm]."
+    },
+    {
+     "b": "Two case type lists in this CDD (Case types and Reference Values – Case type, e.g. ZJUR / ZTPJ, ZWQC / ZWQL) to be aligned with the BPDs [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service catalogs",
+    "nth": 1
+   },
+   "row_contains": "Third-party jurisdiction:",
+   "col": 1,
+   "text": "Third-party jurisdiction: HRSD (regional sewer), James City County (JCC / JCSA), York County, City of Poquoson; city sewer, solid waste, stormwater [confirm list]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Case types",
+    "nth": 1
+   },
+   "row_contains": "ZCMP Complaint / Claim / Compliment",
+   "col": 1,
+   "text": "ZAPR, CMP, priority by severity – the only complaint object; replaces ECC BPEM category ZCCP"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Case types",
+    "nth": 0
+   },
+   "row_contains": "Step 5",
+   "col": 1,
+   "text": "Relationship settings for ZINC (subcases complete with parent); ZNSV -> ZMOV sub-case for a demolition move-out is a proposal for workshop 4 (BPD-10 10.54) [propose]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Reference Values – Case type",
+    "nth": 0
+   },
+   "row_contains": "ZNSV New service",
+   "col": 1,
+   "text": "Schema: ZF | Service level: SL-STD | Catalog: Metering & Field | Key flow features: No SCv2 service order; S/4 NSI order (S4-NSV-01) released at stage Paid or with AP-NSV-02; approvals AP-NSV-01 to -05; demolition: account closed first (client rule)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Reference Values – Case type",
+    "nth": 0
+   },
+   "row_contains": "ZTPJ Third party",
+   "col": 1,
+   "text": "Schema: ZR | Service level: SL-STD | Catalog: Billing & Payments | Key flow features: Status Z7; jurisdiction HRSD, JCC / JCSA, York County or Poquoson (cut-off NPCO, remove meter NPMO)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Reference Values – Case type",
+    "nth": 0
+   },
+   "row_contains": "ZCMP Complaint / compliment",
+   "col": 1,
+   "text": "Schema: ZR | Service level: SL-STD / SL-REG | Catalog: Customer & Account | Key flow features: Approval; letter; only complaint object (ZCCP retired)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Auto-creation monitor",
+    "nth": 1
+   },
+   "row_contains": "Sources",
+   "col": 1,
+   "text": "E-mail, MiPortal forms (G15), Integration Suite system events (D4)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Approvals",
+    "nth": 1
+   },
+   "after_row_contains": "APR_WAIVE",
+   "rows": [
+    [
+     "AP-NSV-01 to -04",
+     "ZNSV fee deviation, release before payment, refund, fee validity exception – see BPD-10"
+    ],
+    [
+     "AP-NSV-05",
+     "ZNSV demo exception: sever while an owner allocation is still open. No sever before the account is closed (client rule) – New Services supervisor and CS supervisor [confirm, OD-NSV-26]"
+    ],
+    [
+     "Approval reason (ZNSV)",
+     "Code list: None, Fee deviation, Release override, Refund, Validity exception, Demo exception (= open owner allocation at a demolition premise)"
+    ]
+   ]
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "BPEM case categories linked to SCv2 cases",
+    "nth": 0
+   },
+   "row_contains": "Payment clarification"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "BPEM case categories linked to SCv2 cases",
+    "nth": 0
+   },
+   "row_contains": "Returned payment"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "BPEM case categories linked to SCv2 cases",
+    "nth": 0
+   },
+   "row_contains": "Billing outsort"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "BPEM case categories linked to SCv2 cases",
+    "nth": 0
+   },
+   "row_contains": "Implausible read"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "BPEM case categories linked to SCv2 cases",
+    "nth": 0
+   },
+   "row_contains": "Refund review"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "BPEM case categories linked to SCv2 cases",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "EB03, EB18, EB23-EB26",
+     "Read / billing conflicts, missing reads – contact often: D4 creates a ZBPM case; link to open ZMTR / ZHBL [confirm] – CS_BILLING"
+    ],
+    [
+     "EB06, EI01, EI05",
+     "Billing / print outsort, out-of-balance invoice – contact when the bill is late or changes: ZBPM case; link to open ZBIL / ZHBL [confirm] – CS_BILLING"
+    ],
+    [
+     "EB01, EB02, EB04 / EB07, EB11-EB16, EB19 / EB21, EB22, EB28-EB31",
+     "Data / configuration errors – no customer contact: S/4 back office only, no SCv2 case [confirm]"
+    ],
+    [
+     "EB05 / EB20, EB08, EB09, EB10, EB17, EB27, EI04",
+     "Blocked, terminated, archived or final billed – rarely: S/4 back office; ZBPM only if the customer asks [confirm] – CS_BILLING"
+    ],
+    [
+     "ZCCP",
+     "Customer complaint – Retired: new complaints only as ZCMP; deactivated at cut-over"
+    ],
+    [
+     "Not ECC BPEM today",
+     "Payment clarification (linked from ZBIL / ZPAY), returned payment, refund review: FI-CA processes, not ECC BPEM categories; returned payment stays a ZSYS event [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "BPEM case categories linked to SCv2 cases",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Detailed Values (ECC case categories, client list)",
+     "level": 3
+    },
+    {
+     "p": "Clarification case categories in ECC today (Customer Letters- Interfaces- Emma Cases.pptx slide 24). Contact = customer contact needed (D4 trigger). Groups are the same as in BPD-04 v0.7; all mappings are proposals [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "Category",
+       "Area",
+       "Description (client list)",
+       "Contact",
+       "SCv2 case",
+       "Owner team"
+      ],
+      "rows": [
+       [
+        "EB01",
+        "IS-U Billing",
+        "Rate Switching",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB02",
+        "IS-U Billing",
+        "Missing Operand Values",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB03",
+        "IS-U Billing",
+        "Unbillable Bill order b/c incorrect meter reads",
+        "Often",
+        "ZBPM; link ZMTR",
+        "CS_BILLING"
+       ],
+       [
+        "EB04",
+        "IS-U Billing",
+        "Installation Fact Update (same as EB07)",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB05",
+        "IS-U Billing",
+        "Contract blocked from billing (like EB20)",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB06",
+        "IS-U Billing",
+        "Billing Out sorting",
+        "If bill late / changed",
+        "ZBPM; link ZBIL / ZHBL",
+        "CS_BILLING"
+       ],
+       [
+        "EB07",
+        "IS-U Billing",
+        "Installation Fact Update (same as EB04)",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB08",
+        "IS-U Billing",
+        "Billing Utilit99 Termination",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB09",
+        "IS-U Billing",
+        "Bill cannot be reversed due to archiving",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB10",
+        "IS-U Billing",
+        "Billing Order is not in selection",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB11",
+        "IS-U Billing",
+        "Missing Schedule Records",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB12",
+        "IS-U Billing",
+        "Inconsistent Billing Orders",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB13",
+        "IS-U Billing",
+        "Missing Table Entry for Contract",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB14",
+        "IS-U Billing",
+        "Check Error",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB15",
+        "IS-U Billing",
+        "Installation Must Be Billed First",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB16",
+        "IS-U Billing",
+        "Installation Missing a rate type on the register",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB17",
+        "IS-U Billing",
+        "Final Billing Has Already Been Performed",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB18",
+        "IS-U Billing",
+        "Reading / Billing Conflicts",
+        "Often",
+        "ZBPM; link ZMTR / ZHBL",
+        "CS_BILLING"
+       ],
+       [
+        "EB19",
+        "IS-U Billing",
+        "Cannot Update Operand to Installation Facts (same as EB21)",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB20",
+        "IS-U Billing",
+        "Contract Is Blocked For Billing (like EB05)",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB21",
+        "IS-U Billing",
+        "Cannot Update Operand to Installation Facts (same as EB19)",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB22",
+        "IS-U Billing",
+        "Missing MRU schedule Records",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB23",
+        "IS-U Billing",
+        "Missing Meter Reading Results",
+        "Often",
+        "ZBPM; link ZMTR",
+        "CS_BILLING"
+       ],
+       [
+        "EB24",
+        "IS-U Billing",
+        "Minimum Number of MR Results Required",
+        "Often",
+        "ZBPM; link ZMTR",
+        "CS_BILLING"
+       ],
+       [
+        "EB25",
+        "IS-U Billing",
+        "Missing End of Bill Period Mt. Reading Result",
+        "Often",
+        "ZBPM; link ZMTR",
+        "CS_BILLING"
+       ],
+       [
+        "EB26",
+        "IS-U Billing",
+        "Move In Meter Reading Missing",
+        "Often",
+        "ZBPM; link ZMOV / ZMTR",
+        "CS_BILLING"
+       ],
+       [
+        "EB27",
+        "IS-U Billing",
+        "Negative differences are not permitted",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EB28",
+        "IS-U Billing",
+        "Missing Price Values",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB29",
+        "IS-U Billing",
+        "Contract Not Allocated to Installation",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB30",
+        "IS-U Billing",
+        "Internal billing simulation for secondary inst.",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EB31",
+        "IS-U Billing",
+        "No rate found for the period",
+        "No",
+        "None",
+        "S/4 billing"
+       ],
+       [
+        "EI01",
+        "IS-U Invoicing",
+        "Print Document Out sort",
+        "If bill late / changed",
+        "ZBPM; link ZBIL",
+        "CS_BILLING"
+       ],
+       [
+        "EI04",
+        "IS-U Invoicing",
+        "Preceding document has not been invoiced",
+        "Rarely",
+        "ZBPM if asked",
+        "CS_BILLING"
+       ],
+       [
+        "EI05",
+        "IS-U Invoicing",
+        "Out of Balance Invoice",
+        "If bill late / changed",
+        "ZBPM; link ZBIL",
+        "CS_BILLING"
+       ],
+       [
+        "ZCCP",
+        "IS-U Customer Service",
+        "Customer Complaint",
+        "Yes",
+        "Retired: ZCMP",
+        "Per ZCMP routing"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "EB04 = EB07 and EB19 = EB21 have the same text; EB05 and EB20 look the same. The S/4 team merges them before the D4 mapping is built [confirm]. 'S/4 billing' = billing back office in S/4, no SCv2 queue. The value mapping BPEM category -> ZBPM is built in Integration Suite (D4).",
+     "bold_lead": "Duplicates:"
+    },
+    {
+     "h": "ZCCP retirement and cut-over",
+     "level": 3
+    },
+    {
+     "p": "Today some complaints are ECC BPEM cases of category ZCCP. The target uses the SCv2 case type ZCMP only (BPD-03 v0.9)."
+    },
+    {
+     "b": "Before cut-over: stop creating ZCCP cases; work off open ZCCP cases, or close them and recreate them as ZCMP cases with the ZCCP case number in the BPEM case reference field UC_BPEMCase (SC-C02 object M22, loaded with SC-C01) [confirm]."
+    },
+    {
+     "b": "At cut-over: deactivate case category ZCCP in S/4 (EMMAC1) so no new ZCCP case can be created."
+    },
+    {
+     "b": "History: closed ZCCP cases are not migrated to SCv2; agents see them read-only on the Exceptions tab of the contract account [confirm]."
+    },
+    {
+     "b": "Volumes and cut-over rule: BPD-03 question 03.49 [confirm]."
+    },
+    {
+     "h": "Missing BPEM categories (open point)",
+     "level": 3
+    },
+    {
+     "p": "The design needs BPEM categories that do not exist in ECC today (only EB, EI and ZCCP). The S/4 / AMI programme creates and names them before the D4 build (BPD-02 02.45, BPD-06 06.28). AMI codes are proposed in CDD-A05 v0.2; all codes [confirm]. The SCv2 case follows the D4 v1.1 events (EV-05 to EV-08)."
+    },
+    {
+     "table": {
+      "header": [
+       "Exception",
+       "Used by",
+       "SCv2 case (D4 v1.1)",
+       "Category code"
+      ],
+      "rows": [
+       [
+        "AMI leak; mass communication loss (storm)",
+        "BPD-06, AMI-BPD-04",
+        "ZBPM only if the customer must be contacted (EV-05); else S/4 only",
+        "LEAK_FOLLOWUP, STORM_SUMMARY proposed (CDD-A05 v0.2) [confirm]"
+       ],
+       [
+        "AMI no-response (single silent endpoint)",
+        "BPD-06, AMI-BPD-04",
+        "None by default (AMI event COMM, AMI operations); ZBPM if contact needed (EV-05)",
+        "[confirm] (06.28)"
+       ],
+       [
+        "Implausible read (AMI read validation)",
+        "BPD-06, AMI-BPD-02",
+        "ZBPM (EV-05); link ZMTR",
+        "WMR1 proposed (CDD-A05 v0.2) [confirm]"
+       ],
+       [
+        "Move failure: no move order rule, move-in without meter, owner allocation error, failed MiPortal move",
+        "BPD-02",
+        "ZMOV (EV-07)",
+        "[confirm] (02.45)"
+       ],
+       [
+        "Disconnection exception: shut-off without document, document not completed",
+        "BPD-05, BPD-06, AMI-BPD-03",
+        "ZBPM, Urgent (EV-06); Collections completes the document in S/4",
+        "WDM1 proposed in BPD-05 / AMI-BPD-03 [confirm]; in CDD-A05 v0.2 WDM1 is device movement, so a separate code may be needed"
+       ],
+       [
+        "Letter / correspondence failure",
+        "BPD-08",
+        "No case: timeline entry and letter status on the case (EV-08); back-office worklist",
+        "[confirm]"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

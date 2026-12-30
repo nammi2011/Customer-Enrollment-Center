@@ -1,0 +1,744 @@
+{
+ "source": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Technical Designs/TDD SC-X02 Customer Hub Mashups and Deep Links v1.0.docx",
+ "output": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Technical Designs/TDD SC-X02 Customer Hub Mashups and Deep Links v1.1.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "v1.0 draft  |  26 September 2026",
+   "with": "v1.1  |  30 December 2026",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "(and one web-GUI transaction)",
+   "with": "(and SAP GUI for HTML transactions where no Fiori app fits), plus URL links to MapIT and MiAdmin",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Functional specification",
+   "col": 1,
+   "text": "FS SC-X02 Customer Hub Mashups and Deep Links v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Complexity",
+   "col": 1,
+   "text": "Low; Medium if the senior CSR edit mashups M19–M23 are built (decision 01.41) [confirm]; 23 links M01–M23"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Owning BPD",
+   "col": 1,
+   "text": "BPD-02 / ST-02.013; quick links M09–M17 from BPD-09 1.2 (IMP-45)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 1
+   },
+   "after_row_contains": "Initial technical design",
+   "rows": [
+    [
+     "1.1",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-09, IMP-14, IMP-20, IMP-45, IMP-46)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "1. Introduction"
+   },
+   "row_contains": "FS SC-X02 v0.1",
+   "col": 0,
+   "text": "FS SC-X02 v0.2"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "1. Introduction"
+   },
+   "rows": [
+    [
+     "BPD-01 v0.10",
+     "Customer and Account Master Data (decisions 01.41, 01.43; GIS quick link, question 01.44)"
+    ],
+    [
+     "BPD-02 v0.7",
+     "Move-In, Move-Out and Transfer (owner allocation M01, decision 02.46)"
+    ],
+    [
+     "BPD-05 / BPD-06 v0.7",
+     "Finance and metering links: back office or CSR deep link (questions 05.47, 06.33)"
+    ],
+    [
+     "BPD-09 v0.9",
+     "Agent desktop: quick links card (SC-X02), questions 09.65, 09.66; MiAdmin link"
+    ],
+    [
+     "BPD-10 v0.6",
+     "New Services mashups MSH-NSV-01 (CAA1) and MSH-NSV-06 (GIS map)"
+    ],
+    [
+     "Impact register",
+     "Client documents 23-30 Dec 2026, IMP-09, 14, 20, 45, 46"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "1. Introduction",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "1.1 Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 1.1 adds the links found in the client documents received 23-30 Dec 2026. Link IDs M01–M23 and test case IDs are the same as in FS SC-X02 v0.2."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "M01 owner allocation: passes BP ID and premise ID; modes create / display / change / cancel",
+        "IMP-20",
+        "Owner Allocation.pptx, slides 12, 14, 18-20 (CRM-95-301)"
+       ],
+       [
+        "2",
+        "New quick links card M09–M17 by role: GIS map, My Inbox, open-item transfer, account maintenance, return history, meter-read correction, EABICO, MR monitor, bulk work-order completion",
+        "IMP-45",
+        "Contract Account Finance.pptx, slides 40-42, 57 (CRM-60-612); Billing And Invoicing.pptx, slides 41-45, 54 (CRM-70-712 / 713); CRM Overview.pptx, slides 48-59; Service Order.pptx, slides 44, 54; Master List 'Meter Location Map'"
+       ],
+       [
+        "3",
+        "New TMD change mashups M19–M23 (ES61, ES56, ES31, IE02, ES66) for Z_CSR_SENIOR, only if decision 01.41 is option b",
+        "IMP-09",
+        "Technical Master Data.pptx, slides 19-21, 28, 32-33, 39, 49 (CRM-40-400)"
+       ],
+       [
+        "4",
+        "M08 CAA1: required if CSRs keep stand-alone collective / miscellaneous CA create (01.43); same target as MSH-NSV-01",
+        "IMP-46",
+        "Contract Account Finance.pptx, slide 12"
+       ],
+       [
+        "5",
+        "New section 4.1: S/4 target, SCv2 role, S/4 role and FUE per link; S/4 dialog users only where a link needs one",
+        "IMP-14",
+        "NNWW - Security Questions.pptx, slides 3-6"
+       ],
+       [
+        "6",
+        "New M18 'View customer portal' (MiAdmin URL mashup); SEW replaced by MiPortal in the NFR table",
+        "—",
+        "BPD-09 v0.5 / v0.9 (MP-D10, client decision 18 Dec 2026)"
+       ],
+       [
+        "7",
+        "Design decisions D4–D6, parameters, error handling, security, unit tests UT-X02-05 to 09, link to FS test cases TC-X02-06 to 11 and open points updated",
+        "IMP-09, 14, 20, 45",
+        "As above"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "2.1 Design decisions"
+   },
+   "rows": [
+    [
+     "D4",
+     "One quick links card (M09–M17); each link shown only to the roles in 4.1",
+     "Replaces the CRM Finance, Billing, TMD and Service Order dashboards (CRM-95-102..108)"
+    ],
+    [
+     "D5",
+     "S/4 dialog user only where a link needs one; display-only S/4 roles where possible",
+     "Each S/4 dialog user counts toward the FUE licence (IMP-14)"
+    ],
+    [
+     "D6",
+     "M19–M23 built only if decision 01.41 is option b",
+     "Otherwise CSRs stay read-only and raise a TMD correction case"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)"
+   },
+   "row_contains": "Parameters",
+   "col": 1,
+   "text": "Context IDs bound from the SCv2 object (BP, premise, connection object, contract account, installation, BPEM case, device, device location, order, MRU)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)"
+   },
+   "row_contains": "Rule",
+   "col": 1,
+   "text": "Read / navigate only – no data written back to SCv2. Changes made in the S/4 target (M01, M08, M11, M12, M14, M15, M17, M19–M23) follow S/4 roles and replicate as usual"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)",
+    "nth": 1
+   },
+   "row_contains": "M01",
+   "col": 1,
+   "text": "Owner allocation – create / display / change / cancel (S/4)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)",
+    "nth": 1
+   },
+   "row_contains": "M01",
+   "col": 3,
+   "text": "BP ID, premise ID, mode"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)",
+    "nth": 1
+   },
+   "row_contains": "M08",
+   "col": 1,
+   "text": "Contract-account create CAA1 web GUI – utility, collective and miscellaneous (required if CSRs keep stand-alone CA create, 01.43)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)",
+    "nth": 1
+   },
+   "row_contains": "M08",
+   "col": 3,
+   "text": "BP, CA category"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "4. Mashup definitions"
+   },
+   "row_contains": "M08",
+   "col": 2,
+   "text": "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*CAA1 RFKKVKP-GPART={BusinessPartner}&[VKTYP]={CACategory} [confirm field]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "3. Functional Design Summary (from FS)",
+    "nth": 1
+   },
+   "rows": [
+    [
+     "M09",
+     "GIS meter location map (MapIT)",
+     "Quick links card; premise",
+     "premise ID / connection object ID"
+    ],
+    [
+     "M10",
+     "My Inbox (S/4 workflow items)",
+     "Quick links card",
+     "none (user)"
+    ],
+    [
+     "M11",
+     "Transfer open items (S/4 FI-CA)",
+     "Quick links card; contract account",
+     "BP, contract account"
+    ],
+    [
+     "M12",
+     "Account maintenance (S/4 FI-CA)",
+     "Quick links card; contract account",
+     "BP, contract account"
+    ],
+    [
+     "M13",
+     "Return history (S/4 FI-CA)",
+     "Quick links card; contract account",
+     "contract account"
+    ],
+    [
+     "M14",
+     "Meter-read correction (S/4)",
+     "Quick links card; premise › Services",
+     "installation"
+    ],
+    [
+     "M15",
+     "EABICO billing / MR correction (S/4)",
+     "Quick links card; contract account",
+     "installation / contract account"
+    ],
+    [
+     "M16",
+     "Meter reading monitor EL31 (S/4)",
+     "Quick links card",
+     "MRU / installation"
+    ],
+    [
+     "M17",
+     "Bulk work-order completion (S/4)",
+     "Quick links card",
+     "none [confirm]"
+    ],
+    [
+     "M18",
+     "View customer portal (MiAdmin)",
+     "Contract account › button",
+     "contract account"
+    ],
+    [
+     "M19",
+     "Change premise ES61 (01.41 b)",
+     "Premise › TMD",
+     "premise ID"
+    ],
+    [
+     "M20",
+     "Change connection object ES56 (01.41 b)",
+     "Premise › TMD",
+     "connection object ID"
+    ],
+    [
+     "M21",
+     "Change installation ES31 (01.41 b)",
+     "Premise › Services",
+     "installation"
+    ],
+    [
+     "M22",
+     "Change tap / equipment IE02 (01.41 b)",
+     "Premise › TMD",
+     "equipment"
+    ],
+    [
+     "M23",
+     "Change device location ES66 (01.41 b)",
+     "Premise › device",
+     "device location"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "4. Mashup definitions"
+   },
+   "row_contains": "M01",
+   "col": 2,
+   "text": "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*EC70 [BP]={BusinessPartner}&[Premise]={PremiseID}&[Mode]={create|display|change|cancel} [confirm EC70 / EC71 or Fiori app and field names]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "4. Mashup definitions"
+   },
+   "rows": [
+    [
+     "M09",
+     "URL",
+     "https://[mapit-host]/[path]?premise={PremiseID}&co={ConnObject} [confirm MapIT URL; same as MSH-NSV-06]"
+    ],
+    [
+     "M10",
+     "URL",
+     "https://[s4-flp]/sap/bc/ui2/flp#WorkflowTask-displayInbox [confirm]"
+    ],
+    [
+     "M11",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*FPU1 [GPART]={BusinessPartner}&[VKONT]={ContractAccount} [confirm fields]"
+    ],
+    [
+     "M12",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*FP06 [GPART]={BusinessPartner}&[VKONT]={ContractAccount} [confirm transaction]"
+    ],
+    [
+     "M13",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*[return history transaction] [VKONT]={ContractAccount} [confirm]"
+    ],
+    [
+     "M14",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*EL28 [ANLAGE]={Installation} [or Fiori app; confirm]; control MR order (reason 10) from here [confirm, BPD-06]"
+    ],
+    [
+     "M15",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*EABICO [ANLAGE]={Installation} [confirm fields]"
+    ],
+    [
+     "M16",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*EL31 [ABLEINH]={MRU} [confirm fields]"
+    ],
+    [
+     "M17",
+     "URL",
+     "[S/4 bulk completion target replacing ZBWC #396] [confirm]"
+    ],
+    [
+     "M18",
+     "URL",
+     "https://[miadmin-host]/[path]?account={ContractAccount} [confirm with Avertra]"
+    ],
+    [
+     "M19",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*ES61 [VSTELLE]={PremiseID}"
+    ],
+    [
+     "M20",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*ES56 [HAUS]={ConnObject}"
+    ],
+    [
+     "M21",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*ES31 [ANLAGE]={Installation}"
+    ],
+    [
+     "M22",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*IE02 [EQUNR]={Equipment}"
+    ],
+    [
+     "M23",
+     "URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=*ES66 [DEVLOC]={DeviceLocation}"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "4. Mashup definitions",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Field names in brackets in the web GUI URLs are screen field names [confirm in build]. GUI links use SAP GUI for HTML in a new tab."
+    },
+    {
+     "h": "4.1 Roles, S/4 targets and FUE",
+     "level": 2
+    },
+    {
+     "p": "Each link is shown only to the SCv2 roles listed. A link that opens S/4 needs an S/4 dialog user, which counts toward the FUE licence (CDD-01, question CC.1)."
+    },
+    {
+     "table": {
+      "header": [
+       "ID",
+       "S/4 target",
+       "SCv2 role",
+       "S/4 role / FUE"
+      ],
+      "rows": [
+       [
+        "M01",
+        "EC70 / EC71 [confirm]",
+        "Z_CSR (02.46 option A) or back office",
+        "Owner-allocation change role; FUE"
+       ],
+       [
+        "M02–M07",
+        "As in §4",
+        "Z_CSR",
+        "Display roles; FUE (M07: none, APIM)"
+       ],
+       [
+        "M08",
+        "CAA1",
+        "Z_CSR (if 01.43 keeps it)",
+        "CA create role; FUE"
+       ],
+       [
+        "M09",
+        "MapIT (not S/4)",
+        "All front-office roles (Z_CSR, Z_NEW_SERVICE)",
+        "None; GIS viewer access [confirm]"
+       ],
+       [
+        "M10",
+        "My Inbox",
+        "[confirm, 09.65]",
+        "Workflow role; FUE"
+       ],
+       [
+        "M11–M13",
+        "FPU1, FP06, return history",
+        "Z_BILLING, Z_COLLECTIONS (M13: Z_COLLECTIONS); CSR per 05.47 [confirm]",
+        "FI-CA roles; FUE"
+       ],
+       [
+        "M14–M16",
+        "EL28, EABICO, EL31",
+        "M14: Z_BILLING, Z_METERING; M15: Z_BILLING; M16: Z_METERING, CSR display [confirm, BPD-06]",
+        "Metering roles; FUE"
+       ],
+       [
+        "M17",
+        "[confirm, 06.33]",
+        "Z_FIELD_DISPATCH [confirm]",
+        "PM roles; FUE"
+       ],
+       [
+        "M18",
+        "MiAdmin (not S/4)",
+        "Z_CSR",
+        "None; MiAdmin user [confirm]"
+       ],
+       [
+        "M19–M23",
+        "ES61, ES56, ES31, IE02, ES66",
+        "Z_CSR_SENIOR (01.41 option b only)",
+        "TMD change role; FUE"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Processing Design"
+   },
+   "row_contains": "Agent opens",
+   "col": 2,
+   "text": "Agent opens premise / contract account / case; mashup button bound to the object; quick links card shows the links of the user's role"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Processing Design"
+   },
+   "row_contains": "Parameters resolved",
+   "col": 2,
+   "text": "Parameters resolved from the object (BP, premise, connection object, CA, installation, device, device location, MRU); M01 also passes the mode"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "5.3 Value mappings and code lists"
+   },
+   "rows": [
+    [
+     "Owner-allocation mode (M01)",
+     "Create / Display / Change / Cancel",
+     "EC70 / EC71 start mode [confirm]"
+    ],
+    [
+     "Link visibility",
+     "SCv2 business role",
+     "Links per role as in §4.1"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "6. Error Handling"
+   },
+   "after_row_contains": "Missing parameter",
+   "rows": [
+    [
+     "No S/4 user or role for the link",
+     "S/4 denies access; link hidden for roles not in §4.1",
+     "S/4 security audit log"
+    ],
+    [
+     "M19–M23 when 01.41 is option a",
+     "Links not built; CSR raises a TMD correction case",
+     "—"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "7. Security and Authorisation"
+   },
+   "rows": [
+    [
+     "FUE licence",
+     "S/4 dialog users only for roles in §4.1; display-only roles where possible; leavers end-dated, not only locked (locked users with roles still count) (CDD-01, CC.1)"
+    ],
+    [
+     "Senior CSR",
+     "Z_CSR_SENIOR gets M19–M23 only if decision 01.41 is option b"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "card payments only in SEW hosted page",
+   "with": "card payments only in the processor's hosted page, SC-F01 / MiPortal",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "10. Artifact Inventory"
+   },
+   "row_contains": "M01–M08",
+   "col": 0,
+   "text": "M01–M23"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "10. Artifact Inventory"
+   },
+   "after_row_contains": "M01–M23",
+   "rows": [
+    [
+     "Quick links card",
+     "SCv2 adaptation (card / section)",
+     "M09–M17 with role-based visibility"
+    ],
+    [
+     "S/4 link roles",
+     "S/4 PFCG roles",
+     "Roles per §4.1; drive FUE count"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "12. Unit Test Plan"
+   },
+   "rows": [
+    [
+     "UT-X02-05",
+     "M01 in each mode with BP and premise",
+     "Owner allocation opens in the right mode for the premise"
+    ],
+    [
+     "UT-X02-06",
+     "Each quick link M09–M17 per role",
+     "Only the role's links shown; correct target and context"
+    ],
+    [
+     "UT-X02-07",
+     "M19–M23 as Z_CSR_SENIOR and as Z_CSR (if built)",
+     "Senior CSR can change; Z_CSR does not see the links"
+    ],
+    [
+     "UT-X02-08",
+     "M08 CAA1 with BP",
+     "CAA1 opens with BP filled"
+    ],
+    [
+     "UT-X02-09",
+     "M18 for a portal user",
+     "MiAdmin opens for the contract account"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Functional test cases TC-X02-01 … TC-X02-05 and scripts",
+   "with": "Functional test cases TC-X02-01 … TC-X02-05 (TC-X02-01 extended for the M01 modes), the new cases TC-X02-06 … TC-X02-11 in FS SC-X02 v0.2 and scripts",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "13. Open Points",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Owner allocation in the call: Z_CSR keeps EC70 / EC71 or back office only (02.46); EC70 start parameters for the modes"
+    },
+    {
+     "b": "S/4 targets for M11–M17: account maintenance and return history transactions, EL28 or Fiori, bulk completion target replacing ZBWC (#396, question 06.33), control MR order handling (BPD-06)"
+    },
+    {
+     "b": "MapIT URL and parameters (premise or connection object ID) for M09 (question 01.44)"
+    },
+    {
+     "b": "R/3 Inbox work items CSRs work today; My Inbox as target (M10)"
+    },
+    {
+     "b": "Quick links per role, and per function back office or CSR (09.65, 09.66, BPD-05 question 05.47)"
+    },
+    {
+     "b": "Decision 01.41 (M19–M23) and question 01.43 (M08 required)"
+    },
+    {
+     "b": "FUE sizing per role for link users (CDD-01, CC.1)"
+    },
+    {
+     "b": "MiAdmin URL and parameters for M18 (Avertra)"
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5.3 Value mappings and code lists"
+   },
+   "row_contains": "Mashup parameters",
+   "col": 1,
+   "text": "SCv2 fields (BP, premise, connection object, CA, installation, device, device location, equipment, MRU)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "5.1 Endpoints and adapters"
+   },
+   "after_row_contains": "SCv2 → S/4 Fiori",
+   "rows": [
+    [
+     "SCv2 → S/4 GUI for HTML",
+     "Browser URL",
+     "https://[s4-host]/sap/bc/gui/sap/its/webgui?~transaction=…",
+     "SSO (IAS → S/4 SAML)"
+    ],
+    [
+     "SCv2 → MapIT / MiAdmin",
+     "Browser URL",
+     "[MapIT URL] / [MiAdmin URL]",
+     "[confirm] (MiAdmin with Avertra)"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A03 AMI Meter Reading v0.1.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A03 AMI Meter Reading v0.2.docx",
+ "ops": [
+  {"op": "replace", "find": "Version 0.1", "with": "Version 0.2"},
+  {"op": "set_cell", "table": {"index": 0}, "row_contains": "File Name", "col": 1, "text": "CDD-A03 AMI Meter Reading v0.2"},
+  {"op": "set_cell", "table": {"index": 0}, "row_contains": "Version Saved", "col": 1, "text": "30 December 2026"},
+  {"op": "add_rows", "table": {"heading": "Change Log(s)", "nth": 0}, "rows": [
+    ["Change Date (v0.2)", "30 December 2026"],
+    ["Change Details (v0.2)", "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-48, IMP-81, IMP-86, IMP-87, IMP-88)"]
+  ]},
+  {"op": "insert", "heading": "Change Log(s)", "where": "end", "blocks": [
+    {"h": "Changes in this version", "level": 2},
+    {"p": "Version 0.2 aligns this CDD with AMI-BPD-02 v0.3 and the client documents received 23-30 December 2026. Values still open are marked [confirm] and listed under Open points."},
+    {"table": {"header": ["#", "Change", "IMP", "Source"], "rows": [
+      ["1", "Version 0.2, file name, change log", "All", "–"],
+      ["2", "Missing read: latest actual read up to 3 days old, with its own date; then automatic on-demand read; then Clevest check order; estimate at scheduled read date + 3 days [confirm] (was + 2 days)", "IMP-81", "MD-06 Billing Response FSD s.4.2-4.3; AMI-BPD-02 v0.3 A2.6"],
+      ["3", "Midnight read = 24:00 of the scheduled read date, Eastern prevailing time (EST / EDT); UTC converted in AM-I02", "IMP-86", "MD-06 Billing Response FSD s.4.3; AMI-BPD-02 v0.3 (02.R7)"],
+      ["4", "Skip code 99 (zero read, no read) is not posted: treated as a missing read", "IMP-87", "MD-06 Billing Response FSD s.4.3, test cases"],
+      ["5", "Legacy meter reader id 001 mapped to SENTRYX", "IMP-87", "MD-06 Billing Response FSD s.4.3"],
+      ["6", "Meter reader SEW renamed MIPORTAL; MR type C1 = customer read via MiPortal / IVR", "IMP-88", "Client decision 18 Dec 2026; AMI-BPD-02 v0.3; BPD 06 v0.7"],
+      ["7", "MR reasons 01, 02, 09, 10 (CSR and control reads) and 03 / 06 (move-out / move-in): read times added for 02 / 09 and 10", "IMP-48", "Billing And Invoicing.pptx s.27-31, 53; CDD 06 v0.2; BPD 06 v0.7"]
+    ]}},
+    {"h": "Open points", "level": 2},
+    {"table": {"header": ["ID", "Open point", "IMP"], "rows": [
+      ["A03-OP-01", "Mueller to confirm the midnight read is 24:00 of the read date in Eastern prevailing time, not 00:00 / UTC (AMI-BPD-02 02.R7)", "IMP-86"],
+      ["A03-OP-02", "Day of automatic estimation: scheduled read date + 3 days or later (02.R9)", "IMP-81"],
+      ["A03-OP-03", "Read date shown on the bill when an older actual read is used (02.R8)", "IMP-81"],
+      ["A03-OP-04", "Does the target Sentryx interface still send zero reads with skip code 99? Mapping in AM-I02 / CDD-A06", "IMP-87"],
+      ["A03-OP-05", "Customer reads from MiPortal / IVR needed at all (MR type C1, meter reader MIPORTAL)", "IMP-88"]
+    ]}}
+  ]},
+  {"op": "add_rows", "table": {"heading": ["Configuration Details – Result upload", "Configuration Value"], "nth": 0}, "after_row_contains": "one identifier per document", "rows": [
+    ["Step 4", "Read time stamp converted from UTC to America/New_York (EST / EDT) in AM-I02; midnight read = 24:00 of the read date [confirm]"],
+    ["Step 5", "Zero read with skip code 99 (no read available) is not posted; it counts as a missing read (see Validation and estimation)"]
+  ]},
+  {"op": "add_rows", "table": {"heading": ["Configuration Details – On-demand read reasons", "Configuration Value"], "nth": 0}, "after_row_contains": "near-real-time result", "rows": [
+    ["Step 3", "automatic on-demand read when no actual read in the 3-day window (AM-E05 / AM-I04)"]
+  ]},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Validation and estimation", "Configuration Value"], "nth": 0}, "row_contains": "estimation after policy days", "col": 1, "text": "missing read: latest actual read up to 3 days old, then automatic on-demand read, then Clevest check order, then estimation"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Validation and estimation", "Detailed Values (NNWW proposal)"], "nth": 0}, "row_contains": "Automatic estimation", "col": 1, "text": "Scheduled read date + 3 days [confirm] – only after the 3-day window, on-demand read and Clevest check"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Validation and estimation", "Detailed Values (NNWW proposal)"], "nth": 0}, "row_contains": "Consecutive estimate limit", "col": 1, "text": "3 → priority Clevest field-read / check order – Custom rule (on-demand read tried before every estimate)"},
+  {"op": "add_rows", "table": {"heading": ["Configuration Details – Validation and estimation", "Detailed Values (NNWW proposal)"], "nth": 0}, "after_row_contains": "Period consumption", "rows": [
+    ["3-day read window", "Latest actual midnight read not older than billing date - 3 (billing date 05/12: reads of 05/09-05/11), posted with its own read date; standard extrapolation"],
+    ["No read in the window", "Automatic on-demand read (AM-E05 / AM-I04); on failure Clevest check order (ZCKM [confirm])"],
+    ["Skip code 99", "Not posted; handled as a missing read"]
+  ]},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Read times per MR reason", "Detailed Values (NNWW proposal)"], "nth": 0}, "row_contains": "01 Periodic", "col": 1, "text": "24:00 of the scheduled read date (billing date - 1), Eastern prevailing time [confirm]; else latest actual read up to 3 days old"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Read times per MR reason", "Detailed Values (NNWW proposal)"], "nth": 0}, "row_contains": "03 / 06 Move-out / move-in", "col": 1, "text": "Midnight read of the move date (Eastern time) or on-demand read"},
+  {"op": "add_rows", "table": {"heading": ["Configuration Details – Read times per MR reason", "Detailed Values (NNWW proposal)"], "nth": 0}, "after_row_contains": "03 / 06 Move-out / move-in", "rows": [
+    ["02 / 09 Interim with / without billing", "On-demand read time or entry time"],
+    ["10 Control read", "Field read at activity (Clevest) [confirm]"]
+  ]},
+  {"op": "replace", "find": "Reason codes are SAP standard; verify numbering in S/4.", "with": "Reason codes are SAP standard; 01, 02, 09 and 10 are used today (Billing And Invoicing.pptx; CDD 06 v0.2), 03 / 06 for move-out / move-in (CDD 06 v0.2); verify the other numbers in S/4.", "count": 1},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Define user-defined meter reading types", "Configuration Value"], "nth": 0}, "row_contains": "Customer read via SEW", "col": 1, "text": "Customer read via MiPortal / IVR (02) – only if NNWW needs it [confirm]"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Define meter reader", "Configuration Value"], "nth": 0}, "row_contains": "SEW", "col": 0, "text": "MIPORTAL"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Define meter reader", "Configuration Value"], "nth": 0}, "row_contains": "MIPORTAL", "col": 1, "text": "Customer portal (Avertra MiPortal; replaces SEW)"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Define meter reader", "Configuration Value"], "nth": 0}, "row_contains": "SENTRYX", "col": 1, "text": "AMI head end – legacy meter reader id 001 maps to SENTRYX (migration AM-C01)"},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Generate schedule records", "Configuration Value"], "nth": 0}, "row_contains": "Scheduled read date", "col": 1, "text": "Billing date minus 1 day – Midnight read (24:00) of that date, Eastern prevailing time [confirm]"},
+  {"op": "add_rows", "table": {"heading": ["Configuration Details – Generate schedule records", "Configuration Value"], "nth": 0}, "rows": [
+    ["Time zone", "America/New_York (EST / EDT); AM-I02 converts from UTC; DST test cases"]
+  ]},
+  {"op": "set_cell", "table": {"heading": ["Configuration Details – Define control parameters for MR data processing", "Configuration Value"], "nth": 0}, "row_contains": "Upload interval", "col": 1, "text": "3 days [confirm] – Read up to 3 days old (from billing date - 3) accepted for the periodic order"}
+ ]
+}

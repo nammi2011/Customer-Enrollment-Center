@@ -1,0 +1,778 @@
+{
+ "source": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx",
+ "output": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-X02 Customer Hub Mashups and Deep Links v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Draft v0.1 for functional review",
+   "with": "Draft v0.2 for functional review",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "v0.1  |  26 September 2026",
+   "with": "v0.2  |  30 December 2026",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 1
+   },
+   "after_row_contains": "Initial draft",
+   "rows": [
+    [
+     "0.2",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-09, IMP-14, IMP-20, IMP-45, IMP-46)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Complexity",
+   "col": 1,
+   "text": "Low; Medium if the senior CSR edit mashups M19-M23 are built (decision 01.41) [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Technology",
+   "col": 1,
+   "text": "SCv2 mashups (URL / HTML); S/4 Fiori apps and web GUI transactions under SSO"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Owning BPD",
+   "col": 1,
+   "text": "BPD-02 / ST-02.013 (feature EN-02); links also used by BPD-01, 04, 05, 06 and 09 (ST-09.018)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Processes supported",
+   "col": 1,
+   "text": "1.2 Customer search and Customer Hub (BPD-09 quick links, MiAdmin), 2.3 Back-office exceptions (BPEM), 3.3 Contract account create (BPD-01), 3.6 Technical master data (BPD-01), 4.6 Owner / landlord allocation and vacancy, 4.7 Hydrant, bankruptcy and mass moves, 5.2 Consumption and usage inquiry, 5.6 Implausible reads, re-reads and meter tests, 6.2 High-bill investigation, BPD-05 account maintenance / open-item transfer / return history, BPD-06 meter reading and order completion, 8.4 Backflow, cross-connection and LCRR inquiries"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Legacy objects replaced",
+   "col": 1,
+   "text": "#206 Billing dashboard report from CRM, #208 Call EL27 from CRM, #209 Correct Implausible read from CRM, #212 Create Hydrant Meter Full Install from CRM, #216 FI Dashboard, #225 Report to display billed consumption history for a customer from transaction launcher, #229 data Environment Program; CRM-60-612 (finance link), CRM-70-712 / 713 (control MR order, EL28 / EABICO launcher), CRM-95-102 to 108 (work centers), CRM-95-301 (owner allocation dashboard), CRM-95-704 (GIS map), CRM-90-907 / #396 bulk completion and GIS map on the order dashboard (part); CRM-40-400 only with option b of 01.41"
+  },
+  {
+   "op": "insert",
+   "heading": "1. Business Requirement",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Today CSRs open many ECC functions from CRM dashboards in the call: owner allocation (create, display, edit, cancel), the finance link (account maintenance, open-item transfer, return history), the R/3 Inbox, the EL28 / EABICO launcher, the GIS meter location map and the business agreement create for all three types. SCv2 must give the same links by role, with the customer context passed."
+    },
+    {
+     "h": "1.1 Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 brings the link list in line with BPD-01 v0.10, BPD-02 v0.7, BPD-04 to 06 v0.7 and BPD-09 v0.9, and the client documents received 23-30 Dec 2026."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "M01 owner allocation passes BP ID and premise ID; modes create / display / change / cancel; Z_CSR or back office (02.46); TC-X02-01 extended",
+        "IMP-20",
+        "Owner Allocation.pptx slides 12, 14, 18-20 (CRM-95-301); BPD-02 v0.7"
+       ],
+       [
+        "2",
+        "New quick links M09-M17: GIS map (MapIT), My Inbox, open-item transfer, account maintenance, return history, EL28 read correction, EABICO, EL31 MR monitor, bulk work-order completion",
+        "IMP-45",
+        "Contract Account Finance.pptx slides 40-42, 57; CRM Overview.pptx slides 48-59; Billing And Invoicing.pptx slides 41-45, 54; Service Order.pptx slides 44, 54; BPD-01, 05, 06, 09"
+       ],
+       [
+        "3",
+        "M08 CAA1 covers utility, collective and miscellaneous business agreements; required if CSRs keep stand-alone CA create (01.43)",
+        "IMP-46",
+        "Contract Account Finance.pptx slide 12; BPD-01 v0.10"
+       ],
+       [
+        "4",
+        "New edit mashups M19-M23 (ES61, ES56, ES31, IE02, ES66) for Z_CSR_SENIOR, only with option b of decision 01.41; rule 'read / navigate only' reworded",
+        "IMP-09",
+        "Technical Master Data.pptx slides 19-21, 28, 32-33, 39, 49 (CRM-40-400); BPD-01 v0.10 3.6"
+       ],
+       [
+        "5",
+        "Licence note: each CSR with an S/4 dialog user for a mashup counts toward the S/4 FUE licence (question CC.1)",
+        "IMP-14",
+        "NNWW - Security Questions.pptx slides 3-6; BPD-01 v0.10"
+       ],
+       [
+        "6",
+        "M18 'View customer portal' URL mashup to MiAdmin added to the catalogue (MP-D10, ST-09.018)",
+        "-",
+        "BPD-09 v0.9"
+       ],
+       [
+        "7",
+        "Open points, test cases TC-X02-06 to 11 and test scripts added",
+        "IMP-09, 20, 45, 46",
+        "This document"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "CRM dashboards and transaction-launcher entries open ECC transactions (#206, #208, #209, #212, #216, #225, #229).",
+   "with": "CRM dashboards and transaction-launcher entries open ECC transactions (#206, #208, #209, #212, #216, #225, #229). The Finance link opens account maintenance, open-item transfer and return history in ECC; the R/3 Inbox shows workflow items; the owner allocation dashboard opens ECC with the BP filled and the CSR enters the premise; the TMD and service order dashboards have 'Map GIS Location' (MapIT) and the order dashboard has bulk work-order completion; CSRs create all three business agreement types and edit premise, connection object, installation, tap and device location (CRM-40-400).",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Deep links to S/4 Fiori (owner allocation, BPEM processing, implausible reads, device / hydrant, backflow, service orders) and read-only Sentryx hourly-usage mashup",
+   "with": "One numbered list of mashups and deep links (section 5): deep links to S/4 Fiori and web GUI (owner allocation, BPEM processing, implausible reads, device / hydrant, backflow, service orders, CA create), a role-based 'Quick links' card on the Customer Hub (GIS map, My Inbox, finance, meter reading and order completion links), the MiAdmin URL mashup, the read-only Sentryx hourly-usage mashup and, only with option b of decision 01.41, role-restricted master-data edit mashups for senior CSRs.",
+   "count": 1
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "4. Mashup design"
+   },
+   "row_contains": "Type",
+   "col": 1,
+   "text": "URL mashups (buttons / links), a 'Quick links' card on the Customer Hub by role, and HTML mashup (Sentryx usage) – SCv2 adaptation"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "4. Mashup design"
+   },
+   "row_contains": "Parameters",
+   "col": 1,
+   "text": "Context IDs bound from the SCv2 object (BP, premise, connection object, contract account, installation, BPEM case, device, order); mode for M01"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "4. Mashup design"
+   },
+   "row_contains": "Rule",
+   "col": 1,
+   "text": "No data written back to SCv2. Display links only, except M01, M08, M11, M12, M14, M15, M17 and M19-M23, where the user changes data in S/4 under the S/4 authorisation; changes reach SCv2 by replication"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "4. Mashup design"
+   },
+   "rows": [
+    [
+     "Roles",
+     "Each link is shown only to the roles in section 5 (SCv2 business role); S/4 roles decide what the user can do"
+    ],
+    [
+     "Licence",
+     "A user who needs an S/4 dialog user for a mashup counts toward the S/4 FUE licence; use display-only S/4 roles where possible (question CC.1)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Mashup catalogue"
+   },
+   "row_contains": "M01",
+   "col": 1,
+   "text": "Owner allocation (S/4, EC70 / EC71) – modes create / display / change / cancel (end validity)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Mashup catalogue"
+   },
+   "row_contains": "M01",
+   "col": 2,
+   "text": "Premise › button (Z_CSR or back office, decision 02.46)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Mashup catalogue"
+   },
+   "row_contains": "M01",
+   "col": 3,
+   "text": "BP ID, premise ID, mode"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Mashup catalogue"
+   },
+   "row_contains": "M08",
+   "col": 1,
+   "text": "Contract-account create CAA1 web GUI – utility, collective and miscellaneous business agreements; required if CSRs keep stand-alone CA create, else Billing only (01.43)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Mashup catalogue"
+   },
+   "row_contains": "M08",
+   "col": 3,
+   "text": "BP, CA category"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "5. Mashup catalogue"
+   },
+   "rows": [
+    [
+     "M09",
+     "GIS meter location map (MapIT URL; reuse MSH-NSV-06) [confirm URL, 01.44, 06.34, 09.66]",
+     "Premise › Quick links (all front-office roles)",
+     "premise / connection object ID; order ID from a service order (06.34)"
+    ],
+    [
+     "M10",
+     "My Inbox (S/4 Fiori; replaces R/3 Inbox) [confirm work items, 09.65]",
+     "Quick links [confirm roles]",
+     "user (SSO)"
+    ],
+    [
+     "M11",
+     "Open-item transfer (FPU1)",
+     "Contract account › Quick links (Z_BILLING, Z_COLLECTIONS; CSR per 05.47)",
+     "CA, BP"
+    ],
+    [
+     "M12",
+     "Account maintenance (FP06) [confirm target]",
+     "Contract account › Quick links (Z_BILLING, Z_COLLECTIONS; CSR per 05.47)",
+     "CA, BP"
+    ],
+    [
+     "M13",
+     "Return history (S/4) [confirm target]",
+     "Contract account › Quick links (Z_BILLING, Z_COLLECTIONS; CSR per 05.47)",
+     "CA"
+    ],
+    [
+     "M14",
+     "Meter-read correction (EL28 or Fiori; next to M03); control MR order (reason 10) from here or back office only [confirm, 06.32]",
+     "Premise › Services (Z_BILLING, Z_METERING)",
+     "installation / device"
+    ],
+    [
+     "M15",
+     "Billing correction (EABICO)",
+     "Contract account › Quick links (Z_BILLING)",
+     "CA / contract"
+    ],
+    [
+     "M16",
+     "Meter reading monitor (EL31)",
+     "Premise › Services (Z_METERING; CSR display)",
+     "installation / MRU"
+    ],
+    [
+     "M17",
+     "Bulk work-order completion (S/4 target replacing ZBWC / #396) [confirm, 06.33]",
+     "Quick links (Z_FIELD_DISPATCH) [confirm]",
+     "order list filter [confirm]"
+    ],
+    [
+     "M18",
+     "View customer portal – MiAdmin URL mashup (MP-D10) [confirm with Avertra]",
+     "Account / contract account › button (Z_CSR)",
+     "contract account, agent SSO"
+    ],
+    [
+     "M19",
+     "Change premise (ES61) – premise type, floor / room",
+     "Premise › edit (Z_CSR_SENIOR only; option b of 01.41)",
+     "premise ID"
+    ],
+    [
+     "M20",
+     "Change connection object (ES56) – address, tax jurisdiction",
+     "Premise › edit (Z_CSR_SENIOR only; option b of 01.41)",
+     "connection object ID"
+    ],
+    [
+     "M21",
+     "Change installation (ES31) – rate category, billing class, facts, MRU",
+     "Premise › edit (Z_CSR_SENIOR only; option b of 01.41)",
+     "installation ID"
+    ],
+    [
+     "M22",
+     "Change tap (IE02 equipment)",
+     "Premise › edit (Z_CSR_SENIOR only; option b of 01.41)",
+     "equipment ID"
+    ],
+    [
+     "M23",
+     "Change device location (ES66)",
+     "Premise › edit (Z_CSR_SENIOR only; option b of 01.41)",
+     "device location ID"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "5. Mashup catalogue",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "IDs M01-M08 are unchanged. M09-M23 are new in v0.2. The BPDs name these links 'SC-X02 quick links' without numbers; use these IDs from now on. Targets marked [confirm] are fixed in the BPD workshops (01.43, 01.44, 02.46, 05.47, 06.32, 06.33, 06.34, 09.65, 09.66). M19-M23 are built only if decision 01.41 picks option b; with option a the CSR raises a TMD correction case and these links are dropped."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Step 1. URL mashups to S/4 Fiori apps (owner allocation, BPEM processing, implausible reads, backflow device, service-order list) with parameters",
+   "with": "Step 1. URL mashups and deep links to S/4 Fiori apps and web GUI (M01-M06, M08-M17, M19-M23) with the context parameters; the Quick links card shows only the links of the user's role",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "Step 2. Read-only Sentryx hourly-usage mashup via API Management",
+   "with": "Step 2. Read-only Sentryx hourly-usage mashup (M07) via API Management and MiAdmin URL mashup (M18) with agent SSO",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "6. Processing Logic",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "M01 opens the S/4 owner-allocation app with the BP ID and premise ID filled, in the mode the CSR picks (create, display, change or cancel). The CSR no longer types the premise number.",
+     "bold_lead": "Owner allocation."
+    },
+    {
+     "p": "M19-M23 open the S/4 change transaction for the object on the premise. Only Z_CSR_SENIOR sees them. Changes are made in S/4 and replicate to SCv2.",
+     "bold_lead": "Master-data edit (option b only)."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Target unavailable → browser message; no data change in SCv2",
+   "with": "Target unavailable → browser message; no data change in SCv2. Link not allowed for the role → not shown on the card; a direct URL call is denied by S/4",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "SSO through IAS; S/4 authorisations apply",
+   "with": "SSO through IAS; S/4 authorisations apply. Links are shown by SCv2 business role (section 5); M19-M23 only for Z_CSR_SENIOR with S/4 change roles limited to these transactions. CSRs get an S/4 dialog user only where a mashup needs one; each such user counts toward the S/4 FUE licence (locked users with active roles count too), so leavers are end-dated. FUE sizing per role is in CDD-01 (question CC.1)",
+   "count": 1
+  },
+  {
+   "op": "replace",
+   "find": "None",
+   "with": "Decision 01.41: TMD read-only with a correction case (a) or senior CSR edit mashups M19-M23 (b) [confirm]",
+   "count": 1
+  },
+  {
+   "op": "insert",
+   "heading": "9. Dependencies, Assumptions and Open Points",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Decision 02.46: Z_CSR gets M01 (owner allocation in the call, as today) or back office only (OCM) [confirm]"
+    },
+    {
+     "b": "Question 01.43: CSRs keep stand-alone collective / miscellaneous CA create (M08 required) or Billing takes it over [confirm]"
+    },
+    {
+     "b": "Questions 01.44, 06.34, 09.66: MapIT URL, parameter (premise, connection object or order ID) and roles for M09 [confirm]"
+    },
+    {
+     "b": "Questions 05.47, 09.65: roles for M10-M13, R/3 Inbox work items in My Inbox; per function back office or CSR [confirm]"
+    },
+    {
+     "b": "Question 06.32: control MR order (reason 10) by the back office in S/4 only, or by CSRs through M14 [confirm]"
+    },
+    {
+     "b": "Question 06.33: S/4 target for bulk work-order completion (M17); S/4 targets for M12, M13 [confirm]"
+    },
+    {
+     "b": "Question CC.1: FUE licences sized for CSR mashup users [confirm]"
+    },
+    {
+     "b": "BPD-05 v0.7 also names a 'change disconnection document' (EC86) link for back-office roles (CRM-80-802 / 806). Not in the catalogue until confirmed [confirm]"
+    },
+    {
+     "b": "Owning BPD: BPD-02 here and in BPD-05 v0.7; BPD-06 v0.7 says BPD-09 [confirm]"
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "10. Test Cases"
+   },
+   "row_contains": "TC-X02-01",
+   "col": 2,
+   "text": "Landlord premise and owner BP"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "10. Test Cases"
+   },
+   "row_contains": "TC-X02-01",
+   "col": 3,
+   "text": "Click M01 in create, display, change and cancel mode"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "10. Test Cases"
+   },
+   "row_contains": "TC-X02-01",
+   "col": 4,
+   "text": "S/4 app opens in the chosen mode with BP ID and premise ID filled, under SSO"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "10. Test Cases"
+   },
+   "rows": [
+    [
+     "TC-X02-06",
+     "GIS map link",
+     "Premise with connection object",
+     "Click M09",
+     "MapIT opens at the premise location",
+     "Positive"
+    ],
+    [
+     "TC-X02-07",
+     "Quick links by role",
+     "Users with Z_CSR and Z_BILLING",
+     "Open the Quick links card",
+     "Each user sees only the links of the role (M10-M17); each opens with its context",
+     "Positive"
+    ],
+    [
+     "TC-X02-08",
+     "Create business agreement",
+     "BP without a collective CA; 01.43 keeps CSR create",
+     "Click M08, create a collective CA",
+     "CAA1 opens with the BP; CA created in S/4 and replicated",
+     "Positive"
+    ],
+    [
+     "TC-X02-09",
+     "Senior CSR edit",
+     "Z_CSR_SENIOR user; option b of 01.41",
+     "Click M21 on the premise",
+     "ES31 opens for the installation in change mode",
+     "Positive"
+    ],
+    [
+     "TC-X02-10",
+     "Edit hidden for CSR",
+     "Z_CSR user",
+     "Open the premise",
+     "M19-M23 not shown; direct URL denied by S/4",
+     "Negative"
+    ],
+    [
+     "TC-X02-11",
+     "View customer portal",
+     "CA with a MiPortal user",
+     "Click M18",
+     "MiAdmin opens for the CA with agent SSO",
+     "Positive"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "TC-X02-01 Owner allocation link"
+   },
+   "row_contains": "Execute: Click M01",
+   "col": 1,
+   "text": "Execute: Click M01 in create, display, change and cancel mode"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "TC-X02-01 Owner allocation link"
+   },
+   "row_contains": "Check the result",
+   "col": 2,
+   "text": "S/4 app opens in the chosen mode with BP ID and premise ID filled, under SSO"
+  },
+  {
+   "op": "insert",
+   "heading": "11. Test Scripts",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "TC-X02-06 GIS map link",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_CSR with SSO",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: Premise with connection object",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Click M09",
+        "System responds",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "MapIT opens at the premise location",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X02-07 Quick links by role",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_CSR, then as Z_BILLING, with SSO",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Open the Quick links card on a contract account",
+        "Card shown",
+        ""
+       ],
+       [
+        "3",
+        "Check the links shown",
+        "Only the links of the role (M10-M17)",
+        ""
+       ],
+       [
+        "4",
+        "Click each link",
+        "The target opens with the context of the link",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X02-08 Create business agreement",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_CSR with SSO",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: BP without a collective CA",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Click M08 and create a collective CA",
+        "CAA1 opens with the BP",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "CA created in S/4 and shown in SCv2 after replication",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X02-09 Senior CSR edit",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_CSR_SENIOR with SSO",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Open a premise",
+        "Edit links M19-M23 shown",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Click M21",
+        "ES31 opens for the installation in change mode",
+        ""
+       ],
+       [
+        "4",
+        "Change the billing class and save",
+        "Change saved in S/4 and replicated to SCv2",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X02-10 Edit hidden for CSR",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_CSR with SSO",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Open a premise",
+        "M19-M23 not shown",
+        ""
+       ],
+       [
+        "3",
+        "Call the M21 URL directly",
+        "S/4 denies access; SCv2 unaffected",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X02-11 View customer portal",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_CSR with SSO",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: CA with a MiPortal user",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Click M18",
+        "System responds",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "MiAdmin opens for the CA with agent SSO",
+        ""
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

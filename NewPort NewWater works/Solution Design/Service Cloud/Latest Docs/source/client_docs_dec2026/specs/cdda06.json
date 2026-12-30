@@ -1,0 +1,537 @@
+{
+ "source": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A06 AMI Integration v0.1.docx",
+ "output": "Solution Design/AMi Solution/AMI Delivery/CDD Drafts/CDD-A06 AMI Integration v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD-A06 AMI Integration v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "v0.2 – 30 December 2026",
+     "Updated from client documents received 23-30 Dec 2026 and the aligned BPD / CDD versions (impact register IMP-77, IMP-78, IMP-80, IMP-82, IMP-83, IMP-85, IMP-86, IMP-87). Socket ID key; unit mapping without multiplier; skip code 99; UTC to Eastern time; SWAP file inbound (AM-I09 proposed); alert text value map; Device to Hub data store; GIS feed route."
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 (30 December 2026) applies the client documents received 23-30 Dec 2026 and aligns with AMI-BPD-01, 02, 04 and 05 v0.3, CDD-A01 to A03 and CDD-A05 v0.2 and the AMI Development Design Register v1.1."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.2, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "Socket ID (device location + register, 10 characters) is the Sentryx key per register in messages, reconciliation and the SWAP file",
+        "IMP-77",
+        "ME-01 SWAP FSD s.5; MD-06 Billing Response FSD s.8"
+       ],
+       [
+        "3",
+        "Unit mapping: Sentryx sends whole cubic feet without multiplier; divide by 100 for HCF registers; no multiplier in the mapping (S/4 register factor 1 / 10 / 100). Replaces cu ft → FT3",
+        "IMP-78",
+        "MD-06 Billing Response FSD s.4.3"
+       ],
+       [
+        "4",
+        "Zero read with skip code 99 is not posted (missing read); legacy meter reader id 001 → SENTRYX",
+        "IMP-87",
+        "MD-06 Billing Response FSD s.4.3 and test cases"
+       ],
+       [
+        "5",
+        "Read time stamp converted from UTC to America/New_York (EST / EDT)",
+        "IMP-86",
+        "MD-06 Billing Response FSD s.4.2-4.3; AMI-BPD-02 v0.3 (02.R7)"
+       ],
+       [
+        "6",
+        "New SWAP file inbound mapping IF_DM_SWAP (AM-I09 proposed), only if the file continues after deployment",
+        "IMP-80",
+        "ME-01 SWAP FSD s.3, 4.1, 4.3, 5, 6; AMI-BPD-01 v0.3 A1.7"
+       ],
+       [
+        "7",
+        "SWAP record errors to BPEM WDM1 (solution codes R08 / R09); reprocessing by the meter shop only",
+        "IMP-85",
+        "ME-01 SWAP FSD s.4.4.3, 4.6"
+       ],
+       [
+        "8",
+        "New value map for Sentryx alert texts: Large Leak Detected → LEAK, No Flow Detected → NOFLOW, Unable to Read Device → COMM",
+        "IMP-85",
+        "Excergy AMI to GIS Integration Review p.10; AMI-BPD-04 v0.3"
+       ],
+       [
+        "9",
+        "Daily Device to Hub load into an Integration Suite data store (IF_AMI_DEVHUB, AM-I07) for storm mode per collector; collector reference list",
+        "IMP-83",
+        "Excergy AMI to GIS Integration Review p.8-9; AMI-BPD-04 / 05 v0.3"
+       ],
+       [
+        "10",
+        "GIS feed: route A (outside SAP) or route B (IF_AMI_GIS, AM-I10 proposed) to decide; #40 / #444 and #41 not changed",
+        "IMP-82",
+        "Excergy AMI to GIS Integration Review p.3, 6-11; AMI-BPD-05 v0.3 A5.7"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Open points for this document:"
+    },
+    {
+     "b": "Does the SWAP file continue after deployment? Producer and daily volume (AMI-BPD-01 01.R6). If not, IF_DM_SWAP is not built and #93 is retired (RICEFW v1.2: #93 / #94 under Review)."
+    },
+    {
+     "b": "Registers HCF with 2 decimals (proposed) or FT3 (AMI-BPD-02 02.R10); this decides the divide-by-100 step [confirm]."
+    },
+    {
+     "b": "Mueller: midnight read = 24:00 of the read date, Eastern prevailing time, or 00:00 / UTC (02.R7) [confirm]."
+    },
+    {
+     "b": "Does the target Sentryx interface still send zero reads with skip code 99 (CDD-A03 A03-OP-04) [confirm]."
+    },
+    {
+     "b": "Device to Hub and Collector reports: file or API, time of day, daily for all devices (04.R4 / 05.R6) [confirm]."
+    },
+    {
+     "b": "GIS route A or B (05.R4); route B is AM-I10 (proposed in the AMI Development Design Register v1.1 and RICEFW v1.2 row 511) [confirm]."
+    },
+    {
+     "b": "PoD external id type for the Socket ID and the second Socket ID of a compound meter (CDD-A02 OP-01) [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Besides the AMI services, three integrations carry device-management and meter-reading data: the Mueller shipment file (device creation at goods receipt), Clevest completions (installation, removal, replacement and field reads) and Clevest MR routes for non-communicating meters. Mapping of Sentryx quality flags and units to S/4 meter-reading types, notes and registers is also defined here.",
+   "with": "Besides the AMI services, these integrations carry device-management and meter-reading data: the Mueller shipment file (device creation at goods receipt), Clevest completions (installation, removal, replacement and field reads), Clevest MR routes for non-communicating meters and, if it continues after deployment, the Mi.Host SWAP file for meter exchanges (AM-I09 proposed). A daily Device to Hub load feeds storm mode (AM-I07); a GIS feed is added only if route B is chosen. Mapping of Sentryx quality flags, units, time stamps and alert texts to S/4 meter-reading types, notes, registers and event types is also defined here. Sentryx keys meters and reads by Socket ID (device location + register).",
+   "count": 1
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Mapping BAdIs",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Socket ID",
+     "Sentryx key per register = device location + register (10 characters); PoD external id (CDD-A02 v0.2); two for a compound meter [confirm field]"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Integration Suite package",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "after_row_contains": "Step 3",
+   "rows": [
+    [
+     "Step 4",
+     "Data store for Device to Hub and collector list (AM-I07): daily full refresh, key Device Id / Socket ID"
+    ],
+    [
+     "Step 5",
+     "Value mappings: units, quality flags, alert texts"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Integration Suite package",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "IF_AMI_RECON",
+   "col": 1,
+   "text": "Sentryx inventory → reconciliation staging (key Socket ID per register)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Integration Suite package",
+     "Detailed Values (NNWW proposal)"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "IF_DM_SWAP",
+     "Mi.Host SWAP file → device replacement / node update (AM-I09 proposed; only if the file continues)"
+    ],
+    [
+     "IF_AMI_DEVHUB",
+     "Sentryx Device to Hub report → data store for storm mode per collector (AM-I07)"
+    ],
+    [
+     "IF_AMI_GIS",
+     "Sentryx GIS exports → GIS; AM-I10 proposed, route B only [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Configuration Details – Clevest device movement mapping",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Configuration Details – SWAP file inbound mapping (AM-I09 proposed)",
+     "level": 1
+    },
+    {
+     "p": "Post meter exchanges done on the Mi.Tech handheld (UPA, NNWW). Only if the SWAP file continues after deployment (AMI-BPD-01 01.R6) [confirm]."
+    },
+    {
+     "h": "Configuration Value",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "File",
+        "ME_SWAP_YYYYMMDD_HHMMSS.csv, daily, on the Ferguson-Mueller SFTP server; one record per Socket ID"
+       ],
+       [
+        "Socket ID (10)",
+        "Device location + register → S/4 device location, register and open ZSMA order"
+       ],
+       [
+        "Meter Exchange Date",
+        "MM/DD/YYYY → replacement date"
+       ],
+       [
+        "Out Meter Number / Reading",
+        "Removed device serial; removal read (spinning digits)"
+       ],
+       [
+        "In Meter Number / Reading",
+        "Installed device serial; install read in whole cubic feet"
+       ],
+       [
+        "New Node Number / Node Installation Date",
+        "Endpoint (node) on the new meter; node only = node update, no EG30 (AMI-BPD-01 A1.7)"
+       ],
+       [
+        "Installer Name",
+        "SAP personnel number / name"
+       ],
+       [
+        "Posting",
+        "Same device replacement API and mapping as IF_DM_FIELD_MOVE (MR reasons 24 / 25); ZSMA order completed, or created and closed if none is open [confirm]"
+       ],
+       [
+        "After posting",
+        "SMDS trigger to Sentryx (AM-I01); daily summary to the meter shop"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Errors: see Error handling for device movement postings."
+    },
+    {
+     "h": "Configuration Location",
+     "level": 3
+    },
+    {
+     "p": "IF_DM_SWAP – SFTP sender  (Transaction: Cloud Integration)"
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Configuration Details – Sentryx quality flag and unit mapping",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Unit cu ft",
+   "col": 1,
+   "text": "Whole cu ft, no multiplier: ÷ 100 to HCF, 2 decimals (CDD-A01 v0.2) [confirm 02.R10]; no multiplier in the mapping – S/4 register factor 1 / 10 / 100"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Sentryx quality flag and unit mapping",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Skip code 99 (zero read)",
+     "Not posted; held as a missing read (CDD-A03 v0.2); negative test"
+    ],
+    [
+     "Meter reader id 001 (legacy)",
+     "SENTRYX (CDD-A03 v0.2)"
+    ],
+    [
+     "Time stamp (UTC)",
+     "America/New_York, EST / EDT; midnight read = 24:00 of the read date [confirm 02.R7]; DST test cases"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Configuration Details – Sentryx quality flag and unit mapping",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Configuration Details – Sentryx alert text value map",
+     "level": 1
+    },
+    {
+     "p": "Turn Sentryx alert texts into S/4 event types (CDD-A05, AM-E08)."
+    },
+    {
+     "h": "Configuration Value",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "Large Leak Detected",
+        "LEAK"
+       ],
+       [
+        "No Flow Detected",
+        "NOFLOW"
+       ],
+       [
+        "Unable to Read Device",
+        "COMM"
+       ],
+       [
+        "Other text",
+        "Integration case, no event [confirm full alert list 04.R5]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Configuration Location",
+     "level": 3
+    },
+    {
+     "p": "Value mapping, AM-E08  (Transaction: Cloud Integration)"
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Configuration Details – Error handling for device movement postings",
+     "Configuration Value"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "SWAP: Invalid Serial Number Entered",
+     "BPEM WDM1, solution code R08; ZSMA order stays open; next record processed"
+    ],
+    [
+     "SWAP: No Installation / No Device for the device location",
+     "BPEM WDM1, solution code R09; ZSMA order stays open; next record processed"
+    ],
+    [
+     "SWAP file format error",
+     "Job ends; meter shop told; Ferguson-Mueller sends a corrected file (ME-01 s.4.4.2)"
+    ],
+    [
+     "SWAP reprocessing",
+     "Meter-shop role only (AMI Security Roles) [confirm]"
+    ],
+    [
+     "Duplicate SWAP record",
+     "Idempotency by Socket ID + exchange date [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Configuration Details – Error handling for device movement postings",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Configuration Details – Device to Hub data store",
+     "level": 1
+    },
+    {
+     "p": "Group events per collector for storm mode (AM-I07) and the AMI network report (AMI-BPD-04 / 05)."
+    },
+    {
+     "h": "Configuration Value",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "Source",
+        "Sentryx Device to Hub report, daily; file or API [confirm 04.R4 / 05.R6]"
+       ],
+       [
+        "Key",
+        "Device Id / Socket ID"
+       ],
+       [
+        "Fields",
+        "Primary Hub (Ccom ID), Hops, Primary Upload Parent"
+       ],
+       [
+        "Load",
+        "Full refresh each day; not SAP master data"
+       ],
+       [
+        "No hub",
+        "Grouped as unknown collector [confirm]"
+       ],
+       [
+        "Collector list",
+        "Sentryx Collector report (Ccom ID, coordinates, install date, last contact date, alive interval), daily, same data store; for the AMI network report [confirm 04.R4]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Configuration Location",
+     "level": 3
+    },
+    {
+     "p": "IF_AMI_DEVHUB – data store  (Transaction: Cloud Integration)"
+    },
+    {
+     "h": "Configuration Details – GIS feed",
+     "level": 1
+    },
+    {
+     "p": "Sentryx network and alert data for GIS (AMI-BPD-05 A5.7). Route to decide (05.R4)."
+    },
+    {
+     "h": "Configuration Value",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "Feeds",
+        "GPS Coordinate, Collector, Device to Hub, Meter Alerts, ArkNET Full Export"
+       ],
+       [
+        "Route A",
+        "GIS loads the Sentryx exports into ESRI, outside SAP; no object here"
+       ],
+       [
+        "Route B",
+        "IF_AMI_GIS (AM-I10 proposed): Integration Suite picks up the files (SFTP) and sends them to GIS [confirm]; RICEFW v1.2 row 511"
+       ],
+       [
+        "Frequency",
+        "Daily [confirm]"
+       ],
+       [
+        "ArkNET export",
+        "Holds customer data: privacy check [confirm]"
+       ],
+       [
+        "Existing SAP–GIS",
+        "#40 / #444 nightly sync SAP to GIS and #41 GIS to SAP (device location): not changed here"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Configuration Location",
+     "level": 3
+    },
+    {
+     "p": "IF_AMI_GIS (AM-I10), route B only  (Transaction: Cloud Integration)"
+    }
+   ]
+  }
+ ]
+}
