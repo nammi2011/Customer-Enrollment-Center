@@ -1,0 +1,502 @@
+{
+ "source": "Solution Design/Service Cloud/CDD Drafts/CDD 02 Customer Model and Master Data v0.2.docx",
+ "output": "Solution Design/Service Cloud/CDD Drafts/CDD 02 Customer Model and Master Data v0.3.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.2",
+   "with": "Version 0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD 02 Customer Model and Master Data v0.3"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "replace",
+   "find": "DQM licence, privacy approval and the exception rule stay open.",
+   "with": "DQM licence, privacy approval and the exception rule stay open; 30 December 2026: v0.3 – Updated from client documents received 23-30 Dec 2026 (impact register IMP-03, IMP-04, IMP-05, IMP-06, IMP-07, IMP-09, IMP-27): SSN storage decision, new relationship types, backflow address usages, international / PO Box address rules, BP search fields, account password field, TMD edit rights and CA defaults notes."
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.3 (30 December 2026) applies the impact register findings below. Sources are the client CRM 7.0 training decks and user manuals received 23-30 Dec 2026."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "IMP",
+       "Change",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "IMP-03",
+        "SSN step 2 'No full SSN stored' replaced by open decision D-02-01 (full SSN masked vs last four); IBS001 / IBS002 search and SSN duplicate rule tied to the decision",
+        "Business Partner Identification Search.pptx, slides 18, 21, 23; Business Partner Search- Create and Update.pptx, slide 17"
+       ],
+       [
+        "2",
+        "IMP-04",
+        "Relationship types: NWR007 Roommate, BUR010 Employer, NWR008 Other related party, NWR009 Co-applicant added; BUR004 Spouse activated; Managing agent mapped to NWR002",
+        "Business Partner Search- Create and Update.pptx, slides 31-34"
+       ],
+       [
+        "3",
+        "IMP-05",
+        "Address usages NWBFI Backflow inspection and NWBFT Backflow test added",
+        "Business Partner Search- Create and Update.pptx, slides 22, 37 (CRM-20-105)"
+       ],
+       [
+        "4",
+        "IMP-06",
+        "Field attributes and country checks: street, city, region, country required; ZIP required for US only; PO Box or house no. + street; non-US (e.g. CA) mailing addresses; tax jurisdiction defaulted and required",
+        "Business Partner Search- Create and Update.pptx, slides 17, 23, 38-40 (CRM-20-106/107/108)"
+       ],
+       [
+        "5",
+        "IMP-07",
+        "New section 'BP search fields'; middle name shown and searchable; employer = BUR010, point of contact = BUR001; extension field Z_ACCT_PASSWORD (account password / passphrase)",
+        "Business Partner Search- Create and Update.pptx, slides 17, 36 (CRM-20-103); Business Partner Identification Search.pptx, slides 21, 23, 32, 34 (CRM-20-202, CRM-20-205)"
+       ],
+       [
+        "6",
+        "IMP-09",
+        "Note on CSR edit rights for premise, connection object, installation, tap and device location; open decision D-02-05",
+        "Technical Master Data.pptx, slides 19-21, 28, 32-33, 39, 49 (CRM-40-400)"
+       ],
+       [
+        "7",
+        "IMP-27",
+        "Note on legacy business agreement (CA) types and CA default values (designed in CDD-06); misc CA payment terms open point",
+        "Contract Account Finance.pptx, slides 12, 67 (CRM-60-627); Technical Master Data.pptx, slides 66-67 (CRM40-410); User Manual - Create New Service (Individual).docx, step 4"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points in this version",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "ID",
+       "Open point",
+       "Options / proposal",
+       "Decided in"
+      ],
+      "rows": [
+       [
+        "D-02-01",
+        "Full SSN storage",
+        "A: store full SSN (IBS001), masked to last four, full view by privileged role with read-access log, SSN search and duplicate check kept. B: last four only, no SSN search, no SSN duplicate match [confirm]",
+        "BPD-01 workshop (question 01.40)"
+       ],
+       [
+        "D-02-02",
+        "SSN / driver licence search still needed",
+        "If yes (option A), make IBS001 / IBS002 searchable in SCv2 (counts toward the 10 searchable fields) [confirm]",
+        "BPD-01 workshop (question 01.40)"
+       ],
+       [
+        "D-02-03",
+        "Relationship codes",
+        "NWR007, NWR008, NWR009 codes and roommate vs standard BUR003 (shared living) [confirm]; BUR010 direction (employer of person) [confirm]",
+        "BPD-01 workshop (question 01.23)"
+       ],
+       [
+        "D-02-04",
+        "Backflow address usage codes",
+        "NWBFI / NWBFT codes and replication to SCv2 [confirm]",
+        "BPD-01 / BPD-07 workshop"
+       ],
+       [
+        "D-02-05",
+        "CSR change rights for technical master data",
+        "A: read-only, correction case to TMD team. B: senior CSR change through role-restricted S/4 mashups (ES61, ES56, ES31, IE02, ES66) [confirm]",
+        "BPD-01 workshop (question 01.41)"
+       ],
+       [
+        "D-02-06",
+        "Account password / security questions",
+        "Z_ACCT_PASSWORD replicated to S/4 or SCv2 only [confirm]; customer security questions: no client list received (the client 'Security Questions' deck covers SAP developer keys and FUE licensing only) [confirm]",
+        "BPD-01 / BPD-09 workshop"
+       ],
+       [
+        "D-02-07",
+        "Non-US mailing countries and misc CA terms",
+        "Allowed countries besides CA [confirm]; misc CA class 04 and 21-day terms vs case due date fee sheet + 14 days [confirm] (CDD-06 OP-02)",
+        "BPD-01 / BPD-10 workshop"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Identification types",
+    "nth": 0
+   },
+   "row_contains": "No full SSN stored",
+   "col": 1,
+   "text": "Full SSN storage: open decision D-02-01 (option A full SSN masked, option B last four only) [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Identification types",
+    "nth": 0
+   },
+   "after_row_contains": "Step 2",
+   "rows": [
+    [
+     "Step 3",
+     "If option A: IBS001 and IBS002 searchable in SCv2 (Field Query Properties) [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Identification types",
+    "nth": 1
+   },
+   "row_contains": "IBS001",
+   "col": 1,
+   "text": "Social Security Number - Person, unique – Masked to last four; full view privileged role; full SSN stored only with option A (D-02-01) [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Identification types",
+    "nth": 1
+   },
+   "row_contains": "IBS002",
+   "col": 1,
+   "text": "Driver licence - Person; responsible institution = issuing state – Masked; searchable today in CRM 7.0"
+  },
+  {
+   "op": "insert",
+   "heading": "Identification types",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "SSN storage – open decision D-02-01",
+     "level": 3
+    },
+    {
+     "p": "Today CSRs see the SSN on the Identification tab and search by SSN and driver licence (CRM 7.0 Identification Search). Storing only the last four digits stops SSN search and the SSN / EIN duplicate check."
+    },
+    {
+     "table": {
+      "header": [
+       "Option",
+       "Description"
+      ],
+      "rows": [
+       [
+        "A – Full SSN, masked",
+        "IBS001 holds the full SSN; masked to last four; full view only for a privileged role, logged by read-access logging; SSN search and duplicate check kept"
+       ],
+       [
+        "B – Last four only",
+        "IBS001 holds last four only; no SSN search; duplicate check by name, phone, email only"
+       ],
+       [
+        "Proposal",
+        "Option A, aligned with BPD-01 masking rule [confirm]"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Relationship types",
+    "nth": 0
+   },
+   "row_contains": "Z-types",
+   "col": 1,
+   "text": "Z-types: Landlord–Tenant, Property Manager of, Authorised Party for, Critical-Need Contact for, Roommate, Other related party, Co-applicant"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Relationship types",
+    "nth": 1
+   },
+   "row_contains": "NWR002",
+   "col": 1,
+   "text": "Has property manager / Is property manager for – Landlord or management company acting for owner; CRM 7.0 'Managing agent' (organisation)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Relationship types",
+    "nth": 1
+   },
+   "row_contains": "BUR004",
+   "col": 1,
+   "text": "Is married to – Spouse; active (CRM 7.0 list); informational"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Relationship types",
+    "nth": 1
+   },
+   "rows": [
+    [
+     "NWR007",
+     "Has roommate / Is roommate of – Secondary BP on the account; person only [confirm code]"
+    ],
+    [
+     "BUR010",
+     "Has employee / Is employee of – Employer of a person (CRM 7.0 'Employer' field)"
+    ],
+    [
+     "NWR008",
+     "Has other related party / Is other related party of – Organisation 'Others' in CRM 7.0 [confirm code]"
+    ],
+    [
+     "NWR009",
+     "Has co-applicant / Is co-applicant for – Second applicant on a move-in (BPD-01) [confirm code]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Relationship types",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "CRM 7.0 activates Roommate, Spouse and Employer for persons and Managing agent and Others for organisations; secondary BPs (roommate / spouse) show in the identification results. In SCv2 they show on the account Relationships tab [confirm display in search results]."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Relationships (S136)",
+    "nth": 0
+   },
+   "row_contains": "Step 1",
+   "col": 1,
+   "text": "List the relationship types needed: Contact Person, Landlord/Tenant, Authorized Third Party, Power of Attorney, Third-Party Notification, Roommate, Spouse, Employer, Managing agent (NWR002), Other related party, Co-applicant."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Address types and usages",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "NWBFI",
+     "Backflow inspection address – Backflow inspection notices; replicated to SCv2 [confirm code]"
+    ],
+    [
+     "NWBFT",
+     "Backflow test address – Backflow test notices and results; replicated to SCv2 [confirm code]"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Address usages are time-dependent. CA fixed address overrides BP standard address.",
+   "with": "Address usages are time-dependent. CA fixed address overrides BP standard address. Backflow usages replace legacy CRM-20-105; backflow letters use NWBFI / NWBFT if present, else the standard address."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Field attributes per BP role",
+    "nth": 0
+   },
+   "row_contains": "MKK - Person",
+   "col": 1,
+   "text": "Last name, first name, street, city, region, country: required; middle name, date of birth, driver licence optional"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Field attributes per BP role",
+    "nth": 0
+   },
+   "row_contains": "MKK - Organization",
+   "col": 1,
+   "text": "Name 1, street, city, region, country: required; legal form, federal EIN, point of contact (BUR001) optional"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Field attributes per BP role",
+    "nth": 0
+   },
+   "after_row_contains": "MKK - Organization",
+   "rows": [
+    [
+     "Postal code",
+     "Required for US only; optional for non-US (CRM-20-108)"
+    ],
+    [
+     "PO Box / street",
+     "PO Box or house number + street; one is required (CRM-20-106)"
+    ],
+    [
+     "Tax jurisdiction",
+     "Required; defaulted by S/4 jurisdiction determination (CRM-20-107) [confirm]"
+    ],
+    [
+     "Non-US address",
+     "Allowed for mailing (e.g. CA); not for premises"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Regional structure - postal codes, cities, streets",
+    "nth": 0
+   },
+   "row_contains": "Country",
+   "col": 1,
+   "text": "US; region VA (plus NC / MD for mailing only); non-US mailing addresses (e.g. CA) allowed [confirm country list]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Regional structure - postal codes, cities, streets",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Country checks – non-US",
+     "Postal code optional; SAP country format check only; no regional structure check (e.g. CA)"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "OR SSN – Threshold",
+   "with": "OR SSN (option A only, D-02-01) – Threshold"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "SCv2 account extension fields",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Account password / passphrase (Z_ACCT_PASSWORD)",
+     "Text 20, masked for all roles – Caller verification: agent checks the answer, never shown in clear; Z_CSR sets after ID check; change logged; replaces CRM-20-103 'Password'; S/4 replication [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "SCv2 account extension fields",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "BP search fields",
+     "level": 2
+    },
+    {
+     "p": "CSRs search today by the fields below (CRM 7.0 Identification Search, CRM-20-202 / CRM-20-205). SCv2 allows at most 10 searchable extension fields."
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Description"
+      ],
+      "rows": [
+       [
+        "Name",
+        "First, middle, last name; organisation name – Standard search; middle name added (CRM-20-205)"
+       ],
+       [
+        "BP / account number",
+        "S/4 BP number (external ID), contract account – Standard / utilities search"
+       ],
+       [
+        "Legacy account number",
+        "Extension field, searchable"
+       ],
+       [
+        "Phone / email",
+        "Standard search"
+       ],
+       [
+        "Mailing / premise address",
+        "Standard address search; premise by utilities search"
+       ],
+       [
+        "SSN / driver licence",
+        "IBS001 / IBS002 searchable only with option A (D-02-01) [confirm]"
+       ],
+       [
+        "Device, device location, service order",
+        "Meter serial, device location, service order, print document, subdivision (CRM-20-202) – Utilities search on S/4 data [confirm]"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Connection object address field control",
+    "Configuration Value"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "p": "CSRs edit today in CRM 7.0: premise type and floor / room; connection object address and tax jurisdiction; installation (rate category, billing class, facts, MRU); tap; device location (CRM-40-400). Whether CSRs keep these rights in S/4 is open decision D-02-05 [confirm]."
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Account classification and industry",
+    "Configuration Value"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "p": "Legacy business agreement (CA) types are Utility, Collective and Miscellaneous; a program fills about 17 CA fields per type at move-in (CRM-60-627) and a CA template fills the Miscellaneous account for new services (CRM40-410). CA default values per CA category are designed in CDD-06. Misc CA class 04 and 21-day payment terms [confirm] (D-02-07)."
+    }
+   ]
+  }
+ ]
+}

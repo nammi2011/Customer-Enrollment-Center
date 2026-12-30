@@ -1,0 +1,906 @@
+{
+ "source": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx",
+ "output": "Solution Design/Service Cloud/Gap Designs FDD-TDD/Utility_Client_SCv2_G12_FDD_TDD_v1.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "v1.1  |  11 December 2026",
+   "with": "v1.2  |  30 December 2026"
+  },
+  {
+   "op": "replace",
+   "find": "catalogue A01–A08)",
+   "with": "catalogue A01–A20)"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Version",
+     "Description",
+     "Date",
+     "Author"
+    ]
+   },
+   "rows": [
+    [
+     "1.2",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-28, IMP-29, IMP-30, IMP-31, IMP-32)",
+     "30 December 2026",
+     "Integrator"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Item",
+     "Detail"
+    ]
+   },
+   "row_contains": "Indicative effort",
+   "col": 1,
+   "text": "10–14 person-days (±30 %, build and unit test) [confirm]"
+  },
+  {
+   "op": "insert",
+   "heading": "Part A – Functional Design",
+   "where": "after",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 1.2 adds the current CRM alerts that were missing and sets one alert catalogue for G12, SC-E03 and CDD 03."
+    },
+    {
+     "table": {
+      "header": [
+       "IMP",
+       "Change",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "IMP-28",
+        "New alerts A13–A18: write-off, budget billing plan active, dunning lock with reason, pending non-pay move-out, meter outs, owner allocation. A02 now shows non-pay cut-off and jurisdiction. Effort 10–14 person-days",
+        "Alerts and Special.pptx (slides 12, 21, 22); Contract Account Finance.pptx (slide 50); Owner Allocation.pptx (slides 21, 25); 4 Contract Account Finance 80 % screen overview.doc"
+       ],
+       [
+        "IMP-29",
+        "New alert A19 budget billing not eligible, with the current eligibility checks",
+        "Contract Account Finance.pptx (slides 65, 72); 7 Contract Account Finance Budget Billing Plan.doc"
+       ],
+       [
+        "IMP-30",
+        "A01 split by supply-guarantee reason: A01a critical facility, A01b critical-need customer",
+        "Alerts and Special.pptx (slides 12, 21)"
+       ],
+       [
+        "IMP-31",
+        "One catalogue (A5.1); SC-E03 A1–A7 and CDD 03 P1–P3 mapped to it (A5.2)",
+        "Alerts and Special.pptx (slide 12)"
+       ],
+       [
+        "IMP-32",
+        "Special icons mapped to alerts; new alert A20 future-dated move",
+        "Alerts and Special.pptx (slides 16, 20); 10 Alerts and Special Icons.doc"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "lead service line, backflow overdue) with the agreed colour",
+   "with": "lead service line, backflow overdue, write-off, budget billing, dunning lock, non-pay move-out, meter outs, owner allocation, future move) with the agreed colour"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "BPD detail",
+     "Value"
+    ]
+   },
+   "row_contains": "Alerts",
+   "col": 1,
+   "text": "A01–A08 and A13–A20 (A01 split into A01a / A01b); A09–A12 stay internal SvC alerts"
+  },
+  {
+   "op": "replace",
+   "find": "Alerts A01–A08 of the catalogue are returned",
+   "with": "Alerts A01–A08 and A13–A20 of the catalogue (A5.1) are returned"
+  },
+  {
+   "op": "replace",
+   "find": "The function module evaluates A01–A08 and returns",
+   "with": "The function module evaluates A01–A08 and A13–A20 and returns"
+  },
+  {
+   "op": "replace",
+   "find": "Evaluates A01–A08 and returns the alert list",
+   "with": "Evaluates A01–A08 and A13–A20 and returns the alert list"
+  },
+  {
+   "op": "replace",
+   "find": "Run the active alert checks in ZCL_CS_ALERT_RULES (A01–A08)",
+   "with": "Run the active alert checks in ZCL_CS_ALERT_RULES (A01–A08, A13–A20)"
+  },
+  {
+   "op": "insert",
+   "heading": "A2. Current process (CRM / ECC)",
+   "where": "end",
+   "blocks": [
+    {
+     "p": "The current CRM shows 23 alerts when the business partner is confirmed (Alerts and Special.pptx, slide 12): write-off, ten supply-guarantee reasons, pending non-pay cut-off (NPCO) and non-pay move-out (NPMO) for the utility and for each third-party jurisdiction, budget billing, bankruptcy, dunning lock and backflow. Alerts show in red at the top; account alerts need the contract account to be confirmed (10 Alerts and Special Icons.doc)."
+    },
+    {
+     "p": "The 80 % screen also shows budget billing eligibility, total cut-offs, total meter outs and owner allocation status (Contract Account Finance.pptx, slide 50; Owner Allocation.pptx, slide 21). Special icons in the premise tree show 13 statuses (Alerts and Special.pptx, slide 16)."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "ID",
+     "Rule",
+     "Source / owner"
+    ]
+   },
+   "row_contains": "BR-01",
+   "col": 1,
+   "text": "A01 supply guarantee: S/4 supply-guarantee field valid today on BP, premise or installation [confirm field]. Reason Hospital, Nursing home, Dialysis Center, Fire Halls, Police, Ambulance Service, Water Treatment Plants → A01a Critical facility. Reason Life Support, Medical Condition, In-Home Dialysis → A01b Critical-need customer (no medical wording). Both HIGH"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "ID",
+     "Rule",
+     "Source / owner"
+    ]
+   },
+   "row_contains": "BR-02",
+   "col": 1,
+   "text": "A02 disconnection pending: open non-pay disconnection document → HIGH, text 'Pending non-pay cut-off' plus jurisdiction (utility or third-party jurisdiction code [confirm]); 'Disconnected' if completed and not reconnected"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "ID",
+     "Rule",
+     "Source / owner"
+    ]
+   },
+   "rows": [
+    [
+     "BR-09",
+     "A13 write-off: written-off items on the contract account in context → MEDIUM. Only when the BP and the written-off contract account are confirmed",
+     "BPD-05"
+    ],
+    [
+     "BR-10",
+     "A14 budget billing plan active for a contract of the account → INFO, with monthly amount",
+     "BPD-04"
+    ],
+    [
+     "BR-11",
+     "A15 dunning lock on the contract account valid today → MEDIUM, with lock reason and end date",
+     "BPD-05"
+    ],
+    [
+     "BR-12",
+     "A16 pending non-pay move-out → HIGH, with jurisdiction (utility or third-party jurisdiction)",
+     "BPD-05 / BPD-02"
+    ],
+    [
+     "BR-13",
+     "A17 meter outs in the last 12 months ≥ 1 → INFO, with count [confirm threshold]",
+     "BPD-05"
+    ],
+    [
+     "BR-14",
+     "A18 owner allocation active on the premise → INFO",
+     "BPD-02"
+    ],
+    [
+     "BR-15",
+     "A19 budget billing not eligible → INFO, with first failed check. Checks as today: 12 months consumption history; clean dunning history; no returned payments; water not disconnected; active water and sewer or water contract; single meter residential; monthly residential account",
+     "BPD-04"
+    ],
+    [
+     "BR-16",
+     "A20 future-dated move-in or move-out on the premise → INFO, with date",
+     "BPD-02"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "A5. Business rules",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "A5.1 Alert catalogue (one list for G12, SC-E03 and CDD 03)",
+     "level": 3
+    },
+    {
+     "p": "This is the only alert list for build and test. HIGH = red, MEDIUM = yellow, INFO = green. All external alerts refresh live on each panel load (no cache). Message texts are proposals [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "ID",
+       "Name",
+       "Trigger / S/4 source",
+       "Priority",
+       "Text (≤80 characters)",
+       "Icon",
+       "Refresh"
+      ],
+      "rows": [
+       [
+        "A01a",
+        "Critical facility",
+        "Supply-guarantee field and reason [confirm field]; facility reasons",
+        "HIGH",
+        "Critical facility – do not disconnect; follow supply-guarantee steps",
+        "Red; replaces Supply Guarantee icon",
+        "Live"
+       ],
+       [
+        "A01b",
+        "Critical-need customer",
+        "Supply-guarantee field and reason [confirm field]; customer reasons",
+        "HIGH",
+        "Critical-need customer – special disconnection rules",
+        "Red; replaces Supply Guarantee icon",
+        "Live"
+       ],
+       [
+        "A02",
+        "Disconnection pending (NPCO)",
+        "Disconnection document EDISCDOC, non-pay reason; jurisdiction [confirm field]",
+        "HIGH",
+        "Pending non-pay cut-off – &jurisdiction / Disconnected – not reconnected",
+        "Red; replaces Disconnection, Cut Off icons",
+        "Live"
+       ],
+       [
+        "A03",
+        "Bankruptcy",
+        "FI-CA lock DFKKLOCKS, bankruptcy reason",
+        "HIGH",
+        "Bankruptcy – do not pursue collection",
+        "Red; replaces Bankruptcy icon",
+        "Live"
+       ],
+       [
+        "A04",
+        "Payment arrangement",
+        "Open promise to pay or instalment plan on the CA; broken in 12 months",
+        "MEDIUM",
+        "Payment arrangement open / Broken arrangement",
+        "Yellow",
+        "Live"
+       ],
+       [
+        "A05",
+        "Cash only",
+        "DFKKLOCKS incoming-payment lock after returned payments",
+        "MEDIUM",
+        "Cash only – returned payments",
+        "Yellow",
+        "Live"
+       ],
+       [
+        "A06",
+        "Estimated reads",
+        "Last 3 billing reads estimated (EABL)",
+        "MEDIUM",
+        "Last 3 reads estimated",
+        "Yellow",
+        "Live"
+       ],
+       [
+        "A07",
+        "Lead service line",
+        "Lead / galvanised service-line attribute on the premise [confirm field]",
+        "MEDIUM",
+        "Lead / galvanised service line at this premise",
+        "Yellow",
+        "Live"
+       ],
+       [
+        "A08",
+        "Backflow overdue",
+        "Backflow test due date passed [confirm field]",
+        "MEDIUM",
+        "Backflow test past due",
+        "Yellow; replaces Back Flow alert",
+        "Live"
+       ],
+       [
+        "A09–A12",
+        "Internal SvC alerts",
+        "SvC rules (cases, e-mail, contacts)",
+        "As BPD-09",
+        "As BPD-09",
+        "SvC standard",
+        "SvC"
+       ],
+       [
+        "A13",
+        "Write-off",
+        "FI-CA written-off items (FP04; DFKKOP clearing reason write-off) [confirm reason]",
+        "MEDIUM [confirm]",
+        "Written-off balance on this account – explain reinstatement",
+        "Yellow",
+        "Live, on CA confirm"
+       ],
+       [
+        "A14",
+        "Budget billing plan active",
+        "Budget billing plan EABP valid today",
+        "INFO",
+        "Budget billing plan active – &amount per month",
+        "Green",
+        "Live"
+       ],
+       [
+        "A15",
+        "Dunning lock",
+        "DFKKLOCKS, dunning lock on the CA valid today; lock reason",
+        "MEDIUM",
+        "Dunning lock until &date – &reason",
+        "Yellow",
+        "Live"
+       ],
+       [
+        "A16",
+        "Pending non-pay move-out (NPMO)",
+        "Planned move-out with non-pay reason (EVER move-out date) [confirm field]; jurisdiction",
+        "HIGH",
+        "Pending non-pay move-out – &jurisdiction",
+        "Red",
+        "Live"
+       ],
+       [
+        "A17",
+        "Meter outs (12 months)",
+        "Device removals for non-pay in 12 months (EDISCDOC / EGERH) [confirm definition]",
+        "INFO",
+        "Meter outs in last 12 months: &count",
+        "Green",
+        "Live"
+       ],
+       [
+        "A18",
+        "Owner allocation active",
+        "IS-U owner allocation on the premise valid today [confirm table]",
+        "INFO",
+        "Owner allocation active – service returns to owner at move-out",
+        "Green",
+        "Live"
+       ],
+       [
+        "A19",
+        "Budget billing not eligible",
+        "Eligibility checks BR-15 (ERCH, dunning history, DFKKRH returns, EDISCDOC, EVER, devices, rate category)",
+        "INFO",
+        "Budget billing: not eligible – &reason",
+        "Green",
+        "Live"
+       ],
+       [
+        "A20",
+        "Future-dated move",
+        "EVER move-in date after today, or move-out date set and not yet reached",
+        "INFO",
+        "Future move-in / move-out on &date",
+        "Green; replaces Future Move In / Out icons",
+        "Live"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "A5.2 Mapping of other alert lists",
+     "level": 3
+    },
+    {
+     "p": "SC-E03 numbering A1–A7 and the CDD 03 v0.1 priorities P1–P3 are retired. They map to this catalogue as below."
+    },
+    {
+     "table": {
+      "header": [
+       "Old ID",
+       "Alert",
+       "G12 ID"
+      ],
+      "rows": [
+       [
+        "SC-E03 A1",
+        "Critical-need flag",
+        "A01a / A01b"
+       ],
+       [
+        "SC-E03 A2",
+        "Bankruptcy",
+        "A03"
+       ],
+       [
+        "SC-E03 A3",
+        "Safety / access hazard note",
+        "Not in G12 – internal SvC alert or premise note [confirm]"
+       ],
+       [
+        "SC-E03 A4",
+        "Disconnection pending",
+        "A02"
+       ],
+       [
+        "SC-E03 A5",
+        "Payment-plan enrolment lock",
+        "A04 [confirm]"
+       ],
+       [
+        "SC-E03 A6",
+        "Returned payments",
+        "A05"
+       ],
+       [
+        "SC-E03 A7",
+        "Promise to pay",
+        "A04"
+       ],
+       [
+        "CDD 03 P1",
+        "Bankruptcy",
+        "A03"
+       ],
+       [
+        "CDD 03 P1",
+        "Disconnected for non-payment",
+        "A02 'Disconnected'"
+       ],
+       [
+        "CDD 03 P1",
+        "Safety hazard at premise; deceased",
+        "Not in G12 [confirm]"
+       ],
+       [
+        "CDD 03 P2",
+        "Disconnection pending",
+        "A02"
+       ],
+       [
+        "CDD 03 P2",
+        "Returned payment / cash only",
+        "A05"
+       ],
+       [
+        "CDD 03 P2",
+        "Medical critical need",
+        "A01b"
+       ],
+       [
+        "CDD 03 P2",
+        "Backflow non-compliance",
+        "A08"
+       ],
+       [
+        "CDD 03 P2",
+        "Open AMI leak flag",
+        "Not in G12 [confirm]"
+       ],
+       [
+        "CDD 03 P3",
+        "Active instalment plan",
+        "A04"
+       ],
+       [
+        "CDD 03 P3",
+        "Paperless; authorised contact on file",
+        "Internal SvC alerts A09–A12 [confirm]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "A5.3 Special icons",
+     "level": 3
+    },
+    {
+     "p": "The 13 premise-tree icons (Alerts and Special.pptx, slide 16) are not rebuilt. Each status is shown by an alert or by the standard Customer Hub status."
+    },
+    {
+     "table": {
+      "header": [
+       "Icon today",
+       "SCv2"
+      ],
+      "rows": [
+       [
+        "Bankruptcy",
+        "A03"
+       ],
+       [
+        "Disconnection; Contract Cut Off; Contract Disconnected",
+        "A02"
+       ],
+       [
+        "Installation (Manual / Dunning Cut off Pending)",
+        "A02"
+       ],
+       [
+        "Supply Guarantee",
+        "A01a / A01b"
+       ],
+       [
+        "Future Move In; Future Move Out",
+        "A20"
+       ],
+       [
+        "Reconnection",
+        "Customer Hub status [confirm if alert needed]"
+       ],
+       [
+        "Active Contract (Move In); Inactive Contract (Move Out); Installation Regular",
+        "Customer Hub contract status (standard)"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Situation",
+     "Handling"
+    ]
+   },
+   "rows": [
+    [
+     "Supply-guarantee reason not mapped",
+     "A01b shown (safe default); logged for the data owner"
+    ],
+    [
+     "Eligibility data incomplete (A19)",
+     "Alert not returned; agent checks by hand"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "ID",
+     "Scenario",
+     "Expected result"
+    ]
+   },
+   "row_contains": "AT-01",
+   "col": 1,
+   "text": "Customer with supply-guarantee reason Life Support"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "ID",
+     "Scenario",
+     "Expected result"
+    ]
+   },
+   "row_contains": "AT-01",
+   "col": 2,
+   "text": "A01b red on overview, premise and contract account; no medical wording"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "ID",
+     "Scenario",
+     "Expected result"
+    ]
+   },
+   "rows": [
+    [
+     "AT-05",
+     "Premise with reason Hospital",
+     "A01a red"
+    ],
+    [
+     "AT-06",
+     "Pending non-pay cut-off in a third-party jurisdiction",
+     "A02 red with the jurisdiction"
+    ],
+    [
+     "AT-07",
+     "Written-off contract account confirmed",
+     "A13 yellow; not shown before the CA is confirmed"
+    ],
+    [
+     "AT-08",
+     "Active budget billing plan",
+     "A14 green with amount"
+    ],
+    [
+     "AT-09",
+     "Dunning lock with reason",
+     "A15 yellow with reason and end date"
+    ],
+    [
+     "AT-10",
+     "Pending non-pay move-out",
+     "A16 red"
+    ],
+    [
+     "AT-11",
+     "Two meter outs in 12 months",
+     "A17 green, count 2"
+    ],
+    [
+     "AT-12",
+     "Owner allocation on the premise",
+     "A18 green"
+    ],
+    [
+     "AT-13",
+     "Customer with a returned payment",
+     "A19 'not eligible – returned payment'"
+    ],
+    [
+     "AT-14",
+     "Move-in dated next week",
+     "A20 green with the date"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Critical-need and LCRR attributes exist in S/4HANA (confirm fields)",
+   "with": "Supply-guarantee field and reasons, jurisdiction, owner allocation and LCRR attributes exist in S/4HANA (confirm fields)"
+  },
+  {
+   "op": "insert",
+   "heading": "A11. Assumptions and dependencies",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "A19 uses the current ECC eligibility logic; the ECC code is read in the Build phase [confirm]"
+    },
+    {
+     "b": "Option: the same eligibility check gives a warning in the payment plan simulate call (ISU_C4C_V2_PAYMENT_PLAN pattern) [confirm]"
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Object type",
+     "Name",
+     "Purpose"
+    ]
+   },
+   "rows": [
+    [
+     "Customizing table",
+     "ZCS_ALERT_SGR",
+     "Supply-guarantee reason → A01a / A01b"
+    ],
+    [
+     "Customizing table",
+     "ZCS_BB_ELIG",
+     "Budget billing eligibility checks and switches (A19)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Source",
+     "Target",
+     "Rule"
+    ]
+   },
+   "rows": [
+    [
+     "Supply-guarantee reason",
+     "A01a / A01b",
+     "Via ZCS_ALERT_SGR"
+    ],
+    [
+     "Jurisdiction code",
+     "&jurisdiction in A02 / A16",
+     "Text of the code [confirm field]"
+    ],
+    [
+     "DFKKLOCKS lock reason",
+     "&reason in A15",
+     "Reason text from customizing"
+    ],
+    [
+     "EABP amount",
+     "&amount in A14",
+     "Monthly amount, currency"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "No sensitive detail (medical condition, bankruptcy case number) in message texts",
+   "with": "No sensitive detail (medical condition, supply-guarantee reason, bankruptcy case number) in message texts"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "ID",
+     "Test",
+     "Expected"
+    ]
+   },
+   "row_contains": "UT-03",
+   "col": 1,
+   "text": "Entity with all external conditions"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "ID",
+     "Test",
+     "Expected"
+    ]
+   },
+   "row_contains": "UT-03",
+   "col": 2,
+   "text": "One alert per active rule, sorted by group"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "ID",
+     "Test",
+     "Expected"
+    ]
+   },
+   "rows": [
+    [
+     "UT-04",
+     "Each of the ten supply-guarantee reasons",
+     "Correct A01a / A01b"
+    ],
+    [
+     "UT-05",
+     "Each failed A19 eligibility check",
+     "A19 with that reason"
+    ],
+    [
+     "UT-06",
+     "Write-off on another CA of the BP",
+     "A13 not returned"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "5–8 person-days. Open: confirm the critical-need indicator field",
+   "with": "10–14 person-days [confirm]. Open: confirm the supply-guarantee field"
+  },
+  {
+   "op": "insert",
+   "heading": "B11. Open points",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "Supply-guarantee reason codes and field in S/4HANA [confirm]"
+    },
+    {
+     "b": "Jurisdiction field for A02 / A16 [confirm]"
+    },
+    {
+     "b": "Write-off clearing reason for A13 [confirm]"
+    },
+    {
+     "b": "Source of a pending non-pay move-out (A16) [confirm]"
+    },
+    {
+     "b": "Definition of 'meter out' and A17 threshold; is a cut-off count also needed [confirm]"
+    },
+    {
+     "b": "S/4 table for owner allocation (A18) [confirm]"
+    },
+    {
+     "b": "Months of clean dunning history and ECC code for A19 [confirm]"
+    },
+    {
+     "b": "Are the Reconnection icon, safety note, deceased and AMI leak alerts needed [confirm]"
+    },
+    {
+     "b": "Message texts of all alerts in A5.1 [confirm]"
+    },
+    {
+     "b": "Group of A13 write-off: MEDIUM or HIGH [confirm]"
+    },
+    {
+     "b": "SC-E03 A5 payment-plan enrolment lock maps to A04 [confirm]"
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "header": [
+     "Test case",
+     "Title",
+     "Expected result",
+     "E2E"
+    ]
+   },
+   "row_contains": "TC-G12-01",
+   "col": 1,
+   "text": "Each alert A01a–A08 and A13–A20"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "header": [
+     "Test case",
+     "Title",
+     "Expected result",
+     "E2E"
+    ]
+   },
+   "rows": [
+    [
+     "TC-G12-05",
+     "Supply guarantee facility vs customer reason",
+     "A01a or A01b; no medical wording",
+     "E2E-24"
+    ],
+    [
+     "TC-G12-06",
+     "Write-off CA confirmed",
+     "A13 shown only after CA confirm",
+     "E2E-24"
+    ],
+    [
+     "TC-G12-07",
+     "Budget billing not eligible",
+     "A19 with the failed check",
+     "E2E-24"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "the City's",
+   "with": "the client's"
+  },
+  {
+   "op": "replace",
+   "find": "BPD owner (City)",
+   "with": "BPD owner (client)"
+  },
+  {
+   "op": "replace",
+   "find": "City IT lead",
+   "with": "Client IT lead"
+  }
+ ]
+}

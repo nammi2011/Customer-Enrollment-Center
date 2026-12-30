@@ -1,0 +1,1103 @@
+{
+ "source": "Solution Design/Service Cloud/CDD Drafts/CDD 07 Service Orders and Products v0.1.docx",
+ "output": "Solution Design/Service Cloud/CDD Drafts/CDD 07 Service Orders and Products v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD 07 Service Orders and Products v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "12/30/2026 (v0.2)",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-33, IMP-41, IMP-45, IMP-48, IMP-54, IMP-62, IMP-63, IMP-64, IMP-66, IMP-68, IMP-69, IMP-70, IMP-71, IMP-72, IMP-73, IMP-75, IMP-76)"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Service order types",
+    "nth": 0
+   },
+   "row_contains": "Step 1",
+   "col": 1,
+   "text": "ZLK Leak investigation, ZMT Meter test, ZTO Turn-on / off on request, ZPF Pressure / flow check, ZNC New connection, ZMS Meter size change, ZHY Hydrant meter. No water-quality order type: see BPD-07 ZWQL case."
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Service order types",
+    "nth": 1
+   },
+   "row_contains": "ZWQV"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Transaction types",
+    "nth": 1
+   },
+   "row_contains": "ZWQV"
+  },
+  {
+   "op": "replace",
+   "find": "Keep the list short. Detail is carried by the item product / order code.",
+   "with": "Keep the list short. Detail is carried by the item product / order code. Water-quality visits are not SCv2 orders: the back office creates the S/4 WQ notification from the ZWQL case (BPD-07)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Priorities, user status, rejection reasons, item status, item categories",
+    "nth": 1
+   },
+   "row_contains": "Rejection reason R05",
+   "col": 1,
+   "text": "Third-party jurisdiction – HRSD, JCC, York County, Poquoson"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Products",
+    "nth": 1
+   },
+   "row_contains": "FEE-METERTEST",
+   "col": 1,
+   "text": "Customer-requested meter test fee (ZCTS only) – Billable; refunded if meter outside AWWA M6 tolerance [confirm amount]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Products",
+    "nth": 1
+   },
+   "row_contains": "FEE-RECON",
+   "col": 1,
+   "text": "Non-pay cut-off fee – NPCO $50, NPMO $65 added to amount due; may be posted by dunning instead [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Products",
+    "nth": 1
+   },
+   "row_contains": "FEE-TRIP",
+   "col": 1,
+   "text": "Trip fee – Trip 2 $50 when meter registers at turn-on (ZMTS); ZFTF field trip / missed appointment [confirm policy]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Products",
+    "nth": 1
+   },
+   "after_row_contains": "FEE-TRIP",
+   "rows": [
+    [
+     "FEE-REREAD",
+     "Customer re-read fee – $25 on ZRED / ZRCA [confirm ZRCA]"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "after_row_contains": "NS-MSET",
+   "rows": [
+    [
+     "ZPRD",
+     "Problem Determination – ZW01 / premise FL / FS-SVC / P3 / CSR"
+    ],
+    [
+     "ZEXM",
+     "Exam – ZW01 / premise FL / FS-SVC / P4 (book on calendar first) / CSR"
+    ],
+    [
+     "ZVLR",
+     "Verify Leak Repairs – ZW01 / premise FL / FS-SVC / P3 / CSR"
+    ],
+    [
+     "ZVAT",
+     "Verify Account Type – ZW01 / premise FL / FS-SVC / P3 / back office"
+    ],
+    [
+     "ZNWC",
+     "No Water Check – ZW03 / premise FL / FS-SVC / P1 / CSR; check NPCO / NPMO / HRSD first"
+    ],
+    [
+     "ZCFY",
+     "Check for 5 Year Usable Service – ZW01 / premise FL / FS-SVC / P3 / back office; replaces 5YR-USABLE (BPD-02)"
+    ],
+    [
+     "ZDWR",
+     "Deliver Water Rest. Hanger – ZW01 / premise FL / FS-SVC / P3 / back office [confirm still used]"
+    ],
+    [
+     "ZDCC",
+     "Deliver Customer Correspondence – ZW01 / premise FL / FS-SVC / P3 / back office; BPD-08 delivery [confirm still used]"
+    ],
+    [
+     "ZDRM",
+     "Deliver Rust Remover – ZW01 / premise FL / FS-SVC / P2 / back office; linked to ZWQL discoloured water"
+    ],
+    [
+     "ZHDB",
+     "Hand Deliver Bill – ZW01 / premise FL / FS-SVC / P3 / back office [confirm still used]"
+    ],
+    [
+     "ZTAG",
+     "Leave Tag – ZW01 / premise FL / FS-SVC / P3 / back office; door hanger (BPD-05 7.6)"
+    ],
+    [
+     "ZWWI",
+     "Exam Waterworks Activity – ZW01 / premise FL / FS-SVC / P3 / back office"
+    ],
+    [
+     "ZDSF",
+     "Temp Disconnection (Frozen Pipes) – ZW01 / premise FL / FS-SVC / P2 / CSR; disconnection reason 03"
+    ],
+    [
+     "ZDST",
+     "Seasonal Disconnection (Temporary) – ZW01 / premise FL / FS-SVC / P3 / CSR; reason 03; why in notes"
+    ],
+    [
+     "ZRTP",
+     "Recommended Third Party – ZW01 / premise FL / FS-SVC / P3 / back office [confirm still used]"
+    ],
+    [
+     "ZRWP",
+     "Recommended Third Party / w Place Meter – ZW01 / premise FL / FS-METER / P3 / back office [confirm still used]"
+    ],
+    [
+     "ZSTO",
+     "Sprinkler Cut-Off – ZW01 / premise FL / FS-SVC / P3 / CSR; disconnection reason 03"
+    ],
+    [
+     "ZOTH",
+     "Other – ZW01 / premise FL / FS-SVC / P3 / CSR; note mandatory"
+    ],
+    [
+     "ZPLM",
+     "Place Meter – ZW02 / premise FL / FS-METER / P3 / back office"
+    ],
+    [
+     "ZPLB",
+     "Place Same Meter Back – ZW02 / premise FL / FS-METER / P3 / back office"
+    ],
+    [
+     "ZMMS",
+     "Meter Missing – ZW02 / premise FL / FS-METER / P2 / CSR"
+    ],
+    [
+     "ZLAV",
+     "Lock Angle Valve – ZW02 / premise FL / FS-METER / P3 / back office"
+    ],
+    [
+     "ZITS",
+     "Install Temp Service – ZW02 / premise FL / FS-METER / P4 / back office"
+    ],
+    [
+     "ZCMV",
+     "Crossed Meter Validation – ZW02 / premise FL / FS-METER / P3 / CSR"
+    ],
+    [
+     "ZHMT",
+     "Hydrant Meter Test – ZW02 / hydrant meter / METER-SHOP / P4 / back office; SCv2 ZHY (BPD-10)"
+    ],
+    [
+     "ZFLT",
+     "Flow Test – ZW02 / meter / FS-SVC / P3; $25 [confirm ZFLT or WQ ZW3]"
+    ],
+    [
+     "ZCTS",
+     "Meter Test (Customer Requested) – ZW02 / meter / METER-SHOP / P4 / FEE-METERTEST / CSR"
+    ],
+    [
+     "ZMTT",
+     "Meter Test (WW) – ZW02 / meter / METER-SHOP / P4 / no fee / back office; annual large-meter test"
+    ],
+    [
+     "ZEXC",
+     "Meter Exchange 5/8 thru 1\" – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZEXG",
+     "Meter Exchange 1 1/2 & Above – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZECR",
+     "Meter Exchange (Customer Request) – ZW02 / meter / FS-METER / P3 / CSR [confirm fee]"
+    ],
+    [
+     "ZEXI",
+     "Meter Exchange (Internal Test) – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZCHP",
+     "Periodic Replacement – ZW02 / meter / FS-METER / P4 / back office"
+    ],
+    [
+     "ZEXR",
+     "Exchange Register – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRSG",
+     "Repair Meter - Scratched Glass – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRBG",
+     "Repair Meter - Broken Glass – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRBL",
+     "Repair Meter - Broken Lid – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRBR",
+     "Repair Meter - Broken Register – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRFR",
+     "Repair Meter - Fogged Register – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRST",
+     "Reset Meter Box – ZW02 / meter / FS-METER / P3 / CSR; box reset or raise [confirm]"
+    ],
+    [
+     "ZRSP",
+     "Reset Meter Box (Program) – ZW02 / meter / FS-METER / P4 / back office"
+    ],
+    [
+     "ZRMM",
+     "Remove Meter – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRMW",
+     "Remove Meter (WON) – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRMD",
+     "Remove Meter & Discontinue – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZRMU",
+     "Remove Meter (Un Auth./Illegal) – ZW02 / meter / FS-METER / P2 / back office only"
+    ],
+    [
+     "ZRED",
+     "Read Meter – ZW02 / meter / FS-METER / P3 / FEE-REREAD $25 / CSR"
+    ],
+    [
+     "ZRMT",
+     "Replace Meter Top – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZCOB",
+     "Clean Out Box – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZLCM",
+     "Locate & Mark Meter – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZFLS",
+     "Flush Meter – ZW02 / meter / FS-METER / P3 / back office"
+    ],
+    [
+     "ZMLK",
+     "Meter Leak – ZW02 / meter / FS-METER / P2 (same day if gushing) / CSR"
+    ],
+    [
+     "ZCKM",
+     "Check Meter – ZW02 / meter / FS-METER / P3 / CSR; reason in notes"
+    ],
+    [
+     "ZMCK",
+     "Check Meter (Meter Shop) – ZW02 / meter / METER-SHOP / P3 / back office"
+    ],
+    [
+     "ZRMI",
+     "Remove Illegal Connection – ZW02 / meter / FS-METER / P2 / back office only"
+    ],
+    [
+     "ZRCA",
+     "Re-Read for Customer Accounts – ZW02 / meter / FS-METER / P3 / CSR [confirm fee]"
+    ],
+    [
+     "ZFTF",
+     "Leave Tag / Field Trip Fee – ZW02 / meter / FS-METER / P3 / FEE-TRIP / back office"
+    ],
+    [
+     "ZDSP",
+     "Non-Pay Cut-off (Poquoson) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZDSY",
+     "Non-Pay Cut-off (York County) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZDSJ",
+     "Non-Pay Cut-off (JCC) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZRMH",
+     "Non-Pay Remove Meter (HRSD) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZRMJ",
+     "Non-Pay Remove Meter (JCC) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZRMY",
+     "Non-Pay Remove Meter (YC) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZRMP",
+     "Non-Pay Remove Meter (POQ) – ZW02 / meter / FS-METER / P3 / back office; third party"
+    ],
+    [
+     "ZMTC",
+     "Emergency Cut-Off (BHP/RPR) – ZW02 / meter / FS-METER / P1 / back office; BPD-07 backflow non-compliance"
+    ],
+    [
+     "ZMTS",
+     "Same Party Turn On – ZW02 / meter / FS-SVC / P2 / CSR; FEE-TRIP $50 if meter registers"
+    ],
+    [
+     "ZRCN",
+     "Reconnection – ZW02 / meter / FS-SVC / P2; from disconnection document; manual only with supervisor"
+    ],
+    [
+     "ZSMA",
+     "SWAP Meter Order - AMI – ZW02 / meter / system-created (ZAMI_MME_SO); not sent to Clevest, not printed [confirm keep or retire]"
+    ]
+   ]
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "LC-CUST"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "LP-PRESS"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "NW-NOWATER"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "MB-BREAK"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "HY-DAMAGE"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "TO-ON"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "TO-OFF"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "TO-RECON"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "MR-REREAD"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "MT-INVEST"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "MT-TEST"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "MX-EXCH"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "NS-TAP"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": "Order code determination",
+    "nth": 0
+   },
+   "row_contains": "NS-MSET"
+  },
+  {
+   "op": "replace",
+   "find": "All codes [confirm]. The table is the single source for SCv2 value lists (replicated as products / code list). BRFplus is preferred if rules depend on time of day (after-hours fee) or premise attributes.",
+   "with": "Codes are the legacy NNWW order codes: premise level (Service Order.pptx slides 15, 25), device level (slides 28, 32), ZRCN (NPCO NPMO Reconnection Process) and ZSMA (ME-01 SWAP FSD). Format: S/4 order type / reference object / work center / priority / fee / who creates. Premise codes use the premise functional location; device codes need the meter equipment. Mains breaks and hydrant damage stay on ZW03 / ZW04 (Cityworks). New service taps and meter sets (SCv2 ZNC) stay on ZW04 with no legacy CRM code [confirm]. MAT per code, work centers, priorities and the CSR / back-office split are proposals [confirm] in BPD-06 workshop 4. The table is the single source for SCv2 value lists (replicated as products / code list). BRFplus is preferred if rules depend on time of day (after-hours fee) or premise attributes (jurisdiction)."
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Notification type for customer field orders",
+    "nth": 0
+   },
+   "after_row_contains": "Transaction start value",
+   "rows": [
+    [
+     "WQ (existing)",
+     "Water Quality notification – back office only; catalog WAT ZW1 taste / odour, ZW2 discoloured, ZW3 flow ($25), ZW4 illness; no SCv2 order (BPD-07)"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Catalogs - completion, not-completed and cancellation codes",
+    "nth": 0
+   },
+   "after_row_contains": "COMP-04",
+   "rows": [
+    [
+     "COMP-05",
+     "Completed - water left on"
+    ],
+    [
+     "COMP-06",
+     "Completed - water left off"
+    ],
+    [
+     "COMP-07",
+     "Completed - meter registering at turn-on – Trip 2 fee (FEE-TRIP) [confirm]"
+    ],
+    [
+     "COMP-08",
+     "Completed - meter test within AWWA M6 – As-found % recorded"
+    ],
+    [
+     "COMP-09",
+     "Completed - calibration adjusted – Offset (-8 to +8) and as-left % recorded"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Catalogs - completion, not-completed and cancellation codes",
+    "nth": 0
+   },
+   "after_row_contains": "NC-07",
+   "rows": [
+    [
+     "NC-08",
+     "Not completed - meter failed test – Follow-up exchange order ZEXC / ZEXG"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "District derivation",
+    "nth": 0
+   },
+   "row_contains": "York County",
+   "col": 1,
+   "text": "District code; third-party non-pay codes ZDSY / ZRMY"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "District derivation",
+    "nth": 0
+   },
+   "row_contains": "Poquoson",
+   "col": 1,
+   "text": "District code; third-party non-pay codes ZDSP / ZRMP – [confirm service area]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "District derivation",
+    "nth": 0
+   },
+   "row_contains": "James City County",
+   "col": 1,
+   "text": "District code; third-party non-pay codes ZDSJ / ZRMJ – [confirm service area]"
+  },
+  {
+   "op": "insert",
+   "heading": "List variants and order reports",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Same-day orders",
+     "level": 2
+    },
+    {
+     "p": "Standard notice is 24 hours. These cases go straight to dispatch as priority 2 (same day). All other same-day requests need supervisor approval first (14 Service Orders - Same day)."
+    },
+    {
+     "table": {
+      "header": [
+       "Scenario",
+       "Order code / rule"
+      ],
+      "rows": [
+       [
+        "Meter leak, gushing (CSR questions first)",
+        "ZMLK – direct to dispatch"
+       ],
+       [
+        "Meter registered at first turn-on visit",
+        "ZMTS – direct to dispatch"
+       ],
+       [
+        "Temporary emergency cut-off, customer leak",
+        "ZDSF / ZDST [confirm code] – direct"
+       ],
+       [
+        "AMI meter turn-on / cut-off",
+        "Remote first; else ZMTS / ZDST – customer present, phone confirmed"
+       ],
+       [
+        "Discoloured water, whole house",
+        "ZWQL case; back office WQ ZW2 same day (BPD-07)"
+       ],
+       [
+        "Non-pay restoration",
+        "Same day if paid and customer calls back before 2:00 pm; after 2:00 pm next process (30 NPCO & NPMO SOP)"
+       ],
+       [
+        "Any other same-day request",
+        "Approval task to CS Lead before release [confirm SCv2 approval]"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The legacy print-and-sticky step is replaced by Clevest dispatch on priority 2."
+    },
+    {
+     "h": "Meter tests",
+     "level": 2
+    },
+    {
+     "p": "The legacy meter test codes are kept apart (Service Order.pptx slide 28; SOP - Adjust Calibration Sensus Meter Testing)."
+    },
+    {
+     "table": {
+      "header": [
+       "Code",
+       "Rule"
+      ],
+      "rows": [
+       [
+        "ZCTS",
+        "Customer-requested test – SCv2 ZMT; FEE-METERTEST"
+       ],
+       [
+        "ZMTT",
+        "Internal test, no fee; large meters (3-10 in) tested on site every year – S/4 maintenance plan [confirm]"
+       ],
+       [
+        "ZHMT",
+        "Hydrant meter test – SCv2 ZHY (BPD-10)"
+       ],
+       [
+        "ZFLT",
+        "Flow test – overlaps WQ ZW3 $25 [confirm which one stays]"
+       ],
+       [
+        "Tolerance",
+        "AWWA M6"
+       ],
+       [
+        "Results",
+        "As-found %, calibration offset (-8 to +8), as-left % – measurement document on meter [confirm]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Disconnection and reconnection codes",
+     "level": 2
+    },
+    {
+     "p": "Codes from Disconnections and Reconnections.pptx and the 30 Disconnections and Reconnections NPCO & NPMO SOPs. S/4 keeps the disconnection document; SCv2 shows it on the add-on (CDD-06)."
+    },
+    {
+     "table": {
+      "header": [
+       "Item",
+       "Value"
+      ],
+      "rows": [
+       [
+        "Reason 01",
+        "Non-payment – document created by dunning"
+       ],
+       [
+        "Reason 03",
+        "Customer request – created from ZDSF / ZDST / ZSTO order [confirm option A]"
+       ],
+       [
+        "Vacant reason",
+        "Vacant premise, between move-out and move-in – code [confirm]"
+       ],
+       [
+        "Third-party reasons",
+        "HRSD, JCC, York County, Poquoson – codes [confirm]"
+       ],
+       [
+        "Status 20",
+        "Disconnection started"
+       ],
+       [
+        "Status 21",
+        "Disconnected [confirm]; changes to 22 when reconnection order created"
+       ],
+       [
+        "Status 22",
+        "Reconnection started"
+       ],
+       [
+        "Status 99",
+        "Completed / reconnected (automatic after payment)"
+       ],
+       [
+        "Reconnection order",
+        "ZRCN – generated from the disconnection document"
+       ],
+       [
+        "Reason-03 reconnection",
+        "Turn-on code ZMTS (SCv2 ZTO)"
+       ],
+       [
+        "Reconnection basis (ZCOL)",
+        "Full payment / partial (supervisor) / without payment (supervisor) / arrangement / agency pledge"
+       ],
+       [
+        "Partial payment",
+        "Half of amount incl. cut-off fee; rest on installment plan (NPCO 14 days, NPMO 7 days)"
+       ],
+       [
+        "Fees",
+        "NPCO $50, NPMO $65 (FEE-RECON); Trip 2 $50 (FEE-TRIP)"
+       ],
+       [
+        "ZBWC",
+        "Legacy bulk completion tool – Replace: S/4 standard completion on TECO / AMI status, EC86 for edit [confirm]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Third-party jurisdiction order variants",
+     "level": 2
+    },
+    {
+     "p": "The order code follows the premise's jurisdiction (district table). Poquoson is a third-party jurisdiction (Service Order.pptx slide 32; Alerts and Special.pptx slides 12, 21). The pending alerts show as alert A02 (CDD-03)."
+    },
+    {
+     "table": {
+      "header": [
+       "Jurisdiction",
+       "Non-pay cut-off",
+       "Non-pay remove meter",
+       "Legacy alert"
+      ],
+      "rows": [
+       [
+        "NNWW",
+        "Disconnection document reason 01",
+        "[confirm]",
+        "Pending NPCO / NPMO Activity"
+       ],
+       [
+        "HRSD",
+        "[confirm]",
+        "ZRMH",
+        "[confirm]"
+       ],
+       [
+        "James City County (JCC)",
+        "ZDSJ",
+        "ZRMJ",
+        "Pending NPCO / NPMO - JCC"
+       ],
+       [
+        "York County",
+        "ZDSY",
+        "ZRMY",
+        "Pending NPCO / NPMO - YC"
+       ],
+       [
+        "Poquoson",
+        "ZDSP",
+        "ZRMP",
+        "Pending NPCO / NPMO - PQ"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "SCv2 order type to order code mapping",
+     "level": 2
+    },
+    {
+     "p": "Proposal for BPD-06 workshop 4 [confirm]. Back-office codes are not offered to CSRs."
+    },
+    {
+     "table": {
+      "header": [
+       "SCv2 type",
+       "Order codes"
+      ],
+      "rows": [
+       [
+        "ZLK Leak investigation",
+        "ZMLK, ZVLR, ZPRD"
+       ],
+       [
+        "ZMT Meter test",
+        "ZCTS (ZMTT back office)"
+       ],
+       [
+        "ZTO Turn-on / off",
+        "ZDSF, ZDST, ZSTO, ZMTS, ZRCN"
+       ],
+       [
+        "ZPF Pressure / flow check",
+        "ZNWC; ZFLT [confirm]"
+       ],
+       [
+        "ZHY Hydrant meter",
+        "ZHMT"
+       ],
+       [
+        "ZNC New connection / ZMS Meter size change",
+        "No legacy CRM code; ZW04 / ZEXC / ZEXG [confirm]"
+       ],
+       [
+        "Other CSR codes",
+        "ZEXM, ZRED, ZRCA, ZCKM, ZCMV, ZMMS, ZECR, ZRST, ZOTH – type [confirm]"
+       ],
+       [
+        "Back office only",
+        "ZRMU, ZRMI, ZMTC, ZMCK, ZMTT, ZSMA, non-pay codes, delivery codes"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Authorisation",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Service order list and legacy CRM-90 requirements",
+     "level": 2
+    },
+    {
+     "p": "Legacy CRM Web IC developments for orders (Service Order.pptx slides 47-58) and how this CDD covers them."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy ID",
+       "Legacy function",
+       "Target"
+      ],
+      "rows": [
+       [
+        "CRM-90-901 / 902",
+        "Create order from premise / device node",
+        "SCv2 order from case; codes by level"
+       ],
+       [
+        "CRM-90-903",
+        "WQ notification from device node",
+        "Retire – ZWQL case (BPD-07)"
+       ],
+       [
+        "CRM-90-904",
+        "Order codes at premise / device level",
+        "Code list filtered by level (this CDD)"
+       ],
+       [
+        "CRM-90-905 / 906",
+        "Display / Change in ECC buttons",
+        "Retire – S/4 deep link (SC-X02)"
+       ],
+       [
+        "CRM-90-907",
+        "Order dashboard, bulk completion, GIS map",
+        "SCv2 order list; bulk completion and GIS map via SC-X02 [confirm]"
+       ],
+       [
+        "CRM-90-913",
+        "List shows equipment, device, functional location",
+        "Reference object columns on SCv2 order list [confirm]"
+       ],
+       [
+        "CRM-90-915",
+        "Overview shows WQ notifications only",
+        "Retire – ZWQL cases on timeline"
+       ],
+       [
+        "CRM-90-919",
+        "Interaction record per meter order",
+        "Order linked to case; timeline entry (D4) [confirm]"
+       ],
+       [
+        "CRM-90-923",
+        "List only for confirmed BP and CA",
+        "Order list filtered by account / contract account [confirm]"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 (30 December 2026) applies the client documents received 23-30 Dec 2026."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Version 0.2, file name, change log",
+        "All",
+        "–"
+       ],
+       [
+        "2",
+        "14 placeholder codes replaced by 65 NNWW order codes plus ZRCN, ZSMA",
+        "IMP-68, IMP-73",
+        "Service Order.pptx; NPCO NPMO Reconnection Process; ME-01 FSD"
+       ],
+       [
+        "3",
+        "Customer shut-off, SPTO, emergency cut-off, illegal removal codes mapped",
+        "IMP-69",
+        "Service Order.pptx slides 15, 32"
+       ],
+       [
+        "4",
+        "Meter tests split ZCTS / ZMTT / ZHMT / ZFLT; results and tolerance",
+        "IMP-70, IMP-75",
+        "Service Order.pptx slide 28; SOP Meter Testing"
+       ],
+       [
+        "5",
+        "Water-quality order type removed; WQ notification back office",
+        "IMP-71",
+        "Service Order.pptx slides 33-36; 14 Water Quality SOP"
+       ],
+       [
+        "6",
+        "ZMCK = Check Meter (Meter Shop), ZCKM = Check Meter",
+        "IMP-68",
+        "Service Order.pptx slide 32"
+       ],
+       [
+        "7",
+        "Same-day order rules",
+        "– (SOP review)",
+        "14 Service Orders - Same day; 30 NPCO & NPMO SOPs"
+       ],
+       [
+        "8",
+        "Disconnection reasons 01 / 03, statuses, ZRCN, reconnection basis, ZBWC",
+        "IMP-63, IMP-64, IMP-66",
+        "Disconnections and Reconnections.pptx; 30 NPCO & NPMO SOPs"
+       ],
+       [
+        "9",
+        "Poquoson and other third-party non-pay variants",
+        "IMP-62",
+        "Service Order.pptx slide 32; Alerts and Special.pptx"
+       ],
+       [
+        "10",
+        "Fee products: re-read $25, Trip 2 $50, NPCO $50 / NPMO $65",
+        "IMP-69, IMP-64",
+        "14 Service Orders; 30 NPCO & NPMO SOPs"
+       ],
+       [
+        "11",
+        "Completion codes: water on / off, meter registering, test results",
+        "IMP-75, IMP-69",
+        "14 Service Order example; SOP Meter Testing"
+       ],
+       [
+        "12",
+        "Delivery and box reset codes flagged",
+        "IMP-72, IMP-76",
+        "Service Order.pptx; Master List"
+       ],
+       [
+        "13",
+        "Legacy CRM-90 order developments mapped",
+        "IMP-54, IMP-33, IMP-45",
+        "Service Order.pptx slides 44-58"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points",
+     "level": 2
+    },
+    {
+     "b": "MAT per order code, work centers and CSR / back-office split [confirm] (BPD-06 workshop 4)."
+    },
+    {
+     "b": "Two SCv2 order type lists (ZLK ... ZHY in BPD-06; ZFSR ... ZAMF in detailed values) to be aligned [confirm]."
+    },
+    {
+     "b": "ZFLT flow test or WQ notification ZW3 for the $25 flow test [confirm]."
+    },
+    {
+     "b": "Codes still used: ZDWR, ZDCC, ZHDB, ZRTP, ZRWP; keep or retire ZSMA [confirm]."
+    },
+    {
+     "b": "Vacant and third-party disconnection reason codes; meaning of status 21 [confirm]."
+    },
+    {
+     "b": "HRSD cut-off code and NNWW own meter-removal code [confirm]."
+    },
+    {
+     "b": "Fee amounts: meter test, ZRCA re-read, ZECR exchange, ZFTF field trip [confirm]."
+    },
+    {
+     "b": "Large-meter annual test plan and result fields (measurement documents) [confirm]."
+    },
+    {
+     "b": "Box reset / raise (ZRST / ZRSP) and temporary door stop: request the SOPs; door stop code [confirm]."
+    },
+    {
+     "b": "BPEM categories for AMI no-response and disconnection exceptions do not exist today (only EB, EI, ZCCP) – S/4 / AMI programme to create (IMP-41) [confirm]."
+    },
+    {
+     "b": "Control meter reading order (reason 10) handled as MR order, not a service order (IMP-45, IMP-48) [confirm]."
+    },
+    {
+     "b": "Bulk work order completion target replacing ZBWC (IMP-45, IMP-66) [confirm]."
+    },
+    {
+     "b": "Code for a temporary emergency cut-off for a customer leak (ZDSF or ZDST) [confirm]."
+    },
+    {
+     "b": "How SCv2 handles approval of other same-day requests (approval task to CS Lead) [confirm]."
+    },
+    {
+     "b": "CRM-90-907 / 913 / 919 / 923 targets on the SCv2 order list, timeline and SC-X02 [confirm]."
+    },
+    {
+     "b": "Legacy code, if any, for new service taps, meter sets and meter size change (SCv2 ZNC / ZMS) [confirm]."
+    }
+   ]
+  }
+ ]
+}

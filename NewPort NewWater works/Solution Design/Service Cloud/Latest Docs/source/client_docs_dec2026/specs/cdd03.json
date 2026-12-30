@@ -1,0 +1,637 @@
+{
+ "source": "Solution Design/Service Cloud/CDD Drafts/CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+ "output": "Solution Design/Service Cloud/CDD Drafts/CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)"
+   },
+   "rows": [
+    [
+     "12/30/2026 (v0.2)",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-28, IMP-29, IMP-30, IMP-31, IMP-32): business alerts and special icons only"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 changes only the business alerts and special icons. All other areas are unchanged from v0.1. The alert IDs are the same as in the G12 FDD/TDD v1.2 catalogue (A5.1), checked on 30 December 2026."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Alert table P1-P3 replaced by one catalogue A01a-A20, same IDs and groups as G12 v1.2",
+        "IMP-31",
+        "Alerts and Special.pptx slide 12; G12 v1.2"
+       ],
+       [
+        "2",
+        "New alerts A13 write-off, A14 budget billing plan, A15 dunning lock, A16 pending NPMO, A17 meter-out count, A18 owner allocation",
+        "IMP-28",
+        "Alerts and Special.pptx slides 12, 21, 22; Contract Account Finance.pptx slide 50; Owner Allocation.pptx slides 21, 25"
+       ],
+       [
+        "3",
+        "New alert A19 budget billing not eligible (ECC logic)",
+        "IMP-29",
+        "Contract Account Finance.pptx slides 65, 72"
+       ],
+       [
+        "4",
+        "A01 split into A01a 'Critical facility' and A01b 'Critical-need customer'; 10 supply-guarantee reasons as A01 source; no medical detail in texts",
+        "IMP-30",
+        "Alerts and Special.pptx slides 12, 21"
+       ],
+       [
+        "5",
+        "A02 and A16 show the jurisdiction (City, PQ, YC, JCC)",
+        "IMP-28",
+        "Alerts and Special.pptx slides 12, 21"
+       ],
+       [
+        "6",
+        "Legacy alert mapping CRM-95-110 / CRM-95-111 (23 alerts)",
+        "IMP-28, IMP-31",
+        "Alerts and Special.pptx slides 12, 21, 22; CRM Overview.pptx slide 60"
+       ],
+       [
+        "7",
+        "Special icon mapping CRM-95-101 (13 icons); new alert A20 future-dated move",
+        "IMP-32",
+        "Alerts and Special.pptx slides 16, 20"
+       ],
+       [
+        "8",
+        "Display rules: alerts after BP confirm; contract-account alerts (e.g. A13) only after CA confirm",
+        "IMP-28, IMP-31",
+        "10 Alerts and Special Icons.doc page 1; Alerts and Special.pptx slide 21"
+       ],
+       [
+        "9",
+        "Alert Types (S078) and Alert Groups (S079): internal alerts A09-A12 and groups HIGH / MEDIUM / INFO",
+        "IMP-30, IMP-31",
+        "Alerts and Special.pptx slide 12; G12 v1.2"
+       ],
+       [
+        "10",
+        "New open points for alerts",
+        "IMP-28 to IMP-32",
+        "As above"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Safety hazard at premise",
+   "col": 0,
+   "text": "A01a"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "A01a",
+   "col": 1,
+   "text": "Critical facility: supply guarantee, facility reason – HIGH (red)"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Disconnected for non-payment"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Disconnection pending; returned payment"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Open AMI leak flag"
+  },
+  {
+   "op": "delete_rows",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Active instalment plan"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Business alerts function",
+     "Configuration Value"
+    ]
+   },
+   "after_row_contains": "A01a",
+   "rows": [
+    [
+     "A01b",
+     "Critical-need customer: supply guarantee, customer reason – HIGH (red)"
+    ],
+    [
+     "A02",
+     "Disconnection pending (NPCO) or disconnected, with jurisdiction – HIGH (red)"
+    ],
+    [
+     "A03",
+     "Bankruptcy: FI-CA lock with bankruptcy reason – HIGH (red)"
+    ],
+    [
+     "A04",
+     "Payment arrangement open; broken in 12 months – MEDIUM (yellow)"
+    ],
+    [
+     "A05",
+     "Cash only after returned payments – MEDIUM (yellow)"
+    ],
+    [
+     "A06",
+     "Last 3 billing reads estimated – MEDIUM (yellow)"
+    ],
+    [
+     "A07",
+     "Lead / galvanised service line – MEDIUM (yellow)"
+    ],
+    [
+     "A08",
+     "Backflow test past due – MEDIUM (yellow)"
+    ],
+    [
+     "A09-A12",
+     "SCv2 internal alerts (S078): regulatory complaint, high-bill case, invalid e-mail, authorised party"
+    ],
+    [
+     "A13",
+     "Write-off on the contract account in context – MEDIUM (yellow)"
+    ],
+    [
+     "A14",
+     "Budget billing plan active – INFO (green) [confirm]"
+    ],
+    [
+     "A15",
+     "Dunning lock active, with lock reason – MEDIUM (yellow) [confirm]"
+    ],
+    [
+     "A16",
+     "Pending NPMO activity, with jurisdiction – HIGH (red) [confirm]"
+    ],
+    [
+     "A17",
+     "Meter outs in last 12 months (count) – INFO (green) [confirm]"
+    ],
+    [
+     "A18",
+     "Owner allocation active on premise – INFO (green) [confirm]"
+    ],
+    [
+     "A19",
+     "Budget billing: not eligible, with reason – INFO (green) [confirm]"
+    ],
+    [
+     "A20",
+     "Future-dated move-in or move-out on premise – INFO (green) [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Alert texts maintained in a customer table [confirm]; reference-only, not stored in SCv2.",
+   "with": "Alert texts, groups and active switches are kept in S/4 customizing table ZCS_ALERT_CAT (G12); reference-only, not stored in SCv2. A01a-A08 and A13-A20 come from S/4 (G12); A09-A12 are SCv2 internal alerts. Groups: HIGH red, MEDIUM yellow, INFO green; red first. The v0.1 priorities P1-P3 are retired (G12 A5.2)."
+  },
+  {
+   "op": "replace",
+   "find": "SE37 custom FM (copy of ISU_C4C_V2_ALERTS_GET, Note 3618340)",
+   "with": "SE37 custom FM Z_ISU_C4C_V2_ALERTS_GET (copy of ISU_C4C_V2_ALERTS_GET, Note 3618340), rules class ZCL_CS_ALERT_RULES"
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Business alerts function",
+    "Configuration Location"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Display rules",
+     "level": 3
+    },
+    {
+     "b": "Today the alerts show in red at the top of the screen once the agent confirms the business partner. Contract-account alerts show only after the contract account is confirmed (Alerts and Special.pptx slide 12; 10 Alerts and Special Icons.doc)."
+    },
+    {
+     "b": "SCv2: S/4 alerts are read live for the account, contract account and premise in context and shown in the Agent Desktop alerts section, grouped HIGH / MEDIUM / INFO."
+    },
+    {
+     "b": "A13 write-off shows only when the BP and the written-off contract account are confirmed (CRM-95-110)."
+    },
+    {
+     "b": "Texts are 80 characters or less and carry no medical condition or case number (G12 B7)."
+    },
+    {
+     "h": "Alert texts and legacy alerts (CRM-95-110 / CRM-95-111)",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy alert",
+       "SCv2 alert",
+       "Message text [confirm]"
+      ],
+      "rows": [
+       [
+        "Supply Guaranty - Hospital, Nursing home, Dialysis Center, Fire Halls, Police, Ambulance Service, Water Treatment Plants",
+        "A01a",
+        "Critical facility – do not disconnect; follow supply-guarantee steps"
+       ],
+       [
+        "Supply Guaranty - Life Support, Medical Condition, In-Home Dialysis",
+        "A01b",
+        "Critical-need customer – special disconnection rules"
+       ],
+       [
+        "Pending NPCO Activity",
+        "A02",
+        "Pending non-pay cut-off – City"
+       ],
+       [
+        "Pending NPCO - PQ / YC / JCC",
+        "A02",
+        "Pending non-pay cut-off – PQ / YC / JCC"
+       ],
+       [
+        "Pending NPMO Activity",
+        "A16",
+        "Pending non-pay move-out – City"
+       ],
+       [
+        "Pending NPMO - PQ / YC / JCC",
+        "A16",
+        "Pending non-pay move-out – PQ / YC / JCC"
+       ],
+       [
+        "Bankruptcy Field",
+        "A03",
+        "Bankruptcy – do not pursue collection"
+       ],
+       [
+        "Back Flow",
+        "A08",
+        "Backflow test past due"
+       ],
+       [
+        "Budget Billing",
+        "A14",
+        "Budget billing plan active – <amount> per month"
+       ],
+       [
+        "Dunning Lock",
+        "A15",
+        "Dunning lock until <date> – <reason>"
+       ],
+       [
+        "Write Off",
+        "A13",
+        "Written-off balance on this account – explain reinstatement"
+       ],
+       [
+        "80% screen 'Total Meter Outs' (CRM-60-601)",
+        "A17",
+        "Meter outs in last 12 months: <count>"
+       ],
+       [
+        "80% screen owner allocation status (CRM-95-302)",
+        "A18",
+        "Owner allocation active – service returns to owner at move-out"
+       ],
+       [
+        "BB eligibility check (CRM-60-625 / 635)",
+        "A19",
+        "Budget billing: not eligible – <reason>"
+       ],
+       [
+        "Icons Future Move In / Out (CRM-95-101)",
+        "A20",
+        "Future move-in / move-out on <date>"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Supply-guarantee reasons (A01 source)",
+     "level": 3
+    },
+    {
+     "p": "A01 reads the S/4 supply-guarantee value and its reason on the BP, premise or installation [confirm field and reason codes]. The reason sets A01a or A01b."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy reason",
+       "A01 text",
+       "S/4 reason code"
+      ],
+      "rows": [
+       [
+        "Hospital",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Nursing home",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Dialysis Center",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Fire Halls",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Police",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Ambulance Service",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Water Treatment Plants",
+        "A01a Critical facility",
+        "[confirm]"
+       ],
+       [
+        "Life Support",
+        "A01b Critical-need customer",
+        "[confirm]"
+       ],
+       [
+        "Medical Condition",
+        "A01b Critical-need customer",
+        "[confirm]"
+       ],
+       [
+        "In-Home Dialysis",
+        "A01b Critical-need customer",
+        "[confirm]"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Special icons (CRM-95-101)",
+     "level": 3
+    },
+    {
+     "p": "The 13 legacy icons in the BOL tree are not rebuilt. Each maps to an alert or to the standard status in the Customer Hub."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy icon",
+       "SCv2"
+      ],
+      "rows": [
+       [
+        "Bankruptcy",
+        "A03"
+       ],
+       [
+        "Disconnection",
+        "A02"
+       ],
+       [
+        "Reconnection",
+        "Customer Hub status – no alert [confirm]"
+       ],
+       [
+        "Future Move In",
+        "A20"
+       ],
+       [
+        "Future Move Out",
+        "A20"
+       ],
+       [
+        "Supply Guarantee",
+        "A01a / A01b"
+       ],
+       [
+        "Contract Disconnected",
+        "A02 'Disconnected'"
+       ],
+       [
+        "Contract Cut Off",
+        "A02 'Disconnected'"
+       ],
+       [
+        "Active Contract (Move In)",
+        "Standard contract status – no alert"
+       ],
+       [
+        "Inactive Contract (Move Out)",
+        "Standard contract status – no alert"
+       ],
+       [
+        "Installation Regular",
+        "Standard status – no alert"
+       ],
+       [
+        "Installation (Manual Cut Off Pending)",
+        "A02"
+       ],
+       [
+        "Installation (Dunning Cut off Pending)",
+        "A02"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points – alerts",
+     "level": 3
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Open point",
+       "Owner"
+      ],
+      "rows": [
+       [
+        "AL-01",
+        "S/4 supply-guarantee field and reason codes for the 10 reasons [confirm]",
+        "S/4 CS team"
+       ],
+       [
+        "AL-02",
+        "Wording of A01a 'Critical facility' / A01b 'Critical-need customer' and all message texts [confirm]",
+        "CS manager"
+       ],
+       [
+        "AL-03",
+        "Groups (colours) of A13-A20 [confirm]",
+        "CS manager"
+       ],
+       [
+        "AL-04",
+        "Jurisdiction source for A02 / A16 (City, PQ, YC, JCC) [confirm]",
+        "Collections"
+       ],
+       [
+        "AL-05",
+        "A17 period (12 months) and minimum count [confirm]",
+        "Collections"
+       ],
+       [
+        "AL-06",
+        "A19 budget billing eligibility rules from ECC [confirm]",
+        "Billing"
+       ],
+       [
+        "AL-07",
+        "v0.1 alerts not in the catalogue: safety hazard, deceased, AMI leak flag, paperless – add to G12 or drop [confirm]",
+        "CS manager"
+       ],
+       [
+        "AL-08",
+        "Icons Reconnection and Contract Cut Off still needed? [confirm]",
+        "CS manager"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Alert Types (S078)",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Enter Name, Alert Group",
+   "col": 1,
+   "text": "Enter Name, Alert Group, Entity (Account, Contact or Individual Customer), Lifecycle = Event, and Alert Type Message (e.g., 'Open regulatory complaint', A09)."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Alert Types (S078)",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Business alerts support Account",
+   "col": 1,
+   "text": "Used only for the internal alerts A09-A12 (regulatory complaint, high-bill case, invalid e-mail, authorised party). A01a-A08 and A13-A20 come from S/4 (G12). Use Autoflow or case SLA for case escalation alerts."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Alert Groups (S079)",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Choose Create Group",
+   "col": 1,
+   "text": "Choose Create Group; enter Code and Description: HIGH (red), MEDIUM (yellow), INFO (green) – same groups as G12."
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Alert Groups (S079)",
+     "Configuration Value"
+    ]
+   },
+   "row_contains": "Map alert groups to supervisor role",
+   "col": 1,
+   "text": "Three groups HIGH / MEDIUM / INFO for all alerts A01a-A20; map them to the agent and supervisor roles."
+  }
+ ]
+}

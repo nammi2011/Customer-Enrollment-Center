@@ -1,0 +1,724 @@
+{
+ "source": "Solution Design/Service Cloud/CDD Drafts/CDD 06 Utilities Add-On v0.1.docx",
+ "output": "Solution Design/Service Cloud/CDD Drafts/CDD 06 Utilities Add-On v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Version 0.1",
+   "with": "Version 0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "File Name",
+   "col": 1,
+   "text": "CDD 06 Utilities Add-On v0.2"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Version Saved",
+   "col": 1,
+   "text": "30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Change Log(s)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Change Date (v0.2)",
+     "30 December 2026"
+    ],
+    [
+     "Change Details (v0.2)",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-18, IMP-19, IMP-22, IMP-24, IMP-27, IMP-43, IMP-47, IMP-48, IMP-51, IMP-52, IMP-63, IMP-64)"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "Change Log(s)",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 adds the legacy CRM contract-account and add-on values found in the client documents received 23-30 December 2026. Values still open are marked [confirm] and listed under Open points."
+    },
+    {
+     "table": {
+      "header": [
+       "#",
+       "Change",
+       "IMP",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "1",
+        "Default values per CA category (utility, collective, misc 04, owner 02); misc CA terms 21 days",
+        "IMP-27",
+        "Contract Account Finance.pptx s.12, 67; Technical Master Data.pptx s.66-67; User Manual - Create New Service (Individual).docx steps 4-5"
+       ],
+       [
+        "2",
+        "Owner CA category 02 created automatically with defaults (owner allocation)",
+        "IMP-19",
+        "Owner Allocation.pptx s.15-17, 22, 26"
+       ],
+       [
+        "3",
+        "Match rule R10 and Match indicator on field orders; CA never reused",
+        "IMP-18",
+        "Match process.doc; 21 The new Match pop up process.doc"
+       ],
+       [
+        "4",
+        "Bankruptcy conversion: move-out reason 06 and variant NNWI-BKR updated",
+        "IMP-22",
+        "Contract Mangement.pptx s.15-21, 58"
+       ],
+       [
+        "5",
+        "Reason and note mandatory for move reversal / date change",
+        "IMP-24",
+        "Contract Mangement.pptx s.36-53"
+       ],
+       [
+        "6",
+        "New section: instalment-plan and budget billing plan letters",
+        "IMP-43",
+        "Contract Account Finance.pptx s.51-52"
+       ],
+       [
+        "7",
+        "Invoice reversal: as-is CSR role recorded, role options added",
+        "IMP-47",
+        "Billing And Invoicing.pptx s.18-20, 59"
+       ],
+       [
+        "8",
+        "Meter-reading reasons 01 / 02 / 09 / 10",
+        "IMP-48",
+        "Billing And Invoicing.pptx s.27-31, 53"
+       ],
+       [
+        "9",
+        "New section: legacy CRM list fields agents may lose",
+        "IMP-51",
+        "Contract Account Finance.pptx s.50, 56, 59-61, 68-69; Billing And Invoicing.pptx s.50"
+       ],
+       [
+        "10",
+        "Relabel cards: Budget Billing Plan, Advance Payment; BB eligibility",
+        "IMP-52",
+        "Contract Account Finance.pptx s.33, 66; 7 Contract Account Finance Budget Billing Plan.doc"
+       ],
+       [
+        "11",
+        "Disconnection reasons 01 / 03, statuses 20 / 22 / 99, creation path for reason 03",
+        "IMP-63",
+        "Disconnections and Reconnections.pptx s.11-29, 33-37"
+       ],
+       [
+        "12",
+        "Reconnection basis values and reason-03 reconnection",
+        "IMP-64",
+        "Disconnections and Reconnections.pptx s.24-29"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Open points",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "ID",
+       "Open point",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "OP-01",
+        "S/4 codes and default values for utility and collective CA categories [confirm]",
+        "IMP-27"
+       ],
+       [
+        "OP-02",
+        "Misc CA terms 21 days vs case payment due 'fee sheet + 14' - align one of them [confirm]",
+        "IMP-27"
+       ],
+       [
+        "OP-03",
+        "Owner CA 02: new D2 requirement (R06) or FI-CA defaults only [confirm]",
+        "IMP-19"
+       ],
+       [
+        "OP-04",
+        "Match indicator code on Clevest turn-off / turn-on orders [confirm]",
+        "IMP-18"
+       ],
+       [
+        "OP-05",
+        "Bankruptcy conversion: option A (CSR transfer) or B (back office); same-premise transfer with SAP [confirm]",
+        "IMP-22"
+       ],
+       [
+        "OP-06",
+        "Can SCv2 reverse / re-date active or past move documents [confirm with SAP]",
+        "IMP-24"
+       ],
+       [
+        "OP-07",
+        "Correspondence types for instalment-plan and BB plan letters [confirm]",
+        "IMP-43"
+       ],
+       [
+        "OP-08",
+        "Who reverses / rebills invoices: CSR request or 'Billing-lite' CSR role [confirm workshop 3]",
+        "IMP-47"
+       ],
+       [
+        "OP-09",
+        "Keep MR reason 01 for CSRs (SC-E05) or drop with AMI [confirm]",
+        "IMP-48"
+       ],
+       [
+        "OP-10",
+        "Which legacy list fields are still needed [confirm in fit-gap]",
+        "IMP-51"
+       ],
+       [
+        "OP-11",
+        "BB plan for all contracts of the CA and eligibility rules [confirm with BB SOP]",
+        "IMP-52"
+       ],
+       [
+        "OP-12",
+        "Reason codes for vacant and third-party disconnection [confirm]; creation path for reason 03 [confirm]",
+        "IMP-63, IMP-64"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": [
+     "Contract-account creation",
+     "Detailed Values (Utility Client proposal)"
+    ],
+    "nth": 0
+   },
+   "row_contains": "Default CA category",
+   "col": 1,
+   "text": "01 utility (residential; commercial by billing class) [confirm]; collective [confirm]; misc 04; owner 02 - see defaults below"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Contract-account creation",
+     "Detailed Values (Utility Client proposal)"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Misc CA (new service)",
+     "Class 'Miscellaneous Billing Acc - 04'; terms '21 Days - Mthly/Misc Billing'"
+    ],
+    [
+     "Owner CA",
+     "Category 02; created automatically by owner allocation"
+    ],
+    [
+     "Defaults source",
+     "S/4 CA category defaults; BRFplus in D1 if premise-dependent"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Contract-account creation",
+    "Detailed Values (Utility Client proposal)"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "Default values per contract-account category",
+     "level": 3
+    },
+    {
+     "p": "Today a custom program and CA templates fill about 17-20 CA fields per type (CRM-60-627, CRM40-410, CRM-95-308). The same fields must be defaulted in S/4 for SCv2 move-in, new service and owner allocation. Values seen in the legacy misc CA screen are shown; all others are [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "Field",
+       "Utility / Collective",
+       "Misc (04)",
+       "Owner (02)"
+      ],
+      "rows": [
+       [
+        "Account relation",
+        "Default [confirm]",
+        "Account Holder",
+        "Default [confirm]"
+       ],
+       [
+        "Tolerance group",
+        "Default [confirm]",
+        "Standard Tolerance Group",
+        "Default [confirm]"
+       ],
+       [
+        "Clearing category",
+        "Default [confirm]",
+        "Standard Clearing Category",
+        "Default [confirm]"
+       ],
+       [
+        "Invoice outsorting check group",
+        "Default [confirm]",
+        "Not used",
+        "Default [confirm]"
+       ],
+       [
+        "Business area",
+        "Default [confirm]",
+        "Legacy value [confirm]",
+        "Default [confirm]"
+       ],
+       [
+        "Transaction currency",
+        "Not defaulted",
+        "USD [confirm]",
+        "USD [confirm]"
+       ],
+       [
+        "Payment terms",
+        "Not defaulted [confirm]",
+        "21 Days - Mthly/Misc Billing",
+        "Default [confirm]"
+       ],
+       [
+        "Account determination ID",
+        "Default [confirm]",
+        "Other Billings",
+        "Default [confirm]"
+       ],
+       [
+        "BB procedure",
+        "Default [confirm]",
+        "Payment Plan Procedure",
+        "Default [confirm]"
+       ],
+       [
+        "Jurisdiction code / JDC address",
+        "From premise",
+        "From premise",
+        "From premise"
+       ],
+       [
+        "Bill form",
+        "Default [confirm]",
+        "Default [confirm]",
+        "Default [confirm]"
+       ],
+       [
+        "Language",
+        "EN [confirm]",
+        "EN [confirm]",
+        "EN [confirm]"
+       ],
+       [
+        "Account class",
+        "By billing class [confirm]",
+        "Commercial",
+        "Default [confirm]"
+       ],
+       [
+        "Company code group / standard company code",
+        "Default [confirm]",
+        "Default [confirm]",
+        "Default [confirm]"
+       ],
+       [
+        "Region / grouping",
+        "Default [confirm]",
+        "Default [confirm]",
+        "Default [confirm]"
+       ],
+       [
+        "Dunning procedure",
+        "Default [confirm]",
+        "Default [confirm]",
+        "Default [confirm]"
+       ],
+       [
+        "Correspondence variant",
+        "Not in legacy list [confirm]",
+        "Not in legacy list [confirm]",
+        "Default [confirm]"
+       ],
+       [
+        "Number of outsortings",
+        "00 [confirm]",
+        "00",
+        "00 [confirm]"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Misc CA payment terms (21 days) differ from the case rule 'payment due = fee sheet + 14 days'. One of them must change [confirm] (OP-02)."
+    }
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Define Move-In Control Parameters at Document Level",
+    "nth": 0
+   },
+   "row_contains": "Contract account category default",
+   "col": 1,
+   "text": "01 utility CA [confirm]; owner CA 02 for NNWO-OWN – BRFplus per premise / billing class"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Owner Allocation (Property) Settings",
+    "nth": 0
+   },
+   "after_row_contains": "Owner move-in variant",
+   "rows": [
+    [
+     "Owner CA",
+     "Category 02 – created automatically, about 20 fields defaulted (see CA defaults) [confirm D2 or FI-CA]"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Utility Client Move Validation Rules (BRFplus and request exit)",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "R10 Match",
+     "Move-in on move-out date or +1 day with open turn-off order – final read only, no turn-on; set Match on both orders; new CA, never the outgoing customer's CA – Automatic"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Move Field-Order Determination",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Match (R10)",
+     "Cancel or re-flag open turn-off; Match indicator on both orders to Clevest [confirm code]"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Define Move-Out Reasons",
+    "nth": 0
+   },
+   "row_contains": "Step 06",
+   "col": 1,
+   "text": "Bankruptcy – CSR move-out / move-in (option A) or back office (option B) [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "Define Move-In Control Parameters at Document Level",
+    "nth": 0
+   },
+   "row_contains": "NNWI-BKR",
+   "col": 1,
+   "text": "Bankruptcy conversion move-in – same or new premise; new CA, no fee, no deposit [confirm]"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "M11. Change dates, reverse and force-out",
+    "nth": 0
+   },
+   "after_row_contains": "Customer statuses 1",
+   "rows": [
+    [
+     "Utility rules 1",
+     "Reason and note mandatory for every reversal or date change (contact reason MOV)"
+    ],
+    [
+     "Utility rules 2",
+     "Reversal / date change of active or past move documents: SCv2 or ZMOV case to back office [confirm with SAP]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Configuration Details – System Settings: Payment Arrangement Guide",
+    "P6. Payment plan"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "P6a. Instalment-plan and budget billing plan letters",
+     "level": 2
+    },
+    {
+     "p": "Today the instalment-plan letter is printed from CRM (print locally, no print, or print in back end; CRM-60-602) and the budget billing plan letter goes to the spool and batch print (CRM-60-603)."
+    },
+    {
+     "table": {
+      "header": [
+       "Letter",
+       "Trigger",
+       "Output"
+      ],
+      "rows": [
+       [
+        "Instalment plan letter",
+        "Plan created in SCv2",
+        "FI-CA correspondence type [confirm]; print vendor (Datamatx) [confirm], e-mail if paperless"
+       ],
+       [
+        "Budget billing plan letter",
+        "BB plan created or changed",
+        "FI-CA correspondence type [confirm]; batch print as today"
+       ],
+       [
+        "Print locally",
+        "Retired",
+        "No SCv2 option; OCM"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "F7. Invoice reversal and rebill",
+    "nth": 0
+   },
+   "after_row_contains": "Utility use 1",
+   "rows": [
+    [
+     "Utility Client as-is",
+     "CSRs reverse invoice and bill and rebill today (Billing Correction Workbench)"
+    ],
+    [
+     "Role options",
+     "A: CSR requests, Billing reverses; B: 'Billing-lite' CSR role with reason code [confirm workshop 3]"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "R7. Meter reading",
+    "nth": 0
+   },
+   "after_row_contains": "Configuration Step 5",
+   "rows": [
+    [
+     "Utility Client reasons",
+     "01 periodic (scheduled MR order), 02 interim with billing, 09 interim, 10 control reading"
+    ],
+    [
+     "Reason 01",
+     "Not in standard import – needs SC-E05 (result of scheduled MR order) or dropped for AMI [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": [
+    "Configuration Details – System Settings: Contract Account Guide",
+    "CA6. Financials tab"
+   ],
+   "where": "end",
+   "blocks": [
+    {
+     "h": "CA6a. Legacy CRM list fields (gap check)",
+     "level": 2
+    },
+    {
+     "p": "Legacy CRM shows about 40 custom fields in its account lists. The add-on lists show a standard set. Check each field in fit-gap; if needed, use a deep link to S/4 or a read-service enhancement [confirm]."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy list (RICEF)",
+       "Legacy fields",
+       "Add-on / fallback"
+      ],
+      "rows": [
+       [
+        "Open items (CRM-60-614)",
+        "Clearing lock, document type, description, bill from / to, division, payment method, restriction, clearing doc / date, check reason, reconciliation key, origin key, reference",
+        "Open Items list [confirm fields]; FPL9 deep link"
+       ],
+       [
+        "Advance fee overview (CRM-60-615)",
+        "Start date, deposit number, reason for request, return date, reversal reason, status, lock",
+        "Security Deposit list (status) [confirm others]"
+       ],
+       [
+        "Dunning items (CRM-60-616)",
+        "BP number, creditworthiness score, correspondence key, disconnection doc number, reference",
+        "Dunning card / history [confirm]"
+       ],
+       [
+        "Account history (CRM-60-628)",
+        "Down payment, current down payment",
+        "None [confirm]"
+       ],
+       [
+        "Payment list (CRM-60-631)",
+        "Document date, document type, entry date, created by, bank clearing account",
+        "Payments list [confirm fields]"
+       ],
+       [
+        "CA header (CRM-60-611)",
+        "Responsible party, bill / credit memo / SMS / e-mail / paper bill, bankruptcy file date, case no., chapter, status, ref, memo",
+        "Bankruptcy fields, responsible party, memo: extension fields Z_BANKR_* (FS SC-X03 5.1); SMS / e-mail / paper bill: standard invoice delivery fields; bill / credit memo [confirm]"
+       ],
+       [
+        "80% screen (CRM-60-601)",
+        "Collective account, BB difference, BB eligible, total cut-offs, total meter outs, returns, last return, creditworthiness, incoming payment type",
+        "Mapped in FS SC-X03 5.2: alerts A17 / A19, standard CA fields, Collections > Returns; BB difference and creditworthiness [confirm]"
+       ],
+       [
+        "Billing overview (CRM-70-705)",
+        "Bill doc no., contract, installation, device, actual MR date, number of days, MR reason / type, reg. factor, actual / billed consumption, billed date, post date, amount due, due date",
+        "Invoices list and Services card [confirm]"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": [
+     "Adaptation (unhide)",
+     "Detailed Values (Utility Client proposal)"
+    ],
+    "nth": 0
+   },
+   "rows": [
+    [
+     "Payment Plan card / tab",
+     "Relabel 'Budget Billing Plan' per role layout"
+    ],
+    [
+     "Down payment",
+     "Relabel 'Advance Payment'"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "P6. Payment plan",
+    "nth": 0
+   },
+   "after_row_contains": "Option / Field 1",
+   "rows": [
+    [
+     "Utility Client use",
+     "Legacy BB plan = FI-CA payment plan (BBP) at CA level, all contracts at once; card label 'Budget Billing Plan' [confirm with BB SOP]"
+    ],
+    [
+     "Utility Client eligibility",
+     "12 months history, clean dunning, no returns, water not disconnected, active water (and sewer), single-meter monthly residential [confirm]"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "K6. Disconnection documents and reconnection",
+    "nth": 0
+   },
+   "after_row_contains": "Option / Field 4",
+   "rows": [
+    [
+     "Disconnection reasons",
+     "01 non-payment (dunning); 03 customer request; vacant and third-party [confirm codes] – map to process variants"
+    ],
+    [
+     "Document statuses",
+     "20 disconnection started; 22 reconnection started; 99 completed"
+    ],
+    [
+     "Reason 03 creation",
+     "Add-on shows documents only. A (proposed): ZTO / ZDST / ZDSF / ZSTO order creates reason 03 document in S/4; B: EC85 deep link [confirm]"
+    ],
+    [
+     "Reason 03 reconnection",
+     "Turn-on order code (ZMTS / ZTO) [confirm]"
+    ],
+    [
+     "Reconnection basis",
+     "Full payment; partial (supervisor); without payment (supervisor); arrangement; agency pledge [confirm]"
+    ],
+    [
+     "Legacy retired",
+     "CRM-80-804, CRM-80-807, CRM-80-808"
+    ]
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "Decision log",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "MD-15",
+     "Decision: Bankruptcy conversion route | Example / recommendation: Option A CSR move-out / move-in with NNWI-BKR [confirm]"
+    ],
+    [
+     "MD-16",
+     "Decision: Invoice reversal role | Example / recommendation: CSR requests, Billing reverses [confirm]"
+    ],
+    [
+     "MD-17",
+     "Decision: Customer-request disconnection (reason 03) path | Example / recommendation: Field order code creates document in S/4 [confirm]"
+    ]
+   ]
+  }
+ ]
+}

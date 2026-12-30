@@ -1,0 +1,2951 @@
+{
+ "findings": [
+  {
+   "id": "IMP-01",
+   "source": "Business Partner Identification Search.pptx, slides 21, 23, 32 (CRM-20-202)",
+   "evidence": "Search by driving licence, SSN, phone, device number, device location, service order, print document number, contract number, middle initial; CRM-20-202 'Service order, print document number, Sub Division and device location'",
+   "area": "SCv2 BPD-09",
+   "kind": "development",
+   "impact": "BPD-09 1.2 and CDD-03 cover name, phone, e-mail, address, CA and premise search and keep meter-number search optional (AD-D4, question 09.33 still open). The legacy desk searches by about 10 more keys (bill/print document, IS-U contract, service order, device, device location, subdivision).",
+   "change": "BPD-09 1.2 step 10 and 'Search options': make the Utilities object search (isu_c4c_v2_object_search) required; list object types device serial, device location, installation, IS-U contract, print document, S/4 order [test which the ISU finder returns]. CDD-03 Search Admin (S067) step 4: required configuration plus work-center mashup. Mark 09.33 answered (yes). New question 09.58: subdivision search and SSN / driver-licence search still needed? Add CRM-20-202 to the BPD-09 legacy list (Replace - Utilities object search).",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "bpd09.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-02",
+   "source": "Business Partner Identification Search.pptx, slides 24, 31 (CRM-20-201); CRM Overview.pptx, slides 32-34",
+   "evidence": "'Auto confirmation will be suppressed so that rep agent will see all the BP's stayed in the premise'; CRM-20-201 'pull all the history BP data for the Premise'",
+   "area": "SCv2 BPD-09",
+   "kind": "new question",
+   "impact": "Legacy premise search lists all current and former BPs and the agent picks one (no auto-confirm). SCv2 premise search confirms the premise customer; former occupants are shown only inside the BPD-01 3.6 premise workspace.",
+   "change": "BPD-09 1.2 steps 10/20: add rule 'premise search shows current and former BPs; agent confirms one'. Add [to test] item: does the premise search return former occupants? Fallback: premise workspace occupant list (BPD-01 3.6 step 30); no custom search proposed. Add question 09.59 and CRM-20-201 to the legacy list.",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "bpd09.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification",
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-03",
+   "source": "Business Partner Identification Search.pptx, slides 18, 21, 23; Business Partner Search- Create and Update.pptx, slide 17",
+   "evidence": "Identification tab 'Social Security Number'; 'Search by SSN'; 'ID number (social security number and driver's license number)' searchable",
+   "area": "CDD 02",
+   "kind": "contradiction",
+   "impact": "CDD-02 Identification types step 2 says 'No full SSN stored', while BPD-01 masks the SSN to last four with full view for a privileged role (so the full SSN is stored). Agents search by full SSN and driver licence today; last-4-only storage cannot support SSN search or the SSN/EIN duplicate check (BPD-01 3.1 step 70).",
+   "change": "Align CDD-02 with BPD-01: store full SSN (IBS001) masked with logged display, or last four only (dropping SSN search and duplicate match). Add question 01.40 (SSN / driver-licence search still needed?). If yes, make IBS001/IBS002 searchable (Field Query Properties, max 10 searchable fields). Record the decision in BPD-01 Master Data Considerations.",
+   "target_docs": [
+    "CDD 02 Customer Model and Master Data v0.2.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd01.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-04",
+   "source": "Business Partner Search- Create and Update.pptx, slides 31-34",
+   "evidence": "'Following BP relationship will be activated: For Person: Roommates, Spouse, Employer; For Organization: Managing agent, Others'",
+   "area": "CDD 02",
+   "kind": "configuration",
+   "impact": "CDD-02 relationship list (BUR001, NWR001-NWR006, BUR006, BUR004 [confirm]) has no Roommate, Employer or generic Other; the co-applicant relationship in BPD-01 step 100 has no code; secondary BPs appear in identification results today.",
+   "change": "CDD-02 Relationship types and SCv2 Relationships (S136): add NWR007 Roommate, activate BUR004 spouse (remove [confirm]), add BUR010 employer, map Managing agent to NWR002, add NWR008 Other related party; define the co-applicant code. Same list in BPD-01 config decision. Question 01.23 partly answered. SC-C02: map CRM relationship types.",
+   "target_docs": [
+    "CDD 02 Customer Model and Master Data v0.2.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd01.json",
+    "FS SC-C02 Initial Load and Data Cleansing v0.2.docx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-05",
+   "source": "Business Partner Search- Create and Update.pptx, slides 22, 37 (CRM-20-105)",
+   "evidence": "'Backflow Inspection Address and Backflow Test Address has been added as other address type'",
+   "area": "CDD 02",
+   "kind": "configuration",
+   "impact": "CDD-02 address types are XXDEFAULT, NWBILL, NWCORR, NWSEAS only; backflow test / inspection notices cannot go to a separate backflow address.",
+   "change": "CDD-02: add address usages NWBFI Backflow inspection and NWBFT Backflow test (codes [confirm]) replicated to SCv2. BPD-07: notices use NWBFI/NWBFT if present. BPD-08 / D3 letter address determination. Add CRM-20-105 to the BPD-01 legacy list (Replace - S/4 address usages).",
+   "target_docs": [
+    "CDD 02 Customer Model and Master Data v0.2.docx",
+    "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx",
+    "BPD 08 Customer Communications and Self-Service v0.6.docx",
+    "bpd01.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-06",
+   "source": "Business Partner Search- Create and Update.pptx, slides 17, 23, 38-40 (CRM-20-106/107/108)",
+   "evidence": "'Entering either PO BOX or House number, street'; 'Zip code needs to be mandatory only for US'; 'Creating BP with International Address for example country CA'",
+   "area": "CDD 02",
+   "kind": "configuration",
+   "impact": "CDD-02 country checks are US-only and G10 tests cover VA plus a few states. Missing: international (CA) mailing addresses, ZIP required for US only, PO Box or street alternative, tax jurisdiction defaulted and required.",
+   "change": "CDD-02 field attributes / country checks: Street, City, Region, Country required; ZIP US only; PO Box or House no.+Street; allow non-US (at least CA) for mailing; default tax jurisdiction (S/4 determination). G10 v1.3: add T10 Canadian address and PO Box expected result (T07). BPD-01 3.2 rules. Add CRM-20-106/107/108 to legacy list.",
+   "target_docs": [
+    "CDD 02 Customer Model and Master Data v0.2.docx",
+    "Utility_Client_SCv2_G10_FDD_TDD_v1.3.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd01.json"
+   ],
+   "priority": "medium",
+   "dev_id": "G10",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-07",
+   "source": "Business Partner Search- Create and Update.pptx, slides 17, 36 (CRM-20-103); Identification Search slide 34 (CRM-20-205)",
+   "evidence": "Person: Middle Initial, Driver's License, Employer, Contact, Password; Organization: POC, Federal ID; 'Middle name of customer needs to be included in BP search'",
+   "area": "SCv2 BPD-01",
+   "kind": "configuration",
+   "impact": "SCv2 layouts in CDD-02 lack middle name, employer, organisation point of contact and account password; the password is only a BPD-09 SOP 12 proposal and is not in CDD-05 or SC-X03.",
+   "change": "CDD-02: show and search Middle Name (DRF 986_3). Employer = BUR010, POC = BUR001 contact person. SC-X03 / CDD-05: extension field 'Account password / passphrase' (masked, verification roles; S/4 replication [confirm]). BPD-01 3.1 step 60 field list. Add CRM-20-103 and CRM-20-205 to legacy list.",
+   "target_docs": [
+    "CDD 02 Customer Model and Master Data v0.2.docx",
+    "CDD 05 Extensibility v0.1.docx",
+    "FS SC-X03 NNWW Extension Fields and Mappings v0.1.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "SC-X03",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-08",
+   "source": "Business Partner Search- Create and Update.pptx, slides 15, 35 (CRM-20-102)",
+   "evidence": "'The Premise address will be populated automatically in the new creation of BP'",
+   "area": "SCv2 BPD-01",
+   "kind": "process",
+   "impact": "BPD-01 3.1 step 60 and BPD-02 move-in step 20 have the agent type and validate the mailing address with no premise default.",
+   "change": "BPD-01 3.1 step 60 / BPD-02 step 20: mailing address defaults to the premise address when the BP is created from a premise or the move-in wizard [test add-on wizard]; otherwise manual copy, no rebuild. Add CRM-20-102 to legacy list.",
+   "target_docs": [
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "bpd01.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-09",
+   "source": "Technical Master Data.pptx, slides 19-21, 28, 32-33, 39, 49 (CRM-40-400); Business Processes Management Master List.xlsx 'Display Premise Note & Edit Premise'",
+   "evidence": "Premise edit 'Premise type | Yes', 'Floor /Room number | Yes'; connection object edit; 'change installation that includes rate category, Billing class, facts and MRU'; Edit Tap, Edit Device Location",
+   "area": "SCv2 BPD-01",
+   "kind": "contradiction",
+   "impact": "CSRs edit premise, connection object, installation, tap and device location today. The design makes TMD read-only for the contact center (BPD-01 3.6 step 80, BPD-10 'no create or change in S/4 from the Contact Center', SC-X02 'Read / navigate only') - a loss of rights not agreed.",
+   "change": "BPD-01 3.6 new decision / question 01.41: (a) read-only with a TMD-correction case to the TMD team, or (b) senior CSR change rights through role-restricted S/4 mashups (ES61, ES56, ES31, IE02, ES66) - then add these to the SC-X02 catalogue for Z_CSR_SENIOR and update BPD-10 roles text. Add CRM-40-400 and 'Display Premise Note & Edit Premise' to BPD-01 3.6 / legacy list. OCM item.",
+   "target_docs": [
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "CDD 02 Customer Model and Master Data v0.2.docx"
+   ],
+   "priority": "high",
+   "dev_id": "SC-X02",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-10",
+   "source": "Technical Master Data.pptx, slides 62, 64, 65 (CRM-40-401, CRM-40-422); CRM Overview.pptx slides 32-34",
+   "evidence": "80% screen: 'Regional Structure group, Address, MRU, Meter number, Meter location'; 'bring regional structure group field and Lot Number to connection object display'; Premise Overview shows notifications and previous occupants",
+   "area": "SCv2 BPD-09",
+   "kind": "question answered",
+   "impact": "Question 09.55 is partly answered: RSG, lot number and MRU were built on purpose and are used. The Customer Hub, SC-X03 and CDD-02 do not show them; PM/WQ notifications per premise have no SCv2 view.",
+   "change": "BPD-09 1.2 step 30: add RSG, lot number and MRU to the premise quick view; SC-X03 premise extension fields RegStructGroup, LotNumber, MRU (S/4 to SCv2 read-only) or premise mashup. Move 09.55 to 'answered - needed; confirm placement' and extend it to notifications per premise. Add CRM-40-401 / CRM-40-422 to legacy list.",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "FS SC-X03 NNWW Extension Fields and Mappings v0.1.docx",
+    "bpd09.json"
+   ],
+   "priority": "medium",
+   "dev_id": "SC-X03",
+   "reader_groups": [
+    "bp-identification",
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-11",
+   "source": "Technical Master Data.pptx, slide 70 (CRM-40-411)",
+   "evidence": "'changes done by WICM system or manual change on rate categories of installation needs to be replicate back to CRM'",
+   "area": "SCv2 BPD-01",
+   "kind": "legacy object",
+   "impact": "SCv2 reads installation data at runtime from S/4, so the CRM-side rate-category sync is no longer needed.",
+   "change": "Add CRM-40-411 to the BPD-01 FRICE-W legacy list: 'Retire - SCv2 reads installation data at runtime from S/4'.",
+   "target_docs": [
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd01.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-12",
+   "source": "Business Partner Identification Search.pptx, slides 33, 35 (CRM-20-204, CRM-20-207)",
+   "evidence": "CRM-20-204 'button in BP search to pull the active BP only'",
+   "area": "SCv2 BPD-09",
+   "kind": "configuration",
+   "impact": "BPD-09 shows account status but has no 'active customers only' filter. CRM-20-207 (move-in/out dates) is already covered by the premise occupant list.",
+   "change": "CDD-03 Global Search filter / Agent Desktop: saved filter 'Active customers only' [test filterable status]. Add CRM-20-204 and CRM-20-207 to the BPD-09 legacy list.",
+   "target_docs": [
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "bpd09.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-13",
+   "source": "NNWW - Security Questions.pptx, slides 1-6; Master List sheet 'Security & Roles'",
+   "evidence": "Deck covers 'Developer Keys' (SE06, SCC4, S_DEVELOP) and FUE licensing, not customer verification",
+   "area": "SCv2 BPD-09",
+   "kind": "new question",
+   "impact": "The client file named 'Security Questions' has no customer verification questions; 01.22, 09.6 and 09.47 and the BPD-09 verification proposal stay open.",
+   "change": "Keep 01.22, 09.6, 09.47 open. Facilitator note in BPD-01 / BPD-09: ask Customer Service for the verification question list and account-password rules (SOP 12).",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd09.json",
+    "bpd01.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-14",
+   "source": "NNWW - Security Questions.pptx, slides 3-6",
+   "evidence": "'1 FUE = 5 SAP S/4HANA for core/functional use'; 'Locked users are included if they still have active roles'; 'Only Dialog user type is in scope'",
+   "area": "Cross",
+   "kind": "new question",
+   "impact": "CSRs and back-office users get S/4 dialog access through SSO mashups (ES32, CAA1, SC-X02 deep links, TMD Dashboard, possible edit mashups); each counts toward FUE licences, so S/4 authorisations for SCv2 users drive licence cost.",
+   "change": "CDD-01: rule that SCv2 agents get S/4 dialog users only where a mashup needs one, display-only roles where possible, leavers end-dated not just locked; FUE sizing table per role. New question CC.1 (FUE sized for CSR mashup users?). Governance note: S_DEVELOP restrictions for S/4 developments.",
+   "target_docs": [
+    "CDD 01 Tenant Foundation, Organisation and Security v0.1.docx",
+    "FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-15",
+   "source": "Business Partner Identification Search.pptx, slides 15-16",
+   "evidence": "IC Web 'Scratch Pad', 'Broadcast Messages' - 'broadcast messages from a supervisor to staff'",
+   "area": "SCv2 BPD-09",
+   "kind": "new question",
+   "impact": "BPD-09 / CDD-03 do not cover supervisor broadcast messages (for example during a main break).",
+   "change": "Add question 09.60: broadcast messages still needed (SCv2 announcements, Zoom supervisor messages or pinned knowledge article [confirm])? Scratch pad replaced by interaction notes.",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-16",
+   "source": "Business Partner Search- Create and Update.pptx, slides 7, 20, 27",
+   "evidence": "'Login to ECC and search for the BP and check the updated data replicated'",
+   "area": "SCv2 BPD-01",
+   "kind": "training / OCM",
+   "impact": "CSRs check BP replication in ECC today; with DRF 986_3 errors go to the integration monitor.",
+   "change": "BPD-01 3.1 and training plan: CSRs no longer check replication; integration admin clears errors the same business day (EP-01 NFR).",
+   "target_docs": [
+    "BPD 01 Customer and Account Master Data v0.9.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-17",
+   "source": "Match process.doc p.1; 21 The new Match pop up process.doc; Master List sheet Customer Service ('Match Process', 'New Match Pop Up Process')",
+   "evidence": "'A Match is a move out for today or the future and the new customer is requesting a move in date around the same time frame. For a match the Move In date is the next day.'",
+   "area": "SCv2 BPD-02",
+   "kind": "contradiction",
+   "impact": "SC-E02 rule V2 / ZCS_MVAL 002 ('Premise has an open move-out - complete it first') blocks the Match move-in that NNWW allows today (move-in = pending move-out + 1 day). The Match processes have no SOP mapping in BPD-01/BPD-02.",
+   "change": "FS SC-E02 4.4: V2 errors only when the move-in overlaps the open move-out; move-out + 1 day (weekends included) is allowed and flagged as Match. Update ZCS_MVAL 002, TC-E02-03, add a positive Match test. BPD-02 4.1 step 30 'pending move-out = Match'; map 'Match Process' / 'New Match Pop Up Process' in the SOP table (not the BP duplicate check).",
+   "target_docs": [
+    "FS SC-E02 Move Validations and Final-Account Rules v0.1.docx",
+    "TDD SC-E02 Move Validations and Final-Account Rules v1.0.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "Utility_Client_SCv2_D1_FDD_TDD_v1.0.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx"
+   ],
+   "priority": "high",
+   "dev_id": "D1",
+   "reader_groups": [
+    "contract-owner",
+    "bp-identification",
+    "interactions-letters-alerts"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-18",
+   "source": "Match process.doc p.1; 21 The new Match pop up process.doc",
+   "evidence": "'MATCH NEEDS TO BE PUT ON BOTH WORK ORDERS'; 'the move in is processed under an existing contract account number and the move in will have to be reversed'",
+   "area": "SCv2 BPD-02",
+   "kind": "development",
+   "impact": "SC-E01 move-out rule 3 covers same-date follow-up tenants only; no rule handles a move-in entered after the prior tenant's turn-off order exists; no Match marker to Clevest; CA proposal could reuse the outgoing customer's CA.",
+   "change": "SC-E01 4.4 / D1 Z_CS_MOVE_SO_DET: rule 3 = move-in on move-out date or +1 day -> final read only; new move-in rule: open turn-off order on the premise -> cancel / re-flag, no turn-on, set MATCH indicator; Match indicator / activity code on the Clevest order (CDD 06 block, CDD 08); D1 / SC-E02 check that the CA proposal never reuses the forced-out customer's CA.",
+   "target_docs": [
+    "FS SC-E01 Move Service-Order Determination v0.2.docx",
+    "TDD SC-E01 Move Service-Order Determination v1.0.docx",
+    "Utility_Client_SCv2_D1_FDD_TDD_v1.0.docx",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "CDD 08 Integration v0.4.docx"
+   ],
+   "priority": "high",
+   "dev_id": "D1",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-19",
+   "source": "Owner Allocation.pptx, slides 15-17, 22, 26 (CRM-95-308)",
+   "evidence": "'Develop a program to auto-populate the fields for the creation Contract Account with category (02)'; 'creation of the Contract Account will continue to be created automatically'",
+   "area": "SCv2 BPD-02",
+   "kind": "development",
+   "impact": "BPD-02 4.6 step 20 has the back office create the owner CA by hand; D2 (R01-R05) has no owner-CA requirement. Today the owner CA is created automatically with category 02 and about 20 defaulted fields.",
+   "change": "Either add D2-R06 'owner CA auto-create, category 02, defaults table' (re-estimate D2) or configure FI-CA defaults per CA category 02. CDD 06: code 02 = Owner plus an 'Owner CA defaults' table. BPD-02 4.6 step 20 'system creates owner CA'. See also the CA-defaults finding.",
+   "target_docs": [
+    "Utility_Client_SCv2_D2_FDD_TDD_v1.1.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "bpd02.json"
+   ],
+   "priority": "high",
+   "dev_id": "D2",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-20",
+   "source": "Owner Allocation.pptx, slides 12, 14, 18-20 (CRM-95-301)",
+   "evidence": "'All the functionality for the owner allocation process will be triggered from the CRM'; 'CSR will have to enter the Premise number'; 'the Business partner will be auto populated'; Create / Display / Edit / Cancel Property links",
+   "area": "SCv2 BPD-02",
+   "kind": "question answered",
+   "impact": "Answers 02.15 (CSRs create, display, edit and cancel owner allocations in the call) and 02.33 (offered today). The design makes this back office (4.6 steps 20, 30, 90) and SC-X02 M01 passes only the premise ID from one button.",
+   "change": "Record answers 02.15 / 02.33. Workshop 5 decision: Z_CSR gets the S/4 owner-allocation app (create / change / display / end validity) or it becomes back office (OCM). Update actors in 4.6, config 'Access' row, CDD-01 roles. SC-X02 M01: pass BP ID and premise ID, add modes for create / display / change / cancel, extend TC-X02-01.",
+   "target_docs": [
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "bpd02.json",
+    "FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx",
+    "CDD 01 Tenant Foundation, Organisation and Security v0.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "SC-X02",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-21",
+   "source": "Owner Allocation.pptx, slides 22, 24-27 (CRM-95-301/302/308/309)",
+   "evidence": "'The existing customized Owner Allocation workflow have to be updated'; 'a default product get assigned to the Contract'",
+   "area": "SCv2 BPD-02",
+   "kind": "legacy object",
+   "impact": "Legacy #78 (Owner Move-In workflow) is 'Replace - S/4 standard' but the workflow template is customised and creates the CA. CRM-95-302/308/309 and default-product assignment are not in the BPD-02 legacy list or inventory v2.5.",
+   "change": "bpd02 #78 and inventory row 39: 'Assess and remediate custom owner-allocation workflow (D2) or prove standard covers it'. Add CRM-95-302 (Replace - G12 / SC-X03), CRM-95-308 (Remediate - D2 or config), CRM-95-309 (Replace - D4 or manual), default CRM product (Retire); map CRM-95-301 to #368.",
+   "target_docs": [
+    "bpd02.json",
+    "Utility_Client_SCv2_D2_FDD_TDD_v1.1.docx",
+    "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.5.xlsx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "D2",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-22",
+   "source": "Contract Mangement.pptx, slides 15-21, 58 (Module 2 Convert to Bankruptcy)",
+   "evidence": "'Click on the Convert to Bankruptcy Tab'; 'Enter the Move Out date... Enter the Move In Date. Search for the New Premise or the existing'",
+   "area": "SCv2 BPD-02",
+   "kind": "contradiction",
+   "impact": "Bankruptcy conversion is a guided front-office CSR function today; BPD-02 4.7 step 50 and D2 make it back office with no SCv2 tab (partly answers 02.34).",
+   "change": "Workshop 5 decision: Option A CSR uses SCv2 move-out / move-in (transfer) wizard with reason Bankruptcy, variant NNWI-BKR, new CA, no fee or deposit [confirm same-premise transfer with SAP]; Option B back office via ZMOV case plus OCM. Update 4.7 step 50, CS-05 summary, 02.34, inventory row 44.",
+   "target_docs": [
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "bpd02.json",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "Utility_Client_SCv2_D2_FDD_TDD_v1.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "D2",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-23",
+   "source": "Contract Mangement.pptx, slides 18-21",
+   "evidence": "'This will Move out the Customer form the Confirmed Premise' then move-in to 'the New Premise or the Existing Premise'",
+   "area": "SCv2 BPD-02",
+   "kind": "development",
+   "impact": "SC-E01 takes move reason as input but has no bankruptcy rule; a pre-petition move-out at the same premise could hit vacancy rules (TURN_OFF).",
+   "change": "SC-E01 4.4 / D1: 'move-out, reason bankruptcy -> NONE' and 'move-in, reason bankruptcy -> NONE (AMI read)' before vacancy rules; D1 / SC-E02: bankruptcy move-in must create a new CA. Add tests.",
+   "target_docs": [
+    "FS SC-E01 Move Service-Order Determination v0.2.docx",
+    "FS SC-E02 Move Validations and Final-Account Rules v0.1.docx",
+    "Utility_Client_SCv2_D1_FDD_TDD_v1.0.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "D1",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-24",
+   "source": "Contract Mangement.pptx, slides 36-53 (Modules 5-8)",
+   "evidence": "'Cancel Contract' / 'Cancel Contract End' / 'Change Contract Start Date' ... 'Enter the Interaction Record Notes'",
+   "area": "SCv2 BPD-02",
+   "kind": "process",
+   "impact": "Every reversal and date change requires a note today and works on active contracts. The SCv2 Moving In & Out card shows only future move documents (CDD 06); BPD-02 4.4 has no mandatory-note step.",
+   "change": "BPD-02 4.4: step 'record reason and note, contact reason MOV'; mandatory reason in CDD 03. Confirm with SAP whether reversal / date change works for active or past move documents; if not, OCM note and ZMOV route. Add to 02.10.",
+   "target_docs": [
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "bpd02.json"
+   ],
+   "priority": "medium",
+   "dev_id": "D1",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-25",
+   "source": "Master List IS-U (Billing): 'Customer Billing Bankruptcy New Case / Conversion / Dismissed Discharged Closed / Payment'",
+   "evidence": "'Customer Billing Bankruptcy Dismissed Discharged Closed.pdf'",
+   "area": "SCv2 BPD-05",
+   "kind": "process",
+   "impact": "BPD-02 4.7 and BPD-05 cover only petition intake, pre/post-petition moves, A03 and D4 EV-04. Chapter conversion, trustee payment and dismissal / discharge / closure (lock removal, A03 end, CA handling, write-off) are not described.",
+   "change": "BPD-05: bankruptcy lifecycle exception rows (conversion, trustee payment, dismissed, discharged, closed) with S/4 steps and SCv2 visibility; link to 7.7 step 50 write-off. BPD-02 question 02.44 (move back to single CA? D4 EV-04 'ended' event?). Read the four client PDFs.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "bpd05.json",
+    "bpd02.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "contract-owner",
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-26",
+   "source": "Owner Allocation.pptx, slides 12, 22",
+   "evidence": "'when the tenant moves out from the property it will be automatically assigned to the previous owner this is completely automated process'",
+   "area": "SCv2 BPD-02",
+   "kind": "question answered",
+   "impact": "Partly answers 02.11 (automatic owner move-in in use via ECC workflow) and confirms 02.19; volumes still open.",
+   "change": "bpd02 answered_since_v21: add 02.11 (automatic part), 02.15, 02.33 with source; reword 02.11 to ask only for volumes and agreement counts.",
+   "target_docs": [
+    "bpd02.json",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-27",
+   "source": "Contract Account Finance.pptx, slides 12, 67 (CRM-60-627); Technical Master Data.pptx, slides 66-67 (CRM40-410); User Manual - Create New Service (Individual).docx, steps 4-5",
+   "evidence": "CRM-60-627 'populate the fields of Business Agreement ... during move in' (~17 fields per BA type Utility / Collective / Miscellaneous); CRM40-410 'develop CA template for Miscellaneous account'; 'Business Agreement Class: Miscellaneous Billing Acc - 04', 'Terms of Payment: 21 Days'",
+   "area": "CDD 06",
+   "kind": "configuration",
+   "impact": "A custom program and CA templates fill about 17 CA fields per category today. D1 sets only dunning procedure and final-account payment method; BPD-01 CA categories (residential / commercial / municipal / landlord / misc) do not match legacy Utility / Collective / Misc (04) / Owner (02). MSH-NSV-01 gives the misc CA only as 'Miscellaneous'; its 21-day terms conflict with the case 'Payment due = fee sheet + 14' (DET-NSV-01).",
+   "change": "CDD 06: default-value table per CA category (tolerance group, clearing cat., invoice outsorting group, business area, account determination ID, BB procedure, jurisdiction, bill form, language, account class, company code group, grouping, dunning procedure, region, payment terms) from S/4 CA category customising, BRFplus in D1 where premise-dependent. Misc CA: category 04, terms 21 days, account determination 'Other Billings', class Commercial; align the case payment due or change terms to 14 days (BPD-10, E2E MSH-NSV-01, CDD-02, Data Model). BPD-01: reconcile CA categories. Add CRM-60-627 (bpd02) and CRM40-410 (bpd10) to legacy lists.",
+   "target_docs": [
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "Utility_Client_SCv2_D1_FDD_TDD_v1.0.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "CDD 02 Customer Model and Master Data v0.2.docx",
+    "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.1.xlsx",
+    "bpd02.json",
+    "bpd10.json"
+   ],
+   "priority": "medium",
+   "dev_id": "D1",
+   "reader_groups": [
+    "billing-finance",
+    "bp-identification",
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-28",
+   "source": "Alerts and Special.pptx, slides 12, 21, 22 (CRM-95-110/111); Contract Account Finance.pptx, slide 50 (CRM-60-601); Owner Allocation.pptx, slides 21, 25 (CRM-95-302); CRM Overview.pptx slide 60",
+   "evidence": "23 alerts today incl. 'Write Off', 'Budget Billing', 'Dunning Lock', 'Pending NPCO/NPMO Activity - PQ, YC, JCC'; 80% screen 'BB Eligible NO | Total Meter Outs | Last Return'; owner allocation status on 80% screen",
+   "area": "G12",
+   "kind": "development",
+   "impact": "G12 v1.1 returns only A01-A08 (verified). No alert for write-off (only when the written-off CA is confirmed), BB plan active, dunning lock with reason, NPMO, meter-out count, owner allocation; A02 does not distinguish NNWW vs third-party jurisdiction. BPD-09 1.2 / 1.6 already promise some of these. BPD-05 7.7 has no write-off alert step.",
+   "change": "G12 FDD/TDD v1.2 and SC-E03: add BR-09 Write-off, BR-10 BB plan active, BR-11 Dunning lock (reason), BR-12 Pending NPMO, meter-out count (12 months), owner allocation active (or SC-X03 field); BR-02 returns NPCO/NPMO and jurisdiction; re-estimate 5-8 PD. Answer 09.22 with this list. BPD-09 1.2: map 'Last Return' to Collections > Returns. BPD-05 7.7: agent sees written-off alert and explains reinstatement. Add CRM-95-110/111, CRM-60-601, CRM-95-302 to legacy lists.",
+   "target_docs": [
+    "Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx",
+    "FS SC-E03 Business Alerts with Priority v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "FS SC-X03 NNWW Extension Fields and Mappings v0.1.docx",
+    "bpd09.json",
+    "bpd05.json"
+   ],
+   "priority": "high",
+   "dev_id": "G12",
+   "reader_groups": [
+    "interactions-letters-alerts",
+    "billing-finance",
+    "contract-owner"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-29",
+   "source": "Contract Account Finance.pptx, slides 65 (CRM-60-625), 72 (CRM-60-635)",
+   "evidence": "'Budget Billing Eligibility check. Include the existing logic built in ECC'; 'it will give a message that the Customer is eligible ... or not'",
+   "area": "SCv2 BPD-04",
+   "kind": "contradiction",
+   "impact": "Eligibility is automatic today. BPD-04 6.4 step 20 has the agent check it by hand, while BPD-09 1.6 says G12 returns BB eligibility - but G12 has no such rule.",
+   "change": "G12: alert 'Budget billing: not eligible - <reason>' using the ECC logic (BPD-04 04.3) plus test; optional warning in ISU_C4C_V2_PAYMENT_PLAN simulate. BPD-04 6.4 step 20 'system checks'. Add CRM-60-625/635 to BPD-04 legacy list.",
+   "target_docs": [
+    "Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "FS SC-E03 Business Alerts with Priority v0.1.docx",
+    "bpd04.json"
+   ],
+   "priority": "high",
+   "dev_id": "G12",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-30",
+   "source": "Alerts and Special.pptx, slides 12, 21",
+   "evidence": "Supply Guaranty - Life Support / Hospital / Nursing home / Dialysis Center / Fire Halls / Police / Ambulance Service / Water Treatment Plants / Medical Condition / In-Home Dialysis",
+   "area": "G12",
+   "kind": "configuration",
+   "impact": "Critical need is an IS-U supply-guarantee value with 10 reasons, 7 of them critical facilities. G12 BR-01 reads a generic indicator; SC-E03 forbids medical detail but today's texts name the condition.",
+   "change": "CDD 03: supply-guarantee reasons as A01 source; split A01 into 'Critical facility' and 'Critical-need customer' (medical wording hidden). G12 BR-01 reads the S/4 supply-guarantee field and reason [confirm]. BPD-09 W4 question on wording.",
+   "target_docs": [
+    "Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx",
+    "FS SC-E03 Business Alerts with Priority v0.1.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx"
+   ],
+   "priority": "high",
+   "dev_id": "G12",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-31",
+   "source": "Alerts and Special.pptx, slide 12 vs current design",
+   "evidence": "G12 A01-A08; SC-E03 A1-A7; CDD 03 P1-P3; BPD-09 Q 09.22 A01-A12",
+   "area": "Cross",
+   "kind": "contradiction",
+   "impact": "Three alert catalogues number and scope alerts differently; build and test would follow different lists.",
+   "change": "Agree one catalogue (A01-A08 plus new legacy alerts; A09-A12 internal) and align SC-E03, CDD 03 table, BPD-09 09.22 and BPD-02 / BPD-05 config decisions; retire SC-E03 numbering.",
+   "target_docs": [
+    "FS SC-E03 Business Alerts with Priority v0.1.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx",
+    "bpd09.json",
+    "bpd02.json",
+    "bpd05.json"
+   ],
+   "priority": "high",
+   "dev_id": "G12",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-32",
+   "source": "Alerts and Special.pptx, slides 16, 20 (CRM-95-101)",
+   "evidence": "Special icons in BOL tree: Bankruptcy, Disconnection, Reconnection, Future Move In, Future Move Out, Supply Guarantee, Installation (Manual / Dunning Cut off Pending) ...",
+   "area": "SCv2 BPD-09",
+   "kind": "legacy object",
+   "impact": "The 13 status icons are a custom development in no legacy list; future move-in / move-out and cut-off-pending states have no SCv2 view.",
+   "change": "Add CRM-95-101 to BPD-09 legacy list ('Replace - Customer Hub status plus G12'); map icons to A03, A01, A02; propose G12 rule 'future-dated move on premise' or contract dates; question 09.x which icons are still needed.",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "bpd09.json",
+    "Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-33",
+   "source": "Interaction Records.pptx, slides 15, 32, 33 (CRM-95-206/207); Contract Account Finance.pptx slides 53-54 (CRM-60-604/605); Billing And Invoicing.pptx slides 48, 49, 52 (CRM-70-703/704/708); Owner Allocation.pptx slides 16, 27 (CRM-95-309)",
+   "evidence": "Interaction record created automatically when the process completes: Move In / Out, reversals, Owner Allocation, Cancel Property, BBP, Installment Plan, Back Out / Rebill, meter read entry, plausible / implausible, Edit CA, Reconnection (19 processes)",
+   "area": "SCv2 BPD-09",
+   "kind": "development",
+   "impact": "Today 19 processes log a contact automatically. D4 covers only EV-01 to EV-04 (no owner-allocation, reversal/rebill, read-correction, move, BBP, reconnection events); S/4 back-office work leaves no timeline entry and contact reporting loses counts.",
+   "change": "BPD-09 1.3 rule: each utilities process logs an interaction / BP contact with the legacy class / action; note mandatory in dialog processes. Configuration first: S/4 automatic customer-contact creation per process replicated to the timeline [confirm add-on wizards trigger it]. Fallback: D4 new events (EV-09 owner allocation, invoice reversed/rebilled, read corrected/released, ...) within the 30 custom timeline event limit. Add CRM-95-206/207, CRM-60-604/605, CRM-70-703/704/708, CRM-95-309 to legacy lists.",
+   "target_docs": [
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "Utility_Client_SCv2_D4_FDD_TDD_v1.1.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "bpd09.json",
+    "bpd03.json",
+    "bpd04.json"
+   ],
+   "priority": "high",
+   "dev_id": "D4",
+   "reader_groups": [
+    "interactions-letters-alerts",
+    "billing-finance",
+    "contract-owner"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-34",
+   "source": "Interaction Records.pptx, slide 24",
+   "evidence": "Contact classes CREQ, CMD, BINQ, PAAR, NOPA with actions MO, MI, BMIA / MOB, OWNC, BPC, MIR / MVFR, MOR, MIC, MOC, OWNR, IPC, BORB, CAC, BBC, RWOP / RWPP, MVFC, MTR, PC, COC",
+   "area": "CDD 03",
+   "kind": "contradiction",
+   "impact": "CDD 03 proposes new classes 0100-0800 (verified), but about 2.5 million historic BP contacts carry legacy codes and unmapped codes go to the replication error queue.",
+   "change": "CDD 03: keep legacy classes / actions in S/4 or map 1:1; fill the class / action -> NNWW_CR value map for all codes; confirm 'CRED' = CREQ. SC-C01 Appendix A same mapping. 09.8 partly answered.",
+   "target_docs": [
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "FS SC-C01 Interaction History Migration v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "bpd09.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-35",
+   "source": "Interaction Records.pptx, slide 24",
+   "evidence": "Enter Meter Readings CREQ / MTR; Edit Premise CMD / PC; Edit Connection Object CMD / COC - 'will not be the part of the Current CRM system'",
+   "area": "CDD 03",
+   "kind": "configuration",
+   "impact": "These contacts are not shown to agents today; replication would flood the timeline or error.",
+   "change": "CDD 03 BP contact replication: exclusion filter for CREQ/MTR, CMD/PC, CMD/COC [confirm].",
+   "target_docs": [
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-36",
+   "source": "Interaction Records.pptx, slides 25, 27, 29, 31 (CRM-95-201/203/205)",
+   "evidence": "'All the ECC contacts are replicated to CRM as interaction records ... BCONT ... around 2.5 Million'",
+   "area": "CDD-A",
+   "kind": "data migration",
+   "impact": "SC-C01 migrates 24 months of CRM interaction records (~230,000), most of which are copies of ECC BP contacts that reach the timeline through BP contact replication - duplicates. No decision on loading the 2.5 M historic BCONT rows.",
+   "change": "SC-C01: select CRM-native records only (exclude BCONT copies), de-duplication rule, restate volume. CDD 03: initial-load decision (runtime read vs one-time load, look-back per 03.46 / 09.8). Add CRM-95-201/203/205 to BPD-09 legacy list (Retire).",
+   "target_docs": [
+    "FS SC-C01 Interaction History Migration v0.1.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "bpd09.json"
+   ],
+   "priority": "high",
+   "dev_id": "SC-C01",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-37",
+   "source": "Interaction Records.pptx, slide 30 (CRM-95-204)",
+   "evidence": "'replicate selective interaction record into ECC as contact ... NNWW using contacts in cash desk'",
+   "area": "CDD 03",
+   "kind": "contradiction",
+   "impact": "CDD 03 says 'SCv2 interactions are not written back as BP contacts (not needed)' (verified), but the cash desk relies on written-back contacts.",
+   "change": "BPD-09 W2 question: which interactions must S/4 users see as BP contacts? If any, new write-back development (SCv2 interaction event to S/4 BCONT via Integration Suite) or rely on process-created contacts. Add CRM-95-204 to legacy list.",
+   "target_docs": [
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "bpd09.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-38",
+   "source": "Interaction Records.pptx, slides 16-23 (CRM-95-202); CRM Overview.pptx, slide 24",
+   "evidence": "Filter interaction records by Business Agreement and Premise; Scratch Pad; Activity Clipboard; Notes History tab",
+   "area": "CDD 03",
+   "kind": "configuration",
+   "impact": "Timeline filters by contract account and premise are not defined in CDD 03.",
+   "change": "CDD 03 Timeline: filters by CA and premise, search on subject / date [confirm premise filter]. BPD-09 training mapping for scratch pad, clipboard, notes history. CRM-95-202 Retire.",
+   "target_docs": [
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "bpd09.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-39",
+   "source": "Customer Letters- Interfaces- Emma Cases.pptx, slide 24",
+   "evidence": "Clarification case categories in ECC: EB01-EB31 IS-U Billing, EI01 / EI04 / EI05 IS-U Invoicing, ZCCP Customer Complaint",
+   "area": "CDD 04",
+   "kind": "configuration",
+   "impact": "CDD 04 lists five generic BPEM categories; D4 EV-05 / EV-06 and 04.7 cannot be mapped without real codes; legacy list has duplicates (EB04 = EB07, EB19 = EB21).",
+   "change": "CDD 04: replace with the 35 real categories with columns contact needed (D4 trigger), SCv2 case link (ZBIL / ZHBL / ZMTR / ZBPM), owner team. D4: BPEM category -> ZBPM mapping table (closes IN-01). S/4 team to consolidate duplicates. 04.7 partly answered.",
+   "target_docs": [
+    "CDD 04 Case Management v0.1.docx",
+    "Utility_Client_SCv2_D4_FDD_TDD_v1.1.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "bpd04.json",
+    "bpd03.json"
+   ],
+   "priority": "high",
+   "dev_id": "D4",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-40",
+   "source": "Customer Letters- Interfaces- Emma Cases.pptx, slide 24",
+   "evidence": "ZCCP | IS-U Customer Service | Customer Complaint",
+   "area": "SCv2 BPD-03",
+   "kind": "data migration",
+   "impact": "Some complaints are BPEM cases (ZCCP) today; target uses ZCMP only. Open ZCCP cases and history are in no migration or retirement plan.",
+   "change": "BPD-03 legacy list: ZCCP Retire for new complaints, deactivate at cut-over. SC-C02 / SC-C01: open ZCCP cases closed and recreated as ZCMP or worked off; closed ones read-only on Exceptions tab. BPD-03 W3 question on volumes.",
+   "target_docs": [
+    "BPD 03 Case Management and Complaints v0.8.docx",
+    "bpd03.json",
+    "FS SC-C02 Initial Load and Data Cleansing v0.2.docx",
+    "CDD 04 Case Management v0.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-41",
+   "source": "Customer Letters- Interfaces- Emma Cases.pptx, slide 24 vs BPD-06 / BPD-02 design",
+   "evidence": "Only billing (EB), invoicing (EI) and ZCCP categories exist today",
+   "area": "Cross",
+   "kind": "new question",
+   "impact": "The design relies on BPEM categories that do not exist (AMI no-response, AMI leak, move-request failure, letter failure, disconnection exception).",
+   "change": "D4 / CDD 04 open point: S/4 / AMI programme creates and names these BPEM categories before the D4 build; questions in BPD-06 W2 and BPD-02 W4.",
+   "target_docs": [
+    "Utility_Client_SCv2_D4_FDD_TDD_v1.1.docx",
+    "CDD 04 Case Management v0.1.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "D4",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-42",
+   "source": "Customer Letters- Interfaces- Emma Cases.pptx, slides 14, 26 (CRM-95-405)",
+   "evidence": "CSR letters: Adjustment - Manually Triggered; Adjustment - No Basis; Cross Meter; Customer Account Statement; Customer Reference Letter; High Bill Complaint Follow-up; Thank you; Unauthorized Use; Water Shut-Off",
+   "area": "SCv2 BPD-08",
+   "kind": "development",
+   "impact": "D3 names seven letters; five of the nine letters agents print today are missing (Adjustment Manually Triggered #304, Account Statement (no legacy row), Reference Letter #306, Thank you #318, Water Shut-Off #319). Catalogue L01-L13 still open (IN-11).",
+   "change": "D3: set the letter catalogue to the 9 CSR letters plus Deceased, Flow Test, Payment on Closed Account (+ #307/#308 Customer Follow Up [confirm]); Account Statement via S/4 FI-CA standard correspondence [confirm]. D7 CSR picklist = 9 dashboard letters. BPD-08 legacy list; 08.1 / 08.14 partly answered; re-check 20-30 PD.",
+   "target_docs": [
+    "Utility_Client_SCv2_D3_FDD_TDD_v1.1.docx",
+    "Utility_Client_SCv2_D7_FDD_TDD_v1.1.docx",
+    "BPD 08 Customer Communications and Self-Service v0.6.docx",
+    "bpd08.json",
+    "bpd03.json",
+    "bpd04.json"
+   ],
+   "priority": "high",
+   "dev_id": "D3",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-43",
+   "source": "Contract Account Finance.pptx, slides 51 (CRM-60-602), 52 (CRM-60-603)",
+   "evidence": "'three options to print locally, no printing and To print the letter in backend'; 'Budget Billing plan letter will be printed though batch dispatcher'",
+   "area": "SCv2 BPD-05",
+   "kind": "configuration",
+   "impact": "Instalment-plan and BB-plan letters exist today; D3 has neither, BPD-04 6.4 has no BB letter, and 'print locally' has no SCv2 equivalent.",
+   "change": "CDD 06: FI-CA correspondence types for instalment plan and payment plan (BBP), created via add-on services, printed to Datamatx (paperless = e-mail). Add to D3 catalogue or confirm SAP standard. BPD-04 6.4 step 'BB plan letter sent'. 'Print locally' retired (OCM). Add CRM-60-602/603 to legacy lists.",
+   "target_docs": [
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "Utility_Client_SCv2_D3_FDD_TDD_v1.1.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "bpd04.json",
+    "bpd05.json"
+   ],
+   "priority": "medium",
+   "dev_id": "D3",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-44",
+   "source": "Customer Letters- Interfaces- Emma Cases.pptx, slide 14 vs bpd03 / bpd08 legacy",
+   "evidence": "bpd03 #315 / #318 'Replace - S/4 standard'; bpd08 #315 / #318 'Replace - S/4 correspondence (D3)'",
+   "area": "Cross",
+   "kind": "contradiction",
+   "impact": "High Bill follow-up and Thank you letters have two dispositions, so D3 scope is unclear.",
+   "change": "Align BPD-03 #315 / #318 with BPD-08 ('Replace - S/4 correspondence (D3)').",
+   "target_docs": [
+    "bpd03.json",
+    "BPD 03 Case Management and Complaints v0.8.docx"
+   ],
+   "priority": "low",
+   "dev_id": "D3",
+   "reader_groups": [
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-45",
+   "source": "Contract Account Finance.pptx, slides 40-42, 57 (CRM-60-612); Billing And Invoicing.pptx, slides 41-45, 54 (CRM-70-712/713); CRM Overview.pptx, slides 48-59 (CRM-95-102..108); Customer Letters... slides 17-19, 27 (CRM-95-704); Service Order.pptx slides 44, 54; Master List 'Meter Location Map'",
+   "evidence": "Finance Link: 'Account Maintenance / Open Item Transfer / Return History', 'R/3 Inbox'; 'Provide transaction launcher EL28 and EABICO'; 'Create Control Meter Reading Order'; 'Map GIS Location ... Program to Display the URL picked from GIS MapIT'; 'Bulk Work Order Completion'",
+   "area": "SCv2 BPD-09",
+   "kind": "development",
+   "impact": "SC-X02 (M01-M08) has no deep links for account maintenance, open-item transfer, return history, EL28 read correction, EABICO, ECC workflow inbox, meter reading monitor, bulk WO completion or the GIS map (only BPD-10 MSH-NSV-06 has GIS). CRM-95-102..108 dashboards are in no legacy list. Several readers proposed M09+ with clashing numbers.",
+   "change": "SC-X02: add one numbered block of role-based deep links / a 'Quick links' card: GIS map (MapIT URL with premise / CO ID, reuse MSH-NSV-06), My Inbox (replaces R/3 Inbox), Transfer open items (FPU1), Account maintenance, Return history, EL28 / Fiori meter read correction, EABICO, EL31 MR monitor, bulk WO completion target [confirm S/4 targets]. BPD-05 7.1 / 7.7: decide per function back office vs CSR deep link. Decide control MR order (reason 10) handling. BPD-06: name S/4 bulk completion target (#396). Add CRM-60-612, CRM-70-712/713, CRM-95-102..108, CRM-95-704 to legacy lists; questions on R/3 Inbox work items and MapIT URL.",
+   "target_docs": [
+    "FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx",
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd05.json",
+    "bpd06.json",
+    "bpd09.json",
+    "bpd04.json"
+   ],
+   "priority": "medium",
+   "dev_id": "SC-X02",
+   "reader_groups": [
+    "billing-finance",
+    "interactions-letters-alerts",
+    "disconnect-orders",
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-46",
+   "source": "Contract Account Finance.pptx, slide 12",
+   "evidence": "'create all three types of Business Agreement i.e. Utility ..., Collective ... and Miscellaneous' by the CSR",
+   "area": "SCv2 BPD-05",
+   "kind": "process",
+   "impact": "CSRs create collective and miscellaneous BAs today; target only via optional CAA1 mashup (M08) with collective linking as back office.",
+   "change": "BPD-01 CA create: confirm CSRs keep stand-alone collective / misc CA creation (M08 becomes required) or move to Billing (OCM); update the key decision.",
+   "target_docs": [
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx",
+    "bpd01.json"
+   ],
+   "priority": "low",
+   "dev_id": "SC-X02",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-47",
+   "source": "Billing And Invoicing.pptx, slides 18-20, 59",
+   "evidence": "'Click on the Billing Correction Workbench ... Check the Box 1 and 2 to reverse the Invoice and the Bill ... Click on Reverse' - done by the IC agent",
+   "area": "SCv2 BPD-04",
+   "kind": "contradiction",
+   "impact": "CSRs back out / rebill today; BPD-04 6.3 and config 'Role restriction' give this to Billing only (C-04-01) - an unagreed role change.",
+   "change": "BPD-04 6.3: record as-is; workshop 3 decision (CSR requests, Billing executes) or 'Billing-lite' CSR role with reason code. Update C-04-01, OCM, 04.12 (answered yes). CDD 06 role assignment for invoice reversal.",
+   "target_docs": [
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "bpd04.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-48",
+   "source": "Billing And Invoicing.pptx, slides 27-31, 53",
+   "evidence": "'Enter the Meter Reading (Reason - 01 Periodic Meter Reading) ... 02 Interim with Billing ... 09 Interim'; 'control meter reading order with reason code 10'",
+   "area": "SCv2 BPD-04",
+   "kind": "development",
+   "impact": "CSRs enter reason 01 periodic reads against scheduled MR orders; BPD-06 5.1 and the add-on accept 02, 09, 10 only; SC-E05 reason list is open.",
+   "change": "SC-E05: extra reason 01 entered as result of an existing scheduled MR order (EL28 logic) plus test - or record in BPD-06 5.1 that CSRs no longer enter periodic reads (AMI) and drop SC-E05. CDD 06 MR reason list 01/02/09/10. Mark 04.10 answered.",
+   "target_docs": [
+    "FS SC-E05 Additional Meter-Reading Reasons v0.1.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "bpd04.json",
+    "bpd06.json"
+   ],
+   "priority": "high",
+   "dev_id": "SC-E05",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-49",
+   "source": "Billing And Invoicing.pptx, slide 51 (CRM-70-707)",
+   "evidence": "'when we enter the Meter reading for Water it should be automatically copied to the Sewer also'",
+   "area": "SCv2 BPD-06",
+   "kind": "new question",
+   "impact": "A custom enhancement copies the water read to the sewer installation; nothing in BPD-06, SC-E05 or CDD 06 covers it, so a read entered in SCv2 would reach water only and sewer could bill on an estimate.",
+   "change": "Question for BPD-06 / BPD-04: in S/4 does sewer have its own register or bill from the water quantity? Preferred: redesign sewer billing; otherwise S/4 BAdI in SC-E05 copies the read. Add CRM-70-707 to the BPD-06 legacy list.",
+   "target_docs": [
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "FS SC-E05 Additional Meter-Reading Reasons v0.1.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "bpd06.json"
+   ],
+   "priority": "high",
+   "dev_id": "SC-E05",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-50",
+   "source": "Billing And Invoicing.pptx, slides 31, 35, 38, 41-44",
+   "evidence": "'If the traffic light is yellow, then the meter reading is implausible, but can be saved'; CSR can 'Enter, Estimate or Release the Meter Reading'",
+   "area": "SCv2 BPD-06",
+   "kind": "training / OCM",
+   "impact": "Target limits override to the Customer Service Lead and moves release to the back office.",
+   "change": "BPD-06 5.1 / 5.6: record as-is and change; confirm 06.30; OCM item 'CSRs no longer release implausible reads'.",
+   "target_docs": [
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "bpd06.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-51",
+   "source": "Contract Account Finance.pptx, slides 59-61, 68, 69 (CRM-60-614/615/616/628/631); Billing And Invoicing.pptx slide 50 (CRM-70-705)",
+   "evidence": "Open items 'Clearing Lock | Document Type | ... | Origin Key'; payments 'Entry Date | Created By | Bank Clearing Account'; dunning 'Credit Worthiness Score ...'; billing overview 'Number of Days | Reg. Factor | ... | MR Type'",
+   "area": "CDD 06",
+   "kind": "new question",
+   "impact": "About 40 custom list fields exist in CRM; add-on lists show a standard set and nothing says which fields are still needed.",
+   "change": "CDD 06: field-gap table (legacy field, add-on field or none, fallback deep link / read-service enhancement). Question in BPD-04 / BPD-05. Add CRM-60-613..631 and CRM-70-705 to legacy lists (Retire - review gaps).",
+   "target_docs": [
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "bpd04.json",
+    "bpd05.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-52",
+   "source": "Contract Account Finance.pptx, slide 66 (CRM-60-626), slide 33",
+   "evidence": "'Change the name of the Payment Plan to Budget Billing Plan and Down Payment to Advance Payment in CRM Web UI'",
+   "area": "CDD 06",
+   "kind": "configuration",
+   "impact": "Users know 'Budget Billing Plan' / 'Advance Payment'; add-on uses 'Payment Plan' / 'Down payment'. Confirms the FI-CA payment plan (BBP) at CA level, answering 04.30.",
+   "change": "CDD 06: label adaptation per role layout. Mark 04.30 answered (BBP, CA level, all contracts [confirm with BB SOP]); drop [confirm] on EA61 card. Add CRM-60-626 to BPD-04 legacy list.",
+   "target_docs": [
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "bpd04.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-53",
+   "source": "Billing And Invoicing.pptx, slides 9-12, 25, 59",
+   "evidence": "'Billing and Meter Reading work center' used by the IC Agent: 'Confirm the Business Partner ... Confirm the Premise ... Click on Billing Overview'",
+   "area": "SCv2 BPD-04",
+   "kind": "question answered",
+   "impact": "Answers 04.9 (partly; users and screens), 04.10, 04.11 (per customer, not a worklist) and 04.12.",
+   "change": "bpd04: move 04.9 (partly), 04.10, 04.11, 04.12 to answered_since_v21; update BPD-04 v0.7 Questions and #206 disposition text.",
+   "target_docs": [
+    "bpd04.json",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-54",
+   "source": "Billing And Invoicing.pptx, slides 46-54; Contract Account Finance.pptx, slides 50-72; Service Order.pptx slides 47-58; Disconnections and Reconnections.pptx slides 7-9; other training decks",
+   "evidence": "RICEFW objects CRM-20-1xx/2xx, CRM-40-4xx, CRM-60-601..635, CRM-70-702..713, CRM-80-802..808, CRM-90-901..923, CRM-95-1xx..7xx ('Web IC development')",
+   "area": "Cross",
+   "kind": "legacy object",
+   "impact": "About 90 CRM Web IC RICEFW IDs from the nine training decks are in no FRICE-W legacy list (the lists use only Attachment A #1-#397), so their retirement is not traced. Requirements in CRM-90-901..923 (SO list shows device / equipment / functional location, filtered to confirmed BP / CA, contact record per meter order) are not in BPD-06 / CDD-07.",
+   "change": "Add a 'CRM Web IC RICEFW (training-deck IDs)' block to frice.legacy of bpd01, 02, 04, 05, 06, 09, 10 using the dispositions in the other findings; cross-map to Attachment A numbers where the same object (#206, #216, #222, #368, #393, #396). BPD-06 8.1/8.2: add the CRM-90 requirements. Update the Gap Designs Index and Inventory v2.5.",
+   "target_docs": [
+    "bpd01.json",
+    "bpd02.json",
+    "bpd04.json",
+    "bpd05.json",
+    "bpd06.json",
+    "bpd09.json",
+    "bpd10.json",
+    "Utility_Client_SCv2_Gap_Designs_Index_v1.4.docx",
+    "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.5.xlsx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "CDD 07 Service Orders and Products v0.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance",
+    "disconnect-orders",
+    "bp-identification",
+    "interactions-letters-alerts"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-55",
+   "source": "Master List IS-U (FICA): 'KUBRA Procedures', 'Kubra_Manual Payment Postings', 'InvoiceCloud and Chase Paymentech Procedures'",
+   "evidence": "Kubra, InvoiceCloud and Chase Paymentech procedures listed as current FI-CA processes",
+   "area": "SCv2 BPD-05",
+   "kind": "new question",
+   "impact": "The solution names only 'one payment processor, InvoiceCloud preferred' (MP-D05); Kubra and Chase Paymentech appear nowhere (verified in bpd*.json).",
+   "change": "BPD-05 7.2 / 7.7 and 05.1 / 05.33: name today's processors and channels; add Kubra / InvoiceCloud / Chase posting and return files to the BPD-05 legacy list (OS-P02); re-check G11 effort after MP-D05.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "Utility_Client_SCv2_G11_FDD_TDD_v1.2.docx",
+    "bpd05.json"
+   ],
+   "priority": "high",
+   "dev_id": "G11",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-56",
+   "source": "Master List IS-U (FICA) 'Leak Adjustments-ZLEAK_AMOUNT.pdf'; IS-U (Billing) 'Customer Billing Approve Leak Adjustments.pdf', 'Processing Water Leak Adjustments.pdf'",
+   "evidence": "Custom object ZLEAK_AMOUNT used in leak-adjustment processing and approval",
+   "area": "SCv2 BPD-04",
+   "kind": "legacy object",
+   "impact": "BPD-04 6.2 / 6.5 has Billing calculate leak credits by hand; ZLEAK_AMOUNT is in no legacy list (verified) and its approval may differ from ZADJ bands.",
+   "change": "Add ZLEAK_AMOUNT to bpd04 legacy (Remediate in S/4 or Replace - ZADJ fields + approval); read both leak PDFs and reconcile with ZADJ approval and D9.",
+   "target_docs": [
+    "bpd04.json",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "Utility_Client_SCv2_D9_FDD_TDD_v1.0.docx"
+   ],
+   "priority": "high",
+   "dev_id": "D9",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-57",
+   "source": "Master List IS-U (FICA): 'SAP Credit and Adjustment Approval Procedure.docx'",
+   "evidence": "Existing NNWW procedure for credit and adjustment approval",
+   "area": "SCv2 BPD-04",
+   "kind": "new question",
+   "impact": "BPD-04 still proposes bands (CSR $100, lead $250, supervisor $1,000) and D9 relies on a BR-01 table that does not exist; the existing procedure is not referenced.",
+   "change": "Obtain and read the procedure; fill ZADJ bands, SC-W01 / D9 BR-01 table and 04.14, 04.19, 04.29. If standard SvC approval suffices, mark D9 not needed.",
+   "target_docs": [
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "Utility_Client_SCv2_D9_FDD_TDD_v1.0.docx",
+    "FS SC-W01 Charge, Credit and Refund Approval Workflow v0.1.docx",
+    "bpd04.json"
+   ],
+   "priority": "high",
+   "dev_id": "D9",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-58",
+   "source": "Master List IS-U (Billing): 'Customer Billing Stop BR3 Dunning Job - ZAMI_STOP_DUNN', 'Close General & Meter Service Orders - ZMOB_DB', 'Customer Billing Create Dunning Order'",
+   "evidence": "Custom job ZAMI_STOP_DUNN (stop BR3 dunning) and ZMOB_DB in live SOPs",
+   "area": "SCv2 BPD-05",
+   "kind": "legacy object",
+   "impact": "ZAMI_STOP_DUNN stops the AMI / BR3 dunning or remote-disconnection run and ZMOB_DB closes service orders; neither is in the RICEFW register or any legacy list (verified). AMI-BPD-03 weather protection / emergency-stop is not linked to them.",
+   "change": "Add ZAMI_STOP_DUNN to bpd05, AMI-BPD-03 legacy list and RICEFW register ('Replace - AM-E07 weather protection + emergency-stop flag'); ask what BR3 is (link 05.43). AMI-BPD-03 step 'suspend remote disconnection run' with role and audit. Add ZMOB_DB to the #393 note (Replace - S/4 / Clevest completion). Map 'Create Dunning Order' to the manual disconnection document (see customer-request disconnection finding).",
+   "target_docs": [
+    "bpd05.json",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx",
+    "CDD-A04 AMI Disconnection and Reconnection v0.1.docx",
+    "NNWW_RICEFW_Disposition_Register_v1.1.xlsx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-E07",
+   "reader_groups": [
+    "billing-finance",
+    "disconnect-orders",
+    "ami"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-59",
+   "source": "Contract Account Finance.pptx, slides 56 (CRM-60-611), 70 (CRM-60-632), 71 (CRM-60-633)",
+   "evidence": "BA fields 'Bankrupt File Date | Bankrupt Case Number | Bankrupt Chapter | Bankrupt Status | Bankrupt Ref | Memo text'; 'Biller Direct tab and Bankruptcy tab'",
+   "area": "SCv2 BPD-05",
+   "kind": "development",
+   "impact": "SC-X03 CA extension has only bankruptcy status; filing date, case number, chapter, reference, responsible party and memo are CA Z-fields today. The Biller Direct (SEW) tab has no successor.",
+   "change": "SC-X03 / CDD-05: add Z_BANKR_FILE_DATE, _CASE_NO, _CHAPTER, _STATUS, _REF (role-restricted) plus responsible party / memo [confirm]; replace Biller Direct tab with MiPortal registration flag; SMS / e-mail / paper flags = standard. BPD-05 reads fields from the CA; ZCOL for intake only. Add CRM-60-611/632/633 to legacy lists.",
+   "target_docs": [
+    "FS SC-X03 NNWW Extension Fields and Mappings v0.1.docx",
+    "CDD 05 Extensibility v0.1.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 01 Customer and Account Master Data v0.9.docx",
+    "bpd01.json",
+    "bpd05.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-60",
+   "source": "Master List IS-U (FICA): 'Setting up agreement charges on SAP account', 'Acknowledge receipt of payment of water ext agreement using DocuSign', 'How to misc bill in SAP'",
+   "evidence": "Water-extension agreement charges and miscellaneous CA billing and payments",
+   "area": "SCv2 BPD-05",
+   "kind": "process",
+   "impact": "Not in BPD-05 / BPD-04; BPD-10 uses a misc CA only for New Services fees; BPD-01 01.37 SD role open.",
+   "change": "Question in BPD-05 / BPD-10: who handles extension agreement charges and misc billing (CSR manual posting vs Finance in S/4)? Close 01.37.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "bpd05.json",
+    "bpd10.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-61",
+   "source": "Master List IS-U (FICA) 'Late payment and interest fees collected.docx'; IS-U (Billing) 'Customer Budget Billing Plan - SOP revised.docx'",
+   "evidence": "Existing SOPs for late payment / interest and revised BB plan SOP",
+   "area": "SCv2 BPD-05",
+   "kind": "new question",
+   "impact": "These SOPs can answer 05.20 and 04.24 / 6.4 step 80 but are not referenced.",
+   "change": "Obtain and read both SOPs; update 05.20, 04.24 and 6.4 step 80.",
+   "target_docs": [
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "bpd04.json",
+    "bpd05.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "billing-finance"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-62",
+   "source": "Service Order.pptx slide 32; Alerts and Special.pptx slides 12, 21",
+   "evidence": "ZDSP Non-Pay Cut-off (Poquoson); ZDSY (York County); ZDSJ (JCC); ZRMH Remove Meter (HRSD); ZRMJ, ZRMY, ZRMP (POQ); alerts 'Pending NPCO - PQ / YC / JCC'",
+   "area": "SCv2 BPD-05",
+   "kind": "new question",
+   "impact": "BPD-05 10.1 and ZTPJ cover HRSD, JCSA and York County only; the City of Poquoson is a fourth jurisdiction (no mention in any bpd*.json - verified). Each jurisdiction also has a non-pay 'remove meter' variant, not modelled.",
+   "change": "BPD-05 10.1, ZTPJ categories, third-party disconnection processing variants and G12 BR-02 texts: add Poquoson; map cut-off and remove-meter codes per jurisdiction (HRSD, JCC/JCSA, York, Poquoson). Extend 05.9, 05.26, 05.45 (volumes, files, field charge). Confirm NPCO / NPMO meaning. Check CDD-07 district 'Poquoson'.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "bpd05.json",
+    "CDD 07 Service Orders and Products v0.1.docx",
+    "CDD 04 Case Management v0.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders",
+    "interactions-letters-alerts"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-63",
+   "source": "Disconnections and Reconnections.pptx, slides 4-6",
+   "evidence": "'Customer Disconnection (Manual) ... not part of the standard ... transaction launcher' ... 'created with the Disconnection reason 03 and the disconnection status 20'",
+   "area": "SCv2 BPD-05",
+   "kind": "development",
+   "impact": "CSRs create customer-request disconnection documents (reason 03) today. The add-on only shows disconnection documents; BPD-05 has a 'customer request' variant but no creating step and BPD-06 uses a ZTO order. The S/4 document needed for billing and reconnection has no creation path.",
+   "change": "BPD-05 7.6 / BPD-06 8.1 decision: A (recommended) ZTO / ZDST / ZDSF / ZSTO order code creates the disconnection document reason 03 in S/4; B back office EC85 deep link; C new development from SCv2 case. Decision row and question in bpd05; retire CRM-80-807.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "bpd05.json",
+    "bpd06.json",
+    "CDD 06 Utilities Add-On v0.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-64",
+   "source": "Disconnections and Reconnections.pptx, slides 4-7",
+   "evidence": "Disconnection reason 03 / status 20; 'Manual Reconnection (Disconnection Reason 01)'; 'pop up for the Reconnection without payment or partial payment'",
+   "area": "SCv2 BPD-05",
+   "kind": "configuration",
+   "impact": "Legacy reason codes 01 non-payment / 03 customer request are not in BPD-05 or CDD-06. ZCOL Reconnection has no basis values; reconnection of a reason-03 shut-off has no path.",
+   "change": "BPD-05 / CDD-06: reason codes 01, 03 plus vacant and third-party per jurisdiction mapped to processing variants; statuses 20 / 22 / 99; same codes for migration and AMI-BPD-03 remote-eligible list. ZCOL extension 'Reconnection basis' (full / partial (supervisor) / without payment (supervisor) / arrangement / agency pledge) per C-05-05. BPD-06 8.1: reason-03 reconnection = turn-on code (ZMTS / ZTO). Retire CRM-80-804 / -808.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "CDD 06 Utilities Add-On v0.1.docx",
+    "AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "bpd05.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-65",
+   "source": "Disconnections and Reconnections.pptx, slide 4",
+   "evidence": "'Vacant Disconnection: ... triggers from the Back end ... if the premise is vacant and or in the Case of Move out and Move In'",
+   "area": "Cross",
+   "kind": "contradiction",
+   "impact": "Legacy disconnects vacant premises automatically; BPD-02 step 70 says 'leave water on at vacant premises unless requested [confirm]'; AMI-BPD-03 A3.3 creates a vacancy disconnection after policy days (B11 open).",
+   "change": "Align the vacancy rule in BPD-02, BPD-05 and AMI-BPD-03; record as-is; ask NNWW for days, exceptions (owner allocation, fire lines) and whether the change is intended.",
+   "target_docs": [
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx",
+    "bpd02.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-66",
+   "source": "Disconnections and Reconnections.pptx, slides 3, 7-9; ME-01 SWAP FSD v2.1 s.4.1, 4.3 ME-01-D",
+   "evidence": "'batch job program(ZBWC) which technically completes the disconnection document'; ME-01 'close the service orders using ZBWC (Bulk Work order Completion) tool'; CRM-80-802/804/806/807/808",
+   "area": "SCv2 BPD-05",
+   "kind": "legacy object",
+   "impact": "ZBWC (described by the client both as disconnection-document completion and as bulk work-order completion) and five CRM disconnection developments are in no legacy list or RICEFW register.",
+   "change": "Add ZBWC to bpd05, bpd06 legacy and RICEFW register ('Replace - S/4 standard: completion on order completion / AMI status, EC86, Clevest completion + BPEM WDM1 rework'; cross-ref #98/#105, BPD-01 A1.3). Add CRM-80-802/804/806/807/808 (Retire - Disconnection Documents tab, ZCOL case, timeline).",
+   "target_docs": [
+    "bpd05.json",
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx",
+    "bpd06.json",
+    "NNWW_RICEFW_Disposition_Register_v1.1.xlsx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders",
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-67",
+   "source": "Disconnections and Reconnections.pptx, slide 7",
+   "evidence": "'Search Disconnection Documents ... pass any one of the field either Business Partner, Business Agreement or Premise'",
+   "area": "SCv2 BPD-05",
+   "kind": "process",
+   "impact": "SCv2 shows disconnection documents per premise / CA only; Collections need a cross-account worklist.",
+   "change": "BPD-05 reports: name the S/4 Fiori / EC87 worklist of open documents by status and reason; state SCv2 search is per account.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-68",
+   "source": "Service Order.pptx slides 15, 25, 28, 32",
+   "evidence": "Full NNWW order-code tables: premise general ZPRD ... ZOTH; premise meter ZPLM ... ZCMV; device test ZHMT, ZFLT, ZCTS, ZMTT; device meter ZEXC ... ZMTS (65 codes); 'ZMCK | Check Meter (Meter Shop)'",
+   "area": "CDD 07",
+   "kind": "configuration",
+   "impact": "CDD-07 still lists invented codes (LC-CUST, MT-TEST, TO-RECON ... - verified), contradicting the BPD-06 decision to keep NNWW codes for CSR and Clevest mappings; BPD-06 steps use the same placeholders and misspell ZMCK as ZCMK.",
+   "change": "Replace the CDD-07 order-code table with the 65 client codes, each with level (premise FL / device), S/4 order type (ZW01 / ZW02 / ZW03), MAT, work center, priority, fee product, customer-facing flag. BPD-06 step texts: meter test ZCTS / ZMTT, exchange ZEXC / ZEXG / ZECR / ZEXI, re-read ZRED / ZRCA, check meter ZCKM; correct ZCMK to ZMCK. 06.20 partly answered.",
+   "target_docs": [
+    "CDD 07 Service Orders and Products v0.1.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "bpd06.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-69",
+   "source": "Service Order.pptx slides 15, 32",
+   "evidence": "ZDSF Temp Disconnection (Frozen Pipes); ZDST Seasonal; ZSTO Sprinkler Cut-Off; ZMTS Same Party Turn On; ZMTC Emergency Cut-Off (BHP/RPR); ZRMU / ZRMI illegal connection; ZCFY",
+   "area": "SCv2 BPD-06",
+   "kind": "configuration",
+   "impact": "BPD-06 has one ZTO turn-on / off type; customer shut-off reasons, same-party turn-on (SPTO $50), backflow emergency cut-off and revenue-protection removals are not mapped.",
+   "change": "CDD-07: ZDSF, ZDST, ZSTO, ZMTS under ZTO / ZW01 with BPD-06 8.1 step 40 reasons; ZMTC to the BPD-07 backflow non-compliance variant; ZRMU / ZRMI back-office only; ZCFY replaces BPD-02 '5YR-USABLE'.",
+   "target_docs": [
+    "CDD 07 Service Orders and Products v0.1.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "BPD 02 Move-In, Move-Out and Transfer v0.6.docx",
+    "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-70",
+   "source": "Service Order.pptx slide 28",
+   "evidence": "ZHMT Hydrant Meter Test, ZFLT Flow Test, ZCTS Meter Test (Customer Requested), ZMTT Meter Test (WW)",
+   "area": "SCv2 BPD-06",
+   "kind": "configuration",
+   "impact": "BPD-06 / CDD-07 have one fee-bearing meter test; client separates chargeable ZCTS, internal ZMTT and hydrant ZHMT; ZFLT conflicts with BPD-07 ZW3 WQ notification for the $25 flow test.",
+   "change": "CDD-07: ZCTS -> ZW02 + FEE-METERTEST (C5), ZMTT -> ZW02 no fee, ZHMT -> hydrant (BPD-10 / ZHY). BPD-06 5.6 step 60 uses ZCTS. Question to settle ZFLT vs ZW3.",
+   "target_docs": [
+    "CDD 07 Service Orders and Products v0.1.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-71",
+   "source": "Service Order.pptx slides 33-36; BPD-07 v0.6",
+   "evidence": "'Water Quality Notification ... context menu at device node'",
+   "area": "Cross",
+   "kind": "contradiction",
+   "impact": "BPD-07 decides ZWQL case plus back-office WQ notification with no SCv2 service order, but BPD-06 and CDD-07 still define ZWQ / ZWQV (verified in CDD-07).",
+   "change": "Remove ZWQ / ZWQV or mark 'not used - see BPD-07 ZWQL'; keep ZDRM Deliver Rust Remover as back-office code linked to ZWQL discoloured water.",
+   "target_docs": [
+    "CDD 07 Service Orders and Products v0.1.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "bpd06.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-72",
+   "source": "Service Order.pptx slide 15; Master List MM-SO-Proc-QM 'Leave Tag'",
+   "evidence": "ZHDB Hand Deliver Bill; ZDCC Deliver Customer Correspondence; ZTAG Leave Tag; ZDWR Deliver Water Rest. Hanger; ZRTP Recommended Third Party",
+   "area": "Cross",
+   "kind": "process",
+   "impact": "Field delivery of bills, correspondence and door hangers is done with orders today; BPD-05 7.6 step 20 door hanger and BPD-08 correspondence have no order code.",
+   "change": "BPD-05 7.6 step 20: name ZTAG / ZDCC; BPD-08: ZHDB / ZDCC delivery channel; BPD-06: ZDWR, ZRTP / ZRWP back-office codes; ask which are still used.",
+   "target_docs": [
+    "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "BPD 08 Customer Communications and Self-Service v0.6.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-73",
+   "source": "ME-01 SWAP FSD v2.1, s.4.3 ME-01-B and s.6",
+   "evidence": "'new Meter Service Order code ZSMA (SWAP Meter Order - AMI)'; 'excluded from regular service order printing job - Z_CHILD_SERVICE_ORDER_CS'; 'ZAMI_MME_SO'",
+   "area": "SCv2 BPD-06",
+   "kind": "legacy object",
+   "impact": "ZSMA and the print-exclusion rule are not in the BPD-06 catalogue; Z_CHILD_SERVICE_ORDER_CS and ZAMI_MME_SO are in no legacy list; #94 output fields used for Mueller cell creation not recorded.",
+   "change": "BPD-06 workshop 4 / 06.20: add ZSMA (keep as campaign code not dispatched to Clevest, or retire). Add Z_CHILD_SERVICE_ORDER_CS (Replace - output management / retire) and ZAMI_MME_SO (alias of #94) to RICEFW register and bpd06; if #94 kept, record output fields.",
+   "target_docs": [
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "NNWW_RICEFW_Disposition_Register_v1.1.xlsx",
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+    "bpd06.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-74",
+   "source": "SOP - Adjust Calibration Sensus Meter Testing.docx; Master List IS-U (DM-AMI) / MM-SO-Proc-QM",
+   "evidence": "'Large (3\"-10\") Sensus Meters'; 'Program Register ID for Sensus Omni Meters', '... Neptune Meter', 'SOP - Test Bench Maintenance', 'SOP - Reading Meters (Large, Compound & Multipliers)'",
+   "area": "CDD-A01",
+   "kind": "configuration",
+   "impact": "AMI-BPD-01 assumes '133,500 Mueller water meters' and CDD-A01 has manufacturer MUELLER only. Sensus Omni and Neptune meters (likely large / retrofit) with register IDs programmed to Mueller nodes, test-bench maintenance and compound / multiplier reading have no design.",
+   "change": "CDD-A01 / CDD-A02: manufacturers SENSUS, NEPTUNE with device categories, register groups and retrofit factors. AMI-BPD-01 A1.2 / A1.6: step 'program register ID on the node (third-party encoder)'; A1.1: Sensus calibration and test-bench SOPs. AMI-BPD-02 A2.2 step 50: large / compound / multiplier reading rule. Ask: do these meters carry Sentryx MIUs? meter population by manufacturer and size; request the SOP files.",
+   "target_docs": [
+    "CDD-A01 AMI Foundation and Advanced Metering System v0.1.docx",
+    "CDD-A02 Device Management and Master Data Synchronization v0.1.docx",
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+    "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders",
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-75",
+   "source": "SOP - Adjust Calibration Sensus Meter Testing.docx, Policy Highlights, steps 7-11",
+   "evidence": "'annually tests large meters for flow recording accuracy' ... 'done on site'; 'allowable range ... from -8 to 8'; 'Reference the AWWA M6 Manual'",
+   "area": "AMI-BPD-01..05",
+   "kind": "question answered",
+   "impact": "Answers AMI-BPD-01 step 70 (large meters are tested annually on site, not bench-tested) and BPD-06 06.26 (tolerance AWWA M6). No annual test plan and no place for as-found %, calibration offset, as-left %.",
+   "change": "AMI-BPD-01: annual on-site test for 3-10 in meters via S/4 maintenance plan generating ZMTT orders (re-platforms #254); record as-found / offset / as-left as measurement documents or completion codes (CDD-07 catalogs). BPD-06: tolerance AWWA M6. New question: does a failed large meter trigger a bill adjustment (BPD-04) and how far back?",
+   "target_docs": [
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "CDD 07 Service Orders and Products v0.1.docx",
+    "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx",
+    "bpd06.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-76",
+   "source": "Master List MM-SO-Proc-QM: 'SOP - Requesting Box Reset or Raise', 'SOP - Temporary Door Stop - Meter Shop'",
+   "evidence": "Live field and meter-shop SOPs listed",
+   "area": "SCv2 BPD-06",
+   "kind": "new question",
+   "impact": "Box reset / raise and temporary door stop have no order code or process step.",
+   "change": "BPD-06 workshop 4: check against the codes (ZRST / ZRSP) and Clevest forms; request the SOPs.",
+   "target_docs": [
+    "BPD 06 Metering, AMI and Field Service Orders v0.6.docx",
+    "CDD 07 Service Orders and Products v0.1.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "disconnect-orders",
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-77",
+   "source": "ME-01 SWAP FSD v2.1, s.5; MD-06 Billing Response FSD v1.0, s.8",
+   "evidence": "'Socket ID | 10 | Device Location-Register Number, in SAP'; compound 'Socket-ID1 ... Socket-ID2' = 'DeviceLocation-RegisterID'",
+   "area": "AMI-BPD-01",
+   "kind": "contradiction",
+   "impact": "Sentryx keys meters and reads by Socket ID (device location + register, one per register). The AMI design never mentions Socket ID (verified) and uses 'WSP + 9 digits [confirm]' (CDD-A02), so SMDS, MNRR mapping and conversion reconciliation cannot match the 133,500 Sentryx records.",
+   "change": "Make Socket ID the crosswalk key: CDD-A02 PoD external id = Socket ID (or second identifier per register; two for WR2-90); CDD-A06 mapping; AM-C01 step 2 load / reconcile per register; AM-I01 / AM-I02 validate on Socket ID; CDD-A01 ISU_EHAU keep ECC device-location numbers (mandatory). 01.R4 partly answered.",
+   "target_docs": [
+    "CDD-A02 Device Management and Master Data Synchronization v0.1.docx",
+    "CDD-A06 AMI Integration v0.1.docx",
+    "CDD-A01 AMI Foundation and Advanced Metering System v0.1.docx",
+    "FS_AM-C01_AMI_device_attributes_and_identifier_crosswalk_migration_v1.0.docx",
+    "FS_AM-I01_Device_master_data_replication_and_registration_v1.0.docx",
+    "FS_AM-I02_Daily_midnight_reads_(MNRR)_upload_v1.0.docx",
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+    "NNWW_AMI_Data_Migration_Design_v1.0.docx"
+   ],
+   "priority": "high",
+   "dev_id": "AM-C01",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-78",
+   "source": "MD-06 Billing Response FSD v1.0, s.4.3; ME-01 s.5",
+   "evidence": "Mi.Host '1234567' cubic feet becomes 'SAP Billing Value (hundred cubic feet) 12345.67'; '>2 (retrofits)' uses SAP multiplier 10 or 100",
+   "area": "CDD-A01",
+   "kind": "configuration",
+   "impact": "ECC registers are HCF with 2 decimals and retrofit meters >2 in need factor 10 / 100. CDD-A01 register groups are all FT3 factor 1 (verified) and CDD-A06 maps cu ft -> FT3: large meters would under-bill 10x / 100x and ECC history would not match. Answers AMI-BPD-02 C03.",
+   "change": "CDD-A01: decide HCF (2 decimals, ECC-compatible) vs FT3; add retrofit register groups with factor 10 / 100 (e.g. WR1-R10, WR1-R100); billing unit CCF. CDD-A06 / AM-I02 / AM-I03: divide by 100 if CCF, no multiplier in mapping. AM-C01 / migration: convert per size and retrofit flag. UAT cases 123456[0] / [00].",
+   "target_docs": [
+    "CDD-A01 AMI Foundation and Advanced Metering System v0.1.docx",
+    "CDD-A06 AMI Integration v0.1.docx",
+    "FS_AM-I02_Daily_midnight_reads_(MNRR)_upload_v1.0.docx",
+    "FS_AM-I03_Meter_reading_orders,_results_and_corrected_reads_v1.0.docx",
+    "FS_AM-C01_AMI_device_attributes_and_identifier_crosswalk_migration_v1.0.docx",
+    "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx",
+    "NNWW_AMI_Data_Migration_Design_v1.0.docx"
+   ],
+   "priority": "high",
+   "dev_id": "AM-I02",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-79",
+   "source": "ME-01 SWAP FSD v2.1, s.3, 3.2, 4.3 ME-01-D",
+   "evidence": "'In-Meter same as Out-Meter ... will only update the Node Numbers' (retrofit); node, register or valve replacement 'not supported'",
+   "area": "AMI-BPD-01",
+   "kind": "question answered",
+   "impact": "Answers 01.R4 / 01.R5: a node swap is an attribute update on the device (EQUI, legacy #79 / #423), not a replacement. A1.3 covers only EG30 / EG32 and SMDS has no modify trigger, so a node swap would never reach Sentryx.",
+   "change": "AMI-BPD-01 new A1.6 'Endpoint (node) swap': completion carries same serial with new node / install date; S/4 changes endpoint id; SMDS modify trigger; activation group back to W1N. CDD-A02 triggers and replacement reason '08 endpoint / node replacement'; AM-I01 / AM-E03 handle modify and reset.",
+   "target_docs": [
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+    "CDD-A02 Device Management and Master Data Synchronization v0.1.docx",
+    "FS_AM-I01_Device_master_data_replication_and_registration_v1.0.docx",
+    "FS_AM-E03_AMI_activation_group_default_and_master_data_exchange_v1.0.docx"
+   ],
+   "priority": "high",
+   "dev_id": "AM-I01",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-80",
+   "source": "ME-01 SWAP FSD v2.1, s.3, 4.1, 4.3 ME-01-A..D, s.6",
+   "evidence": "'SWAP file interface to be used for both IDA phase and Full Deployment phase'; 'ME_SWAP_YYYYMMDD_HHMMSS.csv', '3-day lag'",
+   "area": "AMI-BPD-01",
+   "kind": "development",
+   "impact": "Exchanges by UPA / NNWW on the Mi.Tech handheld reach SAP via a daily SWAP CSV, not Clevest; the design posts exchanges from Clevest only. BPD-01 A1.3 (standard replaces #93-95) conflicts with RICEFW v1.1 (#93 / #94 'Retain - clean-core rebuild').",
+   "change": "Ask in workshop A1.3 if the SWAP file continues after deployment (volume, producer). If yes, new AM-I09 'SWAP file inbound to device replacement' (SFTP iFlow -> standard device replacement API, complete campaign order, errors to BPEM WDM1, daily summary; reuse IF_DM_FIELD_MOVE mapping). Align #93 / #94 disposition in RICEFW and BPD-01 A1.3.",
+   "target_docs": [
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx",
+    "CDD-A06 AMI Integration v0.1.docx",
+    "NNWW_RICEFW_Disposition_Register_v1.1.xlsx",
+    "NNWW_AMI_Development_Design_Register_v1.0.xlsx"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-81",
+   "source": "MD-06 Billing Response FSD v1.0, s.4.3 and comment",
+   "evidence": "'In case no remote reading is available for 3 days, a manual ODR', then 'a field agent'; 'I don't want an actual 5/9 reading on the customer's bill with a 5/12 date'",
+   "area": "AMI-BPD-02",
+   "kind": "contradiction",
+   "impact": "Legacy: use the latest midnight read up to 3 days old, then on-demand read, then field. Current A2.6 / CDD-A03 estimate automatically at scheduled + 2 days (verified) and only ODR after 3 consecutive estimates - more estimated bills.",
+   "change": "A2.6 / CDD-A03: accept latest actual read within 3 days (posted with its own date, standard extrapolation); none for 3 days -> automatic ODR (AM-E05 / AM-I04); failure -> Clevest investigate order, then estimate; automatic estimation at + 3 days [confirm]. Record bill read-date decision; C04 partly answered.",
+   "target_docs": [
+    "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx",
+    "CDD-A03 AMI Meter Reading v0.1.docx",
+    "FS_AM-E05_Meter_reading_order_and_result_hooks_v1.0.docx",
+    "FS_AM-I03_Meter_reading_orders,_results_and_corrected_reads_v1.0.docx"
+   ],
+   "priority": "high",
+   "dev_id": "AM-E05",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-82",
+   "source": "Excergy NNWW AMI to GIS Integration Review.pdf, p.3, 6-11",
+   "evidence": "'GIS to consume from AMI (Mi.Host)': 'Meter info and coordinates', 'Collector info', 'Alarm/Event info', 'Meter to Collector relationships'",
+   "area": "AMI-BPD-05",
+   "kind": "process",
+   "impact": "Five Sentryx-to-GIS feeds (GPS coordinates, collector, device-to-hub, meter alerts, ArkNET export) are in no AMI design, RICEFW register or integration list.",
+   "change": "AMI-BPD-05: process 'AMI network and alert data to GIS'; decide direct Sentryx export (outside SAP) vs Integration Suite; question to NNWW GIS on which reports are live. If via SAP / BTP, add RICEFW row and CDD-A06.",
+   "target_docs": [
+    "AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.2.docx",
+    "CDD-A06 AMI Integration v0.1.docx",
+    "NNWW_RICEFW_Disposition_Register_v1.1.xlsx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-83",
+   "source": "Excergy NNWW AMI to GIS Integration Review.pdf, p.8-9",
+   "evidence": "Device to Hub: 'Device Id, Socket Id, ... Primary Hub, Hops, Primary Upload Parent'; Collector: 'Ccom ID, Latitude, Longitude ... Last Contact Date'",
+   "area": "AMI-BPD-04",
+   "kind": "development",
+   "impact": "AM-I07 storm mode counts events per collector but no source of the device-to-collector relationship is defined.",
+   "change": "FS / TDD AM-I07: daily Device-to-Hub load into an Integration Suite data store for per-collector grouping; collector reference list for the AMI-BPD-05 network report; F11 partly answered.",
+   "target_docs": [
+    "FS_AM-I07_Meter_and_network_events_with_storm_mode_v1.0.docx",
+    "TDD_AM-I07_Meter_and_network_events_with_storm_mode_v1.0.docx",
+    "AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.2.docx",
+    "AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.2.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-I07",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-84",
+   "source": "Excergy NNWW AMI to GIS Integration Review.pdf, p.7; CDD-A02 device location settings",
+   "evidence": "Mi.Host report 'Device Id, Socket Id, Account Id, Street, Latitude, Longitude'",
+   "area": "CDD-A02",
+   "kind": "contradiction",
+   "impact": "Sentryx holds install-time GPS; CDD-A02 makes S/4 the master and sends coordinates to Sentryx (verified); GIS also sends device location to SAP (#41). No coordinate master.",
+   "change": "Decide coordinate master (GIS via #41 or Sentryx / Clevest at install); CDD-A02 name the field and direction; AM-I01 exclude coordinates from SMDS if Sentryx is master.",
+   "target_docs": [
+    "CDD-A02 Device Management and Master Data Synchronization v0.1.docx",
+    "FS_AM-I01_Device_master_data_replication_and_registration_v1.0.docx",
+    "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-I01",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-85",
+   "source": "Excergy NNWW AMI to GIS Integration Review.pdf, p.10; ME-01 s.4.4.3, 4.6",
+   "evidence": "Alerts 'Large Leak Detected', 'No Flow Detected', 'Unable to Read Device'; errors 'Invalid Serial Number', 'No Installation exists for the given device location'; 'Only Waterworks Meter Shop users'",
+   "area": "CDD-A05",
+   "kind": "configuration",
+   "impact": "CDD-A05 event types lack NOFLOW and the Sentryx alert-text value map; device-exchange error categories and the meter-shop-only authorisation are not in BPEM mapping or AMI roles.",
+   "change": "CDD-A05: event type NOFLOW (BRFplus -> stopped-meter check, ODR, Clevest check; ignore vacant / locked); CDD-A06 value map Large Leak -> LEAK, No Flow -> NOFLOW, Unable to Read -> COMM (AM-E08). Map the three exchange errors to WDM1 solution codes. AMI Security Roles: meter-shop role for mass campaign orders and SWAP reprocessing.",
+   "target_docs": [
+    "CDD-A05 AMI Event Management and BPEM v0.1.docx",
+    "CDD-A06 AMI Integration v0.1.docx",
+    "FS_AM-E08_AMI_event_processing_rules_and_BPEM_mapping_v1.0.docx",
+    "AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.2.docx",
+    "NNWW_AMI_Security_Roles_Design_v1.0.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-E08",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-86",
+   "source": "MD-06 Billing Response FSD v1.0, s.4.2-4.3 and comment",
+   "evidence": "Reads 'taken at 05/20/2020 midnight' for a 05/21 billing date; 'In summer months will be EDT'",
+   "area": "CDD-A03",
+   "kind": "new question",
+   "impact": "Depending on how Sentryx stamps midnight (UTC, 24:00 vs 00:00 Eastern), CDD-A03 'scheduled read = billing date - 1, 00:00' may bill one day earlier than today.",
+   "change": "CDD-A03: confirm with Mueller midnight = 24:00 of scheduled date Eastern prevailing time; AM-I02 converts UTC to America/New_York with DST; DST test cases.",
+   "target_docs": [
+    "CDD-A03 AMI Meter Reading v0.1.docx",
+    "FS_AM-I02_Daily_midnight_reads_(MNRR)_upload_v1.0.docx",
+    "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-I02",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-87",
+   "source": "MD-06 Billing Response FSD v1.0, s.4.3",
+   "evidence": "'zero reads in response file with skip code 99'; 'meter reader id value as 001 at position 374 to 376'",
+   "area": "CDD-A03",
+   "kind": "configuration",
+   "impact": "A zero with skip code 99 would post as an actual read; converted history carries meter reader 001 while CDD-A03 defines SENTRYX.",
+   "change": "AM-I02 / CDD-A06: skip code 99 = do not post, quarantine as missing read; negative test. CDD-A03 / migration: map legacy 001 to SENTRYX.",
+   "target_docs": [
+    "FS_AM-I02_Daily_midnight_reads_(MNRR)_upload_v1.0.docx",
+    "CDD-A06 AMI Integration v0.1.docx",
+    "CDD-A03 AMI Meter Reading v0.1.docx",
+    "NNWW_AMI_Data_Migration_Design_v1.0.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-I02",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-88",
+   "source": "CDD-A03 AMI Meter Reading v0.1 vs decision of 18 Dec 2026 (found while checking MD-06 reader ids)",
+   "evidence": "CDD-A03 'SEW | Customer portal' and 'C1 | Customer read via SEW / IVR'",
+   "area": "CDD-A03",
+   "kind": "contradiction",
+   "impact": "SEW is decommissioned (MiPortal replaces it) but CDD-A03 still configures SEW as a read source (verified).",
+   "change": "CDD-A03: rename meter reader SEW to MIPORTAL and C1 to 'Customer read via MiPortal / IVR' (tie to 06.1); check CDD-A06 and AMI-BPD-02 for SEW references.",
+   "target_docs": [
+    "CDD-A03 AMI Meter Reading v0.1.docx",
+    "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "yes"
+  },
+  {
+   "id": "IMP-89",
+   "source": "MD-06 Billing Response FSD v1.0, s.4.5 and comments",
+   "evidence": "'After full AMI deployment ~7000 meters daily'; 'will match your largest billing cycle'",
+   "area": "AMI-BPD-02",
+   "kind": "new question",
+   "impact": "Today only ~7,000 due meters a day go to SAP; the design posts all 133,500 midnight reads daily (~48 M MR documents a year) with only an optional filter; affects number ranges (ISU_EABL sized ~1.7 M / year) and outsort volumes.",
+   "change": "AMI-BPD-02 design decision: post only reads for devices with an open MR order vs all daily; set the AM-I02 filter; re-size ISU_EABL and the AM-I02 performance test.",
+   "target_docs": [
+    "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx",
+    "FS_AM-I02_Daily_midnight_reads_(MNRR)_upload_v1.0.docx",
+    "CDD-A01 AMI Foundation and Advanced Metering System v0.1.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "AM-I02",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-90",
+   "source": "MD-06 Billing Response FSD v1.0, comment",
+   "evidence": "'both prod and quality SAP env ingesting billing responses from prod mi.host ... swap and sync'",
+   "area": "Cross",
+   "kind": "process",
+   "impact": "In 2020 parallel billing used QAS fed with production Sentryx reads; the AMI cutover plan has no such feed or QAS refresh.",
+   "change": "Cutover Plan / Test Strategy: decide on parallel billing in QAS; if yes, QAS refresh and read-only routing of production MNRR to QAS (no write-back).",
+   "target_docs": [
+    "NNWW_AMI_Cutover_Plan_v1.0.docx",
+    "NNWW_AMI_Test_Strategy_v1.2.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-91",
+   "source": "Excergy NNWW AMI to GIS Integration Review.pdf, p.4",
+   "evidence": "SAP to GIS: 'TMD, Water Quality & Deletion Indicator', 'Device/Consumption Info (Nightly Sync)'",
+   "area": "Cross",
+   "kind": "process",
+   "impact": "RICEFW #40 / #444 describe the nightly GIS sync as TMD only; consumption, WQ flags and deletion indicator would be lost.",
+   "change": "RICEFW #40 / #444 scope: add consumption per device, WQ flags (BPD-07), deletion indicator; keep the consumption feed.",
+   "target_docs": [
+    "NNWW_RICEFW_Disposition_Register_v1.1.xlsx",
+    "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx",
+    "CDD 08 Integration v0.4.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "ami"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-92",
+   "source": "User Manual - Create New Service (Individual).docx, step 6/8 screenshot; Technical Master Data.pptx, slides 52-59, 66-77 (CRM-40-408/413/414/415/416)",
+   "evidence": "Selection screen: 'Create New Service (Individual)', '(Developer)', 'Create Tap For Existing Service', 'Add Installation To Existing Premise', 'Create Hydrant Meter Technical Master Data', 'Create New Unmetered Sewer service TMD'; 'Order code should be defaulted based on the meter size'; contractor check box -> '2400 series op code'; 'Default Hold Order check box'",
+   "area": "SCv2 BPD-10",
+   "kind": "development",
+   "impact": "S4-NSV-01 (R1-R8) covers only Create New Service plus an SDF variant. Five more creation variants and the built-in business rules (defaults, order code from meter size, contractor install, Hold Order default, editable CA, hydrant option disabled) are missing from the S/4 remediation scope and the legacy list.",
+   "change": "bpd10 S4-NSV-01: list the six variants with R1 / R2 / R5 per variant and the rule list (billing cycle bi-monthly, premise type RDS, project code yyI0001, order code from size, 2-digit size, lot / house number, case-insensitive subdivision search, Hold Order default, contractor install check box creating 2400-series WO [confirm], editable CA, hydrant on existing premise disabled). Map Developer to 10.2.1 / 10.2.6, Add Installation to IRR / SPDE, Hydrant to 10.18; question 10.60 on unmetered sewer TMD. Add CRM-40-408/413/414/415/416 to the legacy list; supports 10.52; 10.38 still open.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "bpd10.json",
+    "NNWW_SCv2_New_Services_Interface_Specifications_v1.1.docx"
+   ],
+   "priority": "high",
+   "dev_id": "S4-NSV-01",
+   "reader_groups": [
+    "new-services",
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-93",
+   "source": "User Manual - Create New Service (Individual).docx, step 10 (Log Of Create TMD Transaction)",
+   "evidence": "'IDOC is sent to legacy system', 'Service Work Order created', 'Service Work Order Updated', three 'Finance Document Created'",
+   "area": "SCv2 BPD-10",
+   "kind": "legacy object",
+   "impact": "An outbound IDoc to a legacy system at TMD creation is in no legacy list or interface spec; 'Work Order Updated' may mean immediate release, breaking the step 13 payment gate (R2).",
+   "change": "bpd10 legacy and Interface Specifications v1.1: add 'TMD create IDoc to legacy system' (target and message type to confirm, likely #22 / #29); decide whether it waits for payment. 10.26: if release, R2 is a required change.",
+   "target_docs": [
+    "bpd10.json",
+    "NNWW_SCv2_New_Services_Interface_Specifications_v1.1.docx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "CDD 08 Integration v0.4.docx"
+   ],
+   "priority": "high",
+   "dev_id": "S4-NSV-01",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-94",
+   "source": "Water Service Disconnection Prior to Demolition Workflow (1).docx, p.1 and Notes",
+   "evidence": "'Distribution Admin staff will prepare and send certification letter to requestor via email'",
+   "area": "SCv2 BPD-10",
+   "kind": "contradiction",
+   "impact": "BPD-10 10.2.4 unit 110 gives the certification e-mail to the New Services Administrative Technician; Distribution Administration has read-only access and works outside SCv2, so certification would leave the case history.",
+   "change": "Decide: A New Services sends 'NSV - Demolition certification' after Distribution's completion reply (OCM for Distribution); B Distribution sends and copies the demolition mailbox, technician records 'Date certification sent'. Question 10.58; update R-NSV-06 if B needs an SCv2 user.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.1.docx",
+    "NNWW_SCv2_New_Services_Change_and_Communication_Plan_v1.1.docx",
+    "bpd10.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-95",
+   "source": "Water Service Disconnection Prior to Demolition Workflow (1).docx, last note",
+   "evidence": "'Meter Operations can and sometimes takes care of DEMO Disconnects on meters 2\" and larger'",
+   "area": "SCv2 BPD-10",
+   "kind": "process",
+   "impact": "Every sever request goes to Distribution Administration only; no Meter Operations path, possibly in a different field system (Clevest).",
+   "change": "BPD-10 10.2.4 steps 80-90: path to Meter Operations for >= 2 in or capacity; selectable recipient on 'NSV - Demo sever request'; Meter Operations read role / RACI; question 10.59 on field system and completion return.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.1.docx",
+    "bpd10.json",
+    "bpd06.json"
+   ],
+   "priority": "high",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-96",
+   "source": "User Manual - Create New Service (Individual).docx, step 12 (Data Environment)",
+   "evidence": "Equipment 308924 under the device location with type 'T'; 'Equipment type TAP Created'",
+   "area": "SCv2 BPD-10",
+   "kind": "data migration",
+   "impact": "Design models the tap as standard IS-U connection (category A under connection object); legacy taps are custom category T under the device location.",
+   "change": "BPD-10 Tap decision and E2E: record legacy model; migration step T -> A or keep T and change design; raise OD-NSV item with S/4 TMD workstream.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "NNWW_SCv2_New_Services_Data_Migration_Steps_v1.1.docx",
+    "bpd10.json"
+   ],
+   "priority": "medium",
+   "dev_id": "S4-NSV-01",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-97",
+   "source": "User Manual - Create New Service (Individual).docx, step 11 ('Open Cash Desk ?'); Technical Master Data.pptx cash-receipt RICEFW",
+   "evidence": "'Click Yes if you want to open which will ask you all the payment details for the new service'",
+   "area": "SCv2 BPD-10",
+   "kind": "contradiction",
+   "impact": "R3 drops the Cash Desk pop-up as useless and the TMD deck's cash-receipt items were treated as retired, but 'Yes' is used for walk-in payments.",
+   "change": "E2E R3 / BPD-10 10.2.1 unit 90: replace pop-up with a cash desk tile (FPCJ) for New Services or route walk-ins to Customer Service; confirm frequency; cash desk authorisation in Security Roles if needed. Keep cash-receipt RICEFW disposition open until decided.",
+   "target_docs": [
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.1.docx",
+    "bpd10.json"
+   ],
+   "priority": "medium",
+   "dev_id": "S4-NSV-01",
+   "reader_groups": [
+    "new-services",
+    "bp-identification"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-98",
+   "source": "User Manual - Create New Service (Individual).docx, steps 10, 12",
+   "evidence": "three 'Charges Posted: Finance Document Created'; WATR, SEWR, SOLW installations on UNAS_MON although 'Water Rate Cat. WR_M_N_5/8' entered",
+   "area": "SCv2 BPD-10",
+   "kind": "question answered",
+   "impact": "Answers 10.25 / OD-NSV-10 (function posts one FI-CA document per fee line; R5 = remediation only) and 10.14 (placeholder UNAS_MON, real rate at move-in).",
+   "change": "bpd10 10.25 / 10.14 answers; remove [confirm] from 'UNAS_MON never final', add WR_M_N_5/8 example; 10.42 example fees Service 900.00, Meter 300.00.",
+   "target_docs": [
+    "bpd10.json",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "S4-NSV-01",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-99",
+   "source": "User Manual - Create New Service (Individual).docx, step 9",
+   "evidence": "Project / Function No. '22I0001'; Size code '01'; Premise Type 'RRS'; Bill Cycle Monthly / Bi-Monthly; services Water, Sewer, Solid Waste, Sprinkler, Irrigation",
+   "area": "SCv2 BPD-10",
+   "kind": "configuration",
+   "impact": "Case meter size is a text list while S/4 uses numeric codes (01 = 5/8 in); case lacks premise type, bill cycle and requested services; project number set at TMD creation.",
+   "change": "Data Model v1.1: map meter size to S/4 codes (10.57); premise type and bill cycle in S4-NSV-01 input mapping; decide 'Services requested' field (OD-NSV-27); BPD-10 10.2.1 note on project number.",
+   "target_docs": [
+    "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.1.xlsx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "CDD 05 Extensibility v0.1.docx",
+    "bpd10.json"
+   ],
+   "priority": "low",
+   "dev_id": "S4-NSV-01",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-100",
+   "source": "Demo Request Fillable 11-2026 PDF, page 1",
+   "evidence": "Tap size 1/2\"..2\"; Svc type Cement Asbestos, Copper, Ductile Iron, Galvanized, Iron, Lead, Plastic, Concrete, Steel, PVC-C900, PEX-A; Action SEVERED / CAPPED; Service for re-use YES / NO",
+   "area": "SCv2 BPD-10",
+   "kind": "configuration",
+   "impact": "BPD-10 10.2.4 records these only as free text; service line material (Lead, Galvanized) is not passed to the BPD-07 lead service line inventory.",
+   "change": "Keep on ZDMO form / Cityworks WO, or add DEMO case fields tap size, service material (11 values), action, re-use (OD-NSV-27 budget). BPD-07 cross-reference: Lead / Galvanized sever updates the service line inventory [confirm with LCRR owner].",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.1.xlsx",
+    "CDD 05 Extensibility v0.1.docx",
+    "bpd10.json",
+    "bpd07.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-101",
+   "source": "Water Service Disconnection Prior to Demolition Workflow (1).docx, steps 2-3",
+   "evidence": "'Account MUST be closed BEFORE request can be processed ... inform them they need to reach out to Customer Service by calling or sending request in the portal'",
+   "area": "SCv2 BPD-10",
+   "kind": "contradiction",
+   "impact": "AP-NSV-05 'sever before the account is closed' [propose] breaks the client rule; the ZMOV sub-case by New Services changes current practice unagreed.",
+   "change": "Remove AP-NSV-05 or keep only for open owner allocation (10.08); present ZMOV sub-case as a proposal in workshop 4 with MiPortal stop service; update 'Approval reason' code list.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "bpd10.json",
+    "CDD 04 Case Management v0.1.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-102",
+   "source": "Water Service Disconnection Prior to Demolition Workflow (1).docx, pages 1-2",
+   "evidence": "'Please contact us at wwdemosvc@nnva.gov'; 'send email to WWACCTG@nnva.gov' (also 'WWACTG@nnva.gov')",
+   "area": "CDD 03",
+   "kind": "configuration",
+   "impact": "Design names a demolition mailbox and Accounting recipient without addresses.",
+   "change": "CDD 03 / BPD-10 e-mail channels: demolition channel wwdemosvc@nnva.gov (ZNSV, Engineering / New Service); interim Accounting WWACCTG@nnva.gov [confirm spelling]; ask for New Services and Distribution shared mailboxes.",
+   "target_docs": [
+    "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx",
+    "bpd10.json"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-103",
+   "source": "Demo Request Fillable 11-2026 PDF, page 1; City web page capture",
+   "evidence": "'There is a $150.00 fee for this per Chapter 42 of the Newport News City Code'",
+   "area": "SCv2 BPD-10",
+   "kind": "question answered",
+   "impact": "Confirms demo fee 150.00 (OD-NSV-24 demo part, 10.49 part 1); form reference 11-15-2024 is out of date; Federal Tax ID also on the demo application.",
+   "change": "BPD-10 forms list / ZDMO: reference 'Demo Request Fillable 11-2026'; remove [confirm] from 150.00; close demo part of OD-NSV-24 / 10.49; extend Federal Tax ID privacy rule to ZDMO.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "bpd10.json",
+    "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx"
+   ],
+   "priority": "medium",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-104",
+   "source": "Demo Request Fillable 11-2026 PDF ('5YR INACTIVE: YES/NO'); 14 Five year usable.docx",
+   "evidence": "'service has been inactive for 5 years or longer, a 5 year service flow check must be performed'",
+   "area": "SCv2 BPD-10",
+   "kind": "question answered",
+   "impact": "Answers 10.09 part 2: '5YR inactive' = the BPD-02 5YR-USABLE condition; a later move-in at a 'future use' service goes through that check.",
+   "change": "bpd10 10.09 answered; BPD-10 10.2.4 step 30 record '5YR inactive' with link to BPD-02 check; premise note 'Service for re-use = Yes' visible to later move-in.",
+   "target_docs": [
+    "bpd10.json",
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "bpd02.json"
+   ],
+   "priority": "low",
+   "dev_id": "D1",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-105",
+   "source": "Water Service Disconnection Prior to Demolition Workflow (1).docx, p.1 and premise-note image",
+   "evidence": "'Once payment is received ... Post charges to appropriate Contract Account'; note 'SEVER CONNECTION PRIOR TO DEMO, LV SVC FOR FUTURE USE, PER: ... (REF WO#...)'",
+   "area": "SCv2 BPD-10",
+   "kind": "process",
+   "impact": "Client descriptions disagree on posting before / after payment; the premise note needs the Cityworks WO number but the design writes it at step 80.",
+   "change": "Keep 'fee posted before payment link' and confirm in workshop 4 (10.01); standard premise-note text; complete the note at step 90 / 110.",
+   "target_docs": [
+    "BPD 10 New Services and Development Requests v0.5.docx",
+    "NNWW_SCv2_New_Services_User_Manual_Administrative_Technician_v1.1.docx",
+    "bpd10.json"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-106",
+   "source": "Business Processes Management Master List.xlsx, sheets 'New Services' and 'Customer Service'",
+   "evidence": "Demolition Request, NSI, NSI Using TMD, Closing an NSI Work Order - New Services owner; Future State columns empty",
+   "area": "Cross",
+   "kind": "question answered",
+   "impact": "Answers the ownership part of 10.08 (New Services). The client tracker has no future-state links.",
+   "change": "bpd10 10.08: owner = New Services; give the client BPD-10 / BPD-02 section links for the Master List future-state columns.",
+   "target_docs": [
+    "bpd10.json",
+    "BPD 10 New Services and Development Requests v0.5.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  },
+  {
+   "id": "IMP-107",
+   "source": "Water Service Disconnection Prior to Demolition Workflow (1).docx, p.1 (nnva.gov/2675)",
+   "evidence": "City web page gives guidelines, application form and contact address",
+   "area": "SCv2 BPD-10",
+   "kind": "training / OCM",
+   "impact": "Intake changes (MiPortal, payment link) must be reflected on the City page.",
+   "change": "Change and Communication Plan: action to update the City web page and guidelines before go-live (New Services with City web team); Go-Live plan item.",
+   "target_docs": [
+    "NNWW_SCv2_New_Services_Change_and_Communication_Plan_v1.1.docx",
+    "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.1.docx"
+   ],
+   "priority": "low",
+   "dev_id": "NEW",
+   "reader_groups": [
+    "new-services"
+   ],
+   "verified": "no"
+  }
+ ],
+ "dropped": [
+  {
+   "from": "interactions-letters-alerts",
+   "title": "Only 4 of 13 training decks provided - request the other 9 decks (Business Processes Management Master List 'Service Cloud' sheet)",
+   "reason": "Not a real gap: the nine decks it lists (Owner Allocation, Service Order, Technical Master Data, Disconnections and Reconnections, Contract Mangement, BP Search, Contract Account Finance, BP Identification Search, Billing And Invoicing) were in this delivery and were read by the other readers. Its CRM-95-xxx legacy point is merged into the cross-deck legacy-list finding and its Match point into the Match contradiction finding."
+  },
+  {
+   "from": "bp-identification",
+   "title": "CRM-20-207 move-in / move-out dates in BOL tree",
+   "reason": "Already covered (BPD-01 3.6 step 30 premise occupant list); kept only as a legacy-list entry inside the 'active customers only' finding."
+  },
+  {
+   "from": "billing-finance",
+   "title": "CRM-70-702 invoice PDF, CRM-60-609 manual posting, CRM-60-613 future bucket, CRM-60-621/622/623/633",
+   "reason": "Reader reported them as already covered by standard; they appear only as legacy-list entries."
+  },
+  {
+   "from": "duplicates",
+   "title": "Merged duplicates",
+   "reason": "Match process (3 readers) -> one contradiction + one D1 development; Poquoson (2) -> one; ZAMI_STOP_DUNN / ZMOB_DB (3) -> one; ZBWC (2) -> one; bankruptcy lifecycle (2) -> one; Sensus / Neptune fleet and meter-shop SOPs (2) -> two; automatic interaction records (3) -> one D4 finding; G12 catalogue extension (CRM-95-110/111, CRM-60-601, CRM-95-302, write-off step) -> one; SC-X02 deep links (CRM-60-612, CRM-70-713, CRM-95-102..108, CRM-95-704, Meter Location Map, SO dashboard bulk completion / GIS) -> one; CA defaults (CRM-60-627, CRM40-410, New Services CA category 04) -> one; premise RSG / MRU and notifications (09.55) -> one; previous-occupant search -> one; S4-NSV-01 variants and TMD screen rules -> one; owner-allocation CSR access and M01 change -> one; CRM RICEFW legacy-list blocks -> one cross finding; ZMCK misspelling folded into the order-code catalogue finding."
+  }
+ ],
+ "by_deliverable": {
+  "BPD 10 New Services and Development Requests v0.5.docx": [
+   "IMP-09",
+   "IMP-27",
+   "IMP-60",
+   "IMP-92",
+   "IMP-93",
+   "IMP-94",
+   "IMP-95",
+   "IMP-96",
+   "IMP-97",
+   "IMP-98",
+   "IMP-99",
+   "IMP-100",
+   "IMP-101",
+   "IMP-102",
+   "IMP-103",
+   "IMP-104",
+   "IMP-105",
+   "IMP-106"
+  ],
+  "BPD 05 Payments, Collections and Third-Party Jurisdictions v0.6.docx": [
+   "IMP-25",
+   "IMP-28",
+   "IMP-33",
+   "IMP-43",
+   "IMP-45",
+   "IMP-51",
+   "IMP-55",
+   "IMP-58",
+   "IMP-59",
+   "IMP-60",
+   "IMP-61",
+   "IMP-62",
+   "IMP-63",
+   "IMP-64",
+   "IMP-65",
+   "IMP-66",
+   "IMP-67",
+   "IMP-72"
+  ],
+  "bpd10.json": [
+   "IMP-27",
+   "IMP-54",
+   "IMP-60",
+   "IMP-92",
+   "IMP-93",
+   "IMP-94",
+   "IMP-95",
+   "IMP-96",
+   "IMP-97",
+   "IMP-98",
+   "IMP-99",
+   "IMP-100",
+   "IMP-101",
+   "IMP-102",
+   "IMP-103",
+   "IMP-104",
+   "IMP-105",
+   "IMP-106"
+  ],
+  "BPD 06 Metering, AMI and Field Service Orders v0.6.docx": [
+   "IMP-33",
+   "IMP-41",
+   "IMP-45",
+   "IMP-48",
+   "IMP-49",
+   "IMP-50",
+   "IMP-54",
+   "IMP-63",
+   "IMP-64",
+   "IMP-66",
+   "IMP-68",
+   "IMP-69",
+   "IMP-70",
+   "IMP-71",
+   "IMP-72",
+   "IMP-73",
+   "IMP-75",
+   "IMP-76"
+  ],
+  "BPD 09 Agent Desktop, Channels and Contact Center v0.8.docx": [
+   "IMP-01",
+   "IMP-02",
+   "IMP-10",
+   "IMP-12",
+   "IMP-13",
+   "IMP-15",
+   "IMP-28",
+   "IMP-29",
+   "IMP-30",
+   "IMP-32",
+   "IMP-33",
+   "IMP-34",
+   "IMP-36",
+   "IMP-37",
+   "IMP-38",
+   "IMP-45"
+  ],
+  "CDD 03 Agent Desktop, Channels, Notes and Knowledge v0.1.docx": [
+   "IMP-01",
+   "IMP-02",
+   "IMP-12",
+   "IMP-15",
+   "IMP-24",
+   "IMP-28",
+   "IMP-30",
+   "IMP-31",
+   "IMP-33",
+   "IMP-34",
+   "IMP-35",
+   "IMP-36",
+   "IMP-37",
+   "IMP-38",
+   "IMP-45",
+   "IMP-102"
+  ],
+  "BPD 01 Customer and Account Master Data v0.9.docx": [
+   "IMP-02",
+   "IMP-03",
+   "IMP-04",
+   "IMP-06",
+   "IMP-07",
+   "IMP-08",
+   "IMP-09",
+   "IMP-11",
+   "IMP-13",
+   "IMP-14",
+   "IMP-16",
+   "IMP-17",
+   "IMP-27",
+   "IMP-45",
+   "IMP-46",
+   "IMP-59"
+  ],
+  "bpd05.json": [
+   "IMP-25",
+   "IMP-28",
+   "IMP-31",
+   "IMP-43",
+   "IMP-45",
+   "IMP-51",
+   "IMP-54",
+   "IMP-55",
+   "IMP-58",
+   "IMP-59",
+   "IMP-60",
+   "IMP-61",
+   "IMP-62",
+   "IMP-63",
+   "IMP-64",
+   "IMP-66"
+  ],
+  "bpd09.json": [
+   "IMP-01",
+   "IMP-02",
+   "IMP-10",
+   "IMP-12",
+   "IMP-13",
+   "IMP-28",
+   "IMP-31",
+   "IMP-32",
+   "IMP-33",
+   "IMP-34",
+   "IMP-36",
+   "IMP-37",
+   "IMP-38",
+   "IMP-45",
+   "IMP-54"
+  ],
+  "BPD 02 Move-In, Move-Out and Transfer v0.6.docx": [
+   "IMP-08",
+   "IMP-17",
+   "IMP-19",
+   "IMP-20",
+   "IMP-21",
+   "IMP-22",
+   "IMP-24",
+   "IMP-25",
+   "IMP-26",
+   "IMP-27",
+   "IMP-28",
+   "IMP-33",
+   "IMP-41",
+   "IMP-65",
+   "IMP-69"
+  ],
+  "bpd04.json": [
+   "IMP-29",
+   "IMP-33",
+   "IMP-39",
+   "IMP-42",
+   "IMP-43",
+   "IMP-45",
+   "IMP-47",
+   "IMP-48",
+   "IMP-51",
+   "IMP-52",
+   "IMP-53",
+   "IMP-54",
+   "IMP-56",
+   "IMP-57",
+   "IMP-61"
+  ],
+  "BPD 04 Billing Inquiries, Corrections and Exceptions v0.6.docx": [
+   "IMP-29",
+   "IMP-33",
+   "IMP-39",
+   "IMP-43",
+   "IMP-47",
+   "IMP-49",
+   "IMP-51",
+   "IMP-52",
+   "IMP-53",
+   "IMP-56",
+   "IMP-57",
+   "IMP-61",
+   "IMP-75"
+  ],
+  "CDD 06 Utilities Add-On v0.1.docx": [
+   "IMP-18",
+   "IMP-19",
+   "IMP-22",
+   "IMP-24",
+   "IMP-27",
+   "IMP-43",
+   "IMP-47",
+   "IMP-48",
+   "IMP-51",
+   "IMP-52",
+   "IMP-63",
+   "IMP-64"
+  ],
+  "bpd02.json": [
+   "IMP-19",
+   "IMP-20",
+   "IMP-21",
+   "IMP-22",
+   "IMP-24",
+   "IMP-25",
+   "IMP-26",
+   "IMP-27",
+   "IMP-31",
+   "IMP-54",
+   "IMP-65",
+   "IMP-104"
+  ],
+  "bpd06.json": [
+   "IMP-45",
+   "IMP-48",
+   "IMP-49",
+   "IMP-50",
+   "IMP-54",
+   "IMP-63",
+   "IMP-66",
+   "IMP-68",
+   "IMP-71",
+   "IMP-73",
+   "IMP-75",
+   "IMP-95"
+  ],
+  "bpd01.json": [
+   "IMP-03",
+   "IMP-04",
+   "IMP-05",
+   "IMP-06",
+   "IMP-08",
+   "IMP-11",
+   "IMP-13",
+   "IMP-46",
+   "IMP-54",
+   "IMP-59"
+  ],
+  "NNWW_SCv2_New_Services_End_to_End_Solution_Design_v1.4.docx": [
+   "IMP-27",
+   "IMP-92",
+   "IMP-94",
+   "IMP-95",
+   "IMP-96",
+   "IMP-97",
+   "IMP-98",
+   "IMP-101",
+   "IMP-102",
+   "IMP-103"
+  ],
+  "CDD 07 Service Orders and Products v0.1.docx": [
+   "IMP-54",
+   "IMP-62",
+   "IMP-68",
+   "IMP-69",
+   "IMP-70",
+   "IMP-71",
+   "IMP-75",
+   "IMP-76"
+  ],
+  "AMI-BPD-01 AMI Device and Endpoint Lifecycle v0.2.docx": [
+   "IMP-66",
+   "IMP-73",
+   "IMP-74",
+   "IMP-75",
+   "IMP-77",
+   "IMP-79",
+   "IMP-80",
+   "IMP-84"
+  ],
+  "CDD 02 Customer Model and Master Data v0.2.docx": [
+   "IMP-03",
+   "IMP-04",
+   "IMP-05",
+   "IMP-06",
+   "IMP-07",
+   "IMP-09",
+   "IMP-27"
+  ],
+  "NNWW_RICEFW_Disposition_Register_v1.1.xlsx": [
+   "IMP-58",
+   "IMP-66",
+   "IMP-73",
+   "IMP-80",
+   "IMP-82",
+   "IMP-91"
+  ],
+  "AMI-BPD-02 AMI Meter Reading and Validation v0.2.docx": [
+   "IMP-74",
+   "IMP-78",
+   "IMP-81",
+   "IMP-86",
+   "IMP-88",
+   "IMP-89"
+  ],
+  "CDD-A06 AMI Integration v0.1.docx": [
+   "IMP-77",
+   "IMP-78",
+   "IMP-80",
+   "IMP-82",
+   "IMP-85",
+   "IMP-87"
+  ],
+  "FS SC-X02 Customer Hub Mashups and Deep Links v0.1.docx": [
+   "IMP-09",
+   "IMP-14",
+   "IMP-20",
+   "IMP-45",
+   "IMP-46"
+  ],
+  "Utility_Client_SCv2_G12_FDD_TDD_v1.1.docx": [
+   "IMP-28",
+   "IMP-29",
+   "IMP-30",
+   "IMP-31",
+   "IMP-32"
+  ],
+  "bpd03.json": [
+   "IMP-33",
+   "IMP-39",
+   "IMP-40",
+   "IMP-42",
+   "IMP-44"
+  ],
+  "CDD 04 Case Management v0.1.docx": [
+   "IMP-39",
+   "IMP-40",
+   "IMP-41",
+   "IMP-62",
+   "IMP-101"
+  ],
+  "FS_AM-I02_Daily_midnight_reads_(MNRR)_upload_v1.0.docx": [
+   "IMP-77",
+   "IMP-78",
+   "IMP-86",
+   "IMP-87",
+   "IMP-89"
+  ],
+  "BPD 07 Water Quality, Backflow and Regulatory Cases v0.6.docx": [
+   "IMP-05",
+   "IMP-69",
+   "IMP-70",
+   "IMP-91"
+  ],
+  "CDD 05 Extensibility v0.1.docx": [
+   "IMP-07",
+   "IMP-59",
+   "IMP-99",
+   "IMP-100"
+  ],
+  "FS SC-X03 NNWW Extension Fields and Mappings v0.1.docx": [
+   "IMP-07",
+   "IMP-10",
+   "IMP-28",
+   "IMP-59"
+  ],
+  "Utility_Client_SCv2_D1_FDD_TDD_v1.0.docx": [
+   "IMP-17",
+   "IMP-18",
+   "IMP-23",
+   "IMP-27"
+  ],
+  "FS SC-E03 Business Alerts with Priority v0.1.docx": [
+   "IMP-28",
+   "IMP-29",
+   "IMP-30",
+   "IMP-31"
+  ],
+  "AMI-BPD-03 Remote Disconnection and Reconnection v0.2.docx": [
+   "IMP-58",
+   "IMP-64",
+   "IMP-65",
+   "IMP-66"
+  ],
+  "CDD-A01 AMI Foundation and Advanced Metering System v0.1.docx": [
+   "IMP-74",
+   "IMP-77",
+   "IMP-78",
+   "IMP-89"
+  ],
+  "CDD-A02 Device Management and Master Data Synchronization v0.1.docx": [
+   "IMP-74",
+   "IMP-77",
+   "IMP-79",
+   "IMP-84"
+  ],
+  "CDD-A03 AMI Meter Reading v0.1.docx": [
+   "IMP-81",
+   "IMP-86",
+   "IMP-87",
+   "IMP-88"
+  ],
+  "BPD 08 Customer Communications and Self-Service v0.6.docx": [
+   "IMP-05",
+   "IMP-42",
+   "IMP-72"
+  ],
+  "CDD 08 Integration v0.4.docx": [
+   "IMP-18",
+   "IMP-91",
+   "IMP-93"
+  ],
+  "Utility_Client_SCv2_D2_FDD_TDD_v1.1.docx": [
+   "IMP-19",
+   "IMP-21",
+   "IMP-22"
+  ],
+  "NNWW_SCv2_New_Services_Data_Model_and_Field_Mapping_v1.1.xlsx": [
+   "IMP-27",
+   "IMP-99",
+   "IMP-100"
+  ],
+  "Utility_Client_SCv2_D4_FDD_TDD_v1.1.docx": [
+   "IMP-33",
+   "IMP-39",
+   "IMP-41"
+  ],
+  "FS_AM-I01_Device_master_data_replication_and_registration_v1.0.docx": [
+   "IMP-77",
+   "IMP-79",
+   "IMP-84"
+  ],
+  "NNWW_AMI_Data_Migration_Design_v1.0.docx": [
+   "IMP-77",
+   "IMP-78",
+   "IMP-87"
+  ],
+  "NNWW_SCv2_New_Services_Security_Roles_and_Authorisations_v1.1.docx": [
+   "IMP-94",
+   "IMP-95",
+   "IMP-97"
+  ],
+  "FS SC-C02 Initial Load and Data Cleansing v0.2.docx": [
+   "IMP-04",
+   "IMP-40"
+  ],
+  "CDD 01 Tenant Foundation, Organisation and Security v0.1.docx": [
+   "IMP-14",
+   "IMP-20"
+  ],
+  "FS SC-E02 Move Validations and Final-Account Rules v0.1.docx": [
+   "IMP-17",
+   "IMP-23"
+  ],
+  "FS SC-E01 Move Service-Order Determination v0.2.docx": [
+   "IMP-18",
+   "IMP-23"
+  ],
+  "Utility_Client_SCv2_CRM_Developments_Inventory_and_Disposition_v2.5.xlsx": [
+   "IMP-21",
+   "IMP-54"
+  ],
+  "FS SC-C01 Interaction History Migration v0.1.docx": [
+   "IMP-34",
+   "IMP-36"
+  ],
+  "BPD 03 Case Management and Complaints v0.8.docx": [
+   "IMP-40",
+   "IMP-44"
+  ],
+  "Utility_Client_SCv2_D3_FDD_TDD_v1.1.docx": [
+   "IMP-42",
+   "IMP-43"
+  ],
+  "FS SC-E05 Additional Meter-Reading Reasons v0.1.docx": [
+   "IMP-48",
+   "IMP-49"
+  ],
+  "Utility_Client_SCv2_D9_FDD_TDD_v1.0.docx": [
+   "IMP-56",
+   "IMP-57"
+  ],
+  "FS_AM-C01_AMI_device_attributes_and_identifier_crosswalk_migration_v1.0.docx": [
+   "IMP-77",
+   "IMP-78"
+  ],
+  "FS_AM-I03_Meter_reading_orders,_results_and_corrected_reads_v1.0.docx": [
+   "IMP-78",
+   "IMP-81"
+  ],
+  "AMI-BPD-05 AMI Operations, Monitoring and Analytics v0.2.docx": [
+   "IMP-82",
+   "IMP-83"
+  ],
+  "AMI-BPD-04 AMI Events, Leak and High-Usage Alerts v0.2.docx": [
+   "IMP-83",
+   "IMP-85"
+  ],
+  "NNWW_SCv2_New_Services_Interface_Specifications_v1.1.docx": [
+   "IMP-92",
+   "IMP-93"
+  ],
+  "NNWW_SCv2_New_Services_Change_and_Communication_Plan_v1.1.docx": [
+   "IMP-94",
+   "IMP-107"
+  ],
+  "Utility_Client_SCv2_G10_FDD_TDD_v1.3.docx": [
+   "IMP-06"
+  ],
+  "TDD SC-E02 Move Validations and Final-Account Rules v1.0.docx": [
+   "IMP-17"
+  ],
+  "TDD SC-E01 Move Service-Order Determination v1.0.docx": [
+   "IMP-18"
+  ],
+  "Utility_Client_SCv2_D7_FDD_TDD_v1.1.docx": [
+   "IMP-42"
+  ],
+  "bpd08.json": [
+   "IMP-42"
+  ],
+  "Utility_Client_SCv2_Gap_Designs_Index_v1.4.docx": [
+   "IMP-54"
+  ],
+  "Utility_Client_SCv2_G11_FDD_TDD_v1.2.docx": [
+   "IMP-55"
+  ],
+  "FS SC-W01 Charge, Credit and Refund Approval Workflow v0.1.docx": [
+   "IMP-57"
+  ],
+  "CDD-A04 AMI Disconnection and Reconnection v0.1.docx": [
+   "IMP-58"
+  ],
+  "FS_AM-E03_AMI_activation_group_default_and_master_data_exchange_v1.0.docx": [
+   "IMP-79"
+  ],
+  "NNWW_AMI_Development_Design_Register_v1.0.xlsx": [
+   "IMP-80"
+  ],
+  "FS_AM-E05_Meter_reading_order_and_result_hooks_v1.0.docx": [
+   "IMP-81"
+  ],
+  "FS_AM-I07_Meter_and_network_events_with_storm_mode_v1.0.docx": [
+   "IMP-83"
+  ],
+  "TDD_AM-I07_Meter_and_network_events_with_storm_mode_v1.0.docx": [
+   "IMP-83"
+  ],
+  "CDD-A05 AMI Event Management and BPEM v0.1.docx": [
+   "IMP-85"
+  ],
+  "FS_AM-E08_AMI_event_processing_rules_and_BPEM_mapping_v1.0.docx": [
+   "IMP-85"
+  ],
+  "NNWW_AMI_Security_Roles_Design_v1.0.docx": [
+   "IMP-85"
+  ],
+  "NNWW_AMI_Cutover_Plan_v1.0.docx": [
+   "IMP-90"
+  ],
+  "NNWW_AMI_Test_Strategy_v1.2.docx": [
+   "IMP-90"
+  ],
+  "NNWW_SCv2_New_Services_Data_Migration_Steps_v1.1.docx": [
+   "IMP-96"
+  ],
+  "bpd07.json": [
+   "IMP-100"
+  ],
+  "NNWW_SCv2_New_Services_User_Manual_Administrative_Technician_v1.1.docx": [
+   "IMP-105"
+  ],
+  "NNWW_SCv2_New_Services_GoLive_and_Hypercare_Plan_v1.1.docx": [
+   "IMP-107"
+  ]
+ },
+ "summary": "Seven readers produced 134 raw findings from the new client documents (9 CRM 7.0 training decks, Security Questions deck, Master List, NSI user manual, demolition workflow and form, Sensus testing SOP, ME-01 / MD-06 AMI specs, Excergy GIS review). After merging duplicates and dropping 1 invalid finding (plus already-covered items), the register holds 107 findings. Spot-check of the top items against the current documents confirmed all of them (verified=yes): SC-E02 V2 blocks the Match move-in; D2 has no owner-CA requirement; G12 stops at A01-A08; CDD-07 still uses placeholder order codes and ZWQV; Poquoson appears in no BPD source; CDD-03 uses new contact classes 0100-0800 and no write-back; CDD-02 says 'No full SSN stored'; CDD-A01 register groups are FT3 factor 1; Socket ID appears nowhere in AMI design; CDD-A03 still lists SEW and estimates at +2 days; Kubra / Chase, ZLEAK_AMOUNT, ZAMI_STOP_DUNN, ZBWC absent from legacy lists; 09.33 meter search still optional.",
+ "counts": {
+  "total": 107,
+  "by_kind": {
+   "development": 14,
+   "new question": 14,
+   "contradiction": 19,
+   "configuration": 23,
+   "process": 12,
+   "question answered": 10,
+   "legacy object": 9,
+   "training / OCM": 3,
+   "data migration": 3
+  },
+  "by_area": {
+   "SCv2 BPD-09": 9,
+   "CDD 02": 4,
+   "SCv2 BPD-01": 5,
+   "Cross": 11,
+   "SCv2 BPD-02": 9,
+   "SCv2 BPD-05": 13,
+   "CDD 06": 3,
+   "G12": 2,
+   "SCv2 BPD-04": 6,
+   "CDD 03": 5,
+   "CDD-A": 1,
+   "CDD 04": 1,
+   "SCv2 BPD-03": 1,
+   "SCv2 BPD-08": 1,
+   "SCv2 BPD-06": 6,
+   "CDD 07": 1,
+   "CDD-A01": 2,
+   "AMI-BPD-01..05": 1,
+   "AMI-BPD-01": 3,
+   "AMI-BPD-02": 2,
+   "AMI-BPD-05": 1,
+   "AMI-BPD-04": 1,
+   "CDD-A02": 1,
+   "CDD-A05": 1,
+   "CDD-A03": 3,
+   "SCv2 BPD-10": 14
+  },
+  "by_priority": {
+   "high": 40,
+   "medium": 45,
+   "low": 22
+  },
+  "verified_yes": 21
+ }
+}

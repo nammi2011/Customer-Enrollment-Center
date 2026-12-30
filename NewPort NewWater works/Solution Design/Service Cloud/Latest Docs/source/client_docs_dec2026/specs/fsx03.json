@@ -1,0 +1,779 @@
+{
+ "source": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-X03 NNWW Extension Fields and Mappings v0.1.docx",
+ "output": "Solution Design/Service Cloud/Gap Designs FDD-TDD/FS SC-X03 NNWW Extension Fields and Mappings v0.2.docx",
+ "ops": [
+  {
+   "op": "replace",
+   "find": "Draft v0.1 for functional review",
+   "with": "Draft v0.2 for functional review"
+  },
+  {
+   "op": "replace",
+   "find": "v0.1  |  26 September 2026",
+   "with": "v0.2  |  30 December 2026"
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "index": 1
+   },
+   "after_row_contains": "Initial draft",
+   "rows": [
+    [
+     "0.2",
+     "Updated from client documents received 23-30 Dec 2026 (impact register IMP-03, IMP-07, IMP-09, IMP-10, IMP-19, IMP-27, IMP-28, IMP-51, IMP-59)",
+     "30 December 2026",
+     "Nammiai"
+    ]
+   ]
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Legacy objects replaced",
+   "col": 1,
+   "text": "Z fields on contract account; CRM-60-611, CRM-60-632, CRM-60-633 (bankruptcy, Biller Direct tab); CRM-20-103 (BP fields incl. password); CRM-40-401, CRM-40-422 (RSG, lot number, MRU); CRM-95-302 (owner allocation status)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "index": 0
+   },
+   "row_contains": "Processes supported",
+   "col": 1,
+   "text": "1.2 Customer identification and verification (premise quick view), 3.1 Create / change business partner and contacts, 4.1 Move-in (security deposit, rate category, new contract account), 7.7 Bankruptcy and write-off (BPD-05)"
+  },
+  {
+   "op": "insert",
+   "heading": "1. Business Requirement",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "1.1 Changes in this version",
+     "level": 2
+    },
+    {
+     "p": "Version 0.2 adds the fields below. Sources are the NNWW client documents received 23-30 Dec 2026."
+    },
+    {
+     "table": {
+      "header": [
+       "IMP",
+       "Change",
+       "Client source"
+      ],
+      "rows": [
+       [
+        "IMP-59",
+        "Bankruptcy fields on the contract account: file date, case number, chapter, status, reference, responsible party, memo (section 5.1)",
+        "Contract Account Finance.pptx slides 56, 70, 71 (CRM-60-611/632/633); Wrtie off Accounts and Bankruptcy Accounts .docx"
+       ],
+       [
+        "IMP-59",
+        "Biller Direct tab replaced by a MiPortal registration flag; SMS / e-mail / paper bill use standard fields",
+        "Contract Account Finance.pptx slides 56, 70 (CRM-60-611/632)"
+       ],
+       [
+        "IMP-10",
+        "Premise fields regional structure group, lot number and MRU (read-only from S/4)",
+        "Technical Master Data.pptx slides 62, 64 (CRM-40-401/422); CRM Overview.pptx slide 32"
+       ],
+       [
+        "IMP-07",
+        "Account password / passphrase field (masked); BP fields from CRM-20-103 mapped to S/4 standard",
+        "Business Partner Search- Create and Update.pptx slides 17, 36 (CRM-20-103); Business Partner Identification Search.pptx slide 34 (CRM-20-205)"
+       ],
+       [
+        "IMP-03",
+        "SSN and driver's licence stay standard BP identification (IBS001 / IBS002); no extension field",
+        "Business Partner Identification Search.pptx slides 18, 21, 23"
+       ],
+       [
+        "IMP-28",
+        "Owner allocation status field on the premise; other 80% screen fields mapped (section 5.2)",
+        "Owner Allocation.pptx slides 21, 25 (CRM-95-302); Contract Account Finance.pptx slide 50 (CRM-60-601); Alerts and Special.pptx slides 12, 21"
+       ],
+       [
+        "IMP-27, IMP-19",
+        "CA defaults per CA category are S/4 settings, not extension fields (section 5.3)",
+        "Contract Account Finance.pptx slides 12, 67 (CRM-60-627); Technical Master Data.pptx slides 66-67 (CRM40-410); Owner Allocation.pptx slides 15-17"
+       ],
+       [
+        "IMP-51",
+        "Other legacy CA display fields go to the CDD-06 field-gap table; no new extension field here",
+        "Contract Account Finance.pptx slides 59-61, 68, 69"
+       ],
+       [
+        "IMP-09",
+        "Premise fields stay read-only in SCv2; change rights follow decision 01.41",
+        "Technical Master Data.pptx slides 19-21, 28"
+       ],
+       [
+        "All",
+        "Catalogue, security, open points and test cases TC-X03-07 to TC-X03-10 updated",
+        "-"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Z-fields on CRM business agreement / BP and custom tables (e.g., bankruptcy status in FKKVKP Z-fields, ZCS_ECC_CRM_BP).",
+   "with": "Z-fields on CRM business agreement / BP and custom tables (e.g., bankruptcy status in FKKVKP Z-fields, ZCS_ECC_CRM_BP). The business agreement has a Bankruptcy tab (file date, case number, chapter, status, reference, memo) and a Biller Direct tab (CRM-60-611/632). The bankruptcy flag shows at the business agreement node in identification (CRM-60-633). The 80% screen and premise overview show regional structure group, lot number, MRU and owner allocation status (CRM-40-401/422, CRM-95-302). The BP screen has a password field (CRM-20-103)."
+  },
+  {
+   "op": "replace",
+   "find": "Extension fields (bankruptcy status, jurisdiction / sewer provider, hydrant flag, backflow, LCRR, critical-need, language)",
+   "with": "Extension fields (bankruptcy status and bankruptcy details, MiPortal registration, account password, regional structure group, lot number, MRU, owner allocation status, jurisdiction / sewer provider, hydrant flag, backflow, LCRR, critical-need, language)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Extension field catalogue",
+    "nth": 0
+   },
+   "row_contains": "Account / individual customer",
+   "col": 1,
+   "text": "Language preference, critical-need flag, bankruptcy status, owner / tenant, account password / passphrase (masked)"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Extension field catalogue",
+    "nth": 0
+   },
+   "row_contains": "Account / individual customer",
+   "col": 2,
+   "text": "S/4 → SCv2; password [confirm]"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Extension field catalogue",
+    "nth": 0
+   },
+   "row_contains": "collection strategy",
+   "col": 1,
+   "text": "Bankruptcy status, bankruptcy file date, case no., chapter, reference, responsible party, memo, collection strategy, PromisePay enrolled, MiPortal registered, third-party flag, deposit-waiver reason"
+  },
+  {
+   "op": "set_cell",
+   "table": {
+    "heading": "5. Extension field catalogue",
+    "nth": 0
+   },
+   "row_contains": "Hydrant flag, backflow",
+   "col": 1,
+   "text": "Hydrant flag, backflow device, LCRR service-line material, access notes, jurisdiction (HRSD / JCSA / York), critical customer, regional structure group, lot number, MRU, owner allocation status"
+  },
+  {
+   "op": "insert",
+   "heading": "5. Extension field catalogue",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "5.1 Field specification - new BP, CA and premise fields",
+     "level": 2
+    },
+    {
+     "p": "All fields are read-only in SCv2 unless the edit rule says otherwise. S/4 is the master. Names follow the Z_ rule; S/4 Z-field names are confirmed in the technical design."
+    },
+    {
+     "table": {
+      "header": [
+       "Field",
+       "Entity",
+       "Type / length",
+       "S/4 source",
+       "Direction",
+       "Display",
+       "Edit rule / validation",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "Z_BANKR_STATUS",
+        "Contract account",
+        "Code list: Filed / Dismissed / Discharged [confirm codes]",
+        "FKKVKP Z-field (bankrupt status)",
+        "S/4 → SCv2",
+        "CA header; Bankruptcy section (G12 A03 uses the FI-CA bankruptcy lock)",
+        "Read-only; set in S/4 by Customer Accounts",
+        "IMP-59, IMP-28"
+       ],
+       [
+        "Z_BANKR_FILE_DATE",
+        "Contract account",
+        "Date",
+        "FKKVKP Z-field (bankrupt file date)",
+        "S/4 → SCv2",
+        "CA Bankruptcy section",
+        "Read-only; date not in future",
+        "IMP-59"
+       ],
+       [
+        "Z_BANKR_CASE_NO",
+        "Contract account",
+        "Text 20 [confirm]",
+        "FKKVKP Z-field (bankrupt case number)",
+        "S/4 → SCv2",
+        "CA Bankruptcy section",
+        "Read-only; role-restricted",
+        "IMP-59"
+       ],
+       [
+        "Z_BANKR_CHAPTER",
+        "Contract account",
+        "Code list: 7 / 11 / 13 [confirm]",
+        "FKKVKP Z-field (bankrupt chapter)",
+        "S/4 → SCv2",
+        "CA Bankruptcy section",
+        "Read-only; role-restricted",
+        "IMP-59"
+       ],
+       [
+        "Z_BANKR_REF",
+        "Contract account",
+        "Text 20 [confirm]",
+        "FKKVKP Z-field (bankrupt ref)",
+        "S/4 → SCv2",
+        "CA Bankruptcy section",
+        "Read-only; role-restricted",
+        "IMP-59"
+       ],
+       [
+        "Z_BANKR_RESP_PARTY",
+        "Contract account",
+        "Text 80 [confirm]",
+        "FKKVKP Z-field (responsible party) [confirm meaning]",
+        "S/4 → SCv2",
+        "CA Bankruptcy section",
+        "Read-only",
+        "IMP-59"
+       ],
+       [
+        "Z_BANKR_MEMO",
+        "Contract account",
+        "Text 255",
+        "FKKVKP Z-field (memo text)",
+        "S/4 → SCv2",
+        "CA Bankruptcy section",
+        "Read-only; role-restricted",
+        "IMP-59"
+       ],
+       [
+        "Z_MIPORTAL_REG",
+        "Contract account",
+        "Boolean",
+        "MiPortal registration [confirm source: S/4 or MiPortal]",
+        "S/4 → SCv2",
+        "CA header",
+        "Read-only",
+        "IMP-59"
+       ],
+       [
+        "Z_ACCT_PASSWORD",
+        "Account / individual customer",
+        "Text 20, masked [confirm length]",
+        "Legacy CRM BP Z-field (CRM-20-103); S/4 target [confirm]",
+        "[confirm]: SCv2 only or S/4 → SCv2",
+        "BP verification panel (masked)",
+        "Z_CSR sets or changes after ID check; never shown in clear; change logged",
+        "IMP-07"
+       ],
+       [
+        "Z_REGSTRUCTGRP",
+        "Premise",
+        "Text 8",
+        "Connection object EHAUISU-REGIOGROUP",
+        "S/4 → SCv2 (Premise_ConnOBJ)",
+        "Premise quick view; Customer Hub premise",
+        "Read-only; change in S/4 (decision 01.41)",
+        "IMP-10, IMP-09"
+       ],
+       [
+        "Z_LOT_NUMBER",
+        "Premise",
+        "Text 20 [confirm]",
+        "Connection object Z-field [confirm]",
+        "S/4 → SCv2 (Premise_ConnOBJ)",
+        "Premise quick view; Customer Hub premise",
+        "Read-only; change in S/4 (decision 01.41)",
+        "IMP-10, IMP-09"
+       ],
+       [
+        "Z_MRU",
+        "Premise",
+        "Text 8",
+        "Installation EANLH-ABLEINH (water installation) [confirm]",
+        "S/4 → SCv2 (BAdI ISU_C4C_V2_TECH_OBJS_REPL)",
+        "Premise quick view; Customer Hub premise",
+        "Read-only; change in S/4 (decision 01.41)",
+        "IMP-10, IMP-09"
+       ],
+       [
+        "Z_OWNER_ALLOC",
+        "Premise",
+        "Code list: Active / Not active [confirm]",
+        "S/4 owner allocation of the premise [confirm table]",
+        "S/4 → SCv2",
+        "Premise quick view; G12 alert A18",
+        "Read-only",
+        "IMP-28"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "BP fields from CRM-20-103 that need no extension field:"
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy CRM field",
+       "SCv2 / S/4 standard",
+       "Note",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "Middle Initial",
+        "BP middle name (BUT000-NAMEMIDDLE)",
+        "Show on layout; searchable (CRM-20-205)",
+        "IMP-07"
+       ],
+       [
+        "Driver's License",
+        "BP identification IBS002",
+        "Searchable [confirm] (question 01.40)",
+        "IMP-03, IMP-07"
+       ],
+       [
+        "SSN",
+        "BP identification IBS001",
+        "Masked; full SSN or last four per CDD-02 D-02-01 [confirm]",
+        "IMP-03"
+       ],
+       [
+        "Employer",
+        "Relationship BUR010",
+        "Standard relationship",
+        "IMP-07"
+       ],
+       [
+        "Contact / POC",
+        "Relationship BUR001 contact person",
+        "Standard relationship",
+        "IMP-07"
+       ],
+       [
+        "Federal ID",
+        "BP tax number or identification type [confirm]",
+        "Organization only",
+        "IMP-07"
+       ],
+       [
+        "SMS / Email / Paper Bill",
+        "Invoice delivery method and communication preferences",
+        "Standard CA fields",
+        "IMP-59"
+       ],
+       [
+        "Bill / Credit Memo (CRM-60-611)",
+        "CA header field in the CDD-06 field-gap table [confirm]",
+        "No extension field",
+        "IMP-51"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "5.2 80% screen fields",
+     "level": 2
+    },
+    {
+     "p": "The legacy 80% screen (CRM-60-601, CRM-40-401) maps to SCv2 as follows."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy field",
+       "SCv2 solution",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "Regional structure group, MRU",
+        "Z_REGSTRUCTGRP, Z_MRU (section 5.1)",
+        "IMP-10"
+       ],
+       [
+        "Owner allocation status",
+        "Z_OWNER_ALLOC (section 5.1)",
+        "IMP-28"
+       ],
+       [
+        "Meter number, meter location",
+        "Standard device and premise data",
+        "IMP-10"
+       ],
+       [
+        "BB Eligible NO",
+        "G12 alert A19 (BR-15) budget billing not eligible",
+        "IMP-28"
+       ],
+       [
+        "BB Difference",
+        "S/4 BB plan card [confirm]",
+        "IMP-28"
+       ],
+       [
+        "Total Meter Outs",
+        "G12 alert A17 (BR-13), count in 12 months",
+        "IMP-28"
+       ],
+       [
+        "Total Cut-Offs",
+        "Count in SCv2 [confirm]; pending cut-off shows in G12 A02",
+        "IMP-28"
+       ],
+       [
+        "Returns, Last Return",
+        "Customer Hub Collections > Returns (standard)",
+        "IMP-28"
+       ],
+       [
+        "Collective Account, Incoming Payment Type",
+        "Standard contract account fields",
+        "IMP-28"
+       ],
+       [
+        "Creditworthiness",
+        "CDD-06 field-gap table [confirm]",
+        "IMP-51"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "5.3 Contract account defaults",
+     "level": 2
+    },
+    {
+     "p": "Legacy CRM-60-627 fills 17-19 CA fields per business agreement type at move-in (tolerance group, clearing category, invoice outsorting group, business area, account determination ID, BB procedure, jurisdiction code, bill form, language, account class, company code group, standard company code, grouping, dunning procedure, region, payment terms, account relation, JDC address, transaction currency for misc). In S/4 these come from the CA category settings and D1 / BRFplus. They are not SCv2 extension fields."
+    },
+    {
+     "table": {
+      "header": [
+       "Legacy type",
+       "CA category",
+       "Note",
+       "IMP"
+      ],
+      "rows": [
+       [
+        "Utility business agreement",
+        "01 Residential (default), commercial by billing class",
+        "Per CDD-06",
+        "IMP-27"
+       ],
+       [
+        "Collective business agreement",
+        "[confirm]",
+        "Collective bill",
+        "IMP-27"
+       ],
+       [
+        "Owner",
+        "02 Owner",
+        "Auto-created by owner allocation (D2 or config) [confirm]",
+        "IMP-19"
+       ],
+       [
+        "Miscellaneous (Misc. Billing Acc)",
+        "04 Miscellaneous",
+        "Payment terms 21 days vs case due date fee sheet + 14 [confirm]",
+        "IMP-27"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "find": "Sensitive flags visible by role only",
+   "with": "Sensitive flags visible by role only. Bankruptcy case number, chapter, reference and memo: Z_COLLECTIONS and supervisor roles only [confirm]; Z_CSR sees status and file date. Account password: masked for all roles; agents check it, they do not read it. All changes are logged."
+  },
+  {
+   "op": "insert",
+   "heading": "9. Dependencies, Assumptions and Open Points",
+   "where": "end",
+   "blocks": [
+    {
+     "b": "[confirm] Bankruptcy status codes (Filed / Dismissed / Discharged), chapter values, case number and reference lengths, and the S/4 Z-field names on FKKVKP."
+    },
+    {
+     "b": "[confirm] Meaning of 'Responsible Party' in CRM-60-611 (bankruptcy party or CA field)."
+    },
+    {
+     "b": "[confirm] Source of the MiPortal registration flag (S/4 or MiPortal)."
+    },
+    {
+     "b": "[confirm] Account password: stored in S/4 or SCv2 only, length, and roles that may set it (with BPD-09 SOP 12 and CDD-05)."
+    },
+    {
+     "b": "[confirm] CDD-05 v0.1 names the password field UC_AccountPIN; align it with Z_ACCT_PASSWORD."
+    },
+    {
+     "b": "[confirm] Lot number source field on the connection object; MRU taken from the water installation."
+    },
+    {
+     "b": "[confirm] Owner allocation status: S/4 source table (the same table as G12 alert A18)."
+    },
+    {
+     "b": "[confirm] Collective CA category code; misc CA (04) payment terms 21 days or 14 days."
+    },
+    {
+     "b": "Premise fields are read-only. If decision 01.41 gives senior CSRs change rights, changes go through S/4 mashups (SC-X02), not these fields."
+    }
+   ]
+  },
+  {
+   "op": "add_rows",
+   "table": {
+    "heading": "10. Test Cases",
+    "nth": 0
+   },
+   "rows": [
+    [
+     "TC-X03-07",
+     "Bankruptcy fields replication",
+     "CA with bankruptcy status Filed, file date, case no. and chapter in S/4",
+     "Run delta replication",
+     "All bankruptcy fields visible on SCv2 CA Bankruptcy section",
+     "Positive"
+    ],
+    [
+     "TC-X03-08",
+     "Bankruptcy field security",
+     "Same CA; user with Z_CSR only",
+     "Open CA",
+     "Status and file date visible; case no., chapter, reference and memo hidden",
+     "Negative"
+    ],
+    [
+     "TC-X03-09",
+     "Premise RSG, lot number and MRU",
+     "Premise with regional structure group, lot number and MRU in S/4",
+     "Run delta replication",
+     "Values visible on premise quick view, read-only",
+     "Positive"
+    ],
+    [
+     "TC-X03-10",
+     "Account password masked",
+     "Individual customer with password set",
+     "Open customer as Z_CSR",
+     "Value masked; check against caller answer works; change logged",
+     "Positive"
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "heading": "11. Test Scripts",
+   "where": "end",
+   "blocks": [
+    {
+     "h": "TC-X03-07 Bankruptcy fields replication",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_ADMIN / Z_CSR and to S/4 test system",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: CA with bankruptcy status Filed, file date, case no. and chapter in S/4",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Run delta replication",
+        "System responds",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "All bankruptcy fields visible on SCv2 CA Bankruptcy section",
+        ""
+       ],
+       [
+        "5",
+        "Check SCv2 record, Cloud Integration monitor and S/4 source field",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X03-08 Bankruptcy field security",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_ADMIN / Z_CSR and to S/4 test system",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: Same CA; user with Z_CSR only",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Open CA",
+        "System responds",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "Status and file date visible; case no., chapter, reference and memo hidden",
+        ""
+       ],
+       [
+        "5",
+        "Check SCv2 record, Cloud Integration monitor and S/4 source field",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X03-09 Premise RSG, lot number and MRU",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_ADMIN / Z_CSR and to S/4 test system",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: Premise with regional structure group, lot number and MRU in S/4",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Run delta replication",
+        "System responds",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "Values visible on premise quick view, read-only",
+        ""
+       ],
+       [
+        "5",
+        "Check SCv2 record, Cloud Integration monitor and S/4 source field",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "h": "TC-X03-10 Account password masked",
+     "level": 2
+    },
+    {
+     "table": {
+      "header": [
+       "Step",
+       "Action",
+       "Expected result",
+       "Actual / pass-fail"
+      ],
+      "rows": [
+       [
+        "1",
+        "Log on to SCv2 as Z_ADMIN / Z_CSR and to S/4 test system",
+        "Session ready",
+        ""
+       ],
+       [
+        "2",
+        "Prepare test data: Individual customer with password set",
+        "Data available",
+        ""
+       ],
+       [
+        "3",
+        "Execute: Open customer as Z_CSR",
+        "System responds",
+        ""
+       ],
+       [
+        "4",
+        "Check the result",
+        "Value masked; check against caller answer works; change logged",
+        ""
+       ],
+       [
+        "5",
+        "Check SCv2 record, Cloud Integration monitor and S/4 source field",
+        "As expected",
+        ""
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
